@@ -1,0 +1,259 @@
+{
+ "id": "74hc138",
+ "name": "74HC138 3-to-8 decoder",
+ "category": "ic",
+ "summary": "Three address pins choose which one of eight outputs goes low: for selecting chips, LEDs or memory banks.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2 to 6 V"
+  ],
+  [
+   "Outputs",
+   "8, active low"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Select bit 0 (value 1).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Select bit 1 (value 2).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Select bit 2 (value 4).",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "G2A",
+   "name": "G2A",
+   "kind": "sig_in",
+   "text": "Enable, active low. Tie to GND.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "G2B",
+   "name": "G2B",
+   "kind": "sig_in",
+   "text": "Enable, active low. Tie to GND.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "G1",
+   "name": "G1",
+   "kind": "sig_in",
+   "text": "Enable, active high. Tie to VCC.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "Y7",
+   "name": "Y7",
+   "kind": "sig_out",
+   "text": "Output 7, active low: goes low when the inputs select 7.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "Y6",
+   "name": "Y6",
+   "kind": "sig_out",
+   "text": "Output 6, active low: goes low when the inputs select 6.",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Y5",
+   "name": "Y5",
+   "kind": "sig_out",
+   "text": "Output 5, active low: goes low when the inputs select 5.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Y4",
+   "name": "Y4",
+   "kind": "sig_out",
+   "text": "Output 4, active low: goes low when the inputs select 4.",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Y3",
+   "name": "Y3",
+   "kind": "sig_out",
+   "text": "Output 3, active low: goes low when the inputs select 3.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Y2",
+   "name": "Y2",
+   "kind": "sig_out",
+   "text": "Output 2, active low: goes low when the inputs select 2.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Y1",
+   "name": "Y1",
+   "kind": "sig_out",
+   "text": "Output 1, active low: goes low when the inputs select 1.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Y0",
+   "name": "Y0",
+   "kind": "sig_out",
+   "text": "Output 0, active low: goes low when the inputs select 0.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2 to 6 V.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    2.0,
+    6.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A 3-to-8 line decoder with three enable inputs."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Outputs are active low: the selected one goes low, the others stay high.",
+  "Unless G1 is high and G2A, G2B are low, every output stays high.",
+  "Y7 is pin 7, but Y0 is pin 15: they run backwards up the right side."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-16_W7.62mm footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "TI SN74HC138 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hc138.pdf",
+   "used_for": "pinout, supply range, enables"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Walk through the outputs",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/decode/decode.ino"
+ },
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "G1",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "G2A",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "G2B",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

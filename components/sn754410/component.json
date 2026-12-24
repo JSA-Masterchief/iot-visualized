@@ -1,0 +1,240 @@
+{
+ "id": "sn754410",
+ "name": "SN754410 quad half-H driver",
+ "category": "ic",
+ "summary": "A tougher L293D: drives two DC motors (or one stepper) at up to 1 A per channel, with the same pinout.",
+ "interfaces": [
+  "H-bridge"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Current",
+   "1 A per channel"
+  ],
+  [
+   "Motor supply",
+   "4.5 to 36 V"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "EN12",
+   "name": "1,2EN",
+   "kind": "sig_in",
+   "text": "Enable for channels 1 and 2; PWM it for speed.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "1A",
+   "kind": "sig_in",
+   "text": "Input 1.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "Y1",
+   "name": "1Y",
+   "kind": "lead",
+   "text": "Output 1.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "GND1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "GND2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "Y2",
+   "name": "2Y",
+   "kind": "lead",
+   "text": "Output 2.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "2A",
+   "kind": "sig_in",
+   "text": "Input 2.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VCC2",
+   "name": "VCC2",
+   "kind": "power",
+   "text": "Motor supply, 4.5 to 36 V.",
+   "tags": [
+    "pin 8"
+   ],
+   "accepts": [
+    4.5,
+    36.0
+   ]
+  },
+  {
+   "id": "EN34",
+   "name": "3,4EN",
+   "kind": "sig_in",
+   "text": "Enable for channels 3 and 4.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "3A",
+   "kind": "sig_in",
+   "text": "Input 3.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "Y3",
+   "name": "3Y",
+   "kind": "lead",
+   "text": "Output 3.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "GND3",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "GND4",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "Y4",
+   "name": "4Y",
+   "kind": "lead",
+   "text": "Output 4.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "A4",
+   "name": "4A",
+   "kind": "sig_in",
+   "text": "Input 4.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VCC1",
+   "name": "VCC1",
+   "kind": "power",
+   "text": "5 V logic supply.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four half-H drivers, an improved functional replacement for the L293."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Unlike the L293D it has no built-in flyback diodes; add external ones for motors.",
+  "The middle GND pins are its heat sink; solder them to a copper area.",
+  "Share ground between the motor supply and the logic."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-16_W7.62mm footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "TI SN754410 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn754410.pdf",
+   "used_for": "current, supply range, L293 replacement"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Drive a motor both ways",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/motor_754410/motor_754410.ino"
+ },
+ "wiring": [
+  {
+   "pin": "EN12",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "A1",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "A2",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "VCC1",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND1",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "id": "74ahct125",
+ "name": "74AHCT125 level shifter",
+ "category": "ic",
+ "summary": "Four buffers whose inputs accept 3.3 V logic but whose outputs swing a full 5 V: the standard fix for driving WS2812B LEDs from an ESP32 or Pico.",
+ "interfaces": [
+  "Level shifting"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.5 to 5.5 V"
+  ],
+  [
+   "Input high",
+   "2 V minimum"
+  ],
+  [
+   "Output current",
+   "8 mA"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OE1",
+   "name": "1OE",
+   "kind": "sig_in",
+   "text": "Output enable 1, active low. Tie to GND to keep buffer 1 on.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "1A",
+   "kind": "sig_in",
+   "text": "Input 1. Any voltage above 2 V counts as high, so 3.3 V logic is enough.",
+   "tags": [
+    "pin 2"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "Y1",
+   "name": "1Y",
+   "kind": "sig_out",
+   "text": "Output 1: a full 5 V swing.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "OE2",
+   "name": "2OE",
+   "kind": "sig_in",
+   "text": "Output enable 2, active low. Tie to GND to keep buffer 2 on.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "2A",
+   "kind": "sig_in",
+   "text": "Input 2. Any voltage above 2 V counts as high, so 3.3 V logic is enough.",
+   "tags": [
+    "pin 5"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "Y2",
+   "name": "2Y",
+   "kind": "sig_out",
+   "text": "Output 2: a full 5 V swing.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "Y3",
+   "name": "3Y",
+   "kind": "sig_out",
+   "text": "Output 3: a full 5 V swing.",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "A3",
+   "name": "3A",
+   "kind": "sig_in",
+   "text": "Input 3. Any voltage above 2 V counts as high, so 3.3 V logic is enough.",
+   "tags": [
+    "pin 9"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "OE3",
+   "name": "3OE",
+   "kind": "sig_in",
+   "text": "Output enable 3, active low. Tie to GND to keep buffer 3 on.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "Y4",
+   "name": "4Y",
+   "kind": "sig_out",
+   "text": "Output 4: a full 5 V swing.",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "A4",
+   "name": "4A",
+   "kind": "sig_in",
+   "text": "Input 4. Any voltage above 2 V counts as high, so 3.3 V logic is enough.",
+   "tags": [
+    "pin 12"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "OE4",
+   "name": "4OE",
+   "kind": "sig_in",
+   "text": "Output enable 4, active low. Tie to GND to keep buffer 4 on.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 4.5 to 5.5 V.",
+   "tags": [
+    "pin 14"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four tri-state buffers with TTL-level (2 V) input thresholds."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "It only shifts up (3.3 V to 5 V), one way. For I2C use a bidirectional MOSFET shifter.",
+  "Pull the unused OE pins high (or tie their inputs low) so idle buffers do not oscillate."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-14_W7.62mm footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "TI SN74AHCT125 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf",
+   "used_for": "pinout, supply range, 2 V input threshold, output current"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Shift a 3.3 V signal to 5 V",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/shift_up/shift_up.ino"
+ },
+ "wiring": [
+  {
+   "pin": "A1",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "OE1",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

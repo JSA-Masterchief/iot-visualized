@@ -1,0 +1,187 @@
+{
+ "id": "mcp4921",
+ "name": "MCP4921 12-bit DAC",
+ "category": "ic",
+ "summary": "Turns a number into a voltage: 4,096 steps between 0 V and the reference, over SPI. For audio, test signals and setting analog levels.",
+ "interfaces": [
+  "SPI",
+  "DAC"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Resolution",
+   "12 bit (4,096 steps)"
+  ],
+  [
+   "Supply",
+   "2.7 to 5.5 V"
+  ],
+  [
+   "SPI clock",
+   "up to 20 MHz"
+  ],
+  [
+   "Settling",
+   "4.5 us"
+  ],
+  [
+   "Package",
+   "DIP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 2.7 to 5.5 V.",
+   "tags": [
+    "pin 1"
+   ],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "Chip select, active low.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "sig_in",
+   "text": "SPI clock (up to 20 MHz).",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "SDI",
+   "name": "SDI",
+   "kind": "sig_in",
+   "text": "SPI data in: a 16-bit word with 4 config bits and the 12-bit value.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "LDAC",
+   "name": "LDAC",
+   "kind": "sig_in",
+   "text": "Latch: a low pulse updates the output. Tie to GND to update as soon as CS goes high.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "VREF",
+   "name": "VREF",
+   "kind": "power",
+   "text": "Reference voltage: the full-scale output. Often tied to VDD.",
+   "tags": [
+    "pin 6"
+   ],
+   "accepts": [
+    0.04,
+    5.5
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VOUT",
+   "name": "VOUT",
+   "kind": "sig_out",
+   "text": "Analog output, rail to rail.",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A resistor-string DAC with a buffered output stage and an SPI interface."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The output can only go as high as VREF (or 2x VREF in gain-2 mode, limited by VDD).",
+  "Its output is a voltage, not power; buffer it with an op-amp to drive a speaker or motor.",
+  "Send the config bits (0x3 in the top nibble for 1x gain, buffered off, active)."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-8_W7.62mm footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "Microchip MCP4901/4911/4921 datasheet (PDF)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22248a.pdf",
+   "used_for": "pinout, supply range, resolution, SPI speed, settling time"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "A sawtooth wave",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/saw/saw.ino"
+ },
+ "wiring": [
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "SCK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "SDI",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "LDAC",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VREF",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}
