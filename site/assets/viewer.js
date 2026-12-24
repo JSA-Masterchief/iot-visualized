@@ -37,7 +37,11 @@ export function partHTML(part, n) {
 }
 
 export function mountViewer({ el, labelsEl, infoEl, legendEl, data, modelUrl, thumb = false, onSelect }) {
-  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: thumb });
+  const Q = new URLSearchParams(location.search);
+  const clear = thumb && Q.has('clear');           // transparent background, no floor (for sprite frames)
+  const yaw = THREE.MathUtils.degToRad(+(Q.get('yaw') || 0));
+  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: thumb, alpha: clear });
+  if (clear) r.setClearColor(0x000000, 0);
   r.setPixelRatio(Math.min(devicePixelRatio, 2));
   r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
   el.appendChild(r.domElement);
@@ -73,7 +77,7 @@ export function mountViewer({ el, labelsEl, infoEl, legendEl, data, modelUrl, th
     const m = g.scene; scene.add(m);
     // frame the model: data.camera gives the viewing direction, the size sets the distance
     const box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
-    const dir = new THREE.Vector3(...(data.camera || [1, 1.4, 1.2])).normalize();
+    const dir = new THREE.Vector3(...(data.camera || [1, 1.4, 1.2])).normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
     const radius = size.length() / 2;
     // fit both ways: on a tall phone screen the horizontal field of view is the tight one
     const vf = THREE.MathUtils.degToRad(cam.fov / 2), hf = Math.atan(Math.tan(vf) * cam.aspect);
@@ -82,9 +86,9 @@ export function mountViewer({ el, labelsEl, infoEl, legendEl, data, modelUrl, th
     ctl.minDistance = dist * 0.35; ctl.maxDistance = dist * 2.6; ctl.update();
     const floorY = box.min.y - 0.5;
     const disc = new THREE.Mesh(new THREE.CircleGeometry(radius * 1.5, 96), new THREE.MeshBasicMaterial({ color: '#c9a45c', transparent: true, opacity: .045 }));
-    disc.rotation.x = -Math.PI / 2; disc.position.set(mid.x, floorY, mid.z); scene.add(disc);
+    disc.rotation.x = -Math.PI / 2; disc.position.set(mid.x, floorY, mid.z); if (!clear) scene.add(disc);
     const ring = new THREE.Mesh(new THREE.RingGeometry(radius * 1.05, radius * 1.05 + 0.3, 160), new THREE.MeshBasicMaterial({ color: '#c9a45c', transparent: true, opacity: .32 }));
-    ring.rotation.x = -Math.PI / 2; ring.position.set(mid.x, floorY + 0.05, mid.z); scene.add(ring);
+    ring.rotation.x = -Math.PI / 2; ring.position.set(mid.x, floorY + 0.05, mid.z); if (!clear) scene.add(ring);
 
     const pins = new Map(data.pins.map(p => [p.id, p]));
     const parts = new Map(data.parts.map((p, i) => [p.id, [p, i + 1]]));

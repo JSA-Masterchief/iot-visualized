@@ -26,7 +26,7 @@ def serve():
     return s, f"http://127.0.0.1:{s.server_address[1]}"
 
 
-async def capture(jobs):
+async def capture(jobs, transparent=False):
     exe = next(b for b in BROWSERS if b and Path(b).exists())
     prof = tempfile.mkdtemp()
     p = subprocess.Popen([exe, "--headless=new", f"--remote-debugging-port={PORT_DBG}", f"--user-data-dir={prof}",
@@ -51,6 +51,8 @@ async def capture(jobs):
                     if r.get("id") == i:
                         return r.get("result", {})
 
+            if transparent:
+                await cmd("Emulation.setDefaultBackgroundColorOverride", color=dict(r=0, g=0, b=0, a=0))
             for url, out, w, h, ready, full in jobs:
                 await cmd("Emulation.setDeviceMetricsOverride", width=w, height=h, deviceScaleFactor=1, mobile=w < 700)
                 await cmd("Page.navigate", url=url)
@@ -70,7 +72,7 @@ async def capture(jobs):
                 r = await cmd("Page.captureScreenshot", **args)
                 img = Image.open(io.BytesIO(base64.b64decode(r["data"])))
                 if str(out).endswith(".webp"):
-                    img.convert("RGB").save(out, "WEBP", quality=82, method=6)
+                    (img if transparent else img.convert("RGB")).save(out, "WEBP", quality=82, method=6)
                 else:
                     img.save(out)
                 print(f"  {out}  {Path(out).stat().st_size // 1024} KB")

@@ -49,6 +49,7 @@ import { mountViewer } from '../../assets/viewer.js';
 const data = JSON.parse(document.getElementById('data').textContent);
 const thumb = new URLSearchParams(location.search).has('thumb');
 if (thumb) document.body.classList.add('thumb');
+if (thumb && new URLSearchParams(location.search).has('clear')) document.body.classList.add('clear');
 const rows = new Map([...document.querySelectorAll('tr[data-pin]')].map(r => [r.dataset.pin, r]));
 const V = mountViewer({ el: document.getElementById('stage'), labelsEl: document.getElementById('labels'), infoEl: document.getElementById('info'),
   legendEl: document.getElementById('legend'), data, modelUrl: 'model.glb', thumb,
