@@ -1,0 +1,105 @@
+{
+ "id": "ams1117",
+ "name": "AMS1117-3.3 regulator",
+ "category": "power",
+ "summary": "The tiny 3.3 V regulator on almost every ESP32 and ESP8266 board, turning USB's 5 V into 3.3 V.",
+ "interfaces": [],
+ "camera": [
+  14,
+  26,
+  24
+ ],
+ "specs": [
+  [
+   "Output",
+   "3.3 V (fixed version)"
+  ],
+  [
+   "Current",
+   "1 A"
+  ],
+  [
+   "Dropout",
+   "1.3 V max at 1 A"
+  ],
+  [
+   "Input",
+   "15 V max"
+  ],
+  [
+   "Package",
+   "SOT-223"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND / ADJ",
+   "kind": "gnd",
+   "text": "Ground (on the fixed 3.3 V version).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "VOUT",
+   "name": "VOUT",
+   "kind": "power",
+   "text": "3.3 V out. The tab is also VOUT.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ],
+   "volts": 3.3
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Input, up to 15 V; at least about 4.6 V for a solid 3.3 V at 1 A.",
+   "tags": [
+    "pin 3"
+   ],
+   "accepts": [
+    4.5,
+    15.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (VOUT)",
+   "text": "Soldered to a copper area to carry heat away; it is the output."
+  },
+  {
+   "id": "die",
+   "name": "Regulator",
+   "text": "A linear regulator: it burns (Vin - 3.3 V) x current as heat."
+  }
+ ],
+ "gotchas": [
+  "From 5 V at 500 mA it burns (5 - 3.3) x 0.5 = 0.85 W. That is why ESP32 boards get warm near it.",
+  "It needs 10 uF (tantalum or ceramic with a little series resistance) on the output to stay stable.",
+  "Its 1.3 V dropout means it cannot make 3.3 V from a nearly flat 3.7 V Li-ion cell."
+ ],
+ "model_notes": "Package size follows KiCad's SOT-223 footprint; the pinout follows the AMS datasheet. Body height is approximate.",
+ "sources": [
+  {
+   "label": "Advanced Monolithic Systems AMS1117 datasheet (PDF)",
+   "url": "http://www.advanced-monolithic.com/pdf/ds1117.pdf",
+   "used_for": "pinout, current, dropout, input limit"
+  },
+  {
+   "label": "KiCad footprint SOT-223-3_TabPin2",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-223-3_TabPin2.kicad_mod",
+   "used_for": "package size"
+  }
+ ],
+ "code": {
+  "title": "Check the 3.3 V rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/rail_ams1117/rail_ams1117.ino"
+ }
+}

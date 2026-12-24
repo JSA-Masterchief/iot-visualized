@@ -1,0 +1,74 @@
+{
+ "id": "photodiode-bpw34",
+ "name": "BPW34 photodiode",
+ "category": "sensor",
+ "summary": "A flat silicon photodiode with a large window: turns light into a tiny, very linear current, fast enough for light-based data.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  20,
+  34
+ ],
+ "specs": [
+  [
+   "Spectral range",
+   "430 to 1100 nm"
+  ],
+  [
+   "Reverse voltage",
+   "60 V max"
+  ],
+  [
+   "Capacitance",
+   "70 pF at 0 V, 25 pF at 3 V"
+  ],
+  [
+   "Use",
+   "with a transimpedance amplifier or a large resistor"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "Anode",
+   "kind": "lead",
+   "text": "To ground (or the amplifier's input) in photoconductive use.",
+   "tags": []
+  },
+  {
+   "id": "K",
+   "name": "Cathode",
+   "kind": "lead",
+   "text": "To the positive bias, or the op-amp input. The cathode is marked on the package.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "Silicon chip",
+   "text": "A large PIN photodiode chip. Light frees charge in it, giving a current proportional to brightness."
+  }
+ ],
+ "gotchas": [
+  "The current is microamps. Read it with a large resistor (100 kOhm+) or an op-amp, not directly.",
+  "Reverse-biasing it (a few volts) makes it faster and more linear.",
+  "It sees infrared as well as visible light, so lamps and sunlight read differently from what your eyes see."
+ ],
+ "model_notes": "Body size, the chip outline and lead spacing are approximate.",
+ "sources": [
+  {
+   "label": "Vishay BPW34 datasheet (PDF)",
+   "url": "https://www.vishay.com/docs/81521/bpw34.pdf",
+   "used_for": "spectral range, ratings, capacitance"
+  }
+ ],
+ "code": {
+  "title": "Light level on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/photodiode/photodiode.ino"
+ }
+}

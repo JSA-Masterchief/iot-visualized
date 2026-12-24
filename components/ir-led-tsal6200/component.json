@@ -1,0 +1,88 @@
+{
+ "id": "ir-led-tsal6200",
+ "name": "IR LED (TSAL6200, 940 nm)",
+ "category": "output",
+ "summary": "An LED that shines invisible infrared at 940 nm: the transmitter side of every TV remote.",
+ "interfaces": [],
+ "camera": [
+  28,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Wavelength",
+   "940 nm"
+  ],
+  [
+   "Forward current",
+   "100 mA continuous"
+  ],
+  [
+   "Forward voltage",
+   "1.35 V typical, 1.6 V max at 100 mA"
+  ],
+  [
+   "Reverse voltage",
+   "5 V max"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "Anode (+)",
+   "kind": "anode",
+   "text": "Longer leg. Through a resistor; 50 Ohm from 5 V gives about 70 mA.",
+   "tags": [
+    "long leg"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Cathode (-)",
+   "kind": "cathode",
+   "text": "Shorter leg, flat side.",
+   "tags": [
+    "short leg"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "GaAlAs chip",
+   "text": "Emits at 940 nm, just beyond what eyes can see. A phone camera shows it as a faint purple glow."
+  },
+  {
+   "id": "lens",
+   "name": "Lens",
+   "text": "Narrow beam (about +-10 degrees), for range."
+  }
+ ],
+ "gotchas": [
+  "100 mA is more than an Arduino pin can give. Drive it with a transistor for full range.",
+  "You cannot see if it works. Check with a phone camera.",
+  "Remotes pulse it at 38 kHz; a steady light is ignored by receivers."
+ ],
+ "model_notes": "Lead spacing follows KiCad's 5 mm LED footprint; body height and the anvil/post are approximate.",
+ "sources": [
+  {
+   "label": "Vishay TSAL6200 datasheet (PDF)",
+   "url": "https://www.vishay.com/docs/81010/tsal6200.pdf",
+   "used_for": "wavelength, current, forward voltage"
+  },
+  {
+   "label": "KiCad footprint LED_D5.0mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/LED_THT.pretty/LED_D5.0mm.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Send a remote code",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "IRremote"
+  ],
+  "file": "code/ir_send/ir_send.ino"
+ }
+}

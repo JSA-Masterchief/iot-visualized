@@ -1,0 +1,82 @@
+{
+ "id": "zener-1n4733a",
+ "name": "1N4733A Zener diode (5.1 V)",
+ "category": "basic",
+ "summary": "A diode built to conduct backwards at an exact voltage. With a resistor it clamps or sets a reference voltage.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Zener voltage",
+   "5.1 V"
+  ],
+  [
+   "Power",
+   "1.3 W max (leads kept at ambient 4 mm from body)"
+  ],
+  [
+   "Package",
+   "DO-41"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "Anode",
+   "kind": "lead",
+   "text": "To ground in a clamp circuit.",
+   "tags": [
+    "no band"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Cathode",
+   "kind": "lead",
+   "text": "To the voltage being clamped (through a resistor). Marked by the band.",
+   "tags": [
+    "band"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "band",
+   "name": "Cathode band",
+   "text": "Marks the cathode."
+  },
+  {
+   "id": "junction",
+   "name": "Zener junction",
+   "text": "Heavily doped so it breaks down sharply at 5.1 V without damage, as long as the current is limited."
+  }
+ ],
+ "gotchas": [
+  "Always in series with a resistor: on its own it shorts anything above 5.1 V.",
+  "It starts conducting a little before 5.1 V, so it is a crude regulator, not a precise one.",
+  "It is used backwards: band toward the positive side."
+ ],
+ "model_notes": "Body size and bend spacing follow KiCad's DO-41 footprint; the body colour is illustrative.",
+ "sources": [
+  {
+   "label": "Vishay 1N4728A-1N4764A datasheet (PDF)",
+   "url": "https://www.vishay.com/docs/85816/1n4728a.pdf",
+   "used_for": "5.1 V rating, power"
+  },
+  {
+   "label": "KiCad footprint D_DO-41_SOD81_P10.16mm_Horizontal",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Diode_THT.pretty/D_DO-41_SOD81_P10.16mm_Horizontal.kicad_mod",
+   "used_for": "body size, bend spacing"
+  }
+ ],
+ "code": {
+  "title": "Clamp an input",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/clamp/clamp.ino"
+ }
+}

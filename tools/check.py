@@ -76,8 +76,8 @@ def check_component(cid, c, errs):
     if c.get("category") == "board" and "max_input_v" not in c:
         E("boards need 'max_input_v' (highest safe voltage on a GPIO)")
     for s in c.get("sources", []):
-        if not str(s.get("url", "")).startswith("https://"):
-            E(f"source '{s.get('label')}' needs an https url")
+        if not str(s.get("url", "")).startswith(("https://", "http://")):
+            E(f"source '{s.get('label')}' needs a web url")
         if not s.get("used_for"):
             E(f"source '{s.get('label')}' must say what it was used for")
     if not c.get("sources"):

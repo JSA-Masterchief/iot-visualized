@@ -1,0 +1,73 @@
+{
+ "id": "crystal-hc49",
+ "name": "Quartz crystal (16 MHz, HC-49/U)",
+ "category": "basic",
+ "summary": "A sliver of quartz that vibrates at an exact frequency. It is the heartbeat that keeps a microcontroller's timing accurate.",
+ "interfaces": [],
+ "camera": [
+  14,
+  26,
+  40
+ ],
+ "specs": [
+  [
+   "Package",
+   "HC-49/U, 11.5 x 5.0 x 13.46 mm"
+  ],
+  [
+   "Typical use",
+   "16 MHz for an ATmega328P"
+  ],
+  [
+   "Load capacitors",
+   "two small ones (often 18-22 pF, per the crystal's load spec)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "X1",
+   "name": "Lead 1",
+   "kind": "lead",
+   "text": "To XTAL1 of the microcontroller, with a 22 pF capacitor to ground.",
+   "tags": []
+  },
+  {
+   "id": "X2",
+   "name": "Lead 2",
+   "kind": "lead",
+   "text": "To XTAL2, with a 22 pF capacitor to ground. No polarity.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "can",
+   "name": "Metal can",
+   "text": "Sealed and grounded-able; it keeps dust and moisture off the quartz."
+  },
+  {
+   "id": "quartz",
+   "name": "Quartz blank",
+   "text": "Cut and polished to resonate at its marked frequency when the chip drives it."
+  }
+ ],
+ "gotchas": [
+  "Keep it and its capacitors right next to the chip; long traces stop it oscillating.",
+  "The capacitor value depends on the crystal's load capacitance, not on the frequency.",
+  "A ceramic resonator is cheaper but less accurate; the Uno uses one for the ATmega328P."
+ ],
+ "model_notes": "Body size follows the Abracon datasheet; lead spacing and the marking are approximate.",
+ "sources": [
+  {
+   "label": "Abracon AB HC-49/U crystal datasheet (PDF)",
+   "url": "https://abracon.com/Resonators/AB.pdf",
+   "used_for": "package dimensions, construction"
+  }
+ ],
+ "code": {
+  "title": "Check your clock against millis()",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/clock_check/clock_check.ino"
+ }
+}

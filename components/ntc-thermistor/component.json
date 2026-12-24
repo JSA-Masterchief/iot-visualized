@@ -1,0 +1,74 @@
+{
+ "id": "ntc-thermistor",
+ "name": "NTC thermistor (10 kOhm)",
+ "category": "sensor",
+ "summary": "A resistor whose value drops as it warms: 10 kOhm at 25 C. Cheap, small and accurate enough for most temperature jobs.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  10,
+  16,
+  34
+ ],
+ "specs": [
+  [
+   "Resistance at 25 C",
+   "10 kOhm"
+  ],
+  [
+   "B value (25/85)",
+   "3977 K"
+  ],
+  [
+   "Tolerance",
+   "2 %, 3 % or 5 % (by part)"
+  ],
+  [
+   "Example part",
+   "Vishay NTCLE100E3103"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "L1",
+   "name": "Lead 1",
+   "kind": "lead",
+   "text": "No polarity. Usually to 5 V.",
+   "tags": []
+  },
+  {
+   "id": "L2",
+   "name": "Lead 2",
+   "kind": "lead",
+   "text": "No polarity. To the analog pin, with a fixed 10 kOhm resistor from there to ground.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "bead",
+   "name": "Sensing bead",
+   "text": "A ceramic semiconductor that conducts better as it warms. The small bead reacts within seconds."
+  }
+ ],
+ "gotchas": [
+  "It is not linear: use the B-value (or Steinhart-Hart) formula, not a straight scale.",
+  "Current through it heats it (self-heating). Use 10 kOhm or more in the divider.",
+  "Know your B value; a wrong one gives errors of several degrees away from 25 C."
+ ],
+ "model_notes": "Bead size, the coloured ring and lead spacing are approximate.",
+ "sources": [
+  {
+   "label": "Vishay NTCLE100E3 datasheet (PDF)",
+   "url": "https://www.vishay.com/docs/29049/ntcle100.pdf",
+   "used_for": "R25, B value, tolerances"
+  }
+ ],
+ "code": {
+  "title": "Temperature with the B formula",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ntc/ntc.ino"
+ }
+}

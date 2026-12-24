@@ -1,0 +1,111 @@
+{
+ "id": "tip120",
+ "name": "TIP120 Darlington transistor",
+ "category": "basic",
+ "summary": "Two transistors in one package for very high gain: a small base current switches up to 5 A. Common in older motor and solenoid tutorials.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Collector current",
+   "5 A"
+  ],
+  [
+   "Collector-emitter voltage",
+   "60 V"
+  ],
+  [
+   "Gain (hFE)",
+   "1000 min at 3 A"
+  ],
+  [
+   "Power",
+   "65 W with heatsink"
+  ],
+  [
+   "Package",
+   "TO-220"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Control input through a resistor (1 kOhm from a 5 V pin).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "To the low side of the load. The tab is also the collector.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "To ground.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (collector)",
+   "text": "Electrically the collector. Insulate it if it touches a grounded heatsink."
+  },
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Two NPN transistors in a Darlington pair, with built-in resistors."
+  }
+ ],
+ "gotchas": [
+  "A Darlington drops about 1 to 2 V when on, so it heats up much more than a MOSFET at the same current.",
+  "A logic-level MOSFET (like the IRLZ44N) is usually the better modern choice.",
+  "Motors and solenoids need a flyback diode."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+ "sources": [
+  {
+   "label": "onsemi TIP120 datasheet (PDF)",
+   "url": "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf",
+   "used_for": "pin order (style 1), current, voltage, gain"
+  },
+  {
+   "label": "KiCad footprint TO-220-3_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+   "used_for": "lead spacing, body outline"
+  }
+ ],
+ "code": {
+  "title": "PWM a motor",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/pwm_tip120/pwm_tip120.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D9",
+   "via": "1 kOhm"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}
