@@ -1,0 +1,109 @@
+{
+ "id": "irf9540n",
+ "name": "IRF9540N P-channel power MOSFET",
+ "category": "basic",
+ "summary": "A -100 V, -23 A P-channel MOSFET for a high-side switch: the source sits on the supply rail and the gate is pulled low to turn it on.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Drain-source voltage",
+   "-100 V"
+  ],
+  [
+   "Drain current",
+   "-23 A (at -10 V gate)"
+  ],
+  [
+   "On resistance",
+   "0.117 Ohm max at VGS = -10 V, -11 A"
+  ],
+  [
+   "Package",
+   "TO-220"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Control input. It turns on when pulled several volts below the source. Put a pull-up to the source so it stays off while the pin floats.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "To the load. The metal tab is also the drain.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "To the supply rail: the high side.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (drain)",
+   "text": "Electrically the drain. Insulate it from a grounded heatsink."
+  },
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: G, D, S from left to right."
+  }
+ ],
+ "gotchas": [
+  "It turns on when the gate is pulled low relative to the source. For a +12 V supply that means the gate goes to GND, and the source must be on the supply side.",
+  "Its on-resistance is about 0.117 Ohm at -10 V, so it is a poor choice for a small supply. Use a logic-level MOSFET for low-voltage loads.",
+  "The Arduino GND must share a ground with the supply, or the gate drive will be wrong.",
+  "Inductive loads need a flyback diode across them."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and marking are approximate.",
+ "sources": [
+  {
+   "label": "Infineon IRF9540NPbF datasheet (PDF)",
+   "url": "https://www.infineon.com/dgdl/irf9540npbf.pdf?fileId=5546d462533600a4015355e3e6c61a11",
+   "used_for": "pin order G-D-S, -100 V, -23 A, 0.117 Ohm at VGS -10 V, P-channel"
+  },
+  {
+   "label": "KiCad footprint TO-220-3_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+   "used_for": "lead spacing, body outline"
+  }
+ ],
+ "code": {
+  "title": "Switch a high-side load",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/highside_irf9540n/highside_irf9540n.ino"
+ },
+ "wiring": [
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D7",
+   "via": "220 Ohm"
+  },
+  {
+   "pin": "S",
+   "to": "arduino-uno-r3:5V"
+  }
+ ]
+}

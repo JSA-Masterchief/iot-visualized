@@ -1,0 +1,252 @@
+{
+ "id": "74hc4053",
+ "name": "74HC4053 triple 2-channel analog switch",
+ "category": "ic",
+ "summary": "Three analog single-pole double-throw switches controlled by logic: each common pin connects to its 0 or its 1 pin. Works with audio and analog voltages, both directions.",
+ "interfaces": [
+  "Analog switch"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2 to 6 V"
+  ],
+  [
+   "Switches",
+   "3 x SPDT, analog, bidirectional"
+  ],
+  [
+   "On resistance",
+   "70 Ohm typical (VCC - VEE = 4.5 V)"
+  ],
+  [
+   "VCC - VEE",
+   "up to 10 V"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "B1",
+   "name": "B1",
+   "kind": "lead",
+   "text": "Channel B, position 1: connected to COM B when S1 is high.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "B0",
+   "name": "B0",
+   "kind": "lead",
+   "text": "Channel B, position 0: connected to COM B when S1 is low.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "C1",
+   "name": "C1",
+   "kind": "lead",
+   "text": "Channel C, position 1: connected to COM C when S2 is high.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "COMC",
+   "name": "COM C",
+   "kind": "lead",
+   "text": "Common pin of switch C.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "C0",
+   "name": "C0",
+   "kind": "lead",
+   "text": "Channel C, position 0: connected to COM C when S2 is low.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "E (low)",
+   "kind": "sig_in",
+   "text": "Enable, active low: high turns all three switches off.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "VEE",
+   "name": "VEE",
+   "kind": "lead",
+   "text": "Negative supply for the switches. Tie to GND for signals between 0 V and VCC, or to a negative rail (VCC - VEE up to 10 V) to pass signals below ground.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "S2",
+   "name": "S2",
+   "kind": "sig_in",
+   "text": "Select for switch C: low = C0, high = C1.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "S1",
+   "name": "S1",
+   "kind": "sig_in",
+   "text": "Select for switch B: low = B0, high = B1.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "S0",
+   "name": "S0",
+   "kind": "sig_in",
+   "text": "Select for switch A: low = A0, high = A1.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "lead",
+   "text": "Channel A, position 0: connected to COM A when S0 is low.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "lead",
+   "text": "Channel A, position 1: connected to COM A when S0 is high.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "COMA",
+   "name": "COM A",
+   "kind": "lead",
+   "text": "Common pin of switch A.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "COMB",
+   "name": "COM B",
+   "kind": "lead",
+   "text": "Common pin of switch B.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2 to 6 V. Put a 100 nF capacitor from here to GND, close to the chip.",
+   "tags": [
+    "pin 16",
+    "2-6 V"
+   ],
+   "accepts": [
+    2.0,
+    6.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Three CMOS transmission-gate switches with their own select lines and a shared enable."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Signals must stay between VEE and VCC. Anything outside is clamped by protection diodes and distorted.",
+  "With a single 5 V supply, tie VEE (pin 7) to GND; it is easy to leave it floating.",
+  "S0 controls switch A, S1 switch B and S2 switch C, even though their pins are far from those channels.",
+  "About 70 Ohm in series: fine for signals into high-impedance inputs, not for switching power."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-16_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet (N/PDIP package).",
+ "sources": [
+  {
+   "label": "TI CD74HC4053 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc4053.pdf",
+   "used_for": "pinout, select mapping, supply ranges, on-resistance"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Switch an analog input",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch4053/switch4053.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "S0",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VEE",
+   "to": "arduino-uno-r3:GND_2"
+  },
+  {
+   "pin": "COMA",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_3"
+  }
+ ]
+}

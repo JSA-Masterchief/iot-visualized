@@ -1,0 +1,156 @@
+{
+ "id": "adafruit-ultimate-gps",
+ "name": "Ultimate GPS breakout (Adafruit)",
+ "category": "module",
+ "summary": "A 66-channel GPS receiver with a patch antenna: it reports position, time and speed as NMEA text over a 9600 baud serial line.",
+ "interfaces": [
+  "Serial (UART)"
+ ],
+ "specs": [
+  [
+   "Chip",
+   "MTK3339 / PA1616S, 66 channel"
+  ],
+  [
+   "Update rate",
+   "1 to 10 Hz"
+  ],
+  [
+   "Supply",
+   "3.0 to 5.5 V"
+  ],
+  [
+   "Output",
+   "NMEA 0183 at 9600 baud by default, 3.3 V logic"
+  ],
+  [
+   "Current",
+   "25 mA acquiring, 20 mA tracking"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "PPS",
+   "name": "PPS",
+   "kind": "sig_out",
+   "text": "Pulse-per-second output on V3 modules: a short pulse once a second when the time is locked.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3.0 to 5.5 V. Use a clean supply: GPS receivers are sensitive to noise.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with the microcontroller.",
+   "tags": []
+  },
+  {
+   "id": "RX",
+   "name": "RX",
+   "kind": "sig_in",
+   "text": "Data into the GPS. It accepts 3.3 V or 5 V logic through an onboard level shifter.",
+   "tags": []
+  },
+  {
+   "id": "TX",
+   "name": "TX",
+   "kind": "sig_out",
+   "text": "Data out of the GPS: NMEA sentences at 9600 baud, 3.3 V logic.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "FIX",
+   "name": "FIX",
+   "kind": "sig_out",
+   "text": "Fix indicator: it is the same pin that drives the red LED, and it pulses while there is no fix.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "ctl",
+   "text": "Enable, pulled high on the board. Pull it to ground to turn the GPS module off.",
+   "tags": []
+  },
+  {
+   "id": "3_3V",
+   "name": "3.3V",
+   "kind": "power",
+   "text": "3.3 V from the GPS module's own regulator. The guide says it can be tied to VBAT.",
+   "tags": [],
+   "volts": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "gps",
+   "name": "PA1616S GPS module",
+   "text": "The PA1616S GPS chip: it listens to satellites and does the position maths on its own."
+  }
+ ],
+ "gotchas": [
+  "It needs a clear view of the sky to get a fix.",
+  "Its TX is 3.3 V logic. The RX input accepts 3.3 V or 5 V logic through the onboard level shifter.",
+  "The FIX pin pulses while there is no fix. Use it as a status light, not as a data line."
+ ],
+ "model_notes": "Outline, holes, header pads with silkscreen labels and component positions are exact, from https://github.com/adafruit/Adafruit-Ultimate-GPS (Adafruit Ultimate GPS.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product guide describes.",
+ "sources": [
+  {
+   "label": "Adafruit product 746: Ultimate GPS Breakout - 66 channel w/10 Hz updates [PA1616S]",
+   "url": "https://www.adafruit.com/product/746",
+   "used_for": "chip, update rate, supply range (3.0 to 5.5 V), NMEA output and 9600 baud default, current draw"
+  },
+  {
+   "label": "Adafruit Ultimate GPS guide pinouts",
+   "url": "https://learn.adafruit.com/adafruit-ultimate-gps/pinouts",
+   "used_for": "meaning of VIN, GND, RX, TX, FIX, EN, PPS and the 3.3 V pin"
+  },
+  {
+   "label": "Adafruit Ultimate GPS Eagle file (Adafruit Ultimate GPS.brd)",
+   "url": "https://github.com/adafruit/Adafruit-Ultimate-GPS",
+   "used_for": "board outline, holes, header pads and silkscreen labels"
+  }
+ ],
+ "code": {
+  "title": "Pass GPS sentences to the serial monitor",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/gps_passthrough/gps_passthrough.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "TX",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "RX",
+   "to": "arduino-uno-r3:D3"
+  }
+ ]
+}

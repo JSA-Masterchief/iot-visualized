@@ -1,0 +1,158 @@
+{
+ "id": "pmsa003i",
+ "name": "PMSA003I air quality sensor (Adafruit)",
+ "category": "sensor",
+ "summary": "A particle sensor that reports PM1.0, PM2.5 and PM10 once a second over I2C, so it works on boards without a serial port.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Measures",
+   "PM1.0, PM2.5 and PM10 (standard and environmental units)"
+  ],
+  [
+   "Update",
+   "once per second"
+  ],
+  [
+   "Particle sizes",
+   "0.3 to 10 micrometres in size bins"
+  ],
+  [
+   "Supply",
+   "3.3 V or 5 V (onboard 5 V boost circuit)"
+  ],
+  [
+   "Active current",
+   "up to 100 mA"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3 to 5 V. The onboard regulator makes the 3.3 V the sensor needs, so you can power it from either a 3.3 V or a 5 V board.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.5
+   ]
+  },
+  {
+   "id": "3Vo",
+   "name": "3Vo",
+   "kind": "power",
+   "text": "3.3 V output from the onboard regulator. You can draw a little current (up to about 100 mA) for other parts.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock. Level-shifted and pulled up on the board, so it works with 3.3 V and 5 V boards.",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Level-shifted and pulled up on the board.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "Module reset, active low: pull it low to reset the module.",
+   "tags": []
+  },
+  {
+   "id": "SET",
+   "name": "SET",
+   "kind": "sig_in",
+   "text": "Set pin: high while the sensor works; low puts it in sleep mode.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "PMSA003I particle sensor",
+   "text": "The laser particle sensor module inside the breakout, with its own microprocessor."
+  },
+  {
+   "id": "regulator",
+   "name": "3.3 V regulator",
+   "text": "Lets the board run from 5 V as well as 3.3 V."
+  },
+  {
+   "id": "qt",
+   "name": "STEMMA QT connector",
+   "text": "A 4-pin JST SH socket carrying power and I2C: plug-and-play cables, no soldering."
+  }
+ ],
+ "gotchas": [
+  "Inside it is a UART sensor; this board converts it to I2C, so no serial code is needed.",
+  "The product page gives an operating range of -10 to 60 C and 0 to 99 % humidity.",
+  "The SET pin: low puts the sensor to sleep, high lets it work."
+ ],
+ "model_notes": "Board outline, holes, header pads and labels, and component positions come from Adafruit's Eagle file Adafruit PMSA003I.brd in Adafruit-PMSA003I-PCB. The header labels were checked against Adafruit's learn guide. Component bodies are simplified boxes; the exact package of the chip is not modelled.",
+ "sources": [
+  {
+   "label": "Adafruit product 4632",
+   "url": "https://www.adafruit.com/product/4632",
+   "used_for": "specifications, I2C address and pin notes on the product page"
+  },
+  {
+   "label": "Adafruit learn guide: pmsa003i",
+   "url": "https://learn.adafruit.com/pmsa003i",
+   "used_for": "pin descriptions in the Adafruit guide"
+  },
+  {
+   "label": "Adafruit PCB files: Adafruit-PMSA003I-PCB",
+   "url": "https://github.com/adafruit/Adafruit-PMSA003I-PCB",
+   "used_for": "board outline, header positions and labels, component placement"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:A5"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:A4"
+  }
+ ]
+}

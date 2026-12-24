@@ -1,0 +1,273 @@
+{
+ "id": "74hc4511",
+ "name": "74HC4511 BCD to 7-segment decoder",
+ "category": "ic",
+ "summary": "Turns a 4-bit number (0-9) into the seven segment signals for a common-cathode LED display, with a latch to hold the digit.",
+ "interfaces": [
+  "Display driver"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2 to 6 V"
+  ],
+  [
+   "Display",
+   "common cathode, digits 0-9"
+  ],
+  [
+   "Segment drive",
+   "sources up to 10 mA at 6 V"
+  ],
+  [
+   "Inputs",
+   "BCD 0-9 (10-15 blank)"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "sig_in",
+   "text": "BCD input bit 1 (worth 2).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "sig_in",
+   "text": "BCD input bit 2 (worth 4).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "LT",
+   "name": "LT (low)",
+   "kind": "sig_in",
+   "text": "Lamp test, active low: low lights all seven segments. Tie to VCC.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "BL",
+   "name": "BL (low)",
+   "kind": "sig_in",
+   "text": "Blanking, active low: low turns all segments off. Tie to VCC, or PWM it to dim.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "LE",
+   "name": "LE",
+   "kind": "sig_in",
+   "text": "Latch enable: low = outputs follow the inputs, high = hold the last digit.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "D3",
+   "name": "D3",
+   "kind": "sig_in",
+   "text": "BCD input bit 3 (worth 8, most significant).",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "sig_in",
+   "text": "BCD input bit 0 (worth 1, least significant).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "e",
+   "name": "e",
+   "kind": "sig_out",
+   "text": "Segment e output (active high, sources current): through a resistor to segment e of a common-cathode display.",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "d",
+   "name": "d",
+   "kind": "sig_out",
+   "text": "Segment d output (active high, sources current): through a resistor to segment d of a common-cathode display.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "c",
+   "name": "c",
+   "kind": "sig_out",
+   "text": "Segment c output (active high, sources current): through a resistor to segment c of a common-cathode display.",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "b",
+   "name": "b",
+   "kind": "sig_out",
+   "text": "Segment b output (active high, sources current): through a resistor to segment b of a common-cathode display.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "a",
+   "name": "a",
+   "kind": "sig_out",
+   "text": "Segment a output (active high, sources current): through a resistor to segment a of a common-cathode display.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "g",
+   "name": "g",
+   "kind": "sig_out",
+   "text": "Segment g output (active high, sources current): through a resistor to segment g of a common-cathode display.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "f",
+   "name": "f",
+   "kind": "sig_out",
+   "text": "Segment f output (active high, sources current): through a resistor to segment f of a common-cathode display.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2 to 6 V. Put a 100 nF capacitor from here to GND, close to the chip.",
+   "tags": [
+    "pin 16",
+    "2-6 V"
+   ],
+   "accepts": [
+    2.0,
+    6.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A 4-bit latch, a BCD-to-7-segment decoder and seven source drivers."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "It is for COMMON-CATHODE displays only: the outputs source current. A common-anode display stays dark.",
+  "Each segment still needs its own resistor (for example 470 Ohm to 1 kOhm).",
+  "The input bits are out of order on the package: D0 is pin 7, D3 is pin 6, D1 and D2 are pins 1 and 2.",
+  "Codes 10-15 blank the display rather than showing A-F."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-16_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet (N/PDIP package).",
+ "sources": [
+  {
+   "label": "TI CD74HC4511 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc4511.pdf",
+   "used_for": "pinout, supply range, output current, latch/blank/lamp-test behaviour"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Count 0-9 on a display",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/count4511/count4511.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "D0",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "D1",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "D2",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "D3",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "LE",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "BL",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "LT",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

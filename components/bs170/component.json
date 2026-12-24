@@ -1,0 +1,106 @@
+{
+ "id": "bs170",
+ "name": "BS170 N-channel MOSFET",
+ "category": "basic",
+ "summary": "A small N-channel MOSFET switch for up to 500 mA: the gate takes almost no current, so a logic pin can drive it.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "N-channel, TO-92"
+  ],
+  [
+   "Drain-source voltage",
+   "60 V"
+  ],
+  [
+   "Drain current",
+   "500 mA"
+  ],
+  [
+   "On resistance",
+   "5 Ohm (datasheet test condition)"
+  ],
+  [
+   "Package",
+   "TO-92"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "Connects to the low side of the load.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Control input. It needs voltage, not current. Use a series resistor and a pull-down to GND so it stays off while the pin is floating.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "To GND in a low-side switch.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: D, G, S from left to right."
+  }
+ ],
+ "gotchas": [
+  "The pin order is D-G-S. The 2N7000, which also comes in TO-92, is S-G-D: the same package, a different order.",
+  "With about 5 Ohm on-resistance, 200 mA gives about 1 V across the device. Keep the load current modest.",
+  "The gate is static-sensitive. Touch ground before handling the part.",
+  "A relay or motor needs a flyback diode across it."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order follows the datasheet. Body marking is illustrative.",
+ "sources": [
+  {
+   "label": "onsemi BS170 datasheet (PDF)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf",
+   "used_for": "pin order (style 30: drain, gate, source), 60 V, 500 mA, RDS(on) 5 Ohm"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Switch a small load",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_bs170/switch_bs170.ino"
+ },
+ "wiring": [
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D7",
+   "via": "220 Ohm"
+  },
+  {
+   "pin": "S",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

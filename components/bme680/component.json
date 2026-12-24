@@ -1,0 +1,156 @@
+{
+ "id": "bme680",
+ "name": "BME680 sensor (Adafruit)",
+ "category": "sensor",
+ "summary": "Temperature, humidity, air pressure and a gas (VOC) sensor in one module, over I2C or SPI.",
+ "interfaces": [
+  "I2C",
+  "SPI"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Measures",
+   "temperature, humidity, pressure and VOC gas (as one resistance value)"
+  ],
+  [
+   "Accuracy",
+   "humidity +-3 %, pressure +-1 hPa, temperature +-1.0 C"
+  ],
+  [
+   "Altitude",
+   "about +-1 m as an altimeter"
+  ],
+  [
+   "Interfaces",
+   "I2C or SPI"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3 to 5 V. The onboard regulator makes the 3.3 V the sensor needs, so you can power it from either a 3.3 V or a 5 V board.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.5
+   ]
+  },
+  {
+   "id": "3Vo",
+   "name": "3Vo",
+   "kind": "power",
+   "text": "3.3 V output from the onboard regulator. You can draw a little current (up to about 100 mA) for other parts.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "sig_in",
+   "text": "SPI clock input to the sensor. On this board the I2C clock (SCL) uses this same pin.",
+   "tags": []
+  },
+  {
+   "id": "SDO",
+   "name": "SDO",
+   "kind": "sig_out",
+   "text": "SPI data out from the sensor. For I2C use, the data and clock are SDI and SCK, so this pin is not needed.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "SDI",
+   "name": "SDI",
+   "kind": "io",
+   "text": "SPI data in to the sensor. On this board the I2C data line (SDA) uses this same pin.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "SPI chip select: drop it low to start an SPI transaction. Several BME680s can share SCK, SDO and SDI, each with its own CS.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "BME680 sensor",
+   "text": "The Bosch BME680: pressure, humidity, temperature and gas sensing elements with a heated metal-oxide gas sensor."
+  },
+  {
+   "id": "regulator",
+   "name": "3.3 V regulator",
+   "text": "Lets the board run from 5 V as well as 3.3 V."
+  },
+  {
+   "id": "qt",
+   "name": "STEMMA QT connector",
+   "text": "A 4-pin JST SH socket carrying power and I2C: plug-and-play cables, no soldering."
+  }
+ ],
+ "gotchas": [
+  "The gas reading is one resistance value for all VOCs together; it cannot tell gases apart.",
+  "Run it for 48 hours when new to burn it in, and about 30 minutes before each use, as the product page advises.",
+  "SCK and SDI are also the I2C clock and data pins, so the SPI and I2C labels are easy to mix up."
+ ],
+ "model_notes": "Board outline, holes, header pads and labels, and component positions come from Adafruit's Eagle file Adafruit BME680.brd in Adafruit-BME680-PCB. The header labels were checked against Adafruit's learn guide. Component bodies are simplified boxes; the exact package of the chip is not modelled.",
+ "sources": [
+  {
+   "label": "Adafruit product 3660",
+   "url": "https://www.adafruit.com/product/3660",
+   "used_for": "specifications, I2C address and pin notes on the product page"
+  },
+  {
+   "label": "Adafruit learn guide: adafruit-bme680-humidity-temperature-barometic-pressure-voc-gas",
+   "url": "https://learn.adafruit.com/adafruit-bme680-humidity-temperature-barometic-pressure-voc-gas",
+   "used_for": "pin descriptions in the Adafruit guide"
+  },
+  {
+   "label": "Adafruit PCB files: Adafruit-BME680-PCB",
+   "url": "https://github.com/adafruit/Adafruit-BME680-PCB",
+   "used_for": "board outline, header positions and labels, component placement"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCK",
+   "to": "arduino-uno-r3:A5"
+  },
+  {
+   "pin": "SDI",
+   "to": "arduino-uno-r3:A4"
+  }
+ ]
+}
