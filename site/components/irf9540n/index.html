@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IRF9540N P-channel power MOSFET pinout in 3D · IoT Visualized</title><meta name="description" content="A -100 V, -23 A P-channel MOSFET for a high-side switch: the source sits on the supply rail and the gate is pulled low to turn it on."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../">Parts</a> / Basics / IRF9540N P-channel power MOSFET</div>
+<div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
+<div class="hud"><div class="eyebrow"><b>●</b> Basic</div><h1>IRF9540N P-channel power MOSFET</h1></div>
+<aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
+<div class="legend" id="legend"></div><div class="tools"><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
+
+<section class="intro"><div><p class="lead">A -100 V, -23 A P-channel MOSFET for a high-side switch: the source sits on the supply rail and the gate is pulled low to turn it on.</p>
+<div class="tg" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
+<dl class="facts"><dt>Drain-source voltage</dt><dd>-100 V</dd><dt>Drain current</dt><dd>-23 A (at -10 V gate)</dd><dt>On resistance</dt><dd>0.117 Ohm max at VGS = -10 V, -11 A</dd><dt>Package</dt><dd>TO-220</dd></dl></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>It turns on when the gate is pulled low relative to the source. For a +12 V supply that means the gate goes to GND, and the source must be on the supply side.</li><li>Its on-resistance is about 0.117 Ohm at -10 V, so it is a poor choice for a small supply. Use a logic-level MOSFET for low-voltage loads.</li><li>The Arduino GND must share a ground with the supply, or the gate drive will be wrong.</li><li>Inductive loads need a flyback diode across them.</li></ul></section>
+
+<section class="sec" id="pins"><div class="eyebrow"><b>●</b> 3 pins</div><h2>Every pin</h2>
+<div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody><tr data-pin="G"><td>Gate</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>Control input. It turns on when pulled several volts below the source. Put a pull-up to the source so it stays off while the pin floats.<div class=tg><span class="tag">pin 1</span></div></td></tr><tr data-pin="D"><td>Drain</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>To the load. The metal tab is also the drain.<div class=tg><span class="tag">pin 2</span><span class="tag">tab</span></div></td></tr><tr data-pin="S"><td>Source</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>To the supply rail: the high side.<div class=tg><span class="tag">pin 3</span></div></td></tr></tbody></table></div></section>
+<section class="sec"><div class="eyebrow"><b>●</b> Wiring</div><h2>Hook it up</h2>
+<div class="two"><div><div class="wires"><div class="wire"><span>Gate</span><span class="arrow">→</span><span><a href="../arduino-uno-r3/#pin=D7">Arduino UNO R3</a> · D7 <span class=via>via 220 Ohm</span></span><span class="badge ok">checked ✓</span></div><div class="wire"><span>Source</span><span class="arrow">→</span><span><a href="../arduino-uno-r3/#pin=5V">Arduino UNO R3</a> · 5V</span><span class="badge ok">checked ✓</span></div></div><p class="note">Each wire above is run through the same checker that guards the build: voltage, pin role, and pins that must be left alone.</p></div>
+<div><div class="compat"><div class="row"><span class="badge ok">works</span><div><b>Arduino Nano</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>Arduino Nano ESP32</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>Arduino Nano Every</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>Arduino UNO R3</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>Arduino UNO R4 Minima</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>ESP32-DevKitC V4</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>Feather ESP32-S2 (Adafruit)</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>Feather ESP32-S3 (Adafruit, 8 MB flash, no PSRAM)</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>Raspberry Pi Pico</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>Raspberry Pi Pico 2</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>Raspberry Pi Pico W</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>Raspberry Pi Zero 2 W</b><p>Direct connection is fine.</p></div></div></div></div></div></section>
+<section class="sec"><div class="eyebrow"><b>●</b> Code</div><h2>Switch a high-side load</h2>
+<div class="code"><header>highside_irf9540n.ino<span>arduino:avr:uno</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// Drive a PNP high-side switch from pin 7: LOW on the base turns the load on.</span>
+<span class="c">// Wiring: see this part&#x27;s wiring list. The load sits between the collector and GND.</span>
+
+<span class="kw">const</span> <span class="kw">int</span> CTRL = <span class="n">7</span>;
+
+<span class="kw">void</span> setup() {
+  pinMode(CTRL, <span class="kw">OUTPUT</span>);
+  digitalWrite(CTRL, <span class="kw">HIGH</span>);   <span class="c">// start off</span>
+}
+
+<span class="kw">void</span> loop() {
+  digitalWrite(CTRL, <span class="kw">LOW</span>);  delay(<span class="n">1000</span>);   <span class="c">// on</span>
+  digitalWrite(CTRL, <span class="kw">HIGH</span>); delay(<span class="n">1000</span>);   <span class="c">// off</span>
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
+<ul class="sources"><li><a href="https://www.infineon.com/dgdl/irf9540npbf.pdf?fileId=5546d462533600a4015355e3e6c61a11" rel="noopener">Infineon IRF9540NPbF datasheet (PDF)</a><span>used for: pin order G-D-S, -100 V, -23 A, 0.117 Ohm at VGS -10 V, P-channel</span></li><li><a href="https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod" rel="noopener">KiCad footprint TO-220-3_Vertical</a><span>used for: lead spacing, body outline</span></li></ul><p class="note">About the model: Outline and lead spacing follow KiCad&#x27;s TO-220 footprint; pin order follows the datasheet. Tab height and marking are approximate.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span><a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · models built by script in Blender</span></div></footer>
+<script type="application/json" id="data">{"id": "irf9540n", "name": "IRF9540N P-channel power MOSFET", "pins": [{"id": "G", "name": "Gate", "kind": "lead", "text": "Control input. It turns on when pulled several volts below the source. Put a pull-up to the source so it stays off while the pin floats.", "tags": ["pin 1"], "warn": true}, {"id": "D", "name": "Drain", "kind": "lead", "text": "To the load. The metal tab is also the drain.", "tags": ["pin 2", "tab"]}, {"id": "S", "name": "Source", "kind": "lead", "text": "To the supply rail: the high side.", "tags": ["pin 3"]}], "parts": [{"id": "tab", "name": "Tab (drain)", "text": "Electrically the drain. Insulate it from a grounded heatsink."}, {"id": "die", "name": "Die", "text": "Flat face toward you, legs down: G, D, S from left to right."}], "camera": [30, 26, 44]}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { mountViewer } from '../../assets/viewer.js';
+const data = JSON.parse(document.getElementById('data').textContent);
+const thumb = new URLSearchParams(location.search).has('thumb');
+if (thumb) document.body.classList.add('thumb');
+if (thumb && new URLSearchParams(location.search).has('clear')) document.body.classList.add('clear');
+const rows = new Map([...document.querySelectorAll('tr[data-pin]')].map(r => [r.dataset.pin, r]));
+const V = mountViewer({ el: document.getElementById('stage'), labelsEl: document.getElementById('labels'), infoEl: document.getElementById('info'),
+  legendEl: document.getElementById('legend'), data, modelUrl: 'model.glb', thumb,
+  onSelect(id) { rows.forEach((r, k) => r.classList.toggle('on', k === id)); } });
+V.ready.then(() => {
+  document.getElementById('loading').remove();
+  const m = location.hash.match(/pin=([\w]+)/); if (m) V.selectPin(m[1]);
+});
+rows.forEach((r, id) => r.onclick = () => { V.selectPin(id); document.querySelector('.stage-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+document.getElementById('reset').onclick = () => location.reload();
+const fx = document.getElementById('fx');
+if (fx) fx.onclick = () => { const on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', String(on)); V.effects.forEach(e => e.on = on); };
+document.querySelector('.copy').onclick = e => { navigator.clipboard.writeText(document.querySelector('.code pre').innerText); e.target.textContent = 'copied'; setTimeout(() => e.target.textContent = 'copy', 1400); };
+</script></body></html>

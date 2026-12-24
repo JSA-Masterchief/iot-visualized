@@ -1,0 +1,228 @@
+{
+ "id": "sparkfun-tb6612fng",
+ "name": "TB6612FNG dual motor driver (SparkFun)",
+ "category": "output",
+ "summary": "Drives up to two DC motors in either direction, with speed set by PWM, from a single small board.",
+ "interfaces": [
+  "PWM",
+  "digital direction"
+ ],
+ "logic_v": 5.0,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Motors",
+   "2 DC motors, one H-bridge each"
+  ],
+  [
+   "Current",
+   "1.2 A continuous, 3.2 A peak per channel (product page)"
+  ],
+  [
+   "Motor supply (VM)",
+   "2.2 to 13.5 V (guide)"
+  ],
+  [
+   "Logic supply (VCC)",
+   "2.7 to 5.5 V (guide)"
+  ],
+  [
+   "Board",
+   "20.3 x 20.3 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. All GND pins are connected together (guide).",
+   "tags": []
+  },
+  {
+   "id": "B01",
+   "name": "B01",
+   "kind": "lead",
+   "text": "Motor B output, pin 1. One motor wire goes here. Not a logic pin.",
+   "tags": []
+  },
+  {
+   "id": "B02",
+   "name": "B02",
+   "kind": "lead",
+   "text": "Motor B output, pin 2. The other motor wire goes here.",
+   "tags": []
+  },
+  {
+   "id": "A02",
+   "name": "A02",
+   "kind": "lead",
+   "text": "Motor A output, pin 2. The other motor wire goes here.",
+   "tags": []
+  },
+  {
+   "id": "A01",
+   "name": "A01",
+   "kind": "lead",
+   "text": "Motor A output, pin 1. One motor wire goes here. Not a logic pin.",
+   "tags": []
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. All GND pins are connected together (guide).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Logic supply, 2.7 to 5.5 V (guide). Keep it at the same level as your Uno's 5 V logic.",
+   "tags": [],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  },
+  {
+   "id": "VM",
+   "name": "VM",
+   "kind": "power",
+   "text": "Motor supply, 2.2 to 13.5 V (guide). This is the supply the motors draw from.",
+   "tags": [],
+   "accepts": [
+    2.2,
+    13.5
+   ]
+  },
+  {
+   "id": "PWMA",
+   "name": "PWMA",
+   "kind": "sig_in",
+   "text": "Speed input for motor A. Drive it with analogWrite(), a PWM signal.",
+   "tags": []
+  },
+  {
+   "id": "AI2",
+   "name": "AI2",
+   "kind": "sig_in",
+   "text": "Direction input 2 for motor A.",
+   "tags": []
+  },
+  {
+   "id": "AI1",
+   "name": "AI1",
+   "kind": "sig_in",
+   "text": "Direction input 1 for motor A.",
+   "tags": []
+  },
+  {
+   "id": "ST",
+   "name": "ST",
+   "kind": "sig_in",
+   "text": "Standby. High enables the H-bridges. It has a pulldown, so the driver stays off unless you pull it high (guide).",
+   "tags": []
+  },
+  {
+   "id": "BI1",
+   "name": "BI1",
+   "kind": "sig_in",
+   "text": "Direction input 1 for motor B.",
+   "tags": []
+  },
+  {
+   "id": "BI2",
+   "name": "BI2",
+   "kind": "sig_in",
+   "text": "Direction input 2 for motor B.",
+   "tags": []
+  },
+  {
+   "id": "PWMB",
+   "name": "PWMB",
+   "kind": "sig_in",
+   "text": "Speed input for motor B. Drive it with analogWrite(), a PWM signal.",
+   "tags": []
+  },
+  {
+   "id": "GND_3",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. All GND pins are connected together (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TB6612FNG",
+   "text": "The TB6612FNG motor driver IC: two H-bridges with PWM speed control, in a 24-pin SSOP package."
+  }
+ ],
+ "gotchas": [
+  "VM is the motor supply and VCC the logic supply. They are separate pins that share ground with your board.",
+  "Do not run real motors from the Uno's 5 V pin: they draw more current than the Uno should supply. Power VM from its own supply.",
+  "STBY must be pulled high or both H-bridges stay off. It has a pulldown, so an unconnected STBY means no output.",
+  "The sketch follows the product page's description of the two direction inputs. Check the datasheet truth table before wiring a motor."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Motor_Driver-TB6612FNG_v11c.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 14451: TB6612FNG dual motor driver (SparkFun)",
+   "url": "https://www.sparkfun.com/products/14451",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/tb6612fng-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Motor_Driver-TB6612FNG_v11c.brd)",
+   "url": "https://cdn.sparkfun.com/assets/4/0/c/e/4/SparkFun_Motor_Driver-TB6612FNG_v11c.zip",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  }
+ ],
+ "code": {
+  "title": "Spin one motor both ways",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/spin_motor_a/spin_motor_a.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VM",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "AI1",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "AI2",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "PWMA",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "ST",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  }
+ ]
+}

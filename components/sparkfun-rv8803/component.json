@@ -1,0 +1,157 @@
+{
+ "id": "sparkfun-rv8803",
+ "name": "RV-8803 real-time clock (SparkFun Qwiic)",
+ "category": "sensor",
+ "summary": "A real-time clock on I2C with a temperature-compensated crystal, for keeping time through power cycles with a backup cell.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Timekeeping",
+   "temperature-compensated crystal (product page)"
+  ],
+  [
+   "Supply",
+   "1.5 to 3.3 V (guide)"
+  ],
+  [
+   "Interface",
+   "I2C, Qwiic"
+  ],
+  [
+   "Board",
+   "25.4 x 25.4 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "3V3",
+   "kind": "power",
+   "text": "Power in, 1.5 to 3.3 V (guide). Never 5 V.",
+   "tags": [],
+   "accepts": [
+    1.5,
+    3.3
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (SDA).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (SCL).",
+   "tags": []
+  },
+  {
+   "id": "EVI",
+   "name": "EVI",
+   "kind": "sig_in",
+   "text": "Event input for the clock's event detector. Unused by the sketch here.",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt output from the clock, for alarms and timers. Optional.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "CLKOUT",
+   "name": "CLKOUT",
+   "kind": "sig_out",
+   "text": "Clock output: a square wave from the clock's crystal, when enabled.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "CLKOE",
+   "name": "CLKOE",
+   "kind": "sig_in",
+   "text": "Clock output enable: controls whether CLKOUT is driven.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "RV-8803",
+   "text": "The RV-8803 real-time clock IC, with a temperature-compensated crystal that keeps time accurately across temperature."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "Run it at 3.3 V or below. The guide gives 1.5 to 3.3 V as the supply range.",
+  "The event, interrupt and clock-output pins are optional. Leave them unconnected unless you use them.",
+  "The sketch only scans the bus. Reading and setting the time needs the chip's registers or a library."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic_RTC_RV8803_Eagle_Files.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 16281: RV-8803 real-time clock (SparkFun Qwiic)",
+   "url": "https://www.sparkfun.com/products/16281",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/real-time-clock-module---rv-8803-qwiic-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (Qwiic_RTC_RV8803_Eagle_Files.brd)",
+   "url": "https://cdn.sparkfun.com/assets/e/2/4/1/8/Qwiic_RTC_RV8803_Eagle_Files.zip",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

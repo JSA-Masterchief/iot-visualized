@@ -1,0 +1,122 @@
+{
+ "id": "sparkfun-si7021",
+ "name": "Si7021 humidity and temperature sensor (SparkFun)",
+ "category": "sensor",
+ "summary": "A humidity and temperature sensor on I2C, for weather stations, data logging and humidor control.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Measures",
+   "relative humidity and temperature"
+  ],
+  [
+   "Supply",
+   "3.3 V (guide)"
+  ],
+  [
+   "Pull-ups",
+   "4.7 kOhm on SDA and SCL, can be disabled"
+  ],
+  [
+   "Board",
+   "15.2 x 15.2 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground (the guide's '-' pin).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power in. The guide says to run this board from its 3.3 V pin.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "DA",
+   "kind": "io",
+   "text": "I2C data (SDA). The board has 4.7 kOhm pull-ups on SDA and SCL, so no extra resistors are needed for one board.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "CL",
+   "kind": "sig_in",
+   "text": "I2C clock (SCL). Pulled up on the board by 4.7 kOhm.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "Si7021",
+   "text": "The Si7021 humidity and temperature sensor, with a PTFE filter over its inlet that blocks contaminants and liquid water but passes water vapour (guide)."
+  }
+ ],
+ "gotchas": [
+  "Keep the white PTFE filter on the sensor. The guide warns that removing it can shorten the sensor's life or cause failure in humid areas.",
+  "Run it from 3.3 V. The guide says the board runs at 3.3 V and the I2C signals are fine with a 3.3 V pull-up.",
+  "With several I2C devices on one bus, disable the pull-ups on all but one board (the guide shows how)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Si7021_Breakout.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 13763: Si7021 humidity and temperature sensor (SparkFun)",
+   "url": "https://www.sparkfun.com/products/13763",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/si7021-humidity-and-temperature-sensor-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Si7021_Breakout.brd)",
+   "url": "https://cdn.sparkfun.com/datasheets/Sensors/Weather/Si7021.zip",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

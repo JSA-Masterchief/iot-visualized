@@ -1,0 +1,159 @@
+{
+ "id": "sparkfun-mcp9600",
+ "name": "MCP9600 thermocouple amplifier (SparkFun Qwiic)",
+ "category": "sensor",
+ "summary": "Reads a K-type thermocouple over I2C. It measures the hot junction and compensates with its own cold-junction sensor.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  28,
+  56,
+  53
+ ],
+ "specs": [
+  [
+   "Thermocouple",
+   "K-type (guide)"
+  ],
+  [
+   "I2C address",
+   "0x60 default (guide)"
+  ],
+  [
+   "Alerts",
+   "4 outputs, ALT1 to ALT4"
+  ],
+  [
+   "Board",
+   "25.4 x 39.4 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "3V3",
+   "kind": "power",
+   "text": "Power in, 3.3 V on the Qwiic bus (the guide allows Qwiic or header power).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (SDA).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (SCL).",
+   "tags": []
+  },
+  {
+   "id": "ALT1",
+   "name": "ALT1",
+   "kind": "sig_out",
+   "text": "Alert output 1. Goes active when the reading crosses a limit you set in the chip.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "ALT2",
+   "name": "ALT2",
+   "kind": "sig_out",
+   "text": "Alert output 2, set up the same way as ALT1.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "ALT3",
+   "name": "ALT3",
+   "kind": "sig_out",
+   "text": "Alert output 3, set up the same way as ALT1.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "ALT4",
+   "name": "ALT4",
+   "kind": "sig_out",
+   "text": "Alert output 4, set up the same way as ALT1.",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "MCP9600",
+   "text": "The MCP9600 thermocouple amplifier, with a hot-junction reading and an on-chip cold-junction sensor (product page)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "The address comes from the ADDR resistor. 0x60 is the default; other addresses need a resistor from the guide's table.",
+  "The alert outputs are optional. Set their limits over I2C in the chip's registers.",
+  "The board's own temperature (cold junction) is measured on the board, so heat near it skews the reading."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Qwiic_Thermocouple_Amplifier_PCC_EagleFiles.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 16294: MCP9600 thermocouple amplifier (SparkFun Qwiic)",
+   "url": "https://www.sparkfun.com/products/16294",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/sparkfun-qwiic-thermocouple-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Qwiic_Thermocouple_Amplifier_PCC_EagleFiles.brd)",
+   "url": "https://cdn.sparkfun.com/assets/b/1/2/4/f/SparkFun_Qwiic_Thermocouple_Amplifier_PCC_EagleFiles.zip",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}
