@@ -1,0 +1,39 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Checker tests (bad wiring must be caught)
+        run: python -m unittest discover tests -v
+
+      - name: Data, models and wiring
+        run: python tools/check.py
+
+      - name: Install arduino-cli and cores
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=$HOME/bin sh
+          echo "$HOME/bin" >> $GITHUB_PATH
+          $HOME/bin/arduino-cli config init
+          $HOME/bin/arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          $HOME/bin/arduino-cli core update-index
+          $HOME/bin/arduino-cli core install arduino:avr esp32:esp32
+
+      - name: Every sketch compiles
+        run: python tools/check.py --compile
+
+      - name: Every source link answers
+        run: python tools/check.py --online
+        continue-on-error: true   # a publisher's server being down should not block a fix
+
+      - name: Site builds
+        run: python tools/build_site.py

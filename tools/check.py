@@ -1,0 +1,226 @@
+"""The "can't lie" checker. Exits non-zero if anything is wrong.
+
+    python tools/check.py            # data, models, wiring
+    python tools/check.py --online   # also make sure every source link answers
+    python tools/check.py --compile  # also compile every sketch with arduino-cli
+
+What it enforces:
+  * every component.json has the required fields, valid pin kinds and at least one source
+  * every pin and part in the data has an anchor in model.glb, and the model has no extras
+  * every wiring example is electrically sane (see check_wire)
+  * every sketch exists (and, with --compile, compiles for its board)
+"""
+import json, os, re, shutil, struct, subprocess, sys, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+COMP = ROOT / "components"
+SITE = ROOT / "site" / "components"
+
+CATEGORIES = {"board", "sensor", "output", "display", "wireless", "power", "basic"}
+KINDS = {
+    # boards
+    "power", "gnd", "gpio", "input", "strap", "flash", "uart", "ctl", "analog", "nc",
+    # modules
+    "sig_in", "sig_out", "io",
+}
+REQUIRED = ["id", "name", "category", "summary", "pins", "parts", "specs", "gotchas", "sources", "code", "model_notes"]
+ID = re.compile(r"^[A-Za-z0-9_]+$")
+
+
+def glb_names(path):
+    """Node names straight from a .glb's JSON chunk (no three.js renaming)."""
+    data = path.read_bytes()
+    magic, _, _ = struct.unpack_from("<4sII", data, 0)
+    assert magic == b"glTF", "not a glb"
+    n, kind = struct.unpack_from("<I4s", data, 12)
+    assert kind == b"JSON"
+    gltf = json.loads(data[20:20 + n])
+    return {nd.get("name", "") for nd in gltf.get("nodes", [])}
+
+
+def load_all():
+    comps = {}
+    for d in sorted(COMP.iterdir()):
+        f = d / "component.json"
+        if f.exists():
+            comps[d.name] = json.loads(f.read_text(encoding="utf-8"))
+    return comps
+
+
+def check_component(cid, c, errs):
+    E = lambda m: errs.append(f"{cid}: {m}")
+    for k in REQUIRED:
+        if k not in c:
+            E(f"missing field '{k}'")
+    if c.get("id") != cid:
+        E(f"id '{c.get('id')}' does not match folder name")
+    if c.get("category") not in CATEGORIES:
+        E(f"category '{c.get('category')}' not one of {sorted(CATEGORIES)}")
+    seen = set()
+    for p in c.get("pins", []):
+        pid = p.get("id", "")
+        if not ID.match(pid):
+            E(f"pin id '{pid}' must be letters, digits or _")
+        if pid in seen:
+            E(f"duplicate pin id '{pid}'")
+        seen.add(pid)
+        if p.get("kind") not in KINDS:
+            E(f"pin {pid}: kind '{p.get('kind')}' not one of {sorted(KINDS)}")
+        if not p.get("text"):
+            E(f"pin {pid}: no explanation text")
+        if p.get("kind") == "power" and "volts" not in p and "accepts" not in p:
+            E(f"pin {pid}: power pins need 'volts' (supplies) or 'accepts' (consumes)")
+    if c.get("category") == "board" and "max_input_v" not in c:
+        E("boards need 'max_input_v' (highest safe voltage on a GPIO)")
+    for s in c.get("sources", []):
+        if not str(s.get("url", "")).startswith("https://"):
+            E(f"source '{s.get('label')}' needs an https url")
+        if not s.get("used_for"):
+            E(f"source '{s.get('label')}' must say what it was used for")
+    if not c.get("sources"):
+        E("no sources: every fact needs one")
+
+    glb = SITE / cid / "model.glb"
+    if not glb.exists():
+        E("no model.glb (run tools/build_models.py)")
+    else:
+        names = glb_names(glb)
+        pa = {n[3:] for n in names if n.startswith("P__")}
+        ca = {n[3:] for n in names if n.startswith("C__")}
+        pins = {p["id"] for p in c.get("pins", [])}
+        parts = {p["id"] for p in c.get("parts", [])}
+        for x in sorted(pins - pa):
+            E(f"pin '{x}' has no anchor P__{x} in the model")
+        for x in sorted(pa - pins):
+            E(f"model has anchor P__{x} but no such pin in component.json")
+        for x in sorted(parts - ca):
+            E(f"part '{x}' has no anchor C__{x} in the model")
+        for x in sorted(ca - parts):
+            E(f"model has anchor C__{x} but no such part in component.json")
+
+    code = c.get("code", {})
+    if not (COMP / cid / code.get("file", "-")).exists():
+        E(f"sketch {code.get('file')} not found")
+    if not code.get("fqbn"):
+        E("code needs an 'fqbn' (board to compile for)")
+
+
+def check_wire(src, spin, board, bpin):
+    """Return a list of problems with wiring module pin `spin` to board pin `bpin`."""
+    out = []
+    sk, bk = spin["kind"], bpin["kind"]
+    bname = f"{board['name']} {bpin['name']}"
+    if sk == "power":
+        lo, hi = spin["accepts"]
+        if bk != "power":
+            out.append(f"{spin['name']} is a power input but {bname} is not a power pin")
+        elif not (lo <= bpin["volts"] <= hi):
+            out.append(f"{spin['name']} accepts {lo}-{hi} V but {bname} supplies {bpin['volts']} V")
+    elif sk == "gnd":
+        if bk != "gnd":
+            out.append(f"{spin['name']} is ground but {bname} is not")
+    elif sk == "nc":
+        out.append(f"{spin['name']} is not connected on this part; do not wire it")
+    else:
+        if bk in ("power", "gnd", "nc", "flash", "ctl"):
+            out.append(f"{spin['name']} is a signal but {bname} is a {bk} pin")
+        if sk in ("sig_in", "io") and bk == "input":
+            out.append(f"{spin['name']} must be driven, but {bname} is input-only")
+        drives = spin.get("drives_v", 0)
+        if sk in ("sig_out", "io") and drives > board["max_input_v"]:
+            out.append(f"{spin['name']} outputs {drives} V, above {board['name']}'s {board['max_input_v']} V input limit")
+        need = spin.get("min_high_v", 0)
+        if sk in ("sig_in", "io") and need > board.get("logic_v", 0):
+            out.append(f"{spin['name']} needs at least {need} V for a high, {board['name']} only gives {board['logic_v']} V")
+        if bk == "uart":
+            out.append(f"{bname} is the USB serial line; wiring a module there breaks uploads")
+    return out
+
+
+def check_wiring(cid, c, comps, errs):
+    pins = {p["id"]: p for p in c.get("pins", [])}
+    for w in c.get("wiring", []):
+        bid, _, bp = w["to"].partition(":")
+        if w["pin"] not in pins:
+            errs.append(f"{cid}: wiring uses unknown pin '{w['pin']}'"); continue
+        if bid not in comps:
+            errs.append(f"{cid}: wiring targets unknown component '{bid}'"); continue
+        bpins = {p["id"]: p for p in comps[bid]["pins"]}
+        if bp not in bpins:
+            errs.append(f"{cid}: wiring targets unknown pin '{bid}:{bp}'"); continue
+        for m in check_wire(c, pins[w["pin"]], comps[bid], bpins[bp]):
+            errs.append(f"{cid}: wiring {w['pin']} -> {w['to']}: {m}")
+
+
+def check_links(comps, errs):
+    for cid, c in comps.items():
+        for s in c.get("sources", []):
+            req = urllib.request.Request(s["url"], headers={"User-Agent": "Mozilla/5.0 (iot-visualized link check)"})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    ok = r.status == 200
+            except Exception as e:
+                ok, r = False, e
+            print(f"  {'ok ' if ok else 'BAD'} {s['url']}")
+            if not ok:
+                errs.append(f"{cid}: source link failed: {s['url']} ({r})")
+
+
+def find_cli():
+    for c in (os.environ.get("ARDUINO_CLI"), shutil.which("arduino-cli"),
+              r"C:\Program Files\Arduino IDE\resources\app\lib\backend\resources\arduino-cli.exe"):
+        if c and Path(c).exists():
+            return c
+    return None
+
+
+def compile_all(comps, errs):
+    cli = find_cli()
+    if not cli:
+        errs.append("--compile: arduino-cli not found (set ARDUINO_CLI)"); return
+    # Libraries go to a project-local folder (git-ignored), so the check never depends on,
+    # or writes into, whatever is in the user's own Arduino sketchbook.
+    env = dict(os.environ)
+    env.setdefault("ARDUINO_DIRECTORIES_USER", str(ROOT / ".cache" / "arduino"))
+    run = lambda *a: subprocess.run([cli, *a], capture_output=True, text=True, env=env,
+                                    encoding="utf-8", errors="replace")
+    libs = sorted({l for c in comps.values() for l in c["code"].get("libraries", [])})
+    if libs:
+        r = run("lib", "install", *libs)
+        if r.returncode != 0:
+            errs.append(f"could not install libraries {libs}:\n{r.stderr[-800:]}")
+    for cid, c in comps.items():
+        sk = (COMP / cid / c["code"]["file"]).parent
+        r = run("compile", "--fqbn", c["code"]["fqbn"], str(sk))
+        size = re.search(r"Sketch uses (\d+) bytes", r.stdout)
+        print(f"  {'ok ' if r.returncode == 0 else 'BAD'} {cid:<18} {c['code']['fqbn']:<20} {size.group(1) + ' bytes' if size else ''}")
+        if r.returncode != 0:
+            errs.append(f"{cid}: sketch does not compile:\n{r.stderr[-1500:]}")
+
+
+def main():
+    comps = load_all()
+    errs = []
+    for cid, c in comps.items():
+        check_component(cid, c, errs)
+    for cid, c in comps.items():
+        check_wiring(cid, c, comps, errs)
+    if "--online" in sys.argv:
+        print("checking source links")
+        check_links(comps, errs)
+    if "--compile" in sys.argv:
+        print("compiling sketches")
+        compile_all(comps, errs)
+    n_pins = sum(len(c["pins"]) for c in comps.values())
+    n_wires = sum(len(c.get("wiring", [])) for c in comps.values())
+    if errs:
+        print(f"\n{len(errs)} problem(s):")
+        for e in errs:
+            print("  x", e)
+        sys.exit(1)
+    print(f"ok: {len(comps)} components, {n_pins} pins, {n_wires} wires checked")
+
+
+if __name__ == "__main__":
+    main()

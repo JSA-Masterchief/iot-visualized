@@ -1,0 +1,140 @@
+{
+ "id": "dht22",
+ "name": "DHT22 / AM2302",
+ "category": "sensor",
+ "summary": "A temperature and humidity sensor that talks over a single data wire. Slow (one reading every 2 seconds) but accurate enough for weather stations and rooms.",
+ "logic_v": 3.3,
+ "interfaces": [
+  "Single-wire (Aosong protocol)"
+ ],
+ "camera": [
+  30,
+  55,
+  60
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3.3 to 6 V"
+  ],
+  [
+   "Current",
+   "1 to 1.5 mA measuring, 40 to 50 uA idle"
+  ],
+  [
+   "Humidity",
+   "0 to 100 % RH, +-2 % (max +-5 %)"
+  ],
+  [
+   "Temperature",
+   "-40 to 80 C, under +-0.5 C"
+  ],
+  [
+   "Resolution",
+   "0.1 % RH, 0.1 C"
+  ],
+  [
+   "Reading interval",
+   "at least 2 s"
+  ],
+  [
+   "Body",
+   "15.1 x 25 x 7.7 mm, pins at 2.54 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "accepts": [
+    3.3,
+    6.0
+   ],
+   "text": "Power, 3.3 to 6 V. Wait at least 1 second after power-up before asking for a reading. A 100 nF capacitor across VDD and GND helps with noise.",
+   "tags": [
+    "3.3-6 V"
+   ]
+  },
+  {
+   "id": "DATA",
+   "name": "DATA",
+   "kind": "io",
+   "drives_v": 0,
+   "text": "The single data wire. The board pulls it low to ask for a reading, then the sensor answers with 40 bits. It needs a pull-up resistor to VDD (10 kOhm is typical); breakout boards usually include one. The sensor only pulls the line low, so it is safe at 3.3 V or 5 V logic.",
+   "tags": [
+    "open drain",
+    "needs pull-up"
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected. Leave it free.",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "Sensing element",
+   "text": "Behind the grille: a polymer capacitor whose value changes with humidity, plus a thermistor for temperature. A small chip inside converts both and sends the result."
+  },
+  {
+   "id": "mount",
+   "name": "Mounting hole",
+   "text": "For a screw. Mount the sensor with the grille facing air that moves, away from heat from your board."
+  }
+ ],
+ "gotchas": [
+  "Asking more often than every 2 seconds returns the previous, stale value or an error.",
+  "No pull-up on DATA (on a bare sensor) means every read fails. Breakout boards usually have one.",
+  "Long wires need a stronger pull-up (lower resistance) and a slower read rate.",
+  "Mounted right next to the board's regulator or Wi-Fi chip, it measures their heat, not the room.",
+  "The DHT11 looks similar but is less accurate. Make sure your code uses the DHT22 type."
+ ],
+ "model_notes": "Body size and pin pitch follow the Adafruit guide; pin order follows the Aosong datasheet. The grille pattern, hole and pin length are approximate.",
+ "sources": [
+  {
+   "label": "Aosong DHT22 datasheet (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/f/7/d/9/c/DHT22.pdf",
+   "used_for": "supply range, accuracy, ranges, 2 s period, pin order, 1 s start-up, 100 nF capacitor"
+  },
+  {
+   "label": "Adafruit: DHT11, DHT22 and AM2302 sensors",
+   "url": "https://learn.adafruit.com/dht",
+   "used_for": "body size, pin pitch, 10 kOhm pull-up"
+  }
+ ],
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "DATA",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ],
+ "code": {
+  "title": "Temperature and humidity on an Uno",
+  "file": "code/read_dht22/read_dht22.ino",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "DHT sensor library",
+   "Adafruit Unified Sensor"
+  ]
+ }
+}
