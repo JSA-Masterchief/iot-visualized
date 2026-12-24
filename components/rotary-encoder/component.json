@@ -1,0 +1,132 @@
+{
+ "id": "rotary-encoder",
+ "name": "Rotary encoder (Bourns PEC11R)",
+ "category": "sensor",
+ "summary": "A knob that turns forever in clicks. Two offset switches inside tell you which way it turned, and pressing it is a button.",
+ "interfaces": [
+  "Quadrature"
+ ],
+ "camera": [
+  30,
+  34,
+  44
+ ],
+ "specs": [
+  [
+   "Pulses",
+   "12, 18 or 24 per turn (by model)"
+  ],
+  [
+   "Contact rating",
+   "10 mA at 5 V DC"
+  ],
+  [
+   "Push switch",
+   "optional"
+  ],
+  [
+   "Example part",
+   "Bourns PEC11R"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "lead",
+   "text": "Quadrature output A: a switch to C that opens and closes as you turn. Use INPUT_PULLUP.",
+   "tags": [
+    "encoder"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "C (common)",
+   "kind": "lead",
+   "text": "Common for A and B: to ground.",
+   "tags": [
+    "encoder"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "lead",
+   "text": "Quadrature output B, a quarter-step behind or ahead of A depending on direction.",
+   "tags": [
+    "encoder"
+   ]
+  },
+  {
+   "id": "SW1",
+   "name": "Switch",
+   "kind": "lead",
+   "text": "Push switch, one side. Pressing the shaft connects SW1 and SW2.",
+   "tags": [
+    "push"
+   ]
+  },
+  {
+   "id": "SW2",
+   "name": "Switch",
+   "kind": "lead",
+   "text": "Push switch, other side.",
+   "tags": [
+    "push"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "shaft",
+   "name": "Shaft",
+   "text": "Turns endlessly, with detents you can feel (12, 18 or 24 per turn by model)."
+  },
+  {
+   "id": "contacts",
+   "name": "Contacts",
+   "text": "Two wipers on a slotted disc make A and B: the order they change in gives the direction."
+  }
+ ],
+ "gotchas": [
+  "The contacts bounce. Read on interrupts with a short debounce, or add 10 nF capacitors to ground on A and B.",
+  "Some encoders give one full pulse per detent, others half; check yours.",
+  "It is a mechanical switch, not a potentiometer: it has no absolute position."
+ ],
+ "model_notes": "Body, shaft and pin positions are approximate.",
+ "sources": [
+  {
+   "label": "Bourns PEC11R datasheet (PDF)",
+   "url": "https://www.bourns.com/docs/product-datasheets/pec11r.pdf",
+   "used_for": "pulses and detents, contact rating, push switch"
+  }
+ ],
+ "code": {
+  "title": "Count clicks",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/encoder/encoder.ino"
+ },
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SW1",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "SW2",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

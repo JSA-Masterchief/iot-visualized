@@ -92,6 +92,15 @@ class TieRule(unittest.TestCase):
         self.assertEqual(check.check_wire(m, rw, b, gnd, {"tie": True}), [])
 
 
+class LogicLevels(unittest.TestCase):
+    def test_ws2812b_from_a_3v3_board_is_caught(self):
+        errs = wire("ws2812b", "DIN", "esp32-devkitc", "J3_13")
+        self.assertTrue(any("needs" in e and "high" in e for e in errs), errs)
+
+    def test_ws2812b_from_the_uno_passes(self):
+        self.assertEqual(wire("ws2812b", "DIN", "arduino-uno-r3", "D6"), [])
+
+
 class Anchors(unittest.TestCase):
     def test_every_component_passes(self):
         errs = []

@@ -1,0 +1,83 @@
+{
+ "id": "passive-buzzer",
+ "name": "Passive buzzer (CEM-1203(42))",
+ "category": "output",
+ "summary": "A magnetic buzzer with no oscillator inside: you choose the pitch by sending it a square wave, so it can play tunes.",
+ "interfaces": [],
+ "camera": [
+  26,
+  24,
+  38
+ ],
+ "specs": [
+  [
+   "Rated voltage",
+   "3.5 V peak (3 to 5 V)"
+  ],
+  [
+   "Current",
+   "35 mA at rated voltage"
+  ],
+  [
+   "Resonant frequency",
+   "2,048 Hz (loudest there)"
+  ],
+  [
+   "Coil resistance",
+   "42 Ohm typical"
+  ],
+  [
+   "Size",
+   "12.0 x 8.5 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "PLUS",
+   "name": "+",
+   "kind": "sig_in",
+   "text": "Drive it with a square wave (tone()). Marked + on top.",
+   "tags": [
+    "drive"
+   ]
+  },
+  {
+   "id": "MINUS",
+   "name": "-",
+   "kind": "gnd",
+   "text": "To ground (or the transistor driving it).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "hole",
+   "name": "Sound hole",
+   "text": "Sound comes out here."
+  },
+  {
+   "id": "coil",
+   "name": "Coil and diaphragm",
+   "text": "A coil pulls a metal diaphragm on every pulse. No electronics inside, so a steady DC level only clicks once."
+  }
+ ],
+ "gotchas": [
+  "35 mA is above an Arduino pin's comfortable 20 mA. Use a transistor for full volume, or a series resistor for quieter sound.",
+  "It is loudest near 2 kHz; very low notes are faint.",
+  "A coil kicks back when switched off. Add a diode across it when driving it with a transistor."
+ ],
+ "model_notes": "Diameter and height follow the datasheet; pin spacing is approximate.",
+ "sources": [
+  {
+   "label": "Same Sky (CUI) CEM-1203(42) datasheet (PDF)",
+   "url": "https://www.sameskydevices.com/product/resource/cem-1203-42-.pdf",
+   "used_for": "voltage, current, frequency, coil resistance, dimensions"
+  }
+ ],
+ "code": {
+  "title": "Play a scale",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scale/scale.ino"
+ }
+}
