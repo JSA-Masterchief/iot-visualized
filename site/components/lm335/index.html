@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LM335 temperature sensor pinout in 3D · IoT Visualized</title><meta name="description" content="A two-terminal sensor: it passes a current like a zener diode, and its voltage rises 10 mV for every kelvin."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../">Parts</a> / Sensors / LM335 temperature sensor</div>
+<div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
+<div class="hud"><div class="eyebrow"><b>●</b> Sensor</div><h1>LM335 temperature sensor</h1></div>
+<aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
+<div class="legend" id="legend"></div><div class="tools"><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
+
+<section class="intro"><div><p class="lead">A two-terminal sensor: it passes a current like a zener diode, and its voltage rises 10 mV for every kelvin.</p>
+<div class="tg" style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Analog</span></div></div>
+<dl class="facts"><dt>Scale</dt><dd>10 mV per kelvin</dd><dt>Operating current</dt><dd>400 uA to 5 mA</dd><dt>Dynamic impedance</dt><dd>under 1 Ohm</dd><dt>Range</dt><dd>-40 C to 100 C (LM335)</dd></dl></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>It needs a bias resistor from the supply to the + pin: with 5 V and 2.2 kOhm the current is about 0.9 mA, inside the 400 uA to 5 mA range.</li><li>The reading is in kelvin: 0 C is 273.15 on the scale, so subtract 273.15 after converting.</li><li>The datasheet&#x27;s bottom-view pin order is ADJ, +, - from left to right. Check the flat face before soldering: a backwards part reads negative.</li></ul></section>
+
+<section class="sec" id="pins"><div class="eyebrow"><b>●</b> 3 pins</div><h2>Every pin</h2>
+<div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody><tr data-pin="ADJ"><td>ADJ</td><td><span class="k"><i style="background:#9fc6e0"></i>Analog</span></td><td>Calibration adjust. Leave it open unless you trim the reading (the datasheet&#x27;s adjust pin).<div class=tg><span class="tag">TO-92 left</span></div></td></tr><tr data-pin="PLUS"><td>+</td><td><span class="k"><i style="background:#7d8aa0"></i>Cathode (-)</span></td><td>Positive terminal (the cathode). The sensor voltage is measured between + and -. Current flows into + from the bias resistor.<div class=tg><span class="tag">TO-92 middle</span></div></td></tr><tr data-pin="MINUS"><td>-</td><td><span class="k"><i style="background:#e2876b"></i>Anode (+)</span></td><td>Negative terminal (the anode). Tie it to GND for the simple circuit.<div class=tg><span class="tag">TO-92 right</span></div></td></tr></tbody></table></div></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Code</div><h2>Degrees C from the sensor voltage</h2>
+<div class="code"><header>lm335_temp.ino<span>arduino:avr:uno</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// LM335 on A0: the voltage across the sensor is 10 mV per kelvin.</span>
+<span class="c">// Wiring: + (cathode) -&gt; A0 and through a 2.2 kOhm resistor to 5V, - (anode) -&gt; GND, ADJ open.</span>
+<span class="c">// Note: the Uno&#x27;s 5 V ADC reads the sensor voltage (about 2.98 V at 25 C) directly.</span>
+
+<span class="kw">void</span> setup() {
+  Serial.begin(<span class="n">9600</span>);
+}
+
+<span class="kw">void</span> loop() {
+  <span class="kw">long</span> sum = <span class="n">0</span>;
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="n">0</span>; i &lt; <span class="n">16</span>; i++) sum += analogRead(A0);
+  <span class="kw">float</span> volts = (sum / <span class="n">16.0</span>) * <span class="n">5.0</span> / <span class="n">1023.0</span>;
+  <span class="kw">float</span> kelvin = volts / <span class="n">0.010</span>;            <span class="c">// 10 mV per kelvin</span>
+  <span class="kw">float</span> celsius = kelvin - <span class="n">273.15</span>;
+  Serial.pr<span class="kw">int</span>(<span class="s">&quot;sensor &quot;</span>);
+  Serial.pr<span class="kw">int</span>(volts, <span class="n">3</span>);
+  Serial.pr<span class="kw">int</span>(<span class="s">&quot; V  &quot;</span>);
+  Serial.pr<span class="kw">int</span>(celsius, <span class="n">1</span>);
+  Serial.pr<span class="kw">int</span>ln(<span class="s">&quot; C&quot;</span>);
+  delay(<span class="n">500</span>);
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
+<ul class="sources"><li><a href="https://www.ti.com/lit/ds/symlink/lm335.pdf" rel="noopener">TI LM135/LM235/LM335 datasheet (PDF)</a><span>used for: TO-92 pin order (bottom view), 10 mV/K scale, operating current, dynamic impedance, range</span></li><li><a href="https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod" rel="noopener">KiCad footprint TO-92_Inline</a><span>used for: lead spacing</span></li></ul><p class="note">About the model: Lead spacing (1.27 mm) and body outline follow KiCad&#x27;s TO-92_Inline footprint; the rounded body and flat face are approximate. Pin order is the datasheet&#x27;s, read left to right with the flat face toward the viewer. The datasheet draws the TO-92 from the bottom, so the left-to-right order in this model is the bottom-view order (ADJ, +, -).</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span><a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · models built by script in Blender</span></div></footer>
+<script type="application/json" id="data">{"id": "lm335", "name": "LM335 temperature sensor", "pins": [{"id": "ADJ", "name": "ADJ", "kind": "analog", "text": "Calibration adjust. Leave it open unless you trim the reading (the datasheet's adjust pin).", "tags": ["TO-92 left"]}, {"id": "PLUS", "name": "+", "kind": "cathode", "text": "Positive terminal (the cathode). The sensor voltage is measured between + and -. Current flows into + from the bias resistor.", "tags": ["TO-92 middle"]}, {"id": "MINUS", "name": "-", "kind": "anode", "text": "Negative terminal (the anode). Tie it to GND for the simple circuit.", "tags": ["TO-92 right"]}], "parts": [{"id": "die", "name": "Sensor chip", "text": "A reference whose voltage is proportional to absolute temperature: 10 mV per kelvin, so about 2.98 V at 25 C."}], "camera": [16, 22, 34]}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { mountViewer } from '../../assets/viewer.js';
+const data = JSON.parse(document.getElementById('data').textContent);
+const thumb = new URLSearchParams(location.search).has('thumb');
+if (thumb) document.body.classList.add('thumb');
+if (thumb && new URLSearchParams(location.search).has('clear')) document.body.classList.add('clear');
+const rows = new Map([...document.querySelectorAll('tr[data-pin]')].map(r => [r.dataset.pin, r]));
+const V = mountViewer({ el: document.getElementById('stage'), labelsEl: document.getElementById('labels'), infoEl: document.getElementById('info'),
+  legendEl: document.getElementById('legend'), data, modelUrl: 'model.glb', thumb,
+  onSelect(id) { rows.forEach((r, k) => r.classList.toggle('on', k === id)); } });
+V.ready.then(() => {
+  document.getElementById('loading').remove();
+  const m = location.hash.match(/pin=([\w]+)/); if (m) V.selectPin(m[1]);
+});
+rows.forEach((r, id) => r.onclick = () => { V.selectPin(id); document.querySelector('.stage-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+document.getElementById('reset').onclick = () => location.reload();
+const fx = document.getElementById('fx');
+if (fx) fx.onclick = () => { const on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', String(on)); V.effects.forEach(e => e.on = on); };
+document.querySelector('.copy').onclick = e => { navigator.clipboard.writeText(document.querySelector('.code pre').innerText); e.target.textContent = 'copied'; setTimeout(() => e.target.textContent = 'copy', 1400); };
+</script></body></html>

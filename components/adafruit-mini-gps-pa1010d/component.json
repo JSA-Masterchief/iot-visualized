@@ -1,0 +1,140 @@
+{
+ "id": "adafruit-mini-gps-pa1010d",
+ "name": "Mini GPS PA1010D (Adafruit)",
+ "category": "module",
+ "summary": "A small GPS receiver with an antenna on top and both UART and I2C interfaces, 1 inch square.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "Chip",
+   "MTK3333 family (product page)"
+  ],
+  [
+   "Supply",
+   "3.3 to 5 V in"
+  ],
+  [
+   "Current",
+   "30 mA during navigation"
+  ],
+  [
+   "Update rate",
+   "up to 10 location updates a second (product page)"
+  ],
+  [
+   "Board",
+   "25.4 x 25.4 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3.3 to 5 V (product page).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "3Vo",
+   "name": "3Vo",
+   "kind": "power",
+   "text": "3.3 V output from the onboard regulator (product page: 3.3 V regulator).",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with the microcontroller.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock. 5 V level safe (product page).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. 5 V level safe (product page).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "Rst",
+   "name": "Rst",
+   "kind": "sig_in",
+   "text": "Reset input, labelled Rst on the board. The product page does not describe it; leave it unconnected unless your library needs it.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "gps",
+   "name": "PA1010D GPS receiver",
+   "text": "The GPS receiver: a MTK3333-family module with a patch antenna on top (product page)."
+  },
+  {
+   "id": "regulator",
+   "name": "3.3 V regulator (Eagle file)",
+   "text": "The AP2112K-3.3 regulator (part number from the Eagle file). It lets the board run from 3.3 to 5 V."
+  }
+ ],
+ "gotchas": [
+  "It needs a clear view of the sky to get a fix.",
+  "The UART and I2C inputs are 5 V level safe, so 5 V boards can drive them directly.",
+  "The product page says the PPS output is a one-pulse-per-second timing signal on fix. It is not on the header in this model."
+ ],
+ "model_notes": "Outline, holes, header pads with silkscreen labels and component positions are exact, from https://github.com/adafruit/Adafruit-PA1010D-Mini-GPS-PCB (Adafruit PA1010D Mini GPS.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed. The second header (JP2, unlabelled on the board) is drawn but not listed.",
+ "sources": [
+  {
+   "label": "Adafruit product 4415: Adafruit Mini GPS PA1010D - UART and I2C - STEMMA QT",
+   "url": "https://www.adafruit.com/product/4415",
+   "used_for": "chip family, 3.3 to 5 V input, 5 V level safe UART and I2C, 30 mA, 10 Hz, board size, STEMMA QT connectors"
+  },
+  {
+   "label": "Adafruit PA1010D Mini GPS Eagle file (Adafruit PA1010D Mini GPS.brd)",
+   "url": "https://github.com/adafruit/Adafruit-PA1010D-Mini-GPS-PCB",
+   "used_for": "board outline, holes, header pads and silkscreen labels (VIN, 3Vo, GND, SCL, SDA, Rst)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the GPS",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_gps/find_gps.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

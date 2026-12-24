@@ -1,0 +1,106 @@
+{
+ "id": "wp7113qbc-blue-5mm",
+ "name": "5 mm blue LED (WP7113QBC)",
+ "category": "output",
+ "summary": "A bright blue 5 mm LED with a clear lens. It drops more voltage than a red LED, so check the resistor value.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  28,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Forward voltage",
+   "3.3 V typ, 4.0 V max at 20 mA"
+  ],
+  [
+   "Luminous intensity",
+   "3100 mcd min, 4500 mcd typ at 20 mA"
+  ],
+  [
+   "Dominant wavelength",
+   "465 nm typ"
+  ],
+  [
+   "Peak wavelength",
+   "460 nm typ"
+  ],
+  [
+   "DC forward current",
+   "30 mA max"
+  ],
+  [
+   "Peak forward current",
+   "150 mA (1/10 duty, 0.1 ms)"
+  ],
+  [
+   "Reverse voltage",
+   "5 V max"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "Anode (+)",
+   "kind": "anode",
+   "text": "The longer leg, away from the Cathode label. Current flows in here, through a resistor.",
+   "tags": [
+    "anode leg"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Cathode (-)",
+   "kind": "cathode",
+   "text": "The leg labelled Cathode on the Kingbright drawing. Connect it to ground.",
+   "tags": [
+    "cathode leg"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "InGaN chip",
+   "text": "A blue InGaN chip: the light is emitted straight from the chip, no phosphor."
+  },
+  {
+   "id": "lens",
+   "name": "Water-clear lens",
+   "text": "A clear dome: the light is focused tighter (20 degree half angle) than a diffused LED."
+  }
+ ],
+ "gotchas": [
+  "On 5 V, a 220 Ohm resistor gives about 8 mA: the LED is dim. 100 Ohm gives about 17 mA.",
+  "Like a white LED, its forward voltage is 3.3 V typical, so a 3.3 V supply leaves almost no room for the resistor.",
+  "Keep the current at or below 30 mA DC. The datasheet tests at 20 mA, which is the usual design point."
+ ],
+ "model_notes": "Flange, body and overall height are from the Kingbright drawing. The lens dome and the anvil inside are approximate.",
+ "sources": [
+  {
+   "label": "Kingbright WP7113QBC/D blue LED datasheet (PDF)",
+   "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113QBC-D.pdf",
+   "used_for": "Package dimensions, 3.3 V typ / 4.0 V max, 3100/4500 mcd, 465 nm dominant, 30 mA DC"
+  }
+ ],
+ "code": {
+  "title": "Blink a blue LED",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/blink_blue5mm/blink_blue5mm.ino"
+ },
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D9",
+   "via": "100 Ohm"
+  },
+  {
+   "pin": "K",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

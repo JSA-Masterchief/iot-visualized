@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I2S 3 W class-D amplifier breakout (Adafruit) pinout in 3D · IoT Visualized</title><meta name="description" content="A mono I2S amplifier board: it takes digital audio from a microcontroller&#x27;s I2S pins and drives a small speaker directly."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../">Parts</a> / Outputs / I2S 3 W class-D amplifier breakout (Adafruit)</div>
+<div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
+<div class="hud"><div class="eyebrow"><b>●</b> Output</div><h1>I2S 3 W class-D amplifier breakout (Adafruit)</h1></div>
+<aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
+<div class="legend" id="legend"></div><div class="tools"><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
+
+<section class="intro"><div><p class="lead">A mono I2S amplifier board: it takes digital audio from a microcontroller&#x27;s I2S pins and drives a small speaker directly.</p>
+<div class="tg" style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">I2S</span></div></div>
+<dl class="facts"><dt>Chip</dt><dd>MAX98357A</dd><dt>Supply</dt><dd>2.5 to 5.5 V</dd><dt>Output</dt><dd>3 W into 4 ohm at 5 V (10% THD), per the guide</dd><dt>Input</dt><dd>I2S: LRC, BCLK, DIN, 3.3 to 5 V logic</dd><dt>Speaker</dt><dd>4 ohm or more (guide)</dd></dl></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>It is a speaker amplifier, not a pre-amp: do not connect a line-level output to a speaker terminal.</li><li>The speaker outputs are bridge-tied, so neither speaker wire goes to ground.</li><li>The guide says to power it from 5 V for the most output, even when the logic is 3.3 V.</li><li>Changing GAIN needs a power reset to take effect.</li></ul></section>
+
+<section class="sec" id="pins"><div class="eyebrow"><b>●</b> 7 pins</div><h2>Every pin</h2>
+<div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody><tr data-pin="Vin"><td>Vin</td><td><span class="k"><i style="background:#c9a45c"></i>Power</span></td><td>Power in, 2.5 to 5.5 V. At 5 V the amp can put up to 2.8 W into the speaker, so the supply should handle about 650 mA (guide).</td></tr><tr data-pin="GND"><td>GND</td><td><span class="k"><i style="background:#6d695f"></i>Ground</span></td><td>Ground, shared with the microcontroller.</td></tr><tr data-pin="SD"><td>SD</td><td><span class="k"><i style="background:#ece7dd"></i>Reset / enable</span></td><td>Shutdown and channel mode. Below 0.16 V it is off. 0.16 to 0.77 V gives the average of left and right, 0.77 to 1.4 V the right channel, above 1.4 V the left channel. The board&#x27;s 1 Mohm resistor from SD to Vin sets the stereo average at 5 V (guide).</td></tr><tr data-pin="GAIN"><td>GAIN</td><td><span class="k"><i style="background:#ece7dd"></i>Reset / enable</span></td><td>Gain select. Unconnected is 9 dB (the default). GND gives 12 dB, Vin gives 6 dB. A 100 kohm resistor from GAIN to GND gives 15 dB, and from GAIN to Vin gives 3 dB (guide).</td></tr><tr data-pin="DIN"><td>DIN</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>I2S data in. Left and right data share this pin. It takes 3.3 to 5 V logic (guide).</td></tr><tr data-pin="BCLK"><td>BCLK</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>I2S bit clock: tells the amp when to read each data bit. 3.3 to 5 V logic (guide).</td></tr><tr data-pin="LRC"><td>LRC</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>I2S left/right clock: says which channel the data on DIN belongs to. 3.3 to 5 V logic (guide).</td></tr></tbody></table></div></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Code</div><h2>Play a 440 Hz tone over I2S (ESP32)</h2>
+<div class="code"><header>tone_i2s.ino<span>esp32:esp32:esp32</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// Play a 440 Hz tone through an I2S amplifier (MAX98357A) on an ESP32, using the core&#x27;s legacy I2S driver.</span>
+<span class="c">// Wiring: Vin -&gt; 5V (or 3.3 V), GND -&gt; GND, DIN -&gt; GPIO 22, BCLK -&gt; GPIO 26, LRC -&gt; GPIO 25.</span>
+<span class="c">// GAIN and SD are left unconnected: 9 dB gain, and the board&#x27;s own resistor sets the stereo-average mode.</span>
+<span class="c">// The speaker goes to the + and - terminals, not to ground.</span>
+<span class="pp">
+#include &lt;string.h&gt;</span>
+<span class="pp">#include &lt;math.h&gt;</span>
+<span class="pp">#include &lt;driver/i2s.h&gt;</span>
+
+<span class="kw">const</span> i2s_port_t PORT = I2S_NUM_0;
+<span class="kw">const</span> <span class="kw">int</span> PIN_BCLK = <span class="n">26</span>;
+<span class="kw">const</span> <span class="kw">int</span> PIN_LRC = <span class="n">25</span>;
+<span class="kw">const</span> <span class="kw">int</span> PIN_DIN = <span class="n">22</span>;
+<span class="kw">const</span> <span class="kw">float</span> SAMPLE_RATE = <span class="n">22050.0</span>;
+<span class="kw">const</span> <span class="kw">float</span> FREQ = <span class="n">440.0</span>;
+
+<span class="kw">void</span> setup() {
+  i2s_config_t cfg;
+  memset(&amp;cfg, <span class="n">0</span>, sizeof(cfg));
+  cfg.mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_TX);
+  cfg.sample_rate = <span class="n">22050</span>;
+  cfg.bits_per_sample = I2S_BITS_PER_SAMPLE_16BIT;
+  cfg.channel_<span class="kw">for</span>mat = I2S_CHANNEL_FMT_RIGHT_LEFT;
+  cfg.communication_<span class="kw">for</span>mat = I2S_COMM_FORMAT_STAND_I2S;
+  cfg.<span class="kw">int</span>r_alloc_flags = ESP_INTR_FLAG_LEVEL1;
+  cfg.dma_buf_count = <span class="n">8</span>;
+  cfg.dma_buf_len = <span class="n">64</span>;
+  cfg.use_apll = <span class="kw">false</span>;
+  cfg.tx_desc_auto_clear = <span class="kw">true</span>;
+  i2s_driver_install(PORT, &amp;cfg, <span class="n">0</span>, NULL);
+
+  i2s_pin_config_t pins;
+  memset(&amp;pins, <span class="n">0</span>, sizeof(pins));
+  pins.bck_io_num = PIN_BCLK;
+  pins.ws_io_num = PIN_LRC;
+  pins.data_out_num = PIN_DIN;
+  pins.data_in_num = I2S_PIN_NO_CHANGE;
+  i2s_set_pin(PORT, &amp;pins);
+}
+
+<span class="kw">void</span> loop() {
+  static <span class="kw">float</span> phase = <span class="n">0</span>;
+  <span class="kw">int</span>16_t frames[<span class="n">256</span>];   <span class="c">// 128 stereo frames: left, right, left, right ...</span>
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="n">0</span>; i &lt; <span class="n">256</span>; i += <span class="n">2</span>) {
+    <span class="kw">int</span>16_t s = (<span class="kw">int</span>16_t)(<span class="n">8000.0</span> * sin(phase));
+    frames[i] = s;
+    frames[i + <span class="n">1</span>] = s;
+    phase += <span class="n">2.0</span> * PI * FREQ / SAMPLE_RATE;
+    <span class="kw">if</span> (phase &gt; <span class="n">2.0</span> * PI) phase -= <span class="n">2.0</span> * PI;
+  }
+  size_t written = <span class="n">0</span>;
+  i2s_write(PORT, frames, sizeof(frames), &amp;written, portMAX_DELAY);
+}
+</code></pre></div>
+<p class="note">Compiled for esp32:esp32:esp32 with arduino-cli on every build.</p></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
+<ul class="sources"><li><a href="https://www.adafruit.com/product/3006" rel="noopener">Adafruit product 3006: I2S 3W Class D Amplifier Breakout - MAX98357A</a><span>used for: product name, MAX98357A chip, 3 W class-D output</span></li><li><a href="https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/pinouts" rel="noopener">Adafruit MAX98357 I2S Class-D Amp guide, mono pinouts</a><span>used for: Vin 2.5 to 5.5 V, LRC/BCLK/DIN 3.3 to 5 V logic, GAIN settings, SD thresholds, power and speaker figures</span></li><li><a href="https://github.com/adafruit/Adafruit-MAX98357-I2S-Amp-Breakout" rel="noopener">Adafruit MAX98357 Eagle file (Adafruit MAX98357 Breakout.brd)</a><span>used for: board outline, holes, header pads and silkscreen labels (Vin, GND, SD, GAIN, DIN, BCLK, LRC)</span></li></ul><p class="note">About the model: Outline, holes, header pads with silkscreen labels and component positions are exact, from https://github.com/adafruit/Adafruit-MAX98357-I2S-Amp-Breakout (Adafruit MAX98357 Breakout.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed. The I2S driver used by the sketch is the ESP32 core&#x27;s legacy driver (driver/i2s.h).</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span><a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · models built by script in Blender</span></div></footer>
+<script type="application/json" id="data">{"id": "adafruit-max98357-i2s-amp", "name": "I2S 3 W class-D amplifier breakout (Adafruit)", "pins": [{"id": "Vin", "name": "Vin", "kind": "power", "text": "Power in, 2.5 to 5.5 V. At 5 V the amp can put up to 2.8 W into the speaker, so the supply should handle about 650 mA (guide).", "tags": [], "accepts": [2.5, 5.5]}, {"id": "GND", "name": "GND", "kind": "gnd", "text": "Ground, shared with the microcontroller.", "tags": []}, {"id": "SD", "name": "SD", "kind": "ctl", "text": "Shutdown and channel mode. Below 0.16 V it is off. 0.16 to 0.77 V gives the average of left and right, 0.77 to 1.4 V the right channel, above 1.4 V the left channel. The board's 1 Mohm resistor from SD to Vin sets the stereo average at 5 V (guide).", "tags": []}, {"id": "GAIN", "name": "GAIN", "kind": "ctl", "text": "Gain select. Unconnected is 9 dB (the default). GND gives 12 dB, Vin gives 6 dB. A 100 kohm resistor from GAIN to GND gives 15 dB, and from GAIN to Vin gives 3 dB (guide).", "tags": []}, {"id": "DIN", "name": "DIN", "kind": "sig_in", "text": "I2S data in. Left and right data share this pin. It takes 3.3 to 5 V logic (guide).", "tags": []}, {"id": "BCLK", "name": "BCLK", "kind": "sig_in", "text": "I2S bit clock: tells the amp when to read each data bit. 3.3 to 5 V logic (guide).", "tags": []}, {"id": "LRC", "name": "LRC", "kind": "sig_in", "text": "I2S left/right clock: says which channel the data on DIN belongs to. 3.3 to 5 V logic (guide).", "tags": []}], "parts": [{"id": "amp", "name": "MAX98357A amplifier chip", "text": "The MAX98357A: it turns I2S digital audio into a high-current PWM output that drives the speaker. It has no analog input."}], "camera": [18, 36, 34]}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { mountViewer } from '../../assets/viewer.js';
+const data = JSON.parse(document.getElementById('data').textContent);
+const thumb = new URLSearchParams(location.search).has('thumb');
+if (thumb) document.body.classList.add('thumb');
+if (thumb && new URLSearchParams(location.search).has('clear')) document.body.classList.add('clear');
+const rows = new Map([...document.querySelectorAll('tr[data-pin]')].map(r => [r.dataset.pin, r]));
+const V = mountViewer({ el: document.getElementById('stage'), labelsEl: document.getElementById('labels'), infoEl: document.getElementById('info'),
+  legendEl: document.getElementById('legend'), data, modelUrl: 'model.glb', thumb,
+  onSelect(id) { rows.forEach((r, k) => r.classList.toggle('on', k === id)); } });
+V.ready.then(() => {
+  document.getElementById('loading').remove();
+  const m = location.hash.match(/pin=([\w]+)/); if (m) V.selectPin(m[1]);
+});
+rows.forEach((r, id) => r.onclick = () => { V.selectPin(id); document.querySelector('.stage-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+document.getElementById('reset').onclick = () => location.reload();
+const fx = document.getElementById('fx');
+if (fx) fx.onclick = () => { const on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', String(on)); V.effects.forEach(e => e.on = on); };
+document.querySelector('.copy').onclick = e => { navigator.clipboard.writeText(document.querySelector('.code pre').innerText); e.target.textContent = 'copied'; setTimeout(() => e.target.textContent = 'copy', 1400); };
+</script></body></html>

@@ -1,0 +1,231 @@
+{
+ "id": "adafruit-rfm69-rfm9x-breakout",
+ "name": "RFM69HCW / RFM95 LoRa radio breakout (Adafruit)",
+ "category": "wireless",
+ "summary": "A packet radio breakout (RFM69HCW or RFM9x LoRa): it sends and receives short packets over 433, 868 or 915 MHz with SPI control.",
+ "interfaces": [
+  "SPI"
+ ],
+ "specs": [
+  [
+   "Radio",
+   "RFM69HCW or RFM9x (LoRa), same pinout"
+  ],
+  [
+   "Supply",
+   "3.3 to 6 V in, 150 mA"
+  ],
+  [
+   "Logic",
+   "SPI and control pins are level shifted, 3 to 5 V safe"
+  ],
+  [
+   "Bands",
+   "900 MHz (green or blue dot), 433 MHz (red dot), per the guide"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3.3 to 6 V. The board regulates it to 3.3 V for the radio. Supply at least 150 mA (guide).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    6.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for logic and power.",
+   "tags": []
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "ctl",
+   "text": "Enable for the 3.3 V regulator. Pulled high to Vin by default; pull it low to cut power to the radio completely (guide).",
+   "tags": []
+  },
+  {
+   "id": "G0",
+   "name": "G0",
+   "kind": "sig_out",
+   "text": "Radio GPIO 0, also the IRQ pin: the radio uses it to tell the microcontroller that a packet event happened. 3.3 V logic (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "sig_in",
+   "text": "SPI clock into the radio. Level shifted: safe with 3 to 5 V logic on Vin (guide).",
+   "tags": []
+  },
+  {
+   "id": "MISO",
+   "name": "MISO",
+   "kind": "sig_out",
+   "text": "SPI data from the radio to the microcontroller. 3.3 V logic (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "MOSI",
+   "name": "MOSI",
+   "kind": "sig_in",
+   "text": "SPI data from the microcontroller to the radio. Level shifted (guide).",
+   "tags": []
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "SPI chip select: pull low to start a transaction. Level shifted (guide).",
+   "tags": []
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "Radio reset line. The guide's wording is contradictory (see the gotchas); leave it unconnected unless you have checked the datasheet.",
+   "tags": []
+  },
+  {
+   "id": "G1",
+   "name": "G1",
+   "kind": "io",
+   "text": "Radio GPIO 1. Extra radio GPIO for notifications or radio functions. 3.3 V logic, no level shifting (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "G2",
+   "name": "G2",
+   "kind": "io",
+   "text": "Radio GPIO 2. 3.3 V logic, no level shifting (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "G3",
+   "name": "G3",
+   "kind": "io",
+   "text": "Radio GPIO 3. 3.3 V logic, no level shifting (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "G4",
+   "name": "G4",
+   "kind": "io",
+   "text": "Radio GPIO 4. 3.3 V logic, no level shifting (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "G5",
+   "name": "G5",
+   "kind": "io",
+   "text": "Radio GPIO 5. 3.3 V logic, no level shifting (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "radio",
+   "name": "RFM69HCW radio chip module",
+   "text": "The radio module: the transceiver that sends and receives the packets. The guide says the RFM69 and RFM9x boards have the same pinout."
+  },
+  {
+   "id": "shifter",
+   "name": "74HC4050 level shifter (Eagle file)",
+   "text": "A level shifter for the SPI and control inputs, so 3 to 5 V logic is safe (guide: all inputs are level shifted)."
+  },
+  {
+   "id": "regulator",
+   "name": "AP2112K-3.3 regulator (Eagle file)",
+   "text": "The 3.3 V regulator for the radio. EN switches it."
+  }
+ ],
+ "gotchas": [
+  "Use an antenna for the band on the board: the guide says the dot colour on the module shows 900 MHz or 433 MHz.",
+  "The G1 to G5 pins are 3.3 V logic with no level shifting: do not feed them 5 V.",
+  "The guide's wording on RST is contradictory (it says it is pulled high by default and also that pulling it low turns the radio on). Check the radio datasheet before relying on RST.",
+  "Supply at least 150 mA: the guide notes that peak radio currents are high."
+ ],
+ "model_notes": "Outline, holes, header pads with silkscreen labels and component positions are exact, from https://github.com/adafruit/Adafruit-RFM-LoRa-Radio-Breakout-PCB (Adafruit RFM+LoRa Breakout.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed. The Eagle file names the header rows JP3 (VIN to RST, G0) and JP1 (G1 to G5).",
+ "sources": [
+  {
+   "label": "Adafruit product 3070: RFM69HCW Transceiver Radio Breakout - 868 or 915 MHz [RadioFruit]",
+   "url": "https://www.adafruit.com/product/3070",
+   "used_for": "RFM69HCW product and bands"
+  },
+  {
+   "label": "Adafruit product 3072: RFM95W LoRa Radio Transceiver Breakout - 868 or 915 MHz [RadioFruit]",
+   "url": "https://www.adafruit.com/product/3072",
+   "used_for": "RFM95W (LoRa) product, same board family"
+  },
+  {
+   "label": "HopeRF RFM69HCW datasheet V1.1 (SparkFun mirror)",
+   "url": "https://cdn.sparkfun.com/datasheets/Wireless/General/RFM69HCW-V1.1.pdf",
+   "used_for": "RegVersion at 0x10, value 0x24"
+  },
+  {
+   "label": "Semtech SX1276/77/78/79 datasheet (Adafruit mirror)",
+   "url": "https://cdn-shop.adafruit.com/product-files/3179/sx1276_77_78_79.pdf",
+   "used_for": "RegVersion at 0x42, value 0x12 (the LoRa chip inside the RFM9x)"
+  },
+  {
+   "label": "Adafruit RFM69HCW and RFM9X LoRa breakouts guide pinouts",
+   "url": "https://learn.adafruit.com/adafruit-rfm69hcw-and-rfm96-rfm95-rfm98-lora-packet-padio-breakouts/pinouts",
+   "used_for": "Vin 3.3 to 6 V, 150 mA, EN, SCK, MISO, MOSI, CS, RST, G0 and the 3.3 V logic on G0 to G5; dot colour bands"
+  },
+  {
+   "label": "Adafruit RFM+LoRa Breakout Eagle file (Adafruit RFM+LoRa Breakout.brd)",
+   "url": "https://github.com/adafruit/Adafruit-RFM-LoRa-Radio-Breakout-PCB",
+   "used_for": "board outline, holes, header pads and silkscreen labels (VIN, GND, EN, G0, SCK, MISO, MOSI, CS, RST, G1 to G5)"
+  }
+ ],
+ "code": {
+  "title": "Read the RFM69 version register over SPI",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_version/read_version.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "MISO",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "MOSI",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  }
+ ]
+}

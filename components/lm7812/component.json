@@ -1,0 +1,101 @@
+{
+ "id": "lm7812",
+ "name": "LM7812 12 V linear regulator",
+ "category": "power",
+ "summary": "Turns a 14.5 V to 27 V supply into a steady 12 V, for relays, motors and other 12 V parts.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Output",
+   "12 V"
+  ],
+  [
+   "Output current",
+   "up to 1.5 A with a heatsink"
+  ],
+  [
+   "Input",
+   "14.5 V to 27 V"
+  ],
+  [
+   "Package",
+   "TO-220"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "INPUT",
+   "name": "INPUT",
+   "kind": "power",
+   "text": "Unregulated input. The datasheet's electrical table for the 12 V output tests it from 14.5 V to 27 V. Add a 0.33 uF capacitor here if the supply is far away.",
+   "tags": [
+    "pin 1"
+   ],
+   "accepts": [
+    14.5,
+    27.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The metal tab is connected to it.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "OUTPUT",
+   "name": "OUTPUT",
+   "kind": "power",
+   "text": "Regulated 12 V output. Add a 0.1 uF capacitor here for quick load changes.",
+   "tags": [
+    "pin 3"
+   ],
+   "volts": 12.0
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Metal tab",
+   "text": "Connected to GND. It bolts to a heatsink; it is at ground potential."
+  },
+  {
+   "id": "die",
+   "name": "Regulator chip",
+   "text": "A reference, an error amplifier and a pass transistor that drops the extra voltage as heat."
+  }
+ ],
+ "gotchas": [
+  "Heat: (input - 12 V) x current. 20 V in at 0.5 A burns (20 - 12) x 0.5 = 4 W: that needs a heatsink.",
+  "Below about 14.5 V in, the output sags below 12 V.",
+  "Same package and pin order as the LM7805, but the output is 12 V: the output voltage is set by the part number, so a 7805 cannot be swapped in."
+ ],
+ "model_notes": "Lead spacing (2.54 mm) and body outline follow KiCad's TO-220-3_Vertical footprint. The tab height and the mounting hole are approximate. Pin order follows the datasheet. Pin order is the same as the LM7805 family.",
+ "sources": [
+  {
+   "label": "TI LM340 / LM7805 family datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm7800.pdf",
+   "used_for": "pin table (INPUT 1, GND 2, OUTPUT 3), 12 V output, 14.5 V to 27 V input, 1.5 A"
+  },
+  {
+   "label": "KiCad footprint TO-220-3_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+   "used_for": "lead spacing, body outline"
+  }
+ ],
+ "code": {
+  "title": "Check the 12 V rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/rail_lm7812/rail_lm7812.ino"
+ }
+}

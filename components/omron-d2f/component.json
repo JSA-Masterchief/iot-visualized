@@ -1,0 +1,115 @@
+{
+ "id": "omron-d2f",
+ "name": "Omron D2F micro switch",
+ "category": "basic",
+ "summary": "A tiny snap-action switch: press the plunger and it clicks over from one contact to the other. Common and NO are open at rest, NC is closed.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating force",
+   "1.47 N (150 gf), general purpose"
+  ],
+  [
+   "Operating position",
+   "5.5 +/- 0.3 mm"
+  ],
+  [
+   "Rated load",
+   "3 A at 125 VAC, 2 A at 30 VDC"
+  ],
+  [
+   "Terminals",
+   "PCB straight, 5.08 mm pitch (C, NO, NC)"
+  ],
+  [
+   "Body",
+   "12.8 x 5.8 mm"
+  ],
+  [
+   "Contact",
+   "Silver alloy"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "C",
+   "name": "COM (common)",
+   "kind": "lead",
+   "text": "The common contact. Wire it to ground for the pull-up button example; the switch connects it to NO when pressed.",
+   "tags": [
+    "common"
+   ]
+  },
+  {
+   "id": "NO",
+   "name": "NO (normally open)",
+   "kind": "lead",
+   "text": "Connected to COM only while the plunger is pressed. This is the usual pin to read.",
+   "tags": [
+    "normally open"
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC (normally closed)",
+   "kind": "nc",
+   "text": "Connected to COM while the plunger rests. Leave it unwired for a plain button.",
+   "tags": [
+    "normally closed"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "body",
+   "name": "Plastic case",
+   "text": "The 12.8 x 5.8 mm case holds the two split springs and sets the 5.08 mm terminal pitch."
+  },
+  {
+   "id": "contacts",
+   "name": "Snap springs",
+   "text": "Two split springs snap the contact over: a fast, reliable click, even if you press slowly."
+  },
+  {
+   "id": "plunger",
+   "name": "Pin plunger",
+   "text": "The button you press. It moves about 0.5 mm before the contact flips."
+  }
+ ],
+ "gotchas": [
+  "The rating is 3 A at 125 VAC (2 A at 30 VDC). At 5 V logic it is not stressed, but do not use it for a motor or a lamp with a large inrush.",
+  "The NO pin is the middle one, not the outer one. Read the marks on the body ('COM', 'NO', 'NC') before you solder.",
+  "Without a pull-up or pull-down the input floats and the Uno reads random presses. Use INPUT_PULLUP and wire COM to ground."
+ ],
+ "model_notes": "Terminal positions, pitch and footprint are from the Omron drawing. Body height, plunger position and pin length are approximate.",
+ "sources": [
+  {
+   "label": "Omron D2F datasheet (PDF)",
+   "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f.pdf",
+   "used_for": "C, NO, NC layout (middle = NO), 5.08 mm pitch, 12.8 x 5.8 mm, 1.47 N, 3 A 125 VAC"
+  }
+ ],
+ "code": {
+  "title": "Press to light",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/d2f_button/d2f_button.ino"
+ },
+ "wiring": [
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "NO",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

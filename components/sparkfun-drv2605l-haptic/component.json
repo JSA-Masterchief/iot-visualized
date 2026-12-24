@@ -1,0 +1,155 @@
+{
+ "id": "sparkfun-drv2605l-haptic",
+ "name": "Haptic motor driver, DRV2605L (SparkFun)",
+ "category": "sensor",
+ "summary": "Drives a small vibration motor with built-in waveforms, so your code can send a click or buzz by I2C command without generating the motor drive itself.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 5.0,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Driver",
+   "TI DRV2605L"
+  ],
+  [
+   "Supply",
+   "2.0 to 5.2 V (guide)"
+  ],
+  [
+   "Interface",
+   "I2C, plus EN and IN pins"
+  ],
+  [
+   "Board",
+   "20.3 x 20.3 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Enable, active high. Connect it to VCC for most uses; the chip does nothing until EN is high (guide).",
+   "tags": []
+  },
+  {
+   "id": "IN",
+   "name": "IN",
+   "kind": "sig_in",
+   "text": "Analog and PWM signal input for the trigger and drive modes (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock for the driver. Pull-ups are on the board by default (guide: the I2C PU jumper).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data for the driver. Pull-ups are on the board by default (guide: the I2C PU jumper).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power in, 2.0 to 5.2 V (guide).",
+   "tags": [],
+   "accepts": [
+    2.0,
+    5.2
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "OM",
+   "name": "O-",
+   "kind": "lead",
+   "text": "Negative motor terminal (guide). Connect the vibration motor between O+ and O-.",
+   "tags": []
+  },
+  {
+   "id": "OP",
+   "name": "O+",
+   "kind": "lead",
+   "text": "Positive motor terminal (guide). Connect the vibration motor between O+ and O-.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "DRV2605L",
+   "text": "The DRV2605L from Texas Instruments: a haptic driver with a waveform library and an H-bridge for the motor (guide)."
+  }
+ ],
+ "gotchas": [
+  "EN must be high or the driver does nothing. Connect it to VCC for most uses (guide).",
+  "Drive the vibration motor only from O+ and O-. Do not connect a motor to an Arduino pin.",
+  "The I2C pull-ups are on by default. Cut the I2C PU jumper if other devices already pull the bus up (guide)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Haptic_Motor_Driver_DRV2605L_v20_1.zip (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 14538: Haptic motor driver, DRV2605L (SparkFun)",
+   "url": "https://www.sparkfun.com/products/14538",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/haptic-motor-driver-hook-up-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (Haptic_Motor_Driver_DRV2605L_v20_1.zip)",
+   "url": "https://cdn.sparkfun.com/assets/2/9/d/9/3/Haptic_Motor_Driver_DRV2605L_v20_1.zip",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "EN",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

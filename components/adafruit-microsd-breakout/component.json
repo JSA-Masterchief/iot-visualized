@@ -1,0 +1,156 @@
+{
+ "id": "adafruit-microsd-breakout",
+ "name": "microSD card breakout (Adafruit)",
+ "category": "module",
+ "summary": "A microSD card socket with a 5 V to 3 V regulator and level shifting, so a 3.3 V or 5 V board can read and write FAT16 or FAT32 cards.",
+ "interfaces": [
+  "SPI"
+ ],
+ "specs": [
+  [
+   "Card",
+   "microSD, FAT16 and FAT32, up to 2 GB+ (product page: 2 GB or more)"
+  ],
+  [
+   "Supply",
+   "5 V in"
+  ],
+  [
+   "Regulator",
+   "5 V to 3 V, 150 mA for the card"
+  ],
+  [
+   "Interface",
+   "SPI, 3 or 4 digital pins"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "5v",
+   "name": "5v",
+   "kind": "power",
+   "text": "5 V in: the product page says to connect it to the Arduino's 5V. The onboard regulator makes 3 V for the card. No input range is given, so treat it as a 5 V-only pin.",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "3v",
+   "name": "3v",
+   "kind": "power",
+   "text": "3 V output from the onboard regulator, up to 150 mA for power-hungry cards (product page).",
+   "tags": [],
+   "volts": 3.0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with the microcontroller.",
+   "tags": []
+  },
+  {
+   "id": "CLK",
+   "name": "CLK",
+   "kind": "sig_in",
+   "text": "SPI clock to the card. Pin 13 on an Arduino (product page). Level shifted.",
+   "tags": []
+  },
+  {
+   "id": "DO",
+   "name": "DO",
+   "kind": "sig_out",
+   "text": "Data out from the card to the microcontroller, MISO. Pin 12 on an Arduino (product page).",
+   "tags": [],
+   "drives_v": 3.0
+  },
+  {
+   "id": "DI",
+   "name": "DI",
+   "kind": "sig_in",
+   "text": "Data in from the microcontroller to the card, MOSI. Pin 11 on an Arduino (product page).",
+   "tags": []
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "SPI chip select for the card. Pin 10 on an Arduino (product page).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "socket",
+   "name": "microSD card socket",
+   "text": "The push-push socket that holds the card, slightly over the edge of the board."
+  },
+  {
+   "id": "shifter",
+   "name": "74HC4050 level shifter (Eagle file)",
+   "text": "The level shifter (part number from the Eagle file) that makes the SPI lines 3 V safe on 3 V and 5 V boards."
+  },
+  {
+   "id": "regulator",
+   "name": "5 V to 3 V regulator (Eagle file)",
+   "text": "The regulator that powers the card."
+  }
+ ],
+ "gotchas": [
+  "The card is not included.",
+  "Use the SD library for FAT16 or FAT32 cards. The product page gives the Arduino wiring as CLK 13, DO 12, DI 11, CS 10.",
+  "The CD (card detect) pad is drawn but not listed: the product page does not describe it."
+ ],
+ "model_notes": "Outline, holes, header pads with silkscreen labels and component positions are exact, from https://github.com/adafruit/MicroSD-breakout-board (microsd.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed. The SD library ships with the Arduino AVR core, so no Library Manager install is needed.",
+ "sources": [
+  {
+   "label": "Adafruit product 254: MicroSD card breakout board+",
+   "url": "https://www.adafruit.com/product/254",
+   "used_for": "5 V to 3 V regulator (150 mA), 3 V level shifting, Arduino wiring (CLK 13, DO 12, DI 11, CS 10), dimensions, FAT16 and FAT32"
+  },
+  {
+   "label": "Adafruit MicroSD breakout Eagle file (microsd.brd)",
+   "url": "https://github.com/adafruit/MicroSD-breakout-board",
+   "used_for": "board outline, holes, header pads and silkscreen labels (5v, 3v, GND, CLK, DO, DI, CS, CD)"
+  }
+ ],
+ "code": {
+  "title": "List the files on a microSD card",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/list_card/list_card.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "5v",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "DO",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "DI",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  }
+ ]
+}

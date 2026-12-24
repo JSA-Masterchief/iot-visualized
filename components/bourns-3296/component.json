@@ -1,0 +1,116 @@
+{
+ "id": "bourns-3296",
+ "name": "Bourns 3296 trimmer potentiometer (3/8 in)",
+ "category": "basic",
+ "summary": "A small square trimmer you set with a screwdriver. Set it once, and it stays put: a fixed voltage divider for calibration.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Standard resistance",
+   "10 Ohm to 2 MOhm"
+  ],
+  [
+   "Power rating",
+   "0.5 W at 70 C, 0 W at 125 C"
+  ],
+  [
+   "Resistance tolerance",
+   "+/- 10 percent"
+  ],
+  [
+   "Mechanical stops",
+   "Wiper idles at the end of travel"
+  ],
+  [
+   "Terminals",
+   "Solderable pins, 2.54 mm in-line"
+  ],
+  [
+   "Max voltage",
+   "300 V"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "P1",
+   "name": "Pin 1 (CW end)",
+   "kind": "lead",
+   "text": "One end of the track. On the datasheet this is marked 1 and CW (clockwise). Connect it to +5 V.",
+   "tags": [
+    "CW end"
+   ]
+  },
+  {
+   "id": "P2",
+   "name": "Pin 2 (wiper)",
+   "kind": "sig_out",
+   "text": "The sliding contact, the middle pin. Its voltage moves between the two ends as you turn the screw. Read it with analogRead.",
+   "tags": [
+    "wiper"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "P3",
+   "name": "Pin 3 (CCW end)",
+   "kind": "lead",
+   "text": "The other end of the track, marked 3 and CCW. Connect it to ground.",
+   "tags": [
+    "CCW end"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "wiper_track",
+   "name": "Resistive track",
+   "text": "A cermet track with a wiper that runs along it: turning the screw moves the wiper along the track."
+  },
+  {
+   "id": "screw",
+   "name": "Adjust screw",
+   "text": "The slot you turn with a small screwdriver. It is not a knob: set it and leave it."
+  }
+ ],
+ "gotchas": [
+  "It is a trimmer: adjust it with a screwdriver, not like a knob. A 'set and forget' part for calibration.",
+  "The wiper is the MIDDLE pin (2). Wiring the end pins to the wrong rail reverses the direction of the reading.",
+  "Power is limited to 0.5 W at 70 C: never put it across the supply with no resistor in series with the track."
+ ],
+ "model_notes": "Pin positions and the pin numbering follow the Bourns drawing and terminal labels. The 9.5 mm square footprint is from the title. The body height and screw are approximate.",
+ "sources": [
+  {
+   "label": "Bourns 3296 trimmer datasheet (PDF)",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/3296.pdf",
+   "used_for": "Pins 1 (CW), 2 (wiper), 3 (CCW) from the drawing and terminal labels; 2.54 mm in-line; 10 Ohm to 2 MOhm; 0.5 W at 70 C"
+  }
+ ],
+ "code": {
+  "title": "Read the trimmer",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/trim_3296/trim_3296.ino"
+ },
+ "wiring": [
+  {
+   "pin": "P1",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "P3",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "P2",
+   "to": "arduino-uno-r3:A0",
+   "supply_v": 5
+  }
+ ]
+}

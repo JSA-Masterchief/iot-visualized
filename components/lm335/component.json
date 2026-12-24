@@ -1,0 +1,92 @@
+{
+ "id": "lm335",
+ "name": "LM335 temperature sensor",
+ "category": "sensor",
+ "summary": "A two-terminal sensor: it passes a current like a zener diode, and its voltage rises 10 mV for every kelvin.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Scale",
+   "10 mV per kelvin"
+  ],
+  [
+   "Operating current",
+   "400 uA to 5 mA"
+  ],
+  [
+   "Dynamic impedance",
+   "under 1 Ohm"
+  ],
+  [
+   "Range",
+   "-40 C to 100 C (LM335)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "ADJ",
+   "name": "ADJ",
+   "kind": "analog",
+   "text": "Calibration adjust. Leave it open unless you trim the reading (the datasheet's adjust pin).",
+   "tags": [
+    "TO-92 left"
+   ]
+  },
+  {
+   "id": "PLUS",
+   "name": "+",
+   "kind": "cathode",
+   "text": "Positive terminal (the cathode). The sensor voltage is measured between + and -. Current flows into + from the bias resistor.",
+   "tags": [
+    "TO-92 middle"
+   ]
+  },
+  {
+   "id": "MINUS",
+   "name": "-",
+   "kind": "anode",
+   "text": "Negative terminal (the anode). Tie it to GND for the simple circuit.",
+   "tags": [
+    "TO-92 right"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Sensor chip",
+   "text": "A reference whose voltage is proportional to absolute temperature: 10 mV per kelvin, so about 2.98 V at 25 C."
+  }
+ ],
+ "gotchas": [
+  "It needs a bias resistor from the supply to the + pin: with 5 V and 2.2 kOhm the current is about 0.9 mA, inside the 400 uA to 5 mA range.",
+  "The reading is in kelvin: 0 C is 273.15 on the scale, so subtract 273.15 after converting.",
+  "The datasheet's bottom-view pin order is ADJ, +, - from left to right. Check the flat face before soldering: a backwards part reads negative."
+ ],
+ "model_notes": "Lead spacing (1.27 mm) and body outline follow KiCad's TO-92_Inline footprint; the rounded body and flat face are approximate. Pin order is the datasheet's, read left to right with the flat face toward the viewer. The datasheet draws the TO-92 from the bottom, so the left-to-right order in this model is the bottom-view order (ADJ, +, -).",
+ "sources": [
+  {
+   "label": "TI LM135/LM235/LM335 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm335.pdf",
+   "used_for": "TO-92 pin order (bottom view), 10 mV/K scale, operating current, dynamic impedance, range"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Degrees C from the sensor voltage",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lm335_temp/lm335_temp.ino"
+ }
+}

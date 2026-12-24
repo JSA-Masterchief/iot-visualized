@@ -1,0 +1,111 @@
+{
+ "id": "sparkfun-ics40180-mic",
+ "name": "Analog MEMS microphone, ICS-40180 (SparkFun)",
+ "category": "sensor",
+ "summary": "A tiny silicon microphone with an analog output, for sound-level and clap detection. It needs only power, ground and one analog input.",
+ "interfaces": [
+  "analog"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Output",
+   "analog AUD, centred on half of VCC (guide)"
+  ],
+  [
+   "Supply",
+   "1.5 to 3.3 V (guide)"
+  ],
+  [
+   "Amplifier",
+   "about 65x gain (guide)"
+  ],
+  [
+   "Board",
+   "14.0 x 10.2 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power in, 1.5 to 3.3 V (guide). Use the 3V3 pin of a 3.3 V board; do not use 5 V.",
+   "tags": [],
+   "accepts": [
+    1.5,
+    3.3
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "AUD",
+   "name": "AUD",
+   "kind": "sig_out",
+   "text": "Audio output: a small AC signal riding on half of VCC (guide).",
+   "tags": [],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "ICS40180",
+   "text": "The ICS-40180 microphone element. The board's OPA344 amplifier sits next to it (Eagle file parts list)."
+  }
+ ],
+ "gotchas": [
+  "Quiet input reads at half of VCC, not 0 V. Measure the swing between the loudest and quietest readings (guide).",
+  "Power it from 3.3 V only. The guide gives 1.5 to 3.3 V for VCC.",
+  "The guide's text also describes the ADMP401 microphone in places; the Eagle file and this board carry the ICS-40180 and an OPA344 amplifier."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Analog_MEMS_Microphone_Breakout_ICS40180.zip (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 18011: Analog MEMS microphone, ICS-40180 (SparkFun)",
+   "url": "https://www.sparkfun.com/products/18011",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/mems-microphone-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Analog_MEMS_Microphone_Breakout_ICS40180.zip)",
+   "url": "https://cdn.sparkfun.com/assets/e/7/6/c/f/SparkFun_Analog_MEMS_Microphone_Breakout_ICS40180.zip",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  }
+ ],
+ "code": {
+  "title": "Measure the sound swing",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/sound_swing/sound_swing.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "AUD",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

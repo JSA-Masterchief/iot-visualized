@@ -1,0 +1,128 @@
+{
+ "id": "adafruit-max98357-i2s-amp",
+ "name": "I2S 3 W class-D amplifier breakout (Adafruit)",
+ "category": "output",
+ "summary": "A mono I2S amplifier board: it takes digital audio from a microcontroller's I2S pins and drives a small speaker directly.",
+ "interfaces": [
+  "I2S"
+ ],
+ "specs": [
+  [
+   "Chip",
+   "MAX98357A"
+  ],
+  [
+   "Supply",
+   "2.5 to 5.5 V"
+  ],
+  [
+   "Output",
+   "3 W into 4 ohm at 5 V (10% THD), per the guide"
+  ],
+  [
+   "Input",
+   "I2S: LRC, BCLK, DIN, 3.3 to 5 V logic"
+  ],
+  [
+   "Speaker",
+   "4 ohm or more (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "Vin",
+   "name": "Vin",
+   "kind": "power",
+   "text": "Power in, 2.5 to 5.5 V. At 5 V the amp can put up to 2.8 W into the speaker, so the supply should handle about 650 mA (guide).",
+   "tags": [],
+   "accepts": [
+    2.5,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with the microcontroller.",
+   "tags": []
+  },
+  {
+   "id": "SD",
+   "name": "SD",
+   "kind": "ctl",
+   "text": "Shutdown and channel mode. Below 0.16 V it is off. 0.16 to 0.77 V gives the average of left and right, 0.77 to 1.4 V the right channel, above 1.4 V the left channel. The board's 1 Mohm resistor from SD to Vin sets the stereo average at 5 V (guide).",
+   "tags": []
+  },
+  {
+   "id": "GAIN",
+   "name": "GAIN",
+   "kind": "ctl",
+   "text": "Gain select. Unconnected is 9 dB (the default). GND gives 12 dB, Vin gives 6 dB. A 100 kohm resistor from GAIN to GND gives 15 dB, and from GAIN to Vin gives 3 dB (guide).",
+   "tags": []
+  },
+  {
+   "id": "DIN",
+   "name": "DIN",
+   "kind": "sig_in",
+   "text": "I2S data in. Left and right data share this pin. It takes 3.3 to 5 V logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "BCLK",
+   "name": "BCLK",
+   "kind": "sig_in",
+   "text": "I2S bit clock: tells the amp when to read each data bit. 3.3 to 5 V logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "LRC",
+   "name": "LRC",
+   "kind": "sig_in",
+   "text": "I2S left/right clock: says which channel the data on DIN belongs to. 3.3 to 5 V logic (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "amp",
+   "name": "MAX98357A amplifier chip",
+   "text": "The MAX98357A: it turns I2S digital audio into a high-current PWM output that drives the speaker. It has no analog input."
+  }
+ ],
+ "gotchas": [
+  "It is a speaker amplifier, not a pre-amp: do not connect a line-level output to a speaker terminal.",
+  "The speaker outputs are bridge-tied, so neither speaker wire goes to ground.",
+  "The guide says to power it from 5 V for the most output, even when the logic is 3.3 V.",
+  "Changing GAIN needs a power reset to take effect."
+ ],
+ "model_notes": "Outline, holes, header pads with silkscreen labels and component positions are exact, from https://github.com/adafruit/Adafruit-MAX98357-I2S-Amp-Breakout (Adafruit MAX98357 Breakout.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed. The I2S driver used by the sketch is the ESP32 core's legacy driver (driver/i2s.h).",
+ "sources": [
+  {
+   "label": "Adafruit product 3006: I2S 3W Class D Amplifier Breakout - MAX98357A",
+   "url": "https://www.adafruit.com/product/3006",
+   "used_for": "product name, MAX98357A chip, 3 W class-D output"
+  },
+  {
+   "label": "Adafruit MAX98357 I2S Class-D Amp guide, mono pinouts",
+   "url": "https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/pinouts",
+   "used_for": "Vin 2.5 to 5.5 V, LRC/BCLK/DIN 3.3 to 5 V logic, GAIN settings, SD thresholds, power and speaker figures"
+  },
+  {
+   "label": "Adafruit MAX98357 Eagle file (Adafruit MAX98357 Breakout.brd)",
+   "url": "https://github.com/adafruit/Adafruit-MAX98357-I2S-Amp-Breakout",
+   "used_for": "board outline, holes, header pads and silkscreen labels (Vin, GND, SD, GAIN, DIN, BCLK, LRC)"
+  }
+ ],
+ "code": {
+  "title": "Play a 440 Hz tone over I2S (ESP32)",
+  "fqbn": "esp32:esp32:esp32",
+  "libraries": [],
+  "file": "code/tone_i2s/tone_i2s.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ]
+}

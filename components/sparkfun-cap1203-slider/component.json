@@ -1,0 +1,160 @@
+{
+ "id": "sparkfun-cap1203-slider",
+ "name": "Capacitive touch slider, CAP1203 (SparkFun Qwiic)",
+ "category": "sensor",
+ "summary": "A three-pad touch strip (left, middle, right) that reports touches over I2C and on an interrupt line, for buttons or sliders made of touch pads.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  27,
+  54,
+  51
+ ],
+ "specs": [
+  [
+   "Pads",
+   "three capacitive touch pads (left, middle, right)"
+  ],
+  [
+   "Chip",
+   "CAP1203 touch sensor"
+  ],
+  [
+   "Supply",
+   "3.3 V (Qwiic)"
+  ],
+  [
+   "Interrupt",
+   "INT, active low, goes low on a touch (guide)"
+  ],
+  [
+   "Board",
+   "38.1 x 25.4 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CS1",
+   "name": "CS1",
+   "kind": "analog",
+   "text": "Capacitive sense input for the left pad (CS1). The board's own left pad is wired here. Guide: this pin is for breaking out your own pads.",
+   "tags": []
+  },
+  {
+   "id": "CS2",
+   "name": "CS2",
+   "kind": "analog",
+   "text": "Capacitive sense input for the middle pad (CS2). Same as CS1, for the middle pad.",
+   "tags": []
+  },
+  {
+   "id": "CS3",
+   "name": "CS3",
+   "kind": "analog",
+   "text": "Capacitive sense input for the right pad (CS3). Same as CS1, for the right pad.",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "V3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V in, the Qwiic system's voltage (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt output, active low and open drain: goes low when the chip has news, so your code need not poll.",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "CAP1203",
+   "text": "The CAP1203 touch sensor controller, which reads the three pads and sets the INT line (guide)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "The pads are read by the CAP1203 only. Changing the sensitivity is only recommended when you break out your own pads (guide).",
+  "The INT line goes low on every touch. Use it to avoid polling; the green LED on the front also lights on an interrupt (guide).",
+  "The I2C pull-ups and the LED can be disabled with jumpers on the back. Cut the I2C pull-up jumper if other devices already pull the bus up (guide)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Capacitive_Touch_Slider_EagleFiles.zip (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The left, middle and right pads are CS1, CS2 and CS3 on the breakout pins (guide).",
+ "sources": [
+  {
+   "label": "SparkFun product 15344: Capacitive touch slider, CAP1203 (SparkFun Qwiic)",
+   "url": "https://www.sparkfun.com/products/15344",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/capacitive-touch-slider-cap1203-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Capacitive_Touch_Slider_EagleFiles.zip)",
+   "url": "https://cdn.sparkfun.com/assets/d/4/f/c/a/SparkFun_Capacitive_Touch_Slider_EagleFiles.zip",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "V3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}
