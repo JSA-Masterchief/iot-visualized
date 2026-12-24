@@ -226,7 +226,8 @@ def compile_all(comps, errs):
     env.setdefault("ARDUINO_DIRECTORIES_USER", str(ROOT / ".cache" / "arduino"))
     run = lambda *a: subprocess.run([cli, *a], capture_output=True, text=True, env=env,
                                     encoding="utf-8", errors="replace")
-    libs = sorted({l for c in comps.values() for l in c["code"].get("libraries", [])})
+    only_ids = set(filter(None, os.environ.get("ONLY", "").split(",")))
+    libs = sorted({l for cid, c in comps.items() if not only_ids or cid in only_ids for l in c["code"].get("libraries", [])})
     if libs:
         r = run("lib", "install", *libs)
         if r.returncode != 0:
