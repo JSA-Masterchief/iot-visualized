@@ -1,0 +1,237 @@
+{
+ "id": "pololu-a4988",
+ "name": "A4988 stepper motor driver carrier (Pololu)",
+ "category": "output",
+ "summary": "Drives one bipolar stepper motor with STEP and DIR pins, in five microstep modes, on a 0.6 by 0.8 inch board.",
+ "interfaces": [
+  "step and direction"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Motor supply (VMOT)",
+   "8 to 35 V (product page)"
+  ],
+  [
+   "Logic supply (VDD)",
+   "3 to 5.5 V"
+  ],
+  [
+   "Output current",
+   "about 1 A per coil without a heat sink (rated 2 A with cooling)"
+  ],
+  [
+   "Microsteps",
+   "full, 1/2, 1/4, 1/8, 1/16"
+  ],
+  [
+   "Current limit",
+   "set with the trimmer; VREF = 8 x I x 0.068 ohm (product page)"
+  ],
+  [
+   "Board",
+   "0.6 x 0.8 in (15.2 x 20.3 mm), 16 pins on two rows of 8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VMOT",
+   "name": "VMOT",
+   "kind": "power",
+   "text": "Motor supply, 8 to 35 V (product page). Put a large electrolytic capacitor across VMOT and GND close to the board. Do not plug or unplug the motor while this is powered.",
+   "tags": [],
+   "accepts": [
+    8,
+    35
+   ]
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Both GND pins are the same net.",
+   "tags": []
+  },
+  {
+   "id": "2B",
+   "name": "2B",
+   "kind": "lead",
+   "text": "Motor coil 2, end B. Coil 2 runs between 2A and 2B.",
+   "tags": []
+  },
+  {
+   "id": "2A",
+   "name": "2A",
+   "kind": "lead",
+   "text": "Motor coil 2, end A.",
+   "tags": []
+  },
+  {
+   "id": "1A",
+   "name": "1A",
+   "kind": "lead",
+   "text": "Motor coil 1, end A. Coil 1 runs between 1A and 1B.",
+   "tags": []
+  },
+  {
+   "id": "1B",
+   "name": "1B",
+   "kind": "lead",
+   "text": "Motor coil 1, end B.",
+   "tags": []
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Logic supply, 3 to 5.5 V (product page). Use 5 V with an Uno. Separate from VMOT.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.5
+   ]
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (second GND pin).",
+   "tags": []
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Enable, active low (overbar on the silkscreen). Low runs the outputs; high turns them off. Tie it to GND to keep the driver on.",
+   "tags": []
+  },
+  {
+   "id": "MS1",
+   "name": "MS1",
+   "kind": "sig_in",
+   "text": "Microstep select 1, internal pull-down (100k). Leave MS1 to MS3 open for full steps.",
+   "tags": []
+  },
+  {
+   "id": "MS2",
+   "name": "MS2",
+   "kind": "sig_in",
+   "text": "Microstep select 2, internal pull-down (50k). MS1 to MS3 together pick half, quarter, eighth or sixteenth steps (table on the product page).",
+   "tags": []
+  },
+  {
+   "id": "MS3",
+   "name": "MS3",
+   "kind": "sig_in",
+   "text": "Microstep select 3, internal pull-down (100k). The product page's table lists all five modes.",
+   "tags": []
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "Reset, active low. The product page says it floats: tie it to SLP (next to it) so the driver is enabled.",
+   "tags": []
+  },
+  {
+   "id": "SLP",
+   "name": "SLP",
+   "kind": "sig_in",
+   "text": "Sleep, active low. Drive it high to run the driver. Tie it to RST, or to 5 V.",
+   "tags": []
+  },
+  {
+   "id": "STEP",
+   "name": "STEP",
+   "kind": "sig_in",
+   "text": "Each rising edge moves the motor one microstep. The product page says STEP has no internal pull, so never leave it floating.",
+   "tags": []
+  },
+  {
+   "id": "DIR",
+   "name": "DIR",
+   "kind": "sig_in",
+   "text": "Direction: a high or low level picks the turn direction. Not pulled to a level internally either.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "A4988 driver IC",
+   "text": "Allegro's microstepping driver. It turns each STEP pulse into the right current in the coils, with current limiting and over-temperature protection."
+  },
+  {
+   "id": "pot",
+   "name": "Current trimmer",
+   "text": "Sets the maximum coil current. Turn it while measuring the coil current or the VREF test point."
+  }
+ ],
+ "gotchas": [
+  "Plugging or unplugging the motor while the driver is powered can destroy it (product page).",
+  "The board uses low-ESR ceramic capacitors, so long supply wires can cause voltage spikes above the 35 V limit. Put a large electrolytic capacitor across VMOT and GND.",
+  "RST floats on the board, so tie it to SLP or the driver stays off. EN is active low: tie it to GND to keep the driver on.",
+  "Full steps need MS1, MS2 and MS3 left open. Microstepping needs the current limit set low enough, or the motor skips steps (product page)."
+ ],
+ "model_notes": "Board size (0.6 x 0.8 in) and the two 1x8 header rows (0.5 in apart, 0.1 in pitch) follow Pololu's dimensioned photo. Pin names are the ones printed on the back of the board, and the columns are mirrored to match the top view (picture 0J10063, which shows the driver IC and trimmer). The driver IC, trimmer and capacitors are placed by eye.",
+ "sources": [
+  {
+   "label": "Pololu product 1182: A4988 Stepper Motor Driver Carrier",
+   "url": "https://www.pololu.com/product/1182",
+   "used_for": "specs, pins, supply ranges, microstep table, current-limit formula, warnings"
+  },
+  {
+   "label": "Pololu A4988 carrier photo with dimensions (picture 0J10061)",
+   "url": "https://a.pololu-files.com/picture/0J10061.1200.jpg",
+   "used_for": "board size 0.6 x 0.8 in and the pin names in order (back side)"
+  },
+  {
+   "label": "Pololu A4988 carrier top view (picture 0J10063)",
+   "url": "https://a.pololu-files.com/picture/0J10063.1200.jpg",
+   "used_for": "component side, confirms the mirrored column order"
+  }
+ ],
+ "code": {
+  "title": "Full-step test: one turn, then reverse",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/step_one_turn/step_one_turn.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND_1",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "STEP",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "DIR",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "EN",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "RST",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "SLP",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  }
+ ]
+}

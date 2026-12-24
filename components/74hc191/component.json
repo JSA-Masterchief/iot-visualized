@@ -1,0 +1,286 @@
+{
+ "id": "74hc191",
+ "name": "74HC191 4-bit binary up/down counter",
+ "category": "ic",
+ "summary": "A binary (0 to 15) up/down counter with parallel preset. Same pins as the 74HC190, but it counts in binary.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2 to 6 V (HC)"
+  ],
+  [
+   "Logic",
+   "CMOS, 5 V compatible"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "DATA_B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Preset data input B (bit 1). Loaded when LOAD is LOW.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "QB",
+   "name": "QB",
+   "kind": "sig_out",
+   "text": "Counter output B.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QA",
+   "name": "QA",
+   "kind": "sig_out",
+   "text": "Counter output A (bit 0).",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CTEN",
+   "name": "CTEN (count enable)",
+   "kind": "sig_in",
+   "text": "Count enable, active LOW. LOW lets the counter count; HIGH stops it.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "DU",
+   "name": "D/U (down/up)",
+   "kind": "sig_in",
+   "text": "Direction: HIGH counts down, LOW counts up.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "QC",
+   "name": "QC",
+   "kind": "sig_out",
+   "text": "Counter output C.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QD",
+   "name": "QD",
+   "kind": "sig_out",
+   "text": "Counter output D (bit 3).",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "DATA_D",
+   "name": "D",
+   "kind": "sig_in",
+   "text": "Preset data input D.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "DATA_C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Preset data input C.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "LOAD",
+   "name": "LOAD (parallel load)",
+   "kind": "sig_in",
+   "text": "Asynchronous parallel load, active LOW. LOW loads A to D into the counter at once.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "MAXMIN",
+   "name": "MAX/MIN",
+   "kind": "sig_out",
+   "text": "Goes HIGH at the maximum or minimum count, used with RCO for cascading.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "RCO",
+   "name": "RCO (ripple clock out)",
+   "kind": "sig_out",
+   "text": "Ripple clock output, active LOW. Feeds the clock of the next counter in a chain.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CLK",
+   "name": "CLK (clock)",
+   "kind": "sig_in",
+   "text": "Clock input: the counter changes on a low-to-high edge while CTEN is LOW.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "DATA_A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Preset data input A (bit 0).",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2 to 6 V. Put a 100 nF capacitor from here to GND, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    2.0,
+    6.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A binary up/down counter with preset inputs A to D, a ripple clock output and up/down control."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Same pin layout as the 74HC190. The only difference is the count: 0 to 15 here, 0 to 9 on the 190.",
+  "LOAD is active LOW and asynchronous, like the 190: tie it HIGH when you do not preset.",
+  "CTEN must be LOW to count."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet's pin drawing.",
+ "sources": [
+  {
+   "label": "TI CD74HC191 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc191.pdf",
+   "used_for": "pin drawing (top view), function description, supply range"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Count 0 to 15",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/count_74hc191/count_74hc191.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "QA",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "QB",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "QC",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "QD",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "LOAD",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "CTEN",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "DU",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "DATA_A",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "DATA_B",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "DATA_C",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "DATA_D",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

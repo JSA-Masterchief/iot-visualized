@@ -1,0 +1,94 @@
+{
+ "id": "battery-9v",
+ "name": "9 V alkaline battery (522)",
+ "category": "power",
+ "summary": "The rectangular 9 V battery with two snap terminals: alkaline, non-rechargeable, about 48 mm tall, for small projects and smoke detectors.",
+ "interfaces": [],
+ "camera": [
+  16,
+  26,
+  40
+ ],
+ "specs": [
+  [
+   "Nominal voltage",
+   "9.0 V"
+  ],
+  [
+   "Chemistry",
+   "alkaline, Zn/MnO2"
+  ],
+  [
+   "Size",
+   "26.5 x 17.5 x 48.5 mm max"
+  ],
+  [
+   "Weight",
+   "45 g"
+  ],
+  [
+   "Terminal",
+   "miniature snap"
+  ],
+  [
+   "Shelf life",
+   "5 years at 21 C"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "PLUS",
+   "name": "+ (snap)",
+   "kind": "power",
+   "text": "Positive snap terminal, on the right when the snaps face you.",
+   "tags": [
+    "snap"
+   ],
+   "volts": 9.0
+  },
+  {
+   "id": "MINUS",
+   "name": "- (snap)",
+   "kind": "gnd",
+   "text": "Negative snap terminal, on the left.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "body",
+   "name": "Cell body",
+   "text": "Six small cells in series inside the rectangular case, giving 9 V."
+  }
+ ],
+ "gotchas": [
+  "The snap connector only fits one way: do not force it, and check which snap is + before you clip it on.",
+  "Alkaline 9 V cells are not rechargeable. Their voltage drops fast: at the 10 mA draw in the datasheet charts, the output sags well below 9 V.",
+  "A 9 V cell cannot power a 5 V Arduino directly through its pins; use a regulator or the barrel jack."
+ ],
+ "model_notes": "Overall dimensions from the datasheet; the snap positions, the cap and the label are approximate.",
+ "sources": [
+  {
+   "label": "Energizer 522 9 V datasheet (PDF)",
+   "url": "https://data.energizer.com/pdfs/522.pdf",
+   "used_for": "9.0 V, 26.5 x 17.5 x 48.5 mm max, 45 g, snap terminal"
+  }
+ ],
+ "code": {
+  "title": "Read the 9 V cell",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/nine_v_read/nine_v_read.ino"
+ },
+ "wiring": [
+  {
+   "pin": "PLUS",
+   "to": "arduino-uno-r3:A0",
+   "via": "20 kOhm"
+  },
+  {
+   "pin": "MINUS",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

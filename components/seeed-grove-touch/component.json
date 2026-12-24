@@ -1,0 +1,108 @@
+{
+ "id": "seeed-grove-touch",
+ "name": "Grove touch sensor (capacitive, digital)",
+ "category": "sensor",
+ "summary": "A capacitive touch pad on a Grove module. It goes HIGH when a finger touches the pad or stays close to it.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "2.0 to 5.5 V (wiki)"
+  ],
+  [
+   "Current",
+   "about 1.5 to 3 uA at VCC 3 V (wiki)"
+  ],
+  [
+   "Response time",
+   "60 to 220 ms (wiki)"
+  ],
+  [
+   "Output",
+   "HIGH while touched (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "sig_out",
+   "text": "Digital output: HIGH while the pad is touched or a finger is near (wiki). The wiki wires it to D2.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not used, per the wiki's wiring table.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2.0 to 5.5 V (wiki).",
+   "tags": [],
+   "accepts": [
+    2.0,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "pad",
+   "name": "Touch pad",
+   "text": "A copper pad. The chip senses the change in capacitance a finger makes, even without direct contact (wiki)."
+  }
+ ],
+ "gotchas": [
+  "It senses a finger close to the pad, not only touch. Expect a short delay (60 to 220 ms) between touch and output.",
+  "The output is HIGH while touched, so an active-high check is correct.",
+  "The wiki lists the output as active high with a CMOS output in its mode table.",
+  "Its supply current is only microamps, so it can stay powered for long periods."
+ ],
+ "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The pad is a simplified disc placed by eye.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove - Touch Sensor",
+   "url": "https://wiki.seeedstudio.com/Grove-Touch_Sensor/",
+   "used_for": "capacitive sensing, voltage and current, response time, HIGH-when-touched output, D2 example"
+  }
+ ],
+ "code": {
+  "title": "Touch on D2",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_touch/read_touch.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

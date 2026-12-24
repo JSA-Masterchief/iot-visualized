@@ -1,0 +1,103 @@
+{
+ "id": "mje3055",
+ "name": "MJE3055 NPN power transistor (10 A)",
+ "category": "basic",
+ "summary": "A 10 A, 75 W NPN in a TO-220 case: a rugged switch and amplifier for motors and heaters that a small transistor cannot drive.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Type",
+   "NPN, TO-220"
+  ],
+  [
+   "Collector current",
+   "10 A"
+  ],
+  [
+   "Collector-emitter voltage",
+   "60 V"
+  ],
+  [
+   "Power",
+   "75 W (case at 25 C)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Control input through a resistor. Needs a few hundred milliamps of base drive at full load.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "To the low side of the load. The tab is also the collector.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "To ground.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (collector)",
+   "text": "Electrically the collector. Insulate it from a grounded heatsink."
+  },
+  {
+   "id": "die",
+   "name": "NPN die",
+   "text": "A power NPN chip with a large emitter area."
+  }
+ ],
+ "gotchas": [
+  "A bipolar needs real base current at high load, not a few milliamps: check the hFE curves. A MOSFET is easier from a logic pin.",
+  "Its pin order (B, C, E) is not the same as the IRF's (G, D, S).",
+  "Inductive loads need a flyback diode across them."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet.",
+ "sources": [
+  {
+   "label": "ON Semiconductor MJE3055T datasheet (PDF)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/mje3055t-d.pdf",
+   "used_for": "pin order (1 Base, 2 Collector, 3 Emitter), 60 V, 10 A, 75 W"
+  }
+ ],
+ "code": {
+  "title": "PWM a motor",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/pwm_mje3055/pwm_mje3055.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D9",
+   "via": "1 kOhm"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

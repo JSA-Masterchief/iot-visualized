@@ -1,0 +1,168 @@
+{
+ "id": "lm2903",
+ "name": "LM2903 dual comparator",
+ "category": "ic",
+ "summary": "Two comparators: each output says whether its + input is above its - input.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2 to 30 V (single or split)"
+  ],
+  [
+   "Outputs",
+   "open-collector"
+  ],
+  [
+   "Package",
+   "DIP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OUT1",
+   "name": "1OUT",
+   "kind": "sig_out",
+   "text": "Output of comparator 1. Open-collector: it can only pull LOW, so use a pull-up resistor to the supply.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "IN1M",
+   "name": "1IN-",
+   "kind": "sig_in",
+   "text": "Inverting input of comparator 1.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "IN1P",
+   "name": "1IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of comparator 1.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "IN2P",
+   "name": "2IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of comparator 2.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "IN2M",
+   "name": "2IN-",
+   "kind": "sig_in",
+   "text": "Inverting input of comparator 2.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "OUT2",
+   "name": "2OUT",
+   "kind": "sig_out",
+   "text": "Output of comparator 2. Open-collector, as above.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2 to 30 V (the datasheet's range for the non-V part). Put a 100 nF capacitor close to the chip.",
+   "tags": [
+    "pin 8"
+   ],
+   "accepts": [
+    2.0,
+    30.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Two comparators with open-collector outputs that work from a single supply down to GND."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The output is open-collector: with nothing on it, it floats. Add a pull-up (for example 10 kOhm to 5 V) before reading it with the Uno.",
+  "The datasheet lists several variants (for example a V part with a higher supply limit). Check the suffix before you choose the supply.",
+  "Keep the supply within the range for your variant: the non-V part is listed at 2 to 30 V."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-8_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet's Pin Functions table.",
+ "sources": [
+  {
+   "label": "TI LM2903 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2903.pdf",
+   "used_for": "pin table, supply range (2 to 30 V), open-collector outputs"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Compare a sensor to a level",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/compare_lm2903/compare_lm2903.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "OUT1",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "IN1M",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "IN1P",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_2"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  }
+ ]
+}

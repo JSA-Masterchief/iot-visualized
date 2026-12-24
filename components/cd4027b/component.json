@@ -1,0 +1,284 @@
+{
+ "id": "cd4027b",
+ "name": "CD4027B dual JK flip-flop",
+ "category": "ic",
+ "summary": "Two JK flip-flops. On a rising clock edge: J=1,K=0 sets Q; J=0,K=1 resets Q; J=K=0 holds. Set and reset act without the clock.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3 to 18 V"
+  ],
+  [
+   "Clock",
+   "positive-going edge"
+  ],
+  [
+   "Set and reset",
+   "active HIGH, independent of the clock"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "Q2",
+   "name": "Q2",
+   "kind": "sig_out",
+   "text": "Output of flip-flop 2.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q2N",
+   "name": "Q2 (inverted)",
+   "kind": "sig_out",
+   "text": "Inverted output of flip-flop 2.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CLK2",
+   "name": "CLOCK2",
+   "kind": "sig_in",
+   "text": "Clock of flip-flop 2. Data is taken on the positive-going edge.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "RST2",
+   "name": "RESET2",
+   "kind": "sig_in",
+   "text": "Reset of flip-flop 2. HIGH resets it; does not need the clock.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "K2",
+   "name": "K2",
+   "kind": "sig_in",
+   "text": "K input of flip-flop 2.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "J2",
+   "name": "J2",
+   "kind": "sig_in",
+   "text": "J input of flip-flop 2.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "SET2",
+   "name": "SET2",
+   "kind": "sig_in",
+   "text": "Set of flip-flop 2. HIGH sets it; does not need the clock.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (negative supply).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "SET1",
+   "name": "SET1",
+   "kind": "sig_in",
+   "text": "Set of flip-flop 1. HIGH sets it; does not need the clock.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "J1",
+   "name": "J1",
+   "kind": "sig_in",
+   "text": "J input of flip-flop 1.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "K1",
+   "name": "K1",
+   "kind": "sig_in",
+   "text": "K input of flip-flop 1.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "RST1",
+   "name": "RESET1",
+   "kind": "sig_in",
+   "text": "Reset of flip-flop 1. HIGH resets it; does not need the clock.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "CLK1",
+   "name": "CLOCK1",
+   "kind": "sig_in",
+   "text": "Clock of flip-flop 1.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "Q1N",
+   "name": "Q1 (inverted)",
+   "kind": "sig_out",
+   "text": "Inverted output of flip-flop 1.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q1",
+   "name": "Q1",
+   "kind": "sig_out",
+   "text": "Output of flip-flop 1.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 to 18 V. Put a 100 nF capacitor from here to VSS, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Two JK flip-flops with independent set and reset inputs."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "From the Device Functional Modes table: J=1, K=0 sets Q on the rising clock edge; J=0, K=1 resets it; J=K=0 holds it. The table does not list J=K=1 as a toggle, so do not rely on it.",
+  "Set and reset work HIGH and do not wait for the clock: keep them LOW (tie to VSS) when you only want the clock to act.",
+  "Unused J, K, set and reset inputs must be tied to VSS or VDD, never left open."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-16_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4027B datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4027b.pdf",
+   "used_for": "pin functions table, device functional modes table, supply range"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Store a bit with JK inputs",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/jk_cd4027b/jk_cd4027b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "J1",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "K1",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "CLK1",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "Q1",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "SET1",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "RST1",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "CLK2",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "J2",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "K2",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "RST2",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "SET2",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

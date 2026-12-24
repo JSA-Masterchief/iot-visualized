@@ -1,0 +1,102 @@
+{
+ "id": "2n3055",
+ "name": "2N3055 power transistor (TO-3)",
+ "category": "basic",
+ "summary": "The old workhorse: a 15 A NPN in a big steel TO-3 can, bolted to a heatsink. Found in linear power supplies and audio amplifiers.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Type",
+   "NPN, TO-3"
+  ],
+  [
+   "Collector current",
+   "15 A"
+  ],
+  [
+   "Collector-emitter voltage",
+   "60 V"
+  ],
+  [
+   "Power",
+   "115 W (case at 25 C)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Control input (pin 1). Through a resistor from the driver.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "To ground in a low-side switch (pin 2).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Collector (case)",
+   "kind": "lead",
+   "text": "The metal case is the collector. Bolt it to a heatsink, and insulate it from any grounded chassis.",
+   "tags": [
+    "case"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "NPN die",
+   "text": "A large NPN chip with many emitter fingers to share the current."
+  },
+  {
+   "id": "cap",
+   "name": "Metal can",
+   "text": "The case is the collector, so it is live at the load's voltage, not at ground."
+  }
+ ],
+ "gotchas": [
+  "The collector is the case, not a pin: mounting it to a grounded heatsink without an insulating washer shorts the collector to ground.",
+  "Pin 1 is the base here and the emitter is pin 2; a TO-220 part puts the base on pin 1 too, but the case is different.",
+  "Use a heatsink and a thermal compound; 115 W needs the case kept cool."
+ ],
+ "model_notes": "Pin order and case are from the datasheet; the flange and pin positions are approximate, not measured from the drawing.",
+ "sources": [
+  {
+   "label": "ON Semiconductor 2N3055 datasheet (PDF)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/2n3055-d.pdf",
+   "used_for": "pin order (style 1, case = collector), 15 A, 60 V, 115 W"
+  }
+ ],
+ "code": {
+  "title": "Switch a small load",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_2n3055/switch_2n3055.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "1 kOhm"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

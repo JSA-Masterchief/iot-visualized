@@ -1,0 +1,238 @@
+{
+ "id": "cd4066b",
+ "name": "CD4066B quad bilateral switch",
+ "category": "ic",
+ "summary": "Four switches. A HIGH on a switch's control pin connects its two signal pins; LOW disconnects them.",
+ "interfaces": [
+  "Analog switch"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3 to 18 V"
+  ],
+  [
+   "Switches",
+   "4 independent"
+  ],
+  [
+   "Control",
+   "HIGH = on, LOW = off (high-impedance)"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SA_IO",
+   "name": "SIG A (in/out)",
+   "kind": "io",
+   "text": "Signal pin of switch A. Either side can be the input or the output.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "SA_OUT",
+   "name": "SIG A (out/in)",
+   "kind": "io",
+   "text": "The other signal pin of switch A.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "SB_OUT",
+   "name": "SIG B (out/in)",
+   "kind": "io",
+   "text": "Signal pin of switch B.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "SB_IO",
+   "name": "SIG B (in/out)",
+   "kind": "io",
+   "text": "The other signal pin of switch B.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "CB",
+   "name": "CONTROL B",
+   "kind": "sig_in",
+   "text": "Control of switch B. HIGH closes it; LOW makes it high-impedance (open).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "CC",
+   "name": "CONTROL C",
+   "kind": "sig_in",
+   "text": "Control of switch C. HIGH closes it; LOW opens it.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (negative supply).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "SC_IO",
+   "name": "SIG C (in/out)",
+   "kind": "io",
+   "text": "Signal pin of switch C.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "SC_OUT",
+   "name": "SIG C (out/in)",
+   "kind": "io",
+   "text": "The other signal pin of switch C.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "SD_OUT",
+   "name": "SIG D (out/in)",
+   "kind": "io",
+   "text": "Signal pin of switch D.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "SD_IO",
+   "name": "SIG D (in/out)",
+   "kind": "io",
+   "text": "The other signal pin of switch D.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "CD",
+   "name": "CONTROL D",
+   "kind": "sig_in",
+   "text": "Control of switch D. HIGH closes it; LOW opens it.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "CA",
+   "name": "CONTROL A",
+   "kind": "sig_in",
+   "text": "Control of switch A. HIGH closes it; LOW opens it.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 to 18 V. Put a 100 nF capacitor from here to VSS, close to the chip.",
+   "tags": [
+    "pin 14"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four bilateral switches, each with its own control pin. Works for digital and analog signals."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Control HIGH closes a switch and LOW opens it (Table 7-1, Function Table). Tie unused controls LOW so they stay open.",
+  "A switch passes analog voltages too, but only up to the supply rails. Keep the signal between VSS and VDD.",
+  "It is not the 74HC4066 that is already in the library: the CD4066B pinout is different (control pins are 5, 6, 12, 13)."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4066B datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4066b.pdf",
+   "used_for": "pin functions table, function table (control polarity), supply range"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Switch a signal on and off",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_cd4066b/switch_cd4066b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "SA_IO",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "SA_OUT",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "CA",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "CB",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "CC",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "CD",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

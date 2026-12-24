@@ -1,0 +1,102 @@
+{
+ "id": "irlb8721",
+ "name": "IRLB8721 logic-level MOSFET",
+ "category": "basic",
+ "summary": "A 30 V logic-level MOSFET in TO-220 with 8.7 milliohm on-resistance at 10 V: a good switch from a 5 V pin for low-voltage motors and LED loads.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Drain-source voltage",
+   "30 V"
+  ],
+  [
+   "On-resistance",
+   "8.7 mOhm max at 10 V gate"
+  ],
+  [
+   "Total gate charge",
+   "7.6 nC typical"
+  ],
+  [
+   "Package",
+   "TO-220AB"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Control input. Logic-level: 4.5 V gives the low on-resistance. Add a 100 to 220 Ohm series resistor and a 10 kOhm pull-down.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "To the low side of the load. The tab is also the drain.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "To ground.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (drain)",
+   "text": "Electrically the drain. Insulate it from a grounded heatsink."
+  },
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: G, D, S from left to right."
+  }
+ ],
+ "gotchas": [
+  "30 V is the limit: do not switch a 12 V battery with a spike above it.",
+  "The 8.7 mOhm figure is at 10 V on the gate; the datasheet gives a separate, higher on-resistance at 4.5 V: use that one for a 5 V pin.",
+  "Inductive loads need a flyback diode."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet.",
+ "sources": [
+  {
+   "label": "Infineon IRLB8721PbF datasheet (PDF)",
+   "url": "https://www.infineon.com/dgdl/irlb8721pbf.pdf",
+   "used_for": "pin order G-D-S, 30 V, 8.7 mOhm, 7.6 nC"
+  }
+ ],
+ "code": {
+  "title": "PWM an LED strip",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/pwm_irlb8721/pwm_irlb8721.ino"
+ },
+ "wiring": [
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D9",
+   "via": "220 Ohm"
+  },
+  {
+   "pin": "S",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

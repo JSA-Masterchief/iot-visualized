@@ -1,0 +1,225 @@
+{
+ "id": "pololu-drv8834",
+ "name": "DRV8834 low-voltage stepper motor driver carrier (Pololu)",
+ "category": "output",
+ "summary": "A stepper driver for low motor voltages, from 2.5 to 10.8 V, with down to 1/32 microstepping and no separate logic supply.",
+ "interfaces": [
+  "step and direction"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Motor supply (VMOT)",
+   "2.5 to 10.8 V (product page)"
+  ],
+  [
+   "Output current",
+   "1.5 A per phase continuously without a heat sink, 2 A peak (product page)"
+  ],
+  [
+   "Logic",
+   "built-in regulator; SLEEP high at 2.5 to 5.5 V (product page)"
+  ],
+  [
+   "Microsteps",
+   "full, 1/2, 1/4, 1/8, 1/16, 1/32"
+  ],
+  [
+   "Current limit",
+   "I = 2 x VREF (product page)"
+  ],
+  [
+   "Board",
+   "0.6 x 0.8 in (15.2 x 20.3 mm), 16 pins on two rows of 8"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "DRV8834 driver IC",
+   "text": "TI's low-voltage microstepping driver with current limiting and over-temperature protection."
+  },
+  {
+   "id": "pot",
+   "name": "Current trimmer",
+   "text": "Sets the current limit. The page explains the VREF test point and the current-limit equation."
+  }
+ ],
+ "gotchas": [
+  "Long supply wires can cause LC spikes above the 11.8 V maximum that the page warns about, even at lower supply voltages. Add a large electrolytic capacitor across VMOT and GND.",
+  "SLP must be high to run. The board pulls it low internally, so an unconnected SLP leaves the driver off.",
+  "CONFIG and VREF are optional pins on jumpers, not on the header by default (page). Leave them alone unless you need them.",
+  "Pinout and size are close to the A4988 carrier, so it can replace one in many designs (page), but M0 and M1 select modes differently."
+ ],
+ "model_notes": "Board size (0.6 x 0.8 in) and the 1x8 header rows follow Pololu's dimensioned photo of the back of the board. The pin names come from that photo and are mirrored to the top view, the side with the chip and trimmer. The driver IC and trimmer are placed by eye.",
+ "sources": [
+  {
+   "label": "Pololu product 2134: DRV8834 Low-Voltage Stepper Motor Driver Carrier",
+   "url": "https://www.pololu.com/product/2134",
+   "used_for": "supply range, current, mode and pin behaviour, FAULT and CONFIG notes"
+  },
+  {
+   "label": "Pololu DRV8834 carrier photo with dimensions (picture 0J4347)",
+   "url": "https://a.pololu-files.com/picture/0J4347.1200.jpg",
+   "used_for": "board size and the pin names (back side, mirrored here)"
+  },
+  {
+   "label": "TI DRV8834 datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8834.pdf",
+   "used_for": "driver IC reference for the pin names"
+  }
+ ],
+ "code": {
+  "title": "Full-step test: one turn, then reverse",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/step_one_turn/step_one_turn.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND_1",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "EN",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "SLP",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "STEP",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "DIR",
+   "to": "arduino-uno-r3:D4"
+  }
+ ],
+ "pins": [
+  {
+   "id": "EN",
+   "name": "ENBL",
+   "kind": "sig_in",
+   "text": "Enable (overbar on the silkscreen). Pulled low by 200 kOhm inside, which enables the driver, so it can be left disconnected (page). Pull it high to disable the outputs.",
+   "tags": []
+  },
+  {
+   "id": "M0",
+   "name": "M0",
+   "kind": "sig_in",
+   "text": "Microstep select 0. Floats by default (page). M0 and M1 together pick full, half, 1/4, 1/8, 1/16 or 1/32 steps (table on the page).",
+   "tags": []
+  },
+  {
+   "id": "M1",
+   "name": "M1",
+   "kind": "sig_in",
+   "text": "Microstep select 1. Internal 200 kOhm pull-down (page), so leaving M0 and M1 open gives full steps.",
+   "tags": []
+  },
+  {
+   "id": "CFG",
+   "name": "CONFIG",
+   "kind": "sig_in",
+   "text": "Optional. Selects the indexer mode (default, for stepper motors) or a phase/enable mode for brushed DC motors. Not connected to a header by default; a jumper enables it (page).",
+   "tags": []
+  },
+  {
+   "id": "REF",
+   "name": "VREF",
+   "kind": "analog",
+   "text": "Optional. The reference voltage for the current limit: current limit = 2 x VREF (page). Not connected to a header by default; a jumper enables it.",
+   "tags": []
+  },
+  {
+   "id": "SLP",
+   "name": "SLP",
+   "kind": "sig_in",
+   "text": "Sleep, active low on the chip (nSLEEP). Pulled low by 500 kOhm inside, so the driver is off until SLP is high (2.5 to 5.5 V logic, page).",
+   "tags": []
+  },
+  {
+   "id": "STEP",
+   "name": "STEP",
+   "kind": "sig_in",
+   "text": "Each rising edge moves the motor one microstep. Pulled low by 200 kOhm inside (page).",
+   "tags": []
+  },
+  {
+   "id": "DIR",
+   "name": "DIR",
+   "kind": "sig_in",
+   "text": "Direction. Pulled low by 200 kOhm inside (page).",
+   "tags": []
+  },
+  {
+   "id": "VMOT",
+   "name": "VMOT",
+   "kind": "power",
+   "text": "Motor supply, 2.5 to 10.8 V (page). Put a large electrolytic capacitor across VMOT and GND close to the board.",
+   "tags": [],
+   "accepts": [
+    2.5,
+    10.8
+   ]
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "B2",
+   "name": "B2",
+   "kind": "lead",
+   "text": "Motor coil B, end 2. Coil B runs between B1 and B2.",
+   "tags": []
+  },
+  {
+   "id": "B1",
+   "name": "B1",
+   "kind": "lead",
+   "text": "Motor coil B, end 1.",
+   "tags": []
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "lead",
+   "text": "Motor coil A, end 1. Coil A runs between A1 and A2.",
+   "tags": []
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "lead",
+   "text": "Motor coil A, end 2.",
+   "tags": []
+  },
+  {
+   "id": "FLT",
+   "name": "FLT",
+   "kind": "sig_out",
+   "text": "Fault output (overbar). Low on over-current, over-temperature or under-voltage. The board connects it to SLP through a 10k pull-up (page), so no external pull-up is needed while SLP is high.",
+   "tags": [],
+   "drives_v": 5.0
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (second GND pin).",
+   "tags": []
+  }
+ ]
+}

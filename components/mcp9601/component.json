@@ -1,0 +1,160 @@
+{
+ "id": "mcp9601",
+ "name": "MCP9601 thermocouple amplifier (Adafruit)",
+ "category": "sensor",
+ "summary": "An I2C thermocouple amplifier with four alert outputs and a choice of eight addresses: the newer version of the MCP9600 board.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "Interface",
+   "I2C"
+  ],
+  [
+   "Supply",
+   "3 V or 5 V (guide)"
+  ],
+  [
+   "Addresses",
+   "0x60 to 0x67 (guide)"
+  ],
+  [
+   "Default address",
+   "0x67"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "ADDR",
+   "name": "ADDR",
+   "kind": "ctl",
+   "text": "I2C address select. Not connected gives 0x67 (the default); tied to GND gives 0x60; resistors to GND give the in-between addresses (see the guide).",
+   "tags": []
+  },
+  {
+   "id": "A4",
+   "name": "A4",
+   "kind": "sig_out",
+   "text": "Alert 4 output (the guide: the alert pins).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "A3",
+   "name": "A3",
+   "kind": "sig_out",
+   "text": "Alert 3 output.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "sig_out",
+   "text": "Alert 2 output.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "sig_out",
+   "text": "Alert 1 output.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. The guide says it has a 10K pull-up on this pin.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock. The guide says it has a 10K pull-up on this pin.",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your microcontroller.",
+   "tags": []
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3 V to 5 V (the guide: 3V or 5V). Give it the same voltage as your microcontroller's logic.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "amp",
+   "name": "MCP9601 amplifier",
+   "text": "The MCP9601 chip: it reads the thermocouple, compensates for the cold junction and reports over I2C."
+  },
+  {
+   "id": "qt",
+   "name": "STEMMA QT connector",
+   "text": "A 4-pin JST SH socket carrying power and I2C, for plug-in cables with no soldering."
+  }
+ ],
+ "gotchas": [
+  "The default address is 0x67. Tie ADDR to GND for 0x60; the other addresses need a resistor, from the datasheet's table.",
+  "The jumpers labelled 43k and 22k on the back also change the address (guide).",
+  "The alert pins are outputs; leave them unconnected unless you use them."
+ ],
+ "sources": [
+  {
+   "label": "Adafruit guide: MCP9601 I2C thermocouple amplifier pinouts",
+   "url": "https://learn.adafruit.com/adafruit-mcp9601/pinouts",
+   "used_for": "pin names (VIN, GND, SCL, SDA, ADDR, A1-A4 alert pins), the 3 V or 5 V input, the address options and the default 0x67"
+  },
+  {
+   "label": "Adafruit PCB files: Adafruit-MCP9601-PCB",
+   "url": "https://github.com/adafruit/Adafruit-MCP9601-PCB",
+   "used_for": "board outline, holes, header pads and labels from Adafruit MCP9601.brd"
+  }
+ ],
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "model_notes": "Board outline, mounting holes, header pads and their silkscreen labels are exact, from Adafruit MCP9601.brd in https://github.com/adafruit/Adafruit-MCP9601-PCB. Each label was read from the file beside its pad and matched to the guide's pin name. Chips and connectors are simplified boxes. Pads without a listed pin are drawn only. The guide lists 0x60 and 0x67 only; the in-between addresses need resistor values from the datasheet, which this part does not give.",
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

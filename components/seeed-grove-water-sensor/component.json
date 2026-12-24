@@ -1,0 +1,104 @@
+{
+ "id": "seeed-grove-water-sensor",
+ "name": "Grove water sensor (digital)",
+ "category": "sensor",
+ "summary": "Two bare conducting wires that tell you whether they are dry or under water. The output is a plain digital LOW/HIGH.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Working voltage",
+   "4.75 to 5.25 V, 5 V typical (wiki)"
+  ],
+  [
+   "Current",
+   "under 20 mA (wiki)"
+  ],
+  [
+   "Output",
+   "LOW when water is on the bare wires, HIGH otherwise (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "sig_out",
+   "text": "Digital output: LOW when water bridges the bare wires, HIGH when they are dry (wiki). The wiki wires it to D2.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not used, per the wiki's wiring table.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 4.75 to 5.25 V (wiki). Use the Uno's 5V pin.",
+   "tags": [],
+   "accepts": [
+    4.75,
+    5.25
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "wires",
+   "name": "Bare conducting wires",
+   "text": "Two traces with a weak 1 MOhm pull-up on the sensor traces (wiki). Water between them pulls the signal LOW."
+  }
+ ],
+ "gotchas": [
+  "The wiki says it reads LOW in water: invert your logic if you expect HIGH to mean wet.",
+  "It reports wet or dry only, not how much water. The wiki lists dry, damp and immersed as the states the module indicates.",
+  "Keep the wires bare of insulation: the wiki's design uses the exposed conductors.",
+  "Wire it to 5 V (wiki's 4.75 to 5.25 V range)."
+ ],
+ "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The two wire traces are simplified strips placed by eye.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove - Water Sensor",
+   "url": "https://wiki.seeedstudio.com/Grove-Water_Sensor/",
+   "used_for": "LOW-when-wet output, voltage and current table, D2 wiring, 1 MOhm pull-up note"
+  }
+ ],
+ "code": {
+  "title": "Report water on D2",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/report_water/report_water.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

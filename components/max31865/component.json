@@ -1,0 +1,166 @@
+{
+ "id": "max31865",
+ "name": "MAX31865 RTD amplifier (Adafruit)",
+ "category": "sensor",
+ "summary": "An SPI amplifier for PT100 and PT1000 platinum resistance thermometers: it converts the RTD's resistance to a temperature.",
+ "interfaces": [
+  "SPI"
+ ],
+ "specs": [
+  [
+   "Sensor",
+   "PT100 or PT1000 RTD"
+  ],
+  [
+   "Interface",
+   "SPI"
+  ],
+  [
+   "Supply",
+   "3 to 5 V into VIN (guide)"
+  ],
+  [
+   "Wiring default",
+   "4-wire RTD (guide); 2- or 3-wire by jumpers"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3 to 5 V (guide). Give it the same voltage as your microcontroller's logic.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your microcontroller.",
+   "tags": []
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V output from the onboard regulator, for other 3.3 V parts (about 100 mA, per the guide).",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "CLK",
+   "name": "CLK",
+   "kind": "sig_in",
+   "text": "SPI clock (the guide calls it SCK).",
+   "tags": []
+  },
+  {
+   "id": "SDO",
+   "name": "SDO",
+   "kind": "sig_out",
+   "text": "SPI data out, from the MAX31865 to your microcontroller (guide: SDO).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "SDI",
+   "name": "SDI",
+   "kind": "sig_in",
+   "text": "SPI data in, from your microcontroller to the MAX31865 (guide: SDI).",
+   "tags": []
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "SPI chip select: drop it low to start an SPI transaction (guide: CS).",
+   "tags": []
+  },
+  {
+   "id": "RDY",
+   "name": "RDY",
+   "kind": "sig_out",
+   "text": "Data-ready indicator (guide: RDY). The Arduino driver does not use it.",
+   "tags": [],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "MAX31865 chip",
+   "text": "The MAX31865 chip: it drives the RTD and turns its resistance into a digital reading over SPI."
+  },
+  {
+   "id": "reg",
+   "name": "3.3 V regulator",
+   "text": "Makes the 3.3 V the chip needs from VIN."
+  }
+ ],
+ "gotchas": [
+  "The guide says the board is wired for 4-wire RTD use by default; solder the jumpers for 2- or 3-wire sensors.",
+  "The RTD and fault pads are on the terminal blocks, not the header.",
+  "The silkscreen says 3V3 and CLK; the guide says 3Vo and SCK. They are the same pins."
+ ],
+ "sources": [
+  {
+   "label": "Adafruit product 3328",
+   "url": "https://www.adafruit.com/product/3328",
+   "used_for": "specifications and supply range on the product page"
+  },
+  {
+   "label": "Adafruit guide: MAX31865 RTD PT100 or PT1000 amplifier pinouts",
+   "url": "https://learn.adafruit.com/adafruit-max31865-rtd-pt100-amplifier/pinouts",
+   "used_for": "pin names and roles (Vin, 3Vo, GND, SCK, SDO, SDI, CS, RDY), the 3-5 V input, the 4-wire default and the jumpers"
+  },
+  {
+   "label": "Adafruit PCB files: Adafruit-MAX31865-PCB",
+   "url": "https://github.com/adafruit/Adafruit-MAX31865-PCB",
+   "used_for": "board outline, holes, header pads and labels from Adafruit MAX31865.brd"
+  }
+ ],
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "model_notes": "Board outline, mounting holes, header pads and their silkscreen labels are exact, from Adafruit MAX31865.brd in https://github.com/adafruit/Adafruit-MAX31865-PCB. Each label was read from the file beside its pad and matched to the guide's pin name. Chips and connectors are simplified boxes. Pads without a listed pin are drawn only. The RTD+, RTD-, F+ and F- pads are on the terminal blocks and are drawn, not listed.",
+ "code": {
+  "title": "Read an RTD over SPI (Adafruit MAX31865 library)",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "Adafruit MAX31865 library"
+  ],
+  "file": "code/rtd_read/rtd_read.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "SDI",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "SDO",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  }
+ ]
+}

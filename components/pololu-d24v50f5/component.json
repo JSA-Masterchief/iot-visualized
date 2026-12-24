@@ -1,0 +1,113 @@
+{
+ "id": "pololu-d24v50f5",
+ "name": "D24V50F5 5 V step-down regulator, 5 A (Pololu)",
+ "category": "power",
+ "summary": "A 5 A switching regulator that turns 6 to 38 V into 5 V. It has an enable pin and runs cool compared with a linear regulator of the same output.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Output",
+   "5 V, 5 A typical maximum (product page)"
+  ],
+  [
+   "Input",
+   "6 to 38 V (product page)"
+  ],
+  [
+   "Efficiency",
+   "85 to 95 percent (product page)"
+  ],
+  [
+   "Quiescent current",
+   "under 1 mA (product page)"
+  ],
+  [
+   "Board",
+   "0.7 x 0.8 x 0.35 in (17.8 x 20.3 x 8.8 mm), five 0.1 in pins"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "EN",
+   "name": "ENABLE",
+   "kind": "sig_in",
+   "text": "Enable. Pulled up to VIN through 100k, so the board runs when this pin is open. Drive it below 0.6 V to put the board in its low-power state (page).",
+   "tags": []
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Input, 6 to 38 V (product page). The effective minimum is 5 V plus the dropout voltage, about 0.7 to 1.5 V depending on load (page).",
+   "tags": [],
+   "accepts": [
+    6,
+    38
+   ]
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Two GND pins are the same net.",
+   "tags": []
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (second GND pin).",
+   "tags": []
+  },
+  {
+   "id": "VOUT",
+   "name": "VOUT",
+   "kind": "power",
+   "text": "Regulated 5 V output, 5 A typical maximum (product page).",
+   "tags": [],
+   "volts": 5.0
+  }
+ ],
+ "parts": [
+  {
+   "id": "buck",
+   "name": "Buck regulator IC",
+   "text": "The switching regulator. It runs at a frequency that changes with load to keep the efficiency high."
+  },
+  {
+   "id": "coil",
+   "name": "Power inductor",
+   "text": "A large inductor that stores energy each switching cycle, so the output stays smooth at high current."
+  }
+ ],
+ "gotchas": [
+  "The page's input range starts at 6 V. The dropout voltage (0.7 to 1.5 V) sets the real floor, so keep VIN at least 1.5 V above 5 V.",
+  "Long leads can make the input spike above the 38 V maximum; the page's LC spike note applies here too.",
+  "The current limit falls as the regulator heats up (page note). A 5 A load needs cooling.",
+  "Driving ENABLE below 0.6 V switches the output off, but the board still draws a small current through its pull-up (page)."
+ ],
+ "model_notes": "Pin row and board outline follow Pololu's labelled top-view photo and its dimensions (0.7 x 0.8 in, five pins on 0.1 in). The IC, inductor and capacitor are placed by eye and are approximate.",
+ "sources": [
+  {
+   "label": "Pololu product 2851: 5V, 5A Step-Down Voltage Regulator D24V50F5",
+   "url": "https://www.pololu.com/product/2851",
+   "used_for": "specs, input range, dropout, ENABLE notes, board size 0.7 x 0.8 in"
+  },
+  {
+   "label": "Pololu D24V50F5 top view with labelled pinout (picture 0J5850)",
+   "url": "https://a.pololu-files.com/picture/0J5850.1200.jpg",
+   "used_for": "pin order: ENABLE, VIN, GND, GND, VOUT"
+  }
+ ],
+ "code": {
+  "title": "Check the 5 V output",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_5v_out_5a/check_5v_out_5a.ino"
+ }
+}

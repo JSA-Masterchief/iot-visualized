@@ -1,0 +1,189 @@
+{
+ "id": "seeed-xiao-esp32c6",
+ "name": "Seeed XIAO ESP32-C6",
+ "category": "board",
+ "summary": "The XIAO board with an ESP32-C6: Wi-Fi 6, Bluetooth 5.3 and Thread/Zigbee on a 21 x 17.8 mm board with a user LED.",
+ "interfaces": [
+  "GPIO",
+  "I2C",
+  "SPI",
+  "UART",
+  "ADC"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Processor",
+   "ESP32-C6, RISC-V (wiki): high-performance core up to 160 MHz, low-power core up to 20 MHz"
+  ],
+  [
+   "Radios",
+   "Wi-Fi 6, Bluetooth 5.3, Zigbee and Thread (wiki)"
+  ],
+  [
+   "Logic level",
+   "3.3 V"
+  ],
+  [
+   "Power in",
+   "5 V on USB-C (Type-C) (wiki)"
+  ],
+  [
+   "Peripherals",
+   "ADC, I2C, SPI, UART, GPIO (wiki pin map)"
+  ],
+  [
+   "On-board",
+   "1 user LED, reset and boot buttons (wiki)"
+  ],
+  [
+   "Board",
+   "21 x 17.8 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "analog",
+   "text": "Pad D0, GPIO0 (ADC1 channel 0). Also the low-power domain pin LP_GPIO0 in the wiki's pin map.",
+   "tags": []
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "analog",
+   "text": "Pad D1, GPIO1 (ADC1 channel 1). Also LP_GPIO1 in the wiki's pin map.",
+   "tags": []
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "analog",
+   "text": "Pad D2, GPIO2 (ADC1 channel 2). Also LP_GPIO2 in the wiki's pin map.",
+   "tags": []
+  },
+  {
+   "id": "D3",
+   "name": "D3",
+   "kind": "gpio",
+   "text": "Pad D3, GPIO21 (no ADC on this pad in the wiki's pin map).",
+   "tags": []
+  },
+  {
+   "id": "D4",
+   "name": "D4",
+   "kind": "gpio",
+   "text": "Pad D4, GPIO22, the I2C data line (SDA) by default (wiki pin map).",
+   "tags": []
+  },
+  {
+   "id": "D5",
+   "name": "D5",
+   "kind": "gpio",
+   "text": "Pad D5, GPIO23, the I2C clock line (SCL) by default (wiki pin map).",
+   "tags": []
+  },
+  {
+   "id": "D6",
+   "name": "D6",
+   "kind": "gpio",
+   "text": "Pad D6, GPIO16, the UART transmit pin (TX) in the wiki's pin map.",
+   "tags": []
+  },
+  {
+   "id": "VBUS",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V pad: USB 5 V from the Type-C port, or a 5 V input through a diode (wiki).",
+   "tags": [],
+   "volts": 5.0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "Regulated 3.3 V output (wiki pin map). Do not feed 5 V into this pin.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "D10",
+   "name": "D10",
+   "kind": "gpio",
+   "text": "Pad D10, GPIO18, the SPI MOSI line in the wiki's pin map.",
+   "tags": []
+  },
+  {
+   "id": "D9",
+   "name": "D9",
+   "kind": "gpio",
+   "text": "Pad D9, GPIO20, the SPI MISO line in the wiki's pin map.",
+   "tags": []
+  },
+  {
+   "id": "D8",
+   "name": "D8",
+   "kind": "gpio",
+   "text": "Pad D8, GPIO19, the SPI clock line in the wiki's pin map.",
+   "tags": []
+  },
+  {
+   "id": "D7",
+   "name": "D7",
+   "kind": "gpio",
+   "text": "Pad D7, GPIO17, the UART receive pin (RX) in the wiki's pin map.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "module",
+   "name": "ESP32-C6 RF module",
+   "text": "The ESP32-C6 chip and its radio circuits in one shielded module."
+  },
+  {
+   "id": "usb",
+   "name": "USB-C connector",
+   "text": "5 V input and the programming and serial connection (wiki)."
+  }
+ ],
+ "gotchas": [
+  "The user LED is on GPIO15 (wiki pin map). It is not a pad: you use it through code only.",
+  "The pinout picture marks GPIO3 and GPIO14 as RF antenna-switch controls (GPIO3 low enables the RF path, GPIO14 selects internal or external antenna). Leave those two pins alone.",
+  "The pads are 3.3 V logic. A 5 V sensor needs a level shifter.",
+  "GPIO9 is marked BOOT on the pinout picture. The wiki has a 'BootLoader Mode' section that explains how to use it."
+ ],
+ "model_notes": "Board outline (21 x 17.8 mm) and the 7-pad columns with 2.54 mm pitch come from Seeed's pinout picture for the XIAO ESP32-C6, the same layout as the C3. The pad rows are read from the picture by eye and are within about 0.5 mm. The RF module, USB-C and antenna are simplified boxes placed by eye.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Getting Started with XIAO ESP32C6",
+   "url": "https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/",
+   "used_for": "pin map, specs (21 x 17.8 mm, 5 V Type-C input, 1 user LED)"
+  },
+  {
+   "label": "Seeed XIAO ESP32-C6 front pinout picture",
+   "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32C6/img/XIAO_ESP32-C6_front_pinout.png",
+   "used_for": "pad order on both edges, GPIO numbers, RF and BOOT notes"
+  }
+ ],
+ "code": {
+  "title": "Blink the user LED (GPIO15)",
+  "fqbn": "esp32:esp32:XIAO_ESP32C6",
+  "libraries": [],
+  "file": "code/blink_user_led/blink_user_led.ino"
+ },
+ "max_input_v": 3.3,
+ "logic_v": 3.3
+}

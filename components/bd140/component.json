@@ -1,0 +1,103 @@
+{
+ "id": "bd140",
+ "name": "BD140 PNP power transistor",
+ "category": "basic",
+ "summary": "The PNP partner of the BD139: a medium-power switch for the high side of a load, with the emitter toward the supply.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Type",
+   "PNP, plastic TO-225"
+  ],
+  [
+   "Collector-emitter voltage",
+   "80 V (BD140)"
+  ],
+  [
+   "Collector current",
+   "1.5 A"
+  ],
+  [
+   "Power",
+   "12.5 W (with heatsink)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "To the positive supply (high-side switch).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "To the load. The metal tab is also the collector.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pulled low to turn on. A 1 kOhm resistor to the control pin is typical.",
+   "tags": [
+    "pin 3"
+   ],
+   "warn": true
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (collector)",
+   "text": "Electrically the collector: insulate it from a grounded heatsink."
+  },
+  {
+   "id": "die",
+   "name": "PNP die",
+   "text": "A medium-power PNP chip. The base must sit a diode drop below the emitter to turn it on."
+  }
+ ],
+ "gotchas": [
+  "It turns on when the base is pulled LOW, the opposite of an NPN.",
+  "Its pin order (E, C, B) matches the BD139; the body looks the same, so check the part number.",
+  "1.5 A is the limit."
+ ],
+ "model_notes": "Outline approximate: the datasheet gives the TO-225 case drawing; this model uses a rounded-top plastic body and a rear tab.",
+ "sources": [
+  {
+   "label": "ON Semiconductor BD136 / BD138 / BD140 datasheet (PDF)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/bd136-d.pdf",
+   "used_for": "pin order E-C-B (case drawing), 1.5 A, 12.5 W, complementary to BD139"
+  }
+ ],
+ "code": {
+  "title": "High-side switch",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_bd140/switch_bd140.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "1 kOhm"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:5V"
+  }
+ ]
+}

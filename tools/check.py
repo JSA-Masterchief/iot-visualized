@@ -131,6 +131,20 @@ def check_wire(src, spin, board, bpin, w=None):
         elif bk in ("gnd", "flash", "uart", "nc", "input"):
             out.append(f"{spin['name']} (anode) cannot be driven from {bname}")
         return out
+    if sk == "power" and "accepts" not in spin:   # a supply (battery, regulator output) wired to the board
+        v = spin.get("volts", 0)
+        if bk == "power":
+            if "accepts" not in bpin:
+                out.append(f"{spin['name']} supplies {v} V but {bname} is also a supply; never tie two supplies together")
+            elif not (bpin["accepts"][0] <= v <= bpin["accepts"][1]):
+                lo, hi = bpin["accepts"]
+                out.append(f"{spin['name']} supplies {v} V but {bname} accepts {lo}-{hi} V")
+        elif bk in ("analog", "gpio"):
+            if v > board["max_input_v"] and not via:
+                out.append(f"{spin['name']} is {v} V, above {board['name']}'s {board['max_input_v']} V input limit; use a divider ('via')")
+        else:
+            out.append(f"{spin['name']} is a supply and cannot go to {bname}")
+        return out
     if sk == "power":
         lo, hi = spin["accepts"]
         if bk != "power":

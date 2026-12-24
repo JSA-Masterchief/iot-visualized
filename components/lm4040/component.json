@@ -1,0 +1,103 @@
+{
+ "id": "lm4040",
+ "name": "LM4040 shunt voltage reference",
+ "category": "power",
+ "summary": "A three-pin voltage reference in a TO-92 package. It acts like a zener: a resistor sets the current, and it holds a fixed voltage.",
+ "interfaces": [
+  "Reference"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Fixed voltages",
+   "2.048, 2.5, 3, 4.096, 5, 8.192, 10 V"
+  ],
+  [
+   "Initial accuracy",
+   "0.1 % (A grade) to 1.0 % (D grade)"
+  ],
+  [
+   "Cathode current",
+   "up to 15 mA"
+  ],
+  [
+   "Package",
+   "TO-92"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "NC",
+   "name": "Pin 1 (not used)",
+   "kind": "nc",
+   "text": "TI's pin table names only the cathode (pin 2) and anode (pin 3) for the TO-92 package. Pin 1 is not described, so leave it unconnected.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "CATHODE",
+   "name": "Cathode",
+   "kind": "lead",
+   "text": "The reference voltage appears here, with respect to the anode. Feed it through a series resistor from the supply.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "ANODE",
+   "name": "Anode",
+   "kind": "gnd",
+   "text": "Common pin. Normally connected to ground.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "The reference circuit. Each LM4040 is made for one fixed voltage (2.048, 2.5, 3, 4.096, 5, 8.192 or 10 V); the letter grade only sets how accurate it is."
+  }
+ ],
+ "gotchas": [
+  "It is a shunt reference: it needs a series resistor from the supply. Without it the cathode voltage is undefined and the part can be damaged.",
+  "The voltage and the grade are separate parts of the part number: the voltage is a number (25 = 2.5 V, 41 = 4.096 V) and the grade letter (A to D) is only the accuracy. Read both before you assume a voltage.",
+  "Do not connect the NC pin to a rail: leave it open or connect it to the anode.",
+  "It is noisy near switching power supplies. Put a capacitor across the cathode and anode if the reading jitters."
+ ],
+ "model_notes": "LM4040 model: TO-92 lead spacing from KiCad. Pin order follows the datasheet TO-92 column. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "TI LM4040 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm4040.pdf",
+   "used_for": "pin table, cathode current limit, 2.5 V A-grade example"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Read a reference",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ref_lm4040/ref_lm4040.ino"
+ },
+ "wiring": [
+  {
+   "pin": "CATHODE",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "ANODE",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

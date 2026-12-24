@@ -1,0 +1,202 @@
+{
+ "id": "pololu-qtr-8rc",
+ "name": "QTR-8RC reflectance sensor array (Pololu)",
+ "category": "sensor",
+ "summary": "A row of eight infrared reflectance sensors for line following. Each one is read as a timed digital pulse, with no analog circuit.",
+ "interfaces": [
+  "RC decay timing"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3.3 to 5.0 V; about 100 mA with the emitters on (product page)"
+  ],
+  [
+   "Outputs",
+   "8 digital I/O lines, read by the RC decay time"
+  ],
+  [
+   "Spacing",
+   "0.375 in (9.5 mm) between sensors"
+  ],
+  [
+   "Sensing distance",
+   "best at 0.125 in (3 mm), up to 0.375 in (9.5 mm)"
+  ],
+  [
+   "Board",
+   "2.95 x 0.5 in (75 x 12.7 mm), 11-pin header strip"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OUT8",
+   "name": "OUT8",
+   "kind": "io",
+   "text": "Sensor 8 output. Drive it high to charge the line, release it, and time how long it takes to fall. Bright surfaces give a short time, dark ones a long time (page: tens of microseconds to a few milliseconds).",
+   "tags": []
+  },
+  {
+   "id": "OUT7",
+   "name": "OUT7",
+   "kind": "io",
+   "text": "Sensor 7 output. Drive it high to charge the line, release it, and time how long it takes to fall. Bright surfaces give a short time, dark ones a long time (page: tens of microseconds to a few milliseconds).",
+   "tags": []
+  },
+  {
+   "id": "OUT6",
+   "name": "OUT6",
+   "kind": "io",
+   "text": "Sensor 6 output. Drive it high to charge the line, release it, and time how long it takes to fall. Bright surfaces give a short time, dark ones a long time (page: tens of microseconds to a few milliseconds).",
+   "tags": []
+  },
+  {
+   "id": "OUT5",
+   "name": "OUT5",
+   "kind": "io",
+   "text": "Sensor 5 output. Drive it high to charge the line, release it, and time how long it takes to fall. Bright surfaces give a short time, dark ones a long time (page: tens of microseconds to a few milliseconds).",
+   "tags": []
+  },
+  {
+   "id": "OUT4",
+   "name": "OUT4",
+   "kind": "io",
+   "text": "Sensor 4 output. Drive it high to charge the line, release it, and time how long it takes to fall. Bright surfaces give a short time, dark ones a long time (page: tens of microseconds to a few milliseconds).",
+   "tags": []
+  },
+  {
+   "id": "OUT3",
+   "name": "OUT3",
+   "kind": "io",
+   "text": "Sensor 3 output. Drive it high to charge the line, release it, and time how long it takes to fall. Bright surfaces give a short time, dark ones a long time (page: tens of microseconds to a few milliseconds).",
+   "tags": []
+  },
+  {
+   "id": "OUT2",
+   "name": "OUT2",
+   "kind": "io",
+   "text": "Sensor 2 output. Drive it high to charge the line, release it, and time how long it takes to fall. Bright surfaces give a short time, dark ones a long time (page: tens of microseconds to a few milliseconds).",
+   "tags": []
+  },
+  {
+   "id": "OUT1",
+   "name": "OUT1",
+   "kind": "io",
+   "text": "Sensor 1 output. Drive it high to charge the line, release it, and time how long it takes to fall. Bright surfaces give a short time, dark ones a long time (page: tens of microseconds to a few milliseconds).",
+   "tags": []
+  },
+  {
+   "id": "LEDON",
+   "name": "LEDON",
+   "kind": "sig_in",
+   "text": "Switches the IR emitters. The page says the MOSFET gate is pulled high by default (LEDs on) and that a low level turns the LEDs off, which saves power.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 3.3 to 5.0 V (product page). For 3.3 V, short the two 3.3V BYPASS pads on the board (silkscreen).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "pairs",
+   "name": "Eight IR emitter and receiver pairs",
+   "text": "Each pair is an infrared LED (emitter) and a phototransistor (receiver). The emitters are switched on two at a time, through a shared MOSFET driven by LEDON."
+  }
+ ],
+ "gotchas": [
+  "Reading one sensor takes time: charge, release and wait for the decay. Read the eight sensors one after another, not in parallel.",
+  "The IR emitters draw most of the 100 mA. Pull LEDON low to switch them off when you do not need them (page).",
+  "The header strip is 25 pins. Break off an 11x1 row (as this entry wires it) or solder wires straight to the board (page).",
+  "The 100 ohm resistor in the kit is needed only after you cut the board into two pieces (page)."
+ ],
+ "model_notes": "Board outline and the 11x1 header row follow Pololu's dimensioned photo and its labelled 11x1 pin picture (0.5 in board width, 0.1 in pitch). The sensor pairs are drawn at their 0.375 in spacing, but their size is approximate.",
+ "sources": [
+  {
+   "label": "Pololu product 961: QTR-8RC Reflectance Sensor Array",
+   "url": "https://www.pololu.com/product/961",
+   "used_for": "specs, RC read method, LEDON and 3.3 V notes, header-strip notes"
+  },
+  {
+   "label": "Pololu QTR-8x labelled 11x1 pin photo (picture 0J621)",
+   "url": "https://a.pololu-files.com/picture/0J621.1200.jpg",
+   "used_for": "pin order: OUT8 to OUT1, LEDON, VCC, GND"
+  },
+  {
+   "label": "Pololu QTR-8A and QTR-8RC dimensions photo (picture 0J623)",
+   "url": "https://a.pololu-files.com/picture/0J623.1200.jpg",
+   "used_for": "board size 2.95 x 0.5 in"
+  }
+ ],
+ "code": {
+  "title": "Read eight line sensors",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_eight/read_eight.ino"
+ },
+ "wiring": [
+  {
+   "pin": "OUT1",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "OUT2",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "OUT3",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "OUT4",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "OUT5",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "OUT6",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "OUT7",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "OUT8",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "LEDON",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

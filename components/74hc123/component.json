@@ -1,0 +1,266 @@
+{
+ "id": "74hc123",
+ "name": "74HC123 dual retriggerable monostable",
+ "category": "ic",
+ "summary": "Two one-shots. Each makes a timed output pulse when its B input is triggered, and the pulse length is set by an external R and C.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2 to 6 V (HC)"
+  ],
+  [
+   "Outputs",
+   "2 pulse generators (Q and Q-bar)"
+  ],
+  [
+   "Timing",
+   "external R (Rx) and C (Cx)"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "1A",
+   "name": "1A (bar)",
+   "kind": "sig_in",
+   "text": "Trigger A of one-shot 1, active LOW. With A LOW, a rising edge on B triggers the pulse.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "1B",
+   "name": "1B",
+   "kind": "sig_in",
+   "text": "Trigger B of one-shot 1. Rising edge triggers when A is LOW.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "1RN",
+   "name": "1R (bar)",
+   "kind": "sig_in",
+   "text": "Clear of one-shot 1, active LOW: stops the pulse.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "1QN",
+   "name": "1Q (bar)",
+   "kind": "sig_out",
+   "text": "Inverted output of one-shot 1.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "2Q",
+   "name": "2Q",
+   "kind": "sig_out",
+   "text": "Output of one-shot 2.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "2CX",
+   "name": "2Cx",
+   "kind": "io",
+   "text": "Timing capacitor connection for one-shot 2.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "2RXCX",
+   "name": "2Rx/Cx",
+   "kind": "io",
+   "text": "Timing resistor and capacitor connection for one-shot 2.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "2AN",
+   "name": "2A (bar)",
+   "kind": "sig_in",
+   "text": "Trigger A of one-shot 2, active LOW.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "2B",
+   "name": "2B",
+   "kind": "sig_in",
+   "text": "Trigger B of one-shot 2.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "2RN",
+   "name": "2R (bar)",
+   "kind": "sig_in",
+   "text": "Clear of one-shot 2, active LOW.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "2QN",
+   "name": "2Q (bar)",
+   "kind": "sig_out",
+   "text": "Inverted output of one-shot 2.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "1Q",
+   "name": "1Q",
+   "kind": "sig_out",
+   "text": "Output of one-shot 1.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "1CX",
+   "name": "1Cx",
+   "kind": "io",
+   "text": "Timing capacitor connection for one-shot 1.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "1RXCX",
+   "name": "1Rx/Cx",
+   "kind": "io",
+   "text": "Timing resistor and capacitor connection for one-shot 1.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2 to 6 V. Put a 100 nF capacitor from here to GND, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    2.0,
+    6.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Two retriggerable one-shots. The pulse length depends on an external resistor and capacitor."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Pulse length is set by the external R and C. The datasheet gives the formula; do not guess a value without it.",
+  "Retriggerable: a new trigger during a pulse extends it.",
+  "Tie unused trigger and clear inputs to a defined level (for example GND or VCC) rather than leaving them open."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet's pin drawing.",
+ "sources": [
+  {
+   "label": "TI CD74HC123 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc123.pdf",
+   "used_for": "pin drawing (top view), truth table, supply range"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Make a timed pulse",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/oneshot_74hc123/oneshot_74hc123.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "1B",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "1Q",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "1A",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "1RN",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "2AN",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "2B",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "2RN",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

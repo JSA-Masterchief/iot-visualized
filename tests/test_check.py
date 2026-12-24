@@ -63,6 +63,24 @@ class BadWiring(unittest.TestCase):
         self.assertTrue(any("not connected" in e for e in errs), errs)
 
 
+class SupplyRules(unittest.TestCase):
+    """A part's own supply pin (a battery) wired to the board."""
+    def wire(self, bpin, via=None):
+        m, b = C["battery-9v"], C["arduino-uno-r3"]
+        mp = next(p for p in m["pins"] if p["id"] == "PLUS")
+        bp = next(p for p in b["pins"] if p["id"] == bpin)
+        return check.check_wire(m, mp, b, bp, {"via": via} if via else {})
+
+    def test_9v_straight_into_analog_is_caught(self):
+        self.assertTrue(any("input limit" in e for e in self.wire("A0")))
+
+    def test_9v_through_divider_passes(self):
+        self.assertEqual(self.wire("A0", "20 kOhm"), [])
+
+    def test_two_supplies_tied_is_caught(self):
+        self.assertTrue(any("two supplies" in e for e in self.wire("5V")))
+
+
 class LedRules(unittest.TestCase):
     def wire(self, mpin, bpin, via=None):
         m, b = C["led-5mm"], C["arduino-uno-r3"]

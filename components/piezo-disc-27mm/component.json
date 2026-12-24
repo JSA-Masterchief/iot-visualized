@@ -1,0 +1,89 @@
+{
+ "id": "piezo-disc-27mm",
+ "name": "27 mm piezo disc (CEB-27D44)",
+ "category": "output",
+ "summary": "A bare piezo element: a brass disc with a ceramic layer that buzzes at about 4.6 kHz when driven with an AC signal.",
+ "interfaces": [
+  "Audio"
+ ],
+ "camera": [
+  24,
+  18,
+  34
+ ],
+ "specs": [
+  [
+   "Diameter",
+   "27 mm"
+  ],
+  [
+   "Thickness",
+   "0.51 mm"
+  ],
+  [
+   "Rated frequency",
+   "4600 Hz"
+  ],
+  [
+   "Maximum drive",
+   "30 Vp-p"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "W1",
+   "name": "Lead 1",
+   "kind": "lead",
+   "text": "One wire lead. Two wires, no marked polarity in the datasheet.",
+   "tags": [
+    "wire"
+   ]
+  },
+  {
+   "id": "W2",
+   "name": "Lead 2",
+   "kind": "lead",
+   "text": "The other wire lead.",
+   "tags": [
+    "wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "ceramic",
+   "name": "Ceramic layer",
+   "text": "A ceramic that bends when a voltage is applied, making the disc buzz."
+  }
+ ],
+ "gotchas": [
+  "Its rated frequency is 4.6 kHz: a tone far from that is much quieter.",
+  "Never drive it above 30 Vp-p. A 5 V Arduino output is fine; a boost converter is not without a limit.",
+  "A DC voltage on a piezo does not make it buzz and wastes current: drive it with tone() or an AC signal."
+ ],
+ "model_notes": "Disc diameter and thickness from the datasheet; the ceramic layer and wire leads are approximate.",
+ "sources": [
+  {
+   "label": "Same Sky CEB-27D44 piezo diaphragm datasheet (PDF)",
+   "url": "https://www.sameskydevices.com/product/resource/ceb-27d44.pdf",
+   "used_for": "27 mm disc, 0.51 mm, 4600 Hz, 30 Vp-p max"
+  }
+ ],
+ "code": {
+  "title": "Play a tone",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/piezo_tone/piezo_tone.ino"
+ },
+ "wiring": [
+  {
+   "pin": "W1",
+   "to": "arduino-uno-r3:D8",
+   "via": "100 Ohm"
+  },
+  {
+   "pin": "W2",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

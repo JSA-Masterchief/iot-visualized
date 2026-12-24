@@ -1,0 +1,216 @@
+{
+ "id": "lm339",
+ "name": "LM339 quad comparator",
+ "category": "ic",
+ "summary": "Four comparators in one chip. Each output says whether its + input is above its - input.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2 to 36 V (single supply)"
+  ],
+  [
+   "Outputs",
+   "open-collector, pull-up required"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OUT1",
+   "name": "OUT1",
+   "kind": "sig_out",
+   "text": "Output for inputs IN1- and IN1+ (pins 6 and 7, not pins 2 and 3). Open collector: it can only pull LOW, so add a pull-up resistor to the supply.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "OUT2",
+   "name": "OUT2",
+   "kind": "sig_out",
+   "text": "Output for inputs IN2- and IN2+ (pins 4 and 5). Open collector; needs a pull-up.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2 to 36 V (single supply). Put a 100 nF capacitor from here to GND, close to the chip.",
+   "tags": [
+    "pin 3"
+   ],
+   "accepts": [
+    2.0,
+    36.0
+   ]
+  },
+  {
+   "id": "IN2M",
+   "name": "IN2-",
+   "kind": "sig_in",
+   "text": "Inverting input of the comparator whose output is OUT2 (pin 2).",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "IN2P",
+   "name": "IN2+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of the comparator whose output is OUT2 (pin 2).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "IN1M",
+   "name": "IN1-",
+   "kind": "sig_in",
+   "text": "Inverting input of the comparator whose output is OUT1 (pin 1).",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "IN1P",
+   "name": "IN1+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of the comparator whose output is OUT1 (pin 1).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "IN3M",
+   "name": "IN3-",
+   "kind": "sig_in",
+   "text": "Inverting input of the comparator whose output is OUT3 (pin 14).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "IN3P",
+   "name": "IN3+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of the comparator whose output is OUT3 (pin 14).",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "IN4M",
+   "name": "IN4-",
+   "kind": "sig_in",
+   "text": "Inverting input of the comparator whose output is OUT4 (pin 13).",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "IN4P",
+   "name": "IN4+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of the comparator whose output is OUT4 (pin 13).",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (negative supply in a single-supply circuit).",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "OUT4",
+   "name": "OUT4",
+   "kind": "sig_out",
+   "text": "Output for inputs IN4- and IN4+ (pins 10 and 11). Open collector; needs a pull-up.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "OUT3",
+   "name": "OUT3",
+   "kind": "sig_out",
+   "text": "Output for inputs IN3- and IN3+ (pins 8 and 9). Open collector; needs a pull-up.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four comparators with open-collector outputs. They run from one supply and need no split rails."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Open-collector means the output cannot drive HIGH by itself. Without a pull-up resistor the pin floats and reads random values.",
+  "Unused inputs should be tied to a defined level, not left floating; an unused comparator's output can be left unconnected.",
+  "Comparators switch noisily near the threshold. Add hysteresis with a resistor from the output to the + input if the output chatters.",
+  "It is not an op amp: the output is a digital-style switch, not an amplifier.",
+  "The outputs do not sit next to their inputs: OUT1 (pin 1) belongs to the inputs on pins 6 and 7. Check the pairing before you wire, because TI itself numbers the comparators differently in the table and the drawing."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet's Pin Functions table.",
+ "sources": [
+  {
+   "label": "TI LM339 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm339.pdf",
+   "used_for": "pin table, supply range, open-collector outputs"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Read a threshold",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/compare_lm339/compare_lm339.ino"
+ },
+ "wiring": [
+  {
+   "pin": "OUT1",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_2"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  }
+ ]
+}
