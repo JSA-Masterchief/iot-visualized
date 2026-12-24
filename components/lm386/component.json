@@ -1,0 +1,146 @@
+{
+ "id": "lm386",
+ "name": "LM386 audio amplifier",
+ "category": "ic",
+ "summary": "A tiny power amplifier that drives a small speaker straight from a sensor, a tone or a phone's headphone signal.",
+ "interfaces": [
+  "Audio"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4 to 12 V (LM386N-1)"
+  ],
+  [
+   "Gain",
+   "20 to 200"
+  ],
+  [
+   "Quiescent current",
+   "4 mA"
+  ],
+  [
+   "Package",
+   "DIP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GAIN1",
+   "name": "GAIN",
+   "kind": "lead",
+   "text": "Gain setting. Open = gain 20; a 10 uF capacitor to pin 8 = gain 200.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "INM",
+   "name": "-INPUT",
+   "kind": "lead",
+   "text": "Inverting input, usually to ground.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "INP",
+   "name": "+INPUT",
+   "kind": "lead",
+   "text": "Audio in, through a volume pot. Ground-referenced, so no biasing needed.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "VOUT",
+   "name": "VOUT",
+   "kind": "lead",
+   "text": "Output. Feed the speaker through a 250 uF capacitor, with 10 Ohm + 50 nF to ground for stability.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "VS",
+   "name": "VS",
+   "kind": "power",
+   "text": "Supply, 4 to 12 V for the LM386N-1.",
+   "tags": [
+    "pin 6"
+   ],
+   "accepts": [
+    4.0,
+    12.0
+   ]
+  },
+  {
+   "id": "BYP",
+   "name": "BYPASS",
+   "kind": "lead",
+   "text": "Bypass: a capacitor to ground reduces hum from the supply.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "GAIN8",
+   "name": "GAIN",
+   "kind": "lead",
+   "text": "Gain setting (see pin 1).",
+   "tags": [
+    "pin 8"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A low-voltage audio power amplifier with a fixed internal gain of 20 that external parts can raise to 200."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "It oscillates without the 10 Ohm + 50 nF network on the output.",
+  "Gain 200 also amplifies every bit of noise. Start at 20.",
+  "Never connect the speaker without the output capacitor: DC through the speaker heats it."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-8 footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "TI LM386 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm386.pdf",
+   "used_for": "pinout, supply range, gain, application circuit"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Play a tune through it",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/tune/tune.ino"
+ }
+}

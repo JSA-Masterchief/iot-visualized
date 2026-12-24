@@ -1,0 +1,245 @@
+{
+ "id": "uln2003a",
+ "name": "ULN2003A Darlington array",
+ "category": "ic",
+ "summary": "Seven transistor switches in one chip, with flyback diodes built in. The standard way to drive relays, steppers and solenoids from logic pins.",
+ "interfaces": [
+  "Low-side switch"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Output current",
+   "500 mA per channel"
+  ],
+  [
+   "Output voltage",
+   "50 V max"
+  ],
+  [
+   "Inputs",
+   "5 V TTL/CMOS compatible"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "IN1",
+   "name": "1B",
+   "kind": "sig_in",
+   "text": "Input 1. A logic high here turns output 1 on (it pulls to ground).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "IN2",
+   "name": "2B",
+   "kind": "sig_in",
+   "text": "Input 2. A logic high here turns output 2 on (it pulls to ground).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "IN3",
+   "name": "3B",
+   "kind": "sig_in",
+   "text": "Input 3. A logic high here turns output 3 on (it pulls to ground).",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "IN4",
+   "name": "4B",
+   "kind": "sig_in",
+   "text": "Input 4. A logic high here turns output 4 on (it pulls to ground).",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "IN5",
+   "name": "5B",
+   "kind": "sig_in",
+   "text": "Input 5. A logic high here turns output 5 on (it pulls to ground).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "IN6",
+   "name": "6B",
+   "kind": "sig_in",
+   "text": "Input 6. A logic high here turns output 6 on (it pulls to ground).",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "IN7",
+   "name": "7B",
+   "kind": "sig_in",
+   "text": "Input 7. A logic high here turns output 7 on (it pulls to ground).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "E (GND)",
+   "kind": "gnd",
+   "text": "Common emitter: ground for all seven channels.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "COM",
+   "name": "COM",
+   "kind": "lead",
+   "text": "Common cathode of the flyback diodes. Connect it to the load supply (for example +12 V) when driving coils.",
+   "tags": [
+    "pin 9",
+    "to load supply"
+   ]
+  },
+  {
+   "id": "OUT7",
+   "name": "7C",
+   "kind": "lead",
+   "text": "Output 7: an open-collector Darlington that sinks up to 500 mA to ground. The load goes between your supply and this pin.",
+   "tags": [
+    "pin 10",
+    "sinks 500 mA"
+   ]
+  },
+  {
+   "id": "OUT6",
+   "name": "6C",
+   "kind": "lead",
+   "text": "Output 6: an open-collector Darlington that sinks up to 500 mA to ground. The load goes between your supply and this pin.",
+   "tags": [
+    "pin 11",
+    "sinks 500 mA"
+   ]
+  },
+  {
+   "id": "OUT5",
+   "name": "5C",
+   "kind": "lead",
+   "text": "Output 5: an open-collector Darlington that sinks up to 500 mA to ground. The load goes between your supply and this pin.",
+   "tags": [
+    "pin 12",
+    "sinks 500 mA"
+   ]
+  },
+  {
+   "id": "OUT4",
+   "name": "4C",
+   "kind": "lead",
+   "text": "Output 4: an open-collector Darlington that sinks up to 500 mA to ground. The load goes between your supply and this pin.",
+   "tags": [
+    "pin 13",
+    "sinks 500 mA"
+   ]
+  },
+  {
+   "id": "OUT3",
+   "name": "3C",
+   "kind": "lead",
+   "text": "Output 3: an open-collector Darlington that sinks up to 500 mA to ground. The load goes between your supply and this pin.",
+   "tags": [
+    "pin 14",
+    "sinks 500 mA"
+   ]
+  },
+  {
+   "id": "OUT2",
+   "name": "2C",
+   "kind": "lead",
+   "text": "Output 2: an open-collector Darlington that sinks up to 500 mA to ground. The load goes between your supply and this pin.",
+   "tags": [
+    "pin 15",
+    "sinks 500 mA"
+   ]
+  },
+  {
+   "id": "OUT1",
+   "name": "1C",
+   "kind": "lead",
+   "text": "Output 1: an open-collector Darlington that sinks up to 500 mA to ground. The load goes between your supply and this pin.",
+   "tags": [
+    "pin 16",
+    "sinks 500 mA"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Seven Darlington transistor pairs, each with a base resistor for 5 V logic and a clamp diode to COM."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "It only sinks current (switches to ground). The load's other end goes to the supply.",
+  "Leaving COM unconnected loses the flyback protection for coils.",
+  "A Darlington drops about 1 V when on, so it gets warm at high current. Several channels at 500 mA at once is too much for the package.",
+  "The 28BYJ-48 stepper boards use this exact chip."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-16 footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "TI ULN2003A datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/uln2003a.pdf",
+   "used_for": "pinout, current and voltage ratings, clamp diodes"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Step a 28BYJ-48",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/stepper/stepper.ino"
+ },
+ "wiring": [
+  {
+   "pin": "IN1",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "IN2",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "IN3",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "IN4",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

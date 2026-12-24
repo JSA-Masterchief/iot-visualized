@@ -1,0 +1,244 @@
+{
+ "id": "74hc165",
+ "name": "74HC165 shift register (input)",
+ "category": "ic",
+ "summary": "The 74HC595's opposite: reads eight buttons or switches into one Arduino pin, and chains for more.",
+ "interfaces": [
+  "Parallel in, serial out"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2 to 6 V"
+  ],
+  [
+   "Inputs",
+   "8 parallel, chainable"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SH_LD",
+   "name": "SH/LD",
+   "kind": "sig_in",
+   "text": "Shift/load. Low = copy all eight inputs in at once; high = shift them out.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "CLK",
+   "name": "CLK",
+   "kind": "sig_in",
+   "text": "Clock: each rising edge moves the next bit to QH.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "E",
+   "kind": "sig_in",
+   "text": "Parallel input E. Read with the others in one go when SH/LD pulses low. Do not leave it floating.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "F",
+   "name": "F",
+   "kind": "sig_in",
+   "text": "Parallel input F. Read with the others in one go when SH/LD pulses low. Do not leave it floating.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "G",
+   "name": "G",
+   "kind": "sig_in",
+   "text": "Parallel input G. Read with the others in one go when SH/LD pulses low. Do not leave it floating.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "H",
+   "name": "H",
+   "kind": "sig_in",
+   "text": "Parallel input H. Read with the others in one go when SH/LD pulses low. Do not leave it floating.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "QH_N",
+   "name": "QH'",
+   "kind": "sig_out",
+   "text": "Inverted serial output. Usually unused.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "QH",
+   "name": "QH",
+   "kind": "sig_out",
+   "text": "Serial output: the bits come out here, one per clock.",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "SER",
+   "name": "SER",
+   "kind": "sig_in",
+   "text": "Serial input from the next 74HC165 in a chain. Tie it to GND on the last one.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Parallel input A. Read with the others in one go when SH/LD pulses low. Do not leave it floating.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Parallel input B. Read with the others in one go when SH/LD pulses low. Do not leave it floating.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Parallel input C. Read with the others in one go when SH/LD pulses low. Do not leave it floating.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "sig_in",
+   "text": "Parallel input D. Read with the others in one go when SH/LD pulses low. Do not leave it floating.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "CLK_INH",
+   "name": "CLK INH",
+   "kind": "sig_in",
+   "text": "Clock inhibit. High freezes the shifting. Tie it to GND normally.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2 to 6 V.",
+   "tags": [
+    "pin 16",
+    "2-6 V"
+   ],
+   "accepts": [
+    2.0,
+    6.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Eight parallel-load latches feeding an 8-bit shift register."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Every input needs a pull-up or pull-down resistor. A floating input reads random values.",
+  "The first bit appears on QH right after the load, before any clock. Read it before the first clock pulse.",
+  "CLK INH must be low or nothing shifts."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-16 footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "TI SN74HC165 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hc165.pdf",
+   "used_for": "pinout, supply range, operation"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Read 8 switches",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read8/read8.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SH_LD",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "QH",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "CLK_INH",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

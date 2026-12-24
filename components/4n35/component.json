@@ -1,0 +1,145 @@
+{
+ "id": "4n35",
+ "name": "4N35 optocoupler",
+ "category": "ic",
+ "summary": "An LED and a light-sensitive transistor sealed in one package: it passes a signal across without any electrical connection between the two sides.",
+ "interfaces": [
+  "Isolation"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Isolation",
+   "5000 V RMS"
+  ],
+  [
+   "LED current",
+   "50 mA max, reverse 6 V max"
+  ],
+  [
+   "Transistor",
+   "70 V, 50 mA max"
+  ],
+  [
+   "Package",
+   "DIP-6"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "Anode",
+   "kind": "anode",
+   "text": "LED anode. Drive it through a resistor, about 10 mA (50 mA absolute max).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Cathode",
+   "kind": "cathode",
+   "text": "LED cathode.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Phototransistor emitter, usually to the far side's ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "COL",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Phototransistor collector. With a pull-up resistor it gives a logic signal on the isolated side.",
+   "tags": [
+    "pin 5",
+    "50 mA max"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Phototransistor base. Leave it open, or add a large resistor to ground to speed up switching.",
+   "tags": [
+    "pin 6"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "An infrared LED shining across a clear insulating gap onto an NPN phototransistor."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The LED needs a series resistor, like any LED.",
+  "It is slow: several microseconds to switch. Fine for buttons or 9600 baud serial, not for fast signals.",
+  "The two sides must have separate grounds, or the isolation does nothing.",
+  "Isolation ratings are only met with proper spacing on the board. Keep mains wiring well away from the low-voltage side."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-6 footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "Vishay 4N35 datasheet (PDF)",
+   "url": "https://www.vishay.com/docs/81181/4n35.pdf",
+   "used_for": "pinout, isolation, LED and transistor ratings"
+  },
+  {
+   "label": "KiCad footprint DIP-6_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-6_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Send a signal across the gap",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/isolated/isolated.ino"
+ },
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D9",
+   "via": "1 kOhm"
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "COL",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

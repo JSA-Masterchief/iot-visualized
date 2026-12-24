@@ -1,0 +1,267 @@
+{
+ "id": "74hc595",
+ "name": "74HC595 shift register",
+ "category": "ic",
+ "summary": "Turns three Arduino pins into eight outputs, and chains for more: send bits one at a time, then latch them all out at once.",
+ "interfaces": [
+  "Serial in, parallel out"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2 to 6 V"
+  ],
+  [
+   "Output drive",
+   "+-6 mA at 5 V"
+  ],
+  [
+   "Outputs",
+   "8, chainable"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "QB",
+   "name": "QB",
+   "kind": "sig_out",
+   "text": "Parallel output B. Each output can drive about 6 mA; use a resistor per LED.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QC",
+   "name": "QC",
+   "kind": "sig_out",
+   "text": "Parallel output C. Each output can drive about 6 mA; use a resistor per LED.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QD",
+   "name": "QD",
+   "kind": "sig_out",
+   "text": "Parallel output D. Each output can drive about 6 mA; use a resistor per LED.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QE",
+   "name": "QE",
+   "kind": "sig_out",
+   "text": "Parallel output E. Each output can drive about 6 mA; use a resistor per LED.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QF",
+   "name": "QF",
+   "kind": "sig_out",
+   "text": "Parallel output F. Each output can drive about 6 mA; use a resistor per LED.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QG",
+   "name": "QG",
+   "kind": "sig_out",
+   "text": "Parallel output G. Each output can drive about 6 mA; use a resistor per LED.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QH",
+   "name": "QH",
+   "kind": "sig_out",
+   "text": "Parallel output H. Each output can drive about 6 mA; use a resistor per LED.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "QH_",
+   "name": "QH'",
+   "kind": "sig_out",
+   "text": "Serial out: the bit falling off the end. Connect it to SER of the next 74HC595 to chain them.",
+   "tags": [
+    "pin 9",
+    "daisy chain"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "SRCLR",
+   "name": "SRCLR",
+   "kind": "sig_in",
+   "text": "Shift register clear, active low. Tie it to VCC in normal use.",
+   "tags": [
+    "pin 10",
+    "active low"
+   ]
+  },
+  {
+   "id": "SRCLK",
+   "name": "SRCLK",
+   "kind": "sig_in",
+   "text": "Shift clock: each rising edge shifts SER in by one bit.",
+   "tags": [
+    "pin 11",
+    "clock"
+   ]
+  },
+  {
+   "id": "RCLK",
+   "name": "RCLK",
+   "kind": "sig_in",
+   "text": "Latch (storage) clock: a rising edge copies the shifted bits to the outputs all at once.",
+   "tags": [
+    "pin 12",
+    "latch"
+   ]
+  },
+  {
+   "id": "OE",
+   "name": "OE",
+   "kind": "sig_in",
+   "text": "Output enable, active low. Tie it to GND, or PWM it to dim every output together.",
+   "tags": [
+    "pin 13",
+    "active low"
+   ]
+  },
+  {
+   "id": "SER",
+   "name": "SER",
+   "kind": "sig_in",
+   "text": "Serial data in.",
+   "tags": [
+    "pin 14",
+    "data"
+   ]
+  },
+  {
+   "id": "QA",
+   "name": "QA",
+   "kind": "sig_out",
+   "text": "Parallel output A. Each output can drive about 6 mA; use a resistor per LED.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2 to 6 V. Run it from the same voltage as your board's logic.",
+   "tags": [
+    "pin 16",
+    "2-6 V"
+   ],
+   "accepts": [
+    2.0,
+    6.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "An 8-bit shift register feeding an 8-bit storage register and eight output drivers."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Eight LEDs at 20 mA each is far over the chip's total current budget. Use about 5 mA per LED, or a driver.",
+  "Forgetting to pulse RCLK means nothing changes on the outputs.",
+  "QA is pin 15, not pin 1. The pinout trips everyone up.",
+  "Put a 100 nF capacitor across VCC and GND close to the chip."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-16 footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "TI SN74HC595 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+   "used_for": "pinout, supply range, output drive"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Count in binary on 8 LEDs",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/binary/binary.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SER",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "SRCLK",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "RCLK",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "OE",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "SRCLR",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

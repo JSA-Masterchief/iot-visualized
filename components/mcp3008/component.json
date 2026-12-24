@@ -1,0 +1,263 @@
+{
+ "id": "mcp3008",
+ "name": "MCP3008 ADC",
+ "category": "ic",
+ "summary": "Eight 10-bit analog inputs over SPI. The usual way to give a Raspberry Pi (which has no analog inputs) a set of them.",
+ "interfaces": [
+  "SPI",
+  "ADC"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.7 to 5.5 V"
+  ],
+  [
+   "Resolution",
+   "10 bit (0-1023)"
+  ],
+  [
+   "Speed",
+   "200 ksps at 5 V"
+  ],
+  [
+   "Interface",
+   "SPI"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CH0",
+   "name": "CH0",
+   "kind": "lead",
+   "text": "Analog input 0, 0 V to VREF.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "CH1",
+   "name": "CH1",
+   "kind": "lead",
+   "text": "Analog input 1, 0 V to VREF.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "CH2",
+   "name": "CH2",
+   "kind": "lead",
+   "text": "Analog input 2, 0 V to VREF.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "CH3",
+   "name": "CH3",
+   "kind": "lead",
+   "text": "Analog input 3, 0 V to VREF.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "CH4",
+   "name": "CH4",
+   "kind": "lead",
+   "text": "Analog input 4, 0 V to VREF.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "CH5",
+   "name": "CH5",
+   "kind": "lead",
+   "text": "Analog input 5, 0 V to VREF.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "CH6",
+   "name": "CH6",
+   "kind": "lead",
+   "text": "Analog input 6, 0 V to VREF.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "CH7",
+   "name": "CH7",
+   "kind": "lead",
+   "text": "Analog input 7, 0 V to VREF.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "DGND",
+   "name": "DGND",
+   "kind": "gnd",
+   "text": "Digital ground.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "CS",
+   "name": "CS/SHDN",
+   "kind": "sig_in",
+   "text": "Chip select, active low. Each SPI transfer starts by pulling it low.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "DIN",
+   "name": "DIN",
+   "kind": "sig_in",
+   "text": "SPI data in (MOSI): the channel select bits.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "DOUT",
+   "name": "DOUT",
+   "kind": "sig_out",
+   "text": "SPI data out (MISO): the 10-bit result.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CLK",
+   "name": "CLK",
+   "kind": "sig_in",
+   "text": "SPI clock.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "AGND",
+   "name": "AGND",
+   "kind": "gnd",
+   "text": "Analog ground.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "VREF",
+   "name": "VREF",
+   "kind": "power",
+   "text": "Reference voltage: the input that reads 1023. Usually tied to VDD.",
+   "tags": [
+    "pin 15"
+   ],
+   "accepts": [
+    0.25,
+    5.5
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 2.7 to 5.5 V.",
+   "tags": [
+    "pin 16",
+    "2.7-5.5 V"
+   ],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "An 8-channel multiplexer feeding a 10-bit successive-approximation converter with an SPI interface."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Inputs above VREF just read 1023; above VDD they can damage the chip.",
+  "On a Raspberry Pi, power it from 3.3 V, not 5 V, so DOUT stays at 3.3 V.",
+  "Slower SPI clocks give more accurate readings at low supply voltages."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-16 footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "Microchip MCP3004/3008 datasheet (PDF)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21295d.pdf",
+   "used_for": "pinout, supply range, sample rate, SPI protocol"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Read channel 0 over SPI",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_ch0/read_ch0.ino"
+ },
+ "wiring": [
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "DOUT",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "DIN",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VREF",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "AGND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "DGND",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

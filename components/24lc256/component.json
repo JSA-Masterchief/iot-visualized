@@ -1,0 +1,189 @@
+{
+ "id": "24lc256",
+ "name": "24LC256 EEPROM",
+ "category": "ic",
+ "summary": "32 KB of memory that keeps its contents with the power off, over I2C. For logs, settings and anything too big for the Arduino's own EEPROM.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Size",
+   "256 Kbit = 32 KB"
+  ],
+  [
+   "Supply",
+   "2.5 to 5.5 V"
+  ],
+  [
+   "I2C",
+   "100 and 400 kHz"
+  ],
+  [
+   "Page write",
+   "64 bytes, 5 ms"
+  ],
+  [
+   "Endurance",
+   "1,000,000 write cycles"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "sig_in",
+   "text": "Address bit 0. With A0-A2 low the address is 0x50.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "sig_in",
+   "text": "Address bit 1.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "sig_in",
+   "text": "Address bit 2.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Needs a pull-up resistor.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "WP",
+   "name": "WP",
+   "kind": "sig_in",
+   "text": "Write protect. High blocks all writes; tie to GND to allow them.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2.5 to 5.5 V.",
+   "tags": [
+    "pin 8"
+   ],
+   "accepts": [
+    2.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A 256-kilobit (32 KB) EEPROM array with an I2C interface and a 64-byte write buffer."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Each write takes up to 5 ms. Wait (or poll for an ACK) before the next one.",
+  "A page write that crosses a 64-byte boundary wraps around and overwrites the start of the page.",
+  "Writes wear it out eventually. Do not rewrite the same byte in a tight loop."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-8 footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "Microchip 24AA256/24LC256/24FC256 datasheet (PDF)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/24AA256-24LC256-24FC256-Data-Sheet-20001203W.pdf",
+   "used_for": "pinout, supply, I2C speeds, page size, write time, endurance"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Write and read back a byte",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/eeprom_rw/eeprom_rw.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:A4"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:A5"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "WP",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "A0",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "A1",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "A2",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  }
+ ]
+}

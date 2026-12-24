@@ -1,0 +1,250 @@
+{
+ "id": "l293d",
+ "name": "L293D motor driver",
+ "category": "ic",
+ "summary": "Two H-bridges in one chip: run two DC motors forwards and backwards, or one stepper, with diodes already inside.",
+ "interfaces": [
+  "H-bridge"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Motor supply",
+   "4.5 to 36 V"
+  ],
+  [
+   "Current",
+   "600 mA per channel (1.2 A peak)"
+  ],
+  [
+   "Channels",
+   "4 half-bridges = 2 motors"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "EN12",
+   "name": "1,2EN",
+   "kind": "sig_in",
+   "text": "Enable for channels 1 and 2 (motor A). PWM this pin to set speed.",
+   "tags": [
+    "pin 1",
+    "PWM"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "1A",
+   "kind": "sig_in",
+   "text": "Input for output 1Y.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "Y1",
+   "name": "1Y",
+   "kind": "lead",
+   "text": "Output 1: one motor A terminal.",
+   "tags": [
+    "pin 3",
+    "600 mA"
+   ]
+  },
+  {
+   "id": "GND1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground and heat sink. All four GND pins go to ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "GND2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground and heat sink.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "Y2",
+   "name": "2Y",
+   "kind": "lead",
+   "text": "Output 2: the other motor A terminal.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "2A",
+   "kind": "sig_in",
+   "text": "Input for output 2Y.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VCC2",
+   "name": "VCC2",
+   "kind": "power",
+   "text": "Motor supply, 4.5 to 36 V.",
+   "tags": [
+    "pin 8",
+    "motor power"
+   ],
+   "accepts": [
+    4.5,
+    36.0
+   ]
+  },
+  {
+   "id": "EN34",
+   "name": "3,4EN",
+   "kind": "sig_in",
+   "text": "Enable for channels 3 and 4 (motor B).",
+   "tags": [
+    "pin 9",
+    "PWM"
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "3A",
+   "kind": "sig_in",
+   "text": "Input for output 3Y.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "Y3",
+   "name": "3Y",
+   "kind": "lead",
+   "text": "Output 3: motor B.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "GND3",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground and heat sink.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "GND4",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground and heat sink.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "Y4",
+   "name": "4Y",
+   "kind": "lead",
+   "text": "Output 4: motor B.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "A4",
+   "name": "4A",
+   "kind": "sig_in",
+   "text": "Input for output 4Y.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VCC1",
+   "name": "VCC1",
+   "kind": "power",
+   "text": "5 V logic supply.",
+   "tags": [
+    "pin 16",
+    "logic 5 V"
+   ],
+   "accepts": [
+    4.5,
+    7.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four half-bridges, each a pair of transistors that can connect its output to the motor supply or to ground, plus clamp diodes."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "600 mA is small. Many hobby motors stall at well over 1 A and will overheat it.",
+  "It drops about 1.5 to 2 V, so a 6 V supply gives the motor around 4 V.",
+  "The four GND pins in the middle are the heat sink. Solder them to a big copper area.",
+  "Share ground between the motor supply and the Arduino."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-16 footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "TI L293D datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/l293d.pdf",
+   "used_for": "pinout, supply range, current, diodes"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Forward, back, speed",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/motor/motor.ino"
+ },
+ "wiring": [
+  {
+   "pin": "EN12",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "A1",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "A2",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "VCC1",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND1",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 COMP = ROOT / "components"
 SITE = ROOT / "site" / "components"
 
-CATEGORIES = {"board", "sensor", "output", "display", "wireless", "power", "basic"}
+CATEGORIES = {"board", "sensor", "output", "display", "wireless", "power", "ic", "basic"}
 KINDS = {
     # boards
     "power", "gnd", "gpio", "input", "strap", "flash", "uart", "ctl", "analog", "nc",
@@ -231,7 +231,18 @@ def compile_all(comps, errs):
         r = run("lib", "install", *libs)
         if r.returncode != 0:
             errs.append(f"could not install libraries {libs}:\n{r.stderr[-800:]}")
+    only = set(filter(None, os.environ.get("ONLY", "").split(",")))
     for cid, c in comps.items():
+        if only and cid not in only:
+            continue
+        if c["code"]["fqbn"] in ("python", "micropython"):
+            import py_compile
+            try:
+                py_compile.compile(str(COMP / cid / c["code"]["file"]), doraise=True)
+                print(f"  ok  {cid:<18} {c['code']['fqbn']}")
+            except py_compile.PyCompileError as e:
+                errs.append(f"{cid}: python sketch does not compile: {e}")
+            continue
         sk = (COMP / cid / c["code"]["file"]).parent
         r = run("compile", "--fqbn", c["code"]["fqbn"], str(sk))
         size = re.search(r"Sketch uses (\d+) bytes", r.stdout)
