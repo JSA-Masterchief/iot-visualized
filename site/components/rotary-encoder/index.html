@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rotary encoder (Bourns PEC11R) pinout in 3D · IoT Visualized</title><meta name="description" content="A knob that turns forever in clicks. Two offset switches inside tell you which way it turned, and pressing it is a button."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../">Parts</a> / Sensors / Rotary encoder (Bourns PEC11R)</div>
+<div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
+<div class="hud"><div class="eyebrow"><b>●</b> Sensor</div><h1>Rotary encoder (Bourns PEC11R)</h1></div>
+<aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
+<div class="legend" id="legend"></div><div class="tools"><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
+
+<section class="intro"><div><p class="lead">A knob that turns forever in clicks. Two offset switches inside tell you which way it turned, and pressing it is a button.</p>
+<div class="tg" style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Quadrature</span></div></div>
+<dl class="facts"><dt>Pulses</dt><dd>12, 18 or 24 per turn (by model)</dd><dt>Contact rating</dt><dd>10 mA at 5 V DC</dd><dt>Push switch</dt><dd>optional</dd><dt>Example part</dt><dd>Bourns PEC11R</dd></dl></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>The contacts bounce. Read on interrupts with a short debounce, or add 10 nF capacitors to ground on A and B.</li><li>Some encoders give one full pulse per detent, others half; check yours.</li><li>It is a mechanical switch, not a potentiometer: it has no absolute position.</li></ul></section>
+
+<section class="sec" id="pins"><div class="eyebrow"><b>●</b> 5 pins</div><h2>Every pin</h2>
+<div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody><tr data-pin="A"><td>A</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>Quadrature output A: a switch to C that opens and closes as you turn. Use INPUT_PULLUP.<div class=tg><span class="tag">encoder</span></div></td></tr><tr data-pin="C"><td>C (common)</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>Common for A and B: to ground.<div class=tg><span class="tag">encoder</span></div></td></tr><tr data-pin="B"><td>B</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>Quadrature output B, a quarter-step behind or ahead of A depending on direction.<div class=tg><span class="tag">encoder</span></div></td></tr><tr data-pin="SW1"><td>Switch</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>Push switch, one side. Pressing the shaft connects SW1 and SW2.<div class=tg><span class="tag">push</span></div></td></tr><tr data-pin="SW2"><td>Switch</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>Push switch, other side.<div class=tg><span class="tag">push</span></div></td></tr></tbody></table></div></section>
+<section class="sec"><div class="eyebrow"><b>●</b> Wiring</div><h2>Hook it up</h2>
+<div class="two"><div><div class="wires"><div class="wire"><span>A</span><span class="arrow">→</span><span><a href="../arduino-uno-r3/#pin=D2">Arduino UNO R3</a> · D2</span><span class="badge ok">checked ✓</span></div><div class="wire"><span>B</span><span class="arrow">→</span><span><a href="../arduino-uno-r3/#pin=D3">Arduino UNO R3</a> · D3</span><span class="badge ok">checked ✓</span></div><div class="wire"><span>C (common)</span><span class="arrow">→</span><span><a href="../arduino-uno-r3/#pin=GND_1">Arduino UNO R3</a> · GND</span><span class="badge ok">checked ✓</span></div><div class="wire"><span>Switch</span><span class="arrow">→</span><span><a href="../arduino-uno-r3/#pin=D4">Arduino UNO R3</a> · D4</span><span class="badge ok">checked ✓</span></div><div class="wire"><span>Switch</span><span class="arrow">→</span><span><a href="../arduino-uno-r3/#pin=GND_2">Arduino UNO R3</a> · GND</span><span class="badge ok">checked ✓</span></div></div><p class="note">Each wire above is run through the same checker that guards the build: voltage, pin role, and pins that must be left alone.</p></div>
+<div><div class="compat"><div class="row"><span class="badge ok">works</span><div><b>Arduino Nano</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>Arduino UNO R3</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>ESP32-DevKitC V4</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>Raspberry Pi Pico</b><p>Direct connection is fine.</p></div></div></div></div></div></section>
+<section class="sec"><div class="eyebrow"><b>●</b> Code</div><h2>Count clicks</h2>
+<div class="code"><header>encoder.ino<span>arduino:avr:uno</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// Count rotary encoder steps and print direction; the push switch resets the count.</span>
+<span class="c">// Wiring: A -&gt; D2, B -&gt; D3, C -&gt; GND, SW1 -&gt; D4, SW2 -&gt; GND (all INPUT_PULLUP)</span>
+
+volatile <span class="kw">long</span> count = <span class="n">0</span>;
+
+<span class="kw">void</span> onA() {
+  <span class="kw">if</span> (digitalRead(<span class="n">2</span>) == digitalRead(<span class="n">3</span>)) count--; <span class="kw">else</span> count++;
+}
+
+<span class="kw">void</span> setup() {
+  pinMode(<span class="n">2</span>, <span class="kw">INPUT</span>_PULLUP); pinMode(<span class="n">3</span>, <span class="kw">INPUT</span>_PULLUP); pinMode(<span class="n">4</span>, <span class="kw">INPUT</span>_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(<span class="n">2</span>), onA, CHANGE);
+  Serial.begin(<span class="n">9600</span>);
+}
+
+<span class="kw">void</span> loop() {
+  static <span class="kw">long</span> last = <span class="n">0</span>;
+  <span class="kw">if</span> (!digitalRead(<span class="n">4</span>)) count = <span class="n">0</span>;
+  <span class="kw">if</span> (count != last) { Serial.pr<span class="kw">int</span>ln(count); last = count; }
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
+<ul class="sources"><li><a href="https://www.bourns.com/docs/product-datasheets/pec11r.pdf" rel="noopener">Bourns PEC11R datasheet (PDF)</a><span>used for: pulses and detents, contact rating, push switch</span></li></ul><p class="note">About the model: Body, shaft and pin positions are approximate.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span><a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · models built by script in Blender</span></div></footer>
+<script type="application/json" id="data">{"id": "rotary-encoder", "name": "Rotary encoder (Bourns PEC11R)", "pins": [{"id": "A", "name": "A", "kind": "lead", "text": "Quadrature output A: a switch to C that opens and closes as you turn. Use INPUT_PULLUP.", "tags": ["encoder"]}, {"id": "C", "name": "C (common)", "kind": "lead", "text": "Common for A and B: to ground.", "tags": ["encoder"]}, {"id": "B", "name": "B", "kind": "lead", "text": "Quadrature output B, a quarter-step behind or ahead of A depending on direction.", "tags": ["encoder"]}, {"id": "SW1", "name": "Switch", "kind": "lead", "text": "Push switch, one side. Pressing the shaft connects SW1 and SW2.", "tags": ["push"]}, {"id": "SW2", "name": "Switch", "kind": "lead", "text": "Push switch, other side.", "tags": ["push"]}], "parts": [{"id": "shaft", "name": "Shaft", "text": "Turns endlessly, with detents you can feel (12, 18 or 24 per turn by model)."}, {"id": "contacts", "name": "Contacts", "text": "Two wipers on a slotted disc make A and B: the order they change in gives the direction."}], "camera": [30, 34, 44]}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { mountViewer } from '../../assets/viewer.js';
+const data = JSON.parse(document.getElementById('data').textContent);
+const thumb = new URLSearchParams(location.search).has('thumb');
+if (thumb) document.body.classList.add('thumb');
+if (thumb && new URLSearchParams(location.search).has('clear')) document.body.classList.add('clear');
+const rows = new Map([...document.querySelectorAll('tr[data-pin]')].map(r => [r.dataset.pin, r]));
+const V = mountViewer({ el: document.getElementById('stage'), labelsEl: document.getElementById('labels'), infoEl: document.getElementById('info'),
+  legendEl: document.getElementById('legend'), data, modelUrl: 'model.glb', thumb,
+  onSelect(id) { rows.forEach((r, k) => r.classList.toggle('on', k === id)); } });
+V.ready.then(() => {
+  document.getElementById('loading').remove();
+  const m = location.hash.match(/pin=([\w]+)/); if (m) V.selectPin(m[1]);
+});
+rows.forEach((r, id) => r.onclick = () => { V.selectPin(id); document.querySelector('.stage-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+document.getElementById('reset').onclick = () => location.reload();
+const fx = document.getElementById('fx');
+if (fx) fx.onclick = () => { const on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', String(on)); V.effects.forEach(e => e.on = on); };
+document.querySelector('.copy').onclick = e => { navigator.clipboard.writeText(document.querySelector('.code pre').innerText); e.target.textContent = 'copied'; setTimeout(() => e.target.textContent = 'copy', 1400); };
+</script></body></html>

@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IR LED (TSAL6200, 940 nm) pinout in 3D · IoT Visualized</title><meta name="description" content="An LED that shines invisible infrared at 940 nm: the transmitter side of every TV remote."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../">Parts</a> / Outputs / IR LED (TSAL6200, 940 nm)</div>
+<div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
+<div class="hud"><div class="eyebrow"><b>●</b> Output</div><h1>IR LED (TSAL6200, 940 nm)</h1></div>
+<aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
+<div class="legend" id="legend"></div><div class="tools"><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
+
+<section class="intro"><div><p class="lead">An LED that shines invisible infrared at 940 nm: the transmitter side of every TV remote.</p>
+<div class="tg" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
+<dl class="facts"><dt>Wavelength</dt><dd>940 nm</dd><dt>Forward current</dt><dd>100 mA continuous</dd><dt>Forward voltage</dt><dd>1.35 V typical, 1.6 V max at 100 mA</dd><dt>Reverse voltage</dt><dd>5 V max</dd></dl></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>100 mA is more than an Arduino pin can give. Drive it with a transistor for full range.</li><li>You cannot see if it works. Check with a phone camera.</li><li>Remotes pulse it at 38 kHz; a steady light is ignored by receivers.</li></ul></section>
+
+<section class="sec" id="pins"><div class="eyebrow"><b>●</b> 2 pins</div><h2>Every pin</h2>
+<div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody><tr data-pin="A"><td>Anode (+)</td><td><span class="k"><i style="background:#e2876b"></i>Anode (+)</span></td><td>Longer leg. Through a resistor; 50 Ohm from 5 V gives about 70 mA.<div class=tg><span class="tag">long leg</span></div></td></tr><tr data-pin="K"><td>Cathode (-)</td><td><span class="k"><i style="background:#7d8aa0"></i>Cathode (-)</span></td><td>Shorter leg, flat side.<div class=tg><span class="tag">short leg</span></div></td></tr></tbody></table></div></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Code</div><h2>Send a remote code</h2>
+<div class="code"><header>ir_send.ino<span>libraries: IRremote</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// Send an NEC remote-control code with an IR LED.</span>
+<span class="c">// Wiring: D3 -&gt; 1 kOhm -&gt; PN2222A base; emitter -&gt; GND; collector -&gt; IR LED cathode;</span>
+<span class="c">//         IR LED anode -&gt; 47 Ohm -&gt; 5V</span>
+<span class="c">// Library: IRremote (version 4 or newer)</span>
+<span class="pp">
+#include &lt;IRremote.hpp&gt;</span>
+
+<span class="kw">void</span> setup() {
+  IrSender.begin(<span class="n">3</span>);
+}
+
+<span class="kw">void</span> loop() {
+  IrSender.sendNEC(0x00, 0x45, <span class="n">0</span>);      <span class="c">// address 0, command 0x45 (a common &#x27;power&#x27; code)</span>
+  delay(<span class="n">2000</span>);
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
+<ul class="sources"><li><a href="https://www.vishay.com/docs/81010/tsal6200.pdf" rel="noopener">Vishay TSAL6200 datasheet (PDF)</a><span>used for: wavelength, current, forward voltage</span></li><li><a href="https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/LED_THT.pretty/LED_D5.0mm.kicad_mod" rel="noopener">KiCad footprint LED_D5.0mm</a><span>used for: lead spacing</span></li></ul><p class="note">About the model: Lead spacing follows KiCad&#x27;s 5 mm LED footprint; body height and the anvil/post are approximate.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span><a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · models built by script in Blender</span></div></footer>
+<script type="application/json" id="data">{"id": "ir-led-tsal6200", "name": "IR LED (TSAL6200, 940 nm)", "pins": [{"id": "A", "name": "Anode (+)", "kind": "anode", "text": "Longer leg. Through a resistor; 50 Ohm from 5 V gives about 70 mA.", "tags": ["long leg"]}, {"id": "K", "name": "Cathode (-)", "kind": "cathode", "text": "Shorter leg, flat side.", "tags": ["short leg"]}], "parts": [{"id": "die", "name": "GaAlAs chip", "text": "Emits at 940 nm, just beyond what eyes can see. A phone camera shows it as a faint purple glow."}, {"id": "lens", "name": "Lens", "text": "Narrow beam (about +-10 degrees), for range."}], "camera": [28, 22, 34]}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { mountViewer } from '../../assets/viewer.js';
+const data = JSON.parse(document.getElementById('data').textContent);
+const thumb = new URLSearchParams(location.search).has('thumb');
+if (thumb) document.body.classList.add('thumb');
+if (thumb && new URLSearchParams(location.search).has('clear')) document.body.classList.add('clear');
+const rows = new Map([...document.querySelectorAll('tr[data-pin]')].map(r => [r.dataset.pin, r]));
+const V = mountViewer({ el: document.getElementById('stage'), labelsEl: document.getElementById('labels'), infoEl: document.getElementById('info'),
+  legendEl: document.getElementById('legend'), data, modelUrl: 'model.glb', thumb,
+  onSelect(id) { rows.forEach((r, k) => r.classList.toggle('on', k === id)); } });
+V.ready.then(() => {
+  document.getElementById('loading').remove();
+  const m = location.hash.match(/pin=([\w]+)/); if (m) V.selectPin(m[1]);
+});
+rows.forEach((r, id) => r.onclick = () => { V.selectPin(id); document.querySelector('.stage-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+document.getElementById('reset').onclick = () => location.reload();
+const fx = document.getElementById('fx');
+if (fx) fx.onclick = () => { const on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', String(on)); V.effects.forEach(e => e.on = on); };
+document.querySelector('.copy').onclick = e => { navigator.clipboard.writeText(document.querySelector('.code pre').innerText); e.target.textContent = 'copied'; setTimeout(() => e.target.textContent = 'copy', 1400); };
+</script></body></html>

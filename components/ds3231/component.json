@@ -1,0 +1,147 @@
+{
+ "id": "ds3231",
+ "name": "DS3231 precision RTC (Adafruit)",
+ "category": "module",
+ "summary": "A real-time clock that keeps time to about a minute a year, even with the power off, thanks to a backup coin cell and a temperature-compensated crystal.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Accuracy",
+   "temperature-compensated (about a minute per year)"
+  ],
+  [
+   "Backup",
+   "CR1220 coin cell"
+  ],
+  [
+   "Board",
+   "23 x 17.6 x 7.2 mm"
+  ],
+  [
+   "Interface",
+   "I2C"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "Vin",
+   "name": "Vin",
+   "kind": "power",
+   "text": "Power in, 3.3 to 5 V.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock. Level-shifted on the board and pulled up, so it works with 3.3 V and 5 V boards.",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Level-shifted and pulled up on the board.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "BAT",
+   "name": "BAT",
+   "kind": "power",
+   "text": "Backup battery connection (the coin cell is on the board; this pin is for an external one).",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "32K",
+   "name": "32K",
+   "kind": "sig_out",
+   "text": "A 32.768 kHz clock output, open drain.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "SQW",
+   "name": "SQW",
+   "kind": "sig_out",
+   "text": "Square wave or alarm interrupt output, open drain.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "RST_N",
+   "name": "!RST",
+   "kind": "sig_in",
+   "text": "Reset, active low.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "DS3231",
+   "text": "The DS3231 itself: the sensor and its converter, with everything else on the board supporting it."
+  }
+ ],
+ "gotchas": [
+  "Put the coin cell in, or the time is lost at every power cut.",
+  "The chip's time starts wrong; set it once from code (the RTClib example uses the compile time)."
+ ],
+ "model_notes": "Board outline, holes, header and component positions come from Adafruit's Eagle file in Adafruit-DS3231-Precision-RTC-Breakout-PCB (the revision published there; newer boards may differ slightly). Component bodies are simplified boxes.",
+ "sources": [
+  {
+   "label": "Adafruit product 3013: DS3231 precision RTC (Adafruit)",
+   "url": "https://www.adafruit.com/product/3013",
+   "used_for": "specifications, I2C address, supply, dimensions"
+  },
+  {
+   "label": "Adafruit PCB files: Adafruit-DS3231-Precision-RTC-Breakout-PCB",
+   "url": "https://github.com/adafruit/Adafruit-DS3231-Precision-RTC-Breakout-PCB",
+   "used_for": "board outline, header positions and labels, component placement"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "Vin",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:A5"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:A4"
+  }
+ ]
+}

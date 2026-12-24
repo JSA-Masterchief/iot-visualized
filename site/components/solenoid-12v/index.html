@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Push-pull solenoid (12 V) pinout in 3D · IoT Visualized</title><meta name="description" content="A coil that yanks a steel plunger in when powered: for door latches, kickers and mechanical buttons-pressers."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../">Parts</a> / Outputs / Push-pull solenoid (12 V)</div>
+<div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
+<div class="hud"><div class="eyebrow"><b>●</b> Output</div><h1>Push-pull solenoid (12 V)</h1></div>
+<aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
+<div class="legend" id="legend"></div><div class="tools"><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
+
+<section class="intro"><div><p class="lead">A coil that yanks a steel plunger in when powered: for door latches, kickers and mechanical buttons-pressers.</p>
+<div class="tg" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
+<dl class="facts"><dt>Voltage</dt><dd>12 V DC (weaker and slower at lower voltage)</dd><dt>Current</dt><dd>about 300 mA</dd><dt>Coil resistance</dt><dd>40 Ohm</dd><dt>Throw</dt><dd>5.5 mm</dd><dt>Weight</dt><dd>39 g</dd></dl></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>300 mA at 12 V needs a transistor or MOSFET; an Arduino pin cannot drive it.</li><li>A flyback diode across the coil is mandatory: switching it off throws a big voltage spike.</li><li>Left on for a long time it gets hot. Pulse it, or drop the voltage once it has pulled in.</li></ul></section>
+
+<section class="sec" id="pins"><div class="eyebrow"><b>●</b> 2 pins</div><h2>Every pin</h2>
+<div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody><tr data-pin="L1"><td>Coil lead</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>One coil wire (no polarity). To +12 V.</td></tr><tr data-pin="L2"><td>Coil lead</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>Other coil wire, to the MOSFET&#x27;s drain (low-side switch).</td></tr></tbody></table></div></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Code</div><h2>Pulse the solenoid</h2>
+<div class="code"><header>solenoid.ino<span>arduino:avr:uno</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// Pulse a 12 V solenoid through a logic-level MOSFET.</span>
+<span class="c">// Wiring: D9 -&gt; 220 Ohm -&gt; IRLZ44N gate (10 kOhm gate to GND); source -&gt; GND;</span>
+<span class="c">//         drain -&gt; solenoid -&gt; +12 V; 1N4007 across the solenoid (band to +12 V)</span>
+
+<span class="kw">void</span> setup() {
+  pinMode(<span class="n">9</span>, <span class="kw">OUTPUT</span>);
+}
+
+<span class="kw">void</span> loop() {
+  digitalWrite(<span class="n">9</span>, <span class="kw">HIGH</span>); delay(<span class="n">150</span>);      <span class="c">// short pulse: enough to pull in</span>
+  digitalWrite(<span class="n">9</span>, <span class="kw">LOW</span>);  delay(<span class="n">1500</span>);
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
+<ul class="sources"><li><a href="https://www.adafruit.com/product/412" rel="noopener">Adafruit 412: lock-style solenoid product page</a><span>used for: voltage, current, coil resistance, throw, force, weight</span></li></ul><p class="note">About the model: Frame, coil and plunger dimensions are approximate; electrical values follow Adafruit&#x27;s product page.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span><a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · models built by script in Blender</span></div></footer>
+<script type="application/json" id="data">{"id": "solenoid-12v", "name": "Push-pull solenoid (12 V)", "pins": [{"id": "L1", "name": "Coil lead", "kind": "lead", "text": "One coil wire (no polarity). To +12 V.", "tags": []}, {"id": "L2", "name": "Coil lead", "kind": "lead", "text": "Other coil wire, to the MOSFET's drain (low-side switch).", "tags": []}], "parts": [{"id": "plunger", "name": "Plunger", "text": "Pulled in when the coil is on; a spring pushes it back out when off. Push or pull, depending on which end you use."}, {"id": "coil", "name": "Coil", "text": "About 40 Ohm: 12 V / 40 Ohm = 300 mA."}], "camera": [60, 40, 60]}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { mountViewer } from '../../assets/viewer.js';
+const data = JSON.parse(document.getElementById('data').textContent);
+const thumb = new URLSearchParams(location.search).has('thumb');
+if (thumb) document.body.classList.add('thumb');
+if (thumb && new URLSearchParams(location.search).has('clear')) document.body.classList.add('clear');
+const rows = new Map([...document.querySelectorAll('tr[data-pin]')].map(r => [r.dataset.pin, r]));
+const V = mountViewer({ el: document.getElementById('stage'), labelsEl: document.getElementById('labels'), infoEl: document.getElementById('info'),
+  legendEl: document.getElementById('legend'), data, modelUrl: 'model.glb', thumb,
+  onSelect(id) { rows.forEach((r, k) => r.classList.toggle('on', k === id)); } });
+V.ready.then(() => {
+  document.getElementById('loading').remove();
+  const m = location.hash.match(/pin=([\w]+)/); if (m) V.selectPin(m[1]);
+});
+rows.forEach((r, id) => r.onclick = () => { V.selectPin(id); document.querySelector('.stage-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+document.getElementById('reset').onclick = () => location.reload();
+const fx = document.getElementById('fx');
+if (fx) fx.onclick = () => { const on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', String(on)); V.effects.forEach(e => e.on = on); };
+document.querySelector('.copy').onclick = e => { navigator.clipboard.writeText(document.querySelector('.code pre').innerText); e.target.textContent = 'copied'; setTimeout(() => e.target.textContent = 'copy', 1400); };
+</script></body></html>

@@ -1,0 +1,141 @@
+{
+ "id": "tsl2591",
+ "name": "TSL2591 light sensor (Adafruit)",
+ "category": "sensor",
+ "summary": "A light sensor with a huge range: from starlight (188 micro-lux) to bright sun (88,000 lux).",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Range",
+   "188 uLux to 88,000 lux"
+  ],
+  [
+   "Dynamic range",
+   "600,000,000 : 1"
+  ],
+  [
+   "Supply",
+   "3.3 to 5 V into the regulator"
+  ],
+  [
+   "I2C address",
+   "0x29 and 0x28"
+  ],
+  [
+   "Board",
+   "19 x 16 x 1 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "Vin",
+   "name": "Vin",
+   "kind": "power",
+   "text": "Power in, 3.3 to 5 V (onboard regulator).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "3vo",
+   "name": "3vo",
+   "kind": "power",
+   "text": "3.3 V from the regulator.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "Int",
+   "name": "Int",
+   "kind": "sig_out",
+   "text": "Interrupt output: light crossed a threshold.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Level-shifted and pulled up on the board.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock. Level-shifted on the board and pulled up, so it works with 3.3 V and 5 V boards.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TSL2591",
+   "text": "The TSL2591 itself: the sensor and its converter, with everything else on the board supporting it."
+  },
+  {
+   "id": "regulator",
+   "name": "3.3 V regulator",
+   "text": "Lets the board run from 5 V as well as 3.3 V."
+  }
+ ],
+ "gotchas": [
+  "It answers on two addresses (0x28 and 0x29), so nothing else can use either.",
+  "It has separate visible and infrared channels; lux is computed from both."
+ ],
+ "model_notes": "Board outline, holes, header and component positions come from Adafruit's Eagle file in Adafruit-TSL2591-Breakout-PCB (the revision published there; newer boards may differ slightly). Component bodies are simplified boxes.",
+ "sources": [
+  {
+   "label": "Adafruit product 1980: TSL2591 light sensor (Adafruit)",
+   "url": "https://www.adafruit.com/product/1980",
+   "used_for": "specifications, I2C address, supply, dimensions"
+  },
+  {
+   "label": "Adafruit PCB files: Adafruit-TSL2591-Breakout-PCB",
+   "url": "https://github.com/adafruit/Adafruit-TSL2591-Breakout-PCB",
+   "used_for": "board outline, header positions and labels, component placement"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "Vin",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:A5"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:A4"
+  }
+ ]
+}

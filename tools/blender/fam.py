@@ -149,3 +149,62 @@ def passive_smd(x, y, t=1.6, rot=0, kind="r"):
 
 def board_label(s, x, y, size=1.3, t=1.6, rot=0.0):
     return kit.text(s, size, x, y, t + 0.02, _p()["silk"], rot)
+
+
+# ------------------------------------------------------------------ boards from Eagle geometry
+def eagle_board(g, colour=(0.02, 0.02, 0.025), t=1.6, main=None, parts_at=None):
+    """Build a breakout from geometry extracted by tools/eagle.py (embedded in build.py as `g`).
+    g: width, height, holes[{x,y,drill}], header[{x,y,id,label}], other_th[{x,y}], smd[{name,value,package,pads[{x,y,dx,dy}]}]
+    main: element name of the main chip (gets its value printed on top).
+    parts_at: {part_id: element_name} -> part anchors on those elements."""
+    p = _p()
+    board(g["width"], g["height"], t, colour, [(h["x"], h["y"]) for h in g["holes"]], hole_r=max(0.6, g["holes"][0]["drill"] / 2) if g["holes"] else 1.25)
+    cx = {}
+    for e in g["smd"]:
+        pads = e["pads"]
+        if not pads:
+            continue
+        xs = [q["x"] for q in pads]; ys = [q["y"] for q in pads]
+        x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        cx[e["name"]] = (mx, my)
+        pk = (e.get("package") or "").upper()
+        for q in pads:
+            kit.box("pad", q["dx"], q["dy"], 0.04, q["x"], q["y"], t, p["tin"])
+        if "JST" in pk or "SH4" in pk or "STEMMA" in pk:
+            kit.box("qt_conn", max(x1 - x0, 4.25) + 0.4, max(y1 - y0, 3.0) + 1.2, 2.9, mx, my, t, kit.mat("qt_white", (0.9, 0.88, 0.82), 0, .5), 0.1)
+            continue
+        if "TERMBLOCK" in pk:
+            continue
+        if len(pads) == 2:
+            L = math.hypot(x1 - x0, y1 - y0)
+            w = min(min(q["dx"], q["dy"]) for q in pads)
+            horiz = (x1 - x0) >= (y1 - y0)
+            name = e["name"].upper()
+            m = p["ceramic"] if name.startswith("C") else (kit.mat("diode_black", (0.03, 0.03, 0.03), 0, .4) if name.startswith(("D", "R")) else p["ic"])
+            if name.startswith("LED") or "LED" in pk or "CHIPLED" in pk:
+                m = kit.mat("led_smd", (0.9, 0.9, 0.85), 0, .3)
+            kit.box("passive", (L * 0.85 if horiz else w), (w if horiz else L * 0.85), 0.5, mx, my, t, m, 0.04)
+        else:
+            dpad = min(min(q["dx"], q["dy"]) for q in pads)
+            bw, bh = max(x1 - x0 - dpad * 0.6, 0.8), max(y1 - y0 - dpad * 0.6, 0.8)
+            kit.box("ic", bw, bh, 0.9 if bw * bh > 4 else 0.7, mx, my, t, p["ic"], 0.05)
+            if e["name"] == main and e.get("value"):
+                chip_text(e["value"][:10], min(bw, bh) * 0.2 + 0.25, mx, my, t + 0.92)
+    for (x, y) in g["other_th"]:
+        kit.cyl("pad", 0.85, 0.04, x, y, t, p["gold"], 20)
+    hdr = g["header"]
+    horiz = (max(h["x"] for h in hdr) - min(h["x"] for h in hdr)) >= (max(h["y"] for h in hdr) - min(h["y"] for h in hdr))
+    edge = sum(h["y"] if horiz else h["x"] for h in hdr) / len(hdr)
+    out = -1 if edge < 0 else 1
+    for i, h in enumerate(hdr):
+        kit.cyl("pad", 0.85, 0.04, h["x"], h["y"], t, p["gold"], 20)
+        kit.male_pin(f"h{i}", h["x"], h["y"], t, p["gold"], p["plastic"])
+        st = 3.0 if i % 2 == 0 else 6.2
+        if horiz:
+            kit.pin_anchor(h["id"], h["x"], h["y"] + out * st, t + 0.8)
+        else:
+            kit.pin_anchor(h["id"], h["x"] + out * st, h["y"], t + 0.8)
+    for pid, ename in (parts_at or {}).items():
+        x, y = cx.get(ename, (0, 0))
+        kit.part_anchor(pid, x, y, t + 2.2)

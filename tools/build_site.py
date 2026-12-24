@@ -14,9 +14,9 @@ import check  # noqa: E402
 
 SITE = ROOT / "site"
 REPO = "https://github.com/JSA-Masterchief/iot-visualized"
-CAT = {"board": "Boards", "sensor": "Sensors", "output": "Outputs", "display": "Displays",
+CAT = {"board": "Boards", "sensor": "Sensors", "module": "Modules", "output": "Outputs", "display": "Displays",
        "wireless": "Wireless", "power": "Power", "ic": "Chips", "basic": "Basics"}
-ONE = {"board": "Board", "sensor": "Sensor", "output": "Output", "display": "Display",
+ONE = {"board": "Board", "sensor": "Sensor", "module": "Module", "output": "Output", "display": "Display",
        "wireless": "Wireless", "power": "Power", "ic": "Chip", "basic": "Basic"}
 E = html.escape
 

@@ -1,0 +1,132 @@
+{
+ "id": "apds9960",
+ "name": "APDS-9960 gesture sensor (Adafruit)",
+ "category": "sensor",
+ "summary": "Senses hand swipes (up, down, left, right), proximity, colour and ambient light, all in one small chip.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Functions",
+   "gesture, proximity, RGB colour, ambient light"
+  ],
+  [
+   "Proximity",
+   "up to a few centimetres, 8-bit"
+  ],
+  [
+   "Supply",
+   "3.3 or 5 V"
+  ],
+  [
+   "Interface",
+   "I2C"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3 to 5 V. The onboard regulator makes the 3.3 V the sensor needs, so you can power it from either a 3.3 V or a 5 V board.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.5
+   ]
+  },
+  {
+   "id": "3Vo",
+   "name": "3Vo",
+   "kind": "power",
+   "text": "3.3 V output from the onboard regulator. You can draw a little current (up to about 100 mA) for other parts.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "Gnd",
+   "name": "Gnd",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock. Level-shifted on the board and pulled up, so it works with 3.3 V and 5 V boards.",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Level-shifted and pulled up on the board.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "Int",
+   "name": "Int",
+   "kind": "sig_out",
+   "text": "Interrupt output, active low: a gesture or proximity event happened.",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "APDS9960",
+   "text": "The APDS9960 itself: the sensor and its converter, with everything else on the board supporting it."
+  }
+ ],
+ "gotchas": [
+  "Gestures only work within about 10 cm, with a clear view.",
+  "Its IR LED is pulsed hard; a weak supply makes readings jumpy."
+ ],
+ "model_notes": "Board outline, holes, header and component positions come from Adafruit's Eagle file in Adafruit-APDS9960-Breakout-PCB (the revision published there; newer boards may differ slightly). Component bodies are simplified boxes.",
+ "sources": [
+  {
+   "label": "Adafruit product 3595: APDS-9960 gesture sensor (Adafruit)",
+   "url": "https://www.adafruit.com/product/3595",
+   "used_for": "specifications, I2C address, supply, dimensions"
+  },
+  {
+   "label": "Adafruit PCB files: Adafruit-APDS9960-Breakout-PCB",
+   "url": "https://github.com/adafruit/Adafruit-APDS9960-Breakout-PCB",
+   "used_for": "board outline, header positions and labels, component placement"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "Gnd",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:A5"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:A4"
+  }
+ ]
+}

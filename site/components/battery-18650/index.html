@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>18650 Li-ion cell (NCR18650B) pinout in 3D · IoT Visualized</title><meta name="description" content="The cylindrical lithium-ion cell inside laptop packs, power banks and Teslas: 18 mm wide, 65 mm long, about 3.4 Ah at 3.6 V."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../">Parts</a> / Power / 18650 Li-ion cell (NCR18650B)</div>
+<div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
+<div class="hud"><div class="eyebrow"><b>●</b> Power</div><h1>18650 Li-ion cell (NCR18650B)</h1></div>
+<aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
+<div class="legend" id="legend"></div><div class="tools"><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
+
+<section class="intro"><div><p class="lead">The cylindrical lithium-ion cell inside laptop packs, power banks and Teslas: 18 mm wide, 65 mm long, about 3.4 Ah at 3.6 V.</p>
+<div class="tg" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
+<dl class="facts"><dt>Nominal voltage</dt><dd>3.6 V</dd><dt>Capacity</dt><dd>3,350 mAh typical (3,250 min)</dd><dt>Charge</dt><dd>CC-CV to 4.20 V</dd><dt>Discharge cut-off</dt><dd>2.50 V</dd><dt>Size</dt><dd>18 x 65 mm</dd></dl></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>Never charge it without a proper Li-ion charger (CC-CV to 4.2 V) such as a TP4056 board with protection.</li><li>Discharging below about 2.5 V damages it; use protected cells or a protection circuit.</li><li>A short circuit can deliver tens of amps and start a fire. Do not carry loose cells in a pocket with coins or keys.</li><li>Its 3.0 to 4.2 V range is too low for 5 V parts and too high for 3.3 V ones without a regulator.</li></ul></section>
+
+<section class="sec" id="pins"><div class="eyebrow"><b>●</b> 2 pins</div><h2>Every pin</h2>
+<div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody><tr data-pin="PLUS"><td>+ (button end)</td><td><span class="k"><i style="background:#c9a45c"></i>Power</span></td><td>Positive terminal, 4.2 V full to about 2.5 V empty.<div class=tg><span class="tag">4.2 V full</span></div></td></tr><tr data-pin="MINUS"><td>- (flat end)</td><td><span class="k"><i style="background:#6d695f"></i>Ground</span></td><td>Negative terminal.</td></tr></tbody></table></div></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Code</div><h2>Battery voltage monitor</h2>
+<div class="code"><header>battery_monitor.ino<span>arduino:avr:uno</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// Read a Li-ion cell&#x27;s voltage on A0 and estimate its charge.</span>
+<span class="c">// Wiring: cell + -&gt; 100 kOhm -&gt; A0 -&gt; 100 kOhm -&gt; GND; cell - -&gt; GND</span>
+<span class="c">// The divider halves the voltage so 4.2 V reads as 2.1 V.</span>
+
+<span class="kw">void</span> setup() {
+  Serial.begin(<span class="n">9600</span>);
+}
+
+<span class="kw">void</span> loop() {
+  <span class="kw">float</span> v = analogRead(A0) * <span class="n">5.0</span> / <span class="n">1023.0</span> * <span class="n">2.0</span>;
+  <span class="kw">int</span> pct = <span class="kw">const</span>rain((<span class="kw">int</span>)((v - <span class="n">3.0</span>) / (<span class="n">4.2</span> - <span class="n">3.0</span>) * <span class="n">100</span>), <span class="n">0</span>, <span class="n">100</span>);
+  Serial.pr<span class="kw">int</span>(v, <span class="n">2</span>); Serial.pr<span class="kw">int</span>(<span class="s">&quot; V  ~&quot;</span>); Serial.pr<span class="kw">int</span>(pct); Serial.pr<span class="kw">int</span>ln(<span class="s">&quot; %&quot;</span>);
+  delay(<span class="n">2000</span>);
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
+<ul class="sources"><li><a href="https://www.batteryspace.com/prod-specs/NCR18650B.pdf" rel="noopener">Panasonic NCR18650B datasheet (PDF)</a><span>used for: nominal voltage, capacity, charge voltage, cut-off</span></li></ul><p class="note">About the model: Standard 18650 size; wrapper colour, label and terminal details are illustrative.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span><a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · models built by script in Blender</span></div></footer>
+<script type="application/json" id="data">{"id": "battery-18650", "name": "18650 Li-ion cell (NCR18650B)", "pins": [{"id": "PLUS", "name": "+ (button end)", "kind": "power", "text": "Positive terminal, 4.2 V full to about 2.5 V empty.", "tags": ["4.2 V full"], "volts": 3.7}, {"id": "MINUS", "name": "- (flat end)", "kind": "gnd", "text": "Negative terminal.", "tags": []}], "parts": [{"id": "jelly", "name": "Electrode roll", "text": "Long strips of cathode, separator and anode rolled up tight: a lot of energy in a small can."}], "camera": [40, 50, 70]}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { mountViewer } from '../../assets/viewer.js';
+const data = JSON.parse(document.getElementById('data').textContent);
+const thumb = new URLSearchParams(location.search).has('thumb');
+if (thumb) document.body.classList.add('thumb');
+if (thumb && new URLSearchParams(location.search).has('clear')) document.body.classList.add('clear');
+const rows = new Map([...document.querySelectorAll('tr[data-pin]')].map(r => [r.dataset.pin, r]));
+const V = mountViewer({ el: document.getElementById('stage'), labelsEl: document.getElementById('labels'), infoEl: document.getElementById('info'),
+  legendEl: document.getElementById('legend'), data, modelUrl: 'model.glb', thumb,
+  onSelect(id) { rows.forEach((r, k) => r.classList.toggle('on', k === id)); } });
+V.ready.then(() => {
+  document.getElementById('loading').remove();
+  const m = location.hash.match(/pin=([\w]+)/); if (m) V.selectPin(m[1]);
+});
+rows.forEach((r, id) => r.onclick = () => { V.selectPin(id); document.querySelector('.stage-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+document.getElementById('reset').onclick = () => location.reload();
+const fx = document.getElementById('fx');
+if (fx) fx.onclick = () => { const on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', String(on)); V.effects.forEach(e => e.on = on); };
+document.querySelector('.copy').onclick = e => { navigator.clipboard.writeText(document.querySelector('.code pre').innerText); e.target.textContent = 'copied'; setTimeout(() => e.target.textContent = 'copy', 1400); };
+</script></body></html>

@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 COMP = ROOT / "components"
 SITE = ROOT / "site" / "components"
 
-CATEGORIES = {"board", "sensor", "output", "display", "wireless", "power", "ic", "basic"}
+CATEGORIES = {"board", "sensor", "module", "output", "display", "wireless", "power", "ic", "basic"}
 KINDS = {
     # boards
     "power", "gnd", "gpio", "input", "strap", "flash", "uart", "ctl", "analog", "nc",
