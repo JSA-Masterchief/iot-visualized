@@ -3,6 +3,8 @@
     python tools/check.py            # data, models, wiring
     python tools/check.py --online   # also make sure every source link answers
     python tools/check.py --compile  # also compile every sketch with arduino-cli
+    python tools/check.py --no-models  # data and wiring only (skip the model anchor check)
+    ONLY=id1,id2 python tools/check.py   # limit --compile to these parts
 
 What it enforces:
   * every component.json has the required fields, valid pin kinds and at least one source
@@ -84,7 +86,9 @@ def check_component(cid, c, errs):
         E("no sources: every fact needs one")
 
     glb = SITE / cid / "model.glb"
-    if not glb.exists():
+    if "--no-models" in sys.argv:
+        pass
+    elif not glb.exists():
         E("no model.glb (run tools/build_models.py)")
     else:
         names = glb_names(glb)
