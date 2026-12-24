@@ -1,0 +1,226 @@
+{
+ "id": "lm324",
+ "name": "LM324 quad op-amp",
+ "category": "ic",
+ "summary": "Four LM358-style amplifiers in one chip, running from a single supply: for sensor conditioning, filters and comparators on a budget.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "up to 32 V"
+  ],
+  [
+   "Amplifiers",
+   "4"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OUT1",
+   "name": "1OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 1.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "IN1M",
+   "name": "1IN-",
+   "kind": "lead",
+   "text": "Inverting input of amplifier 1.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "IN1P",
+   "name": "1IN+",
+   "kind": "lead",
+   "text": "Non-inverting input of amplifier 1.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, up to 32 V.",
+   "tags": [
+    "pin 4"
+   ],
+   "accepts": [
+    3.0,
+    32.0
+   ]
+  },
+  {
+   "id": "IN2P",
+   "name": "2IN+",
+   "kind": "lead",
+   "text": "Non-inverting input of amplifier 2.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "IN2M",
+   "name": "2IN-",
+   "kind": "lead",
+   "text": "Inverting input of amplifier 2.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "OUT2",
+   "name": "2OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 2.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "OUT3",
+   "name": "3OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 3.",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "IN3M",
+   "name": "3IN-",
+   "kind": "lead",
+   "text": "Inverting input of amplifier 3.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "IN3P",
+   "name": "3IN+",
+   "kind": "lead",
+   "text": "Non-inverting input of amplifier 3.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "IN4P",
+   "name": "4IN+",
+   "kind": "lead",
+   "text": "Non-inverting input of amplifier 4.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "IN4M",
+   "name": "4IN-",
+   "kind": "lead",
+   "text": "Inverting input of amplifier 4.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "OUT4",
+   "name": "4OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 4.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four op-amps sharing one supply, with inputs that work down to ground."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Supply is pin 4 and ground pin 11, unlike most 14-pin chips.",
+  "Outputs cannot reach the positive rail (about 1.5 V short).",
+  "Tie off unused amplifiers."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-14 footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "TI LM324 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm324.pdf",
+   "used_for": "pinout (N package), supply limit"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Read four amplified channels",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/quad_amp/quad_amp.ino"
+ },
+ "wiring": [
+  {
+   "pin": "OUT1",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "OUT2",
+   "to": "arduino-uno-r3:A1"
+  },
+  {
+   "pin": "OUT3",
+   "to": "arduino-uno-r3:A2"
+  },
+  {
+   "pin": "OUT4",
+   "to": "arduino-uno-r3:A3"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}
