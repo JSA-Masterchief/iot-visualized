@@ -1,0 +1,293 @@
+{
+ "id": "lcd-1602",
+ "name": "16x2 character LCD",
+ "category": "display",
+ "summary": "Two lines of 16 characters, driven by an HD44780-compatible controller. It needs 6 wires in 4-bit mode, plus a potentiometer for contrast.",
+ "logic_v": 5.0,
+ "interfaces": [
+  "Parallel (4 or 8 bit)"
+ ],
+ "camera": [
+  30,
+  90,
+  90
+ ],
+ "specs": [
+  [
+   "Characters",
+   "16 x 2, 5 x 8 dots"
+  ],
+  [
+   "Controller",
+   "HD44780 compatible"
+  ],
+  [
+   "Supply",
+   "5 V (the common modules)"
+  ],
+  [
+   "Logic high",
+   "2.2 V or more at 5 V supply, so 3.3 V boards can drive it"
+  ],
+  [
+   "Board",
+   "80 x 36 mm, holes 75 x 31 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "accepts": [
+    4.5,
+    5.5
+   ],
+   "text": "5 V supply.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "V0",
+   "name": "V0",
+   "kind": "lead",
+   "text": "Contrast. Connect the wiper of a 10 kOhm pot between 5 V and ground. Wrong contrast is the number one reason for a 'blank' screen.",
+   "tags": [
+    "pin 3",
+    "contrast"
+   ],
+   "warn": true
+  },
+  {
+   "id": "RS",
+   "name": "RS",
+   "kind": "sig_in",
+   "text": "Register select: low = command, high = character data.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "RW",
+   "name": "RW",
+   "kind": "sig_in",
+   "text": "Read/write. Tie it to ground (always write); then the module never drives the data pins.",
+   "tags": [
+    "pin 5",
+    "tie to GND"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "E",
+   "kind": "sig_in",
+   "text": "Enable: a pulse here latches the data.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "sig_in",
+   "text": "Data bit 0. Unused in 4-bit mode; leave it unconnected.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "sig_in",
+   "text": "Data bit 1. Unused in 4-bit mode; leave it unconnected.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "sig_in",
+   "text": "Data bit 2. Unused in 4-bit mode; leave it unconnected.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "D3",
+   "name": "D3",
+   "kind": "sig_in",
+   "text": "Data bit 3. Unused in 4-bit mode; leave it unconnected.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "D4",
+   "name": "D4",
+   "kind": "sig_in",
+   "text": "Data bit 4. Used in 4-bit mode.",
+   "tags": [
+    "pin 11",
+    "4-bit"
+   ]
+  },
+  {
+   "id": "D5",
+   "name": "D5",
+   "kind": "sig_in",
+   "text": "Data bit 5. Used in 4-bit mode.",
+   "tags": [
+    "pin 12",
+    "4-bit"
+   ]
+  },
+  {
+   "id": "D6",
+   "name": "D6",
+   "kind": "sig_in",
+   "text": "Data bit 6. Used in 4-bit mode.",
+   "tags": [
+    "pin 13",
+    "4-bit"
+   ]
+  },
+  {
+   "id": "D7",
+   "name": "D7",
+   "kind": "sig_in",
+   "text": "Data bit 7. Used in 4-bit mode.",
+   "tags": [
+    "pin 14",
+    "4-bit"
+   ]
+  },
+  {
+   "id": "A",
+   "name": "A (LED+)",
+   "kind": "anode",
+   "text": "Backlight anode. Some modules have a resistor built in, some do not; use 220 Ohm unless you know yours does.",
+   "tags": [
+    "pin 15",
+    "backlight"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "K (LED-)",
+   "kind": "cathode",
+   "text": "Backlight cathode, to ground.",
+   "tags": [
+    "pin 16",
+    "backlight"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "glass",
+   "name": "LCD glass",
+   "text": "Liquid crystal between two polarisers. It only blocks light; the backlight makes it readable in the dark."
+  },
+  {
+   "id": "controller",
+   "name": "Controller (under the black blobs)",
+   "text": "The HD44780-compatible chip and its driver, bonded straight onto the board and covered in epoxy."
+  },
+  {
+   "id": "backlight",
+   "name": "Backlight LED",
+   "text": "LEDs at the side light a diffuser behind the glass."
+  }
+ ],
+ "gotchas": [
+  "Blank screen or a row of solid blocks: adjust the contrast pot. Almost always the fix.",
+  "Tie RW to ground. Left floating, the module may try to drive the data lines.",
+  "In 4-bit mode only D4 to D7 are wired. The LiquidCrystal library handles the rest.",
+  "An I2C backpack (PCF8574) cuts the wiring to 4 wires, with a different library."
+ ],
+ "model_notes": "Board size, holes and pin positions follow KiCad's WC1602A footprint. The bezel, glass and character cells are approximate.",
+ "sources": [
+  {
+   "label": "Hitachi HD44780 datasheet (SparkFun copy, PDF)",
+   "url": "https://cdn.sparkfun.com/assets/9/5/f/7/b/HD44780.pdf",
+   "used_for": "pin functions, 4-bit mode, 2.2 V input high at 5 V"
+  },
+  {
+   "label": "Arduino: Liquid Crystal Displays (LCD) with Arduino",
+   "url": "https://docs.arduino.cc/learn/electronics/lcd-displays/",
+   "used_for": "wiring, contrast potentiometer, LiquidCrystal library"
+  },
+  {
+   "label": "KiCad footprint WC1602A",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Display.pretty/WC1602A.kicad_mod",
+   "used_for": "board size, holes, pin positions"
+  }
+ ],
+ "wiring": [
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "RS",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "RW",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "D4",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "D5",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "D6",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "D7",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:5V",
+   "via": "220 Ohm"
+  },
+  {
+   "pin": "K",
+   "to": "arduino-uno-r3:GND_3"
+  }
+ ],
+ "code": {
+  "title": "Hello, world",
+  "file": "code/hello/hello.ino",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "LiquidCrystal"
+  ]
+ }
+}

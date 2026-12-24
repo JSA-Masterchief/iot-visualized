@@ -1,0 +1,108 @@
+{
+ "id": "potentiometer",
+ "name": "Potentiometer (10 kOhm, 9 mm)",
+ "category": "basic",
+ "summary": "A resistor with a sliding middle contact. Put 5 V and ground on the ends and the middle pin gives any voltage in between, which makes it the standard knob for an analog input.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  34,
+  30,
+  40
+ ],
+ "specs": [
+  [
+   "Resistance",
+   "10 kOhm end to end"
+  ],
+  [
+   "Taper",
+   "linear (B)"
+  ],
+  [
+   "Pins",
+   "3 at 2.5 mm, plus 2 mounting legs"
+  ],
+  [
+   "Example part",
+   "Bourns PTV09A-1"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CCW",
+   "name": "End 1",
+   "kind": "lead",
+   "text": "One end of the track. Usually ground. Swap the two ends to reverse the knob direction.",
+   "tags": []
+  },
+  {
+   "id": "WIPER",
+   "name": "Wiper",
+   "kind": "sig_out",
+   "drives_v": "vcc",
+   "text": "The middle pin, the sliding contact. Its voltage moves between the two ends as you turn the shaft; read it with analogRead.",
+   "tags": [
+    "analog out"
+   ]
+  },
+  {
+   "id": "CW",
+   "name": "End 2",
+   "kind": "lead",
+   "text": "The other end. Usually the supply (5 V or 3.3 V).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "shaft",
+   "name": "Shaft",
+   "text": "Turns the wiper along the track, about 300 degrees end to end."
+  },
+  {
+   "id": "track",
+   "name": "Resistive track",
+   "text": "A carbon track inside. The wiper splits it into two resistors, a voltage divider you can turn."
+  }
+ ],
+ "gotchas": [
+  "Wire the ends to the board's own supply (3.3 V on an ESP32 or Pico), or the reading can exceed the input limit.",
+  "Putting the supply on the wiper and turning to an end shorts the supply through almost zero Ohm.",
+  "Readings jitter by a count or two; average a few reads if that matters."
+ ],
+ "model_notes": "Pin row, mounting legs and shaft position follow the KiCad footprint for the Bourns PTV09A-1. Shaft length is approximate.",
+ "sources": [
+  {
+   "label": "Bourns PTV09 datasheet (PDF)",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf",
+   "used_for": "construction, resistance, rotation"
+  },
+  {
+   "label": "KiCad footprint Potentiometer_Bourns_PTV09A-1",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Potentiometer_THT.pretty/Potentiometer_Bourns_PTV09A-1_Single_Vertical.kicad_mod",
+   "used_for": "pin pitch, mounting legs, shaft centre"
+  }
+ ],
+ "wiring": [
+  {
+   "pin": "CCW",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "WIPER",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "CW",
+   "to": "arduino-uno-r3:5V"
+  }
+ ],
+ "code": {
+  "title": "A knob that dims an LED",
+  "file": "code/knob/knob.ino",
+  "fqbn": "arduino:avr:uno",
+  "libraries": []
+ }
+}

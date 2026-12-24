@@ -16,6 +16,8 @@ SITE = ROOT / "site"
 REPO = "https://github.com/JSA-Masterchief/iot-visualized"
 CAT = {"board": "Boards", "sensor": "Sensors", "output": "Outputs", "display": "Displays",
        "wireless": "Wireless", "power": "Power", "basic": "Basics"}
+ONE = {"board": "Board", "sensor": "Sensor", "output": "Output", "display": "Display",
+       "wireless": "Wireless", "power": "Power", "basic": "Basic"}
 E = html.escape
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -72,16 +74,23 @@ def compat(c, boards):
     for b in boards:
         probs, notes = [], []
         bpins = b["pins"]
+        supply = None
         for p in c["pins"]:
-            if p["kind"] == "power":
+            if p["kind"] == "power" and "accepts" in p:
+                lo, hi = p["accepts"]
+                ok = [bp for bp in bpins if bp["kind"] == "power" and lo <= bp.get("volts", -1) <= hi and bp["id"] not in ("IOREF",)]
+                supply = min((bp["volts"] for bp in ok), default=None)
+        for p in c["pins"]:
+            if p["kind"] == "power" and "accepts" in p:
                 lo, hi = p["accepts"]
                 ok = [bp for bp in bpins if bp["kind"] == "power" and lo <= bp.get("volts", -1) <= hi and bp["id"] not in ("IOREF",)]
                 if ok:
                     notes.append(f"{p['name']} from {ok[0]['name']}")
                 else:
                     probs.append(f"{p['name']} needs {lo}-{hi} V; {b['name']} has no supply pin in that range")
-            elif p["kind"] in ("sig_out", "io") and p.get("drives_v", 0) > b["max_input_v"]:
-                probs.append(f"{p['name']} outputs {p['drives_v']:g} V, above {b['name']}'s {b['max_input_v']:g} V limit: add a voltage divider or level shifter")
+            elif p["kind"] in ("sig_out", "io") and (p.get("drives_v", 0) if p.get("drives_v") != "vcc" else (supply or 0)) > b["max_input_v"]:
+                d = p["drives_v"] if p.get("drives_v") != "vcc" else supply
+                probs.append(f"{p['name']} outputs {d:g} V, above {b['name']}'s {b['max_input_v']:g} V limit: add a voltage divider or level shifter")
             elif p["kind"] in ("sig_in", "io") and p.get("min_high_v", 0) > b.get("logic_v", 0):
                 probs.append(f"{p['name']} needs {p['min_high_v']:g} V for a high; {b['name']} gives {b['logic_v']:g} V")
         rows.append((b, probs, notes))
@@ -101,7 +110,7 @@ def gallery(comps):
         cards.append(
             f'<a class="card" href="components/{c["id"]}/" data-cat="{c["category"]}" data-q="{E(search)}">'
             f'<img class="thumb" src="components/{c["id"]}/thumb.webp" alt="3D model of the {E(c["name"])}" loading="lazy" width="800" height="600">'
-            f'<div class="body"><div class="cat">{E(CAT[c["category"]][:-1])} · {len(c["pins"])} pins</div>'
+            f'<div class="body"><div class="cat">{E(ONE[c["category"]])} · {len(c["pins"])} pins</div>'
             f'<h3>{E(c["name"])}</h3><p>{E(c["summary"])}</p><div class="foot">{v}{tags}</div></div></a>')
     chips = '<button class="chip" aria-pressed="true" data-cat="all">All</button>' + "".join(
         f'<button class="chip" aria-pressed="false" data-cat="{k}">{CAT[k]}</button>' for k in cats)
@@ -123,7 +132,7 @@ def gallery(comps):
 <ol>
 <li><b>Facts have sources</b>Every pin explanation and spec comes from a datasheet or official drawing, linked on the part's page with what it was used for.</li>
 <li><b>Models match the data</b>Each model is built by a Blender script from published dimensions. The checker fails if a pin in the data has no place on the model.</li>
-<li><b>Wiring is checked</b>Every example is tested against the pins' voltages and roles: 5 V into a 3.3 V pin, an input-only pin driven, a flash pin used, all fail the build.</li>
+<li><b>Wiring is checked</b>Every example is tested against the pins' voltages and roles: 5 V into a 3.3 V pin, an input-only pin driven, a flash pin used, an LED with no resistor: all fail the build.</li>
 <li><b>Code compiles</b>Every sketch is compiled for its board with arduino-cli before it ships.</li>
 </ol></div></section>
 </main>{FOOT}
@@ -145,9 +154,9 @@ def component_page(c, comps_by_id, boards):
     rows = []
     from_kind = {"power": "Power", "gnd": "Ground", "gpio": "GPIO", "analog": "Analog", "input": "Input only",
                  "strap": "Boot strapping", "flash": "Flash: do not use", "uart": "USB serial", "ctl": "Reset / enable",
-                 "sig_in": "Signal in", "sig_out": "Signal out", "io": "Data (both ways)", "nc": "Not connected"}
+                 "sig_in": "Signal in", "sig_out": "Signal out", "io": "Data (both ways)", "nc": "Not connected", "lead": "Lead", "anode": "Anode (+)", "cathode": "Cathode (-)"}
     colors = {"power": "#c9a45c", "gnd": "#6d695f", "gpio": "#8fb8a8", "analog": "#9fc6e0", "input": "#7aa2d6", "strap": "#d98b4f",
-              "flash": "#c9644c", "uart": "#b59bd6", "ctl": "#ece7dd", "sig_in": "#8fb8a8", "sig_out": "#e2c387", "io": "#9fd0b8", "nc": "#3d3a35"}
+              "flash": "#c9644c", "uart": "#b59bd6", "ctl": "#ece7dd", "sig_in": "#8fb8a8", "sig_out": "#e2c387", "io": "#9fd0b8", "nc": "#3d3a35", "lead": "#b9b2a6", "anode": "#e2876b", "cathode": "#7d8aa0"}
     for p in c["pins"]:
         tg = "".join(f'<span class="tag">{E(t)}</span>' for t in p.get("tags", []))
         rows.append(f'<tr data-pin="{p["id"]}"><td>{E(p["name"])}</td><td><span class="k"><i style="background:{colors[p["kind"]]}"></i>{from_kind[p["kind"]]}</span></td>'
@@ -161,10 +170,12 @@ def component_page(c, comps_by_id, boards):
             bid, _, bp = w["to"].partition(":")
             b = comps_by_id[bid]
             bpin = next(p for p in b["pins"] if p["id"] == bp)
-            probs = check.check_wire(c, pins[w["pin"]], b, bpin)
+            probs = check.check_wire(c, pins[w["pin"]], b, bpin, dict(w, supply_v=check.supply_of(c, comps_by_id)))
             badge = '<span class="badge ok">checked ✓</span>' if not probs else f'<span class="badge bad" title="{E("; ".join(probs))}">fails check</span>'
             ws.append(f'<div class="wire"><span>{E(pins[w["pin"]]["name"])}</span><span class="arrow">→</span>'
-                      f'<span><a href="../{bid}/#pin={bp}">{E(b["name"])}</a> · {E(bpin["name"])}</span>{badge}</div>')
+                      f'<span><a href="../{bid}/#pin={bp}">{E(b["name"])}</a> · {E(bpin["name"])}'
+                      f'{(" <span class=via>via " + E(w["via"]) + "</span>") if w.get("via") else ""}'
+                      f'{" <span class=via>tied</span>" if w.get("tie") else ""}</span>{badge}</div>')
         crow = []
         for b, probs, notes in compat(c, boards):
             if probs:
@@ -185,7 +196,7 @@ def component_page(c, comps_by_id, boards):
     page += f"""<body>{bar(2)}<main class="wrap">
 <div class="crumbs"><a href="../../">Parts</a> / {E(CAT[c['category']])} / {E(c['name'])}</div>
 <div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
-<div class="hud"><div class="eyebrow"><b>●</b> {E(CAT[c['category']][:-1])}</div><h1>{E(c['name'])}</h1></div>
+<div class="hud"><div class="eyebrow"><b>●</b> {E(ONE[c['category']])}</div><h1>{E(c['name'])}</h1></div>
 <aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
 <div class="legend" id="legend"></div><div class="tools">{effect_btn}<button class="tbtn" id="reset" type="button">Reset view</button></div></div>
 

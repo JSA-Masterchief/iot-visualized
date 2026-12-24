@@ -1,0 +1,90 @@
+{
+ "id": "diode-1n4007",
+ "name": "1N4007 diode",
+ "category": "basic",
+ "summary": "A one-way valve for current. The everyday uses: stopping a reversed battery from killing your circuit, and catching the voltage spike a relay coil throws when it switches off.",
+ "interfaces": [],
+ "camera": [
+  10,
+  26,
+  34
+ ],
+ "specs": [
+  [
+   "Reverse voltage",
+   "1000 V (repetitive peak)"
+  ],
+  [
+   "Forward current",
+   "1.0 A average"
+  ],
+  [
+   "Surge",
+   "30 A (8.3 ms)"
+  ],
+  [
+   "Forward drop",
+   "1.1 V max at 1 A"
+  ],
+  [
+   "Package",
+   "DO-41, 5.2 x 2.7 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "Anode",
+   "kind": "lead",
+   "text": "Current flows in here. The end without the band.",
+   "tags": [
+    "no band"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Cathode",
+   "kind": "lead",
+   "text": "Current flows out here. Marked by the silver band.",
+   "tags": [
+    "band end"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "band",
+   "name": "Cathode band",
+   "text": "The stripe marks the cathode, matching the bar in the diode symbol."
+  },
+  {
+   "id": "junction",
+   "name": "Silicon junction",
+   "text": "Inside: a P-N junction. It conducts when the anode is about 0.7 V above the cathode and blocks the other way."
+  }
+ ],
+ "gotchas": [
+  "Across a relay coil or motor it goes backwards: band toward +. Otherwise it shorts your supply.",
+  "It drops about 0.7 to 1.1 V, so 5 V through it becomes about 4.2 V.",
+  "Too slow for high-frequency switching (like a switching regulator); that needs a Schottky or fast diode."
+ ],
+ "model_notes": "Body size and bend spacing follow the KiCad DO-41 footprint; the band position follows the Vishay datasheet.",
+ "sources": [
+  {
+   "label": "Vishay 1N4001-1N4007 datasheet (PDF)",
+   "url": "https://www.vishay.com/docs/88503/1n4001.pdf",
+   "used_for": "voltage, current, surge, forward drop, DO-41"
+  },
+  {
+   "label": "KiCad footprint D_DO-41_SOD81",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Diode_THT.pretty/D_DO-41_SOD81_P10.16mm_Horizontal.kicad_mod",
+   "used_for": "body size, bend spacing"
+  }
+ ],
+ "code": {
+  "title": "Relay with a flyback diode",
+  "file": "code/flyback/flyback.ino",
+  "fqbn": "arduino:avr:uno",
+  "libraries": []
+ }
+}

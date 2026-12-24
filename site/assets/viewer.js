@@ -19,6 +19,9 @@ export const KIND = {
   sig_out: ['#e2c387', 'Signal out'],
   io:      ['#9fd0b8', 'Data (both ways)'],
   nc:      ['#3d3a35', 'Not connected'],
+  lead:    ['#b9b2a6', 'Lead'],
+  anode:   ['#e2876b', 'Anode (+)'],
+  cathode: ['#7d8aa0', 'Cathode (-)'],
 };
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -74,7 +77,7 @@ export function mountViewer({ el, labelsEl, infoEl, legendEl, data, modelUrl, th
     const radius = size.length() / 2;
     // fit both ways: on a tall phone screen the horizontal field of view is the tight one
     const vf = THREE.MathUtils.degToRad(cam.fov / 2), hf = Math.atan(Math.tan(vf) * cam.aspect);
-    const dist = radius / Math.sin(Math.min(vf, hf)) * (thumb ? 0.92 : 1.12);
+    const dist = radius / Math.sin(Math.min(vf, hf)) * (thumb ? 1.02 : 1.12);
     ctl.target.copy(mid); cam.position.copy(mid).addScaledVector(dir, dist);
     ctl.minDistance = dist * 0.35; ctl.maxDistance = dist * 2.6; ctl.update();
     const floorY = box.min.y - 0.5;

@@ -63,6 +63,35 @@ class BadWiring(unittest.TestCase):
         self.assertTrue(any("not connected" in e for e in errs), errs)
 
 
+class LedRules(unittest.TestCase):
+    def wire(self, mpin, bpin, via=None):
+        m, b = C["led-5mm"], C["arduino-uno-r3"]
+        mp = next(p for p in m["pins"] if p["id"] == mpin)
+        bp = next(p for p in b["pins"] if p["id"] == bpin)
+        return check.check_wire(m, mp, b, bp, {"via": via} if via else {})
+
+    def test_led_without_resistor_is_caught(self):
+        self.assertTrue(any("resistor" in e for e in self.wire("A", "D9")))
+
+    def test_led_straight_to_5v_is_caught(self):
+        self.assertTrue(any("resistor" in e for e in self.wire("A", "5V")))
+
+    def test_led_with_resistor_passes(self):
+        self.assertEqual(self.wire("A", "D9", "220 Ohm"), [])
+
+    def test_led_cathode_to_ground_passes(self):
+        self.assertEqual(self.wire("K", "GND_1"), [])
+
+
+class TieRule(unittest.TestCase):
+    def test_signal_to_ground_needs_tie(self):
+        m, b = C["lcd-1602"], C["arduino-uno-r3"]
+        rw = next(p for p in m["pins"] if p["id"] == "RW")
+        gnd = next(p for p in b["pins"] if p["id"] == "GND_1")
+        self.assertTrue(check.check_wire(m, rw, b, gnd, {}))
+        self.assertEqual(check.check_wire(m, rw, b, gnd, {"tie": True}), [])
+
+
 class Anchors(unittest.TestCase):
     def test_every_component_passes(self):
         errs = []

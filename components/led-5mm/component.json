@@ -1,0 +1,115 @@
+{
+ "id": "led-5mm",
+ "name": "LED, 5 mm red",
+ "category": "output",
+ "summary": "The first part most people wire up. A diode that glows: current flows one way only, and it needs a resistor to keep that current in check.",
+ "interfaces": [
+  "Digital",
+  "PWM"
+ ],
+ "camera": [
+  28,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Forward voltage",
+   "1.85 V typical, 2.5 V max at 20 mA"
+  ],
+  [
+   "Forward current",
+   "30 mA max (continuous)"
+  ],
+  [
+   "Peak current",
+   "155 mA (short pulses only)"
+  ],
+  [
+   "Reverse voltage",
+   "5 V max"
+  ],
+  [
+   "Lead spacing",
+   "2.54 mm"
+  ],
+  [
+   "Example part",
+   "Kingbright WP7113SRD/D"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "Anode (+)",
+   "kind": "anode",
+   "text": "The longer leg. Connect it toward the positive side, through a resistor. Current only flows from anode to cathode.",
+   "tags": [
+    "long leg"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Cathode (-)",
+   "kind": "cathode",
+   "text": "The shorter leg, on the side where the rim is flattened. Connect it toward ground.",
+   "tags": [
+    "short leg",
+    "flat side"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "LED chip",
+   "text": "A speck of semiconductor sitting in a tiny reflector cup on the bigger metal piece (the anvil). This is what actually glows."
+  },
+  {
+   "id": "flat",
+   "name": "Flat edge",
+   "text": "The rim is flattened on the cathode side, so you can find the polarity even after the legs are cut."
+  },
+  {
+   "id": "lens",
+   "name": "Epoxy lens",
+   "text": "The dome focuses the light forward. Diffused (milky) LEDs spread it out instead."
+  }
+ ],
+ "gotchas": [
+  "No resistor means too much current: the LED or the pin burns out. On 5 V, 220 Ohm gives about 14 mA.",
+  "Backwards it simply stays dark, but more than 5 V in reverse can damage it.",
+  "Resistor value = (supply - LED voltage) / current. (5 V - 1.85 V) / 0.015 A = 210 Ohm; use the next size up, 220 Ohm.",
+  "Blue and white LEDs need about 3 V, so they barely light from 3.3 V with a big resistor; use a smaller one."
+ ],
+ "model_notes": "5 mm diameter, 2.54 mm lead spacing and the cathode flat follow the KiCad footprint. Body height, the flange and the anvil/post inside are approximate.",
+ "sources": [
+  {
+   "label": "Kingbright WP7113SRD/D datasheet (PDF)",
+   "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113SRD-D.pdf",
+   "used_for": "forward voltage, current limits, reverse voltage"
+  },
+  {
+   "label": "KiCad footprint LED_D5.0mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/LED_THT.pretty/LED_D5.0mm.kicad_mod",
+   "used_for": "lead spacing, flat on the cathode side"
+  }
+ ],
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D9",
+   "via": "220 Ohm"
+  },
+  {
+   "pin": "K",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ],
+ "code": {
+  "title": "Fade with PWM",
+  "file": "code/fade/fade.ino",
+  "fqbn": "arduino:avr:uno",
+  "libraries": []
+ }
+}

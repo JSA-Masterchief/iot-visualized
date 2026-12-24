@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RGB LED, common cathode pinout in 3D · IoT Visualized</title><meta name="description" content="Three LEDs (red, green, blue) in one package sharing a cathode. Mix their brightness with PWM to make any colour."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../">Parts</a> / Outputs / RGB LED, common cathode</div>
+<div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
+<div class="hud"><div class="eyebrow"><b>●</b> Output</div><h1>RGB LED, common cathode</h1></div>
+<aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
+<div class="legend" id="legend"></div><div class="tools"><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
+
+<section class="intro"><div><p class="lead">Three LEDs (red, green, blue) in one package sharing a cathode. Mix their brightness with PWM to make any colour.</p>
+<div class="tg" style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">PWM</span></div></div>
+<dl class="facts"><dt>Type</dt><dd>common cathode (one shared minus)</dd><dt>Leads</dt><dd>4, at 1.27 mm</dd><dt>Lead order</dt><dd>R, cathode, G, B</dd><dt>Longest lead</dt><dd>cathode</dd><dt>Drive</dt><dd>one PWM pin and one resistor per colour</dd></dl></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>One resistor per colour. A single shared resistor makes colours change each other&#x27;s brightness.</li><li>Red needs less voltage than green and blue, so equal resistors make white look pinkish. Tune it in code.</li><li>Common-anode versions look identical but the long lead goes to + instead, and the PWM logic is inverted. Check which you have.</li><li>Use PWM pins (3, 5, 6, 9, 10, 11 on an Uno) for all three colours.</li></ul></section>
+
+<section class="sec" id="pins"><div class="eyebrow"><b>●</b> 4 pins</div><h2>Every pin</h2>
+<div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody><tr data-pin="R"><td>Red</td><td><span class="k"><i style="background:#e2876b"></i>Anode (+)</span></td><td>Anode of the red LED. Needs its own resistor.<div class=tg><span class="tag">2nd longest</span></div></td></tr><tr data-pin="K"><td>Common cathode</td><td><span class="k"><i style="background:#7d8aa0"></i>Cathode (-)</span></td><td>Shared by all three LEDs; the longest lead. Goes to ground.<div class=tg><span class="tag">longest leg</span></div></td></tr><tr data-pin="G"><td>Green</td><td><span class="k"><i style="background:#e2876b"></i>Anode (+)</span></td><td>Anode of the green LED. Needs its own resistor.</td></tr><tr data-pin="B"><td>Blue</td><td><span class="k"><i style="background:#e2876b"></i>Anode (+)</span></td><td>Anode of the blue LED. Needs its own resistor.<div class=tg><span class="tag">shortest</span></div></td></tr></tbody></table></div></section>
+<section class="sec"><div class="eyebrow"><b>●</b> Wiring</div><h2>Hook it up</h2>
+<div class="two"><div><div class="wires"><div class="wire"><span>Red</span><span class="arrow">→</span><span><a href="../arduino-uno-r3/#pin=D9">Arduino UNO R3</a> · D9 <span class=via>via 220 Ohm</span></span><span class="badge ok">checked ✓</span></div><div class="wire"><span>Green</span><span class="arrow">→</span><span><a href="../arduino-uno-r3/#pin=D10">Arduino UNO R3</a> · D10 <span class=via>via 220 Ohm</span></span><span class="badge ok">checked ✓</span></div><div class="wire"><span>Blue</span><span class="arrow">→</span><span><a href="../arduino-uno-r3/#pin=D11">Arduino UNO R3</a> · D11 <span class=via>via 220 Ohm</span></span><span class="badge ok">checked ✓</span></div><div class="wire"><span>Common cathode</span><span class="arrow">→</span><span><a href="../arduino-uno-r3/#pin=GND_1">Arduino UNO R3</a> · GND</span><span class="badge ok">checked ✓</span></div></div><p class="note">Each wire above is run through the same checker that guards the build: voltage, pin role, and pins that must be left alone.</p></div>
+<div><div class="compat"><div class="row"><span class="badge ok">works</span><div><b>Arduino Nano</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>Arduino UNO R3</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>ESP32-DevKitC V4</b><p>Direct connection is fine.</p></div></div><div class="row"><span class="badge ok">works</span><div><b>Raspberry Pi Pico</b><p>Direct connection is fine.</p></div></div></div></div></div></section>
+<section class="sec"><div class="eyebrow"><b>●</b> Code</div><h2>Cycle through colours</h2>
+<div class="code"><header>colours.ino<span>arduino:avr:uno</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// Common-cathode RGB LED: fade around the colour wheel.</span>
+<span class="c">// Wiring: D9 -&gt; 220 Ohm -&gt; R, D10 -&gt; 220 Ohm -&gt; G, D11 -&gt; 220 Ohm -&gt; B, longest lead -&gt; GND</span>
+
+<span class="kw">const</span> <span class="kw">int</span> R = <span class="n">9</span>, G = <span class="n">10</span>, B = <span class="n">11</span>;
+
+<span class="kw">void</span> setColour(<span class="kw">int</span> r, <span class="kw">int</span> g, <span class="kw">int</span> b) {
+  analogWrite(R, r);
+  analogWrite(G, g);
+  analogWrite(B, b);
+}
+
+<span class="kw">void</span> setup() {
+  pinMode(R, <span class="kw">OUTPUT</span>); pinMode(G, <span class="kw">OUTPUT</span>); pinMode(B, <span class="kw">OUTPUT</span>);
+}
+
+<span class="kw">void</span> loop() {
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="n">0</span>; i &lt; <span class="n">256</span>; i++) { setColour(<span class="n">255</span> - i, i, <span class="n">0</span>); delay(<span class="n">8</span>); }   <span class="c">// red -&gt; green</span>
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="n">0</span>; i &lt; <span class="n">256</span>; i++) { setColour(<span class="n">0</span>, <span class="n">255</span> - i, i); delay(<span class="n">8</span>); }   <span class="c">// green -&gt; blue</span>
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="n">0</span>; i &lt; <span class="n">256</span>; i++) { setColour(i, <span class="n">0</span>, <span class="n">255</span> - i); delay(<span class="n">8</span>); }   <span class="c">// blue -&gt; red</span>
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
+<ul class="sources"><li><a href="https://www.sparkfun.com/rgb-led-clear-lens-common-cathode-5mm.html" rel="noopener">SparkFun COM-00105: RGB LED, clear, common cathode</a><span>used for: common cathode, longest lead is the cathode, lead order</span></li><li><a href="https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/LED_THT.pretty/LED_D5.0mm-4_RGB.kicad_mod" rel="noopener">KiCad footprint LED_D5.0mm-4_RGB</a><span>used for: lead spacing</span></li></ul><p class="note">About the model: Lead spacing follows the KiCad footprint; lead order and the longest-cathode rule follow SparkFun&#x27;s part. Body height and lead lengths are approximate.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span><a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · models built by script in Blender</span></div></footer>
+<script type="application/json" id="data">{"id": "rgb-led", "name": "RGB LED, common cathode", "pins": [{"id": "R", "name": "Red", "kind": "anode", "text": "Anode of the red LED. Needs its own resistor.", "tags": ["2nd longest"]}, {"id": "K", "name": "Common cathode", "kind": "cathode", "text": "Shared by all three LEDs; the longest lead. Goes to ground.", "tags": ["longest leg"]}, {"id": "G", "name": "Green", "kind": "anode", "text": "Anode of the green LED. Needs its own resistor.", "tags": []}, {"id": "B", "name": "Blue", "kind": "anode", "text": "Anode of the blue LED. Needs its own resistor.", "tags": ["shortest"]}], "parts": [{"id": "dies", "name": "Three LED chips", "text": "Red, green and blue chips side by side. From a distance their light blends into one colour."}, {"id": "lens", "name": "Lens", "text": "Clear lenses show three separate dots up close; diffused ones blend the colours better."}], "camera": [26, 24, 36]}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { mountViewer } from '../../assets/viewer.js';
+const data = JSON.parse(document.getElementById('data').textContent);
+const thumb = new URLSearchParams(location.search).has('thumb');
+if (thumb) document.body.classList.add('thumb');
+const rows = new Map([...document.querySelectorAll('tr[data-pin]')].map(r => [r.dataset.pin, r]));
+const V = mountViewer({ el: document.getElementById('stage'), labelsEl: document.getElementById('labels'), infoEl: document.getElementById('info'),
+  legendEl: document.getElementById('legend'), data, modelUrl: 'model.glb', thumb,
+  onSelect(id) { rows.forEach((r, k) => r.classList.toggle('on', k === id)); } });
+V.ready.then(() => {
+  document.getElementById('loading').remove();
+  const m = location.hash.match(/pin=([\w]+)/); if (m) V.selectPin(m[1]);
+});
+rows.forEach((r, id) => r.onclick = () => { V.selectPin(id); document.querySelector('.stage-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+document.getElementById('reset').onclick = () => location.reload();
+const fx = document.getElementById('fx');
+if (fx) fx.onclick = () => { const on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', String(on)); V.effects.forEach(e => e.on = on); };
+document.querySelector('.copy').onclick = e => { navigator.clipboard.writeText(document.querySelector('.code pre').innerText); e.target.textContent = 'copied'; setTimeout(() => e.target.textContent = 'copy', 1400); };
+</script></body></html>

@@ -191,3 +191,82 @@ def export(path=None):
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_apply=True,
                               export_extras=False, use_selection=False)
     print("exported", path)
+
+
+# ---------- leaded parts ----------
+def lead(name, x, y, z_top, length, m, r=0.25):
+    """A round wire lead hanging straight down from z_top."""
+    return cyl(name, r, length, x, y, z_top - length, m, 12)
+
+
+def axial(name, body_len, body_r, pitch, z, m_body, m_lead, lead_r=0.28, drop=8.0):
+    """Axial part (resistor, diode) lying along X at height z, leads bent down at +-pitch/2."""
+    body = cyl(name, body_r, body_len, 0, 0, z, m_body, 40, axis="X")
+    for s in (-1, 1):
+        cyl(f"{name}_lead_h", lead_r, pitch / 2, s * pitch / 4, 0, z, m_lead, 12, axis="X")
+        lead(f"{name}_lead_v", s * pitch / 2, 0, z, drop + z, m_lead, lead_r)
+    return body
+
+
+def band(name, x, r, width, z, m):
+    """A colour band around an axial body."""
+    return cyl(name, r, width, x, 0, z, m, 40, axis="X")
+
+
+def dome(name, r, x, y, z, m, scale_z=1.0):
+    """Half sphere sitting on z (LED tips, PIR lens)."""
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=(x, y, z), segments=40, ring_count=20)
+    o = bpy.context.object
+    o.name = name
+    o.scale = (1, 1, scale_z)
+    bpy.ops.object.transform_apply(scale=True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    import bmesh
+    bm = bmesh.from_edit_mesh(o.data)
+    for v in [v for v in bm.verts if v.co.z < -1e-4]:
+        bm.verts.remove(v)
+    bmesh.update_edit_mesh(o.data)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    o.data.materials.append(m)
+    return o
+
+
+def glass(name, rgb, alpha=0.55):
+    """Translucent epoxy for LEDs."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*rgb, 1)
+    b.inputs["Roughness"].default_value = 0.15
+    b.inputs["Alpha"].default_value = alpha
+    b.inputs["Emission Color"].default_value = (*rgb, 1)
+    b.inputs["Emission Strength"].default_value = 0.6
+    for attr, val in (("surface_render_method", "BLENDED"), ("blend_method", "BLEND")):
+        try:
+            setattr(m, attr, val)
+            break
+        except (AttributeError, TypeError):
+            pass
+    return m
+
+
+def to92(prefix, x0, z_body, m_body, m_lead, flat_text=""):
+    """TO-92 body (flat face toward -Y) with three leads 1.27 mm apart, pin 1 on the left."""
+    bpy.ops.mesh.primitive_cylinder_add(radius=2.4, depth=4.8, vertices=48, location=(x0, 0.0, z_body + 2.4))
+    o = bpy.context.object
+    o.name = prefix
+    o.data.materials.append(m_body)
+    # cut the flat face
+    cut = box("cut", 6, 4, 6, x0, -2.0 - 0.75, z_body - 0.5, m_body)
+    bm = o.modifiers.new("f", "BOOLEAN"); bm.object = cut; bm.operation = "DIFFERENCE"
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.modifier_apply(modifier="f")
+    bpy.data.objects.remove(cut)
+    for poly in o.data.polygons:
+        poly.material_index = 0
+    if flat_text:
+        t = text(flat_text, 0.75, x0, -0.75, z_body + 2.8, mat("silk_dark", (0.75, 0.75, 0.72), 0, .6))
+        t.rotation_euler[0] = 1.5708
+    for i in range(3):
+        box(f"{prefix}_lead", 0.45, 0.38, z_body + 12.0, x0 - 1.27 + i * 1.27, 0.0, -12.0, m_lead)
+    return o

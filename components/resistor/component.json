@@ -1,0 +1,90 @@
+{
+ "id": "resistor",
+ "name": "Resistor (220 Ohm, 1/4 W)",
+ "category": "basic",
+ "summary": "Limits current and divides voltage. The coloured bands are its value: red-red-brown is 22 x 10 = 220 Ohm, and gold means within 5 %.",
+ "interfaces": [],
+ "camera": [
+  10,
+  26,
+  34
+ ],
+ "specs": [
+  [
+   "Value",
+   "220 Ohm (red, red, brown)"
+  ],
+  [
+   "Tolerance",
+   "5 % (gold band)"
+  ],
+  [
+   "Power",
+   "1/4 W at 70 C"
+  ],
+  [
+   "Max working voltage",
+   "250 V"
+  ],
+  [
+   "Body",
+   "6.3 x 2.4 mm, 0.55 mm leads"
+  ],
+  [
+   "Example part",
+   "Yageo CFR-25"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "L1",
+   "name": "Lead 1",
+   "kind": "lead",
+   "text": "Resistors have no polarity: either lead can go either way.",
+   "tags": []
+  },
+  {
+   "id": "L2",
+   "name": "Lead 2",
+   "kind": "lead",
+   "text": "Same as lead 1.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "bands",
+   "name": "Value bands",
+   "text": "1st and 2nd bands are digits, the 3rd is how many zeros: red (2), red (2), brown (x10) = 220 Ohm."
+  },
+  {
+   "id": "tolerance",
+   "name": "Tolerance band",
+   "text": "Gold = 5 %, silver = 10 %. Read the bands starting from the end away from it."
+  }
+ ],
+ "gotchas": [
+  "Power: a 1/4 W resistor dropping 5 V can pass at most 1/4 / 5 = 50 mA. Small values across 5 V get hot (5 V across 100 Ohm is 0.25 W).",
+  "Read from the end opposite the gold band, or you will get the value backwards.",
+  "Two resistors in series from 5 V to ground make a voltage divider; that is how you bring a 5 V signal down to 3.3 V."
+ ],
+ "model_notes": "Body size and lead diameter follow the Yageo CFR datasheet; the 10.16 mm bend spacing follows KiCad. Band positions are approximate.",
+ "sources": [
+  {
+   "label": "Yageo CFR series datasheet (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/a/9/3/0/e/yageo-cfr_datasheet.pdf",
+   "used_for": "1/4 W rating, 250 V, body and lead dimensions"
+  },
+  {
+   "label": "KiCad footprint R_Axial_DIN0207",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Resistor_THT.pretty/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.kicad_mod",
+   "used_for": "bend spacing"
+  }
+ ],
+ "code": {
+  "title": "A voltage divider you can measure",
+  "file": "code/divider/divider.ino",
+  "fqbn": "arduino:avr:uno",
+  "libraries": []
+ }
+}

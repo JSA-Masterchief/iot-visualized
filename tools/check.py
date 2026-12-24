@@ -23,6 +23,8 @@ KINDS = {
     "power", "gnd", "gpio", "input", "strap", "flash", "uart", "ctl", "analog", "nc",
     # modules
     "sig_in", "sig_out", "io",
+    # discrete parts
+    "lead", "anode", "cathode",
 }
 REQUIRED = ["id", "name", "category", "summary", "pins", "parts", "specs", "gotchas", "sources", "code", "model_notes"]
 ID = re.compile(r"^[A-Za-z0-9_]+$")
@@ -106,11 +108,25 @@ def check_component(cid, c, errs):
         E("code needs an 'fqbn' (board to compile for)")
 
 
-def check_wire(src, spin, board, bpin):
+def check_wire(src, spin, board, bpin, w=None):
     """Return a list of problems with wiring module pin `spin` to board pin `bpin`."""
     out = []
     sk, bk = spin["kind"], bpin["kind"]
     bname = f"{board['name']} {bpin['name']}"
+    via = (w or {}).get("via")
+    if (w or {}).get("tie"):                     # an input deliberately tied to a rail (e.g. LCD RW to GND)
+        if sk == "sig_in" and bk in ("gnd", "power"):
+            return out
+        out.append(f"'tie' is only for tying an input pin to GND or a supply, not {spin['name']} to {bname}")
+        return out
+    if sk == "anode":
+        if bk == "power" and not via:
+            out.append(f"{spin['name']} straight onto {bname} has nothing limiting the current; add a series resistor ('via')")
+        elif bk in ("gpio", "analog", "strap") and not via:
+            out.append(f"an LED on {bname} with no series resistor draws more than the pin can give; add one ('via')")
+        elif bk in ("gnd", "flash", "uart", "nc", "input"):
+            out.append(f"{spin['name']} (anode) cannot be driven from {bname}")
+        return out
     if sk == "power":
         lo, hi = spin["accepts"]
         if bk != "power":
@@ -122,12 +138,20 @@ def check_wire(src, spin, board, bpin):
             out.append(f"{spin['name']} is ground but {bname} is not")
     elif sk == "nc":
         out.append(f"{spin['name']} is not connected on this part; do not wire it")
+    elif sk == "cathode":
+        if bk not in ("gnd", "gpio", "analog", "strap"):
+            out.append(f"{spin['name']} (cathode) goes to ground or a pin that sinks current, not {bname}")
+    elif sk == "lead":
+        if bk in ("flash", "uart", "nc"):
+            out.append(f"{bname} is a {bk} pin; leave it alone")
     else:
         if bk in ("power", "gnd", "nc", "flash", "ctl"):
             out.append(f"{spin['name']} is a signal but {bname} is a {bk} pin")
         if sk in ("sig_in", "io") and bk == "input":
             out.append(f"{spin['name']} must be driven, but {bname} is input-only")
         drives = spin.get("drives_v", 0)
+        if drives == "vcc":                      # output high = whatever the part is powered from
+            drives = (w or {}).get("supply_v") or 0
         if sk in ("sig_out", "io") and drives > board["max_input_v"]:
             out.append(f"{spin['name']} outputs {drives} V, above {board['name']}'s {board['max_input_v']} V input limit")
         need = spin.get("min_high_v", 0)
@@ -138,9 +162,26 @@ def check_wire(src, spin, board, bpin):
     return out
 
 
+def supply_of(c, comps):
+    """Volts of the board pin this part's power input is wired to (None if not wired)."""
+    pins = {p["id"]: p for p in c.get("pins", [])}
+    seen = []
+    for w in c.get("wiring", []):
+        p = pins.get(w["pin"])
+        bid, _, bp = w["to"].partition(":")
+        q = next((q for q in comps.get(bid, {}).get("pins", []) if q["id"] == bp), None)
+        if p and q and q["kind"] == "power":
+            if p["kind"] == "power":
+                return q.get("volts")
+            seen.append(q.get("volts") or 0)      # e.g. a pot's end lead on 5V
+    return max(seen) if seen else None
+
+
 def check_wiring(cid, c, comps, errs):
     pins = {p["id"]: p for p in c.get("pins", [])}
+    sv = supply_of(c, comps)
     for w in c.get("wiring", []):
+        w = dict(w, supply_v=sv)
         bid, _, bp = w["to"].partition(":")
         if w["pin"] not in pins:
             errs.append(f"{cid}: wiring uses unknown pin '{w['pin']}'"); continue
@@ -149,7 +190,7 @@ def check_wiring(cid, c, comps, errs):
         bpins = {p["id"]: p for p in comps[bid]["pins"]}
         if bp not in bpins:
             errs.append(f"{cid}: wiring targets unknown pin '{bid}:{bp}'"); continue
-        for m in check_wire(c, pins[w["pin"]], comps[bid], bpins[bp]):
+        for m in check_wire(c, pins[w["pin"]], comps[bid], bpins[bp], w):
             errs.append(f"{cid}: wiring {w['pin']} -> {w['to']}: {m}")
 
 
