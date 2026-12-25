@@ -1,0 +1,134 @@
+{
+ "id": "tpl5110",
+ "name": "TPL5110 low power timer breakout (Adafruit)",
+ "category": "power",
+ "summary": "A TPL5110 timer breakout that switches power to your project on a set delay, and cuts it again when your project says DONE.",
+ "interfaces": [
+  "digital"
+ ],
+ "specs": [
+  [
+   "Chip",
+   "TPL5110 nano-power timer (Eagle file U2)"
+  ],
+  [
+   "Supply",
+   "3 to 5 V on VDD (guide). Do not use 9 V (guide)."
+  ],
+  [
+   "Delay",
+   "set by a resistor from Delay to GND; the on-board trimpot is 200 kOhm (guide, Eagle file)"
+  ],
+  [
+   "Switch",
+   "on-board push-button to start it (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Power input for both the TPL5110 and the device you control. Must be 3 to 5 V (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Shared ground for power and signal (guide).",
+   "tags": []
+  },
+  {
+   "id": "Delay",
+   "name": "Delay",
+   "kind": "analog",
+   "text": "Delay setting. Connect a resistor from here to GND, not a voltage (guide). The guide says the resistance, not a voltage, sets the time.",
+   "tags": []
+  },
+  {
+   "id": "DRV",
+   "name": "DRV",
+   "kind": "sig_out",
+   "text": "Drive output. It takes the same voltage as VDD when the timer fires (guide).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Done",
+   "name": "Done",
+   "kind": "sig_in",
+   "text": "Signal from your project. Take it from low to high when you are finished, and the TPL5110 cuts power (guide). It is lightly pulled down (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TPL5110 timer (Eagle file U2)",
+   "text": "The TPL5110 timer chip (Eagle file U2, SOT-23-6)."
+  },
+  {
+   "id": "power_fet",
+   "name": "power switch transistor (Eagle file Q1, DMG3415)",
+   "text": "The power transistor that switches the DRV output (Eagle file Q1, DMG3415)."
+  },
+  {
+   "id": "button",
+   "name": "push-button (Eagle file SW1)",
+   "text": "The on-board push-button that starts the timer (guide: 'we have a pushbutton on board')."
+  }
+ ],
+ "gotchas": [
+  "Do not give it 9 V. Use 3 to 5 V only (guide).",
+  "The Delay pin reads its resistor only once, at power-up. Set the delay first, then power the board (guide).",
+  "If DONE never goes high, the TPL5110 resets the board with a short ENABLE toggle at the timeout (guide)."
+ ],
+ "model_notes": "Outline, holes, header pads with silkscreen labels and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-TPL5110-Power-Timer-Breakout-PCB (Adafruit TPL5110.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The trimpot (Eagle file VR1) is drawn but not a listed part: the guide says it is the delay control and can be replaced by a resistor.",
+ "sources": [
+  {
+   "label": "Adafruit product 3435: Adafruit TPL5110 Low Power Timer Breakout",
+   "url": "https://www.adafruit.com/product/3435",
+   "used_for": "product name and the breakout's purpose"
+  },
+  {
+   "label": "Adafruit TPL5110 Power Timer Breakout learn guide, pinouts",
+   "url": "https://learn.adafruit.com/adafruit-tpl5110-power-timer-breakout",
+   "used_for": "VDD (3 to 5 V), GND, Delay (resistance not voltage), DRV (follows VDD when active), Done (lightly pulled down), the push-button, and the delay notes"
+  },
+  {
+   "label": "Adafruit TPL5110 Power Timer Breakout Eagle file (Adafruit-TPL5110-Power-Timer-Breakout-PCB, Adafruit TPL5110.brd)",
+   "url": "https://github.com/adafruit/Adafruit-TPL5110-Power-Timer-Breakout-PCB",
+   "used_for": "board outline, holes, 5-pin header and its labels, the chip, the power transistor and the switch positions"
+  }
+ ],
+ "code": {
+  "title": "Finish and tell the TPL5110 to cut power",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/tpl_done/tpl_done.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "Done",
+   "to": "arduino-uno-r3:D3"
+  }
+ ]
+}

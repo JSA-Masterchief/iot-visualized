@@ -1,0 +1,215 @@
+{
+ "id": "lm2902",
+ "name": "LM2902 quad op-amp (26 V)",
+ "category": "ic",
+ "summary": "Four general-purpose op-amps on one supply. Same pins as the LM324, rated to a lower supply voltage.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3 to 26 V single (datasheet related-products table)"
+  ],
+  [
+   "Amplifiers",
+   "4"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OUT1",
+   "name": "1OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 1.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "IN1M",
+   "name": "1IN-",
+   "kind": "sig_in",
+   "text": "Inverting input of amplifier 1.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "IN1P",
+   "name": "1IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of amplifier 1.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VP",
+   "name": "VCC+",
+   "kind": "power",
+   "text": "Positive supply. 3 to 26 V (datasheet).",
+   "tags": [
+    "pin 4",
+    "3-26 V"
+   ],
+   "accepts": [
+    3.0,
+    26.0
+   ]
+  },
+  {
+   "id": "IN2P",
+   "name": "2IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of amplifier 2.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "IN2M",
+   "name": "2IN-",
+   "kind": "sig_in",
+   "text": "Inverting input of amplifier 2.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "OUT2",
+   "name": "2OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 2.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "OUT3",
+   "name": "3OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 3.",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "IN3M",
+   "name": "3IN-",
+   "kind": "sig_in",
+   "text": "Inverting input of amplifier 3.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "IN3P",
+   "name": "3IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of amplifier 3.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "VM",
+   "name": "VCC-",
+   "kind": "gnd",
+   "text": "Negative supply. Ground for single-supply use.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "IN4P",
+   "name": "4IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of amplifier 4.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "IN4M",
+   "name": "4IN-",
+   "kind": "sig_in",
+   "text": "Inverting input of amplifier 4.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "OUT4",
+   "name": "4OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 4.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four op-amps with the LM324 pinout, rated to 26 V."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Same pinout as the LM324, so the chips swap in a socket. The LM2902 is rated to 26 V, the LM324 to 30 V.",
+  "Pin 4 is VCC+ and pin 11 is VCC- (GND on a single supply).",
+  "Check the slew rate and bandwidth in the datasheet before you use it on fast signals."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and marking are approximate. Pin names and numbering follow the TI datasheet's top-view figure (pin 1 at the notch).",
+ "sources": [
+  {
+   "label": "TI LM2902 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2902.pdf",
+   "used_for": "pin numbers and names, supply range, function"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Read an op-amp output",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ti_lm2902/ti_lm2902.ino"
+ },
+ "wiring": [
+  {
+   "pin": "OUT1",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "VP",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VM",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

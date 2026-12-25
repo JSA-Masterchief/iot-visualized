@@ -1,0 +1,132 @@
+{
+ "id": "m5-pbhub",
+ "name": "M5Stack Unit PbHub",
+ "category": "module",
+ "summary": "An I2C-to-GPIO expander with six PORT.B Grove ports, run by a MEGA328 (ATmega328) microcontroller.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  46.4,
+  72.0,
+  34
+ ],
+ "specs": [
+  [
+   "Controller",
+   "MEGA328"
+  ],
+  [
+   "I2C address",
+   "0x61 (changeable with resistors A0 to A2)"
+  ],
+  [
+   "Expansion ports",
+   "6 x HY2.0-4P"
+  ],
+  [
+   "Functions",
+   "digital in and out, PWM output, 10-bit ADC (IO0), RGB LED control"
+  ],
+  [
+   "Connector",
+   "HY2.0-4P (Grove), PORT.A on the host side"
+  ],
+  [
+   "Product size",
+   "48 x 24 x 10.8 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give 5 V and no other range, so supply 5 V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (yellow wire). Other I2C devices on the same bus share this line. Connect it to your board's SDA.",
+   "tags": [
+    "yellow wire"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (white wire). Connect it to your board's SCL.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "MEGA328 controller",
+   "text": "An ATmega328 running the firmware that reads and drives the six expansion ports."
+  },
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "Plug it into the host's PORT.A. On the PORT.A port."
+  }
+ ],
+ "gotchas": [
+  "The docs say the expansion ports do not support units that need their own communication timing, such as Unit Weight with the HX711.",
+  "The address is 0x61. Changing it means soldering the A0 to A2 resistors on the board.",
+  "The six expansion ports are not modelled as separate pins: the model shows only the PORT.A connector."
+ ],
+ "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit PbHub",
+   "url": "https://docs.m5stack.com/en/unit/Unit_PbHub",
+   "used_for": "pin map (PinMap table), specifications and Product Size, all read from this page"
+  }
+ ],
+ "code": {
+  "title": "Unit PbHub: I2C address check",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/pbhub_scan/pbhub_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

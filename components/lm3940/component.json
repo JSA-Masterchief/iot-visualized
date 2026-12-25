@@ -1,0 +1,101 @@
+{
+ "id": "lm3940",
+ "name": "LM3940-3.3 1 A regulator",
+ "category": "power",
+ "summary": "A low-dropout regulator that turns 5 V into 3.3 V at up to 1 A. Built for the 5 V to 3.3 V step.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Output",
+   "3.3 V"
+  ],
+  [
+   "Output current",
+   "1 A"
+  ],
+  [
+   "Input",
+   "4.5 V to 5.5 V"
+  ],
+  [
+   "Package",
+   "TO-220-3"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "IN",
+   "name": "IN",
+   "kind": "power",
+   "text": "Input, 4.5 V to 5.5 V (datasheet). Add a 0.47 uF capacitor here if the supply is far away.",
+   "tags": [
+    "pin 1",
+    "4.5-5.5 V"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Common ground for input and output.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "OUT",
+   "kind": "power",
+   "text": "Output, 3.3 V. Use a 33 uF low-ESR capacitor here (datasheet).",
+   "tags": [
+    "pin 3"
+   ],
+   "volts": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Metal tab",
+   "text": "Connected to GND in the TO-220 package (datasheet). Bolt it to a heatsink for big loads."
+  },
+  {
+   "id": "die",
+   "name": "Regulator chip",
+   "text": "Low-dropout regulator chip with a pass transistor, a reference and an error amplifier."
+  }
+ ],
+ "gotchas": [
+  "The input range is narrow (4.5 V to 5.5 V). A 12 V input needs a different regulator.",
+  "The output needs the 33 uF low-ESR capacitor the datasheet specifies. Use that value, not a guess.",
+  "Heat: (5 V - 3.3 V) x current. At 1 A that is 1.7 W, so use a heatsink for big loads."
+ ],
+ "model_notes": "Lead spacing and body outline follow KiCad's TO-220-3 footprint; pin order follows the TI datasheet (front view, tab at the back). Tab height and the mounting hole are approximate.",
+ "sources": [
+  {
+   "label": "TI LM3940 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3940.pdf",
+   "used_for": "pinout (TO-220 table), 1 A output, 4.5-5.5 V input, capacitor values"
+  },
+  {
+   "label": "KiCad footprint TO-220-3_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+   "used_for": "lead spacing, body outline"
+  }
+ ],
+ "code": {
+  "title": "Check the 3.3 V rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lm3940_rail/lm3940_rail.ino"
+ }
+}

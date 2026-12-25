@@ -1,0 +1,230 @@
+{
+ "id": "cd4024b",
+ "name": "CD4024B 7-stage ripple counter",
+ "category": "ic",
+ "summary": "A 7-stage binary ripple counter in a 14-pin package. It counts falling edges on CLOCK and shows the count on Q1 to Q7.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "parametric ratings at 5 V, 10 V and 15 V; absolute maximum VDD 20 V (datasheet)"
+  ],
+  [
+   "Stages",
+   "7, binary ripple-carry"
+  ],
+  [
+   "Outputs",
+   "7 buffered (Q1 to Q7)"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CLK",
+   "name": "CLOCK",
+   "kind": "sig_in",
+   "text": "Input pulses. The counter advances on each negative (falling) edge.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "RST",
+   "name": "RESET",
+   "kind": "sig_in",
+   "text": "Reset. HIGH clears all stages to zero. Keep it LOW to count.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "Q7",
+   "name": "Q7",
+   "kind": "sig_out",
+   "text": "Stage 7 output, the slowest one (bit 6 of the count).",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q6",
+   "name": "Q6",
+   "kind": "sig_out",
+   "text": "Stage 6 output (bit 5 of the count).",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q5",
+   "name": "Q5",
+   "kind": "sig_out",
+   "text": "Stage 5 output (bit 4 of the count).",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q4",
+   "name": "Q4",
+   "kind": "sig_out",
+   "text": "Stage 4 output: bit 3 of the count, changes every 8 pulses.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "NC_8",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection. Leave it open.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "Q3",
+   "name": "Q3",
+   "kind": "sig_out",
+   "text": "Stage 3 output (bit 2 of the count).",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC_10",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection. Leave it open.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "Q2",
+   "name": "Q2",
+   "kind": "sig_out",
+   "text": "Stage 2 output (bit 1 of the count).",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q1",
+   "name": "Q1",
+   "kind": "sig_out",
+   "text": "Stage 1 output: bit 0 of the count, toggling on every input pulse.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC_13",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection. Leave it open.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Positive supply. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 14"
+   ],
+   "accepts": [
+    5.0,
+    15.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A 7-stage ripple-carry binary counter. Its outputs ripple, so read them a few microseconds after a clock edge."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Pins 8, 10 and 13 are not connected. Leave them open; do not use them as extra ground or supply pins.",
+  "Like the CD4020B, the outputs ripple. A read taken right on a clock edge can be a step behind.",
+  "RESET is active HIGH. Tie it LOW for normal counting."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4020B, CD4024B, CD4040B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4020B, CD4024B, CD4040B datasheet (PDF, SCHS030)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4024b.pdf",
+   "used_for": "terminal assignment (14-lead drawing), NC pins 8, 10 and 13, stage count, parametric ratings"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Count 16 pulses",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/count_cd4024b/count_cd4024b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "RST",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "Q4",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "id": "m5-pahub",
+ "name": "M5Stack Unit PaHub",
+ "category": "module",
+ "summary": "An I2C splitter (TCA9548A) with six channels, so devices that share one address can sit on separate branches.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  46.4,
+  72.0,
+  34
+ ],
+ "specs": [
+  [
+   "Switch chip",
+   "TCA9548A"
+  ],
+  [
+   "I2C address",
+   "0x70 (changeable with resistors A0, A1, A2)"
+  ],
+  [
+   "Channels",
+   "6"
+  ],
+  [
+   "Connector",
+   "HY2.0-4P (Grove), PORT.A"
+  ],
+  [
+   "Product size",
+   "48 x 24 x 10.8 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give 5 V and no other range, so supply 5 V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (yellow wire). Other I2C devices on the same bus share this line. Connect it to your board's SDA.",
+   "tags": [
+    "yellow wire"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (white wire). Connect it to your board's SCL.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TCA9548A switch",
+   "text": "An I2C multiplexer: the host selects one or more branches before it talks to a device there."
+  },
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "Plug it into a PORT.A Grove port. On the PORT.A port."
+  }
+ ],
+ "gotchas": [
+  "The hub itself answers at 0x70. A device on a branch is not visible to a bus scan until its branch is selected.",
+  "The address can be moved with the A0 to A2 resistors. Two hubs at the same address will clash.",
+  "Select one branch at a time, or devices on the other branches may also answer."
+ ],
+ "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit PaHub",
+   "url": "https://docs.m5stack.com/en/unit/Unit_PaHub",
+   "used_for": "pin map (PinMap table), specifications and Product Size, all read from this page"
+  }
+ ],
+ "code": {
+  "title": "Unit PaHub: hub address check",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/pahub_scan/pahub_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

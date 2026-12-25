@@ -1,0 +1,146 @@
+{
+ "id": "tl062",
+ "name": "TL062 dual JFET op-amp",
+ "category": "ic",
+ "summary": "Two JFET-input op-amps that draw almost no input current. Used where the source has a high impedance.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "+5 to +15 V and -5 to -15 V (dual supply, datasheet recommended range)"
+  ],
+  [
+   "Amplifiers",
+   "2"
+  ],
+  [
+   "Package",
+   "DIP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OUTA",
+   "name": "1OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 1.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "INAM",
+   "name": "1IN-",
+   "kind": "sig_in",
+   "text": "Inverting input of amplifier 1.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "INAP",
+   "name": "1IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of amplifier 1.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VM",
+   "name": "VCC-",
+   "kind": "gnd",
+   "text": "Negative supply, -5 to -15 V (datasheet). Not GND on a 5 V Uno.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "INBP",
+   "name": "2IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of amplifier 2.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "INBM",
+   "name": "2IN-",
+   "kind": "sig_in",
+   "text": "Inverting input of amplifier 2.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "OUTB",
+   "name": "2OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 2.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VP",
+   "name": "VCC+",
+   "kind": "power",
+   "text": "Positive supply, +5 to +15 V (datasheet).",
+   "tags": [
+    "pin 8",
+    "+5 to +15 V"
+   ],
+   "accepts": [
+    5.0,
+    15.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Two JFET-input op-amps."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "This is a dual-supply part: its recommended range needs a positive and a negative rail. A single 5 V pin cannot power it.",
+  "Never connect its output straight to an Arduino pin: on a +-15 V supply the output can swing well below 0 V and above 5 V. Scale it with a divider and clamp it first.",
+  "Pin 4 is VCC- and pin 8 is VCC+. The negative rail is not GND.",
+  "The inputs are JFET: keep them away from the rails, and leave the inputs of an unused amplifier tied to a fixed voltage."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-8_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and marking are approximate. Pin names and numbering follow the TI datasheet's top-view figure (pin 1 at the notch). No wiring example: on its +-5 to +-15 V bench supply the output can swing far outside the Uno's 0-5 V input range.",
+ "sources": [
+  {
+   "label": "TI TL062 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/tl062.pdf",
+   "used_for": "pin numbers and names, supply range, function"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Read an op-amp output",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ti_tl062/ti_tl062.ino"
+ }
+}

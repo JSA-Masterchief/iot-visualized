@@ -1,0 +1,108 @@
+{
+ "id": "seeed-grove-gas-mq9",
+ "name": "Grove gas sensor (MQ9)",
+ "category": "sensor",
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "summary": "A metal-oxide gas sensor that detects carbon monoxide, coal gas and liquefied gas. Its analog output rises as the gas concentration goes up.",
+ "interfaces": [
+  "Analog"
+ ],
+ "specs": [
+  [
+   "VCC working voltage",
+   "4.9 to 5.1 V, 5 V typical (wiki table)"
+  ],
+  [
+   "Heater resistance",
+   "33 Ohm +/-5% (wiki table)"
+  ],
+  [
+   "Gas types",
+   "carbon monoxide, coal gas, liquefied gas (wiki)"
+  ],
+  [
+   "Output",
+   "analog voltage on SIG, read on A0 (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "sig_out",
+   "text": "Analog output: the sensor voltage, rising with gas concentration (wiki). The wiki wires it to A0.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not used, per the wiki's direct-wiring table.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Heater supply, 4.9 to 5.1 V (wiki table). Use the Uno's 5V pin.",
+   "tags": [],
+   "accepts": [
+    4.9,
+    5.1
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sensing_element",
+   "name": "Metal-oxide sensing element",
+   "text": "A tin-oxide type element that changes its resistance in gas. A heater warms it, so the sensor needs power before it reads."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the reading only shows the approximate trend, not an exact concentration. Calibrate against a known source before you quote a ppm value.",
+  "The wiki says the best preheat time is above 24 hours. Readings taken soon after power-up drift.",
+  "The heater is powered all the time. The wiki's table lists its heating consumption, so budget that power for a battery build.",
+  "The wiki presents it as a trend sensor, not a calibrated gas meter. Do not use it as the only carbon monoxide alarm."
+ ],
+ "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The metal can and mesh cap are simplified cylinders placed by eye.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove Gas Sensor MQ9",
+   "url": "https://wiki.seeedstudio.com/Grove-Gas_Sensor-MQ9/",
+   "used_for": "4.9 to 5.1 V VCC table, 33 Ohm heater resistance, CO / coal gas / liquefied gas types, trend-only warning, 24 hour preheat, A0 wiring"
+  }
+ ],
+ "code": {
+  "title": "Print the gas reading on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_gas/read_gas.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

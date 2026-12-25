@@ -1,0 +1,101 @@
+{
+ "id": "lm334",
+ "name": "LM334 adjustable current source",
+ "category": "ic",
+ "summary": "A two-terminal adjustable current source. One resistor sets the current from 1 uA to 10 mA. The current is proportional to absolute temperature, which makes it a simple temperature sensor.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  18,
+  30,
+  32
+ ],
+ "specs": [
+  [
+   "Current",
+   "1 uA to 10 mA"
+  ],
+  [
+   "Voltage",
+   "1 V to 40 V"
+  ],
+  [
+   "Set current",
+   "67.7 mV / RSET at 25 C"
+  ],
+  [
+   "Accuracy",
+   "+/-3 % initial"
+  ],
+  [
+   "Package",
+   "TO-92"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VPLUS",
+   "name": "V+",
+   "kind": "power",
+   "text": "Positive terminal. Current flows into this pin. The circuit works from 1 V to 40 V (datasheet).",
+   "tags": [
+    "pin 1",
+    "1-40 V"
+   ],
+   "accepts": [
+    1.0,
+    40.0
+   ]
+  },
+  {
+   "id": "SET",
+   "name": "R (SET)",
+   "kind": "analog",
+   "text": "Set pin. A resistor from here to V- sets the current: ISET = 67.7 mV / RSET at 25 C (datasheet).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "VMINUS",
+   "name": "V-",
+   "kind": "lead",
+   "text": "Negative terminal, the other side of the current source. Often ground.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Chip",
+   "text": "Current source: a transistor circuit whose current is set by the R pin, with a term that is proportional to absolute temperature."
+  }
+ ],
+ "gotchas": [
+  "It is a current source, not a resistor. Put the load in series with V+, and the set resistor sets the current.",
+  "The set current rises about 0.33 %/C with temperature. For a precise current, add a second resistor and diode (datasheet).",
+  "Reverse voltages up to 20 V are tolerated, but then the current is only a few dozen microamps (datasheet)."
+ ],
+ "model_notes": "Lead spacing (1.27 mm) follows KiCad's TO-92 footprint. Pins are listed left to right in the order the TI drawing gives, the same convention as the LM35 model. The body shape is approximate. Pins are listed in the order the TI bottom-view drawing gives.",
+ "sources": [
+  {
+   "label": "TI LM134 / LM234 / LM334 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm334.pdf",
+   "used_for": "pinout (TO-92 bottom view, figure 4), 1 V to 40 V range, 1 uA to 10 mA, ISET = 67.7 mV / RSET at 25 C, +/-3 % accuracy"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Read the current",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lm334_current/lm334_current.ino"
+ }
+}

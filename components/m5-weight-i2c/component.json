@@ -1,0 +1,137 @@
+{
+ "id": "m5-weight-i2c",
+ "name": "M5Stack Unit Weight-I2C",
+ "category": "sensor",
+ "summary": "A 24-bit weight transmitter: an STM32 with an HX711 reads a load cell and reports the weight over I2C.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  33.6,
+  48.0,
+  34
+ ],
+ "specs": [
+  [
+   "Chip solution",
+   "STM32 + HX711"
+  ],
+  [
+   "Resolution",
+   "24 bit"
+  ],
+  [
+   "I2C address",
+   "0x26"
+  ],
+  [
+   "Load range",
+   "depends on the load cell (docs give 0 to 5 kg and 0 to 20 kg examples)"
+  ],
+  [
+   "Connector",
+   "HY2.0-4P (Grove), PORT.A"
+  ],
+  [
+   "Product size",
+   "32 x 24 x 11.3 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give 5 V, so supply 5 V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (yellow wire). Connect it to your board's SDA.",
+   "tags": [
+    "yellow wire"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (white wire). Connect it to your board's SCL.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "board",
+   "name": "Weight board",
+   "text": "The board with the STM32 and the HX711 converter."
+  },
+  {
+   "id": "chip",
+   "name": "STM32 microcontroller",
+   "text": "The chip that runs the HX711 and talks I2C."
+  },
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "The 4-wire cable socket. On the PORT.A port."
+  }
+ ],
+ "gotchas": [
+  "The docs list this unit at 0x26, the same address as Unit 4Relay. Keep them on separate buses.",
+  "The load range depends on the load cell you attach. The unit itself has no fixed range.",
+  "The firmware is on the STM32. The docs describe a DAPLink procedure for updating it."
+ ],
+ "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit Weight-I2C",
+   "url": "https://docs.m5stack.com/en/unit/Unit_Weight-I2C",
+   "used_for": "pin map (PinMap table), specifications and Product Size, all read from this page"
+  }
+ ],
+ "code": {
+  "title": "Unit Weight-I2C: I2C address check",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/weight_i2c_scan/weight_i2c_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

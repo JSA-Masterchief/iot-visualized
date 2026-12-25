@@ -1,0 +1,20 @@
+"""Seeed Grove digital light sensor (TSL2561, I2C). Units: mm. Z up, board bottom at z=0. Outline approximate unless the wiki gives a size."""
+import kit, fam
+kit.start()
+P = kit.palette()
+BT = 1.6
+kit.box("pcb", 20.0, 20.0, BT, 0, 0, 0, kit.mat("pcb_grove_blue", (0.03, 0.14, 0.42), 0, .5), 0.0)
+kit.box("grove_housing", 8.4, 4.4, 4.2, 0, -7.0, BT, P["white"], 0.2)
+kit.box("grove_pin", 0.5, 0.5, 4.0, -3.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("SDA", -3.0, -10.6, BT + 1.0)
+kit.box("grove_pin", 0.5, 0.5, 4.0, -1.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("SCL", -1.0, -10.6, BT + 1.0)
+kit.box("grove_pin", 0.5, 0.5, 4.0, 1.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("VCC", 1.0, -10.6, BT + 1.0)
+kit.box("grove_pin", 0.5, 0.5, 4.0, 3.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("GND", 3.0, -10.6, BT + 1.0)
+kit.box("tsl2561", 3.5, 3.5, 1.0, 0, -1.0, BT, P["ic"], 0.05)
+kit.box("sensor_window", 4.0, 2.0, 0.6, 0, 2.5, BT + 1.0, P["plastic"], 0.1)
+kit.part_anchor("tsl2561", 0, -1.0, BT + 1.0)
+kit.part_anchor("sensor_window", 0, 2.5, BT + 1.0)
+kit.export()

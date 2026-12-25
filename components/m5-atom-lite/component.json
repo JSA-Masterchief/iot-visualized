@@ -1,0 +1,194 @@
+{
+ "id": "m5-atom-lite",
+ "name": "M5Stack ATOM Lite",
+ "category": "board",
+ "summary": "A 24 x 24 mm ESP32 board with a Wi-Fi module, an RGB LED, a button and a Grove socket, for small projects.",
+ "interfaces": [
+  "GPIO",
+  "I2C",
+  "UART",
+  "ADC",
+  "DAC",
+  "Wi-Fi",
+  "Bluetooth LE",
+  "USB"
+ ],
+ "camera": [
+  27.2,
+  36.0,
+  34
+ ],
+ "specs": [
+  [
+   "SoC",
+   "ESP32-PICO-D4, dual-core Xtensa LX6, up to 240 MHz"
+  ],
+  [
+   "Flash",
+   "4 MB"
+  ],
+  [
+   "Wi-Fi",
+   "2.4 GHz"
+  ],
+  [
+   "Input voltage",
+   "5 V at 500 mA"
+  ],
+  [
+   "Host interface",
+   "USB Type-C, GROVE (I2C, GPIO, UART)"
+  ],
+  [
+   "RGB LED",
+   "SK6812 3535 x 1 (on G27)"
+  ],
+  [
+   "Button",
+   "1, on G39"
+  ],
+  [
+   "IR",
+   "IR transmitter (on G12)"
+  ],
+  [
+   "Product size",
+   "24.0 x 24.0 x 9.5 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "P3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V from the board's regulator. Top of the left column.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "G22",
+   "name": "G22",
+   "kind": "gpio",
+   "text": "GPIO 22 on the left column.",
+   "tags": []
+  },
+  {
+   "id": "G19",
+   "name": "G19",
+   "kind": "gpio",
+   "text": "GPIO 19 on the left column. The docs' top-view picture labels it MOSI.",
+   "tags": []
+  },
+  {
+   "id": "G23",
+   "name": "G23",
+   "kind": "gpio",
+   "text": "GPIO 23 on the left column. The docs' top-view picture labels it CLK.",
+   "tags": []
+  },
+  {
+   "id": "G33",
+   "name": "G33",
+   "kind": "gpio",
+   "text": "GPIO 33 on the left column. The docs' top-view picture labels it ADC.",
+   "tags": []
+  },
+  {
+   "id": "G21",
+   "name": "G21",
+   "kind": "gpio",
+   "text": "GPIO 21 on the right column.",
+   "tags": []
+  },
+  {
+   "id": "G25",
+   "name": "G25",
+   "kind": "gpio",
+   "text": "GPIO 25 on the right column. The docs' top-view picture labels it DAC.",
+   "tags": []
+  },
+  {
+   "id": "P5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V on the right column, from the USB supply. Do not feed it from another 5 V source at the same time as USB.",
+   "tags": [],
+   "volts": 5.0
+  },
+  {
+   "id": "GND_R",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Connect it to the ground of your circuit.",
+   "tags": []
+  },
+  {
+   "id": "GND_G",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground on the HY2.0-4P Grove socket (black wire).",
+   "tags": []
+  },
+  {
+   "id": "P5V_G",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V on the HY2.0-4P Grove socket (red wire).",
+   "tags": [],
+   "volts": 5.0
+  },
+  {
+   "id": "G26",
+   "name": "G26",
+   "kind": "gpio",
+   "text": "GPIO 26 on the Grove socket (yellow wire). The docs' picture labels it DAC.",
+   "tags": []
+  },
+  {
+   "id": "G32",
+   "name": "G32",
+   "kind": "gpio",
+   "text": "GPIO 32 on the Grove socket (white wire). The docs' picture labels it ADC.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "shell",
+   "name": "Plastic shell",
+   "text": "The plastic case that covers the board. Its top is the side with the button and the LED."
+  },
+  {
+   "id": "grove",
+   "name": "Grove socket (HY2.0-4P)",
+   "text": "The 4-pin socket for Grove units. It sits on the bottom edge of the board."
+  }
+ ],
+ "gotchas": [
+  "G39 is the button and G27 drives the RGB LED. Those pins are taken by the board, so do not reuse them for other jobs.",
+  "The Grove pins G26 and G32 are on the bottom edge. They can be plain GPIO when no Grove unit is attached.",
+  "The board is 3.3 V logic. The 5 V pins come from USB, and a 5 V signal on a GPIO can damage the chip.",
+  "The docs give 5 V at 500 mA as the input. Power it from USB; do not draw more than the USB port supplies."
+ ],
+ "model_notes": "Overall size 24 x 24 x 9.5 mm is exact, from the docs. Pad rows are placed by eye from the docs' top-view PinMap at 2.54 mm pitch. The case, the button and the LED are simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack ATOM Lite",
+   "url": "https://docs.m5stack.com/en/core/Atom-Lite",
+   "used_for": "specifications, Product Size and the pin-function text, read from this page"
+  },
+  {
+   "label": "M5Stack docs: ATOM Lite PinMap picture",
+   "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/673/C008_PinMap_01.jpg",
+   "used_for": "pad order and labels from the top-view PinMap picture on this page"
+  }
+ ],
+ "code": {
+  "title": "Read the button on G39",
+  "fqbn": "esp32:esp32:m5stack_atom",
+  "libraries": [],
+  "file": "code/atom_lite_button/atom_lite_button.ino"
+ },
+ "max_input_v": 3.3,
+ "logic_v": 3.3
+}

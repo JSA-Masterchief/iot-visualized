@@ -1,0 +1,154 @@
+{
+ "id": "dfrobot-gravity-digital-relay",
+ "name": "DFRobot Gravity digital 5 A relay (DFR0017)",
+ "category": "output",
+ "summary": "A relay module with an Omron G5LA relay, a screw terminal and a three-pin control connector, for switching a higher-power load from a 5 V board.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Relay",
+   "Omron G5LA (wiki)"
+  ],
+  [
+   "Contact rating",
+   "10 A on NO, 5 A on NC (wiki)"
+  ],
+  [
+   "Rated load",
+   "8 A at 150 VAC (NO), 10 A at 24 VDC (NO) (wiki)"
+  ],
+  [
+   "Maximum switching voltage",
+   "150 VAC, 24 VDC (wiki)"
+  ],
+  [
+   "Control",
+   "digital, TTL level (wiki)"
+  ],
+  [
+   "Board",
+   "37.9 x 32.8 mm (dimension drawing)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground (wiki: 1 GND). The first pad of the three-pin connector.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power for the relay coil and board (wiki: 2 VCC). Use 5 V. The wiki gives no separate supply range.",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "sig_in",
+   "text": "Control signal (wiki: 3 D, TTL level). The wiki does not give the active level, so check the module before you rely on it.",
+   "tags": []
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "lead",
+   "text": "Normally closed contact (wiki: 4 NC). Connected to COM while the relay is off. Rated 5 A (wiki).",
+   "tags": [],
+   "warn": true
+  },
+  {
+   "id": "NO",
+   "name": "NO",
+   "kind": "lead",
+   "text": "Normally open contact (wiki: 5 NO). Connected to COM while the relay is on. Rated 10 A (wiki).",
+   "tags": [],
+   "warn": true
+  },
+  {
+   "id": "NA",
+   "name": "N/A",
+   "kind": "nc",
+   "text": "Empty terminal (wiki: 6 N/A). Nothing is connected here.",
+   "tags": []
+  },
+  {
+   "id": "COM",
+   "name": "COM",
+   "kind": "lead",
+   "text": "Common contact (wiki: 7 COM), the switched line. Connect the load between COM and NO, or COM and NC.",
+   "tags": [],
+   "warn": true
+  }
+ ],
+ "parts": [
+  {
+   "id": "relay",
+   "name": "Relay (Omron G5LA)",
+   "text": "The relay itself: a coil that pulls a switch between NC and NO. The clicking is the armature moving."
+  },
+  {
+   "id": "terminal",
+   "name": "Screw terminal (4-way)",
+   "text": "Four screw terminals for the switched load: NC, NO, N/A and COM. Labels from the drawing."
+  },
+  {
+   "id": "gravity_connector",
+   "name": "Gravity 3-pin connector",
+   "text": "The control connector: - (GND), + (VCC) and D (control signal), from the drawing."
+  }
+ ],
+ "gotchas": [
+  "Mains voltage: the wiki rates NO at 8 A at 150 VAC. Mains wiring should be done by someone competent, with the power off, and in an enclosure.",
+  "NC is rated 5 A and NO is rated 10 A (wiki). Use the NO contact for the higher current loads.",
+  "The wiki does not give the control's active level, so test the module with a meter or a load you can afford to switch wrong before a real project.",
+  "N/A is an empty terminal (wiki). Do not wire anything to it."
+ ],
+ "model_notes": "Board size (37.9 x 32.8 mm), hole diameter (3.2 mm) and hole spacing come from DFRobot's dimension drawing, as do the terminal labels and the three-pin connector pad positions (2.0 mm pitch). The relay body outline (about 15 x 18.5 mm) is read from the drawing; its 15 mm height is an assumption. The terminal pads are drawn as screw heads; the positions are from the drawing. The transistor, diode and LED are not drawn.",
+ "sources": [
+  {
+   "label": "DFRobot Gravity digital 5 A relay (DFR0017) wiki",
+   "url": "https://wiki.dfrobot.com/dfr0017/",
+   "used_for": "pinout table (GND, VCC, D, NC, NO, N/A, COM), Omron G5LA, contact and load ratings, TTL control"
+  },
+  {
+   "label": "DFRobot DFR0017 dimension drawing (PDF)",
+   "url": "https://dfimg.dfrobot.com/wiki/21102/DFR0017_digital-relay-module_dimension_V1.0.pdf",
+   "used_for": "board 37.9 x 32.8 mm, holes 3.2 mm, terminal and connector labels and positions"
+  }
+ ],
+ "code": {
+  "title": "Switch the relay on and off every two seconds",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/on_off_2s/on_off_2s.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:D7"
+  }
+ ]
+}

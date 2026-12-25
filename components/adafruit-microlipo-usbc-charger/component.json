@@ -1,0 +1,120 @@
+{
+ "id": "adafruit-microlipo-usbc-charger",
+ "name": "Micro-Lipo charger for LiPoly battery, USB-C jack (Adafruit)",
+ "category": "power",
+ "summary": "A single-cell LiPo / LiIon charger with a USB-C jack, a JST battery connector and an MCP73831 charge chip.",
+ "interfaces": [],
+ "specs": [
+  [
+   "Input",
+   "5 V from a USB Type C connector (guide)"
+  ],
+  [
+   "Battery",
+   "single Li-ion or LiPo cell, 3.7 to 4.2 V, on a 2-pin JST connector (guide)"
+  ],
+  [
+   "Charge chip",
+   "MCP73831 (Eagle file)"
+  ],
+  [
+   "Data pins",
+   "D+ and D- are on the USB-C version only (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V input from the USB Type C connector (guide: 5V input via a USB Type C connector).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "DM",
+   "name": "D-",
+   "kind": "io",
+   "text": "USB data minus, D-. The guide says it is only on the USB-C version.",
+   "tags": []
+  },
+  {
+   "id": "DP",
+   "name": "D+",
+   "kind": "io",
+   "text": "USB data plus, D+. The guide says it is only on the USB-C version.",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground: the common ground for the USB input and the battery (guide: GND pin).",
+   "tags": []
+  },
+  {
+   "id": "BAT",
+   "name": "BAT",
+   "kind": "power",
+   "text": "Battery node, VBAT (guide). It takes a single lithium cell of 3.7 to 4.2 V.",
+   "tags": [],
+   "accepts": [
+    3.7,
+    4.2
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "charger",
+   "name": "MCP73831 charge chip (Eagle file U1)",
+   "text": "The MCP73831T charge-management chip (part number from the Eagle file) that charges the single cell from the USB input."
+  },
+  {
+   "id": "usb_c",
+   "name": "USB Type C connector (Eagle file X2)",
+   "text": "The USB-C jack (USB_C_CUSB31 footprint, from the Eagle file) that takes 5 V input."
+  },
+  {
+   "id": "status_leds",
+   "name": "status LEDs (Eagle file LED1, LED2)",
+   "text": "Two status LEDs on the board (Eagle file LED1 and LED2). The guide does not give their colours in the sources used here, so the model does not state them."
+  }
+ ],
+ "gotchas": [
+  "The guide says the data pins D+ and D- are only on the USB-C version. The micro-B charger does not expose them.",
+  "The guide says the JST connector takes single 3.7 V / 4.2 V lithium cells, and is not for older 3.6 V / 4.1 V cells."
+ ],
+ "model_notes": "Outline, holes, header pads with silkscreen labels and component positions are exact, from https://github.com/adafruit/Adafruit-MicroLipo-PCB (Adafruit USB C microlipo charger.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed. The 5-pin header is the only one on the board and it is fully labelled. The battery JST connector is drawn but not listed as a header pin.",
+ "sources": [
+  {
+   "label": "Adafruit product 4410: Micro-Lipo Charger for LiPoly Batt with USB Type C Jack",
+   "url": "https://www.adafruit.com/product/4410",
+   "used_for": "product name and USB Type C jack"
+  },
+  {
+   "label": "Adafruit Micro-Lipo and Mini-Lipo battery chargers guide, pinouts (USB-C version)",
+   "url": "https://learn.adafruit.com/adafruit-microlipo-and-minilipo-battery-chargers/pinouts",
+   "used_for": "meaning of the 5V, D+, D-, GND and BAT pins; 5V input via a USB Type C connector; single LiIon/LiPoly 3.7/4.2 V battery on the JST connector"
+  },
+  {
+   "label": "Adafruit Micro-Lipo charger Eagle file (Adafruit-MicroLipo-PCB)",
+   "url": "https://github.com/adafruit/Adafruit-MicroLipo-PCB",
+   "used_for": "board outline, holes, the 5-pin header (5V, D-, D+, GND, BAT) and its silkscreen labels; the MCP73831T charge chip and the USB-C connector positions"
+  }
+ ],
+ "code": {
+  "title": "No firmware: passive charger",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/no_firmware/no_firmware.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ]
+}

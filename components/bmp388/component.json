@@ -1,0 +1,161 @@
+{
+ "id": "bmp388",
+ "name": "BMP388 barometric pressure sensor (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "A BMP388 barometric pressure and altitude sensor on a breakout with a 3.3 V regulator, level-shifted pins and STEMMA QT connectors.",
+ "interfaces": [
+  "I2C",
+  "SPI"
+ ],
+ "specs": [
+  [
+   "Sensor",
+   "BMP388 barometric pressure sensor (product page, guide)"
+  ],
+  [
+   "Relative accuracy",
+   "8 Pa, about 0.5 m of altitude (product page)"
+  ],
+  [
+   "Default I2C address",
+   "0x77; 0x76 with the ADDR jumper shorted (guide)"
+  ],
+  [
+   "Supply",
+   "3 to 5 V in on Vin, 3.3 V regulator output (guide)"
+  ],
+  [
+   "Interfaces",
+   "I2C or SPI, chosen by the CS and SDO pins (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3 to 5 V. The guide says to use the same voltage as your microcontroller logic: 5 V for an Arduino (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "3Vo",
+   "name": "3Vo",
+   "kind": "power",
+   "text": "3.3 V output from the onboard regulator, up to 100 mA (guide). Do not feed power into it.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock. The guide calls this pad SCK and says it is also the I2C clock. Level shifted: use the logic level on Vin (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDO",
+   "name": "SDO",
+   "kind": "sig_out",
+   "text": "SPI data out. Leave it disconnected for I2C (guide). It is a 3.3 V logic output (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. The guide calls this pad SDA and says it is SDI on the original board (guide). Level shifted: use the logic level on Vin.",
+   "tags": []
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "SPI chip select. Drop it low to start an SPI transaction. Leave it disconnected for I2C (guide).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt output. The guide says it is a 3.3 V output that 5 V logic can read, and it is not used by the Adafruit library (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "BMP388 sensor (Eagle file IC1)",
+   "text": "The BMP388 pressure sensor chip (Eagle file IC1). The guide describes its pins; the package is not modelled exactly."
+  },
+  {
+   "id": "regulator",
+   "name": "3.3 V regulator (Eagle file U1)",
+   "text": "The AP2112K-3.3 regulator (Eagle file U1). The guide says it makes the 3Vo pin from Vin (3 to 5 V)."
+  }
+ ],
+ "gotchas": [
+  "The default I2C address is 0x77. Short the ADDR jumper on the back to get 0x76 (guide).",
+  "Leave CS and SDO disconnected for I2C. The guide says the pins are for SPI only (guide).",
+  "The guide says the logic level of the I2C pins follows Vin: use the same voltage as your microcontroller (guide)."
+ ],
+ "model_notes": "Outline, holes, header pads with silkscreen labels and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-BMP3xx-PCB (Adafruit BMP388 QT.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The Eagle file is the STEMMA QT revision. The product page says the pinout matches the earlier non-QT board.",
+ "sources": [
+  {
+   "label": "Adafruit product 3966: BMP388 - Precision Barometric Pressure and Altimeter [STEMMA QT]",
+   "url": "https://www.adafruit.com/product/3966",
+   "used_for": "product name, 8 Pa relative accuracy, 3.3 V regulator and level shifting, STEMMA QT connectors, the pinout is identical to the older non-QT board"
+  },
+  {
+   "label": "Adafruit BMP388/BMP390/BMP3xx learn guide, pinouts",
+   "url": "https://learn.adafruit.com/adafruit-bmp388-bmp390-bmp3xx",
+   "used_for": "meaning of Vin, 3Vo, GND, SCK, SDO, SDA, CS, INT and the ADDR jumper address (0x77 default, 0x76 shorted); logic levels"
+  },
+  {
+   "label": "Adafruit BMP388 Eagle file (Adafruit-BMP3xx-PCB, Adafruit BMP388 QT.brd)",
+   "url": "https://github.com/adafruit/Adafruit-BMP3xx-PCB",
+   "used_for": "board outline, holes, 8-pin header and its silkscreen labels, the IC and regulator positions"
+  }
+ ],
+ "code": {
+  "title": "Find the BMP388 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_bmp388/find_bmp388.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

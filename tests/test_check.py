@@ -81,6 +81,15 @@ class SupplyRules(unittest.TestCase):
         self.assertTrue(any("two supplies" in e for e in self.wire("5V")))
 
 
+class UnwiredSupply(unittest.TestCase):
+    def test_output_following_an_unwired_supply_is_caught(self):
+        m, b = C["tl062"], C["arduino-uno-r3"]
+        mp = next(p for p in m["pins"] if p["id"] == "OUTA")
+        bp = next(p for p in b["pins"] if p["id"] == "A0")
+        errs = check.check_wire(m, mp, b, bp, {"supply_v": None})
+        self.assertTrue(any("level is unknown" in e for e in errs), errs)
+
+
 class LedRules(unittest.TestCase):
     def wire(self, mpin, bpin, via=None):
         m, b = C["led-5mm"], C["arduino-uno-r3"]

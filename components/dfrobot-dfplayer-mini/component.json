@@ -1,0 +1,231 @@
+{
+ "id": "dfrobot-dfplayer-mini",
+ "name": "DFRobot DFPlayer Mini MP3 module (DFR0299)",
+ "category": "module",
+ "summary": "A small MP3 player module that plays files from a microSD card over a serial link, with a speaker output for a small speaker.",
+ "interfaces": [
+  "UART",
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3.2 to 5 V (wiki)"
+  ],
+  [
+   "Storage",
+   "microSD (TF) card, FAT16 or FAT32, up to 32 GB (wiki)"
+  ],
+  [
+   "Volume",
+   "30 levels (wiki)"
+  ],
+  [
+   "Serial",
+   "9600 bps, 8 data bits, no parity, no flow control (wiki)"
+  ],
+  [
+   "DAC output",
+   "24-bit, 90 dB dynamic range (wiki)"
+  ],
+  [
+   "Board",
+   "20 x 20 mm, 20 g (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "P1",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power, 3.2 to 5 V (wiki: working voltage DC 3.2 to 5 V).",
+   "tags": [],
+   "accepts": [
+    3.2,
+    5.0
+   ]
+  },
+  {
+   "id": "P2",
+   "name": "RX",
+   "kind": "sig_in",
+   "text": "Serial input from the MCU's TX (9600 bps, wiki). The wiki FAQ says to put a 1 kOhm resistor between the MCU TX and this pin.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "P3",
+   "name": "TX",
+   "kind": "sig_out",
+   "text": "Serial output to the MCU's RX (9600 bps). The module runs at about 3.3 V logic (wiki FAQ).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "P4",
+   "name": "DAC_R",
+   "kind": "sig_out",
+   "text": "Right audio output (line level, drawing: DAC_R). Not a logic pin: wire it to an amplifier, not to a GPIO.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "P5",
+   "name": "DAC_L",
+   "kind": "sig_out",
+   "text": "Left audio output (line level, drawing: DAC_L). Not a logic pin: wire it to an amplifier, not to a GPIO.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "P6",
+   "name": "SPK2",
+   "kind": "lead",
+   "text": "Speaker output, one side (drawing: SPK2). The speaker goes across SPK1 and SPK2.",
+   "tags": []
+  },
+  {
+   "id": "P7",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (drawing: GND).",
+   "tags": []
+  },
+  {
+   "id": "P8",
+   "name": "SPK1",
+   "kind": "lead",
+   "text": "Speaker output, the other side (drawing: SPK1).",
+   "tags": []
+  },
+  {
+   "id": "P16",
+   "name": "GPIO1",
+   "kind": "io",
+   "text": "General I/O 1 (drawing: GPIO1). The wiki's I/O mode uses the IO pins for buttons.",
+   "tags": []
+  },
+  {
+   "id": "P15",
+   "name": "USB-",
+   "kind": "io",
+   "text": "USB data minus (drawing: USB-). The wiki does not describe this port; this entry does not use it.",
+   "tags": []
+  },
+  {
+   "id": "P14",
+   "name": "USB+",
+   "kind": "io",
+   "text": "USB data plus (drawing: USB+). The wiki does not describe this port; this entry does not use it.",
+   "tags": []
+  },
+  {
+   "id": "P13",
+   "name": "ADKEY2",
+   "kind": "analog",
+   "text": "Analog input for the AD key mode (drawing: ADKEY2; wiki: 2 AD ports for keys).",
+   "tags": []
+  },
+  {
+   "id": "P12",
+   "name": "IO3",
+   "kind": "io",
+   "text": "General I/O 3 (drawing: IO3). The wiki's I/O mode uses it for a button.",
+   "tags": []
+  },
+  {
+   "id": "P11",
+   "name": "IO2",
+   "kind": "io",
+   "text": "General I/O 2 (drawing: IO2). The wiki's I/O mode uses it for a button.",
+   "tags": []
+  },
+  {
+   "id": "P10",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (drawing: GND, second ground pad).",
+   "tags": []
+  },
+  {
+   "id": "P9",
+   "name": "IO1",
+   "kind": "io",
+   "text": "General I/O 1 (drawing: IO1). The wiki's I/O mode uses it for a button.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "Main chip",
+   "text": "The module's audio decoder and controller. The drawing shows its outline but does not name it; the model shows it as a box."
+  },
+  {
+   "id": "speaker_pads",
+   "name": "Speaker pads",
+   "text": "The two SPK pads on the edge, which the speaker is soldered or clipped to."
+  }
+ ],
+ "gotchas": [
+  "Put a 1 kOhm resistor between the MCU's TX and the module's RX (wiki FAQ). The module runs at about 3.3 V logic, and the resistor helps with level and noise (wiki FAQ).",
+  "The serial link runs at 9600 bps (wiki). Use SoftwareSerial on an Uno, or a hardware UART on a 3.3 V board.",
+  "Only FAT16 and FAT32 cards up to 32 GB work (wiki). Each folder holds up to 255 songs (wiki).",
+  "DAC_L and DAC_R are line-level audio outputs. Do not connect them to a GPIO pin or to a speaker directly without an amplifier."
+ ],
+ "model_notes": "Board size (20.32 x 20.32 mm) and pad positions (2.54 mm pitch, two columns of eight) are from DFRobot's PCB dimension drawing, which also gives the pin names. The wiki's module size (20 x 20 mm) matches. The main chip is a simplified box placed by eye: the drawing shows its outline but does not name it. The microSD slot is not drawn because its position is not given in the sources used.",
+ "sources": [
+  {
+   "label": "DFRobot DFPlayer Mini (DFR0299) wiki",
+   "url": "https://wiki.dfrobot.com/dfr0299/",
+   "used_for": "specs (3.2 to 5 V, 20 x 20 mm, 9600 bps serial, FAT16/32, 32 GB, 255 songs per folder), 1 kOhm RX resistor FAQ, 3.3 V logic note"
+  },
+  {
+   "label": "DFPlayer Mini dimension drawing (JPG)",
+   "url": "https://dfimg.dfrobot.com/wiki/20532/DFR0299_mp3-player-module_dimension_v1.1.jpg",
+   "used_for": "pad order and names on both columns, 20.32 mm board size, 2.54 mm pad pitch"
+  },
+  {
+   "label": "DFPlayer Mini datasheet (PDF)",
+   "url": "https://dfimg.dfrobot.com/wiki/20532/DFR0299_mp3-player-module_datasheet_V1.0.pdf",
+   "used_for": "module datasheet (mostly images; cross-check only)"
+  },
+  {
+   "label": "DFRobotDFPlayerMini library: library.properties",
+   "url": "https://raw.githubusercontent.com/DFRobot/DFRobotDFPlayerMini/master/library.properties",
+   "used_for": "Library Manager name (name=DFRobotDFPlayerMini) and the begin/play/volume calls used in the sketch"
+  }
+ ],
+ "code": {
+  "title": "Play track 1 from the SD card",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "DFRobotDFPlayerMini"
+  ],
+  "file": "code/play_track1/play_track1.ino"
+ },
+ "wiring": [
+  {
+   "pin": "P1",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "P7",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "P2",
+   "to": "arduino-uno-r3:D11",
+   "via": "1 kOhm"
+  },
+  {
+   "pin": "P3",
+   "to": "arduino-uno-r3:D10"
+  }
+ ]
+}

@@ -52,8 +52,8 @@ def dip(pins, label, sub="", wide=False, part="die", part_text_z=None):
 
 
 # ------------------------------------------------------------------ TO-220
-def to220(pins, label, part="die", tab_hole=True):
-    """TO-220 vertical, 2.54 mm lead pitch (KiCad TO-220-3_Vertical); pins left to right."""
+def to220(pins, label, part="die", tab_hole=True, pitch=2.54):
+    """TO-220 vertical, 2.54 mm lead pitch (KiCad TO-220-3_Vertical; TO-220-5_Vertical uses pitch=1.7); pins left to right."""
     p = _p()
     kit.box("body", 10.0, 4.4, 9.0, 0, 0, 0, p["ic"], 0.15)
     tab = kit.box("tab", 10.0, 1.3, 6.5, 0, 1.55, 9.0, p["steel"], 0.1)
@@ -67,8 +67,8 @@ def to220(pins, label, part="die", tab_hole=True):
     kit.part_anchor("tab", 0, 2.4, 13.5)
     kit.part_anchor(part, 0, -2.6, 3.0)
     for i, pid in enumerate(pins):
-        x = (i - (len(pins) - 1) / 2) * 2.54
-        kit.box("lead_w", 1.4, 0.5, 2.0, x, 0, -2.0, p["tin"])
+        x = (i - (len(pins) - 1) / 2) * pitch
+        kit.box("lead_w", min(1.4, pitch * 0.6), 0.5, 2.0, x, 0, -2.0, p["tin"])
         kit.box("lead", 0.8, 0.5, 11.0, x, 0, -13.0, p["tin"])
         kit.pin_anchor(pid, x, 0, -14.5 - (3.0 if i % 2 == 1 else 0))
 

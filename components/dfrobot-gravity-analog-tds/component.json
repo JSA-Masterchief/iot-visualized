@@ -1,0 +1,141 @@
+{
+ "id": "dfrobot-gravity-analog-tds",
+ "name": "DFRobot Gravity analog TDS meter (SEN0244)",
+ "category": "sensor",
+ "summary": "A signal board for a two-needle TDS probe. It turns the probe reading into an analog voltage from 0 to 2.3 V.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3.3 to 5.5 V (wiki)"
+  ],
+  [
+   "Output",
+   "0 to 2.3 V analog (wiki)"
+  ],
+  [
+   "Measuring range",
+   "0 to 1000 ppm TDS (wiki)"
+  ],
+  [
+   "Accuracy",
+   "plus or minus 10 % of full scale at 25 C (wiki)"
+  ],
+  [
+   "Connector",
+   "Gravity PH2.0-3P, probe XH2.54-2P (wiki)"
+  ],
+  [
+   "Probe",
+   "waterproof, 2 needles, 83 cm cable (wiki)"
+  ],
+  [
+   "Board",
+   "42 x 32 mm (wiki and layout drawing)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground (wiki: 1 '-' power GND, 0 V). The first pad of the three-pin connector.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power, 3.3 to 5.5 V (wiki: input voltage 3.3 to 5.5 V).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_out",
+   "text": "Analog output, 0 to 2.3 V (wiki: output voltage 0 to 2.3 V). It is the TDS reading as a voltage.",
+   "tags": [],
+   "drives_v": 2.3
+  },
+  {
+   "id": "PROBE1",
+   "name": "TDS 1",
+   "kind": "lead",
+   "text": "One pin of the two-pin probe connector (XH2.54-2P, wiki). Connect one needle of the probe here.",
+   "tags": []
+  },
+  {
+   "id": "PROBE2",
+   "name": "TDS 2",
+   "kind": "lead",
+   "text": "The other pin of the two-pin probe connector (XH2.54-2P, wiki). Connect the other needle here.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "gravity_connector",
+   "name": "Gravity 3-pin connector",
+   "text": "The three-pin connector: - (GND), + (VCC) and A (analog output), read from the layout drawing."
+  },
+  {
+   "id": "probe_connector",
+   "name": "Probe connector (XH2.54-2P)",
+   "text": "The two-pin connector for the TDS probe. The probe's two needles go in here."
+  },
+  {
+   "id": "chips",
+   "name": "Signal conditioning chips",
+   "text": "Two integrated circuits that amplify and condition the probe signal. The layout drawing does not name them."
+  }
+ ],
+ "gotchas": [
+  "The output is 0 to 2.3 V, so a 3.3 V or 5 V board reads it directly. The sketch prints volts, not ppm.",
+  "The wiki has step-by-step calibration procedures. Calibrate against a solution of known value before you trust the numbers.",
+  "The probe connector takes two needles, and the probe is waterproof with an 83 cm cable (wiki). Keep the board itself dry."
+ ],
+ "model_notes": "Board size (42 x 32 mm), hole spacing (35 x 25 mm) and the three-pin connector pad positions (2.0 mm pitch, labelled - + A) come from DFRobot's layout drawing. The probe connector pads are read from the same drawing. The two chips and both connector housings are simplified boxes placed by eye. The drawing does not name the chips.",
+ "sources": [
+  {
+   "label": "DFRobot Gravity analog TDS meter (SEN0244) wiki",
+   "url": "https://wiki.dfrobot.com/sen0244/",
+   "used_for": "specs (3.3 to 5.5 V, 0 to 2.3 V output, 0 to 1000 ppm, 42 x 32 mm, PH2.0-3P, XH2.54-2P), pinout table (GND, VCC, A, probe, LED)"
+  },
+  {
+   "label": "DFRobot SEN0244 layout drawing (PDF)",
+   "url": "https://dfimg.dfrobot.com/wiki/20205/SEN0244_analog-tds-sensor_layout_V1.0.pdf",
+   "used_for": "board outline 42 x 32 mm, hole spacing 35 x 25 mm, connector pin labels - + A"
+  }
+ ],
+ "code": {
+  "title": "Read the TDS voltage on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_volts/read_volts.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

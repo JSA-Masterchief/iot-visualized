@@ -1,0 +1,128 @@
+{
+ "id": "veml6070",
+ "name": "VEML6070 UV index sensor (Adafruit)",
+ "category": "sensor",
+ "summary": "A VEML6070 UV sensor breakout with an I2C interface and an alert (ACK) output.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "Sensor",
+   "VEML6070 UV index sensor (product page, guide)"
+  ],
+  [
+   "Supply",
+   "3 to 5 V on Vin (guide)"
+  ],
+  [
+   "Interface",
+   "I2C with 10K pull-ups (guide)"
+  ],
+  [
+   "Alert",
+   "ACK output, interrupt/alert on a high or low UV level (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3 to 5 V (guide). Use the same voltage as your microcontroller logic.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "G",
+   "kind": "gnd",
+   "text": "Ground for power and logic. The board labels this pad G; the guide calls it GND.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock, usable with 3 V or 5 V logic, with a 10K pull-up (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, usable with 3 V or 5 V logic, with a 10K pull-up (guide).",
+   "tags": []
+  },
+  {
+   "id": "ACK",
+   "name": "ACK",
+   "kind": "sig_out",
+   "text": "Interrupt/alert output. You can set it to warn on a high or low UV level. Its logic level is the same as the Vin you supply (guide).",
+   "tags": [],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "VEML6070 sensor (Eagle file U1)",
+   "text": "The VEML6070 UV sensor chip (Eagle file U1)."
+  }
+ ],
+ "gotchas": [
+  "The ACK pin is an interrupt/alert output. Its logic level is the same as the Vin you supply (guide).",
+  "The board has 10K pull-ups on SCL and SDA (guide), so you do not need to add your own.",
+  "The board labels ground G; the guide calls it GND. Both are ground."
+ ],
+ "model_notes": "Outline, holes, header pads with silkscreen labels and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-VEML6070-PCB (Adafruit VEML6070.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pins are the ones the guide describes. The product page and guide both say the sensor uses 3 to 5 V.",
+ "sources": [
+  {
+   "label": "Adafruit product 2899: Adafruit VEML6070 UV Index Sensor Breakout",
+   "url": "https://www.adafruit.com/product/2899",
+   "used_for": "product name and the UV index sensor purpose"
+  },
+  {
+   "label": "Adafruit VEML6070 UV Light Sensor Breakout learn guide, pinouts",
+   "url": "https://learn.adafruit.com/adafruit-veml6070-uv-light-sensor-breakout",
+   "used_for": "Vin (3 to 5 V), GND, SCL and SDA with 10K pull-ups (3 V or 5 V logic), ACK as the alert output at the Vin level"
+  },
+  {
+   "label": "Adafruit VEML6070 Eagle file (Adafruit-VEML6070-PCB, Adafruit VEML6070.brd)",
+   "url": "https://github.com/adafruit/Adafruit-VEML6070-PCB",
+   "used_for": "board outline, holes, 5-pin header and its labels (VIN, G, SCL, SDA, ACK), the sensor and resistor positions"
+  }
+ ],
+ "code": {
+  "title": "Scan for the VEML6070 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_veml6070/scan_veml6070.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

@@ -47,7 +47,7 @@ async def capture(jobs, transparent=False):
                 n += 1; i = n
                 await ws.send(json.dumps({"id": i, "method": m, "params": pa}))
                 while True:
-                    r = json.loads(await ws.recv())
+                    r = json.loads(await asyncio.wait_for(ws.recv(), 60))   # a dead browser must not hang the run
                     if r.get("id") == i:
                         return r.get("result", {})
 
@@ -94,7 +94,8 @@ def main():
             return
         ids = sorted(p.name for p in (SITE / "components").iterdir() if (p / "model.glb").exists())
         jobs = [(f"{base}/components/{c}/?thumb", SITE / "components" / c / "thumb.webp", 800, 600, "document.title==='ready'", False) for c in ids]
-        asyncio.run(capture(jobs))
+        for i in range(0, len(jobs), 80):               # a fresh browser every 80 pages: long runs wear the GPU process out
+            asyncio.run(capture(jobs[i:i + 80]))
     finally:
         srv.shutdown()
 

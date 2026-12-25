@@ -1,0 +1,202 @@
+{
+ "id": "tl064",
+ "name": "TL064 quad JFET op-amp",
+ "category": "ic",
+ "summary": "Four JFET-input op-amps in one 14-pin package. The quad version of the TL062.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "+5 to +15 V and -5 to -15 V (dual supply, datasheet recommended range)"
+  ],
+  [
+   "Amplifiers",
+   "4"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OUTA",
+   "name": "1OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 1.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "INAM",
+   "name": "1IN-",
+   "kind": "sig_in",
+   "text": "Inverting input of amplifier 1.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "INAP",
+   "name": "1IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of amplifier 1.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VP",
+   "name": "VCC+",
+   "kind": "power",
+   "text": "Positive supply, +5 to +15 V (datasheet).",
+   "tags": [
+    "pin 4",
+    "+5 to +15 V"
+   ],
+   "accepts": [
+    5.0,
+    15.0
+   ]
+  },
+  {
+   "id": "INBP",
+   "name": "2IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of amplifier 2.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "INBM",
+   "name": "2IN-",
+   "kind": "sig_in",
+   "text": "Inverting input of amplifier 2.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "OUTB",
+   "name": "2OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 2.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "OUTC",
+   "name": "3OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 3.",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "INCM",
+   "name": "3IN-",
+   "kind": "sig_in",
+   "text": "Inverting input of amplifier 3.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "INCP",
+   "name": "3IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of amplifier 3.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "VM",
+   "name": "VCC-",
+   "kind": "gnd",
+   "text": "Negative supply, -5 to -15 V (datasheet). Not GND on a 5 V Uno.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "INDP",
+   "name": "4IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of amplifier 4.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "INDM",
+   "name": "4IN-",
+   "kind": "sig_in",
+   "text": "Inverting input of amplifier 4.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "OUTD",
+   "name": "4OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 4.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four JFET-input op-amps."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Dual-supply part: it needs a positive and a negative rail. Pin 11 is VCC-, not GND.",
+  "Never connect its output straight to an Arduino pin: on a +-15 V supply the output can swing well below 0 V and above 5 V. Scale it with a divider and clamp it first.",
+  "Pin 4 is VCC+ and pin 11 is VCC-. Check the notch before wiring the rails.",
+  "Keep the JFET inputs away from the rails. Tie the inputs of unused amplifiers to a fixed voltage."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and marking are approximate. Pin names and numbering follow the TI datasheet's top-view figure (pin 1 at the notch). No wiring example: on its +-5 to +-15 V bench supply the output can swing far outside the Uno's 0-5 V input range.",
+ "sources": [
+  {
+   "label": "TI TL064 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/tl064.pdf",
+   "used_for": "pin numbers and names, supply range, function"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Read an op-amp output",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ti_tl064/ti_tl064.ino"
+ }
+}

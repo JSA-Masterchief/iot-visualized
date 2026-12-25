@@ -1,0 +1,111 @@
+{
+ "id": "cmi-1295-0585t",
+ "name": "Magnetic buzzer indicator 5 V (CMI-1295-0585T)",
+ "category": "output",
+ "summary": "A 12 mm round buzzer with two pins. Give it its rated 5 V and it sounds a steady tone about 85 dB loud at 10 cm.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Rated voltage",
+   "5 Vdc"
+  ],
+  [
+   "Operating voltage",
+   "4 to 7 Vdc"
+  ],
+  [
+   "Current at rated voltage",
+   "30 mA"
+  ],
+  [
+   "Rated frequency",
+   "2000 / 2300 / 2600 Hz (min / typ / max)"
+  ],
+  [
+   "Sound pressure level",
+   "85 dB at 10 cm, rated voltage"
+  ],
+  [
+   "Body",
+   "12 mm diameter x 9.5 mm"
+  ],
+  [
+   "Pin",
+   "0.6 mm diameter, 7.6 mm pitch"
+  ],
+  [
+   "Operating temperature",
+   "-40 to +85 C"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "PLUS",
+   "name": "+ (positive)",
+   "kind": "power",
+   "text": "The positive pin, marked '+' on the drawing. Rated 5 V; the working range is 4 to 7 V.",
+   "tags": [
+    "+"
+   ],
+   "accepts": [
+    4.0,
+    7.0
+   ]
+  },
+  {
+   "id": "MINUS",
+   "name": "- (negative)",
+   "kind": "gnd",
+   "text": "The negative pin, marked '-'. Pulling it to ground through the Uno pin (LOW) turns the buzzer on.",
+   "tags": [
+    "-"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "body",
+   "name": "PBT housing",
+   "text": "A round plastic case with the sounding element inside. It is potted in epoxy on the top."
+  },
+  {
+   "id": "coil",
+   "name": "Magnetic sounding element",
+   "text": "A magnetic buzzer element that makes the tone when powered at its rated voltage."
+  }
+ ],
+ "gotchas": [
+  "Keep the voltage in its 4 to 7 V range. Above it the current and loudness change; this is an indicator, not a sound source you can tune.",
+  "A Uno pin is rated 40 mA and this part draws about 30 mA at 5 V. Use it alone on its pin, or switch it with a transistor for a louder or longer job.",
+  "The datasheet's rated frequency is fixed at rated voltage. Do not feed it a PWM tone expecting a different pitch."
+ ],
+ "model_notes": "Body diameter, height and the 7.6 mm pin pitch are from the Same Sky drawing. The pin length and the internal element position are approximate.",
+ "sources": [
+  {
+   "label": "Same Sky CMI-1295-0585T datasheet (PDF)",
+   "url": "https://www.sameskydevices.com/product/resource/cmi-1295-0585t.pdf",
+   "used_for": "5 Vdc, 4 to 7 Vdc, 30 mA, 2000 to 2600 Hz, 85 dB at 10 cm, 12 x 9.5 mm body, +/- pin positions, 7.6 mm pitch"
+  }
+ ],
+ "code": {
+  "title": "Power on",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/cmi_power/cmi_power.ino"
+ },
+ "wiring": [
+  {
+   "pin": "PLUS",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "MINUS",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

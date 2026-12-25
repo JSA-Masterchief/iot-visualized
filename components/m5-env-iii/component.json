@@ -1,0 +1,136 @@
+{
+ "id": "m5-env-iii",
+ "name": "M5Stack Unit ENV-III",
+ "category": "sensor",
+ "summary": "Temperature, humidity and absolute air pressure in one Grove unit: an SHT30 and a QMP6988 on one I2C port.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  33.6,
+  48.0,
+  34
+ ],
+ "specs": [
+  [
+   "Sensors",
+   "SHT30 (temperature, humidity) and QMP6988 (pressure)"
+  ],
+  [
+   "I2C addresses",
+   "SHT30 0x44, QMP6988 0x70"
+  ],
+  [
+   "Temperature accuracy",
+   "+-0.2 C typical, 0 to 65 C"
+  ],
+  [
+   "Humidity",
+   "0 to 100 %RH, +-2 %RH typical"
+  ],
+  [
+   "Pressure",
+   "300 to 1100 hPa, absolute accuracy +-100 Pa"
+  ],
+  [
+   "Connector",
+   "HY2.0-4P (Grove), PORT.A"
+  ],
+  [
+   "Product size",
+   "32 x 24 x 8 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give 5 V and no other range, so supply 5 V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (yellow wire). Other I2C devices on the same bus share this line. Connect it to your board's SDA.",
+   "tags": [
+    "yellow wire"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (white wire). Connect it to your board's SCL.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "SHT30 and QMP6988 sensors",
+   "text": "The SHT30 measures temperature and humidity; the QMP6988 measures air pressure. Both use the same I2C bus at different addresses."
+  },
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "Plug it into a PORT.A Grove port on the host. On the PORT.A port."
+  }
+ ],
+ "gotchas": [
+  "The docs say the measurement ranges are sensor chip specifications, not the operating range of the assembled unit.",
+  "Both sensors share one I2C bus. A bus scan should list 0x44 and 0x70; if only one appears, check the cable.",
+  "Keep the unit away from the board's regulator and from your own warm hands, or the temperature reads high."
+ ],
+ "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit ENV-III",
+   "url": "https://docs.m5stack.com/en/unit/Unit_ENV-III",
+   "used_for": "pin map (PinMap table), specifications and Product Size, all read from this page"
+  }
+ ],
+ "code": {
+  "title": "Unit ENV-III: I2C address check",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/env3_scan/env3_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

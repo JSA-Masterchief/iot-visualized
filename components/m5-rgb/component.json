@@ -1,0 +1,125 @@
+{
+ "id": "m5-rgb",
+ "name": "M5Stack Unit RGB",
+ "category": "output",
+ "summary": "A strip of three SK6812 RGB LEDs on a Grove cable, chainable with other units.",
+ "interfaces": [
+  "digital"
+ ],
+ "camera": [
+  33.6,
+  48.0,
+  34
+ ],
+ "specs": [
+  [
+   "LED",
+   "SK6812 (3535), 3 LEDs"
+  ],
+  [
+   "Operating voltage",
+   "5 V"
+  ],
+  [
+   "Brightness levels",
+   "256 per LED"
+  ],
+  [
+   "Connector",
+   "HY2.0-4P (Grove), PORT.B"
+  ],
+  [
+   "Product size",
+   "32 x 24 x 8 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give 5 V and no other range, so supply 5 V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "LED",
+   "name": "LED Signal",
+   "kind": "sig_in",
+   "text": "The data line for the three LEDs (yellow wire). The first LED reads it; the rest are chained.",
+   "tags": [
+    "yellow wire"
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected in the M5 pin map. Leave it unwired.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "strip",
+   "name": "Three SK6812 LEDs",
+   "text": "Three addressable RGB LEDs in a row, each with its own driver."
+  },
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "Plug it into a PORT.B Grove port. On the PORT.B port."
+  }
+ ],
+ "gotchas": [
+  "SK6812 LEDs are addressed one after another; the first one takes the data and passes the rest on.",
+  "The docs list 256 brightness levels per LED. Full white on all three draws a lot of current at 5 V.",
+  "The white wire is not connected on this unit."
+ ],
+ "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit RGB",
+   "url": "https://docs.m5stack.com/en/unit/Unit_RGB",
+   "used_for": "pin map (PinMap table), specifications and Product Size, all read from this page"
+  }
+ ],
+ "code": {
+  "title": "Unit RGB: colour chase",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "FastLED"
+  ],
+  "file": "code/rgb_chase/rgb_chase.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "LED",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

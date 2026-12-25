@@ -1,0 +1,88 @@
+{
+ "id": "lm4041",
+ "name": "LM4041 1.225 V precision shunt reference",
+ "category": "power",
+ "summary": "A 1.225 V shunt reference in a TO-92 package. It works like a Zener diode with much better accuracy: it holds about 1.225 V across itself as current flows through it.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  18,
+  30,
+  32
+ ],
+ "specs": [
+  [
+   "Reference",
+   "1.225 V fixed (LM4041-N, fixed version)"
+  ],
+  [
+   "Accuracy",
+   "+/-0.1 % (A grade, 25 C)"
+  ],
+  [
+   "Package",
+   "TO-92 (LP)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected. The datasheet says it must float or connect to the anode, and to the anode in high-noise places.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "CATHODE",
+   "name": "Cathode",
+   "kind": "cathode",
+   "text": "Cathode, the side that holds the voltage (shunt current and output voltage).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "ANODE",
+   "name": "Anode",
+   "kind": "anode",
+   "text": "Anode, normally at ground.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Chip",
+   "text": "Shunt reference: a voltage reference that regulates the voltage across the device by shunting current."
+  }
+ ],
+ "gotchas": [
+  "Give it a series resistor from the supply: too little current and it is out of regulation, too much and it overheats.",
+  "Pin 1 is NC: leave it floating or tie it to the anode. Do not tie it to the supply.",
+  "This is the fixed 1.225 V version. The adjustable version uses a feedback pin (FB) and a different pinout."
+ ],
+ "model_notes": "Lead spacing (1.27 mm) follows KiCad's TO-92 footprint. Pins are listed left to right in the order the TI drawing gives, the same convention as the LM35 model. The body shape is approximate. Pins are listed in the order the TI bottom-view drawing gives, with pin numbers from the pin function table.",
+ "sources": [
+  {
+   "label": "TI LM4041-N datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm4041-n.pdf",
+   "used_for": "pinout (TO-92 bottom view, fixed version), 1.225 V reference, A-grade accuracy, pin function table"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Read the reference",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lm4041_ref/lm4041_ref.ino"
+ }
+}

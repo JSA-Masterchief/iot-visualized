@@ -1,0 +1,132 @@
+{
+ "id": "m5-key",
+ "name": "M5Stack Unit Key",
+ "category": "basic",
+ "summary": "A single key switch (blue mechanical switch) with an RGB LED behind it, on a Grove cable.",
+ "interfaces": [
+  "digital"
+ ],
+ "camera": [
+  40.0,
+  60.0,
+  34
+ ],
+ "specs": [
+  [
+   "Switch",
+   "blue mechanical switch, replaceable keycap"
+  ],
+  [
+   "LED",
+   "SK6812 RGB, 256 brightness levels"
+  ],
+  [
+   "Supply",
+   "5 V"
+  ],
+  [
+   "Button output logic",
+   "3.3 V"
+  ],
+  [
+   "Standby current",
+   "5 V at 2 mA"
+  ],
+  [
+   "Operating current",
+   "5 V at 13 mA"
+  ],
+  [
+   "Product size",
+   "40 x 24 x 24.3 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give 5 V and no other range, so supply 5 V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "LED_DIN",
+   "name": "LED DIN",
+   "kind": "sig_in",
+   "text": "Control line for the RGB LED behind the key (SK6812).",
+   "tags": [
+    "yellow wire"
+   ]
+  },
+  {
+   "id": "KEY_OUT",
+   "name": "KEY_OUT",
+   "kind": "sig_out",
+   "text": "The key state, at 3.3 V logic (the docs' Button Output Logic Signal line).",
+   "tags": [
+    "white wire"
+   ],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "key",
+   "name": "Blue mechanical key",
+   "text": "A tactile switch with a replaceable keycap. An addressable SK6812 RGB LED sits behind it, driven from LED_DIN."
+  },
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "Plug it into a PORT.B Grove port. On the PORT.B port."
+  }
+ ],
+ "gotchas": [
+  "The key output is 3.3 V logic per the docs, so it is a 3.3 V signal, not 5 V.",
+  "The LED needs an SK6812 driver, usually FastLED; the sketch here reads the key only.",
+  "The docs give the standby and operating current at 5 V."
+ ],
+ "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit Key",
+   "url": "https://docs.m5stack.com/en/unit/Unit_Key",
+   "used_for": "pin map (PinMap table), specifications and Product Size, all read from this page"
+  }
+ ],
+ "code": {
+  "title": "Unit Key: key check",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/key_read/key_read.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "KEY_OUT",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

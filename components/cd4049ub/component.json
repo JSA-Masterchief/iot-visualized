@@ -1,0 +1,267 @@
+{
+ "id": "cd4049ub",
+ "name": "CD4049UB hex inverting buffer",
+ "category": "ic",
+ "summary": "Six inverting buffers in one package. Each output is the opposite of its input. The UB type has no input buffer, so it is a plain inverter.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3 V to 18 V recommended (datasheet); absolute maximum 20 V"
+  ],
+  [
+   "Gates",
+   "6 inverting buffers, unbuffered 'UB' type"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 1"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  },
+  {
+   "id": "G",
+   "name": "G",
+   "kind": "sig_out",
+   "text": "Output 1 (inverting): G = NOT A.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Input 1.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "H",
+   "name": "H",
+   "kind": "sig_out",
+   "text": "Output 2 (inverting): H = NOT B.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Input 2.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "I",
+   "name": "I",
+   "kind": "sig_out",
+   "text": "Output 3 (inverting): I = NOT C.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Input 3.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "sig_in",
+   "text": "Input 4. Tie unused inputs to VCC or VSS; do not leave them open.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "J",
+   "name": "J",
+   "kind": "sig_out",
+   "text": "Output 4 (inverting): J = NOT D.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "E",
+   "name": "E",
+   "kind": "sig_in",
+   "text": "Input 5.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "K",
+   "kind": "sig_out",
+   "text": "Output 5 (inverting): K = NOT E.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC_13",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection. Leave it open.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "F",
+   "name": "F",
+   "kind": "sig_in",
+   "text": "Input 6.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "L",
+   "name": "L",
+   "kind": "sig_out",
+   "text": "Output 6 (inverting): L = NOT F.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC_16",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection. Leave it open.",
+   "tags": [
+    "pin 16"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Six inverters in one package. Each output is the opposite of its input, and it works from 3 V to 18 V."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Unused inputs must go to VCC or VSS. A floating CMOS input floats between levels and wastes current.",
+  "Pins 13 and 16 are not connected: leave them open.",
+  "This is the inverting type. The CD4050B in this library has the same pin layout but is non-inverting."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4049UB and CD4050B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4049UB and CD4050B datasheet (PDF, SCHS046L, 2026)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4049ub.pdf",
+   "used_for": "pin figure and pin function table for CD4049UB (pins 1 to 16), recommended VCC 3 V to 18 V, inverting function"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Invert two signals",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/invert_cd4049ub/invert_cd4049ub.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "H",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "F",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

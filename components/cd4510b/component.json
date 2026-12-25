@@ -1,0 +1,289 @@
+{
+ "id": "cd4510b",
+ "name": "CD4510B BCD presettable up/down counter",
+ "category": "ic",
+ "summary": "A decade (BCD) up/down counter with preset inputs. It counts 0 to 9 and rolls over, and it cascades with a carry in and carry out.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3 V to 18 V (datasheet operating table); absolute maximum 20 V"
+  ],
+  [
+   "Count",
+   "BCD 0 to 9 (decade)"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "PE",
+   "name": "PRESET ENABLE",
+   "kind": "sig_in",
+   "text": "Preset enable. HIGH loads the JAM inputs P1 to P4. Tie LOW to count.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "name": "Q4",
+   "kind": "sig_out",
+   "text": "Counter bit 3 (weight 8).",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "P4",
+   "name": "P4",
+   "kind": "sig_in",
+   "text": "Preset data input for bit 3.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "P1",
+   "name": "P1",
+   "kind": "sig_in",
+   "text": "Preset data input for bit 0.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "CI",
+   "name": "CARRY IN",
+   "kind": "sig_in",
+   "text": "Carry in. Held LOW, the counter counts on each clock edge. HIGH stops the count.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "Q1",
+   "name": "Q1",
+   "kind": "sig_out",
+   "text": "Counter bit 0 (weight 1).",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CO",
+   "name": "CARRY OUT",
+   "kind": "sig_out",
+   "text": "Carry out. Use it to clock the next decade, or gate it with the clock for synchronous cascading.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "RST",
+   "name": "RESET",
+   "kind": "sig_in",
+   "text": "Reset. HIGH clears the counter to zero.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "UD",
+   "name": "UP/DOWN",
+   "kind": "sig_in",
+   "text": "HIGH counts up, LOW counts down.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "Q2",
+   "name": "Q2",
+   "kind": "sig_out",
+   "text": "Counter bit 1 (weight 2).",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "P2",
+   "name": "P2",
+   "kind": "sig_in",
+   "text": "Preset data input for bit 1.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "P3",
+   "name": "P3",
+   "kind": "sig_in",
+   "text": "Preset data input for bit 2.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "Q3",
+   "name": "Q3",
+   "kind": "sig_out",
+   "text": "Counter bit 2 (weight 4).",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CLK",
+   "name": "CLOCK",
+   "kind": "sig_in",
+   "text": "Clock. Counts on each positive-going edge.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Positive supply. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A decade up/down counter. It counts 0 to 9 in BCD, and it preset and cascades like the other 4000B up/down counters."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Out-of-range states: a counter that starts above 9 will go back into the decade within a couple of clock pulses in the up direction and within four in the down direction (datasheet text).",
+  "Hold PRESET ENABLE LOW and CARRY IN LOW for normal counting.",
+  "Q1 is the 1s bit (weight 1). The binary CD4516B is in the library too: do not mix the two up when you read the outputs."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4510B and CD4516B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4510B and CD4516B datasheet (PDF, SCHS071B)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4510b.pdf",
+   "used_for": "functional diagram pin numbers (PE 1, P4 3, P1 4, CI 5, Q1 6, CO 7, RESET 9, UD 10, Q2 11, P2 12, P3 13, Q3 14, CLK 15, Q4 2), supply range 3 V to 18 V"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Count 0 to 9 and roll over",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/count_cd4510b/count_cd4510b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "RST",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "Q1",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "Q2",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "Q3",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "Q4",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "UD",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "CI",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "PE",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "P1",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "P2",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "P3",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "P4",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

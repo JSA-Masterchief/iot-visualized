@@ -1,0 +1,189 @@
+{
+ "id": "at24c02",
+ "name": "AT24C02 2 Kbit I2C EEPROM",
+ "category": "ic",
+ "summary": "A 2-kilobit (256 byte) serial EEPROM on an I2C bus. It keeps its data without power and writes with a self-timed 5 ms cycle.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Memory",
+   "2 Kbit, 256 x 8 (datasheet features)"
+  ],
+  [
+   "Bus",
+   "two-wire I2C, 100 kHz and 400 kHz (datasheet features)"
+  ],
+  [
+   "Write",
+   "self-timed write cycle, 5 ms max; 1 million write cycles (datasheet)"
+  ],
+  [
+   "Address",
+   "device address 1010 A2 A1 A0 (datasheet); 0x50 with A2..A0 at GND"
+  ],
+  [
+   "Package",
+   "DIP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "sig_in",
+   "text": "Device address bit 0. Tie to GND for address 0x50.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "sig_in",
+   "text": "Device address bit 1.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "sig_in",
+   "text": "Device address bit 2.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "Serial data. Open-drain, so it needs a pull-up resistor to the bus voltage (4.7 kOhm is typical).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "Serial clock. Open-drain input, it needs its own pull-up to the bus voltage.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "WP",
+   "name": "WP",
+   "kind": "sig_in",
+   "text": "Write protect. GND allows normal writes. VCC blocks writes (datasheet, Table 2).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 1.8 V to 5.5 V (the 2.7 V and 1.8 V versions of the same part; check the suffix).",
+   "tags": [
+    "pin 8"
+   ],
+   "accepts": [
+    1.8,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A 2 Kbit (256 x 8) serial EEPROM on an I2C bus. Keeps its bytes without power, and each write takes up to 5 ms."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Wait 5 ms after each write before you talk to the chip again. A read during a write cycle gets no answer.",
+  "Pull-up resistors on SDA and SCL are needed unless your board or module already has them.",
+  "The datasheet is the older Atmel AT24C01A/02/04/08A/16A family. Newer AT24C02B parts have different specs, so check the suffix on your chip."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the Atmel AT24C01A/02/04/08A/16A datasheet.",
+ "sources": [
+  {
+   "label": "Atmel AT24C01A/02/04/08A/16A datasheet (PDF, doc0180, rev 0180Z)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc0180.pdf",
+   "used_for": "pin description (SCL, SDA, A0 to A2, WP), pin table (1 A0, 2 A1, 3 A2, 4 GND, 5 SDA, 6 SCL, 7 WP, 8 VCC), device address 1010, write protect, 5 ms write cycle"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Write and read a byte",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/eeprom_at24c02/eeprom_at24c02.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "A0",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "A1",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "A2",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_2"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "WP",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  }
+ ]
+}

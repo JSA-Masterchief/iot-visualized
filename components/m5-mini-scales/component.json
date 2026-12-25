@@ -1,0 +1,132 @@
+{
+ "id": "m5-mini-scales",
+ "name": "M5Stack Unit Mini Scales",
+ "category": "sensor",
+ "summary": "A 5 kg weighing unit: an HX711 load-cell converter read by an STM32F030, which presents the weight over I2C.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  40.0,
+  60.0,
+  34
+ ],
+ "specs": [
+  [
+   "Load-cell converter",
+   "HX711"
+  ],
+  [
+   "Controller",
+   "STM32F030F4P6"
+  ],
+  [
+   "I2C address",
+   "0x26"
+  ],
+  [
+   "Capacity",
+   "5 kg"
+  ],
+  [
+   "Connector",
+   "HY2.0-4P (Grove), PORT.A"
+  ],
+  [
+   "Product size",
+   "40 x 24 x 18 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give 5 V and no other range, so supply 5 V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (yellow wire). Other I2C devices on the same bus share this line. Connect it to your board's SDA.",
+   "tags": [
+    "yellow wire"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (white wire). Connect it to your board's SCL.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "platform",
+   "name": "Weighing platform",
+   "text": "The top plate that sits on the load cell. Its shape is simplified here."
+  },
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "Plug it into a PORT.A Grove port. On the PORT.A port."
+  }
+ ],
+ "gotchas": [
+  "The unit has a zero (tare) button. Tare it before the first measurement or the platform's weight is included.",
+  "The capacity is 5 kg per the docs. Do not drop loads onto it.",
+  "The spec table lists the HX711 as the ADC chip and the STM32F030 as the microcontroller that answers over I2C."
+ ],
+ "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit Mini Scales",
+   "url": "https://docs.m5stack.com/en/unit/Unit_Mini_Scales",
+   "used_for": "pin map (PinMap table), specifications and Product Size, all read from this page"
+  }
+ ],
+ "code": {
+  "title": "Unit Mini Scales: I2C address check",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scales_scan/scales_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "id": "adafruit-tft-0-96-160x80",
+ "name": "0.96 in 160x80 colour TFT with microSD (Adafruit)",
+ "category": "display",
+ "summary": "A 0.96 inch 160x80 colour TFT on a breakout with a 4-wire SPI interface, a microSD card holder and a backlight input.",
+ "interfaces": [
+  "SPI"
+ ],
+ "specs": [
+  [
+   "Panel",
+   "0.96 in colour TFT, 160 x 80 pixels, 16-bit colour (guide)"
+  ],
+  [
+   "Driver",
+   "ST7735R (product page)"
+  ],
+  [
+   "Interface",
+   "4-wire SPI, plus a microSD card holder on the same bus (guide)"
+  ],
+  [
+   "Supply",
+   "3 to 5 V in (Vin); onboard 3.3 V regulator, 150 mA LDO (guide)"
+  ],
+  [
+   "Logic",
+   "3/5 V level shifter on the signal pins (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "Vin",
+   "name": "Vin",
+   "kind": "power",
+   "text": "Power in, 3 to 5 VDC. The guide says it has reverse polarity protection, but wire it the right way round (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "3V",
+   "name": "3V",
+   "kind": "power",
+   "text": "3.3 V output from the onboard regulator (guide: 3.3V @ 150mA LDO). Do not feed power into it.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground: the power and signal ground (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "sig_in",
+   "text": "SPI clock input. Use 3 to 5 V logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "MISO",
+   "name": "MISO",
+   "kind": "sig_out",
+   "text": "SPI data from the board to the microcontroller. Used by the microSD card; the TFT does not use it. It is 3.3 V logic out (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "MOSI",
+   "name": "MOSI",
+   "kind": "sig_in",
+   "text": "SPI data from the microcontroller to the TFT and the microSD card. Use 3 to 5 V logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "TFTCS",
+   "name": "TFTCS",
+   "kind": "sig_in",
+   "text": "TFT chip select. Use 3 to 5 V logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "TFT reset. Pull it low to reset the TFT. An automatic reset chip resets it at power-up (guide).",
+   "tags": []
+  },
+  {
+   "id": "DC",
+   "name": "DC",
+   "kind": "sig_in",
+   "text": "TFT data or command select. Use 3 to 5 V logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDCS",
+   "name": "SDCS",
+   "kind": "sig_in",
+   "text": "microSD card chip select, used only when you read the card. Use 3 to 5 V logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "LIT",
+   "name": "LIT",
+   "kind": "sig_in",
+   "text": "Backlight PWM input. It is pulled high by default (backlight on). PWM it, or pull it low to turn the backlight off (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "level_shifter",
+   "name": "74HC4050 level shifter (Eagle file)",
+   "text": "The 74HC4050 buffer on the board (part number from the Eagle file). The guide says the breakout has a 3/5 V level shifter, and this chip is the level shifter on the signal pins."
+  },
+  {
+   "id": "regulator",
+   "name": "3.3 V regulator (Eagle file)",
+   "text": "The MIC5225-3.3 low-dropout regulator (part number from the Eagle file) that makes the 3V pin. The guide gives its output as 3.3 V @ 150 mA."
+  },
+  {
+   "id": "reset",
+   "name": "Automatic reset chip (Eagle file)",
+   "text": "The APX803 reset chip (part number from the Eagle file). The guide says it resets the TFT on power-up."
+  },
+  {
+   "id": "sd_socket",
+   "name": "microSD card holder",
+   "text": "The microSD socket on the board. It shares the SPI bus, and the card is not included (guide)."
+  }
+ ],
+ "gotchas": [
+  "The guide says the TFT is write-only: MISO is only used by the microSD card (guide).",
+  "The Lite pin is pulled high by default, so the backlight is on until you pull it low or drive it with PWM (guide).",
+  "Adafruit revised this board in January 2023. The new panel needs different initialisation code, otherwise the picture appears offset and inverted (product page)."
+ ],
+ "model_notes": "Outline, holes, header pads with silkscreen labels and component positions are exact, from https://github.com/adafruit/Adafruit-0.96-160x80-TFT-Display-Breakout-PCB (Adafruit 0.96in 160x80 TFT Display.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed. The 11-pin header is the only header on the board, and all of its pins are labelled and listed.",
+ "sources": [
+  {
+   "label": "Adafruit product 3533: 0.96 160x80 Color TFT Display w/ MicroSD Card Breakout [ST7735]",
+   "url": "https://www.adafruit.com/product/3533",
+   "used_for": "product name, 160x80 pixels, ST7735R driver, microSD holder, the January 2023 revision note"
+  },
+  {
+   "label": "Adafruit Mini TFT - 0.96 inch 160x80 guide, pinouts",
+   "url": "https://learn.adafruit.com/adafruit-mini-tft-0-dot-96-inch-180x60-breakout/pinouts",
+   "used_for": "meaning of each pin: 3-5V/Vin with reverse-polarity protection, 3.3V output, GND, SCK, MISO, MOSI, TFT_CS, RST, D/C, SD Card CS, Lite; 3.3V @ 150mA regulator; 3/5V level shifter"
+  },
+  {
+   "label": "Adafruit 0.96 160x80 TFT Eagle file (Adafruit-0.96-160x80-TFT-Display-Breakout-PCB)",
+   "url": "https://github.com/adafruit/Adafruit-0.96-160x80-TFT-Display-Breakout-PCB",
+   "used_for": "board outline, holes, 11-pin header pads and silkscreen labels (Vin, 3V, GND, SCK, MISO, MOSI, TFTCS, RST, DC, SDCS, LIT)"
+  }
+ ],
+ "code": {
+  "title": "Reset and wake the 0.96 TFT over SPI",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/tft_wake/tft_wake.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "Vin",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "MOSI",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "TFTCS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "RST",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "DC",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "LIT",
+   "to": "arduino-uno-r3:D6"
+  }
+ ]
+}

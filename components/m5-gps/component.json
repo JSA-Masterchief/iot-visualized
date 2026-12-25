@@ -1,0 +1,132 @@
+{
+ "id": "m5-gps",
+ "name": "M5Stack Unit GPS",
+ "category": "module",
+ "summary": "A GPS and BeiDou receiver (AT6558) that sends NMEA text over a UART on the Grove cable.",
+ "interfaces": [
+  "UART"
+ ],
+ "camera": [
+  46.4,
+  72.0,
+  34
+ ],
+ "specs": [
+  [
+   "Receiver",
+   "AT6558 (BeiDou and GPS)"
+  ],
+  [
+   "Positioning accuracy",
+   "2.5 m"
+  ],
+  [
+   "UART baud",
+   "9600 (default)"
+  ],
+  [
+   "Connector",
+   "HY2.0-4P (Grove), PORT.C"
+  ],
+  [
+   "Product size",
+   "48 x 24 x 8 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give 5 V, so supply 5 V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "UART_RX",
+   "name": "UART_RX",
+   "kind": "uart",
+   "text": "Yellow wire, labelled UART_RX in the docs. Connected to D2 in the sketch. If no text shows, swap it with the white wire.",
+   "tags": [
+    "yellow wire"
+   ]
+  },
+  {
+   "id": "UART_TX",
+   "name": "UART_TX",
+   "kind": "uart",
+   "text": "White wire, labelled UART_TX in the docs. Connected to D3 in the sketch.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "module",
+   "name": "AT6558 receiver",
+   "text": "The GNSS chip and its amplifier."
+  },
+  {
+   "id": "antenna",
+   "name": "Patch antenna",
+   "text": "The receiving antenna."
+  },
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "The 4-wire cable socket. On the PORT.C port."
+  }
+ ],
+ "gotchas": [
+  "The default rate is 9600 baud (docs). The module sends text sentences; without a view of the sky it may report no position.",
+  "A cold start takes time to get a fix. The first sentences can show no position.",
+  "The docs label the two signal wires UART_RX and UART_TX. If no text appears, swap them."
+ ],
+ "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit GPS",
+   "url": "https://docs.m5stack.com/en/unit/Unit_GPS",
+   "used_for": "pin map (PinMap table), specifications and Product Size, all read from this page"
+  }
+ ],
+ "code": {
+  "title": "Print the GPS sentences",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/gps_nmea/gps_nmea.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "UART_RX",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "UART_TX",
+   "to": "arduino-uno-r3:D3"
+  }
+ ]
+}

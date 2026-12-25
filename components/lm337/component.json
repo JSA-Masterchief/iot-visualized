@@ -1,0 +1,96 @@
+{
+ "id": "lm337",
+ "name": "LM337 negative adjustable regulator",
+ "category": "power",
+ "summary": "Makes a negative voltage from a negative input, adjustable from -1.2 V to -37 V with two resistors. The mirror image of the LM317.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Output",
+   "-1.2 V to -37 V, adjustable"
+  ],
+  [
+   "Output current",
+   "1.5 A"
+  ],
+  [
+   "Input-output",
+   "40 V difference maximum"
+  ],
+  [
+   "Package",
+   "TO-220-3"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "ADJ",
+   "name": "ADJUSTMENT",
+   "kind": "analog",
+   "text": "Adjust pin. Two resistors set the output: from OUT to ADJ, and from ADJ to ground (datasheet).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "IN",
+   "name": "INPUT",
+   "kind": "lead",
+   "text": "Negative input (VI). On the LM337 pin 2 is INPUT. On the LM317 pin 2 is OUTPUT.",
+   "tags": [
+    "pin 2",
+    "negative"
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "OUTPUT",
+   "kind": "analog",
+   "text": "Negative regulated output (VO). The output is below ground.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Metal tab",
+   "text": "Metal tab. The tab connection is not checked against the drawing in this model: see the package drawing before mounting it."
+  },
+  {
+   "id": "die",
+   "name": "Regulator chip",
+   "text": "Negative adjustable regulator chip: an error amplifier referenced to the adjust pin, and a pass transistor."
+  }
+ ],
+ "gotchas": [
+  "Pins 2 and 3 are swapped against the LM317 (LM337: INPUT then OUTPUT; LM317: OUTPUT then INPUT). Using one in the other's socket reverses the regulator.",
+  "The input must be negative, and the input-output difference is limited to 40 V (datasheet).",
+  "The output is below ground, so a microcontroller ADC cannot read it directly. Level-shift it first."
+ ],
+ "model_notes": "Lead spacing and body outline follow KiCad's TO-220-3 footprint; pin order follows the TI datasheet (front view, tab at the back). Tab height and the mounting hole are approximate. Tab connection not checked in this model.",
+ "sources": [
+  {
+   "label": "TI LM237 / LM337 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm337.pdf",
+   "used_for": "pinout (TO-220 table: ADJUSTMENT, INPUT, OUTPUT), -1.2 to -37 V range, 1.5 A, 40 V input-output limit"
+  },
+  {
+   "label": "KiCad footprint TO-220-3_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+   "used_for": "lead spacing, body outline"
+  }
+ ],
+ "code": {
+  "title": "Negative rail note",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lm337_note/lm337_note.ino"
+ }
+}

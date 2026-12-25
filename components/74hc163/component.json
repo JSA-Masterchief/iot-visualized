@@ -1,0 +1,294 @@
+{
+ "id": "74hc163",
+ "name": "74HC163 4-bit synchronous binary counter",
+ "category": "ic",
+ "summary": "A 4-bit binary counter. All four flip-flops change together on the rising clock edge, with carry look-ahead for fast counting.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2 V to 6 V (HC family, datasheet features)"
+  ],
+  [
+   "Count",
+   "4-bit binary, 0 to 15, synchronous"
+  ],
+  [
+   "Outputs",
+   "QA to QD and carry RCO"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CLR",
+   "name": "CLR (bar)",
+   "kind": "sig_in",
+   "text": "Clear, active LOW. Tie it HIGH for normal counting.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "CLK",
+   "name": "CLK",
+   "kind": "sig_in",
+   "text": "Clock. The counter changes on each rising edge.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Parallel data input, bit 0 (used only when LOAD is LOW).",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Parallel data input, bit 1.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Parallel data input, bit 2.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "sig_in",
+   "text": "Parallel data input, bit 3.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "ENP",
+   "name": "ENP",
+   "kind": "sig_in",
+   "text": "Count enable (parallel). Must be HIGH with ENT to count.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "LOAD",
+   "name": "LOAD (bar)",
+   "kind": "sig_in",
+   "text": "Parallel load, active LOW. Loads A to D on the next clock edge.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "ENT",
+   "name": "ENT",
+   "kind": "sig_in",
+   "text": "Count enable (trickle). Must be HIGH with ENP to count.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "QD",
+   "name": "QD",
+   "kind": "sig_out",
+   "text": "Count bit 3 (weight 8).",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QC",
+   "name": "QC",
+   "kind": "sig_out",
+   "text": "Count bit 2 (weight 4).",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QB",
+   "name": "QB",
+   "kind": "sig_out",
+   "text": "Count bit 1 (weight 2).",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QA",
+   "name": "QA",
+   "kind": "sig_out",
+   "text": "Count bit 0 (weight 1).",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "RCO",
+   "name": "RCO",
+   "kind": "sig_out",
+   "text": "Carry output, for n-bit cascading (datasheet). Use it to chain the next counter's enable.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    2.0,
+    6.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A 4-bit synchronous binary counter. Each output changes on the same clock edge, so there are no ripple spikes; it can be preset and chained."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Both ENP and ENT must be HIGH for the count to run. Tying one LOW freezes the count.",
+  "74HC163 and 74HC161 look alike but differ in how CLR works. Read the function table of the part you have before you rely on clear timing.",
+  "Keep LOAD HIGH unless you are presetting the count. A LOW on LOAD with a changing A to D changes the count."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI SN74HC163 datasheet.",
+ "sources": [
+  {
+   "label": "TI SN74HC163 datasheet (PDF, SCLS298D)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hc163.pdf",
+   "used_for": "pin configuration (16-pin top view, read from the drawing), synchronous counting, 2 V to 6 V range"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Count on the clock",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/count_74hc163/count_74hc163.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "CLR",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "QA",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "QB",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "QC",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "QD",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "ENP",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "LOAD",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "ENT",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

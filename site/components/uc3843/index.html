@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UC3843 current-mode PWM controller pinout in 3D · IoT Visualized</title><meta name="description" content="The DC-DC version of the UC3842: the same pinout, with lower start-up thresholds that suit a 12 V or 5 V input."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../">Parts</a> / Chips / UC3843 current-mode PWM controller</div>
+<div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
+<div class="hud"><div class="eyebrow"><b>●</b> Chip</div><h1>UC3843 current-mode PWM controller</h1></div>
+<aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
+<div class="legend" id="legend"></div><div class="tools"><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
+
+<section class="intro"><div><p class="lead">The DC-DC version of the UC3842: the same pinout, with lower start-up thresholds that suit a 12 V or 5 V input.</p>
+<div class="tg" style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">PWM</span></div></div>
+<dl class="facts"><dt>Supply</dt><dd>VCC on at 8.4 V, off at 7.6 V (UVLO)</dd><dt>Max duty cycle</dt><dd>up to 100 %</dd><dt>Output</dt><dd>1 A peak totem pole</dd><dt>Frequency</dt><dd>up to 500 kHz</dd><dt>Package</dt><dd>DIP-8</dd></dl></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>UC3843 starts at 8.4 V, so it suits 12 V DC-DC work. Use the UC3842 for off-line supplies (16 V start).</li><li>Timing resistor must not be less than 5 kOhm, and the frequency is about 1.72 / (RT x CT).</li><li>Same pin layout as the UC3842: the chips swap on the board, but the UVLO thresholds change the design.</li></ul></section>
+
+<section class="sec" id="pins"><div class="eyebrow"><b>●</b> 8 pins</div><h2>Every pin</h2>
+<div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody><tr data-pin="COMP"><td>COMP</td><td><span class="k"><i style="background:#9fc6e0"></i>Analog</span></td><td>Error amplifier output and compensation. Connect the compensation network here. Forcing it to ground gives zero duty cycle (datasheet).<div class=tg><span class="tag">pin 1</span></div></td></tr><tr data-pin="VFB"><td>VFB</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>Feedback input to the error amplifier. Connect the output-voltage divider here.<div class=tg><span class="tag">pin 2</span></div></td></tr><tr data-pin="ISENSE"><td>ISENSE</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>Current sense. Connect to the sense resistor in the MOSFET source. The output pulse ends when this voltage reaches the limit.<div class=tg><span class="tag">pin 3</span></div></td></tr><tr data-pin="RT_CT"><td>RT/CT</td><td><span class="k"><i style="background:#9fc6e0"></i>Analog</span></td><td>Oscillator. RT goes to VREF and CT to GND. The frequency is about 1.72 / (RT x CT) (datasheet).<div class=tg><span class="tag">pin 4</span></div></td></tr><tr data-pin="GND"><td>GND</td><td><span class="k"><i style="background:#6d695f"></i>Ground</span></td><td>Ground. Power and analog ground share this pin on the 8-pin package.<div class=tg><span class="tag">pin 5</span></div></td></tr><tr data-pin="OUT"><td>OUTPUT</td><td><span class="k"><i style="background:#e2c387"></i>Signal out</span></td><td>Gate drive for the power MOSFET. It sources and sinks up to 1 A peak (datasheet).<div class=tg><span class="tag">pin 6</span><span class="tag">1 A peak</span></div></td></tr><tr data-pin="VCC"><td>VCC</td><td><span class="k"><i style="background:#c9a45c"></i>Power</span></td><td>Supply. Start-up needs VCC above 8.4 V; the chip shuts off below 7.6 V. The datasheet&#x27;s recommended VCC is 30 V or less from a low-impedance source.<div class=tg><span class="tag">pin 7</span></div></td></tr><tr data-pin="VREF"><td>VREF</td><td><span class="k"><i style="background:#9fc6e0"></i>Analog</span></td><td>Internal reference output (datasheet). Use it for the RT resistor and the feedback divider.<div class=tg><span class="tag">pin 8</span><span class="tag">reference</span></div></td></tr></tbody></table></div></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Code</div><h2>Count the switching frequency</h2>
+<div class="code"><header>uc3843_freq.ino<span>arduino:avr:uno</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// PWM controller check: count the rising edges on D2 (the OUTPUT pin, through a divider so it stays under 5 V)</span>
+<span class="c">// for one second. The switching frequency is about 1.72 / (RT x CT) (datasheet), so compare the printed number.</span>
+volatile <span class="kw">unsigned</span> <span class="kw">long</span> edges = <span class="n">0</span>;
+
+<span class="kw">void</span> countEdge() {
+  edges++;
+}
+
+<span class="kw">void</span> setup() {
+  Serial.begin(<span class="n">9600</span>);
+  attachInterrupt(digitalPinToInterrupt(<span class="n">2</span>), countEdge, RISING);
+}
+
+<span class="kw">void</span> loop() {
+  noInterrupts();
+  <span class="kw">unsigned</span> <span class="kw">long</span> n = edges;
+  edges = <span class="n">0</span>;
+  <span class="kw">int</span>errupts();
+  Serial.pr<span class="kw">int</span>(<span class="s">&quot;Switching frequency = &quot;</span>);
+  Serial.pr<span class="kw">int</span>(n / <span class="n">1000.0</span>, <span class="n">2</span>);
+  Serial.pr<span class="kw">int</span>ln(<span class="s">&quot; kHz&quot;</span>);
+  delay(<span class="n">1000</span>);
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
+<ul class="sources"><li><a href="https://www.ti.com/lit/ds/symlink/uc3843.pdf" rel="noopener">TI UC1842 / UC2842 / UC3842 / UC1843 / UC3843 datasheet (PDF)</a><span>used for: pinout, UVLO thresholds (8.4 V / 7.6 V), timing formula, output drive</span></li><li><a href="https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod" rel="noopener">KiCad footprint DIP-8_W7.62mm</a><span>used for: pin pitch, row spacing, package outline</span></li></ul><p class="note">About the model: Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad&#x27;s DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span><a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · models built by script in Blender</span></div></footer>
+<script type="application/json" id="data">{"id": "uc3843", "name": "UC3843 current-mode PWM controller", "pins": [{"id": "COMP", "name": "COMP", "kind": "analog", "text": "Error amplifier output and compensation. Connect the compensation network here. Forcing it to ground gives zero duty cycle (datasheet).", "tags": ["pin 1"]}, {"id": "VFB", "name": "VFB", "kind": "sig_in", "text": "Feedback input to the error amplifier. Connect the output-voltage divider here.", "tags": ["pin 2"]}, {"id": "ISENSE", "name": "ISENSE", "kind": "sig_in", "text": "Current sense. Connect to the sense resistor in the MOSFET source. The output pulse ends when this voltage reaches the limit.", "tags": ["pin 3"]}, {"id": "RT_CT", "name": "RT/CT", "kind": "analog", "text": "Oscillator. RT goes to VREF and CT to GND. The frequency is about 1.72 / (RT x CT) (datasheet).", "tags": ["pin 4"]}, {"id": "GND", "name": "GND", "kind": "gnd", "text": "Ground. Power and analog ground share this pin on the 8-pin package.", "tags": ["pin 5"]}, {"id": "OUT", "name": "OUTPUT", "kind": "sig_out", "text": "Gate drive for the power MOSFET. It sources and sinks up to 1 A peak (datasheet).", "tags": ["pin 6", "1 A peak"], "drives_v": "vcc"}, {"id": "VCC", "name": "VCC", "kind": "power", "text": "Supply. Start-up needs VCC above 8.4 V; the chip shuts off below 7.6 V. The datasheet's recommended VCC is 30 V or less from a low-impedance source.", "tags": ["pin 7"], "accepts": [8.4, 30.0]}, {"id": "VREF", "name": "VREF", "kind": "analog", "text": "Internal reference output (datasheet). Use it for the RT resistor and the feedback divider.", "tags": ["pin 8", "reference"]}], "parts": [{"id": "die", "name": "Silicon die", "text": "Current-mode PWM controller for DC-DC switchers. Same pins as the UC3842, with an 8.4 V turn-on."}, {"id": "notch", "name": "Pin 1 notch", "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."}], "camera": [14, 26, 30]}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { mountViewer } from '../../assets/viewer.js';
+const data = JSON.parse(document.getElementById('data').textContent);
+const thumb = new URLSearchParams(location.search).has('thumb');
+if (thumb) document.body.classList.add('thumb');
+if (thumb && new URLSearchParams(location.search).has('clear')) document.body.classList.add('clear');
+const rows = new Map([...document.querySelectorAll('tr[data-pin]')].map(r => [r.dataset.pin, r]));
+const V = mountViewer({ el: document.getElementById('stage'), labelsEl: document.getElementById('labels'), infoEl: document.getElementById('info'),
+  legendEl: document.getElementById('legend'), data, modelUrl: 'model.glb', thumb,
+  onSelect(id) { rows.forEach((r, k) => r.classList.toggle('on', k === id)); } });
+V.ready.then(() => {
+  document.getElementById('loading').remove();
+  const m = location.hash.match(/pin=([\w]+)/); if (m) V.selectPin(m[1]);
+});
+rows.forEach((r, id) => r.onclick = () => { V.selectPin(id); document.querySelector('.stage-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+document.getElementById('reset').onclick = () => location.reload();
+const fx = document.getElementById('fx');
+if (fx) fx.onclick = () => { const on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', String(on)); V.effects.forEach(e => e.on = on); };
+document.querySelector('.copy').onclick = e => { navigator.clipboard.writeText(document.querySelector('.code pre').innerText); e.target.textContent = 'copied'; setTimeout(() => e.target.textContent = 'copy', 1400); };
+</script></body></html>

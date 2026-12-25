@@ -1,0 +1,145 @@
+{
+ "id": "adxl343",
+ "name": "ADXL343 triple-axis accelerometer (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "An ADXL343 three-axis accelerometer (+-2, 4, 8 or 16 g) on a breakout with I2C and SPI, a 3.3 V regulator and STEMMA QT connectors.",
+ "interfaces": [
+  "I2C",
+  "SPI"
+ ],
+ "specs": [
+  [
+   "Sensor",
+   "ADXL343 3-axis accelerometer (product page)"
+  ],
+  [
+   "Range",
+   "+-2 g, 4 g, 8 g or 16 g (product page)"
+  ],
+  [
+   "Chip supply",
+   "2.0 to 3.6 V (product page)"
+  ],
+  [
+   "Default I2C address",
+   "0x53; 0x1D with SDO/ALT ADDR high (guide)"
+  ],
+  [
+   "Regulator",
+   "3.3 V output on 3V3, under 100 mA (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Input to the 3.3 V regulator. Use 3.3 V on 3.3 V boards (Feathers) or 5 V on 5 V Arduinos (guide). It also sets the logic level of SCL and SDA (guide).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "3Vo",
+   "name": "3Vo",
+   "kind": "power",
+   "text": "Output of the 3.3 V regulator, under 100 mA (guide). Do not feed power into it.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock. It has an internal pull-up on the board (guide). It is SCK in SPI mode (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. It has an internal pull-up on the board (guide). It is MOSI in SPI mode (guide).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "One of the two interrupt outputs (the guide names INT1 and INT2; this header pad is labelled INT). The guide says INT pins need level shifting on a 5 V board.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "ADXL343 sensor (Eagle file U1)",
+   "text": "The ADXL343 accelerometer chip (Eagle file U1, 14-pin LGA)."
+  },
+  {
+   "id": "regulator",
+   "name": "3.3 V regulator (Eagle file U2)",
+   "text": "The AP2112K-3.3 regulator (Eagle file U2) that makes 3V3 from VIN, as the guide describes."
+  }
+ ],
+ "gotchas": [
+  "The guide says only SCL and SDA are 5 V safe. INT needs level shifting by you on a 5 V board (guide).",
+  "Pull SDO/ALT ADDR high and reset to change the I2C address from 0x53 to 0x1D (guide).",
+  "CS must stay high for I2C. Pulling it low and resetting puts the board in SPI mode (guide)."
+ ],
+ "model_notes": "Outline, holes, header pads with silkscreen labels and surface-mount positions are exact, from https://github.com/adafruit/Adafruit_ADXL343_PCB (Adafruit ADXL343 STEMMA QT.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Pins on the header are the ones this breakout labels. The guide's second interrupt pin is not on this header.",
+ "sources": [
+  {
+   "label": "Adafruit product 4097: ADXL343 - Triple-Axis Accelerometer [STEMMA QT / Qwiic]",
+   "url": "https://www.adafruit.com/product/4097",
+   "used_for": "product name, +-2/4/8/16 g ranges, STEMMA QT connectors, 3.3 V regulator and logic-level shifting, chip input voltage 2.0 to 3.6 V"
+  },
+  {
+   "label": "Adafruit ADXL343 Breakout Learning Guide, pinout",
+   "url": "https://learn.adafruit.com/adxl343-breakout-learning-guide",
+   "used_for": "VIN (3.3 or 5 V by MCU), 3V3 output, GND, SCL, SDA, SDO/ALT ADDR (0x53 or 0x1D), CS (I2C or SPI), INT1/INT2, and the 5 V-safe note"
+  },
+  {
+   "label": "Adafruit ADXL343 Eagle file (Adafruit_ADXL343_PCB, Adafruit ADXL343 STEMMA QT.brd)",
+   "url": "https://github.com/adafruit/Adafruit_ADXL343_PCB",
+   "used_for": "board outline, holes, 6-pin header and its labels (VIN, 3Vo, GND, SCL, SDA, INT), the IC and regulator positions"
+  }
+ ],
+ "code": {
+  "title": "Find the ADXL343 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_adxl343/find_adxl343.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

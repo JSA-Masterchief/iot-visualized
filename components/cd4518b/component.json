@@ -1,0 +1,282 @@
+{
+ "id": "cd4518b",
+ "name": "CD4518B dual BCD up-counter",
+ "category": "ic",
+ "summary": "Two BCD (decade, 0 to 9) up-counters in one package. Each counter has its own clock, enable and reset.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "parametric ratings at 5 V, 10 V and 15 V; absolute maximum VDD 20 V (datasheet)"
+  ],
+  [
+   "Speed",
+   "6 MHz typical clock at 10 V (datasheet features)"
+  ],
+  [
+   "Count",
+   "two BCD counters, 0 to 9 each"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CLKA",
+   "name": "CLOCK A",
+   "kind": "sig_in",
+   "text": "Clock A. Counter A advances on the positive edge while ENABLE A is HIGH.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "ENA",
+   "name": "ENABLE A",
+   "kind": "sig_in",
+   "text": "Enable A. HIGH with a positive CLOCK A edge counts. Holding it HIGH gives single-clock operation.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "Q1A",
+   "name": "Q1A",
+   "kind": "sig_out",
+   "text": "Counter A bit 0 (weight 1).",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q2A",
+   "name": "Q2A",
+   "kind": "sig_out",
+   "text": "Counter A bit 1 (weight 2).",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q3A",
+   "name": "Q3A",
+   "kind": "sig_out",
+   "text": "Counter A bit 2 (weight 4).",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q4A",
+   "name": "Q4A",
+   "kind": "sig_out",
+   "text": "Counter A bit 3 (weight 8).",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "RSTA",
+   "name": "RESET A",
+   "kind": "sig_in",
+   "text": "Reset A. HIGH clears counter A to zero.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "CLKB",
+   "name": "CLOCK B",
+   "kind": "sig_in",
+   "text": "Clock B for counter B.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "ENB",
+   "name": "ENABLE B",
+   "kind": "sig_in",
+   "text": "Enable B for counter B.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "Q1B",
+   "name": "Q1B",
+   "kind": "sig_out",
+   "text": "Counter B bit 0 (weight 1).",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q2B",
+   "name": "Q2B",
+   "kind": "sig_out",
+   "text": "Counter B bit 1 (weight 2).",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q3B",
+   "name": "Q3B",
+   "kind": "sig_out",
+   "text": "Counter B bit 2 (weight 4).",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q4B",
+   "name": "Q4B",
+   "kind": "sig_out",
+   "text": "Counter B bit 3 (weight 8).",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "RSTB",
+   "name": "RESET B",
+   "kind": "sig_in",
+   "text": "Reset B. HIGH clears counter B to zero.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Positive supply. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    5.0,
+    15.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Two decade (BCD) up-counters in one 16-pin package. Each one has its own clock, enable and reset, and can run on either clock edge."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The datasheet pin figure is shared with the CD4520B (binary, 0 to 15). The CD4518B is the decade one: check the part number.",
+  "Tie the unused counter's CLOCK, ENABLE and RESET to GND so it cannot count or pick up noise.",
+  "For ripple cascading (datasheet): Q4 goes to the ENABLE of the next counter, and that counter's CLOCK input is held LOW."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4518B and CD4520B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4518B and CD4520B datasheet (PDF, SCHS076D)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4518b.pdf",
+   "used_for": "functional diagram and terminal assignment (16-lead, top view), truth table for clock and enable, parametric ratings"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Count 0 to 9 on counter A",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/count_cd4518b/count_cd4518b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "CLKA",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "ENA",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "Q1A",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "Q2A",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "Q3A",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "Q4A",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "RSTA",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "CLKB",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "ENB",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "RSTB",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

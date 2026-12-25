@@ -1,0 +1,147 @@
+{
+ "id": "pimoroni-bme280",
+ "name": "Pimoroni BME280 temperature, pressure and humidity breakout",
+ "category": "sensor",
+ "summary": "Temperature, pressure and humidity in one sensor on a Breakout Garden board, with a 5-pin header and a Qwiic/STEMMA QT connector.",
+ "interfaces": [
+  "I2C",
+  "Qwiic/STEMMA QT"
+ ],
+ "specs": [
+  [
+   "Sensor",
+   "BME280 (Bosch): temperature, pressure, humidity (product page)"
+  ],
+  [
+   "I2C address",
+   "0x76, or 0x77 with the address trace cut (product page; BME280 datasheet: 0x76 with SDO to GND)"
+  ],
+  [
+   "Supply",
+   "3.3 V or 5 V compatible (product page)"
+  ],
+  [
+   "Size",
+   "19 x 19 x 4.7 mm including connectors (product page)"
+  ],
+  [
+   "Chip ID",
+   "register 0xD0 reads 0x60 on a BME280 (BME280 datasheet)"
+  ],
+  [
+   "Burn-in",
+   "at least 20 minutes before readings settle (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "Power in, 3.3 V or 5 V (product page: 3.3V or 5V compatible). The onboard regulator makes the 1.8 V the sensor runs on. This is the 5V pin of the schematic.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data on the 5 V side (schematic net SDA_5V, pulled up to 5 V by 10 kOhm resistors). Two FETs (EM6K34) shift it to the sensor's 1.8 V side.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock on the 5 V side (schematic net SCL_5V, pulled up to 5 V by 10 kOhm resistors). Two FETs shift it to the sensor side.",
+   "tags": []
+  },
+  {
+   "id": "NC2",
+   "name": "NC (pin 2)",
+   "kind": "nc",
+   "text": "Pin 2 of the header. The schematic leaves it unconnected, so do not wire it.",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "BME280 sensor",
+   "text": "The Bosch BME280 sensor: temperature, pressure and humidity in one chip. It sits in the top part of the board."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic / STEMMA QT connector",
+   "text": "A 4-pin connector (SCL, SDA, VCC, GND) for Qwiic and STEMMA QT cables, on the same I2C bus as the header."
+  },
+  {
+   "id": "regulator",
+   "name": "1.8 V regulator",
+   "text": "A small LDO (schematic U2, TCR2EE18) that makes the 1.8 V the sensor runs on from the 5 V pin."
+  }
+ ],
+ "gotchas": [
+  "The header is 5 V. The SDA and SCL pins are 5 V I2C lines (pulled up to 5 V), and the sensor itself runs at 1.8 V from the onboard regulator. Do not feed 1.8 V or 3.3 V logic from the sensor side.",
+  "The I2C address is 0x76 by default. Cutting the address trace (or moving the solder bridge) gives 0x77, which is the same address as a BMP280. Two sensors on one bus need one of them changed.",
+  "The sensor needs a burn-in of at least 20 minutes, and readings can take a couple of minutes to settle (product page). A reading taken right after power-up is not wrong, just not settled."
+ ],
+ "model_notes": "APPROXIMATE geometry. The outline, mounting holes and header pad positions are copied from the BME688 breakout drawing, not measured on this board (this product page has no drawing). The pad order is from the BME280 schematic's J2 pin names. The sensor, Qwiic connector and regulator are boxes placed by eye.",
+ "sources": [
+  {
+   "label": "Pimoroni BME280 breakout product page",
+   "url": "https://shop.pimoroni.com/products/bme280-breakout",
+   "used_for": "name, I2C address options (0x76 / 0x77 cut trace), 3.3 V or 5 V compatible, 19 x 19 x 4.7 mm size, burn-in note"
+  },
+  {
+   "label": "Pimoroni BME280 schematic (PIM472, PDF)",
+   "url": "https://cdn.shopify.com/s/files/1/0174/1800/files/BME280_breakout_schematic.pdf?v=1650376945",
+   "used_for": "J2 header net names: 5V (pin 5), SDA_5V (pin 4), SCL_5V (pin 3), pin 2 not connected, GND (pin 1)"
+  },
+  {
+   "label": "Bosch BME280 datasheet (copy on Pimoroni CDN)",
+   "url": "https://cdn.shopify.com/s/files/1/0174/1800/files/bst-bme280-ds002.pdf?v=1662743150",
+   "used_for": "chip ID register 0xD0 reads 0x60 on a BME280; I2C address 0x76 / 0x77 by SDO"
+  },
+  {
+   "label": "Pimoroni BME688 dimensional drawing (used for geometry only)",
+   "url": "https://cdn.shopify.com/s/files/1/0174/1800/files/BME688_mechanical_drawing.png?v=1675690969",
+   "used_for": "outline, holes and header pad positions copied for this approximate model"
+  }
+ ],
+ "code": {
+  "title": "Find the BME280 on the I2C bus and read its chip ID",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/bme280_id/bme280_id.ino"
+ },
+ "wiring": [
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

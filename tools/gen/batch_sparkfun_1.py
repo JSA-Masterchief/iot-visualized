@@ -395,8 +395,9 @@ def board(cid, pid_num, repo, brd, name, chip_key, summary, specs, gotchas, rows
     wt = ", ".join(f"{w['pin']} -> {w['to'].split(':')[1]}" for w in (wiring or []))
     build = BUILD.format(name=name, brd=brd, g=g, colour=colour, main=main, at=at, extra=drawn[1:], tail=tail)
     srcs = [S(f"SparkFun product {pid_num}: {name}", f"https://www.sparkfun.com/products/{pid_num}", "features, specifications, supply voltage, documentation links"),
-            S(f"SparkFun hookup guide", guide, "pinout and what each pin does, I2C address, jumpers"),
             S(f"SparkFun Eagle files ({brd})", eagle_zip, "board outline, holes, header positions and silkscreen labels, component placement")]
+    if guide and "sparkfun.com/products/" not in guide:   # a product-page link is not a hookup guide
+        srcs.insert(1, S(f"SparkFun hookup guide", guide, "pinout and what each pin does, I2C address, jumpers"))
     if repo:
         srcs.append(S(f"SparkFun GitHub: {repo}", f"https://github.com/sparkfun/{repo}", "design files and example code"))
     if datasheet:

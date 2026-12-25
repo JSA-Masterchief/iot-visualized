@@ -1,0 +1,141 @@
+{
+ "id": "m5-color",
+ "name": "M5Stack Unit Color",
+ "category": "sensor",
+ "summary": "A colour sensor (TCS3472) with its own white LED fill light, reading red, green, blue and clear light levels.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  33.6,
+  48.0,
+  34
+ ],
+ "specs": [
+  [
+   "Sensor",
+   "TCS3472"
+  ],
+  [
+   "I2C address",
+   "0x29"
+  ],
+  [
+   "Channels",
+   "red, green, blue, clear (RGBC)"
+  ],
+  [
+   "ADC resolution",
+   "16 bits per channel"
+  ],
+  [
+   "Gain",
+   "1x, 4x, 16x, 60x"
+  ],
+  [
+   "Connector",
+   "HY2.0-4P (Grove), PORT.A"
+  ],
+  [
+   "Product size",
+   "32 x 24 x 8 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give 5 V and no other range, so supply 5 V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (yellow wire). Other I2C devices on the same bus share this line. Connect it to your board's SDA.",
+   "tags": [
+    "yellow wire"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (white wire). Connect it to your board's SCL.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "TCS3472 colour sensor",
+   "text": "Four light channels, each with a 16-bit converter."
+  },
+  {
+   "id": "led",
+   "name": "Fill-light LED",
+   "text": "A white LED that lights the surface in front of the sensor."
+  },
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "Plug it into a PORT.A Grove port. On the PORT.A port."
+  }
+ ],
+ "gotchas": [
+  "The gain trades sensitivity for saturation: a bright surface at 60x gain reads at the maximum value.",
+  "The fill light sits beside the sensor, and glossy surfaces can reflect it straight back.",
+  "Address 0x29 is shared with Unit ToF."
+ ],
+ "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit Color",
+   "url": "https://docs.m5stack.com/en/unit/Unit_Color",
+   "used_for": "pin map (PinMap table), specifications and Product Size, all read from this page"
+  }
+ ],
+ "code": {
+  "title": "Unit Color: I2C address check",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/color_scan/color_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

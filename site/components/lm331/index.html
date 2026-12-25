@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LM331 voltage-to-frequency converter pinout in 3D · IoT Visualized</title><meta name="description" content="Turns a voltage into a train of pulses whose rate is proportional to it. Used for analog-to-digital conversion over long wires and low-cost measurement."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../">Parts</a> / Chips / LM331 voltage-to-frequency converter</div>
+<div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
+<div class="hud"><div class="eyebrow"><b>●</b> Chip</div><h1>LM331 voltage-to-frequency converter</h1></div>
+<aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
+<div class="legend" id="legend"></div><div class="tools"><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
+
+<section class="intro"><div><p class="lead">Turns a voltage into a train of pulses whose rate is proportional to it. Used for analog-to-digital conversion over long wires and low-cost measurement.</p>
+<div class="tg" style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Analog</span><span class="tag">Digital pulse</span></div></div>
+<dl class="facts"><dt>Supply</dt><dd>4.0 V to 40 V</dd><dt>Linearity</dt><dd>0.01 % maximum (datasheet)</dd><dt>FOUT</dt><dd>open collector, up to 40 V</dd><dt>Package</dt><dd>DIP-8</dd></dl></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>FOUT is open collector. Without a pull-up resistor the output never goes high, so nothing counts.</li><li>The output is a frequency. Count the pulses over a fixed time (the sketch does one second) to read the value.</li><li>The chip works well with a stable reference and a few resistors and capacitors. Follow the datasheet&#x27;s circuit values.</li></ul></section>
+
+<section class="sec" id="pins"><div class="eyebrow"><b>●</b> 8 pins</div><h2>Every pin</h2>
+<div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody><tr data-pin="IOUT"><td>IOUT</td><td><span class="k"><i style="background:#9fc6e0"></i>Analog</span></td><td>Current output. Used in the converter&#x27;s current-output mode (datasheet).<div class=tg><span class="tag">pin 1</span></div></td></tr><tr data-pin="IREF"><td>IREF</td><td><span class="k"><i style="background:#9fc6e0"></i>Analog</span></td><td>Reference current input. A resistor sets the full-scale current (datasheet circuit).<div class=tg><span class="tag">pin 2</span></div></td></tr><tr data-pin="FOUT"><td>FOUT</td><td><span class="k"><i style="background:#e2c387"></i>Signal out</span></td><td>Frequency output. This output is open collector, so it needs a pull-up resistor to the logic supply.<div class=tg><span class="tag">pin 3</span><span class="tag">open collector</span></div></td></tr><tr data-pin="GND"><td>GND</td><td><span class="k"><i style="background:#6d695f"></i>Ground</span></td><td>Ground.<div class=tg><span class="tag">pin 4</span></div></td></tr><tr data-pin="RC"><td>RC</td><td><span class="k"><i style="background:#9fc6e0"></i>Analog</span></td><td>R-C filter input. The RC network on this pin averages the input.<div class=tg><span class="tag">pin 5</span></div></td></tr><tr data-pin="THRESH"><td>THRESH</td><td><span class="k"><i style="background:#9fc6e0"></i>Analog</span></td><td>Threshold input. Part of the one-shot timing network.<div class=tg><span class="tag">pin 6</span></div></td></tr><tr data-pin="COMPIN"><td>COMP IN</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>Comparator input.<div class=tg><span class="tag">pin 7</span></div></td></tr><tr data-pin="VS"><td>VS</td><td><span class="k"><i style="background:#c9a45c"></i>Power</span></td><td>Supply, 4.0 V to 40 V (datasheet).<div class=tg><span class="tag">pin 8</span><span class="tag">4-40 V</span></div></td></tr></tbody></table></div></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Code</div><h2>Count the output pulses</h2>
+<div class="code"><header>lm331_count.ino<span>arduino:avr:uno</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// LM331 voltage-to-frequency converter: count the FOUT pulses on D2 for one second and print the rate.</span>
+<span class="c">// FOUT (pin 3) is open collector. The Uno&#x27;s internal pull-up is used here; a 10 kOhm pull-up to 5 V works too.</span>
+volatile <span class="kw">unsigned</span> <span class="kw">long</span> pulses = <span class="n">0</span>;
+
+<span class="kw">void</span> countPulse() {
+  pulses++;
+}
+
+<span class="kw">void</span> setup() {
+  Serial.begin(<span class="n">9600</span>);
+  pinMode(<span class="n">2</span>, <span class="kw">INPUT</span>_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(<span class="n">2</span>), countPulse, FALLING);
+}
+
+<span class="kw">void</span> loop() {
+  noInterrupts();
+  <span class="kw">unsigned</span> <span class="kw">long</span> n = pulses;
+  pulses = <span class="n">0</span>;
+  <span class="kw">int</span>errupts();
+  Serial.pr<span class="kw">int</span>(<span class="s">&quot;FOUT = &quot;</span>);
+  Serial.pr<span class="kw">int</span>(n);
+  Serial.pr<span class="kw">int</span>ln(<span class="s">&quot; Hz&quot;</span>);
+  delay(<span class="n">1000</span>);
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
+<ul class="sources"><li><a href="https://www.ti.com/lit/ds/symlink/lm331.pdf" rel="noopener">TI LM331 datasheet (PDF)</a><span>used for: pinout, supply range, FOUT output type, linearity</span></li><li><a href="https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod" rel="noopener">KiCad footprint DIP-8_W7.62mm</a><span>used for: pin pitch, row spacing, package outline</span></li></ul><p class="note">About the model: Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad&#x27;s DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span><a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · models built by script in Blender</span></div></footer>
+<script type="application/json" id="data">{"id": "lm331", "name": "LM331 voltage-to-frequency converter", "pins": [{"id": "IOUT", "name": "IOUT", "kind": "analog", "text": "Current output. Used in the converter's current-output mode (datasheet).", "tags": ["pin 1"]}, {"id": "IREF", "name": "IREF", "kind": "analog", "text": "Reference current input. A resistor sets the full-scale current (datasheet circuit).", "tags": ["pin 2"]}, {"id": "FOUT", "name": "FOUT", "kind": "sig_out", "text": "Frequency output. This output is open collector, so it needs a pull-up resistor to the logic supply.", "tags": ["pin 3", "open collector"], "drives_v": "vcc"}, {"id": "GND", "name": "GND", "kind": "gnd", "text": "Ground.", "tags": ["pin 4"]}, {"id": "RC", "name": "RC", "kind": "analog", "text": "R-C filter input. The RC network on this pin averages the input.", "tags": ["pin 5"]}, {"id": "THRESH", "name": "THRESH", "kind": "analog", "text": "Threshold input. Part of the one-shot timing network.", "tags": ["pin 6"]}, {"id": "COMPIN", "name": "COMP IN", "kind": "sig_in", "text": "Comparator input.", "tags": ["pin 7"]}, {"id": "VS", "name": "VS", "kind": "power", "text": "Supply, 4.0 V to 40 V (datasheet).", "tags": ["pin 8", "4-40 V"], "accepts": [4.0, 40.0]}], "parts": [{"id": "die", "name": "Silicon die", "text": "A single-chip voltage-to-frequency converter: the output frequency follows the input voltage."}, {"id": "notch", "name": "Pin 1 notch", "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."}], "camera": [14, 26, 30]}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { mountViewer } from '../../assets/viewer.js';
+const data = JSON.parse(document.getElementById('data').textContent);
+const thumb = new URLSearchParams(location.search).has('thumb');
+if (thumb) document.body.classList.add('thumb');
+if (thumb && new URLSearchParams(location.search).has('clear')) document.body.classList.add('clear');
+const rows = new Map([...document.querySelectorAll('tr[data-pin]')].map(r => [r.dataset.pin, r]));
+const V = mountViewer({ el: document.getElementById('stage'), labelsEl: document.getElementById('labels'), infoEl: document.getElementById('info'),
+  legendEl: document.getElementById('legend'), data, modelUrl: 'model.glb', thumb,
+  onSelect(id) { rows.forEach((r, k) => r.classList.toggle('on', k === id)); } });
+V.ready.then(() => {
+  document.getElementById('loading').remove();
+  const m = location.hash.match(/pin=([\w]+)/); if (m) V.selectPin(m[1]);
+});
+rows.forEach((r, id) => r.onclick = () => { V.selectPin(id); document.querySelector('.stage-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+document.getElementById('reset').onclick = () => location.reload();
+const fx = document.getElementById('fx');
+if (fx) fx.onclick = () => { const on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', String(on)); V.effects.forEach(e => e.on = on); };
+document.querySelector('.copy').onclick = e => { navigator.clipboard.writeText(document.querySelector('.code pre').innerText); e.target.textContent = 'copied'; setTimeout(() => e.target.textContent = 'copy', 1400); };
+</script></body></html>

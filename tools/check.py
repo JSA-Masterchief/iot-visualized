@@ -169,6 +169,9 @@ def check_wire(src, spin, board, bpin, w=None):
             out.append(f"{spin['name']} must be driven, but {bname} is input-only")
         drives = spin.get("drives_v", 0)
         if drives == "vcc":                      # output high = whatever the part is powered from
+            if w and "supply_v" in w and w["supply_v"] is None and not via and sk in ("sig_out", "io"):
+                out.append(f"{spin['name']} swings to the part's own supply, but no supply pin is wired to "
+                           f"{board['name']}, so its level is unknown; wire the supply to the board or add a divider ('via')")
             drives = (w or {}).get("supply_v") or 0
         if sk in ("sig_out", "io") and drives > board["max_input_v"]:
             out.append(f"{spin['name']} outputs {drives} V, above {board['name']}'s {board['max_input_v']} V input limit")

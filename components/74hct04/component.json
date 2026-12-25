@@ -1,0 +1,249 @@
+{
+ "id": "74hct04",
+ "name": "74HCT04 hex inverter",
+ "category": "ic",
+ "summary": "Six inverters in one package. The HCT version has TTL-compatible inputs, so it accepts 3.3 V logic when run from 5 V.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.5 V to 5.5 V (HCT family, datasheet)"
+  ],
+  [
+   "Gates",
+   "6 inverters"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "1A",
+   "name": "1A",
+   "kind": "sig_in",
+   "text": "Inverter 1 input.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "1Y",
+   "name": "1Y",
+   "kind": "sig_out",
+   "text": "Inverter 1 output: NOT 1A.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "2A",
+   "name": "2A",
+   "kind": "sig_in",
+   "text": "Inverter 2 input.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "2Y",
+   "name": "2Y",
+   "kind": "sig_out",
+   "text": "Inverter 2 output: NOT 2A.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "3A",
+   "name": "3A",
+   "kind": "sig_in",
+   "text": "Inverter 3 input. Tie it when unused.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "3Y",
+   "name": "3Y",
+   "kind": "sig_out",
+   "text": "Inverter 3 output: NOT 3A.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "4Y",
+   "name": "4Y",
+   "kind": "sig_out",
+   "text": "Inverter 4 output: NOT 4A.",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "4A",
+   "name": "4A",
+   "kind": "sig_in",
+   "text": "Inverter 4 input.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "5Y",
+   "name": "5Y",
+   "kind": "sig_out",
+   "text": "Inverter 5 output: NOT 5A.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "5A",
+   "name": "5A",
+   "kind": "sig_in",
+   "text": "Inverter 5 input.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "6Y",
+   "name": "6Y",
+   "kind": "sig_out",
+   "text": "Inverter 6 output: NOT 6A.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "6A",
+   "name": "6A",
+   "kind": "sig_in",
+   "text": "Inverter 6 input.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+   "tags": [
+    "pin 14"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Six inverters in one package, with TTL-compatible inputs. Run it from 5 V (4.5 V to 5.5 V)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Unused inputs must be tied (to GND or VCC). A floating CMOS input oscillates and wastes current.",
+  "The supply range is 4.5 V to 5.5 V. Do not run it from 3.3 V: the HCT part is specified for 5 V.",
+  "The 74HCT04 is an inverter. The 74HC04 in this library is the HC version with 2 V to 6 V."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI SN74HCT04 datasheet.",
+ "sources": [
+  {
+   "label": "TI SN74HCT04 datasheet (PDF, SCLS042F)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hct04.pdf",
+   "used_for": "pin configuration (14-pin top view, read from the drawing), recommended VCC 4.5 V to 5.5 V"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Invert two signals",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/invert_74hct04/invert_74hct04.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "1A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "1Y",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "2A",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "2Y",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "3A",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "4A",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "5A",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "6A",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

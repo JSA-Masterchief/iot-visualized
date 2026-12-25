@@ -1,0 +1,104 @@
+{
+ "id": "seeed-grove-tilt-switch",
+ "name": "Grove tilt switch (digital)",
+ "category": "sensor",
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "summary": "A tilt switch on a Grove module. Two balls inside touch the contacts when the module is upright, so the signal goes HIGH.",
+ "interfaces": [
+  "Digital"
+ ],
+ "specs": [
+  [
+   "Working voltage",
+   "3 to 5.25 V, 5.0 V typical (wiki table)"
+  ],
+  [
+   "Connecting angle",
+   "10 to 170 degrees (wiki table)"
+  ],
+  [
+   "Output",
+   "LOW normally, HIGH when upright (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "sig_out",
+   "text": "Digital output: LOW normally, HIGH when the module is upright (wiki). The wiki wires it to D5.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not used, per the wiki.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 3 to 5.25 V (wiki table). Use the Uno's 5V pin.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.25
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "switch",
+   "name": "Tilt switch",
+   "text": "A small sealed can holding a pair of conductive balls. The balls touch the contacts when upright and fall away when tilted."
+  }
+ ],
+ "gotchas": [
+  "The output is HIGH when upright and LOW when tilted (wiki). Check the logic in your sketch before you act on it.",
+  "It reports only two states. It does not measure the angle: the wiki gives 10 to 170 degrees as its connecting angle.",
+  "The wiki's example reads the signal on D5 and toggles an LED, so use D5 or change the pin number in the sketch.",
+  "Wire VCC to 5 V (wiki range 3 to 5.25 V)."
+ ],
+ "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The tilt can is a simplified box placed by eye; its internal balls are not modelled.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove Tilt Switch",
+   "url": "https://wiki.seeedstudio.com/Grove-Tilt_Switch/",
+   "used_for": "tilt switch description (balls touch when upright), 3 to 5.25 V table, 10 to 170 degree connecting angle, SIG output LOW normally / HIGH when upright, D5 example"
+  }
+ ],
+ "code": {
+  "title": "Report upright or tilted on D5",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/report_tilt/report_tilt.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D5"
+  }
+ ]
+}
