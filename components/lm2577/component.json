@@ -1,0 +1,125 @@
+{
+ "id": "lm2577",
+ "name": "LM2577 boost and flyback switching regulator",
+ "category": "power",
+ "summary": "A step-up (boost), flyback or forward switching regulator. It takes 3.5 V to 40 V in and has an internal switch, in a 5-pin TO-220.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Input",
+   "3.5 V to 40 V (datasheet)"
+  ],
+  [
+   "Switching",
+   "52 kHz internal oscillator"
+  ],
+  [
+   "Topologies",
+   "step-up (boost), flyback, forward"
+  ],
+  [
+   "Switch rating",
+   "6 A and 65 V absolute maximum (datasheet)"
+  ],
+  [
+   "Package",
+   "5-lead TO-220 (T)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "COMP",
+   "name": "COMP",
+   "kind": "analog",
+   "text": "Error amplifier compensation (pin 1). A network here sets the loop response.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "FB",
+   "name": "FEEDBACK",
+   "kind": "sig_in",
+   "text": "Feedback input (pin 2). The fixed versions connect the output here; the adjustable version uses a divider.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (pin 3). The metal tab is ground too.",
+   "tags": [
+    "pin 3",
+    "tab"
+   ]
+  },
+  {
+   "id": "SWITCH",
+   "name": "SWITCH",
+   "kind": "analog",
+   "text": "Switch output (pin 4), the internal power transistor's collector. It switches up to the output voltage and needs a diode and an inductor.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Input (pin 5), 3.5 V to 40 V (datasheet). Bypass it with an input capacitor close to the pin.",
+   "tags": [
+    "pin 5"
+   ],
+   "accepts": [
+    3.5,
+    40.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Metal tab",
+   "text": "The metal tab is connected to ground (the GND pin, pin 3 on the datasheet drawing)."
+  },
+  {
+   "id": "die",
+   "name": "Regulator chip",
+   "text": "Switching regulator die: a 52 kHz oscillator, an error amplifier, a current-mode comparator and a power switch rated for 6 A."
+  }
+ ],
+ "gotchas": [
+  "It is a boost-type regulator: the output is above the input. A boost cannot drop the voltage below the input, so do not use it as a buck.",
+  "The switch node carries the inductor current. Put a fast catch diode (Schottky) between the switch and the output.",
+  "Feedback sets the output voltage: the datasheet's fixed versions connect FEEDBACK to the output directly."
+ ],
+ "model_notes": "Lead spacing and body outline follow KiCad's TO-220-5 footprint; pin order follows the TI datasheet (front view, tab at the back). Tab height and the mounting hole are approximate.",
+ "sources": [
+  {
+   "label": "TI LM2577 simple switcher step-up regulator datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2577.pdf",
+   "used_for": "5-lead TO-220 pin figure (pin numbers and names), input range, 52 kHz oscillator, 6 A switch rating, topologies"
+  },
+  {
+   "label": "KiCad footprint TO-220-5_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-5_Vertical.kicad_mod",
+   "used_for": "5-lead spacing (1.7 mm pitch), body outline"
+  }
+ ],
+ "code": {
+  "title": "Read the converter output",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lm2577_read/lm2577_read.ino"
+ },
+ "wiring": []
+}

@@ -1,0 +1,104 @@
+{
+ "id": "ua7812",
+ "name": "UA7812 12 V regulator (TO-220)",
+ "category": "power",
+ "summary": "A 12 V, 1.5 A positive regulator in a 3-lead TO-220 package, from Texas Instruments' uA78 series.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Output",
+   "12 V"
+  ],
+  [
+   "Current",
+   "1.5 A (datasheet)"
+  ],
+  [
+   "Input",
+   "14.5 V to 30 V recommended; 35 V absolute maximum"
+  ],
+  [
+   "Package",
+   "TO-220 (KC)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "INPUT",
+   "name": "INPUT",
+   "kind": "power",
+   "text": "Input (pin 1). Recommended range 14.5 V to 30 V (datasheet). Absolute maximum 35 V.",
+   "tags": [
+    "pin 1"
+   ],
+   "accepts": [
+    14.5,
+    30.0
+   ]
+  },
+  {
+   "id": "COMMON",
+   "name": "COMMON",
+   "kind": "gnd",
+   "text": "Common ground (pin 2).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "OUTPUT",
+   "name": "OUTPUT",
+   "kind": "power",
+   "text": "Regulated 12 V output (pin 3). 1.5 A (datasheet).",
+   "tags": [
+    "pin 3",
+    "1.5 A"
+   ],
+   "volts": 12.0
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Metal tab",
+   "text": "Metal tab. Bolt to a heatsink. The datasheet's package drawing shows the tab connection."
+  },
+  {
+   "id": "die",
+   "name": "Regulator chip",
+   "text": "Fixed 12 V regulator die: a reference, an error amplifier, a series pass transistor and current, thermal and safe-area protection."
+  }
+ ],
+ "gotchas": [
+  "Input must stay at 14.5 V or more to hold 12 V. A 12 V battery cannot regulate 12 V.",
+  "Dissipation is (VIN - 12 V) x current. 24 V in at 1 A is 12 W, which needs a large heatsink.",
+  "This is the Texas Instruments uA7812; a 7812 from another maker may have different limits."
+ ],
+ "model_notes": "Lead spacing and body outline follow KiCad's TO-220-3 footprint; pin order follows the TI datasheet (front view, tab at the back). Tab height and the mounting hole are approximate.",
+ "sources": [
+  {
+   "label": "TI uA7805 / uA7808 / uA7810 / uA7812 / uA7815 / uA7824 positive regulator datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/ua78.pdf",
+   "used_for": "pin table (INPUT 1, COMMON 2, OUTPUT 3), 1.5 A output, 14.5 to 30 V recommended input, 35 V absolute maximum"
+  },
+  {
+   "label": "KiCad footprint TO-220-3_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+   "used_for": "lead spacing, body outline"
+  }
+ ],
+ "code": {
+  "title": "Read the 12 V rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ua7812_rail/ua7812_rail.ino"
+ },
+ "wiring": []
+}

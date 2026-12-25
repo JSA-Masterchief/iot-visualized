@@ -1,0 +1,226 @@
+{
+ "id": "sg3524",
+ "name": "SG3524 regulating PWM controller",
+ "category": "ic",
+ "summary": "The classic 16-pin PWM power-supply controller: an error amplifier, an oscillator, a 5 V reference and two 100 mA output transistors.",
+ "interfaces": [
+  "PWM"
+ ],
+ "camera": [
+  18,
+  34,
+  36
+ ],
+ "specs": [
+  [
+   "Supply (VCC)",
+   "8 V to 40 V recommended; 40 V absolute maximum"
+  ],
+  [
+   "Outputs",
+   "two uncommitted NPN transistors, 100 mA collector current"
+  ],
+  [
+   "Reference",
+   "5 V, 50 mA"
+  ],
+  [
+   "Oscillator",
+   "about 130 Hz to 722 kHz typical (datasheet)"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "IN_N",
+   "name": "IN-",
+   "kind": "sig_in",
+   "text": "Error amplifier inverting input (pin 1). Feedback from the output divider.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "IN_P",
+   "name": "IN+",
+   "kind": "sig_in",
+   "text": "Error amplifier non-inverting input (pin 2). Its common-mode range is 1.8 to 3.4 V with the internal reference divider (datasheet).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "OSC_OUT",
+   "name": "OSC OUT",
+   "kind": "analog",
+   "text": "Oscillator output (pin 3), the datasheet's oscillator output terminal.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "CL_P",
+   "name": "CURR LIM+",
+   "kind": "sig_in",
+   "text": "Positive input of the current-limit amplifier (pin 4).",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "CL_N",
+   "name": "CURR LIM-",
+   "kind": "sig_in",
+   "text": "Negative input of the current-limit amplifier (pin 5).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "RT",
+   "name": "RT",
+   "kind": "analog",
+   "text": "Timing resistor (pin 6). The datasheet gives 1.8 kOhm to 100 kOhm as practical values.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "CT",
+   "name": "CT",
+   "kind": "analog",
+   "text": "Timing capacitor (pin 7). The datasheet gives 0.001 uF to 0.1 uF as practical values.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (pin 8).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "COMP",
+   "name": "COMP",
+   "kind": "analog",
+   "text": "Compensation pin (pin 9). The error amplifier output; a network here sets the loop.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "SHUTDOWN",
+   "name": "SHUTDOWN",
+   "kind": "ctl",
+   "text": "Device shutdown input (pin 10). Used to turn the outputs off (datasheet shutdown function).",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "EMIT1",
+   "name": "EMIT 1",
+   "kind": "lead",
+   "text": "Emitter of output transistor 1 (pin 11).",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "COL1",
+   "name": "COL 1",
+   "kind": "lead",
+   "text": "Collector of output transistor 1 (pin 12). The datasheet collector output current is 100 mA.",
+   "tags": [
+    "pin 12",
+    "100 mA"
+   ]
+  },
+  {
+   "id": "COL2",
+   "name": "COL 2",
+   "kind": "lead",
+   "text": "Collector of output transistor 2 (pin 13). Same 100 mA limit as output 1.",
+   "tags": [
+    "pin 13",
+    "100 mA"
+   ]
+  },
+  {
+   "id": "EMIT2",
+   "name": "EMIT 2",
+   "kind": "lead",
+   "text": "Emitter of output transistor 2 (pin 14).",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply (pin 15), 8 V to 40 V recommended (datasheet). Absolute maximum 40 V.",
+   "tags": [
+    "pin 15"
+   ],
+   "accepts": [
+    8.0,
+    40.0
+   ]
+  },
+  {
+   "id": "REF_OUT",
+   "name": "REF OUT",
+   "kind": "power",
+   "text": "5 V reference output (pin 16). Reference current limit is 50 mA (datasheet).",
+   "tags": [
+    "pin 16"
+   ],
+   "volts": 5.0
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "PWM controller die: a 5 V reference, an error amplifier, a programmable oscillator, a pulse-steering flip-flop and two uncommitted transistors."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Both outputs are open-collector NPN transistors. They need a pull-up or a load to make a voltage, and they can only sink.",
+  "The datasheet's push-pull output runs at half the oscillator frequency; single-ended runs at the oscillator frequency.",
+  "Supply must stay at 8 V or more to run the chip. A 5 V Uno rail cannot power it."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body size and marking text are derived from that footprint; the lead shape is approximate. Pin numbers and names follow the TI datasheet, top view with pin 1 at the notch.",
+ "sources": [
+  {
+   "label": "TI SG2524 / SG3524 regulating PWM datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sg3524.pdf",
+   "used_for": "pin table (pin numbers, names and functions), absolute maximum VCC, recommended VCC, output and reference limits, oscillator range"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Count the switching frequency",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/sg3524_freq/sg3524_freq.ino"
+ },
+ "wiring": []
+}

@@ -1,0 +1,101 @@
+{
+ "id": "tip127",
+ "name": "TIP127 PNP Darlington transistor",
+ "category": "basic",
+ "summary": "A PNP Darlington in a TO-220 case: 5 A and 100 V, switched from a small base current. The supply-side partner of the TIP122.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Type",
+   "PNP Darlington, TO-220"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "-100 V"
+  ],
+  [
+   "Collector current",
+   "-5 A continuous, -8 A peak"
+  ],
+  [
+   "Base current",
+   "-120 mA"
+  ],
+  [
+   "Power",
+   "65 W at case 25 C"
+  ],
+  [
+   "Package",
+   "TO-220"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 1. Pull it below the emitter to switch on. Two base-emitter diodes need about 1.5 V of base drive before it starts.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 2, and also the metal tab. The load's high side goes here.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 3. To the positive supply.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (collector)",
+   "text": "Electrically the collector. Insulate it if it touches a grounded heatsink."
+  },
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Two PNP transistors in a Darlington pair, with built-in base resistors (R1 about 16 kOhm, R2 about 60 Ohm, per the datasheet schematic)."
+  }
+ ],
+ "gotchas": [
+  "A Darlington drops about 1 to 2 V when on, so it runs hotter than a MOSFET at the same current.",
+  "The two base-emitter junctions need roughly 1.5 V of base drive before the pair turns on, so a 3.3 V or 5 V logic pin works but gives less margin.",
+  "The built-in base resistors make it slow to switch off; use a flyback diode across any motor or solenoid."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+ "sources": [
+  {
+   "label": "STMicroelectronics TIP120-TIP127 datasheet (PDF)",
+   "url": "https://www.st.com/resource/en/datasheet/tip127.pdf",
+   "used_for": "pin order from the schematic (B 1, C 2 with TAB, E 3), PNP VCEO -100 V (TIP127 column), IC -5 A, peak -8 A, 65 W, built-in R1 and R2"
+  }
+ ],
+ "code": {
+  "title": "Switch a load from the supply side",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/highside_tip127/highside_tip127.ino"
+ },
+ "wiring": []
+}

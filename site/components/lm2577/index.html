@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LM2577 boost and flyback switching regulator pinout in 3D · IoT Visualized</title><meta name="description" content="A step-up (boost), flyback or forward switching regulator. It takes 3.5 V to 40 V in and has an internal switch, in a 5-pin TO-220."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../">Parts</a> / Power / LM2577 boost and flyback switching regulator</div>
+<div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
+<div class="hud"><div class="eyebrow"><b>●</b> Power</div><h1>LM2577 boost and flyback switching regulator</h1></div>
+<aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
+<div class="legend" id="legend"></div><div class="tools"><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
+
+<section class="intro"><div><p class="lead">A step-up (boost), flyback or forward switching regulator. It takes 3.5 V to 40 V in and has an internal switch, in a 5-pin TO-220.</p>
+<div class="tg" style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Analog</span></div></div>
+<dl class="facts"><dt>Input</dt><dd>3.5 V to 40 V (datasheet)</dd><dt>Switching</dt><dd>52 kHz internal oscillator</dd><dt>Topologies</dt><dd>step-up (boost), flyback, forward</dd><dt>Switch rating</dt><dd>6 A and 65 V absolute maximum (datasheet)</dd><dt>Package</dt><dd>5-lead TO-220 (T)</dd></dl></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>It is a boost-type regulator: the output is above the input. A boost cannot drop the voltage below the input, so do not use it as a buck.</li><li>The switch node carries the inductor current. Put a fast catch diode (Schottky) between the switch and the output.</li><li>Feedback sets the output voltage: the datasheet&#x27;s fixed versions connect FEEDBACK to the output directly.</li></ul></section>
+
+<section class="sec" id="pins"><div class="eyebrow"><b>●</b> 5 pins</div><h2>Every pin</h2>
+<div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody><tr data-pin="COMP"><td>COMP</td><td><span class="k"><i style="background:#9fc6e0"></i>Analog</span></td><td>Error amplifier compensation (pin 1). A network here sets the loop response.<div class=tg><span class="tag">pin 1</span></div></td></tr><tr data-pin="FB"><td>FEEDBACK</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>Feedback input (pin 2). The fixed versions connect the output here; the adjustable version uses a divider.<div class=tg><span class="tag">pin 2</span></div></td></tr><tr data-pin="GND"><td>GND</td><td><span class="k"><i style="background:#6d695f"></i>Ground</span></td><td>Ground (pin 3). The metal tab is ground too.<div class=tg><span class="tag">pin 3</span><span class="tag">tab</span></div></td></tr><tr data-pin="SWITCH"><td>SWITCH</td><td><span class="k"><i style="background:#9fc6e0"></i>Analog</span></td><td>Switch output (pin 4), the internal power transistor&#x27;s collector. It switches up to the output voltage and needs a diode and an inductor.<div class=tg><span class="tag">pin 4</span></div></td></tr><tr data-pin="VIN"><td>VIN</td><td><span class="k"><i style="background:#c9a45c"></i>Power</span></td><td>Input (pin 5), 3.5 V to 40 V (datasheet). Bypass it with an input capacitor close to the pin.<div class=tg><span class="tag">pin 5</span></div></td></tr></tbody></table></div></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Code</div><h2>Read the converter output</h2>
+<div class="code"><header>lm2577_read.ino<span>arduino:avr:uno</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// Read the boost converter output on A0.</span>
+<span class="c">// Connect the converter output to A0 through two 10 kOhm resistors (keep the output under 10 V).</span>
+<span class="c">// The divider ratio is 2.0. A0 reads 0 to 5 V, so keep the divided voltage under 5 V.</span>
+<span class="kw">const</span> <span class="kw">float</span> DIVIDER_RATIO = <span class="n">2.0</span>;
+<span class="kw">const</span> <span class="kw">float</span> ADC_REF = <span class="n">5.0</span>;
+
+<span class="kw">void</span> setup() {
+  Serial.begin(<span class="n">9600</span>);
+}
+
+<span class="kw">void</span> loop() {
+  <span class="kw">int</span> raw = analogRead(A0);
+  <span class="kw">float</span> volts = raw * ADC_REF / <span class="n">1023.0</span> * DIVIDER_RATIO;
+  Serial.pr<span class="kw">int</span>(<span class="s">&quot;Output = &quot;</span>);
+  Serial.pr<span class="kw">int</span>(volts, <span class="n">2</span>);
+  Serial.pr<span class="kw">int</span>ln(<span class="s">&quot; V&quot;</span>);
+  delay(<span class="n">500</span>);
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
+<ul class="sources"><li><a href="https://www.ti.com/lit/ds/symlink/lm2577.pdf" rel="noopener">TI LM2577 simple switcher step-up regulator datasheet (PDF)</a><span>used for: 5-lead TO-220 pin figure (pin numbers and names), input range, 52 kHz oscillator, 6 A switch rating, topologies</span></li><li><a href="https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-5_Vertical.kicad_mod" rel="noopener">KiCad footprint TO-220-5_Vertical</a><span>used for: 5-lead spacing (1.7 mm pitch), body outline</span></li></ul><p class="note">About the model: Lead spacing and body outline follow KiCad&#x27;s TO-220-5 footprint; pin order follows the TI datasheet (front view, tab at the back). Tab height and the mounting hole are approximate.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span><a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · models built by script in Blender</span></div></footer>
+<script type="application/json" id="data">{"id": "lm2577", "name": "LM2577 boost and flyback switching regulator", "pins": [{"id": "COMP", "name": "COMP", "kind": "analog", "text": "Error amplifier compensation (pin 1). A network here sets the loop response.", "tags": ["pin 1"]}, {"id": "FB", "name": "FEEDBACK", "kind": "sig_in", "text": "Feedback input (pin 2). The fixed versions connect the output here; the adjustable version uses a divider.", "tags": ["pin 2"]}, {"id": "GND", "name": "GND", "kind": "gnd", "text": "Ground (pin 3). The metal tab is ground too.", "tags": ["pin 3", "tab"]}, {"id": "SWITCH", "name": "SWITCH", "kind": "analog", "text": "Switch output (pin 4), the internal power transistor's collector. It switches up to the output voltage and needs a diode and an inductor.", "tags": ["pin 4"]}, {"id": "VIN", "name": "VIN", "kind": "power", "text": "Input (pin 5), 3.5 V to 40 V (datasheet). Bypass it with an input capacitor close to the pin.", "tags": ["pin 5"], "accepts": [3.5, 40.0]}], "parts": [{"id": "tab", "name": "Metal tab", "text": "The metal tab is connected to ground (the GND pin, pin 3 on the datasheet drawing)."}, {"id": "die", "name": "Regulator chip", "text": "Switching regulator die: a 52 kHz oscillator, an error amplifier, a current-mode comparator and a power switch rated for 6 A."}], "camera": [30, 26, 44]}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { mountViewer } from '../../assets/viewer.js';
+const data = JSON.parse(document.getElementById('data').textContent);
+const thumb = new URLSearchParams(location.search).has('thumb');
+if (thumb) document.body.classList.add('thumb');
+if (thumb && new URLSearchParams(location.search).has('clear')) document.body.classList.add('clear');
+const rows = new Map([...document.querySelectorAll('tr[data-pin]')].map(r => [r.dataset.pin, r]));
+const V = mountViewer({ el: document.getElementById('stage'), labelsEl: document.getElementById('labels'), infoEl: document.getElementById('info'),
+  legendEl: document.getElementById('legend'), data, modelUrl: 'model.glb', thumb,
+  onSelect(id) { rows.forEach((r, k) => r.classList.toggle('on', k === id)); } });
+V.ready.then(() => {
+  document.getElementById('loading').remove();
+  const m = location.hash.match(/pin=([\w]+)/); if (m) V.selectPin(m[1]);
+});
+rows.forEach((r, id) => r.onclick = () => { V.selectPin(id); document.querySelector('.stage-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+document.getElementById('reset').onclick = () => location.reload();
+const fx = document.getElementById('fx');
+if (fx) fx.onclick = () => { const on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', String(on)); V.effects.forEach(e => e.on = on); };
+document.querySelector('.copy').onclick = e => { navigator.clipboard.writeText(document.querySelector('.code pre').innerText); e.target.textContent = 'copied'; setTimeout(() => e.target.textContent = 'copy', 1400); };
+</script></body></html>

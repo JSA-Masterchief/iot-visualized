@@ -1,0 +1,330 @@
+{
+ "id": "74ac299",
+ "name": "CD74AC299 8-bit universal shift/storage register with common parallel I/O",
+ "category": "ic",
+ "summary": "Shifts left or right, holds, or loads eight parallel bits, with a 3-state I/O port on the same eight pins. Mode is set by two select inputs; a LOW on MR clears the register at once.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "1.5 V to 5.5 V"
+  ],
+  [
+   "Logic family",
+   "74AC 8-bit universal shift/storage register, 3-state I/O"
+  ],
+  [
+   "Input levels",
+   "CMOS levels, noise immunity balanced at 30% of VCC (datasheet features)"
+  ],
+  [
+   "Mode select",
+   "S1 S0: HL right, LH left, LL hold, HH parallel load"
+  ],
+  [
+   "Clear",
+   "MR, active LOW, asynchronous"
+  ],
+  [
+   "I/O",
+   "8 bits, 3-state (OE1, OE2 active LOW)"
+  ],
+  [
+   "Package",
+   "DIP-20"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "S0",
+   "name": "S0 (mode select 0)",
+   "kind": "sig_in",
+   "text": "Mode select 0. With S1: HIGH/LOW = shift right; LOW/HIGH = shift left; LOW/LOW = hold; HIGH/HIGH = parallel load. HIGH here.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "OE1",
+   "name": "OE1 (active low)",
+   "kind": "sig_in",
+   "text": "Output enable 1 for the I/O pins, active LOW. Tied HIGH here (I/O pins disabled).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "OE2",
+   "name": "OE2 (active low)",
+   "kind": "sig_in",
+   "text": "Output enable 2 for the I/O pins, active LOW. Tied HIGH here (I/O pins disabled).",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "IO6",
+   "name": "I/O6",
+   "kind": "io",
+   "text": "Parallel data input/output, bit 6. Not wired.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "IO4",
+   "name": "I/O4",
+   "kind": "io",
+   "text": "Parallel data input/output, bit 4. Not wired.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "IO2",
+   "name": "I/O2",
+   "kind": "io",
+   "text": "Parallel data input/output, bit 2. Not wired.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "IO0",
+   "name": "I/O0",
+   "kind": "io",
+   "text": "Parallel data input/output, bit 0. Not wired.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q0",
+   "name": "Q0",
+   "kind": "sig_out",
+   "text": "Serial output of stage 0 (first stage). Not wired.",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "MR",
+   "name": "MR (active low)",
+   "kind": "sig_in",
+   "text": "Master reset, active LOW. In the 299 it clears the register at once, without a clock edge. Tied HIGH here (not reset).",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "DS0",
+   "name": "DS0 (serial in, right)",
+   "kind": "sig_in",
+   "text": "Serial data input for shift right. Enters Q0 on each rising CP edge. Driven from the Uno.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "CP",
+   "name": "CP (clock)",
+   "kind": "sig_in",
+   "text": "Clock. Rising edge shifts or loads the register. Driven from the Uno.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "IO1",
+   "name": "I/O1",
+   "kind": "io",
+   "text": "Parallel data input/output, bit 1. Not wired.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "IO3",
+   "name": "I/O3",
+   "kind": "io",
+   "text": "Parallel data input/output, bit 3. Not wired.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "IO5",
+   "name": "I/O5",
+   "kind": "io",
+   "text": "Parallel data input/output, bit 5. Not wired.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "IO7",
+   "name": "I/O7",
+   "kind": "io",
+   "text": "Parallel data input/output, bit 7. Not wired.",
+   "tags": [
+    "pin 16"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q7",
+   "name": "Q7",
+   "kind": "sig_out",
+   "text": "Serial output of stage 7 (last stage). Read by the Uno in this example.",
+   "tags": [
+    "pin 17"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "DS7",
+   "name": "DS7 (serial in, left)",
+   "kind": "sig_in",
+   "text": "Serial data input for shift left. Tied LOW here (not used in shift right).",
+   "tags": [
+    "pin 18"
+   ]
+  },
+  {
+   "id": "S1",
+   "name": "S1 (mode select 1)",
+   "kind": "sig_in",
+   "text": "Mode select 1. Tied LOW here (shift right mode).",
+   "tags": [
+    "pin 19"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply, 1.5 V to 5.5 V. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+   "tags": [
+    "pin 20"
+   ],
+   "accepts": [
+    1.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Eight-stage shift register with parallel I/O pins, two mode-select inputs, serial inputs for each direction, and two active-LOW output enables for the I/O pins."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "AC types run from 1.5 V to 5.5 V (datasheet features). Noise immunity is balanced at 30% of VCC, so the input thresholds move with the supply. Run it from 5 V when it talks to a 5 V Uno.",
+  "S0 and S1 pick the mode: S0 HIGH with S1 LOW shifts right (DS0 enters Q0); S0 LOW with S1 HIGH shifts left (DS7 enters Q7).",
+  "OE1 and OE2 are both active LOW. Either one HIGH puts the eight I/O pins in high impedance.",
+  "MR is asynchronous here: a LOW clears all stages at once, without a clock edge."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-20 footprint. Pin numbers and names follow the TI CD74AC299 datasheet's drawing and pin table.  Body length and width are derived from the pitch; body height, lead shape and the marking text are approximate.",
+ "sources": [
+  {
+   "label": "CD74AC299 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74ac299.pdf",
+   "used_for": "terminal assignment (Figure 3-1), mode select table (Table 6-1, rendered), I/O table (Table 6-1, lower part)"
+  },
+  {
+   "label": "KiCad footprint DIP-20_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-20_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "CD74AC299 / CD74ACT299: 8-bit universal shift register, shift right",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/shift299_ac/shift299_ac.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "CP",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "DS0",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "Q7",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "S0",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "S1",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "OE1",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "OE2",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "MR",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "DS7",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  }
+ ]
+}

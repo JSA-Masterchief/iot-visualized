@@ -1,0 +1,94 @@
+{
+ "id": "lp2950",
+ "name": "LP2950 low-dropout regulator (TO-92)",
+ "category": "power",
+ "summary": "A low-dropout 100 mA regulator in a 3-lead TO-92, for battery-powered designs that need a stable output with little headroom.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  18,
+  30,
+  32
+ ],
+ "specs": [
+  [
+   "Output current",
+   "100 mA (datasheet)"
+  ],
+  [
+   "Input",
+   "2 V to 30 V (datasheet)"
+  ],
+  [
+   "Package",
+   "TO-92 (LP)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OUTPUT",
+   "name": "OUTPUT",
+   "kind": "lead",
+   "text": "Regulated output (pin 1). Up to 100 mA (datasheet). The output needs a capacitor for stability.",
+   "tags": [
+    "pin 1",
+    "100 mA"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (pin 2).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "INPUT",
+   "name": "INPUT",
+   "kind": "power",
+   "text": "Supply input (pin 3). Operating range 2 V to 30 V (datasheet). The datasheet recommends a 1 uF or larger capacitor from here to ground.",
+   "tags": [
+    "pin 3"
+   ],
+   "accepts": [
+    2.0,
+    30.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Chip",
+   "text": "Low-dropout regulator die: a PNP pass device, a reference and an error amplifier."
+  }
+ ],
+ "gotchas": [
+  "The TO-92 version has no error flag or shutdown pin; those are on the LP2951 DIP-8.",
+  "Output voltage is set by the version you buy (the datasheet lists fixed and adjustable options); check the marking.",
+  "It needs an output capacitor for stability, and the datasheet asks for a specific ESR range on the larger capacitors."
+ ],
+ "model_notes": "Lead spacing (1.27 mm) follows KiCad's TO-92 footprint. Pins are listed in the order of the datasheet's pin table, pin 1 first. The body shape is approximate. The TO-92 drawing in the datasheet is a bottom view; the pins are listed as the pin table numbers them.",
+ "sources": [
+  {
+   "label": "TI LP2950 / LP2951 micropower low-dropout regulator datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lp2950.pdf",
+   "used_for": "TO-92 pin table (OUTPUT 1, GND 2, INPUT 3), 100 mA output, 2 V to 30 V input, output capacitor notes"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Read the regulator output",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lp2950_read/lp2950_read.ino"
+ },
+ "wiring": []
+}

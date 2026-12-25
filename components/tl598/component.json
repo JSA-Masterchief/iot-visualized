@@ -1,0 +1,228 @@
+{
+ "id": "tl598",
+ "name": "TL598 PWM control circuit",
+ "category": "ic",
+ "summary": "A complete PWM power-control chip with two totem-pole outputs (200 mA), a 5 V reference trimmed to 1 %, and undervoltage lockout.",
+ "interfaces": [
+  "PWM"
+ ],
+ "camera": [
+  18,
+  34,
+  36
+ ],
+ "specs": [
+  [
+   "Supply (VCC)",
+   "7 V to 40 V recommended; 41 V absolute maximum"
+  ],
+  [
+   "Outputs",
+   "two totem-pole outputs, 200 mA sink or source"
+  ],
+  [
+   "Reference",
+   "5 V, trimmed to 1 %"
+  ],
+  [
+   "Output modes",
+   "push-pull (REF on OUTPUT CTRL) or parallel (GND)"
+  ],
+  [
+   "Package",
+   "DIP-16 (N)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "1IN_P",
+   "name": "1IN+",
+   "kind": "sig_in",
+   "text": "Error amplifier 1 non-inverting input (pin 1). Common-mode range is 0 V to VCC - 2 V (datasheet).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "1IN_N",
+   "name": "1IN-",
+   "kind": "sig_in",
+   "text": "Error amplifier 1 inverting input (pin 2).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "FEEDBACK",
+   "name": "FEEDBACK",
+   "kind": "sig_in",
+   "text": "Feedback input to the PWM comparator (pin 3).",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "DTC",
+   "name": "DTC",
+   "kind": "sig_in",
+   "text": "Dead-time control comparator input (pin 4). It sets the minimum off time, and a fixed offset stops the two outputs from overlapping (datasheet).",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "CT",
+   "name": "CT",
+   "kind": "analog",
+   "text": "Timing capacitor (pin 5).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "RT",
+   "name": "RT",
+   "kind": "analog",
+   "text": "Timing resistor (pin 6). Push-pull frequency is 1 / (2 RT CT); single-ended is 1 / (RT CT) (datasheet).",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "SIGNAL_GND",
+   "name": "SIGNAL GND",
+   "kind": "gnd",
+   "text": "Signal ground (pin 7) for the error amplifiers, oscillator and reference. Keep it separate from POWER GND (pin 10).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "OUT1",
+   "name": "OUT1",
+   "kind": "sig_out",
+   "text": "Output 1 totem pole (pin 8). Sinks or sources up to 200 mA (datasheet title).",
+   "tags": [
+    "pin 8",
+    "200 mA"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "OUT2",
+   "name": "OUT2",
+   "kind": "sig_out",
+   "text": "Output 2 totem pole (pin 9). Sinks or sources up to 200 mA.",
+   "tags": [
+    "pin 9",
+    "200 mA"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "POWER_GND",
+   "name": "POWER GND",
+   "kind": "gnd",
+   "text": "Power ground (pin 10) for the output stages. Return the gate current here.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "VC",
+   "name": "VC",
+   "kind": "lead",
+   "text": "Output-stage supply (pin 11). It powers the totem-pole outputs; see the datasheet absolute maximum table.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply (pin 12). Recommended 7 V to 40 V (datasheet). Absolute maximum 41 V.",
+   "tags": [
+    "pin 12"
+   ],
+   "accepts": [
+    7.0,
+    40.0
+   ]
+  },
+  {
+   "id": "OUTPUT_CTRL",
+   "name": "OUTPUT CTRL",
+   "kind": "ctl",
+   "text": "Output mode select (pin 13). Tie it to GND for single-ended or parallel output; tie it to REF for push-pull (datasheet function table).",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "REF",
+   "name": "REF",
+   "kind": "power",
+   "text": "5 V reference output (pin 14), trimmed to 1 %. Use it for the timing network and the feedback divider.",
+   "tags": [
+    "pin 14"
+   ],
+   "volts": 5.0
+  },
+  {
+   "id": "2IN_N",
+   "name": "2IN-",
+   "kind": "sig_in",
+   "text": "Error amplifier 2 inverting input (pin 15).",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "2IN_P",
+   "name": "2IN+",
+   "kind": "sig_in",
+   "text": "Error amplifier 2 non-inverting input (pin 16).",
+   "tags": [
+    "pin 16"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "PWM control die with two error amplifiers, a dead-time comparator, a pulse-steering flip-flop, a 5 V reference and undervoltage lockout."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Output control: GND selects parallel (single-ended) output, REF selects push-pull. In push-pull, the switching frequency is half the oscillator frequency.",
+  "Two grounds: keep SIGNAL GND and POWER GND separate and join them at one point, or the gate current noise shows up on the feedback.",
+  "The outputs are totem-pole drivers for MOSFET gates. They are not meant to drive loads directly."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body size and marking text are derived from that footprint; the lead shape is approximate. Pin numbers and names follow the TI datasheet, top view with pin 1 at the notch. Pin numbers were read from the D or N package drawing; the extracted text pin block was scrambled.",
+ "sources": [
+  {
+   "label": "TI TL598 PWM control circuits datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/tl598.pdf",
+   "used_for": "pin numbers and names (drawing read by eye, D or N package), VCC range, 200 mA output, output control function, timing formulas"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Count the switching frequency",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/tl598_freq/tl598_freq.ino"
+ },
+ "wiring": []
+}

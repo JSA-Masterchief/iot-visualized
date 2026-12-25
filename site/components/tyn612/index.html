@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TYN612 SCR (12 A thyristor) pinout in 3D · IoT Visualized</title><meta name="description" content="A 600 V, 12 A silicon-controlled rectifier in a TO-220AB case. A short gate pulse turns it on and it stays on until the current falls to zero, as in an AC motor or heater switch."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../">Parts</a> / Basics / TYN612 SCR (12 A thyristor)</div>
+<div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
+<div class="hud"><div class="eyebrow"><b>●</b> Basic</div><h1>TYN612 SCR (12 A thyristor)</h1></div>
+<aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
+<div class="legend" id="legend"></div><div class="tools"><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
+
+<section class="intro"><div><p class="lead">A 600 V, 12 A silicon-controlled rectifier in a TO-220AB case. A short gate pulse turns it on and it stays on until the current falls to zero, as in an AC motor or heater switch.</p>
+<div class="tg" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
+<dl class="facts"><dt>Type</dt><dd>Standard SCR, TO-220AB</dd><dt>Repetitive peak off-state voltage (VDRM)</dt><dd>600 V (TYN612RG)</dd><dt>RMS on-state current (IT(RMS))</dt><dd>12 A</dd><dt>Gate trigger current (IGT)</dt><dd>15 mA (RG) or 5 mA (TRG)</dd><dt>Package</dt><dd>TO-220AB</dd></dl></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>Once triggered it stays on, even with the gate off, until the anode current falls to zero. A DC load cannot turn it off by itself: use an AC supply or a commutation circuit.</li><li>The pin order is K-A-G, not G-A-K or G-K-A: check the drawing before wiring. Swapping the gate and cathode can damage the gate.</li><li>It switches mains-level voltage in real designs. Do not connect mains to any Uno pin, and do not build one without isolation and the datasheet&#x27;s protection.</li></ul></section>
+
+<section class="sec" id="pins"><div class="eyebrow"><b>●</b> 3 pins</div><h2>Every pin</h2>
+<div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody><tr data-pin="K"><td>Cathode</td><td><span class="k"><i style="background:#7d8aa0"></i>Cathode (-)</span></td><td>Pin 1 (left). The return side of the load and the gate&#x27;s reference.<div class=tg><span class="tag">pin 1</span></div></td></tr><tr data-pin="A"><td>Anode</td><td><span class="k"><i style="background:#e2876b"></i>Anode (+)</span></td><td>Pin 2, and also the metal tab. The supply side of the load. The tab is the anode.<div class=tg><span class="tag">pin 2</span><span class="tag">tab</span></div></td></tr><tr data-pin="G"><td>Gate</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>Pin 3 (right). The trigger: a short pulse through a resistor turns the SCR on.<div class=tg><span class="tag">pin 3</span></div></td></tr></tbody></table></div></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Code</div><h2>Trigger the SCR gate</h2>
+<div class="code"><header>scr_tyn612.ino<span>arduino:avr:uno</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// Trigger an SCR gate from pin D7: a short pulse once a second.</span>
+<span class="c">// NOTHING is connected to the anode or cathode in this sketch. Mains voltage must never reach the Uno.</span>
+<span class="c">// Gate: through a series resistor (100 Ohm) from D7 to the gate; cathode to GND (see the part&#x27;s gotchas).</span>
+
+<span class="kw">const</span> <span class="kw">int</span> GATE = <span class="n">7</span>;
+
+<span class="kw">void</span> setup() {
+  pinMode(GATE, <span class="kw">OUTPUT</span>);
+  digitalWrite(GATE, <span class="kw">LOW</span>);
+}
+
+<span class="kw">void</span> loop() {
+  digitalWrite(GATE, <span class="kw">HIGH</span>);
+  delay(<span class="n">10</span>);
+  digitalWrite(GATE, <span class="kw">LOW</span>);
+  delay(<span class="n">990</span>);
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
+<ul class="sources"><li><a href="https://www.st.com/resource/en/datasheet/tyn612.pdf" rel="noopener">STMicroelectronics TN1215 / TYN612 / TYN812 / TYN1012 datasheet (PDF)</a><span>used for: pin order from the TO-220AB drawing (K, A, G), VDRM 600 V for TYN612, IT(RMS) 12 A, IGT 15 mA / 5 mA</span></li></ul><p class="note">About the model: Outline and lead spacing follow KiCad&#x27;s TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span><a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · models built by script in Blender</span></div></footer>
+<script type="application/json" id="data">{"id": "tyn612", "name": "TYN612 SCR (12 A thyristor)", "pins": [{"id": "K", "name": "Cathode", "kind": "cathode", "text": "Pin 1 (left). The return side of the load and the gate's reference.", "tags": ["pin 1"]}, {"id": "A", "name": "Anode", "kind": "anode", "text": "Pin 2, and also the metal tab. The supply side of the load. The tab is the anode.", "tags": ["pin 2", "tab"]}, {"id": "G", "name": "Gate", "kind": "lead", "text": "Pin 3 (right). The trigger: a short pulse through a resistor turns the SCR on.", "tags": ["pin 3"], "warn": true}], "parts": [{"id": "tab", "name": "Tab (anode)", "text": "Electrically the anode. Insulate it if it touches a grounded heatsink."}, {"id": "die", "name": "Die", "text": "A four-layer thyristor die: it latches on once triggered."}], "camera": [30, 26, 44]}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { mountViewer } from '../../assets/viewer.js';
+const data = JSON.parse(document.getElementById('data').textContent);
+const thumb = new URLSearchParams(location.search).has('thumb');
+if (thumb) document.body.classList.add('thumb');
+if (thumb && new URLSearchParams(location.search).has('clear')) document.body.classList.add('clear');
+const rows = new Map([...document.querySelectorAll('tr[data-pin]')].map(r => [r.dataset.pin, r]));
+const V = mountViewer({ el: document.getElementById('stage'), labelsEl: document.getElementById('labels'), infoEl: document.getElementById('info'),
+  legendEl: document.getElementById('legend'), data, modelUrl: 'model.glb', thumb,
+  onSelect(id) { rows.forEach((r, k) => r.classList.toggle('on', k === id)); } });
+V.ready.then(() => {
+  document.getElementById('loading').remove();
+  const m = location.hash.match(/pin=([\w]+)/); if (m) V.selectPin(m[1]);
+});
+rows.forEach((r, id) => r.onclick = () => { V.selectPin(id); document.querySelector('.stage-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+document.getElementById('reset').onclick = () => location.reload();
+const fx = document.getElementById('fx');
+if (fx) fx.onclick = () => { const on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', String(on)); V.effects.forEach(e => e.on = on); };
+document.querySelector('.copy').onclick = e => { navigator.clipboard.writeText(document.querySelector('.code pre').innerText); e.target.textContent = 'copied'; setTimeout(() => e.target.textContent = 'copy', 1400); };
+</script></body></html>

@@ -1,0 +1,91 @@
+{
+ "id": "1n4750a",
+ "name": "1N4750A 27 V zener diode",
+ "category": "basic",
+ "summary": "A 27 V zener in a DO-41 glass case, for a rail above 27 V that needs a fixed reference or clamp. Not readable by the Uno.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Nominal zener voltage (VZ)",
+   "27 V (standard tolerance 5 %)"
+  ],
+  [
+   "Test current (IZT)",
+   "9.5 mA"
+  ],
+  [
+   "Power dissipation",
+   "1.3 W (leads 4 mm from the case, 25 C)"
+  ],
+  [
+   "Maximum current",
+   "about 48 mA (1.3 W / 27 V)"
+  ],
+  [
+   "Package",
+   "DO-41"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "Anode",
+   "kind": "anode",
+   "text": "The end without the band. Connect it to the ground side.",
+   "tags": [
+    "no band"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Cathode",
+   "kind": "cathode",
+   "text": "The end with the band. Connect it to the higher voltage. It conducts in reverse at 27 V.",
+   "tags": [
+    "band"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "band",
+   "name": "Cathode band",
+   "text": "Marks the cathode end."
+  },
+  {
+   "id": "junction",
+   "name": "Zener junction",
+   "text": "A reverse-breakdown junction: it holds the voltage near 27 V over a range of currents."
+  }
+ ],
+ "gotchas": [
+  "A 27 V clamp needs a supply well above 27 V. Do not connect it to any Uno pin.",
+  "Always use a series resistor sized for the lowest supply voltage and the highest current the zener needs.",
+  "The band marks the cathode: reversed, it drops about 0.7 V instead of clamping."
+ ],
+ "model_notes": "Body size and bend spacing follow KiCad's DO-41 footprint. The 27 V value and test current are from the 1N4750A row.",
+ "sources": [
+  {
+   "label": "Vishay 1N4728A-1N4761A zener datasheet (PDF)",
+   "url": "https://www.vishay.com/docs/85816/1n4728a.pdf",
+   "used_for": "nominal VZ and IZT rows, Ptot 1300 mW, +-5 % tolerance, band = cathode"
+  },
+  {
+   "label": "KiCad footprint D_DO-41_SOD81_P10.16mm_Horizontal",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Diode_THT.pretty/D_DO-41_SOD81_P10.16mm_Horizontal.kicad_mod",
+   "used_for": "body size, bend spacing"
+  }
+ ],
+ "code": {
+  "title": "Not wired to the Uno",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/zener_1n4750a/zener_1n4750a.ino"
+ },
+ "wiring": []
+}

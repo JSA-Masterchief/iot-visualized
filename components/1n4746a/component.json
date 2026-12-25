@@ -1,0 +1,91 @@
+{
+ "id": "1n4746a",
+ "name": "1N4746A 18 V zener diode",
+ "category": "basic",
+ "summary": "An 18 V zener in a DO-41 glass case, for a circuit above 18 V that needs a fixed reference. The Uno cannot read it directly.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Nominal zener voltage (VZ)",
+   "18 V (standard tolerance 5 %)"
+  ],
+  [
+   "Test current (IZT)",
+   "14 mA"
+  ],
+  [
+   "Power dissipation",
+   "1.3 W (leads 4 mm from the case, 25 C)"
+  ],
+  [
+   "Maximum current",
+   "about 72 mA (1.3 W / 18 V)"
+  ],
+  [
+   "Package",
+   "DO-41"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "Anode",
+   "kind": "anode",
+   "text": "The end without the band. Connect it to the ground side.",
+   "tags": [
+    "no band"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Cathode",
+   "kind": "cathode",
+   "text": "The end with the band. Connect it to the higher voltage. It conducts in reverse at 18 V.",
+   "tags": [
+    "band"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "band",
+   "name": "Cathode band",
+   "text": "Marks the cathode end."
+  },
+  {
+   "id": "junction",
+   "name": "Zener junction",
+   "text": "A reverse-breakdown junction: it holds the voltage near 18 V over a range of currents."
+  }
+ ],
+ "gotchas": [
+  "Its value is 18 V, not 19 V: the Vishay sheet's 1N4746A row gives a nominal voltage of 18 V.",
+  "A 5 V or 9 V supply cannot hold it in breakdown. Use a supply above 18 V.",
+  "Always use a series resistor sized for the lowest supply voltage and the highest current the zener needs."
+ ],
+ "model_notes": "Body size and bend spacing follow KiCad's DO-41 footprint. The 18 V value and test current are from the 1N4746A row.",
+ "sources": [
+  {
+   "label": "Vishay 1N4728A-1N4761A zener datasheet (PDF)",
+   "url": "https://www.vishay.com/docs/85816/1n4728a.pdf",
+   "used_for": "nominal VZ and IZT rows, Ptot 1300 mW, +-5 % tolerance, band = cathode"
+  },
+  {
+   "label": "KiCad footprint D_DO-41_SOD81_P10.16mm_Horizontal",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Diode_THT.pretty/D_DO-41_SOD81_P10.16mm_Horizontal.kicad_mod",
+   "used_for": "body size, bend spacing"
+  }
+ ],
+ "code": {
+  "title": "Not wired to the Uno",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/zener_1n4746a/zener_1n4746a.ino"
+ },
+ "wiring": []
+}

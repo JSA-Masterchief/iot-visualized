@@ -1,0 +1,101 @@
+{
+ "id": "bd912",
+ "name": "BD912 PNP power transistor",
+ "category": "basic",
+ "summary": "The PNP partner of the BD911: 15 A, 100 V, in a TO-220 case. Used on the supply side of a load.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Type",
+   "PNP, TO-220"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "-100 V (BD912)"
+  ],
+  [
+   "Collector current",
+   "-15 A"
+  ],
+  [
+   "Base current",
+   "-5 A"
+  ],
+  [
+   "Power",
+   "90 W at case 25 C"
+  ],
+  [
+   "Package",
+   "TO-220"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 1. Pull it below the emitter to switch on, through a resistor.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 2, and also the metal tab. The load's high side goes here.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 3. To the positive supply.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (collector)",
+   "text": "Electrically the collector. Insulate it if it touches a grounded heatsink."
+  },
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "A single PNP silicon die, collector on the back."
+  }
+ ],
+ "gotchas": [
+  "It is the PNP half of the BD911 pair. Keep the two apart: the polarity is opposite.",
+  "A PNP is a high-side switch. Its emitter goes to the supply and its base is pulled toward ground to turn it on.",
+  "The 15 A rating needs a heatsink. Insulate the tab if it touches a grounded chassis."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+ "sources": [
+  {
+   "label": "STMicroelectronics BD909/911 and BD910/912 datasheet (PDF)",
+   "url": "https://www.st.com/resource/en/datasheet/bd911.pdf",
+   "used_for": "PNP pin order from the schematic (B 1, C 2, E 3), VCEO -100 V (BD912), IC -15 A, 90 W"
+  }
+ ],
+ "code": {
+  "title": "Switch a load from the supply side",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/highside_bd912/highside_bd912.ino"
+ },
+ "wiring": []
+}

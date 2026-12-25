@@ -1,0 +1,97 @@
+{
+ "id": "lm79l05",
+ "name": "LM79L05 -5 V regulator (TO-92)",
+ "category": "power",
+ "summary": "A negative 5 V, 100 mA regulator in a small TO-92 package, for negative rails in low-current analog circuits.",
+ "interfaces": [],
+ "camera": [
+  18,
+  30,
+  32
+ ],
+ "specs": [
+  [
+   "Output",
+   "-5 V"
+  ],
+  [
+   "Current",
+   "100 mA (datasheet)"
+  ],
+  [
+   "Input",
+   "more negative than the output; -35 V absolute maximum"
+  ],
+  [
+   "Package",
+   "TO-226 (TO-92 body)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (pin 1). The reference for the negative output.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "VIN",
+   "name": "-VIN",
+   "kind": "power",
+   "text": "Negative input (pin 2). Absolute maximum is -35 V (datasheet). The datasheet's test input for the -5 V version is -10 V.",
+   "tags": [
+    "pin 2"
+   ],
+   "accepts": [
+    -35.0,
+    -10.0
+   ]
+  },
+  {
+   "id": "VOUT",
+   "name": "-VOUT",
+   "kind": "power",
+   "text": "Negative regulated output (pin 3), -5 V, 100 mA (datasheet).",
+   "tags": [
+    "pin 3",
+    "100 mA"
+   ],
+   "volts": -5.0
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Chip",
+   "text": "Negative fixed-output regulator die, the mirror of the 78L family, with current and thermal limits."
+  }
+ ],
+ "gotchas": [
+  "The input is the most negative pin. Ground is the reference, so -VIN sits below ground and the output is below ground too.",
+  "A negative regulator needs a negative supply to run. It cannot be fed from a positive rail.",
+  "The datasheet draws the TO-226 package from the bottom: GND, -VIN, -VOUT from left to right, and pin numbers follow that order."
+ ],
+ "model_notes": "Lead spacing (1.27 mm) follows KiCad's TO-92 footprint. Pins are listed in the order of the datasheet's pin table, pin 1 first. The body shape is approximate.",
+ "sources": [
+  {
+   "label": "TI LM79L05 / LM79L12 / LM79L15 negative 100 mA regulator datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm79l.pdf",
+   "used_for": "TO-226 pin figure (bottom view, GND 1, -VIN 2, -VOUT 3), -5 V output, 100 mA, -35 V absolute maximum input"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Read the negative rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lm79l05_rail/lm79l05_rail.ino"
+ },
+ "wiring": []
+}

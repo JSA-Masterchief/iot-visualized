@@ -1,0 +1,147 @@
+{
+ "id": "lm2675",
+ "name": "LM2675 buck switching regulator",
+ "category": "ic",
+ "summary": "A step-down (buck) switching regulator rated for 1 A, with an internal high-side switch and fixed 3.3, 5 and 12 V or adjustable output.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Output current",
+   "1 A (datasheet)"
+  ],
+  [
+   "Input",
+   "6.5 V to 40 V recommended (datasheet)"
+  ],
+  [
+   "Output versions",
+   "3.3 V, 5 V, 12 V fixed; adjustable"
+  ],
+  [
+   "Package",
+   "DIP-8 (N)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CB",
+   "name": "CB",
+   "kind": "analog",
+   "text": "Bootstrap capacitor connection (pin 1). Connect a 470 nF capacitor from CB to VSW (datasheet).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "NC2",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connect (pin 2).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "NC3",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connect (pin 3).",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "FB",
+   "name": "FB",
+   "kind": "sig_in",
+   "text": "Feedback input (pin 4). Divider midpoint for the adjustable version; the output for a fixed version (datasheet).",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "ON_OFF",
+   "name": "ON/OFF",
+   "kind": "ctl",
+   "text": "Enable (pin 5). High or floating turns the regulator on; low turns it off (datasheet).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Power ground (pin 6). Ground of CIN and COUT; the path to CIN must be short.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Supply input (pin 7). 6.5 V to 40 V recommended (datasheet). Bypass it with CIN close to the pin.",
+   "tags": [
+    "pin 7"
+   ],
+   "accepts": [
+    6.5,
+    40.0
+   ]
+  },
+  {
+   "id": "VSW",
+   "name": "VSW",
+   "kind": "analog",
+   "text": "Switch node (pin 8). Connect the inductor and the catch diode cathode here.",
+   "tags": [
+    "pin 8"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Buck regulator die: an internal high-side power switch, a bootstrap driver, an oscillator and a feedback comparator."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "It needs a catch diode, an inductor and the 470 nF bootstrap capacitor from CB to VSW. Missing the bootstrap capacitor stops the high-side driver.",
+  "The datasheet's current limit is for the chip's switch. Size the inductor so the peak current stays below it.",
+  "The VSW node swings below ground during switching. Keep the catch-diode loop small."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. Body size and marking text are derived from that footprint; the lead shape is approximate. Pin numbers and names follow the TI datasheet, top view with pin 1 at the notch. Pin numbers were read from the D or P package drawing, where the text table and the drawing agree.",
+ "sources": [
+  {
+   "label": "TI LM2675 simple switcher datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2675.pdf",
+   "used_for": "pin table (D or P package drawing read by eye), 1 A output, 6.5 to 40 V input, bootstrap and catch-diode notes"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Read the regulator output",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lm2675_read/lm2675_read.ino"
+ },
+ "wiring": []
+}

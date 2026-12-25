@@ -1,0 +1,98 @@
+{
+ "id": "lm78l12",
+ "name": "LM78L12 12 V regulator (TO-92)",
+ "category": "power",
+ "summary": "A 12 V, 100 mA positive regulator in a small TO-92 package, for low-current 12 V loads.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  18,
+  30,
+  32
+ ],
+ "specs": [
+  [
+   "Output",
+   "12 V"
+  ],
+  [
+   "Current",
+   "100 mA"
+  ],
+  [
+   "Input",
+   "above about 14.5 V for regulation; 45 V absolute maximum (new chip)"
+  ],
+  [
+   "Package",
+   "TO-92"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VOUT",
+   "name": "VOUT",
+   "kind": "lead",
+   "text": "Regulated 12 V output (pin 1). 100 mA maximum (datasheet).",
+   "tags": [
+    "pin 1",
+    "100 mA"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (pin 2).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Input (pin 3). Must stay above the output plus the dropout voltage (datasheet). Absolute maximum 45 V (new chip) or 35 V (legacy chip).",
+   "tags": [
+    "pin 3"
+   ],
+   "accepts": [
+    14.5,
+    45.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Chip",
+   "text": "Fixed-output linear regulator die, the 12 V version of the LM78L family, with a bandgap reference and current and thermal limits."
+  }
+ ],
+ "gotchas": [
+  "The input has to be above 12 V plus the dropout voltage. A 12 V battery cannot regulate 12 V.",
+  "Legacy and new chips differ in absolute maximum input (35 V and 45 V); check the marking.",
+  "The power dissipated in the chip is (VIN - 12 V) x current. 24 V in at 100 mA is 1.2 W."
+ ],
+ "model_notes": "Lead spacing (1.27 mm) follows KiCad's TO-92 footprint. Pins are listed in the order of the datasheet's pin table, pin 1 first. The body shape is approximate.",
+ "sources": [
+  {
+   "label": "TI LM78L 100 mA fixed-output linear regulator datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm78l.pdf",
+   "used_for": "TO-92 pin table (VOUT 1, GND 2, VIN 3), 12 V version, 100 mA output, absolute maximum input for the new and legacy chips"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Read the 12 V rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lm78l12_rail/lm78l12_rail.ino"
+ },
+ "wiring": []
+}

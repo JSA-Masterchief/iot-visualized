@@ -1,0 +1,98 @@
+{
+ "id": "lm78l05",
+ "name": "LM78L05 5 V regulator (TO-92)",
+ "category": "power",
+ "summary": "A 5 V, 100 mA positive regulator in a small TO-92 package, for low-current parts that need a quiet 5 V rail.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  18,
+  30,
+  32
+ ],
+ "specs": [
+  [
+   "Output",
+   "5 V"
+  ],
+  [
+   "Current",
+   "100 mA"
+  ],
+  [
+   "Input",
+   "5.1 V to 30 V (new chip), 45 V absolute maximum"
+  ],
+  [
+   "Package",
+   "TO-92"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VOUT",
+   "name": "VOUT",
+   "kind": "lead",
+   "text": "Regulated 5 V output (pin 1). 100 mA maximum (datasheet). The datasheet calls for a small output capacitor.",
+   "tags": [
+    "pin 1",
+    "100 mA"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (pin 2).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Input (pin 3). Operating range 5.1 V to 30 V for the new chip (datasheet). Absolute maximum 45 V (new chip) or 35 V (legacy chip).",
+   "tags": [
+    "pin 3"
+   ],
+   "accepts": [
+    5.1,
+    30.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Chip",
+   "text": "Fixed-output linear regulator die: a bandgap reference, an error amplifier, a pass transistor and current and thermal limits."
+  }
+ ],
+ "gotchas": [
+  "It drops the extra input voltage as heat: 12 V in, 5 V out at 100 mA is 0.7 W.",
+  "Legacy and new chips differ: the legacy chip's absolute maximum input is 35 V. Check the marking before a high-voltage design.",
+  "The datasheet gives a recommended input capacitor; use it close to the input pin."
+ ],
+ "model_notes": "Lead spacing (1.27 mm) follows KiCad's TO-92 footprint. Pins are listed in the order of the datasheet's pin table, pin 1 first. The body shape is approximate.",
+ "sources": [
+  {
+   "label": "TI LM78L 100 mA fixed-output linear regulator datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm78l.pdf",
+   "used_for": "TO-92 pin table (VOUT 1, GND 2, VIN 3), 100 mA output, input range and absolute maximum ratings for the new and legacy chips"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Read the 5 V rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lm78l05_rail/lm78l05_rail.ino"
+ },
+ "wiring": []
+}

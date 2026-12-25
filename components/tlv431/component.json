@@ -1,0 +1,97 @@
+{
+ "id": "tlv431",
+ "name": "TLV431 adjustable shunt reference",
+ "category": "power",
+ "summary": "A programmable shunt reference: it sets a voltage from its 1.24 V reference up to 6 V with two resistors, in a 3-lead TO-92.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  18,
+  30,
+  32
+ ],
+ "specs": [
+  [
+   "Reference",
+   "1.24 V (datasheet)"
+  ],
+  [
+   "Output voltage",
+   "1.24 V to 6 V (datasheet)"
+  ],
+  [
+   "Tolerance",
+   "1 % (TLV431A), 0.5 % (TLV431B), 1.5 % (TLV431)"
+  ],
+  [
+   "Absolute maximum",
+   "cathode 7 V, 20 mA continuous"
+  ],
+  [
+   "Package",
+   "TO-92 (LP)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CATHODE",
+   "name": "CATHODE",
+   "kind": "cathode",
+   "text": "Shunt current and voltage input (pin 1). This is the output voltage terminal; it sinks current to set the voltage.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "ANODE",
+   "name": "ANODE",
+   "kind": "anode",
+   "text": "Common pin (pin 2), normally connected to ground (datasheet).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "REF",
+   "name": "REF",
+   "kind": "analog",
+   "text": "Reference input (pin 3). It is 1.24 V relative to the anode (datasheet). Set the cathode voltage with a divider from the cathode.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Chip",
+   "text": "A bandgap reference and an op-amp-like comparator in one package. The reference input is compared with a 1.24 V internal reference."
+  }
+ ],
+ "gotchas": [
+  "Shunt references need a series resistor from the supply to the cathode. Without it the cathode runs away.",
+  "Pin order in the TO-92 table is CATHODE 1, ANODE 2, REF 3. Check the marking and the table before you wire it, since other reference parts use different orders.",
+  "The reference pin is a comparator input. Keep the divider's current well above the reference current."
+ ],
+ "model_notes": "Lead spacing (1.27 mm) follows KiCad's TO-92 footprint. Pins are listed in the order of the datasheet's pin table, pin 1 first. The body shape is approximate.",
+ "sources": [
+  {
+   "label": "TI TLV431 / TLV431A / TLV431B low-voltage adjustable shunt reference datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv431.pdf",
+   "used_for": "TO-92 pin table (CATHODE 1, ANODE 2, REF 3), 1.24 V reference, 6 V output range, absolute maximum ratings"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Read the cathode voltage",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/tlv431_read/tlv431_read.ino"
+ },
+ "wiring": []
+}

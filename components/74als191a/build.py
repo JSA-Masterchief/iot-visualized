@@ -1,0 +1,5 @@
+"""74ALS191A 4-bit up/down binary counter, DIP-16. Units: mm. Package geometry: KiCad Package_DIP (2.54 mm pitch, rows 7.62 mm apart)."""
+import kit, fam
+kit.start()
+fam.dip(['B', 'QB', 'QA', 'CTEN', 'DU', 'QC', 'QD', 'GND', 'D', 'C', 'LOAD', 'MAXMIN', 'RCO', 'CLK', 'A', 'VCC'], 'SN74ALS191A', 'TI', wide=False)
+kit.export()

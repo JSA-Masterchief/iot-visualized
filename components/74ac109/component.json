@@ -1,0 +1,290 @@
+{
+ "id": "74ac109",
+ "name": "CD74AC109 dual JK flip-flop with set and clear",
+ "category": "ic",
+ "summary": "Two JK flip-flops, each with an asynchronous active-LOW preset and clear. With J high and K-bar low, each clock edge toggles the output.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "1.5 V to 5.5 V"
+  ],
+  [
+   "Logic family",
+   "74AC dual JK flip-flop"
+  ],
+  [
+   "Input levels",
+   "CMOS levels, noise immunity balanced at 30% of VCC (datasheet features)"
+  ],
+  [
+   "Clock",
+   "Falling edge of CLK for data sampling; the datasheet's toggle mode is per CLK edge"
+  ],
+  [
+   "Preset and clear",
+   "active LOW, asynchronous"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CLR1",
+   "name": "1CLR (active low)",
+   "kind": "sig_in",
+   "text": "Asynchronous clear for flip-flop 1, active LOW. Forces 1Q LOW while held LOW.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "J1",
+   "name": "1J",
+   "kind": "sig_in",
+   "text": "J input for flip-flop 1. Sampled on the falling edge of CLK.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "K1",
+   "name": "1K (active low)",
+   "kind": "sig_in",
+   "text": "Active-LOW K input for flip-flop 1. K-bar LOW means K is active.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "CLK1",
+   "name": "1CLK",
+   "kind": "sig_in",
+   "text": "Clock for flip-flop 1.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "PRE1",
+   "name": "1PRE (active low)",
+   "kind": "sig_in",
+   "text": "Asynchronous preset for flip-flop 1, active LOW. Forces 1Q HIGH while held LOW.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "Q1",
+   "name": "1Q",
+   "kind": "sig_out",
+   "text": "True output of flip-flop 1.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QN1",
+   "name": "1Q (inverted)",
+   "kind": "sig_out",
+   "text": "Complementary output of flip-flop 1.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "QN2",
+   "name": "2Q (inverted)",
+   "kind": "sig_out",
+   "text": "Complementary output of flip-flop 2.",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q2",
+   "name": "2Q",
+   "kind": "sig_out",
+   "text": "True output of flip-flop 2.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PRE2",
+   "name": "2PRE (active low)",
+   "kind": "sig_in",
+   "text": "Asynchronous preset for flip-flop 2, active LOW.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "CLK2",
+   "name": "2CLK",
+   "kind": "sig_in",
+   "text": "Clock for flip-flop 2.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "K2",
+   "name": "2K (active low)",
+   "kind": "sig_in",
+   "text": "Active-LOW K input for flip-flop 2.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "J2",
+   "name": "2J",
+   "kind": "sig_in",
+   "text": "J input for flip-flop 2.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "CLR2",
+   "name": "2CLR (active low)",
+   "kind": "sig_in",
+   "text": "Asynchronous clear for flip-flop 2, active LOW.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply, 1.5 V to 5.5 V. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    1.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Two JK edge-triggered flip-flops, each with an active-LOW asynchronous preset and an active-LOW asynchronous clear."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "AC types run from 1.5 V to 5.5 V (datasheet features). Noise immunity is balanced at 30% of VCC, so the input thresholds move with the supply. Run it from 5 V when it talks to a 5 V Uno.",
+  "The K input here is active LOW (K-bar). Tying K-bar LOW makes K active, which is how the toggle example is wired.",
+  "Preset and clear are asynchronous and override the clock: a LOW on either forces the output, whatever J and K are doing.",
+  "The datasheet's detailed description says J high with K-bar grounded gives toggle operation; a D flip-flop needs J and K-bar tied together."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Pin numbers and names follow the TI CD74AC109 datasheet's pin table and drawing. The sketch uses the datasheet's toggle wiring. The 74ACT109 variant is left out because its drawing's 2Q / 2Q-bar labels disagree with the AC pin table. Body length and width are derived from the pitch; body height, lead shape and the marking text are approximate.",
+ "sources": [
+  {
+   "label": "CD74AC109 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74ac109.pdf",
+   "used_for": "pin table and drawing (Figure 3-1), detailed description (block diagram text: toggle with K-bar grounded, J high)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "CD74AC109 / CD74ACT109: dual JK flip-flop, toggle mode on flip-flop 1",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/jk109_ac/jk109_ac.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "CLK1",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "Q1",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "J1",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "K1",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "PRE1",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "CLR1",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "J2",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "K2",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "PRE2",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "CLR2",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  }
+ ]
+}
