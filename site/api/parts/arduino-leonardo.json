@@ -127,6 +127,7 @@
      "10-bit, 0-5 V"
     ],
     "gpio": 14,
+    "chipio": "PF7",
     "caps": [
      "adc"
     ]
@@ -141,6 +142,7 @@
      "10-bit, 0-5 V"
     ],
     "gpio": 15,
+    "chipio": "PF6",
     "caps": [
      "adc"
     ]
@@ -155,6 +157,7 @@
      "10-bit, 0-5 V"
     ],
     "gpio": 16,
+    "chipio": "PF5",
     "caps": [
      "adc"
     ]
@@ -169,6 +172,7 @@
      "10-bit, 0-5 V"
     ],
     "gpio": 17,
+    "chipio": "PF4",
     "caps": [
      "adc"
     ]
@@ -183,6 +187,7 @@
      "10-bit, 0-5 V"
     ],
     "gpio": 18,
+    "chipio": "PF1",
     "caps": [
      "adc"
     ]
@@ -197,6 +202,7 @@
      "10-bit, 0-5 V"
     ],
     "gpio": 19,
+    "chipio": "PF0",
     "caps": [
      "adc"
     ]
@@ -210,6 +216,7 @@
      "RX1 (Serial1)"
     ],
     "gpio": 0,
+    "chipio": "PD2",
     "caps": [
      "interrupt",
      "uart_rx"
@@ -225,6 +232,7 @@
      "TX1 (Serial1)"
     ],
     "gpio": 1,
+    "chipio": "PD3",
     "caps": [
      "interrupt",
      "uart_tx"
@@ -240,6 +248,7 @@
      "SDA"
     ],
     "gpio": 2,
+    "chipio": "PD1",
     "caps": [
      "i2c_sda",
      "interrupt"
@@ -256,6 +265,7 @@
      "PWM"
     ],
     "gpio": 3,
+    "chipio": "PD0",
     "caps": [
      "i2c_scl",
      "interrupt",
@@ -272,6 +282,7 @@
      "A6"
     ],
     "gpio": 4,
+    "chipio": "PD4",
     "caps": [
      "adc"
     ]
@@ -285,6 +296,7 @@
      "PWM (analogWrite)"
     ],
     "gpio": 5,
+    "chipio": "PC6",
     "caps": [
      "pwm"
     ]
@@ -299,6 +311,7 @@
      "A7"
     ],
     "gpio": 6,
+    "chipio": "PD7",
     "caps": [
      "adc",
      "pwm"
@@ -311,6 +324,7 @@
     "text": "Digital pin 7: input or output at 5 V logic. Keep it under 20 mA (40 mA is the absolute limit) and use a resistor with LEDs.",
     "tags": [],
     "gpio": 7,
+    "chipio": "PE6",
     "caps": [
      "interrupt"
     ]
@@ -324,6 +338,7 @@
      "A8"
     ],
     "gpio": 8,
+    "chipio": "PB4",
     "caps": [
      "adc"
     ]
@@ -338,6 +353,7 @@
      "A9"
     ],
     "gpio": 9,
+    "chipio": "PB5",
     "caps": [
      "adc",
      "pwm"
@@ -353,6 +369,7 @@
      "A10"
     ],
     "gpio": 10,
+    "chipio": "PB6",
     "caps": [
      "adc",
      "pwm"
@@ -367,6 +384,7 @@
      "PWM (analogWrite)"
     ],
     "gpio": 11,
+    "chipio": "PB7",
     "caps": [
      "pwm"
     ]
@@ -380,6 +398,7 @@
      "A11"
     ],
     "gpio": 12,
+    "chipio": "PD6",
     "caps": [
      "adc"
     ]
@@ -393,6 +412,7 @@
      "onboard LED"
     ],
     "gpio": 13,
+    "chipio": "PC7",
     "caps": [
      "pwm"
     ],
@@ -423,6 +443,7 @@
      "I2C SDA",
      "= D2"
     ],
+    "chipio": "PD1",
     "caps": [
      "i2c_sda",
      "interrupt"
@@ -438,6 +459,7 @@
      "I2C SCL",
      "= D3"
     ],
+    "chipio": "PD0",
     "caps": [
      "i2c_scl",
      "interrupt",
@@ -532,6 +554,47 @@
    "fqbn": "arduino:avr:leonardo",
    "libraries": [],
    "file": "code/leonardo_blink/leonardo_blink.ino"
+  },
+  "chip": {
+   "id": "atmega32u4",
+   "name": "ATmega32U4",
+   "sources": [
+    {
+     "label": "ATmega16U4/ATmega32U4 Datasheet, Atmel-7766 (Microchip)",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf",
+     "used_for": "absolute maximum ratings and DC characteristics"
+    },
+    {
+     "label": "ArduinoCore-avr 1.8.6: variants/leonardo/pins_arduino.h",
+     "url": "https://github.com/arduino/ArduinoCore-avr/blob/1.8.6/variants/leonardo/pins_arduino.h",
+     "used_for": "which chip GPIO each header pin is"
+    }
+   ],
+   "general": [
+    {
+     "kind": "current",
+     "sev": "warn",
+     "title": "Current per pin and per port group",
+     "text": "Absolute maximum 40 mA per pin. Also keep the total current of each port group under 100 mA (sinking and sourcing): PA0-PA7 with PG2 and PC4-PC7; PC0-PC3 with PG0-PG1 and PD0-PD7; PG3-PG5 with PB0-PB7 and PE0-PE7; PF0-PF7. Only the pins on your package count.",
+     "ref": "Section 29.1 Absolute Maximum Ratings (DC current per I/O pin 40.0 mA); Section 29.2 DC Characteristics, notes on IOL and IOH",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Input limit: VCC + 0.5 V",
+     "text": "A pin must stay below VCC + 0.5 V (the datasheet also gives VBUS a limit of 6.0 V). A 5 V signal on a 3.3 V board is above the limit.",
+     "ref": "Section 29.1 Absolute Maximum Ratings",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 22,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip GPIOs with the ArduinoCore-avr 1.8.6: variants/leonardo/pins_arduino.h table."
   },
   "url": "https://jsa-masterchief.github.io/iot-visualized/components/arduino-leonardo/",
   "model": "https://jsa-masterchief.github.io/iot-visualized/components/arduino-leonardo/model.glb"

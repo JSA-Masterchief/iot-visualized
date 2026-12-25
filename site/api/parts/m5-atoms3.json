@@ -80,6 +80,7 @@
     "kind": "gpio",
     "text": "GPIO 5 on the left column. The docs' picture labels it ADC and touch.",
     "tags": [],
+    "chipio": "5",
     "caps": [
      "adc1",
      "touch",
@@ -93,6 +94,7 @@
     "kind": "gpio",
     "text": "GPIO 6 on the left column. The docs' picture labels it ADC and touch.",
     "tags": [],
+    "chipio": "6",
     "caps": [
      "adc1",
      "touch",
@@ -106,6 +108,7 @@
     "kind": "gpio",
     "text": "GPIO 7 on the left column. The docs' picture labels it ADC and touch.",
     "tags": [],
+    "chipio": "7",
     "caps": [
      "adc1",
      "touch",
@@ -119,6 +122,7 @@
     "kind": "gpio",
     "text": "GPIO 8 on the left column. The docs' picture labels it ADC and touch.",
     "tags": [],
+    "chipio": "8",
     "caps": [
      "adc1",
      "touch",
@@ -132,6 +136,19 @@
     "kind": "gpio",
     "text": "GPIO 39 on the right column. On AtomS3 the docs' picture labels it I2C SCL for the IMU.",
     "tags": [],
+    "chipio": "39",
+    "traps": [
+     {
+      "kind": "jtag",
+      "sev": "info",
+      "title": "JTAG pins",
+      "text": "These four pins are the JTAG interface (MTCK, MTDO, MTDI, MTMS). If you attach a JTAG debugger, anything else wired there will fight it.",
+      "ref": "Section 2.3.5 Peripheral Pin Assignment (GPIO39 to GPIO42: JTAG interface); Table 2-4",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "jtag",
      "pwm",
@@ -145,6 +162,7 @@
     "kind": "gpio",
     "text": "GPIO 38 on the right column. On AtomS3 the docs' picture labels it I2C SDA for the IMU.",
     "tags": [],
+    "chipio": "38",
     "caps": [
      "pwm",
      "i2c_sda"
@@ -187,6 +205,7 @@
     "kind": "gpio",
     "text": "GPIO 2 on the bottom row.",
     "tags": [],
+    "chipio": "2",
     "caps": [
      "adc1",
      "touch",
@@ -200,6 +219,7 @@
     "kind": "gpio",
     "text": "GPIO 1 on the bottom row.",
     "tags": [],
+    "chipio": "1",
     "caps": [
      "adc1",
      "touch",
@@ -251,6 +271,11 @@
     "label": "M5Stack AtomS3 PinMap picture",
     "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/472/C123_PinMap_01.jpg",
     "used_for": "pin capabilities: Board pin labels (pinout drawing or page)"
+   },
+   {
+    "label": "ESP32-S3 Series Datasheet v2.2 (Espressif)",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+    "used_for": "pin capabilities: pwm on this chip: Table 2-9 Peripheral Pin Assignment (LED PWM column lists every GPIO, priority 2 to 4); Section 4 LED PWM Controller, Pin Assignment"
    }
   ],
   "model_notes": "Overall size 24 x 24 x 12.9 mm is exact, from the docs. Pad rows are placed by eye from the docs' top-view PinMap at 2.54 mm pitch. The shell and the screen are simple shapes placed by eye.",
@@ -259,6 +284,62 @@
    "fqbn": "esp32:esp32:m5stack_atoms3",
    "libraries": [],
    "file": "code/atoms3_imu_scan/atoms3_imu_scan.ino"
+  },
+  "chip": {
+   "id": "esp32s3",
+   "name": "ESP32-S3 (S3-WROOM-1, S3-MINI-1 and similar)",
+   "sources": [
+    {
+     "label": "ESP32-S3 Series Datasheet v2.2 (Espressif)",
+     "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "used_for": "strapping pins, pin tables, GPIO restrictions, DC characteristics"
+    },
+    {
+     "label": "ESP-IDF v5.3: ADC oneshot mode driver, 'Hardware Limitations'",
+     "url": "https://github.com/espressif/esp-idf/blob/v5.3/docs/en/api-reference/peripherals/adc_oneshot.rst",
+     "used_for": "ADC2 is also used by Wi-Fi"
+    },
+    {
+     "label": "esptool v4.8.1: Boot Mode Selection",
+     "url": "https://github.com/espressif/esptool/blob/v4.8.1/docs/en/advanced-topics/boot-mode-selection.rst",
+     "used_for": "what each strapping level does at reset"
+    }
+   ],
+   "general": [
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Not 5 V tolerant",
+     "text": "The high-level input limit is VDD + 0.3 V (3.6 V at 3.3 V). A 5 V signal on any GPIO can damage the chip: use a voltage divider or level shifter.",
+     "ref": "Section 5 Table 5-4 DC Characteristics (VIH max)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "current",
+     "sev": "info",
+     "title": "Current per pin",
+     "text": "Datasheet figures with PAD_DRIVER = 3: 40 mA source and 28 mA sink typical per pin. The absolute maximum for all IO outputs together is 1500 mA. Drive anything bigger than an LED through a transistor.",
+     "ref": "Section 5 Table 5-4 (IOH, IOL); Table 5-1 (cumulative IO output current)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "pull",
+     "sev": "info",
+     "title": "Internal pull resistors",
+     "text": "Pull-up and pull-down resistors are about 45 kOhm (typical), weak enough to be overpowered by a 10 kOhm external resistor.",
+     "ref": "Section 5 Table 5-4 (RPU, RPD)",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 8,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip GPIOs by the pin names printed on the board (IOn / GPIOn / GPn = GPIO n)."
   },
   "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-atoms3/",
   "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-atoms3/model.glb"

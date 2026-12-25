@@ -75,6 +75,7 @@
     "kind": "gpio",
     "text": "GPIO 22 on the left column.",
     "tags": [],
+    "chipio": "22",
     "caps": [
      "pwm",
      "spi_sck"
@@ -87,6 +88,7 @@
     "kind": "gpio",
     "text": "GPIO 19 on the left column. The docs' top-view picture labels it MOSI.",
     "tags": [],
+    "chipio": "19",
     "caps": [
      "pwm"
     ],
@@ -98,6 +100,7 @@
     "kind": "gpio",
     "text": "GPIO 23 on the left column. The docs' top-view picture labels it CLK.",
     "tags": [],
+    "chipio": "23",
     "caps": [
      "pwm"
     ],
@@ -109,6 +112,7 @@
     "kind": "gpio",
     "text": "GPIO 33 on the left column. The docs' top-view picture labels it ADC.",
     "tags": [],
+    "chipio": "33",
     "caps": [
      "touch",
      "adc1",
@@ -123,6 +127,7 @@
     "kind": "gpio",
     "text": "GPIO 21 on the right column.",
     "tags": [],
+    "chipio": "21",
     "caps": [
      "pwm"
     ]
@@ -133,6 +138,20 @@
     "kind": "gpio",
     "text": "GPIO 25 on the right column. The docs' top-view picture labels it DAC.",
     "tags": [],
+    "chipio": "25",
+    "traps": [
+     {
+      "kind": "adc_wifi",
+      "sev": "warn",
+      "title": "ADC2: unreliable while Wi-Fi is on",
+      "text": "These pins are on ADC2, which the Wi-Fi driver also uses. ESP-IDF lists this as a hardware limitation, so analogRead on them can fail while Wi-Fi is running. Read sensors on an ADC1 pin (GPIO32 to GPIO39) in Wi-Fi projects.",
+      "ref": "Table 2-1 (ADC2_CH0..9); ESP-IDF adc_oneshot 'Hardware Limitations'",
+      "src": [
+       0,
+       1
+      ]
+     }
+    ],
     "caps": [
      "dac",
      "adc2",
@@ -177,6 +196,20 @@
     "kind": "gpio",
     "text": "GPIO 26 on the Grove socket (yellow wire). The docs' picture labels it DAC.",
     "tags": [],
+    "chipio": "26",
+    "traps": [
+     {
+      "kind": "adc_wifi",
+      "sev": "warn",
+      "title": "ADC2: unreliable while Wi-Fi is on",
+      "text": "These pins are on ADC2, which the Wi-Fi driver also uses. ESP-IDF lists this as a hardware limitation, so analogRead on them can fail while Wi-Fi is running. Read sensors on an ADC1 pin (GPIO32 to GPIO39) in Wi-Fi projects.",
+      "ref": "Table 2-1 (ADC2_CH0..9); ESP-IDF adc_oneshot 'Hardware Limitations'",
+      "src": [
+       0,
+       1
+      ]
+     }
+    ],
     "caps": [
      "dac",
      "adc2",
@@ -192,6 +225,7 @@
     "kind": "gpio",
     "text": "GPIO 32 on the Grove socket (white wire). The docs' picture labels it ADC.",
     "tags": [],
+    "chipio": "32",
     "caps": [
      "touch",
      "adc1",
@@ -258,6 +292,62 @@
    "fqbn": "esp32:esp32:m5stack_atom",
    "libraries": [],
    "file": "code/atom_matrix_imu_scan/atom_matrix_imu_scan.ino"
+  },
+  "chip": {
+   "id": "esp32",
+   "name": "ESP32 (ESP32-D0WD, ESP32-WROOM-32 and similar)",
+   "sources": [
+    {
+     "label": "ESP32 Series Datasheet v5.3 (Espressif)",
+     "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "used_for": "strapping pins, pin overview, input-only and flash pins, DC characteristics"
+    },
+    {
+     "label": "ESP-IDF v5.3: ADC oneshot mode driver, 'Hardware Limitations'",
+     "url": "https://github.com/espressif/esp-idf/blob/v5.3/docs/en/api-reference/peripherals/adc_oneshot.rst",
+     "used_for": "ADC2 is also used by Wi-Fi"
+    },
+    {
+     "label": "esptool v4.8.1: Boot Mode Selection",
+     "url": "https://github.com/espressif/esptool/blob/v4.8.1/docs/en/advanced-topics/boot-mode-selection.rst",
+     "used_for": "what each strapping level does at reset"
+    }
+   ],
+   "general": [
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Not 5 V tolerant",
+     "text": "The high-level input limit is VDD + 0.3 V (3.6 V at 3.3 V). A 5 V signal on any GPIO can damage the chip: use a voltage divider or level shifter.",
+     "ref": "Section 5.3 Table 5-3 DC Characteristics (VIH max)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "current",
+     "sev": "info",
+     "title": "Current per pin",
+     "text": "Datasheet figures at the maximum drive-strength setting: 40 mA source and 28 mA sink typical per pin (20 mA source on the VDD_SDIO domain). The absolute maximum for all IO outputs together is 1200 mA. Drive anything bigger than an LED through a transistor.",
+     "ref": "Section 5.3 Table 5-3 (IOH, IOL); Section 5.1 Table 5-1 (cumulative IO output current)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "pull",
+     "sev": "info",
+     "title": "Internal pull resistors",
+     "text": "Pull-up and pull-down resistors are about 45 kOhm (typical), weak enough to be overpowered by a 10 kOhm external resistor.",
+     "ref": "Section 5.3 Table 5-3 (RPU, RPD)",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 8,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip GPIOs by the pin names printed on the board (IOn / GPIOn / GPn = GPIO n)."
   },
   "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-atom-matrix/",
   "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-atom-matrix/model.glb"

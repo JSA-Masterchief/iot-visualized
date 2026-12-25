@@ -11,6 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import check  # noqa: E402
+import chip_ui  # noqa: E402  (pin-trap badges and table for board pages)
+import guides  # noqa: E402  (pin guides, wiring guides, comparisons, contributors)
 
 SITE = ROOT / "site"
 REPO = "https://github.com/JSA-Masterchief/iot-visualized"
@@ -84,6 +86,7 @@ def bar(depth):
             f'placeholder="Search {N_PARTS:,} parts" aria-label="Search parts" autocomplete="off"></form>'
             f'<nav aria-label="Main"><a href="{up}parts/">Parts</a><a href="{up}projects/">Projects</a>'
             f'<details class="menu"><summary>Tools</summary><div class="menu-pop">'
+            f'<a href="{up}build/"><b>Circuit Builder</b><span>Wire any parts together in 3D, with live checks</span></a>'
             f'<a href="{up}compat/"><b>Will it work?</b><span>Check one part against your board</span></a>'
             f'<a href="{up}plan/"><b>Plan a build</b><span>Pick parts, get pins and a starter sketch</span></a></div></details>'
             f'<a href="{up}#how">How it works</a><a class="gh" href="{REPO}">GitHub</a></nav></div></header>')
@@ -97,7 +100,9 @@ def foot(depth):
             f'<p>Interactive 3D pinouts. Every pin from a datasheet, every wire checked, every sketch compiled.</p></div>'
             f'<div><h4>Explore</h4><ul><li><a href="{up}parts/">All parts</a></li>{cats}</ul></div>'
             f'<div><h4>Build</h4><ul><li><a href="{up}projects/">Projects</a></li><li><a href="{up}compat/">Will it work?</a></li>'
-            f'<li><a href="{up}plan/">Plan a build</a></li></ul></div>'
+            f'<li><a href="{up}build/">Circuit Builder</a></li><li><a href="{up}plan/">Plan a build</a></li></ul></div>'
+            f'<div><h4>Guides</h4><ul><li><a href="{up}pins/">Which pins can I use?</a></li><li><a href="{up}wire/">Part + board wiring</a></li>'
+            f'<li><a href="{up}compare/">Compare boards</a></li><li><a href="{up}contributors/">Contributors</a></li></ul></div>'
             f'<div><h4>About</h4><ul><li><a href="{up}#how">How it stays right</a></li><li><a href="{REPO}#using-this-project">How to credit</a></li>'
             f'<li><a href="{REPO}/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="{REPO}/issues/new/choose">Report a mistake</a></li></ul></div>'
             f'</div><div class="wrap flegal"><span>© JSA-Masterchief · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, '
@@ -459,9 +464,12 @@ def wiring_svg(build):
     return "".join(s)
 
 
-def wiring_section(build, base, title="Wiring diagram"):
+def wiring_section(build, base, title="Wiring diagram", pid=None):
     """The diagram plus a 3D view that loads only when asked (two or more models are a lot to fetch up front)."""
     data = json.dumps(build, ensure_ascii=False).replace("</", "<\\/")
+    # project pages get a Simulate panel under the 3D view (assets/sim-ui.js checks at run time whether firmware was built)
+    sim_js = (f"import('{base}assets/sim-ui.js').then(m => m.attachSim({{ api, build, base: '{base}', pid: {json.dumps(pid)}, "
+              f"el: sec.querySelector('.wview[data-v=\"3d\"]') }}));" if pid else "")
     return f"""<section class="sec wiring-views"><div class="eyebrow"><b>●</b> Wiring</div><h2>{E(title)}</h2>
 <div class="vtabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="2d">Diagram</button><button type="button" role="tab" aria-selected="false" data-v="3d">3D wiring</button></div>
 <div class="wview" data-v="2d">{wiring_svg(build)}</div>
@@ -474,7 +482,10 @@ let api = null;
 sec.querySelectorAll('.vtabs button').forEach(b => b.onclick = async () => {{
   sec.querySelectorAll('.vtabs button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
   sec.querySelectorAll('.wview').forEach(v => v.hidden = v.dataset.v !== b.dataset.v);
-  if (b.dataset.v === '3d' && !api) api = mountWiring({{ el: sec.querySelector('.w3d'), build, base: '{base}' }});
+  if (b.dataset.v === '3d' && !api) {{
+    api = mountWiring({{ el: sec.querySelector('.w3d'), build, base: '{base}' }});
+    {sim_js}
+  }}
 }});
 if (new URLSearchParams(location.search).get('view') === '3d') {{ sec.querySelector('.vtabs [data-v="3d"]').click(); sec.scrollIntoView({{ block: 'start' }}); }}
 document.querySelectorAll('[data-wi]').forEach(li => {{
@@ -482,6 +493,46 @@ document.querySelectorAll('[data-wi]').forEach(li => {{
   li.onmouseleave = () => {{ api && api.highlight(-1); sec.querySelectorAll('.wr.hot').forEach(x => x.classList.remove('hot')); }};
 }});
 </script>"""
+
+
+_HIST = None
+
+
+def history(cid):
+    """[(date, subject)] of the commits that touched components/<cid>/, newest first (one git call for all parts)."""
+    global _HIST
+    if _HIST is None:
+        import subprocess
+        _HIST = {}
+        try:
+            out = subprocess.run(["git", "log", "--format=@%cs%x09%s", "--name-only", "--", "components"],
+                                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+        except OSError:
+            out = ""
+        cur = None
+        for line in out.splitlines():
+            if line.startswith("@"):
+                d, _, subj = line[1:].partition(chr(9))
+                cur = (d, subj)
+            elif line.startswith("components/") and cur:
+                k = line.split("/")[1]
+                if not _HIST.get(k) or _HIST[k][-1] != cur:
+                    _HIST.setdefault(k, []).append(cur)
+    return _HIST.get(cid, [])
+
+
+def trust_block(cid, name):
+    """Last-updated date, recent changes and a pre-filled 'report a mistake' link for a part page."""
+    from urllib.parse import quote
+    h = history(cid)
+    report = (f"{REPO}/issues/new?template=wrong_fact.yml&labels=wrong+fact"
+              f"&title={quote('[fact] ' + cid + ': ')}&part={quote(SITE_URL + 'components/' + cid + '/')}")
+    hist = "".join(f"<li><time>{E(d)}</time> {E(s)}</li>" for d, s in h[:5])
+    when = f"Last updated <time>{E(h[0][0])}</time>. " if h else ""
+    more = f' <a href="{REPO}/commits/main/components/{cid}" rel="noopener">Full history</a>' if h else ""
+    return (f'<div class="trust"><p>{when}Spotted something wrong on the {E(name)} page? '
+            f'<a class="report" href="{E(report)}" rel="noopener">Report a mistake</a> with a source, and it gets fixed.{more}</p>'
+            + (f'<details><summary>Recent changes</summary><ul class="hist">{hist}</ul></details>' if hist else "") + "</div>")
 
 
 def component_page(c, comps_by_id, boards):
@@ -498,6 +549,7 @@ def component_page(c, comps_by_id, boards):
     for p in c["pins"]:
         tg = "".join(f'<span class="tag">{E(t)}</span>' for t in p.get("tags", []))
         tg += "".join(f'<span class="tag cap">{E(cap_label(t))}</span>' for t in p.get("caps", []))
+        tg += chip_ui.badges(p)
         cn = p.get("capnote") or ""
         cw = set(re.findall(r"[a-z0-9]+", cn.lower())); tw = set(re.findall(r"[a-z0-9]+", p["text"].lower()))
         capnote = f'<p class="capnote">{E(cn)}</p>' if cn and len(cw - tw) > max(2, len(cw) // 3) else ""
@@ -556,13 +608,16 @@ def component_page(c, comps_by_id, boards):
         wokwi_link = (f'<a href="wokwi-diagram.json" download="diagram.json" title="Start a new Wokwi project for the same board, '
                       f'replace its diagram.json with this file and paste the sketch">simulate in Wokwi (diagram.json)</a>')
     uses = PROJ_USES.get(cid, [])
-    used = ("" if not uses else
+    glinks = guides.page_links(c)
+    used = glinks + ("" if not uses else
             f'<section class="sec" id="projects"><div class="eyebrow"><b>●</b> Projects</div><h2>Projects that use the {E(c["name"])}</h2>'
             f'<ul class="uses">{"".join(f"<li><a href=../../projects/{p}/>{E(t)}</a></li>" for p, t in uses)}</ul></section>')
     links = [("overview", "Overview"), ("mistakes", "Mistakes"), ("pins", "Pins")]
+    if c.get("_chip"): links.append(("careful", "Pin traps"))
     if wiring: links.append(("wiring", "Wiring"))
     if diagram: links.append(("simulate", "Simulate"))
     links.append(("code", "Code"))
+    if glinks: links.append(("guides", "Guides"))
     if uses: links.append(("projects", f"Projects ({len(uses)})"))
     links.append(("sources", "Sources"))
     subnav = '<nav class="subnav" aria-label="On this page">' + "".join(f'<a href="#{a}">{t}</a>' for a, t in links) + "</nav>"
@@ -574,7 +629,7 @@ def component_page(c, comps_by_id, boards):
 <div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
 <div class="hud"><div class="eyebrow"><b>●</b> {E(ONE[c['category']])}</div><h1>{E(c['name'])}</h1></div>
 <aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
-<div class="legend" id="legend"></div><div class="tools">{effect_btn}<button class="tbtn" id="reset" type="button">Reset view</button></div></div>
+<div class="legend" id="legend"></div><div class="tools">{effect_btn}<a class="tbtn" href="../../build/?add={cid}" title="Add this part to a new circuit in the Circuit Builder">Open in Builder</a><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
 
 {subnav}
 <section class="intro" id="overview"><div><p class="lead">{E(c['summary'])}</p>
@@ -586,6 +641,7 @@ def component_page(c, comps_by_id, boards):
 
 <section class="sec" id="pins"><div class="eyebrow"><b>●</b> {len(c['pins'])} pins</div><h2>Every pin</h2>
 <div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></section>
+{chip_ui.section(c)}
 {wiring}
 <section class="sec" id="code"><div class="eyebrow"><b>●</b> Code</div><h2>{E(c['code']['title'])}</h2>
 <div class="code"><header>{E(Path(c['code']['file']).name)}{libline}<button class="copy" type="button">copy</button></header><pre><code>{highlight(code_src)}</code></pre></div>
@@ -593,7 +649,8 @@ def component_page(c, comps_by_id, boards):
 
 {used}
 <section class="sec" id="sources"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
-<ul class="sources">{sources}</ul><p class="note">About the model: {E(c['model_notes'])}</p></section>
+<ul class="sources">{sources}</ul><p class="note">About the model: {E(c['model_notes'])}</p>
+{guides.credit_html(c)}{trust_block(c['id'], c['name'])}</section>
 </main>{FOOT}
 <script type="application/json" id="data">{data}</script>
 {IMPORTMAP}
@@ -635,6 +692,7 @@ def write_api(comps):
     index = []
     for c in comps:
         part = {k: c[k] for k in PUBLIC if k in c}
+        if c.get("_chip"): part["chip"] = c["_chip"]          # chip facts: name, sources, chip-wide limits (pin traps are on the pins)
         part["url"] = SITE_URL + f"components/{c['id']}/"
         part["model"] = SITE_URL + f"components/{c['id']}/model.glb"
         (d / f"{c['id']}.json").write_text(json.dumps(dict(meta, part=part), ensure_ascii=False, indent=1), encoding="utf-8")
@@ -642,8 +700,10 @@ def write_api(comps):
                       "pins": len(c["pins"]), "interfaces": c.get("interfaces", []), "url": part["url"],
                       "data": SITE_URL + f"api/parts/{c['id']}.json"})
     (SITE / "api" / "parts.json").write_text(json.dumps(dict(meta, count=len(index), parts=index), ensure_ascii=False), encoding="utf-8")
-    boards = {c["id"]: {k: c[k] for k in ("id", "name", "max_input_v", "logic_v", "pins") if k in c}
+    boards = {c["id"]: {k: c[k] for k in ("id", "name", "max_input_v", "logic_v", "interfaces", "pins") if k in c}
               for c in comps if c["category"] == "board"}
+    for b in boards.values():                      # the planner only needs what each trap is (rules.js pinAdvice), not its prose
+        b["pins"] = [dict(p, traps=[{k: t[k] for k in ("kind", "sev", "title")} for t in p["traps"]]) if p.get("traps") else p for p in b["pins"]]
     (SITE / "api" / "boards.json").write_text(json.dumps(dict(meta, boards=boards), ensure_ascii=False), encoding="utf-8")
 
 
@@ -693,7 +753,7 @@ def project_pages(projects, by_id):
             ref, _, pin = w["from"].partition(":")
             wl.append((ref, pin, w["to"] if ":" in w["to"] else "@" + w["to"], w.get("via"), w.get("tie")))
         bld = build_of(board, list(refs.items()), wl)
-        wsec, wjs = wiring_section(bld, "../../", "Wiring diagram") if bld["wires"] else ("", "")
+        wsec, wjs = wiring_section(bld, "../../", "Wiring diagram", pid=pid) if bld["wires"] else ("", "")
         nm = {m["key"]: m["name"] for m in bld["models"]}
         rows = [f'<tr data-wi="{i}"><td><span class="k"><i style="background:{bld["wires"][i]["color"]}"></i>{E(nm[ref])}</span></td><td>{E(pn)}</td><td>{dest}{extra}</td></tr>'
                 for i, (ref, pn, dest, extra) in enumerate(rows)]
@@ -704,8 +764,9 @@ def project_pages(projects, by_id):
         page = head(f"{pj['title']} · IoT Visualized projects", pj["summary"], 2, path=f"projects/{pid}/")
         page += f"""<body>{bar(2)}<main class="wrap tool">
 <div class="crumbs"><a href="../">Projects</a> / {E(pj['title'])}</div>
-<div class="eyebrow"><b>●</b> {E(pj['level'])} project</div><h1>{E(pj['title'])}</h1><p class="lead">{E(pj['summary'])}</p>
+<div class="eyebrow"><b>●</b> {E(pj['level'])} project</div><h1>{E(pj['title'])}</h1><p class="lead">{E(pj['summary'])}</p>{guides.credit_html(pj)}
 <div class="pchips">{parts_html}</div>
+<p class="bd-open"><a class="btn primary" href="../../build/?project={pid}">Open in Builder</a><span>Edit this circuit in 3D, add parts, and re-check every wire.</span></p>
 {wsec}
 <section class="sec"><h2>Every wire</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to ({E(board['name'])} pin or another part)</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="note">Every wire is run through the same checker that guards the part pages. <a href="{plan}">Open this build in the planner</a> to change pins.</p></section>
@@ -764,9 +825,79 @@ def plan_page():
     (d / "index.html").write_text(page, encoding="utf-8")
 
 
+def write_builder_data(projects):
+    """api/projects.json (every project's parts and wires) and api/wokwi.json (the Wokwi mapping): what the Circuit Builder
+    loads in the browser for "Open in Builder" and "Export to Wokwi"."""
+    d = SITE / "api"
+    d.mkdir(exist_ok=True)
+    pj = {pid: {"title": p["title"], "board": p["board"], "parts": [{"ref": x["ref"], "id": x["id"]} for x in p["parts"]],
+                "wiring": [{k: w[k] for k in ("from", "to", "via", "tie") if w.get(k)} for w in p["wiring"]]}
+          for pid, p in projects.items()}
+    (d / "projects.json").write_text(json.dumps(pj, ensure_ascii=False), encoding="utf-8")
+    wk = {"parts": {k: {"type": v["type"], "pins": v["pins"], **({"attrs": v["attrs"]} if v.get("attrs") else {})} for k, v in WOKWI.items()},
+          "new": WOKWI_NEW, "source": "tools/wokwi_map.json"}
+    (d / "wokwi.json").write_text(json.dumps(wk, ensure_ascii=False), encoding="utf-8")
+
+
+def builder_page():
+    page = head("Circuit Builder: wire any parts together in 3D · IoT Visualized",
+                f"Build any circuit from {N_PARTS:,} parts in 3D: drag parts, click pin to pin, and every wire is checked live. "
+                "Netlist, bill of materials, share by link, export to Wokwi.", 1, path="build/")
+    page += f"""<body class="bd-page">{bar(1)}<main class="bd" id="bd">
+<div class="bd-bar" role="toolbar" aria-label="Builder tools">
+<input id="bd-name" class="bd-name" value="Untitled circuit" aria-label="Circuit name" maxlength="80" autocomplete="off">
+<div class="seg" role="group" aria-label="Tool"><button type="button" id="t-move" aria-pressed="true" title="Drag parts across the floor (V)">Move</button><button type="button" id="t-wire" aria-pressed="false" title="Click a pin, then another pin (W)">Wire</button></div>
+<div class="seg" role="group" aria-label="View"><button type="button" id="v-3d" aria-pressed="true">3D</button><button type="button" id="v-2d" aria-pressed="false">Diagram</button><button type="button" id="v-sch" aria-pressed="false">Schematic</button></div>
+<div class="grp"><button type="button" id="b-rot" disabled title="Rotate the selected part (R)">Rotate</button><button type="button" id="b-del" disabled title="Delete the selection (Delete)">Delete</button><button type="button" id="b-undo" disabled title="Undo (Ctrl+Z)">Undo</button>
+<button type="button" id="b-fit" title="Frame everything (F)">Fit</button><button type="button" id="b-top" title="Look straight down">Top</button></div>
+<select id="b-proj" aria-label="Load a project"><option value="">Load a project…</option></select>
+<details class="menu bd-file"><summary>File</summary><div class="menu-pop">
+<button type="button" data-do="new"><b>New circuit</b><span>Clear the stage</span></button>
+<button type="button" data-do="save"><b>Save as JSON</b><span>Download this circuit to keep or send</span></button>
+<button type="button" data-do="open"><b>Open JSON…</b><span>Load a saved circuit</span></button>
+<button type="button" data-do="share"><b>Copy share link</b><span>The whole circuit is in the link</span></button></div></details></div>
+<div class="bd-grid" id="bd-grid" data-tab="checks">
+<aside class="bd-side bd-pane" data-pane="parts" id="bd-side" aria-label="Parts">
+<div class="srch"><input id="q" type="search" placeholder="Search {N_PARTS:,} parts: BME280, servo, ESP32…" aria-label="Search parts" autocomplete="off"></div>
+<div class="chips" id="cats" role="group" aria-label="Category"></div>
+<div class="cnt"><span id="res-n"></span></div>
+<ul class="results" id="results"></ul><div class="more" id="more" hidden><button type="button">Show more</button></div>
+<h3 class="ph">On the stage <em id="placed-n">0</em></h3><ul class="placed" id="placed"></ul></aside>
+<section class="bd-stage" id="bd-stage" data-tool="move" aria-label="Circuit">
+<div id="bd-3d" class="bd-3d"></div><div id="bd-2d" class="bd-2d" hidden></div><div id="bd-sch" class="bd-2d bd-sch" hidden></div>
+<div id="bd-hint" class="bd-hint" hidden role="status"></div>
+<div id="bd-empty" class="bd-empty"><div><h2>Start with a board</h2><p>Search for a board in the parts list, add parts, then switch to <b>Wire</b> and click a pin and then another pin. Every wire is checked against the datasheet data as you draw it.</p>
+<p class="ex">Or open a ready-made circuit: <button type="button" data-ex="rgb-colour-mixer">RGB colour mixer</button><button type="button" data-ex="ultrasonic-distance-lcd">Ultrasonic + LCD</button><button type="button" data-ex="knight-rider-595">Knight Rider (74HC595)</button></p></div></div>
+<div id="bd-tip" class="bd-tip" hidden></div><div id="bd-card" class="bd-card" hidden></div>
+<div id="bd-toast" class="bd-toast" role="status" aria-live="polite"></div></section>
+<aside class="bd-panel" aria-label="Circuit details">
+<div class="bd-tabs" role="tablist" aria-label="Panels"><button type="button" role="tab" id="tab-parts" data-tab="parts" aria-selected="false" class="only-narrow">Parts</button>
+<button type="button" role="tab" id="tab-checks" data-tab="checks" aria-selected="true">Checks <span class="n"></span></button><button type="button" role="tab" data-tab="wires" aria-selected="false">Wires</button>
+<button type="button" role="tab" data-tab="nets" aria-selected="false">Netlist</button><button type="button" role="tab" data-tab="bom" aria-selected="false">BOM</button>
+<button type="button" role="tab" data-tab="sketch" aria-selected="false">Sketch</button><button type="button" role="tab" data-tab="export" aria-selected="false">Export</button></div>
+<div class="bd-pane" data-pane="checks"><div id="checks" aria-live="polite"></div></div>
+<div class="bd-pane" data-pane="wires" hidden><form id="wform" onsubmit="return false"><div id="wform-parts" class="wf"></div></form><ul class="wlist" id="wlist"></ul></div>
+<div class="bd-pane" data-pane="nets" hidden><div id="nets"></div><div class="row"><button type="button" data-do="netlist" class="btn">Download netlist (.txt)</button><button type="button" data-do="kicad" class="btn">KiCad netlist (.net)</button></div></div>
+<div class="bd-pane" data-pane="bom" hidden><div id="bom"></div><div class="row"><button type="button" data-do="bom" class="btn">Download BOM (.csv)</button></div></div>
+<div class="bd-pane" data-pane="sketch" hidden><div class="code"><header>starter sketch<button class="copy" id="copy-sketch" type="button">copy sketch</button></header><pre><code id="sketch"></code></pre></div>
+<p class="note">Pin numbers come from the wires between the board and each part. Check each pin on the board's page before you wire it.</p></div>
+<div class="bd-pane" data-pane="export" hidden><div id="share-row" hidden><label for="share-url">Share link</label><input id="share-url" readonly></div><div class="exp"><button type="button" data-do="save" class="btn">Save JSON</button><button type="button" data-do="open" class="btn">Open JSON</button><button type="button" data-do="share" class="btn">Copy share link</button><button type="button" data-do="png" class="btn">Download image (PNG)</button></div>
+<h3 class="ph">Schematic and other tools</h3><p class="note">The schematic is drawn from the nets (Schematic view). KiCad reads the netlist with File &gt; Import &gt; Netlist in its PCB editor; footprints are not assigned, because the site has no footprint for most parts. Fritzing cannot import netlists and needs its own part file for every part, which this site does not have, so there is no Fritzing file: the wiring list (CSV) gives you every connection to recreate in its breadboard view.</p><div class="exp"><button type="button" data-do="svg" class="btn">Schematic (SVG)</button><button type="button" data-do="kicad" class="btn">KiCad netlist (.net)</button><button type="button" data-do="wiringcsv" class="btn">Wiring list (CSV)</button></div>
+<h3 class="ph">Wokwi</h3><p class="note">Exports the parts that have a Wokwi equivalent, with their wires and resistors. Anything without one is listed, not guessed.</p><div class="exp"><button type="button" data-do="wokwi" class="btn primary">Export to Wokwi</button></div><div id="wokwi-out"></div></div>
+</aside></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<datalist id="bd-ohms"><option value="100 Ohm"><option value="220 Ohm"><option value="330 Ohm"><option value="1 kOhm"><option value="4.7 kOhm"><option value="10 kOhm"></datalist>
+</main>{FOOT}
+{IMPORTMAP}<script type="module" src="../assets/builder.js"></script></body></html>"""
+    d = SITE / "build"
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(page, encoding="utf-8")
+
+
 def write_sitemap(comps):
-    urls = [SITE_URL, SITE_URL + "parts/", SITE_URL + "compat/", SITE_URL + "plan/", SITE_URL + "projects/"]
+    urls = [SITE_URL, SITE_URL + "parts/", SITE_URL + "compat/", SITE_URL + "plan/", SITE_URL + "build/", SITE_URL + "projects/"]
     urls += [SITE_URL + f"projects/{p}/" for p in check.load_projects()] + [SITE_URL + f"components/{c['id']}/" for c in comps]
+    urls += guides.sitemap_urls()
     today = __import__("datetime").date.today().isoformat()
     body = "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>'
@@ -887,6 +1018,7 @@ def main():
     for pid, pj in projects.items():
         for i in {pj["board"], *(x["id"] for x in pj["parts"])}:
             PROJ_USES.setdefault(i, []).append((pid, pj["title"]))
+    guides.prepare(sys.modules[__name__], comps, projects, by_id)
     for c in comps:
         component_page(c, by_id, boards)
         card_page(c)
@@ -895,7 +1027,10 @@ def main():
     write_api(comps)
     compat_page(len(comps), len(boards))
     plan_page()
+    builder_page()
+    write_builder_data(projects)
     project_pages(projects, by_id)
+    print("guides:", guides.build(sys.modules[__name__], comps, projects, by_id))
     write_sitemap(comps)
     for f in SITE.rglob("*.html"):                 # the footer's links depend on how deep each page sits
         t = f.read_text(encoding="utf-8")

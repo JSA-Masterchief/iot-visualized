@@ -1,0 +1,139 @@
+{
+ "id": "ra4m1",
+ "name": "RA4M1",
+ "vdd": 5.0,
+ "sources": [
+  {
+   "label": "RA4M1 Group Datasheet R01DS0355EJ0110 Rev.1.10 (Renesas)",
+   "url": "https://www.renesas.com/en/document/dst/ra4m1-group-datasheet",
+   "used_for": "absolute maximum ratings, 5 V tolerant ports, permissible output current (I/O IOH, IOL)"
+  },
+  {
+   "label": "UNO R4 Minima datasheet ABX00080 (Arduino)",
+   "url": "https://docs.arduino.cc/resources/datasheets/ABX00080-datasheet.pdf",
+   "used_for": "board operating voltage, pin current, DAC pin"
+  },
+  {
+   "label": "UNO R4 WiFi datasheet ABX00087 (Arduino)",
+   "url": "https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf",
+   "used_for": "operating voltage, ESP32-S3 header pins and bridge"
+  }
+ ],
+ "facts": [
+  {
+   "id": "v",
+   "kind": "voltage",
+   "sev": "warn",
+   "gpios": "*",
+   "title": "Input limit is VCC + 0.3 V, and VCC is 5 V here",
+   "text": "On the UNO R4 the RA4M1 is powered from 5 V, so its pins are 5 V logic and can take up to VCC + 0.3 V. A 3.3 V sensor can still be read, but a 3.3 V board whose inputs are not 5 V tolerant must not be wired straight to an R4 output. The chip's 5 V-tolerant ports (up to 6.5 V) are only a safety margin; none of them is an Arduino header pin on either R4 board.",
+   "ref": "RA4M1 Section 2.1 Absolute Maximum Ratings, Table 2.1 (Vin) and note 1; Arduino ABX00080 Section 9.2 Pin Voltage; ABX00087 Section 11.2",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "i",
+   "kind": "current",
+   "sev": "warn",
+   "gpios": "*",
+   "title": "Keep each pin to about 8 mA",
+   "text": "Arduino rates the GPIOs for up to 8 mA. The chip's own limit is an average of 4 mA per pin with low drive; most pins can sink 8 mA with middle drive but source only 4 mA, and the whole chip is limited to 60 mA in total. Servos, relays and LED strips need a transistor and an external supply.",
+   "ref": "RA4M1 Section 2.2.3 Table 2.6 I/O IOH, IOL (per-pin and total limits); Arduino ABX00080 Section 9.3 Pin Current; ABX00087 Section 11.3",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "tol",
+   "kind": "voltage",
+   "sev": "info",
+   "gpios": [
+    "P205",
+    "P206",
+    "P400",
+    "P401",
+    "P402",
+    "P403",
+    "P404",
+    "P407",
+    "P408"
+   ],
+   "title": "5 V tolerant port",
+   "text": "Ports P205, P206, P400 to P404, P407 and P408 are 5 V tolerant: absolute maximum input is 6.5 V rather than VCC + 0.3 V.",
+   "ref": "RA4M1 Table 2.1 Absolute maximum ratings, note 1",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "adc",
+   "kind": "adc",
+   "sev": "info",
+   "gpios": [
+    "P000",
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P011",
+    "P012",
+    "P013",
+    "P014",
+    "P015"
+   ],
+   "title": "Analog-capable port",
+   "text": "Ports P000 to P008 and P010 to P015 are limited to AVCC0 + 0.3 V and, together, may source or sink at most 30 mA.",
+   "ref": "RA4M1 Table 2.1 (Vin P000 to P008, P010 to P015); Table 2.6 (total of P000 to P008, P010 to P015)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "dac",
+   "kind": "dac",
+   "sev": "info",
+   "gpios": [
+    "P014"
+   ],
+   "title": "A0 is the DAC output",
+   "text": "A0 (P014) carries the 12-bit DAC. Reading it as a plain analog input works too, but do not drive it from outside while the DAC is enabled.",
+   "ref": "Arduino ABX00080 Section 7 Digital Analog Converter (DAC): attached to the A0 pin",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "esp",
+   "kind": "voltage",
+   "sev": "danger",
+   "gpios": [
+    "ESP_IO42",
+    "ESP_IO41",
+    "ESP_TXD0",
+    "ESP_DOWNLOAD",
+    "ESP_RXD0"
+   ],
+   "title": "3.3 V ESP32-S3 pins: keep away from the 5 V pins",
+   "text": "The ESP header goes straight to the ESP32-S3, which runs at 3.3 V while the RA4M1 side is 5 V. Arduino warns that these pins must not touch any RA4M1 pin or the board can be damaged. IO42 and IO41 are the MTMS/MTDI debug pins, TXD0/RXD0 the serial pins, and DOWNLOAD the boot-mode pin.",
+   "ref": "Arduino ABX00087 Section 6.1 ESP Header; Section 11.2 Pin Voltage",
+   "src": [
+    2
+   ]
+  }
+ ],
+ "valid": {
+  "re": "P\\d{3}"
+ },
+ "also": [
+  "ESP_IO42",
+  "ESP_IO41",
+  "ESP_TXD0",
+  "ESP_DOWNLOAD",
+  "ESP_RXD0"
+ ]
+}

@@ -15,4 +15,8 @@ kit.box("dial_switch_b", 1.2, 1.2, 0.8, 10.0, 8.0, BT + 2.5, P["white"], 0.1)
 kit.box("dial_switch_c", 1.2, 1.2, 0.8, 12.0, 8.0, BT + 2.5, P["white"], 0.1)
 kit.part_anchor("switch", -3.0, 3.0, 3.2)
 kit.part_anchor("dials", 10.0, 8.0, 4.6)
+# W9 review additions
+for _r, _y in enumerate((-6.4, -8.9, -11.4)):
+    for _k in range(8):
+        kit.male_pin('port_pin', -13.5 + _k * 2.54, _y, BT, P['gold'], kit.mat('port_row_%d' % _r, [(0.75, 0.05, 0.05), (0.05, 0.2, 0.75), (0.05, 0.55, 0.15)][_r], 0, .5), below=True)
 kit.export()

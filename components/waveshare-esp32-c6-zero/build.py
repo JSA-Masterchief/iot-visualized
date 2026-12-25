@@ -7,7 +7,7 @@ import kit, fam
 kit.start()
 P = kit.palette()
 BT = 1.6
-kit.box("pcb", 18.0, 23.5, BT, 0, 0, 0, kit.mat("pcb_c6_zero", (0.03, 0.14, 0.42), 0, .5), 0.0)
+kit.box("pcb", 18.0, 23.5, BT, 0, 0, 0, kit.mat("pcb_c6_zero", (0.017, 0.107, 0.33), 0, .5), 0.0)
 kit.box("usb_c", 9.0, 7.4, 3.2, 0, 10.6, BT, P["steel"], 0.8)
 kit.box("esp32c6", 5.5, 5.5, 1.0, -0.2, -1.4, BT, P["ic"], 0.05)
 fam.chip_text("ESP32-C6", 0.9, -0.2, -1.4, BT + 1.01)

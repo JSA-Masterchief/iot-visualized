@@ -3,7 +3,7 @@ import kit, fam
 kit.start()
 P = kit.palette()
 BT = 1.6
-kit.box("pcb", 15.24, 20.32, BT, 0, 0, 0, kit.mat("pcb_green", (0.04, 0.32, 0.1), 0, .5), 0.0)
+kit.box("pcb", 15.24, 20.32, BT, 0, 0, 0, kit.mat("pcb_white", (0.85, 0.84, 0.8), 0, .5), 0.0)
 kit.cyl("pad", 0.85, 0.04, -6.350, 8.890, BT, P["gold"], 20)
 kit.male_pin("h0", -6.350, 8.890, BT, P["gold"], P["plastic"])
 kit.pin_anchor("EN", -9.350, 8.890, BT + 0.8)
@@ -58,4 +58,5 @@ kit.box("pot", 2.2, 2.2, 1.6, 0.0, -6.0, BT, P["ic"], 0.05)
 kit.text("DRV8834", 1.0, 0.0, -2.0, BT + 0.02, P["silk"])
 kit.part_anchor("chip", 0.0, 1.5, 4.6)
 kit.part_anchor("pot", 0.0, -6.0, 4.0)
+# W9 review applied
 kit.export()

@@ -43,6 +43,19 @@
     "kind": "analog",
     "text": "ADC3 input, also usable as digital pin 0. Also SPI1 CS, I2C0 SCL and PWM6 B.",
     "tags": [],
+    "chipio": "29",
+    "traps": [
+     {
+      "kind": "adc",
+      "sev": "info",
+      "title": "ADC pin: stay below IOVDD",
+      "text": "GPIO26 to GPIO29 are ADC channels 0 to 3. The maximum ADC input is set by IOVDD, not by the ADC supply: voltages above IOVDD leak through the ESD diodes. The pin's digital input should be disabled while you measure.",
+      "ref": "Section 4.9 ADC and Temperature Sensor (note under Figure 115)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "adc",
      "i2c_scl",
@@ -58,6 +71,19 @@
     "kind": "analog",
     "text": "ADC2 input, also digital pin 1. Also SPI1 MISO, I2C1 SDA and PWM6 A.",
     "tags": [],
+    "chipio": "28",
+    "traps": [
+     {
+      "kind": "adc",
+      "sev": "info",
+      "title": "ADC pin: stay below IOVDD",
+      "text": "GPIO26 to GPIO29 are ADC channels 0 to 3. The maximum ADC input is set by IOVDD, not by the ADC supply: voltages above IOVDD leak through the ESD diodes. The pin's digital input should be disabled while you measure.",
+      "ref": "Section 4.9 ADC and Temperature Sensor (note under Figure 115)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "adc",
      "i2c_sda",
@@ -73,6 +99,19 @@
     "kind": "analog",
     "text": "ADC1 input, also digital pin 2. Also SPI1 MOSI, I2C1 SCL and PWM5 B.",
     "tags": [],
+    "chipio": "27",
+    "traps": [
+     {
+      "kind": "adc",
+      "sev": "info",
+      "title": "ADC pin: stay below IOVDD",
+      "text": "GPIO26 to GPIO29 are ADC channels 0 to 3. The maximum ADC input is set by IOVDD, not by the ADC supply: voltages above IOVDD leak through the ESD diodes. The pin's digital input should be disabled while you measure.",
+      "ref": "Section 4.9 ADC and Temperature Sensor (note under Figure 115)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "adc",
      "i2c_scl",
@@ -86,6 +125,19 @@
     "kind": "analog",
     "text": "ADC0 input, also digital pin 3. Also SPI1 SCK, I2C1 SDA and PWM5 A.",
     "tags": [],
+    "chipio": "26",
+    "traps": [
+     {
+      "kind": "adc",
+      "sev": "info",
+      "title": "ADC pin: stay below IOVDD",
+      "text": "GPIO26 to GPIO29 are ADC channels 0 to 3. The maximum ADC input is set by IOVDD, not by the ADC supply: voltages above IOVDD leak through the ESD diodes. The pin's digital input should be disabled while you measure.",
+      "ref": "Section 4.9 ADC and Temperature Sensor (note under Figure 115)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "adc",
      "i2c_sda",
@@ -100,6 +152,7 @@
     "text": "I2C0 data, and digital pin 4. Also UART1 TX and PWM4 A.",
     "tags": [],
     "drives_v": 3.3,
+    "chipio": "24",
     "caps": [
      "i2c_sda",
      "pwm",
@@ -114,6 +167,7 @@
     "kind": "sig_in",
     "text": "I2C0 clock, and digital pin 5. Also UART1 RX and PWM4 B.",
     "tags": [],
+    "chipio": "25",
     "caps": [
      "i2c_scl",
      "pwm",
@@ -129,6 +183,7 @@
     "text": "Main UART1 transmit, and digital pin 6. Also I2C0 SDA and PWM2 A.",
     "tags": [],
     "drives_v": 3.3,
+    "chipio": "20",
     "caps": [
      "i2c_sda",
      "pwm",
@@ -166,6 +221,7 @@
     "text": "Main SPI0 MOSI (data from the board to the device), digital pin 10. Also I2C1 SCL and PWM1 B.",
     "tags": [],
     "drives_v": 3.3,
+    "chipio": "3",
     "caps": [
      "i2c_scl",
      "pwm",
@@ -179,6 +235,7 @@
     "kind": "sig_in",
     "text": "Main SPI0 MISO (data from the device into the board), digital pin 9. Also UART1 TX and I2C0 SDA.",
     "tags": [],
+    "chipio": "4",
     "caps": [
      "i2c_sda",
      "pwm",
@@ -194,6 +251,7 @@
     "text": "Main SPI0 clock, digital pin 8. The board drives this line for SPI devices. Also I2C1 SDA.",
     "tags": [],
     "drives_v": 3.3,
+    "chipio": "6",
     "caps": [
      "i2c_sda",
      "pwm",
@@ -207,6 +265,7 @@
     "kind": "gpio",
     "text": "Main UART1 receive, digital pin 7. Connect to the TX of a sensor or module. Also SPI0 CS and I2C0 SCL.",
     "tags": [],
+    "chipio": "5",
     "caps": [
      "i2c_scl",
      "pwm",
@@ -274,12 +333,63 @@
     "used_for": "pin capabilities: header pin names and their GPIO numbers on this board"
    }
   ],
-  "model_notes": "Board outline, mounting holes and header pad positions are exact, from Adafruit's Eagle file. The header pads carry no labels in that file, so each side's seven pads are named top to bottom from Adafruit's pin photo and pinout list. The castellated edge pads are not modelled. The STEMMA QT connector is not modelled as a header. The RP2040 chip is on the back of the board, so it has no box on this top view; its part anchor sits at the board centre. The USB-C connector is a simplified box. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): USB_C_CUSB31-CFM2AX-01-X (top layer): USB-C receptacle 8.94 x 7.35 x 3.2 mm (CUSB31-CFM2AX footprint).",
+  "model_notes": "Board outline, mounting holes and header pad positions are exact, from Adafruit's Eagle file. The header pads carry no labels in that file, so each side's seven pads are named top to bottom from Adafruit's pin photo and pinout list. The castellated edge pads are not modelled. The STEMMA QT connector is not modelled as a header. The RP2040 chip is on the back of the board, so it has no box on this top view; its part anchor sits at the board centre. The USB-C connector is a simplified box. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): USB_C_CUSB31-CFM2AX-01-X (top layer): USB-C receptacle 8.94 x 7.35 x 3.2 mm (CUSB31-CFM2AX footprint). [W1 review] PCB colour set to the QT Py purple of the product photo (the board is purple, not black). [W1 review] Tactile buttons are drawn as silver bodies with a black cap (body size from the Eagle package name, height about 1.8 mm, approximate) and NeoPixel/RGB LEDs as white bodies with a lens (size from the package name, height approximate).",
   "code": {
    "title": "Print a counter over USB serial",
    "fqbn": "rp2040:rp2040:adafruit_qtpy",
    "libraries": [],
    "file": "code/count_serial/count_serial.ino"
+  },
+  "chip": {
+   "id": "rp2040",
+   "name": "RP2040",
+   "sources": [
+    {
+     "label": "RP2040 Datasheet (Raspberry Pi)",
+     "url": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",
+     "used_for": "absolute maximum ratings, IO electrical characteristics, pad control registers, ADC"
+    },
+    {
+     "label": "CircuitPython 11.0.1: ports/raspberrypi/boards/adafruit_qtpy_rp2040/pins.c",
+     "url": "https://github.com/adafruit/circuitpython/blob/11.0.1/ports/raspberrypi/boards/adafruit_qtpy_rp2040/pins.c",
+     "used_for": "which chip GPIO each header pin is"
+    }
+   ],
+   "general": [
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Not 5 V tolerant",
+     "text": "The absolute maximum voltage on a GPIO is IOVDD + 0.5 V, so 3.8 V when IOVDD is 3.3 V. A 5 V signal can damage the chip: use a voltage divider or level shifter.",
+     "ref": "Section 5.5.3.1 Absolute Maximum Ratings, Table 643 (VPIN)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "current",
+     "sev": "info",
+     "title": "Current per pin",
+     "text": "Drive strength is selectable per pin: 2, 4, 8 or 12 mA (default 4 mA). All GPIO together may source at most 50 mA and sink at most 50 mA. Drive an LED through a resistor and anything bigger through a transistor.",
+     "ref": "Section 2.19.6.3 Pad Control, User Bank (DRIVE field, reset 0x1 = 4 mA); Section 5.5.3.4 Table 646 (IIOVDD_MAX, IIOVSS_MAX)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "pull",
+     "sev": "info",
+     "title": "Internal pull resistors",
+     "text": "Pull-up and pull-down resistors are 50 to 80 kOhm.",
+     "ref": "Section 5.5.3.4 Table 646 (RPU, RPD)",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 11,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip GPIOs with the CircuitPython 11.0.1: ports/raspberrypi/boards/adafruit_qtpy_rp2040/pins.c table."
   },
   "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-qt-py-rp2040/",
   "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-qt-py-rp2040/model.glb"

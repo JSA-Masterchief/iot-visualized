@@ -7,7 +7,7 @@ import kit, fam
 kit.start()
 P = kit.palette()
 BT = 1.6
-kit.box("pcb", 21.0, 51.0, BT, 0, 0, 0, kit.mat("pcb_esp32s3_pico", (0.03, 0.14, 0.42), 0, .5), 0.0)
+kit.box("pcb", 21.0, 51.0, BT, 0, 0, 0, kit.mat("pcb_esp32s3_pico", (0.017, 0.107, 0.33), 0, .5), 0.0)
 kit.box("usb_c", 8.95, 7.0, 3.2, -0.1, 24.0, BT, P["steel"], 0.8)
 kit.box("mcu", 7.0, 7.0, 0.9, 0, -2.0, BT, P["ic"], 0.05)
 fam.chip_text("ESP32-S3", 0.9, 0, -2.0, BT + 0.91)

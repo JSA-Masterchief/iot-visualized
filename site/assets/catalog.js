@@ -17,6 +17,7 @@ const original = new Map(cards.map((c, i) => [c, i]));
 const UNIT = /(\d+(?:\.\d+)?)\s+(v|mv|ma|a|ua|mhz|khz|hz|ohm|kohm|mm|mw|w|bit|bits|uf|nf|pf)\b/g;
 const norm = t => t.toLowerCase().replace(/[^a-z0-9.]+/g, ' ').replace(UNIT, '$1$2').replace(/\s+/g, ' ').trim();
 
+const gres = document.createElement('div'); gres.className = 'gres'; gres.hidden = true; grid.before(gres);
 let idx = null, loading = null, shownLimit = PAGE, timer;
 const load = () => (loading ||= fetch('search.json').then(r => r.json()).then(j => { idx = j; }).catch(() => { idx = {}; }));
 
@@ -67,7 +68,15 @@ async function apply(push = true) {
 
   const filtered = toks.length || st.cat !== 'all' || st.v || st.ifs.length;
   count.textContent = filtered ? `${hits.length.toLocaleString()} of ${total.toLocaleString()} parts` : `${total.toLocaleString()} parts`;
-  empty.hidden = hits.length > 0;
+  // guide pages (pin guides, wiring guides, comparisons) live in search.json under "guide:<path>" keys
+  gres.innerHTML = '';
+  const gh = toks.length && idx ? Object.entries(idx).filter(([k, v]) => k.startsWith('guide:') && toks.every(t => v.x.includes(t))).slice(0, 8) : [];
+  gres.hidden = !gh.length;
+  if (gh.length) {
+    const h = document.createElement('b'); h.textContent = 'Guides'; gres.appendChild(h);
+    gh.forEach(([k, v]) => { const a = document.createElement('a'); a.href = '../' + k.slice(6); a.textContent = v.t; gres.appendChild(a); });
+  }
+  empty.hidden = hits.length > 0 || gh.length > 0;
   moreBtn.hidden = hits.length <= shownLimit;
   moreBtn.textContent = `Show more (${(hits.length - shownLimit).toLocaleString()} left)`;
   clearBtn.hidden = !(st.cat !== 'all' || st.v || st.ifs.length);

@@ -75,6 +75,7 @@
     "kind": "gpio",
     "text": "PA23, the red LED next to the USB jack (Adafruit guide and product page). It is also a PWM output (TCC0 channel 3 in variant.cpp).",
     "tags": [],
+    "chipio": "PA23",
     "caps": [
      "pwm",
      "interrupt",
@@ -88,6 +89,7 @@
     "kind": "gpio",
     "text": "PA22, a PWM output (TCC0 channel 2 in variant.cpp).",
     "tags": [],
+    "chipio": "PA22",
     "caps": [
      "pwm",
      "interrupt"
@@ -99,6 +101,7 @@
     "kind": "gpio",
     "text": "PA21, a PWM output (TCC0 channel 1 in variant.cpp).",
     "tags": [],
+    "chipio": "PA21",
     "caps": [
      "pwm",
      "interrupt"
@@ -110,6 +113,7 @@
     "kind": "gpio",
     "text": "PA20, a PWM output (TCC0 channel 0 in variant.cpp).",
     "tags": [],
+    "chipio": "PA20",
     "caps": [
      "pwm",
      "interrupt"
@@ -121,6 +125,7 @@
     "kind": "gpio",
     "text": "PA19, a PWM output (TCC1 channel 3 in variant.cpp).",
     "tags": [],
+    "chipio": "PA19",
     "caps": [
      "pwm",
      "interrupt"
@@ -132,6 +137,7 @@
     "kind": "gpio",
     "text": "PA18, a PWM output (TCC1 channel 2 in variant.cpp).",
     "tags": [],
+    "chipio": "PA18",
     "caps": [
      "pwm",
      "interrupt"
@@ -143,6 +149,7 @@
     "kind": "gpio",
     "text": "PA16, a PWM output (TCC1 channel 0 in variant.cpp).",
     "tags": [],
+    "chipio": "PA16",
     "caps": [
      "pwm",
      "interrupt"
@@ -154,6 +161,7 @@
     "kind": "sig_in",
     "text": "PA13, the default I2C clock (SERCOM2 pad 1, the Wire SCL in variant.cpp). The board has no pull-up on this pin. Add a 2.2 K to 10 K pull-up to 3.3 V for I2C (Adafruit guide).",
     "tags": [],
+    "chipio": "PA13",
     "caps": [
      "i2c_scl",
      "pwm",
@@ -168,6 +176,7 @@
     "text": "PA12, the default I2C data (SERCOM2 pad 0, the Wire SDA in variant.cpp). The board has no pull-up on this pin. Add a 2.2 K to 10 K pull-up to 3.3 V for I2C (Adafruit guide).",
     "tags": [],
     "drives_v": 3.3,
+    "chipio": "PA12",
     "caps": [
      "i2c_sda",
      "pwm",
@@ -203,6 +212,19 @@
     "kind": "analog",
     "text": "The analog reference pin (DAC/VREFP in variant.cpp). Adafruit's guide says it is tied to 3.3 V on this board, because a silicon bug stops the DACs working otherwise. Never give it more than 3.3 V.",
     "tags": [],
+    "chipio": "PA03",
+    "traps": [
+     {
+      "kind": "adc",
+      "sev": "info",
+      "title": "AREF pin is the analog reference input",
+      "text": "PA03 is the analog reference pin (ANAREF/VREFA, also ADC0 AIN[1]). The board's AREF pad goes here: only apply a reference voltage to it deliberately, never a logic signal.",
+      "ref": "Section 6 Table 6-1 Multiplexed Peripheral Signals (PA03 ANAREF/VREFA)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [],
     "capnote": "Analog reference input. The guide says it is tied to 3.3 V on this board."
    },
@@ -212,6 +234,19 @@
     "kind": "analog",
     "text": "PA02, ADC input channel 0. It is also the DAC output VOUT0, and the guide says it can be set from 0 to 3.3 V (Adafruit guide, variant.cpp).",
     "tags": [],
+    "chipio": "PA02",
+    "traps": [
+     {
+      "kind": "dac",
+      "sev": "info",
+      "title": "True DAC output pin",
+      "text": "PA02 and PA05 are the two 12-bit DAC outputs (VOUT[0], VOUT[1]); on these boards they are A0 and A1. They are also the ADC inputs AIN[0] and AIN[5].",
+      "ref": "Section 6 I/O Multiplexing and Considerations, Table 6-1 Multiplexed Peripheral Signals (PA02 DAC/VOUT[0], PA05 DAC/VOUT[1])",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "adc",
      "dac",
@@ -225,6 +260,19 @@
     "kind": "analog",
     "text": "PA05, ADC input channel 5. It is also the second DAC output, VOUT1 (Adafruit guide, variant.cpp).",
     "tags": [],
+    "chipio": "PA05",
+    "traps": [
+     {
+      "kind": "dac",
+      "sev": "info",
+      "title": "True DAC output pin",
+      "text": "PA02 and PA05 are the two 12-bit DAC outputs (VOUT[0], VOUT[1]); on these boards they are A0 and A1. They are also the ADC inputs AIN[0] and AIN[5].",
+      "ref": "Section 6 I/O Multiplexing and Considerations, Table 6-1 Multiplexed Peripheral Signals (PA02 DAC/VOUT[0], PA05 DAC/VOUT[1])",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "adc",
      "dac",
@@ -238,6 +286,7 @@
     "kind": "analog",
     "text": "PB08, ADC input channel 2 and a PWM output (TC4 channel 0 in variant.cpp). The guide says A2, A4 and A5 cannot do PWM in CircuitPython, but the Arduino core does map a PWM channel to them.",
     "tags": [],
+    "chipio": "PB08",
     "caps": [
      "adc",
      "pwm",
@@ -251,6 +300,7 @@
     "kind": "analog",
     "text": "PB09, ADC input channel 3 and a PWM output (TC4 channel 1 in variant.cpp).",
     "tags": [],
+    "chipio": "PB09",
     "caps": [
      "adc",
      "pwm",
@@ -263,6 +313,7 @@
     "kind": "analog",
     "text": "PA04, ADC input channel 4 and a PWM output (TC0 channel 0 in variant.cpp). See the CircuitPython note under A2.",
     "tags": [],
+    "chipio": "PA04",
     "caps": [
      "adc",
      "pwm",
@@ -276,6 +327,7 @@
     "kind": "analog",
     "text": "PA06, ADC input channel 6 and a PWM output (TC1 channel 0 in variant.cpp). See the CircuitPython note under A2.",
     "tags": [],
+    "chipio": "PA06",
     "caps": [
      "adc",
      "pwm",
@@ -290,6 +342,7 @@
     "text": "PA17, the default SPI clock (SERCOM1 pad 1, PIN_SPI_SCK 25 in variant.h). Drives 3.3 V.",
     "tags": [],
     "drives_v": 3.3,
+    "chipio": "PA17",
     "caps": [
      "spi_sck",
      "interrupt"
@@ -303,6 +356,7 @@
     "text": "PB23, the default SPI data out (SERCOM1 pad 3, PIN_SPI_MOSI 24 in variant.h). Drives 3.3 V.",
     "tags": [],
     "drives_v": 3.3,
+    "chipio": "PB23",
     "caps": [
      "spi_mosi",
      "interrupt"
@@ -315,6 +369,7 @@
     "kind": "sig_in",
     "text": "PB22, the default SPI data in (SERCOM1 pad 2, PIN_SPI_MISO 23 in variant.h).",
     "tags": [],
+    "chipio": "PB22",
     "caps": [
      "spi_miso",
      "interrupt"
@@ -327,6 +382,7 @@
     "kind": "gpio",
     "text": "PB17, Serial1 receive (SERCOM5 pad 1, the RX of Serial1 in variant.h), and a PWM output. The guide lists this pin as #0 / RX.",
     "tags": [],
+    "chipio": "PB17",
     "caps": [
      "uart_rx",
      "pwm",
@@ -340,6 +396,7 @@
     "kind": "gpio",
     "text": "PB16, Serial1 transmit (SERCOM5 pad 0, the TX of Serial1 in variant.h), and a PWM output. The guide lists this pin as #1 / TX.",
     "tags": [],
+    "chipio": "PB16",
     "caps": [
      "uart_tx",
      "pwm",
@@ -353,6 +410,7 @@
     "kind": "gpio",
     "text": "PA14, a PWM output (TC3 channel 0 in variant.cpp).",
     "tags": [],
+    "chipio": "PA14",
     "caps": [
      "pwm",
      "interrupt"
@@ -424,12 +482,78 @@
     "used_for": "pin capabilities: 'All pins can be interrupt inputs'; 'Nearly all pins can do PWM output'; A2, A4 and A5 are not PWM in CircuitPython"
    }
   ],
-  "model_notes": "Board outline (50.8 x 22.86 mm), both header rows (16 and 12 pads) and the chip's pad row come from Adafruit's Eagle file (exact). The Eagle file has no pad names, so each name is matched to a pad by its order along its row, with Adafruit's pinout drawing as the reference (the 16-pin row is the right-hand row in that drawing and the 12-pin row is the left). Pin names are the drawing's and the guide's. The ATSAMD51 chip, the regulator, the charger and the micro-USB jack are simplified boxes placed from the Eagle file. The micro-USB jack is a through-hole part the geometry helper does not draw, so only the chip is listed as a part. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): 4UCONN_20329_V2 (top layer): micro-B SMT receptacle ~2.6 mm tall: typical; JSTPH2 (top layer): JST PH 2-pin connector ~6 mm: typical.",
+  "model_notes": "Board outline (50.8 x 22.86 mm), both header rows (16 and 12 pads) and the chip's pad row come from Adafruit's Eagle file (exact). The Eagle file has no pad names, so each name is matched to a pad by its order along its row, with Adafruit's pinout drawing as the reference (the 16-pin row is the right-hand row in that drawing and the 12-pin row is the left). Pin names are the drawing's and the guide's. The ATSAMD51 chip, the regulator, the charger and the micro-USB jack are simplified boxes placed from the Eagle file. The micro-USB jack is a through-hole part the geometry helper does not draw, so only the chip is listed as a part. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): 4UCONN_20329_V2 (top layer): micro-B SMT receptacle ~2.6 mm tall: typical; JSTPH2 (top layer): JST PH 2-pin connector ~6 mm: typical. [W1 review] Tactile buttons are drawn as silver bodies with a black cap (body size from the Eagle package name, height about 1.8 mm, approximate) and NeoPixel/RGB LEDs as white bodies with a lens (size from the package name, height approximate).",
   "code": {
    "title": "Blink the on-board LED on pin 13",
    "fqbn": "adafruit:samd:adafruit_feather_m4",
    "libraries": [],
    "file": "code/blink_led/blink_led.ino"
+  },
+  "chip": {
+   "id": "samd51",
+   "name": "SAMD51",
+   "sources": [
+    {
+     "label": "SAM D5x/E5x Family Data Sheet DS60001507G (Microchip)",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SAM_D5x_E5x_Family_Data_Sheet_DS60001507G.pdf",
+     "used_for": "absolute maximum ratings, I/O pin characteristics, drive strength, multiplexed signals (DAC, ANAREF)"
+    },
+    {
+     "label": "Adafruit ArduinoCore-samd 1.7.17 variants (feather_m4, itsybitsy_m4)",
+     "url": "https://github.com/adafruit/ArduinoCore-samd/blob/1.7.17/variants/feather_m4/variant.cpp",
+     "used_for": "which pins the on-board QSPI flash uses (rows 34-39 / 32-37 of g_APinDescription)"
+    },
+    {
+     "label": "Adafruit ArduinoCore-samd 1.7.17: variants/feather_m4/variant.cpp + variant.h",
+     "url": "https://github.com/adafruit/ArduinoCore-samd/blob/1.7.17/variants/feather_m4/variant.cpp",
+     "used_for": "which chip GPIO each header pin is"
+    }
+   ],
+   "general": [
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Not 5 V tolerant: VDD + 0.6 V at most",
+     "text": "The absolute maximum on a pin is VDD + 0.6 V, and VDD itself must stay below 3.8 V. A 5 V signal exceeds it: use a divider or a level shifter.",
+     "ref": "Section 54.2 Absolute Maximum Ratings, Table 54-1 (VPIN, VDD)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "current",
+     "sev": "info",
+     "title": "Two drive strengths: 2 mA or 8 mA",
+     "text": "At 3.0 V to 3.63 V a pin is rated for 2 mA out or in with the default setting (PORT.PINCFG.DRVSTR = 0) and 8 mA with DRVSTR = 1. Set DRVSTR only for the pins that need it. A VDD pin is limited to 60 mA absolute maximum.",
+     "ref": "Section 54.9 I/O Pin Characteristics, Table 54-13 I/O Pins Maximum Output Current; Table 54-1 (IVDD); Section 32.8.14 Pin Configuration (DRVSTR reset 0)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "pull",
+     "sev": "info",
+     "title": "Internal pull resistors",
+     "text": "Pull-up and pull-down resistors are 20 to 60 kOhm (typical 40 kOhm).",
+     "ref": "Section 54.9 Table 54-12 I/O Pins Common Characteristics (RPULL)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "flash",
+     "sev": "info",
+     "title": "Six pins carry the on-board flash",
+     "text": "The QSPI flash chip uses PB10 (SCK), PB11 (CS) and PA08 to PA11 (IO0 to IO3). None of them is on a header, but the core marks them as used: do not reuse them as GPIO on a custom build.",
+     "ref": "Adafruit core variant.cpp g_APinDescription, QSPI rows (PIN_QSPI_SCK ... PIN_QSPI_IO3)",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "mapped": 22,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip GPIOs with the Adafruit ArduinoCore-samd 1.7.17: variants/feather_m4/variant.cpp + variant.h table."
   },
   "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-feather-m4-express/",
   "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-feather-m4-express/model.glb"

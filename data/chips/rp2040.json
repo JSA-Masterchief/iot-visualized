@@ -1,0 +1,71 @@
+{
+ "id": "rp2040",
+ "name": "RP2040",
+ "vdd": 3.3,
+ "sources": [
+  {
+   "label": "RP2040 Datasheet (Raspberry Pi)",
+   "url": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",
+   "used_for": "absolute maximum ratings, IO electrical characteristics, pad control registers, ADC"
+  }
+ ],
+ "facts": [
+  {
+   "id": "v",
+   "kind": "voltage",
+   "sev": "warn",
+   "gpios": "*",
+   "title": "Not 5 V tolerant",
+   "text": "The absolute maximum voltage on a GPIO is IOVDD + 0.5 V, so 3.8 V when IOVDD is 3.3 V. A 5 V signal can damage the chip: use a voltage divider or level shifter.",
+   "ref": "Section 5.5.3.1 Absolute Maximum Ratings, Table 643 (VPIN)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "i",
+   "kind": "current",
+   "sev": "info",
+   "gpios": "*",
+   "title": "Current per pin",
+   "text": "Drive strength is selectable per pin: 2, 4, 8 or 12 mA (default 4 mA). All GPIO together may source at most 50 mA and sink at most 50 mA. Drive an LED through a resistor and anything bigger through a transistor.",
+   "ref": "Section 2.19.6.3 Pad Control, User Bank (DRIVE field, reset 0x1 = 4 mA); Section 5.5.3.4 Table 646 (IIOVDD_MAX, IIOVSS_MAX)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "pull",
+   "kind": "pull",
+   "sev": "info",
+   "gpios": "*",
+   "title": "Internal pull resistors",
+   "text": "Pull-up and pull-down resistors are 50 to 80 kOhm.",
+   "ref": "Section 5.5.3.4 Table 646 (RPU, RPD)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "adc",
+   "kind": "adc",
+   "sev": "info",
+   "gpios": [
+    "26",
+    "27",
+    "28",
+    "29"
+   ],
+   "title": "ADC pin: stay below IOVDD",
+   "text": "GPIO26 to GPIO29 are ADC channels 0 to 3. The maximum ADC input is set by IOVDD, not by the ADC supply: voltages above IOVDD leak through the ESD diodes. The pin's digital input should be disabled while you measure.",
+   "ref": "Section 4.9 ADC and Temperature Sensor (note under Figure 115)",
+   "src": [
+    0
+   ]
+  }
+ ],
+ "valid": {
+  "min": 0,
+  "max": 29
+ }
+}

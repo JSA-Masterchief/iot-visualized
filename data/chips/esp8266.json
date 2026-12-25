@@ -1,0 +1,192 @@
+{
+ "id": "esp8266",
+ "name": "ESP8266EX",
+ "vdd": 3.3,
+ "sources": [
+  {
+   "label": "ESP8266EX Datasheet (Espressif, 2025.11)",
+   "url": "https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf",
+   "used_for": "pin definitions, GPIO pull resistors, ADC range, electrical characteristics"
+  },
+  {
+   "label": "esptool v4.8.1: Boot Mode Selection (ESP8266)",
+   "url": "https://github.com/espressif/esptool/blob/v4.8.1/docs/en/advanced-topics/boot-mode-selection.rst",
+   "used_for": "boot pin levels: GPIO0, GPIO2, GPIO15"
+  }
+ ],
+ "facts": [
+  {
+   "id": "strap-0",
+   "kind": "strap",
+   "sev": "warn",
+   "gpios": [
+    "0"
+   ],
+   "title": "Boot mode: GPIO0",
+   "text": "Read at reset. Low starts the ROM serial bootloader (upload mode); high runs the program from flash. A button, sensor or LED that holds it low at power-up keeps the board in upload mode.",
+   "ref": "esptool Boot Mode Selection, 'Select Bootloader Mode' (ESP8266); datasheet Table 2-1 (pin 15, GPIO0)",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "strap-2",
+   "kind": "strap",
+   "sev": "warn",
+   "gpios": [
+    "2"
+   ],
+   "title": "Boot level: GPIO2",
+   "text": "Must be high or unconnected at boot (it has an internal weak pull-up). In bootloader mode the ROM turns GPIO2 into an output carrying UART TX, so do not tie it straight to VCC or to a peripheral that dislikes that.",
+   "ref": "esptool Boot Mode Selection, 'Required Pins' table (GPIO2)",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "strap-15",
+   "kind": "strap",
+   "sev": "danger",
+   "gpios": [
+    "15"
+   ],
+   "title": "Boot level: GPIO15 (MTDO)",
+   "text": "Must be pulled low at boot (straight to GND or an external pull-down). Held high, the esptool docs say nothing on the ESP8266 will work as expected: it will not boot from flash. A sensor or pull-up on it is a boot failure.",
+   "ref": "esptool Boot Mode Selection, 'Required Pins' table (GPIO15); datasheet Table 2-1 (pin 13, MTDO = GPIO15)",
+   "src": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "flash-6-11",
+   "kind": "flash",
+   "sev": "danger",
+   "gpios": [
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "title": "Wired to the SPI flash",
+   "text": "GPIO6 to GPIO11 are the SDIO_CLK, DATA and CMD pins that the chip uses for its SPI flash (SPI_CLK, SPI_MISO, SPI_MOSI, SPIHD, SPIWP, SPI_CS0). Do not use them as GPIO.",
+   "ref": "Table 2-1 ESP8266EX Pin Definitions (pins 18 to 23)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "gpio16",
+   "kind": "no_pull",
+   "sev": "warn",
+   "gpios": [
+    "16"
+   ],
+   "title": "GPIO16: deep-sleep wake, pull-down only",
+   "text": "GPIO16 is the XPD_DCDC pin used for deep-sleep wake-up (it must be wired to RST for that). Unlike the other GPIOs it can only have an internal pull-down, never a pull-up, so INPUT_PULLUP does not work on it.",
+   "ref": "Section 4.1 General Purpose Input/Output Interface (GPIO); Table 2-1 (pin 8, XPD_DCDC = GPIO16)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "adc",
+   "kind": "voltage",
+   "sev": "warn",
+   "gpios": [
+    "A0"
+   ],
+   "title": "ADC input: the chip itself takes 0 to 1.0 V",
+   "text": "The chip's analog input (TOUT) measures 0 to 1.0 V when connected to an external circuit; 3.3 V straight on the bare chip pin is out of range. Boards usually put a voltage divider in front of their A0 pad, so read your board's own maximum for A0 before you wire a sensor.",
+   "ref": "Section 4.9 ADC; 'Hardware Design' note: input voltage range is 0 to 1.0 V when TOUT is connected to an external circuit",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "uart0",
+   "kind": "uart",
+   "sev": "info",
+   "gpios": [
+    "1",
+    "3"
+   ],
+   "title": "UART0 / USB-serial",
+   "text": "GPIO1 (U0TXD) and GPIO3 (U0RXD) are the chip's serial port, used for flashing and the boot log, so a module wired to them shares the download line.",
+   "ref": "Table 2-1 (pins 25 and 26)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "v",
+   "kind": "voltage",
+   "sev": "warn",
+   "gpios": "*",
+   "title": "Not 5 V tolerant",
+   "text": "The input high level is at most 3.6 V. A 5 V signal on any GPIO can damage the chip: use a voltage divider or level shifter.",
+   "ref": "Section 5.1 Table 5-1 Electrical Characteristics (VIH max = 3.6 V)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "i",
+   "kind": "current",
+   "sev": "info",
+   "gpios": "*",
+   "title": "Current per pin",
+   "text": "The datasheet gives a maximum of 12 mA per IO pin. Drive an LED through a resistor and anything bigger through a transistor.",
+   "ref": "Section 5.1 Table 5-1 (IMAX = 12 mA)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "pull",
+   "kind": "pull",
+   "sev": "info",
+   "gpios": "*",
+   "title": "Pull resistors: pull-up only",
+   "text": "Each GPIO can only have an internal pull-up (GPIO16 only a pull-down). There is no internal pull-down on GPIO0 to GPIO15, so add an external resistor if you need one.",
+   "ref": "Section 4.1 GPIO",
+   "src": [
+    0
+   ]
+  }
+ ],
+ "valid": {
+  "min": 0,
+  "max": 16
+ },
+ "aliases": {
+  "TX": 1,
+  "TX0": 1,
+  "TXD0": 1,
+  "RX": 3,
+  "RX0": 3,
+  "RXD0": 3
+ },
+ "also": [
+  "A0"
+ ],
+ "caps": [
+  {
+   "id": "pwm",
+   "cap": "pwm",
+   "gpios": [
+    "12",
+    "15",
+    "14",
+    "4"
+   ],
+   "src": [
+    0
+   ],
+   "ref": "Section 4.7 Pulse-Width Modulation (PWM), Table 4-7 (PWM0 = GPIO12, PWM1 = GPIO15, PWM2 = GPIO14, PWM3 = GPIO4)",
+   "text": "The datasheet defines four PWM outputs on these pins."
+  }
+ ]
+}

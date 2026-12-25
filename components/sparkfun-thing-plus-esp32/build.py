@@ -18,4 +18,13 @@ for r, row in enumerate(extra):
             kit.pin_anchor(h["id"], h["x"], h["y"] + out * st, 2.4)
         else:
             kit.pin_anchor(h["id"], h["x"] + out * st, h["y"], 2.4)
+# ESP32-WROOM-32D module (18 x 25.5 mm, shield over all but the 6.3 mm antenna end), antenna end 1 mm from the board edge (SparkFun product photo)
+_modp = kit.mat("module_pcb", (0.02, 0.03, 0.05), 0, .5)
+_top = g["height"] / 2 - 1.0
+kit.box("module_pcb", 18.0, 25.5, 0.8, 0, _top - 12.75, 1.6, _modp)
+kit.box("rf_shield", 17.6, 19.2, 2.3, 0, _top - 6.3 - 9.6, 2.4, kit.mat("steel_mod", (0.72, 0.73, 0.75), 1, .38), 0.2)
+fam.chip_text("ESP32-WROOM-32D", 1.2, 0, _top - 6.3 - 9.6, 4.71, 1.5708)
+for _k in range(5):
+    _u = _top - 0.9 - _k * 1.0
+    kit.box("antenna", 11.0, 0.35, 0.03, 0, _u, 2.4, kit.mat("gold_mod", (0.9, 0.68, 0.32), 1, .3))
 kit.export()

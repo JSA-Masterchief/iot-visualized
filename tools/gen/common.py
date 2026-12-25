@@ -38,6 +38,10 @@ def emit(cid, build, data, sketch_name, sketch, ext="ino"):
     data["code"]["file"] = f"code/{sketch_name}/{sketch_name}.{ext}"
     (d / "component.json").write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
     (d / "code" / sketch_name / f"{sketch_name}.{ext}").write_text(textwrap.dedent(sketch).lstrip(), encoding="utf-8")
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import w1_review                      # board model fixes from the W1 review; no-op for every other id
+    w1_review.apply(cid)
 
 
 def dip_build(doc, pins, label, sub="", wide=False):

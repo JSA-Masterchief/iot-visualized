@@ -1,6 +1,7 @@
 """Feather RP2350 with HSTX (Adafruit). Units: mm. Outline, holes and header pads come from Adafruit's Eagle file Adafruit Feather RP2350.brd in Adafruit-Feather-RP2350-PCB. Header pad names come from Adafruit's pin diagram or photo (see sources).  Chip and connectors are simplified boxes sized to their pads."""
 
 import math
+import re
 import kit, fam
 
 
@@ -47,9 +48,34 @@ def eagle_big(g, t, p):
             kit.box("segdisp", w, h, d, x, y, z0, black, 0.2)
             kit.box("segface", w * 0.9, h * 0.8, 0.05, x, y, face - (0.05 if b.get("bottom") else 0), glass)
         elif k == "rfmod":
-            kit.box("module", w, h, d, x, y, z0, steel, 0.2)
-            if b["name"] == g.get("main") and b.get("value"):
-                fam.chip_text(b["value"][:10], min(w, h) * 0.12 + 0.3, x, y, face + 0.02)
+            mi = g.get("modinfo") if b["name"] == g.get("main") else None
+            if mi:
+                # module PCB 0.8 mm, shield over (length - antenna), schematic gold antenna meander in the antenna zone
+                horiz = w >= h
+                L, Wd, c = (w, h, x) if horiz else (h, w, y)
+                sgn = 1 if c > 0 else -1
+                kit.box("module_pcb", w, h, 0.8, x, y, z0, kit.mat("big_modpcb", (0.02, 0.03, 0.05), 0, .5), 0.05)
+                sl = L - mi["ant"]
+                sc = c - sgn * mi["ant"] / 2
+                sx, sy = (sc, y) if horiz else (x, sc)
+                kit.box("module", sl if horiz else Wd - 0.4, Wd - 0.4 if horiz else sl, d - 0.8, sx, sy, z0 + 0.8, steel, 0.2)
+                fam.chip_text(mi["label"], 1.0, sx, sy, face + 0.02, 0 if horiz else 1.5708)
+                u0 = c + sgn * (L / 2 - mi["ant"]) + sgn * 0.8
+                step = (mi["ant"] - 1.6) / 5
+                vv = Wd / 2 - 1.5
+                pts = []
+                for kk in range(6):
+                    u = u0 + sgn * kk * step
+                    a, bb = (-vv, vv) if kk % 2 == 0 else (vv, -vv)
+                    pts += [(a, u), (bb, u)]
+                for (v0, u0_), (v1, u1_) in zip(pts, pts[1:]):
+                    p0 = (u0_, y + v0) if horiz else (x + v0, u0_)
+                    p1 = (u1_, y + v1) if horiz else (x + v1, u1_)
+                    kit.box("antenna", abs(p1[0] - p0[0]) + 0.3, abs(p1[1] - p0[1]) + 0.3, 0.03, (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, z0 + 0.8, kit.mat("big_gold", (0.9, 0.68, 0.32), 1, .3))
+            else:
+                kit.box("module", w, h, d, x, y, z0, steel, 0.2)
+                if b["name"] == g.get("main") and b.get("value"):
+                    fam.chip_text(b["value"][:10], min(w, h) * 0.12 + 0.3, x, y, face + 0.02)
         elif k == "trimpot":
             kit.box("trimpot", w, h, d, x, y, z0, kit.mat("big_trim", (0.1, 0.2, 0.6), 0, .5), 0.2)
         elif k == "electro":
@@ -99,6 +125,20 @@ def eagle_multi(g, colour, parts_at, anchored, t=1.6):
                     kit.mat("qt_white", (0.9, 0.88, 0.82), 0, .5), 0.1)
             continue
         if "TERMBLOCK" in pk or "USB" in pk or "MICROSD" in pk:
+            continue
+        nm_ = e["name"].upper()
+        if nm_.startswith("SW") and len(pads) >= 4 and "BTN" in pk:
+            mm_ = re.search(r"(\d+\.?\d*)X(\d+\.?\d*)", pk)
+            bx_, by_ = (float(mm_.group(1)), float(mm_.group(2))) if mm_ else (x1 - x0 + 0.8, y1 - y0 + 0.8)
+            if (x1 - x0 >= y1 - y0) != (bx_ >= by_):
+                bx_, by_ = by_, bx_
+            kit.box("tact", bx_, by_, 1.8, mx, my, t, kit.mat("tact_steel", (0.72, 0.73, 0.75), 1, .38), 0.15)
+            kit.cyl("tact_cap", min(bx_, by_) * 0.32, 0.5, mx, my, t + 1.8, p["ic"], 16)
+            continue
+        if ("LED" in pk and ("3535" in pk or "1515" in pk)) or "SK6805" in pk or "WS2812" in (e.get("value") or "").upper():
+            sz_ = 3.5 if "3535" in pk else 1.5
+            kit.box("neopixel", sz_, sz_, 1.0 if sz_ > 2 else 0.8, mx, my, t, kit.mat("neo_white", (0.9, 0.9, 0.85), 0, .4), 0.1)
+            kit.cyl("neopixel_lens", sz_ * 0.32, 0.05, mx, my, t + (1.0 if sz_ > 2 else 0.8), kit.mat("neo_lens", (0.95, 0.85, 0.55), 0, .3), 20)
             continue
         if len(pads) == 2:
             L = math.hypot(x1 - x0, y1 - y0)

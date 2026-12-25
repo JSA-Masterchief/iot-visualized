@@ -114,7 +114,8 @@ setp(ev["pins"], "D1", text="TX of Serial1.", tags=["Serial1 TX"], kind="gpio")
 setp(ev["pins"], "D10", tags=["PWM"])
 setp(ev["pins"], "D8", tags=["SPI SS"])
 setp(ev["pins"], "VIN", text="Input to the onboard regulator (see the datasheet's power tree for the allowed range).", tags=["regulated to 5 V"])
-ev_build = head_of(src("arduino-nano"), "# mini-B USB") + '''
+NANO_GREEN = 'kit.mat("pcb_nano_green", (0.0, 0.25, 0.20), 0, .5)'   # the classic Nano is teal-green (W1 review); the Every and ESP32 boards keep the blue
+ev_build = head_of(src("arduino-nano"), "# mini-B USB").replace(NANO_GREEN, 'P["pcb_blue"]') + '''
 # Nano Every: micro-USB, ATmega4809 and an ATSAMD11 USB bridge (approximate placement)
 kit.box("usb_micro", 7.5, 5.6, 2.6, 19.6, 0, BT, P["steel"], 0.15)
 kit.part_anchor("usb", 19.0, 0, BT + 3.6)
@@ -181,7 +182,7 @@ setp(esp["pins"], "5V", id="VBUS", name="VBUS", text="5 V from the USB-C port (o
 setp(esp["pins"], "RESET_2", id="B1", name="B1 (BOOT1)", kind="ctl", text="Boot mode pin 1 (takes this RST's place on the Nano ESP32).", tags=["boot"])
 setp(esp["pins"], "VIN", text="Input, 6 to 21 V, to the onboard buck converter.", tags=["6-21 V"])
 setp(esp["pins"], "3V3", text="3.3 V from the buck converter, the board's logic supply.")
-esp_build = head_of(src("arduino-nano"), "# mini-B USB").replace('"AREF", ', '"B0", ').replace('"5V", "RESET_2"', '"VBUS", "B1"') + '''
+esp_build = head_of(src("arduino-nano"), "# mini-B USB").replace(NANO_GREEN, 'P["pcb_blue"]').replace('"AREF", ', '"B0", ').replace('"5V", "RESET_2"', '"VBUS", "B1"') + '''
 # Nano ESP32: USB-C, the u-blox NORA-W106 module (ESP32-S3) with its antenna (approximate placement)
 kit.box("usb_c", 9.0, 7.4, 3.2, 19.4, 0, BT, P["steel"], 1.2)
 kit.part_anchor("usb", 19.0, 0, BT + 4.0)

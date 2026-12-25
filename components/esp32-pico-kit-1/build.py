@@ -10,7 +10,7 @@ P = kit.palette()
 BT = 1.6
 W, H = 20.30, 47.00
 XL, XR = -8.95, 8.95
-board = kit.box("pcb", W, H, BT, 0, 0, 0, P["pcb_teal"])
+board = kit.box("pcb", W, H, BT, 0, 0, 0, P["pcb"])
 for side, x in (("J3", XL), ("J2", XR)):
     for i in range(18):
         y = 21.59 - i * 2.54

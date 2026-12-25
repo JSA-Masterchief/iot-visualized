@@ -6,10 +6,12 @@ import kit, fam
 kit.start()
 P = kit.palette()
 BT = 1.1
-kit.box("pcb", 18.0, 23.5, BT, 0, 0, 0, kit.mat("pcb_rp2040_zero", (0.03, 0.14, 0.42), 0, .5), 0.0)
-kit.box("usb_c", 8.9, 7.4, 3.2, 0, 10.45, BT, P["steel"], 0.8)
-kit.box("boot_btn", 2.2, 2.2, 1.4, -5.2, -4.2, BT, P["steel"], 0.2)
-kit.box("reset_btn", 2.2, 2.2, 1.4, 5.2, -4.2, BT, P["steel"], 0.2)
+kit.box("pcb", 18.0, 23.5, BT, 0, 0, 0, kit.mat("pcb_rp2040_zero", (0.017, 0.107, 0.33), 0, .5), 0.0)
+kit.box("usb_c", 8.9, 7.4, 3.2, 0, 8.9, BT, P["steel"], 0.8)
+kit.box("boot_btn", 3.9, 3.9, 1.4, -5.9, -5.35, BT, P["steel"], 0.2)
+kit.cyl("boot_cap", 1.1, 0.4, -5.9, -5.35, BT + 1.4, P["ic"], 16)
+kit.box("reset_btn", 3.9, 3.9, 1.4, 4.3, -5.35, BT, P["steel"], 0.2)
+kit.cyl("reset_cap", 1.1, 0.4, 4.3, -5.35, BT + 1.4, P["ic"], 16)
 kit.box("rp2040", 7.0, 7.0, 0.9, 0, -1.0, -0.9, P["ic"], 0.05)
 fam.chip_text("RP2040-Zero", 1.0, 0, 3.0, BT + 0.01)
 kit.cyl("pad", 0.6, 0.04, -8.3, 9.5, BT, P["gold"], 20)
@@ -62,4 +64,6 @@ kit.part_anchor("mcu", 0, -1.0, -2.2)
 kit.part_anchor("usb", 0, 10.45, BT + 2.6)
 kit.part_anchor("boot", -5.2, -4.2, BT + 2.0)
 kit.part_anchor("reset", 5.2, -4.2, BT + 2.0)
+# W9 review additions
+kit.box("rgb_led", 2.7, 2.7, 0.8, 0.0, -4.7, BT, P["white"], 0.1)       # WS2812B on GP16, front view photo
 kit.export()

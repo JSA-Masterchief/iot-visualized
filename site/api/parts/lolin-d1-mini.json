@@ -61,6 +61,19 @@
     "kind": "analog",
     "text": "A0: the board's only analog input (pinout drawing). The product page gives 3.2 V as the maximum input, so never feed it 3.3 V or 5 V.",
     "tags": [],
+    "chipio": "A0",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "warn",
+      "title": "ADC input: the chip itself takes 0 to 1.0 V",
+      "text": "The chip's analog input (TOUT) measures 0 to 1.0 V when connected to an external circuit; 3.3 V straight on the bare chip pin is out of range. Boards usually put a voltage divider in front of their A0 pad, so read your board's own maximum for A0 before you wire a sensor.",
+      "ref": "Section 4.9 ADC; 'Hardware Design' note: input voltage range is 0 to 1.0 V when TOUT is connected to an external circuit",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "adc"
     ],
@@ -72,6 +85,19 @@
     "kind": "gpio",
     "text": "GPIO16: general I/O at 3.3 V logic (pinout drawing). The drawing does not print the Arduino D-names; the product page says interrupt, PWM and one-wire work on the digital pins except D0.",
     "tags": [],
+    "chipio": "16",
+    "traps": [
+     {
+      "kind": "no_pull",
+      "sev": "warn",
+      "title": "GPIO16: deep-sleep wake, pull-down only",
+      "text": "GPIO16 is the XPD_DCDC pin used for deep-sleep wake-up (it must be wired to RST for that). Unlike the other GPIOs it can only have an internal pull-down, never a pull-up, so INPUT_PULLUP does not work on it.",
+      "ref": "Section 4.1 General Purpose Input/Output Interface (GPIO); Table 2-1 (pin 8, XPD_DCDC = GPIO16)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "wake"
     ],
@@ -83,8 +109,10 @@
     "kind": "gpio",
     "text": "GPIO14: labelled SCK on the pinout drawing (SPI clock).",
     "tags": [],
+    "chipio": "14",
     "caps": [
-     "spi_sck"
+     "spi_sck",
+     "pwm"
     ],
     "capnote": "Hardware SPI clock (HSPI_CLK)."
    },
@@ -94,8 +122,10 @@
     "kind": "gpio",
     "text": "GPIO12: labelled MISO on the pinout drawing (SPI data in).",
     "tags": [],
+    "chipio": "12",
     "caps": [
-     "spi_miso"
+     "spi_miso",
+     "pwm"
     ],
     "capnote": "Hardware SPI data in (HSPI_MISO)."
    },
@@ -105,6 +135,7 @@
     "kind": "gpio",
     "text": "GPIO13: labelled MOSI on the pinout drawing (SPI data out).",
     "tags": [],
+    "chipio": "13",
     "caps": [
      "spi_mosi"
     ],
@@ -116,8 +147,23 @@
     "kind": "strap",
     "text": "GPIO15: a strapping pin (MTDO, ESP8266 datasheet). Its level at reset selects the boot mode, so keep external loads off it during power-up.",
     "tags": [],
+    "chipio": "15",
+    "traps": [
+     {
+      "kind": "strap",
+      "sev": "danger",
+      "title": "Boot level: GPIO15 (MTDO)",
+      "text": "Must be pulled low at boot (straight to GND or an external pull-down). Held high, the esptool docs say nothing on the ESP8266 will work as expected: it will not boot from flash. A sensor or pull-up on it is a boot failure.",
+      "ref": "esptool Boot Mode Selection, 'Required Pins' table (GPIO15); datasheet Table 2-1 (pin 13, MTDO = GPIO15)",
+      "src": [
+       1,
+       0
+      ]
+     }
+    ],
     "caps": [
-     "spi_cs"
+     "spi_cs",
+     "pwm"
     ],
     "capnote": "Hardware SPI chip select (HSPI_CS)."
    },
@@ -135,6 +181,19 @@
     "kind": "uart",
     "text": "UART transmit (labelled TX on the pinout drawing). It is wired to the board's CH340 USB-serial chip, which uploads and Serial output use, so a module on this pin shares that link. Connect it to the RX of a serial module.",
     "tags": [],
+    "chipio": "1",
+    "traps": [
+     {
+      "kind": "uart",
+      "sev": "info",
+      "title": "UART0 / USB-serial",
+      "text": "GPIO1 (U0TXD) and GPIO3 (U0RXD) are the chip's serial port, used for flashing and the boot log, so a module wired to them shares the download line.",
+      "ref": "Table 2-1 (pins 25 and 26)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "uart_tx"
     ],
@@ -146,6 +205,19 @@
     "kind": "uart",
     "text": "UART receive (labelled RX on the pinout drawing). It is wired to the board's CH340 USB-serial chip, which uploads and Serial output use, so a module on this pin shares that link. Connect it to the TX of a serial module.",
     "tags": [],
+    "chipio": "3",
+    "traps": [
+     {
+      "kind": "uart",
+      "sev": "info",
+      "title": "UART0 / USB-serial",
+      "text": "GPIO1 (U0TXD) and GPIO3 (U0RXD) are the chip's serial port, used for flashing and the boot log, so a module wired to them shares the download line.",
+      "ref": "Table 2-1 (pins 25 and 26)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "uart_rx"
     ],
@@ -157,6 +229,7 @@
     "kind": "gpio",
     "text": "GPIO5: labelled SCL on the pinout drawing (I2C clock).",
     "tags": [],
+    "chipio": "5",
     "caps": [
      "i2c_scl"
     ],
@@ -168,8 +241,10 @@
     "kind": "gpio",
     "text": "GPIO4: labelled SDA on the pinout drawing (I2C data).",
     "tags": [],
+    "chipio": "4",
     "caps": [
-     "i2c_sda"
+     "i2c_sda",
+     "pwm"
     ],
     "capnote": "Arduino's default I2C data pin (SDA, Wire)."
    },
@@ -179,6 +254,19 @@
     "kind": "strap",
     "text": "GPIO0: a strapping pin (ESP8266 datasheet). Its level at reset selects the boot mode, so keep external loads off it during power-up.",
     "tags": [],
+    "chipio": "0",
+    "traps": [
+     {
+      "kind": "strap",
+      "sev": "warn",
+      "title": "Boot mode: GPIO0",
+      "text": "Read at reset. Low starts the ROM serial bootloader (upload mode); high runs the program from flash. A button, sensor or LED that holds it low at power-up keeps the board in upload mode.",
+      "ref": "esptool Boot Mode Selection, 'Select Bootloader Mode' (ESP8266); datasheet Table 2-1 (pin 15, GPIO0)",
+      "src": [
+       1
+      ]
+     }
+    ],
     "caps": [],
     "capnote": "General I/O pin. The datasheet also lists it as SPI_CS2."
    },
@@ -188,6 +276,29 @@
     "kind": "strap",
     "text": "GPIO2: labelled LED on the pinout drawing. The on-board LED is on this pin. It is also a strapping pin (ESP8266 datasheet): keep external loads off it during power-up.",
     "tags": [],
+    "chipio": "2",
+    "traps": [
+     {
+      "kind": "strap",
+      "sev": "warn",
+      "title": "Boot level: GPIO2",
+      "text": "Must be high or unconnected at boot (it has an internal weak pull-up). In bootloader mode the ROM turns GPIO2 into an output carrying UART TX, so do not tie it straight to VCC or to a peripheral that dislikes that.",
+      "ref": "esptool Boot Mode Selection, 'Required Pins' table (GPIO2)",
+      "src": [
+       1
+      ]
+     },
+     {
+      "kind": "strap",
+      "sev": "warn",
+      "title": "On-board LED on a strapping pin",
+      "text": "This board connects its LED to this pin, which the chip also reads at reset (Boot level: GPIO2). The LED's circuit can pull the pin to a level that changes the boot; keep that in mind before adding your own load.",
+      "ref": "esptool Boot Mode Selection, 'Required Pins' table (GPIO2)",
+      "src": [
+       1
+      ]
+     }
+    ],
     "caps": [
      "led"
     ],
@@ -272,14 +383,70 @@
     "label": "LOLIN D1 mini pinout drawing",
     "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_5_16x9.png",
     "used_for": "pin capabilities: header pin names and their GPIO numbers on this board"
+   },
+   {
+    "label": "ESP8266EX Datasheet (Espressif, 2025.11)",
+    "url": "https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf",
+    "used_for": "pin capabilities: pwm on this chip: Section 4.7 Pulse-Width Modulation (PWM), Table 4-7 (PWM0 = GPIO12, PWM1 = GPIO15, PWM2 = GPIO14, PWM3 = GPIO4)"
    }
   ],
-  "model_notes": "Outline and holes (25.4 x 34.3 mm, holes about 2.0 mm, 2.5 mm from the sides and 3.3 mm from the top) and the 16 header pads (one column per side at +-11.43 mm, 2.54 mm pitch, first row 7.7 mm from the top edge) come from the LOLIN dimension drawing and the pinout drawing. The product page gives the size as 34.2 x 25.6 mm; the drawing is used here and the difference is under 0.5 mm. The chip, flash, USB-C, switch and I2C port are simplified boxes placed by eye. The ESP8266 is not in the sources as a datasheet, so no register or electrical limits are stated beyond the product page's.",
+  "model_notes": "Outline and holes (25.4 x 34.3 mm, holes about 2.0 mm, 2.5 mm from the sides and 3.3 mm from the top) and the 16 header pads (one column per side at +-11.43 mm, 2.54 mm pitch, first row 7.7 mm from the top edge) come from the LOLIN dimension drawing and the pinout drawing. The product page gives the size as 34.2 x 25.6 mm; the drawing is used here and the difference is under 0.5 mm. The chip, flash, USB-C, switch and I2C port are simplified boxes placed by eye. The ESP8266 is not in the sources as a datasheet, so no register or electrical limits are stated beyond the product page's. [W1 review] PCB colour made the deeper blue of the LOLIN pinout art / product (the earlier tint was too pale).",
   "code": {
    "title": "Blink the LED and read A0",
    "fqbn": "esp8266:esp8266:d1_mini",
    "libraries": [],
    "file": "code/blink_and_a0/blink_and_a0.ino"
+  },
+  "chip": {
+   "id": "esp8266",
+   "name": "ESP8266EX",
+   "sources": [
+    {
+     "label": "ESP8266EX Datasheet (Espressif, 2025.11)",
+     "url": "https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf",
+     "used_for": "pin definitions, GPIO pull resistors, ADC range, electrical characteristics"
+    },
+    {
+     "label": "esptool v4.8.1: Boot Mode Selection (ESP8266)",
+     "url": "https://github.com/espressif/esptool/blob/v4.8.1/docs/en/advanced-topics/boot-mode-selection.rst",
+     "used_for": "boot pin levels: GPIO0, GPIO2, GPIO15"
+    }
+   ],
+   "general": [
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Not 5 V tolerant",
+     "text": "The input high level is at most 3.6 V. A 5 V signal on any GPIO can damage the chip: use a voltage divider or level shifter.",
+     "ref": "Section 5.1 Table 5-1 Electrical Characteristics (VIH max = 3.6 V)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "current",
+     "sev": "info",
+     "title": "Current per pin",
+     "text": "The datasheet gives a maximum of 12 mA per IO pin. Drive an LED through a resistor and anything bigger through a transistor.",
+     "ref": "Section 5.1 Table 5-1 (IMAX = 12 mA)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "pull",
+     "sev": "info",
+     "title": "Pull resistors: pull-up only",
+     "text": "Each GPIO can only have an internal pull-up (GPIO16 only a pull-down). There is no internal pull-down on GPIO0 to GPIO15, so add an external resistor if you need one.",
+     "ref": "Section 4.1 GPIO",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 12,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip GPIOs by the pin names printed on the board (IOn / GPIOn / GPn = GPIO n)."
   },
   "url": "https://jsa-masterchief.github.io/iot-visualized/components/lolin-d1-mini/",
   "model": "https://jsa-masterchief.github.io/iot-visualized/components/lolin-d1-mini/model.glb"

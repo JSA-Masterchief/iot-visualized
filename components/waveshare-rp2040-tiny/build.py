@@ -8,7 +8,7 @@ import kit, fam
 kit.start()
 P = kit.palette()
 BT = 1.6
-kit.box("pcb", 18.0, 23.5, BT, 0, 0, 0, kit.mat("pcb_tiny", (0.03, 0.14, 0.42), 0, .5), 0.0)
+kit.box("pcb", 18.0, 23.5, BT, 0, 0, 0, kit.mat("pcb_tiny", (0.017, 0.107, 0.33), 0, .5), 0.0)
 kit.box("fpc", 5.0, 2.0, 1.8, -0.2, 10.4, BT, P["plastic"], 0.1)
 kit.box("rp2040", 6.5, 6.5, 0.9, 2.3, -1.9, BT, P["ic"], 0.05)
 fam.chip_text("RP2040", 0.9, 2.3, -1.9, BT + 0.91)

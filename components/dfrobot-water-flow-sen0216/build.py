@@ -5,7 +5,9 @@ import kit, fam
 kit.start()
 P = kit.palette()
 BT = 1.6
-kit.box("housing", 36.0, 26.0, 26.0, 0.0, 0.0, 0.0, P["white"], 1.0)
+kit.cyl("turbine_housing", 13.0, 26.0, 0.0, 0.0, 0.0, P["white"], 48)   # W9: round turbine body
+kit.box("channel", 36.0, 13.0, 13.0, 0.0, 0.0, 6.5, P["white"], 1.0)
+kit.cyl("lead", 1.8, 12.0, 0.0, 0.0, 26.0, P["ic"], 16)
 kit.cyl("fitting_left", 3.5, 11.0, -23.5, 0.0, 13.0, P["plastic"], 24, axis="X")
 kit.cyl("fitting_right", 3.5, 11.0, 23.5, 0.0, 13.0, P["plastic"], 24, axis="X")
 kit.box("lead_block", 8.0, 4.0, 4.0, 0.0, 14.0, 4.0, P["plastic"], 0.3)

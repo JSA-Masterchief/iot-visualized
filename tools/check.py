@@ -15,6 +15,9 @@ What it enforces:
 import json, os, re, shutil, struct, subprocess, sys, time, urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chipfacts  # noqa: E402  (chip-level pin knowledge, data/chips)
+
 ROOT = Path(__file__).resolve().parent.parent
 COMP = ROOT / "components"
 SITE = ROOT / "site" / "components"
@@ -52,6 +55,7 @@ def load_all():
             caps = d / "pincaps.json"
             if caps.exists():
                 comps[d.name]["_caps"] = json.loads(caps.read_text(encoding="utf-8"))
+    chipfacts.attach(comps)                      # per-pin traps from data/chips (strapping, flash, ADC2 + Wi-Fi ...)
     return comps
 
 
@@ -79,6 +83,11 @@ def load_projects():
     return out
 
 
+def _n(v):
+    """A number as the browser prints it (9.0 -> 9), so check_link and checkLink word a message alike."""
+    return str(int(v)) if isinstance(v, float) and v == int(v) else str(v)
+
+
 def check_link(a, b, w, va=None, vb=None):
     """Problems with joining pin a of one part to pin b of another (va/vb: each part's supply voltage)."""
     out = []
@@ -103,11 +112,11 @@ def check_link(a, b, w, va=None, vb=None):
                 drives = vs or 0
             need = dst.get("min_high_v", 0)
             if need and drives and drives < need and not w.get("via"):
-                out.append(f"{src['name']} gives {drives} V for a high, but {dst['name']} needs {need} V")
+                out.append(f"{src['name']} gives {_n(drives)} V for a high, but {dst['name']} needs {_n(need)} V")
         if src["kind"] == "power" and "volts" in src and dst["kind"] == "power" and "accepts" in dst:
             lo, hi = dst["accepts"]
             if not (lo <= src["volts"] <= hi):
-                out.append(f"{src['name']} supplies {src['volts']} V but {dst['name']} accepts {lo}-{hi} V")
+                out.append(f"{src['name']} supplies {_n(src['volts'])} V but {dst['name']} accepts {_n(lo)}-{_n(hi)} V")
     return out
 
 
@@ -118,6 +127,8 @@ def check_project(pid, pj, comps, errs):
             E(f"missing '{k}'")
     if pj.get("id") != pid:
         E("id does not match folder name")
+    for m in contributor_problems(pj):
+        E(m)
     board = comps.get(pj.get("board"))
     if not board or board["category"] != "board":
         E(f"board '{pj.get('board')}' is not a board on the site"); return
@@ -195,6 +206,21 @@ def check_caps(cid, c, errs):
             E(f"pin {pid}: say which source (src) backs it")
 
 
+GH_HANDLE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
+
+
+def contributor_problems(obj):
+    """Optional 'contributor': a GitHub handle (or a list of them) credited on the part/project page. Handles only, no emails."""
+    v = obj.get("contributor")
+    if v is None:
+        return []
+    hs = [v] if isinstance(v, str) else v
+    if not isinstance(hs, list) or not hs:
+        return ["'contributor' must be a GitHub handle or a non-empty list of handles"]
+    return [f"contributor '{h}' is not a GitHub handle (letters, digits, hyphens; no @, no email)" for h in hs
+            if not (isinstance(h, str) and GH_HANDLE.match(h))]
+
+
 def check_component(cid, c, errs):
     E = lambda m: errs.append(f"{cid}: {m}")
     for k in REQUIRED:
@@ -230,6 +256,8 @@ def check_component(cid, c, errs):
             E(f"source '{s.get('label')}' must say what it was used for")
     if not c.get("sources"):
         E("no sources: every fact needs one")
+    for m in contributor_problems(c):
+        E(m)
 
     glb = SITE / cid / "model.glb"
     if "--no-models" in sys.argv:
@@ -350,6 +378,269 @@ def supply_of(c, comps):
     return max(seen) if seen else None
 
 
+SIGNAL_KINDS = ("sig_in", "sig_out", "io", "anode", "cathode", "lead")
+
+
+def pin_advice(spin, board, bpin, w=None):
+    """Advice (not errors) from the chip-level facts on the board pin (bpin['traps'], see tools/chipfacts.py).
+    Kept equal to pinAdvice() in site/assets/rules.js (tests/test_rules_js.py compares them)."""
+    out = []
+    sk = spin["kind"]
+    if (w or {}).get("tie") or sk not in SIGNAL_KINDS:
+        return out
+    bname = f"{board['name']} {bpin['name']}"
+    analog = "analog" in str(spin.get("text", "")).lower()
+    for t in bpin.get("traps") or []:
+        k = t["kind"]
+        if k == "strap" and sk in SIGNAL_KINDS:
+            out.append(f"{bname} is a boot-strapping pin ({t['title']}): what {spin['name']} does to it at reset can change how the board boots")
+        elif k == "flash":
+            out.append(f"{bname} is wired to the flash ({t['title']}); do not connect {spin['name']} to it")
+        elif k == "usb" and sk in SIGNAL_KINDS:
+            out.append(f"{bname} is a USB data pin; using it for {spin['name']} takes it away from USB")
+        elif k in ("input_only", "analog_only") and sk in ("sig_in", "io", "anode", "cathode") and bpin["kind"] != "input":
+            out.append(f"{bname} is input-only ({t['title']}); it cannot drive {spin['name']}")
+        elif k == "adc_wifi" and analog and "Wi-Fi" in (board.get("interfaces") or []):
+            out.append(f"{bname} is on ADC2, which Wi-Fi also uses: reading {spin['name']} with analogRead can fail while Wi-Fi is on")
+        elif k == "adc_unstable" and analog:
+            out.append(f"{bname} is on ADC2, whose results are not stable on this chip: use an ADC1 pin for {spin['name']}")
+    return out
+
+
+ADVICE = []                                      # chip-fact advice found while checking wires (printed, never fatal)
+
+
+# ---------- net-level rules (same answers as netRules() in site/assets/rules.js; tests/test_rules_js.py compares them) ----------
+_HEX = re.compile(r"0x[0-9a-f]{2}", re.I)
+_CURRENT_LABELS = ["operating current", "working current", "active current", "supply current", "current draw", "current"]
+_PULLUP_ON_BOARD = re.compile(r"(?:pull-?\s?ups?[^.]{0,40}\bon\s+the\s+(?:board|module|breakout)|\bon-?board[^.]{0,30}pull-?\s?ups?|with an? [^.]{0,12}pull-?\s?up on the board|built-?in[^.]{0,20}pull-?\s?ups?|internal pull-?\s?ups?[^.]{0,40}\b(?:enabled|wire)|pull-?\s?ups? (?:are )?(?:included|fitted))", re.I)
+_PULLUP_NONE = re.compile(r"\b(?:no|without|has no|not have an?)\s+(?:on-?board\s+|external\s+)?pull-?\s?ups?", re.I)
+_LEVEL_SHIFTER = re.compile(r"level[-_ ]?shift|txs01|bss138|pca9306|tca9517|logic-level-conv", re.I)
+_OPEN_DRAIN = re.compile(r"open[- ]?drain|open[- ]?collector|wired-or", re.I)
+_FLEX = re.compile(r"\bto\b|jumper|solder|addr\b|sdo|a0|a1|selectable|set by|up to|\bor\b|;", re.I)
+
+
+def _fmt_v(v):
+    r = int(v * 100 + 0.5) / 100 if v >= 0 else -int(-v * 100 + 0.5) / 100
+    return str(int(r)) if r == int(r) else str(r)
+
+
+def _ma_text(v):
+    return f"{_fmt_v(v / 1000)} A" if v >= 1000 else f"{_fmt_v(v * 1000)} uA" if v < 1 else f"{_fmt_v(v)} mA"
+
+
+def i2c_address(specs):
+    """{'addr': [ints], 'fixed': bool} from a part's specs, or None when the data has no I2C address."""
+    row = next((r for r in (specs or []) if re.search("address", r[0], re.I) and not re.search("(mac|ip|bluetooth|ble|memory|register)", r[0], re.I)), None)
+    if not row:
+        return None
+    toks = _HEX.findall(str(row[1]))
+    if not toks:
+        return None
+    addr = list(dict.fromkeys(int(t, 16) for t in toks))
+    return {"addr": addr, "fixed": not (_FLEX.search(str(row[1])) or len(addr) > 1)}
+
+
+def part_current(specs):
+    """{'ma': float, 'max': bool} from the part's own current figure, or None."""
+    for lab in _CURRENT_LABELS:
+        row = next((r for r in (specs or []) if r[0].lower() == lab), None)
+        if not row:
+            continue
+        m = re.search(r"(\d+(?:\.\d+)?)\s*(ua|µa|microamp\w*|ma|a)\b", str(row[1]), re.I)
+        if not m:
+            continue
+        u = m.group(2).lower()
+        ma = float(m.group(1)) * (1000 if u == "a" else 1 if u == "ma" else 0.001)
+        return {"ma": int(ma * 1000 + 0.5) / 1000, "max": bool(re.search(r"max|up to|peak|below|less than|or less", str(row[1]), re.I))}
+    return None
+
+
+def supply_limit(text):
+    """mA a supply pin says it can give, from its text, or None."""
+    m = re.search(r"(?:up to|about|only about|only|under|max(?:imum)?|can supply|supplies|gives?|provides?)\s+(?:of\s+)?~?(\d+(?:\.\d+)?)\s*(mA|A)\b|(\d+(?:\.\d+)?)\s*(mA|A)\s+(?:peak|max|maximum)\b", str(text or ""), re.I)
+    if not m:
+        return None
+    v = float(m.group(1) if m.group(1) is not None else m.group(3))
+    u = (m.group(2) if m.group(2) is not None else m.group(4)).lower()
+    return v * 1000 if u == "a" else v
+
+
+def i2c_role(pin):
+    nm = str(pin.get("name") or "").strip()
+    if re.match(r"^sda\d*$", nm, re.I):
+        return "sda"
+    if re.match(r"^scl\d*$", nm, re.I):
+        return "scl"
+    t = f"{pin.get('text') or ''} {' '.join(pin.get('tags') or [])}"
+    d, c = bool(re.search(r"\bSDA\b", t)), bool(re.search(r"\bSCL\b", t))
+    return "sda" if d and not c else "scl" if c and not d else None
+
+
+def net_rules(net):
+    """Problems that need the whole net. net = {name, volts, members: [{label, part, pin}], pullupV: [volts]}; returns [{sev, msg}]."""
+    out, mem = [], net.get("members") or []
+    who = lambda m: f"{m['label']} {m['pin']['name']}"
+    ptxt = lambda m: f"{m['pin'].get('text') or ''} {' '.join(m['pin'].get('tags') or [])}"
+    outs = [m for m in mem if m["pin"]["kind"] == "sig_out" and not _OPEN_DRAIN.search(ptxt(m))]
+    if len({m["label"] for m in outs}) > 1:
+        out.append({"sev": "error", "msg": f"output contention on {net['name']}: {', '.join(who(m) for m in outs)} all drive the same net"})
+    roles = [(m, i2c_role(m["pin"])) for m in mem]
+    roles = [(m, r) for m, r in roles if r]
+    pullup_v = net.get("pullupV") or []
+    for role in ("sda", "scl"):
+        on = [m for m, r in roles if r == role]
+        if len({m["label"] for m in on}) < 2:
+            continue
+        NAME = role.upper()
+        has = bool(pullup_v) or any(_PULLUP_ON_BOARD.search(m["pin"].get("text") or "") for m in on)
+        if not has:
+            none = [m for m in on if _PULLUP_NONE.search(m["pin"].get("text") or "")]
+            if none:
+                out.append({"sev": "warn", "msg": f"I2C {NAME} ({net['name']}) has no pull-up resistor: {', '.join(m['label'] for m in none)} say they have none on the board; add 2.2 to 10 kOhm to the supply"})
+            else:
+                labels = ", ".join(sorted(set(m["label"] for m in on)))
+                out.append({"sev": "info", "msg": f"I2C {NAME} ({net['name']}): no pull-up resistor is wired and the data does not say that any of {labels} has one on the board (most breakout boards do; bare chips and some boards do not)"})
+        board = next((m for m in on if m["part"]["category"] == "board"), None)
+        bus_v = max(pullup_v) if pullup_v else (board["part"].get("logic_v") if board else None)
+        if bus_v is not None and not any(_LEVEL_SHIFTER.search(m["part"]["id"]) for m in mem):
+            for m in on:
+                if m["part"]["category"] == "board":
+                    continue
+                if re.search(r"5\s?v[- ]tolerant|5\s?v tolerant", ptxt(m), re.I):
+                    continue
+                part = m["part"]
+                if part.get("max_input_v") is not None and part["max_input_v"] < bus_v:
+                    out.append({"sev": "error", "msg": f"{who(m)} accepts at most {_fmt_v(part['max_input_v'])} V but the I2C bus {net['name']} sits at {_fmt_v(bus_v)} V: add a level shifter"})
+                elif part.get("max_input_v") is None and part.get("logic_v") is not None and part["logic_v"] < bus_v:
+                    out.append({"sev": "warn", "msg": f"{who(m)}: {part['name']} is a {_fmt_v(part['logic_v'])} V logic part (its data gives no 5 V tolerance) on an I2C bus at {_fmt_v(bus_v)} V: use a level shifter unless its page says it is tolerant"})
+        if role == "sda":
+            by_addr, unknown = {}, []
+            for label, part in {m["label"]: m["part"] for m in on}.items():
+                if part["category"] == "board":
+                    continue
+                a = i2c_address(part.get("specs"))
+                if not a:
+                    unknown.append(label)
+                    continue
+                for ad in a["addr"][:1]:
+                    by_addr.setdefault(ad, []).append({"label": label, "fixed": a["fixed"]})
+            for ad, lst in by_addr.items():
+                if len(lst) > 1:
+                    hx = "0x" + format(ad, "X").rjust(2, "0")
+                    names = " and ".join(x["label"] for x in lst)
+                    if all(x["fixed"] for x in lst):
+                        out.append({"sev": "error", "msg": f"{names} both answer at I2C address {hx} on {net['name']} and it cannot be changed: they cannot share a bus (use a second bus or an I2C multiplexer)"})
+                    else:
+                        out.append({"sev": "warn", "msg": f"{names} both default to I2C address {hx} on {net['name']}: change one with its address jumpers or pin before they share a bus"})
+            if unknown and len(on) > 1:
+                out.append({"sev": "info", "msg": f"I2C {net['name']}: the data has no I2C address for {', '.join(unknown)}, so address clashes are not checked for it"})
+    if net.get("volts") is not None:
+        src = [m for m in mem if m["pin"]["kind"] == "power" and not m["pin"].get("accepts") and m["pin"].get("volts") is not None]
+        loads = list({m["label"]: m for m in mem if m["pin"]["kind"] == "power" and m["pin"].get("accepts") and m["part"]["category"] != "board"}.values())
+        if src and loads:
+            known, missing = [], []
+            for l in loads:
+                c = part_current(l["part"].get("specs"))
+                if c:
+                    known.append({"label": l["label"], **c})
+                else:
+                    missing.append(l["label"])
+            total = sum(k["ma"] for k in known)
+            lim = [{"m": s, "ma": supply_limit(s["pin"].get("text"))} for s in src]
+            lim = [x for x in lim if x["ma"] is not None]
+            lst = ", ".join(f"{k['label']} {'up to ' if k['max'] else ''}{_ma_text(k['ma'])}" for k in known)
+            if known:
+                if not lim:
+                    out.append({"sev": "info", "msg": f"current on {net['name']}: {lst} add up to {_ma_text(total)}; the data gives no current limit for {' / '.join(dict.fromkeys(who(s) for s in src))}, so it is not checked" + (f"; no current figure for {', '.join(missing)}" if missing else "")})
+                else:
+                    cap = min(x["ma"] for x in lim)
+                    frm = next(x for x in lim if x["ma"] == cap)["m"]
+                    tail = f" (and no figure for {', '.join(missing)})" if missing else ""
+                    if total > cap:
+                        out.append({"sev": "error", "msg": f"current on {net['name']}: {lst} add up to {_ma_text(total)}, more than the {_ma_text(cap)} that {who(frm)} can give{tail}"})
+                    elif total > cap * 0.8:
+                        out.append({"sev": "warn", "msg": f"current on {net['name']}: {lst} add up to {_ma_text(total)}, close to the {_ma_text(cap)} that {who(frm)} can give{tail}"})
+                    elif missing:
+                        out.append({"sev": "info", "msg": f"current on {net['name']}: known loads {_ma_text(total)} of {_ma_text(cap)} ({who(frm)}); no current figure for {', '.join(missing)}, so they are left out"})
+            elif missing:
+                out.append({"sev": "info", "msg": f"current on {net['name']}: the data has no current figure for {', '.join(missing)}, so the budget of {' / '.join(dict.fromkeys(who(s) for s in src))} is not checked"})
+    return out
+
+
+def project_nets(pj, comps):
+    """The nets of a project as net_rules wants them (resistors in 'via' wires split a net in two, as on the real board)."""
+    board = comps[pj["board"]]
+    parts = {"board": board}
+    for p in pj["parts"]:
+        parts[p["ref"]] = comps[p["id"]]
+    count = {}
+    for r, c in parts.items():
+        count[c["id"]] = count.get(c["id"], 0) + 1
+    seen, label = {}, {}
+    for r, c in parts.items():
+        seen[c["id"]] = seen.get(c["id"], 0) + 1
+        label[r] = f"{c['name']} #{seen[c['id']]}" if count[c["id"]] > 1 else c["name"]
+    parent = {}
+
+    def find(k):
+        while parent.setdefault(k, k) != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+
+    def ends(w):
+        a = w["from"].partition(":")
+        b = w["to"].partition(":") if ":" in w["to"] else ("board", ":", w["to"])
+        return (a[0], a[2]), (b[0], b[2])
+    splits = []
+    for w in pj["wiring"]:
+        a, b = ends(w)
+        if w.get("via") and not w.get("tie"):
+            find(a); find(b); splits.append((a, b))
+        else:
+            parent[find(a)] = find(b)
+    pinof = lambda ref, pid: next((q for q in parts[ref]["pins"] if q["id"] == pid), None) if ref in parts else None
+    first = {}
+    for k in list(parent):                  # pins of one part that share a name and are ground or the same supply are one net
+        q = pinof(*k)
+        if q and (q["kind"] == "gnd" or (q["kind"] == "power" and not q.get("accepts"))):
+            g = (k[0], q["kind"], q["name"], q.get("volts"))
+            if g in first:
+                parent[find(k)] = find(first[g])
+            else:
+                first[g] = k
+    groups = {}
+    for k in list(parent):
+        groups.setdefault(find(k), []).append(k)
+    pinof = lambda ref, pid: next((q for q in parts[ref]["pins"] if q["id"] == pid), None) if ref in parts else None
+    nets, of = [], {}
+    for g in groups.values():
+        mem = [{"label": label[r], "part": {k: parts[r].get(k) for k in ("id", "name", "category", "interfaces", "logic_v", "max_input_v", "specs")}, "pin": pinof(r, pid)} for r, pid in g]
+        mem = [m for m in mem if m["pin"]]
+        sup = [m for m in mem if m["pin"]["kind"] == "power" and not m["pin"].get("accepts") and m["pin"].get("volts") is not None]
+        gnd = [m for m in mem if m["pin"]["kind"] == "gnd"]
+        bpin = [m for m in mem if m["part"]["category"] == "board" and m["pin"]["kind"] in ("gpio", "analog", "input", "strap", "ctl", "uart", "flash")]
+        name = "GND" if gnd and not sup else (f"{sup[0]['pin']['name']} ({_fmt_v(sup[0]['pin']['volts'])} V)" if sup else (bpin[0]["pin"]["name"] if bpin else None))
+        net = {"name": name, "volts": sup[0]["pin"]["volts"] if sup else None, "members": mem, "pullupV": []}
+        nets.append(net)
+        for k in g:
+            of[k] = net
+    n = 0
+    for net in nets:
+        if not net["name"]:
+            n += 1
+            net["name"] = f"N{n}"
+    for a, b in splits:
+        na, nb = of[a], of[b]
+        if nb["volts"] is not None:
+            na["pullupV"].append(nb["volts"])
+        if na["volts"] is not None:
+            nb["pullupV"].append(na["volts"])
+    return nets
+
+
+
 def check_wiring(cid, c, comps, errs):
     pins = {p["id"]: p for p in c.get("pins", [])}
     sv = supply_of(c, comps)
@@ -365,6 +656,8 @@ def check_wiring(cid, c, comps, errs):
             errs.append(f"{cid}: wiring targets unknown pin '{bid}:{bp}'"); continue
         for m in check_wire(c, pins[w["pin"]], comps[bid], bpins[bp], w):
             errs.append(f"{cid}: wiring {w['pin']} -> {w['to']}: {m}")
+        for m in pin_advice(pins[w["pin"]], comps[bid], bpins[bp], w):
+            ADVICE.append(f"{cid}: wiring {w['pin']} -> {w['to']}: {m}")
 
 
 def fetch_ok(url):
@@ -387,7 +680,7 @@ def fetch_ok(url):
 def check_links(comps, errs):
     seen = {}                                    # many parts cite the same datasheet: fetch each URL once
     for cid, c in comps.items():
-        for s in c.get("sources", []) + (c.get("_caps") or {}).get("sources", []):
+        for s in c.get("sources", []) + (c.get("_caps") or {}).get("sources", []) + (c.get("_chip") or {}).get("sources", []):
             if s["url"] not in seen:
                 seen[s["url"]] = fetch_ok(s["url"])
                 print(f"  {'ok ' if seen[s['url']][0] else 'BAD'} {s['url']}")
@@ -460,8 +753,19 @@ def main():
     for cid, c in comps.items():
         check_wiring(cid, c, comps, errs)
     projects = load_projects()
+    n_info = 0
     for pid, pj in projects.items():
         check_project(pid, pj, comps, errs)
+        if not any(e.startswith(f"project {pid}:") for e in errs):          # the net rules need a project that wires up
+            for net in project_nets(pj, comps):
+                for r in net_rules(net):
+                    if r["sev"] == "error":
+                        errs.append(f"project {pid}: {r['msg']}")
+                    elif r["sev"] == "warn":
+                        ADVICE.append(f"project {pid}: {r['msg']}")
+                    else:
+                        n_info += 1
+    chipfacts.validate(comps, *chipfacts.load(), errs)
     if "--online" in sys.argv:
         print("checking source links")
         check_links(comps, errs)
@@ -475,6 +779,14 @@ def main():
         for e in errs:
             print("  x", e)
         sys.exit(1)
+    n_traps = sum(len(p.get("traps", [])) for c in comps.values() for p in c["pins"])
+    n_mapped = sum(1 for c in comps.values() for p in c["pins"] if "chipio" in p)
+    if ADVICE:
+        print(f"{len(ADVICE)} wiring note(s) from chip facts (advice, not errors):")
+        for a in ADVICE:
+            print("  -", a)
+    print(f"net rules: {n_info} note(s) where the data has no figure (pull-ups, I2C addresses, current limits); not errors")
+    print(f"chip facts: {n_mapped} board pins mapped to chip GPIOs, {n_traps} pin traps attached")
     print(f"ok: {len(comps)} components, {n_pins} pins, {n_wires} wires checked")
 
 

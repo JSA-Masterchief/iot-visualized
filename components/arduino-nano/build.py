@@ -10,7 +10,7 @@ import kit
 kit.start()
 P = kit.palette()
 BW, BH, BT = 43.2, 18.0, 1.6
-board = kit.box("pcb", BW, BH, BT, 0, 0, 0, P["pcb_blue"])
+board = kit.box("pcb", BW, BH, BT, 0, 0, 0, kit.mat("pcb_nano_green", (0.0, 0.25, 0.20), 0, .5))
 for x in (-20.32, 20.32):
     for y in (-7.62, 7.62):
         kit.drill(board, 0.9, x, y)

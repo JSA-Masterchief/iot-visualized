@@ -1,0 +1,156 @@
+{
+ "id": "stm32l432kc",
+ "name": "STM32L432KC",
+ "vdd": 3.3,
+ "sources": [
+  {
+   "label": "STM32L432KB/KC datasheet DS11451 Rev 4 (ST)",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l432kc.pdf",
+   "used_for": "pin I/O structure (FT = 5 V tolerant), absolute maximum ratings, output voltage and current limits"
+  },
+  {
+   "label": "UM1956 STM32 Nucleo-32 boards (MB1180), Rev 6 (ST)",
+   "url": "https://www.st.com/resource/en/user_manual/um1956-stm32-nucleo32-boards-mb1180-stmicroelectronics.pdf",
+   "used_for": "Arduino Nano connector wiring, ST-LINK virtual COM port, LED and solder bridges of the Nucleo-32 board"
+  }
+ ],
+ "facts": [
+  {
+   "id": "v",
+   "kind": "voltage",
+   "sev": "warn",
+   "gpios": "*",
+   "title": "Only FT pins take 5 V; the rest stop at 4.0 V",
+   "text": "The Nucleo runs its I/O at 3.3 V (IOREF is the 3.3 V reference), but Arduino shields assume 5 V. A pin the datasheet does not mark as 5 V tolerant (FT) must stay at or below 4.0 V absolute maximum; an FT pin may go to min(VDD, VDDA, VDDUSB) + 4.0 V. When in doubt, level-shift to 3.3 V.",
+   "ref": "Table 18 Voltage characteristics (VIN, FT_xxx and TT_xx pins); UM1956 Section 7.11 caution",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "i",
+   "kind": "current",
+   "sev": "info",
+   "gpios": "*",
+   "title": "Current per pin",
+   "text": "Absolute maximum 20 mA sunk or sourced per pin and 100 mA in total over all I/O pins. VOL of 0.4 V is only guaranteed at 8 mA, so treat 8 mA as the practical limit.",
+   "ref": "Table 19 Current characteristics (IIO(PIN), sum IIO(PIN)); Table 58 Output voltage characteristics",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "ft",
+   "kind": "voltage",
+   "sev": "info",
+   "gpios": [
+    "PA0",
+    "PA1",
+    "PA2",
+    "PA6",
+    "PA7",
+    "PA8",
+    "PA9",
+    "PA10",
+    "PA11",
+    "PA12",
+    "PB0",
+    "PB1",
+    "PB3",
+    "PB4",
+    "PB5",
+    "PB6",
+    "PB7",
+    "PC14",
+    "PC15"
+   ],
+   "title": "5 V tolerant (FT) pin",
+   "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum min(VDD, VDDA, VDDUSB) + 4.0 V. To sustain more than 4 V the internal pull-up and pull-down must be disabled. This limit is for the pin used as a digital input; do not put 5 V on it while it is an output.",
+   "ref": "Table 14 STM32L432xx pin definitions (I/O structure column; legend Table 13: FT 5 V tolerant, TT 3.6 V tolerant); Table 18 Voltage characteristics (VIN, FT_xxx and TT_xx pins); Table 18 Voltage characteristics, note 4",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "nft0",
+   "kind": "voltage",
+   "sev": "warn",
+   "gpios": [
+    "PA3",
+    "PA4",
+    "PA5"
+   ],
+   "title": "Not 5 V tolerant",
+   "text": "3.6 V tolerant I/O (TT) in the pin table: the datasheet limits this pin to 4.0 V absolute maximum, so a 5 V signal can damage it. Use a divider or level shifter.",
+   "ref": "Table 14 STM32L432xx pin definitions (I/O structure column; legend Table 13: FT 5 V tolerant, TT 3.6 V tolerant); Table 18 Voltage characteristics (VIN, FT_xxx and TT_xx pins)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "vcp",
+   "kind": "uart",
+   "sev": "warn",
+   "gpios": [
+    "PA2",
+    "PA15"
+   ],
+   "title": "A7 and the debug serial share the VCP pins",
+   "text": "On the Nucleo-32 board the ST-LINK virtual COM port uses PA2 (TX, SB2 closed by default) and PA15 (RX, SB3 closed by default). PA2 is also Arduino A7, so A7 only works as an input after SB2 is opened. D0/D1 (PA10/PA9, USART1) are not the debug serial.",
+   "ref": "UM1956 Section 7.10 Table 7 Virtual communication configuration (SB2, SB3); Table 16 note 6 (PA2 exclusive with VCP_TX)",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "led",
+   "kind": "board",
+   "sev": "info",
+   "gpios": [
+    "PB3"
+   ],
+   "title": "D13 also drives the green LED LD3",
+   "text": "The green user LED LD3 is on Arduino D13 (PB3, SPI1_SCK) when SB15 is closed, so SPI clock on D13 flickers it.",
+   "ref": "UM1956 Section 7.6 LEDs; Table 8 SB15 (LD3-LED); Table 16",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "i2c",
+   "kind": "board",
+   "sev": "info",
+   "gpios": [
+    "PA5",
+    "PA6",
+    "PB6",
+    "PB7"
+   ],
+   "title": "A4/A5 and D4/D5 share I2C pins",
+   "text": "Arduino A4/A5 are PA5/PA6, and D4/D5 are PB7/PB6. SB18 and SB16 decide which pair carries I2C1 (SDA PB7, SCL PB6): when closed, PB7 or PB6 goes to A4 or A5 and no longer works as D4 or D5.",
+   "ref": "UM1956 Table 8 Solder bridges (SB16, SB18); Table 16 note 2",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "osc",
+   "kind": "board",
+   "sev": "info",
+   "gpios": [
+    "PC14",
+    "PC15"
+   ],
+   "title": "D7/D8 are shared with the 32 kHz crystal pins",
+   "text": "D7 (PC14) and D8 (PC15) are the OSC32_IN/OSC32_OUT pins, so they are not free I/O if the 32 kHz crystal is used.",
+   "ref": "UM1956 Table 16 note 3 (D7/D8 shared with OSC32_IN/OSC32_OUT)",
+   "src": [
+    1
+   ]
+  }
+ ],
+ "valid": {
+  "re": "P[A-H]\\d{1,2}"
+ }
+}

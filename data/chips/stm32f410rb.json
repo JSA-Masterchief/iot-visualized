@@ -1,0 +1,153 @@
+{
+ "id": "stm32f410rb",
+ "name": "STM32F410RB",
+ "vdd": 3.3,
+ "sources": [
+  {
+   "label": "STM32F410x8/B datasheet DS11144 Rev 8 (ST)",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f410rb.pdf",
+   "used_for": "pin I/O structure (FT = 5 V tolerant), absolute maximum ratings, output voltage and current limits"
+  },
+  {
+   "label": "UM1724 STM32 Nucleo-64 boards (MB1136), Rev 17 (ST)",
+   "url": "https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf",
+   "used_for": "Arduino connector wiring, ST-LINK virtual COM port, LED and solder bridges of the Nucleo-64 board"
+  }
+ ],
+ "facts": [
+  {
+   "id": "v",
+   "kind": "voltage",
+   "sev": "warn",
+   "gpios": "*",
+   "title": "Only FT pins take 5 V; the rest stop at 4.0 V",
+   "text": "The Nucleo runs its I/O at 3.3 V (IOREF is the 3.3 V reference), but Arduino shields assume 5 V. A pin the datasheet does not mark as 5 V tolerant (FT) must stay at or below 4.0 V absolute maximum; an FT pin may go to VDD + 4.0 V. When in doubt, level-shift to 3.3 V.",
+   "ref": "Table 12 Voltage characteristics (VIN, FT and TC pins); UM1724 Table 12 (IOREF)",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "i",
+   "kind": "current",
+   "sev": "info",
+   "gpios": "*",
+   "title": "Current per pin",
+   "text": "Absolute maximum 25 mA sunk or sourced per pin and 120 mA in total over all I/O pins. VOL of 0.4 V is only guaranteed at 8 mA, so treat 8 mA as the practical limit.",
+   "ref": "Table 13 Current characteristics (IIO, sum IIO); Table 56 Output voltage characteristics",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "ft",
+   "kind": "voltage",
+   "sev": "info",
+   "gpios": [
+    "PA0",
+    "PA1",
+    "PA2",
+    "PA3",
+    "PA4",
+    "PA6",
+    "PA7",
+    "PA8",
+    "PA9",
+    "PA10",
+    "PB0",
+    "PB3",
+    "PB4",
+    "PB5",
+    "PB6",
+    "PB8",
+    "PB9",
+    "PB10",
+    "PC0",
+    "PC1",
+    "PC7"
+   ],
+   "title": "5 V tolerant (FT) pin",
+   "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum VDD + 4.0 V. To sustain more than VDD + 0.3 V the internal pull-up and pull-down must be disabled. This limit is for the pin used as a digital input; do not put 5 V on it while it is an output.",
+   "ref": "Table 9 STM32F410x8/B pin definitions (I/O structure column; legend Table 8); Table 12 Voltage characteristics (VIN, FT and TC pins); Table 55 I/O static characteristics, note 5",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "nft0",
+   "kind": "voltage",
+   "sev": "warn",
+   "gpios": [
+    "PA5"
+   ],
+   "title": "Not 5 V tolerant",
+   "text": "Standard 3.3 V I/O (TC) in the pin table: the datasheet limits this pin to 4.0 V absolute maximum, so a 5 V signal can damage it. Use a divider or level shifter.",
+   "ref": "Table 9 STM32F410x8/B pin definitions (I/O structure column; legend Table 8); Table 12 Voltage characteristics (VIN, FT and TC pins)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "vcp",
+   "kind": "uart",
+   "sev": "warn",
+   "gpios": [
+    "PA2",
+    "PA3"
+   ],
+   "title": "D1/D0 are not wired to the header by default",
+   "text": "On the Nucleo-64 board PA2 and PA3 (USART2) go to the ST-LINK USB virtual COM port through solder bridges SB13/SB14 (closed by default), and SB62/SB63 (open by default) are what would connect them to Arduino D1/D0. A shield or module on D0/D1 hears nothing until you close SB62/SB63 and open SB13/SB14.",
+   "ref": "UM1724 Section 7.11 Table 10 Solder bridges (SB13/SB14 ST-LINK-USART, SB62/SB63 USART; defaults in bold)",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "led",
+   "kind": "board",
+   "sev": "info",
+   "gpios": [
+    "PA5"
+   ],
+   "title": "D13 also drives the green LED LD2",
+   "text": "The green user LED LD2 is on Arduino D13 (SB21 connects it), so SPI clock on D13 makes it flicker and the LED loads the pin a little. High turns the LED on.",
+   "ref": "UM1724 Section 7.6 LEDs; Table 10 SB21 (LD2-LED)",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "ab",
+   "kind": "board",
+   "sev": "info",
+   "gpios": [
+    "PC0",
+    "PC1"
+   ],
+   "title": "A4/A5 become I2C pins after a solder-bridge change",
+   "text": "A4 and A5 are PC1 and PC0 (ADC) when SB56/SB51 are closed and SB46/SB52 open, which is the setup the stm32duino core assumes. Closing SB46/SB52 instead puts PB9 and PB8 (I2C1) on A4/A5, the same pins that are also on D14/D15.",
+   "ref": "UM1724 Table 10 Solder bridges (SB56/SB51 A4 and A5; SB46/SB52 I2C on A4 and A5); Tables 12 to 23 note 1",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "swo",
+   "kind": "board",
+   "sev": "info",
+   "gpios": [
+    "PB3"
+   ],
+   "title": "D3 is also the SWO trace line",
+   "text": "PB3 (Arduino D3) is the SWO output to the ST-LINK when solder bridge SB15 is closed. Leave it alone while you use SWO printf debugging.",
+   "ref": "UM1724 Table 10 Solder bridges (SB15 SWO)",
+   "src": [
+    1
+   ]
+  }
+ ],
+ "valid": {
+  "re": "P[A-H]\\d{1,2}"
+ }
+}

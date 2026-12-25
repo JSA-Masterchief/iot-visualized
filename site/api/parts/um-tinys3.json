@@ -90,6 +90,7 @@
     "kind": "gpio",
     "text": "GPIO 1, also D1, A0 (ADC1 channel 0), touch 1 and RTC-IO1 on the card. This is the pin the sketch blinks.",
     "tags": [],
+    "chipio": "1",
     "caps": [
      "adc1",
      "touch",
@@ -103,6 +104,7 @@
     "kind": "gpio",
     "text": "GPIO 2, also D2, A1 (ADC1 channel 1), touch 2 and RTC-IO2 on the card.",
     "tags": [],
+    "chipio": "2",
     "caps": [
      "adc1",
      "touch",
@@ -116,6 +118,19 @@
     "kind": "strap",
     "text": "GPIO 3, also D3, A2 (ADC1 channel 2), touch 3 and RTC-IO3 on the card. IO3 is a strapping pin: check the ESP32-S3 datasheet before pulling it up or down at boot.",
     "tags": [],
+    "chipio": "3",
+    "traps": [
+     {
+      "kind": "strap",
+      "sev": "warn",
+      "title": "JTAG source: GPIO3",
+      "text": "Read at reset and floating by default: it has no internal pull resistor. It picks where JTAG signals come from during early boot, so its level must be set by an external circuit that is not high-impedance. Do not leave a floating sensor line on it.",
+      "ref": "Section 3.4 JTAG Signal Source Control; Table 3-1; Table 3-5",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "adc1",
      "touch",
@@ -129,6 +144,7 @@
     "kind": "gpio",
     "text": "GPIO 4, also D4, A3 (ADC1 channel 3), touch 4 and RTC-IO4 on the card.",
     "tags": [],
+    "chipio": "4",
     "caps": [
      "adc1",
      "touch",
@@ -142,6 +158,7 @@
     "kind": "gpio",
     "text": "GPIO 5, also D5, A4 (ADC1 channel 4), touch 5 and RTC-IO5 on the card.",
     "tags": [],
+    "chipio": "5",
     "caps": [
      "adc1",
      "touch",
@@ -155,6 +172,7 @@
     "kind": "gpio",
     "text": "GPIO 21, also D21 and RTC-IO21 on the card. No ADC or touch label on the card for this pin.",
     "tags": [],
+    "chipio": "21",
     "caps": [
      "rtc",
      "pwm"
@@ -166,6 +184,20 @@
     "kind": "strap",
     "text": "GPIO 0, also D0 and RTC-IO0 on the card. IO0 is a strapping pin: the card says to check the ESP32-S3 datasheet before using it during boot.",
     "tags": [],
+    "chipio": "0",
+    "traps": [
+     {
+      "kind": "strap",
+      "sev": "warn",
+      "title": "Boot mode: GPIO0",
+      "text": "Read at reset, weak pull-up. Low (with GPIO46 low) starts the download mode instead of your sketch. Do not put a button, sensor or LED here that holds it low at power-up.",
+      "ref": "Section 3 Table 3-1 and Table 3-3",
+      "src": [
+       0,
+       2
+      ]
+     }
+    ],
     "caps": [
      "strap",
      "rtc",
@@ -186,6 +218,19 @@
     "kind": "flash",
     "text": "GPIO 35, D35, labelled SPI MO on the card (SPI data out).",
     "tags": [],
+    "chipio": "35",
+    "traps": [
+     {
+      "kind": "psram",
+      "sev": "info",
+      "title": "Taken by octal flash/PSRAM",
+      "text": "GPIO33 to GPIO37 are the upper data lines and DQS of the 8-line SPI interface. They are ordinary GPIO only if your module's flash and PSRAM are not 8-line (octal); on octal-PSRAM modules (the R8 variants) they are in use.",
+      "ref": "Section 2.3.5 Priority 3 (GPIO33 to GPIO37); Table 1-1 comparison",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "psram",
      "pwm",
@@ -199,6 +244,19 @@
     "kind": "flash",
     "text": "GPIO 37, D37, labelled SPI MI on the card (SPI data in). It is grouped with IO35 and IO36 as SPI on the card.",
     "tags": [],
+    "chipio": "37",
+    "traps": [
+     {
+      "kind": "psram",
+      "sev": "info",
+      "title": "Taken by octal flash/PSRAM",
+      "text": "GPIO33 to GPIO37 are the upper data lines and DQS of the 8-line SPI interface. They are ordinary GPIO only if your module's flash and PSRAM are not 8-line (octal); on octal-PSRAM modules (the R8 variants) they are in use.",
+      "ref": "Section 2.3.5 Priority 3 (GPIO33 to GPIO37); Table 1-1 comparison",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "psram",
      "pwm",
@@ -212,6 +270,19 @@
     "kind": "flash",
     "text": "GPIO 36, D36, labelled SPI SCK on the card (SPI clock). Also part of the SPI group on this board.",
     "tags": [],
+    "chipio": "36",
+    "traps": [
+     {
+      "kind": "psram",
+      "sev": "info",
+      "title": "Taken by octal flash/PSRAM",
+      "text": "GPIO33 to GPIO37 are the upper data lines and DQS of the 8-line SPI interface. They are ordinary GPIO only if your module's flash and PSRAM are not 8-line (octal); on octal-PSRAM modules (the R8 variants) they are in use.",
+      "ref": "Section 2.3.5 Priority 3 (GPIO33 to GPIO37); Table 1-1 comparison",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "psram",
      "pwm",
@@ -225,6 +296,19 @@
     "kind": "gpio",
     "text": "GPIO 34, D34 on the card. No ADC, touch or SPI label on the card for this pin.",
     "tags": [],
+    "chipio": "34",
+    "traps": [
+     {
+      "kind": "psram",
+      "sev": "info",
+      "title": "Taken by octal flash/PSRAM",
+      "text": "GPIO33 to GPIO37 are the upper data lines and DQS of the 8-line SPI interface. They are ordinary GPIO only if your module's flash and PSRAM are not 8-line (octal); on octal-PSRAM modules (the R8 variants) they are in use.",
+      "ref": "Section 2.3.5 Priority 3 (GPIO33 to GPIO37); Table 1-1 comparison",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "psram",
      "pwm",
@@ -238,6 +322,7 @@
     "kind": "gpio",
     "text": "GPIO 9, D9, A8, touch 9, ADC1 channel 8, RTC-IO9 and labelled SCL (I2C clock) on the card.",
     "tags": [],
+    "chipio": "9",
     "caps": [
      "adc1",
      "touch",
@@ -253,6 +338,7 @@
     "kind": "gpio",
     "text": "GPIO 8, D8, A7, touch 8, ADC1 channel 7, RTC-IO8 and labelled SDA (I2C data) on the card.",
     "tags": [],
+    "chipio": "8",
     "caps": [
      "adc1",
      "touch",
@@ -268,6 +354,7 @@
     "kind": "gpio",
     "text": "GPIO 7, D7, A6, touch 7, ADC1 channel 6 and RTC-IO7 on the card.",
     "tags": [],
+    "chipio": "7",
     "caps": [
      "adc1",
      "touch",
@@ -281,6 +368,7 @@
     "kind": "gpio",
     "text": "GPIO 6, D6, A5, touch 6, ADC1 channel 5 and RTC-IO6 on the card.",
     "tags": [],
+    "chipio": "6",
     "caps": [
      "adc1",
      "touch",
@@ -301,6 +389,19 @@
     "kind": "gpio",
     "text": "GPIO 43, D43, labelled TX on the card. Default serial transmit of the ESP32-S3 UART0. It goes to the RX pin of the other device.",
     "tags": [],
+    "chipio": "43",
+    "traps": [
+     {
+      "kind": "uart",
+      "sev": "info",
+      "title": "UART0 console",
+      "text": "The chip's UART0 (U0TXD, U0RXD): the default download and log port. A module wired to these pins also sees the boot log, and the same pins are used to download firmware.",
+      "ref": "Section 2.3.5 (GPIO43, GPIO44: UART0 interface); Table 2-4 (GPIO43 = U0TXD, GPIO44 = U0RXD)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "uart_tx",
      "pwm"
@@ -313,6 +414,19 @@
     "kind": "gpio",
     "text": "GPIO 44, D44, labelled RX on the card. Default serial receive of the ESP32-S3 UART0. It takes the TX of the other device.",
     "tags": [],
+    "chipio": "44",
+    "traps": [
+     {
+      "kind": "uart",
+      "sev": "info",
+      "title": "UART0 console",
+      "text": "The chip's UART0 (U0TXD, U0RXD): the default download and log port. A module wired to these pins also sees the boot log, and the same pins are used to download firmware.",
+      "ref": "Section 2.3.5 (GPIO43, GPIO44: UART0 interface); Table 2-4 (GPIO43 = U0TXD, GPIO44 = U0RXD)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "uart_rx",
      "pwm"
@@ -398,14 +512,75 @@
     "label": "Unexpected Maker TinyS3 pinout card",
     "url": "https://raw.githubusercontent.com/UnexpectedMaker/esp32s3/main/Pinout%20Cards/TinyS3_Pin_Reference.png",
     "used_for": "pin capabilities: Board pin labels (pinout drawing or page)"
+   },
+   {
+    "label": "ESP32-S3 Series Datasheet v2.2 (Espressif)",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+    "used_for": "pin capabilities: pwm on this chip: Table 2-9 Peripheral Pin Assignment (LED PWM column lists every GPIO, priority 2 to 4); Section 4 LED PWM Controller, Pin Assignment"
    }
   ],
-  "model_notes": "The pad positions are exact: they come from the KiCad footprint TinyS3.kicad_mod, and the pad names come from the pinout card. The board outline (17.8 x 34.7 mm) is measured from the pinout card by scale, so it is approximate (about 0.5 mm). The ESP32-S3 chip, USB-C shell, BOOT and RST buttons and RGB LED are simplified boxes placed by eye from the card.",
+  "model_notes": "The pad positions are exact: they come from the KiCad footprint TinyS3.kicad_mod, and the pad names come from the pinout card. The board outline (17.8 x 34.7 mm) is measured from the pinout card by scale, so it is approximate (about 0.5 mm). The ESP32-S3 chip, USB-C shell, BOOT and RST buttons and RGB LED are simplified boxes placed by eye from the card. [W9 review] RST and BOOT buttons (3.6 x 3.0 mm, black cap), RGB LED and chip position were re-measured on the TinyS3 pinout card (about 21.1 px per mm from the pad pitch), good to about 0.5 mm; button height is a typical value, not from a drawing.",
   "code": {
    "title": "Blink GPIO 1 and print a counter",
    "fqbn": "esp32:esp32:um_tinys3",
    "libraries": [],
    "file": "code/blink_serial/blink_serial.ino"
+  },
+  "chip": {
+   "id": "esp32s3",
+   "name": "ESP32-S3 (S3-WROOM-1, S3-MINI-1 and similar)",
+   "sources": [
+    {
+     "label": "ESP32-S3 Series Datasheet v2.2 (Espressif)",
+     "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "used_for": "strapping pins, pin tables, GPIO restrictions, DC characteristics"
+    },
+    {
+     "label": "ESP-IDF v5.3: ADC oneshot mode driver, 'Hardware Limitations'",
+     "url": "https://github.com/espressif/esp-idf/blob/v5.3/docs/en/api-reference/peripherals/adc_oneshot.rst",
+     "used_for": "ADC2 is also used by Wi-Fi"
+    },
+    {
+     "label": "esptool v4.8.1: Boot Mode Selection",
+     "url": "https://github.com/espressif/esptool/blob/v4.8.1/docs/en/advanced-topics/boot-mode-selection.rst",
+     "used_for": "what each strapping level does at reset"
+    }
+   ],
+   "general": [
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Not 5 V tolerant",
+     "text": "The high-level input limit is VDD + 0.3 V (3.6 V at 3.3 V). A 5 V signal on any GPIO can damage the chip: use a voltage divider or level shifter.",
+     "ref": "Section 5 Table 5-4 DC Characteristics (VIH max)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "current",
+     "sev": "info",
+     "title": "Current per pin",
+     "text": "Datasheet figures with PAD_DRIVER = 3: 40 mA source and 28 mA sink typical per pin. The absolute maximum for all IO outputs together is 1500 mA. Drive anything bigger than an LED through a transistor.",
+     "ref": "Section 5 Table 5-4 (IOH, IOL); Table 5-1 (cumulative IO output current)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "pull",
+     "sev": "info",
+     "title": "Internal pull resistors",
+     "text": "Pull-up and pull-down resistors are about 45 kOhm (typical), weak enough to be overpowered by a 10 kOhm external resistor.",
+     "ref": "Section 5 Table 5-4 (RPU, RPD)",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 17,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip GPIOs by the pin names printed on the board (IOn / GPIOn / GPn = GPIO n)."
   },
   "url": "https://jsa-masterchief.github.io/iot-visualized/components/um-tinys3/",
   "model": "https://jsa-masterchief.github.io/iot-visualized/components/um-tinys3/model.glb"

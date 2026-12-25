@@ -1,0 +1,88 @@
+name: Submit a project
+description: Share a guided build (a board, some parts, the wiring, the steps and a sketch). Fields mirror projects/<id>/project.json.
+title: "[project] "
+labels: ["project submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A project is a small build that wires parts already on the site to one board. The maintainer turns accepted submissions into `projects/<id>/project.json` and runs `python tools/check.py --no-models` on it. If you would rather do that yourself, open a pull request instead (see CONTRIBUTING.md).
+        Use only parts that exist on the site (search the Parts page). Every wire is checked: serial lines cross, no 5 V output into a 3.3 V pin, LEDs need a series resistor.
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: project.json "title". Short, for example "Weather on an OLED".
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: project.json "summary". One or two sentences on what it does.
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      description: project.json "level".
+      options: [beginner, intermediate, advanced]
+    validations:
+      required: true
+  - type: input
+    id: board
+    attributes:
+      label: Board
+      description: project.json "board". The board's id from its page URL, for example arduino-uno-r3 or esp32-devkitc.
+    validations:
+      required: true
+  - type: textarea
+    id: parts
+    attributes:
+      label: Parts
+      description: project.json "parts". One per line as "ref = part id", for example "env = bme280". Ids are in each part's page URL.
+      placeholder: |
+        env = bme280
+        screen = adafruit-oled-128x32-i2c
+    validations:
+      required: true
+  - type: textarea
+    id: wiring
+    attributes:
+      label: Wiring
+      description: "project.json \"wiring\". One wire per line as \"ref:PIN -> board pin\", add \"via 220 Ohm\" for a series resistor. Part-to-part wires: \"ref:PIN -> ref2:PIN\"."
+      placeholder: |
+        env:VIN -> 5V
+        env:GND -> GND_1
+        env:SCK -> SCL
+        env:SDI -> SDA
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: project.json "steps". At least three, one per line, including what the builder should see and the common mistake.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Sketch
+      description: The full Arduino sketch (project.json "code"). Say its fqbn and the exact Library Manager names it needs.
+      render: cpp
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Your GitHub handle for the credit line
+      description: Optional. Becomes the "contributor" field and shows on the project page. A handle only, no email.
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: I wrote this (or have the right to share it) and agree it is released under MIT (code) and CC BY-SA 4.0 (content).
+          required: true

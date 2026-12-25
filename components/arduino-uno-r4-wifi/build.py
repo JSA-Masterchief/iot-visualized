@@ -18,7 +18,7 @@ def Y(ky): return ky - 24.13
 
 outline = [(-27.94, -2.54), (38.1, -2.54), (38.1, 0), (40.64, 2.54), (40.64, 35.31),
            (38.1, 37.85), (38.1, 49.28), (36.58, 50.8), (-27.94, 50.8)]
-board = kit.outline_board("pcb", [(X(a), Y(b)) for a, b in outline], BT, P["pcb_teal"])
+board = kit.outline_board("pcb", [(X(a), Y(b)) for a, b in outline], BT, kit.mat("pcb_r4wifi", (0.02, 0.03, 0.07), 0, .5))
 for kx, ky in ((-12.7, 48.26), (-13.97, 0.0), (38.1, 33.02), (38.1, 5.08)):   # 3.2 mm holes
     kit.drill(board, 1.6, X(kx), Y(ky))
     kit.torus("hole_ring", 1.9, 0.18, X(kx), Y(ky), BT, P["tin"])

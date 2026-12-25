@@ -47,6 +47,7 @@
      "Serial1 RX"
     ],
     "gpio": 0,
+    "chipio": "PC5",
     "caps": [
      "uart_rx",
      "interrupt"
@@ -62,6 +63,7 @@
      "Serial1 TX"
     ],
     "gpio": 1,
+    "chipio": "PC4",
     "caps": [
      "uart_tx",
      "interrupt"
@@ -77,6 +79,7 @@
      "interrupt INT0"
     ],
     "gpio": 2,
+    "chipio": "PA0",
     "caps": [
      "interrupt"
     ]
@@ -91,6 +94,7 @@
      "interrupt INT1"
     ],
     "gpio": 3,
+    "chipio": "PF5",
     "caps": [
      "pwm",
      "interrupt",
@@ -105,6 +109,7 @@
     "text": "Digital pin 4, 5 V logic. Keep it under 20 mA (40 mA absolute) and use a resistor with LEDs.",
     "tags": [],
     "gpio": 4,
+    "chipio": "PC6",
     "caps": [
      "interrupt"
     ]
@@ -118,6 +123,7 @@
      "PWM"
     ],
     "gpio": 5,
+    "chipio": "PB2",
     "caps": [
      "pwm",
      "interrupt"
@@ -132,6 +138,7 @@
      "PWM"
     ],
     "gpio": 6,
+    "chipio": "PF4",
     "caps": [
      "pwm",
      "interrupt",
@@ -146,6 +153,7 @@
     "text": "Digital pin 7, 5 V logic. Keep it under 20 mA (40 mA absolute) and use a resistor with LEDs.",
     "tags": [],
     "gpio": 7,
+    "chipio": "PA1",
     "caps": [
      "interrupt"
     ]
@@ -159,6 +167,7 @@
      "SPI SS"
     ],
     "gpio": 8,
+    "chipio": "PE3",
     "caps": [
      "spi_cs",
      "interrupt",
@@ -175,6 +184,7 @@
      "PWM"
     ],
     "gpio": 9,
+    "chipio": "PB0",
     "caps": [
      "pwm",
      "interrupt"
@@ -189,6 +199,7 @@
      "PWM"
     ],
     "gpio": 10,
+    "chipio": "PB1",
     "caps": [
      "pwm",
      "interrupt"
@@ -204,6 +215,7 @@
      "SPI MOSI"
     ],
     "gpio": 11,
+    "chipio": "PE0",
     "caps": [
      "spi_mosi",
      "interrupt",
@@ -220,6 +232,7 @@
      "SPI MISO"
     ],
     "gpio": 12,
+    "chipio": "PE1",
     "caps": [
      "spi_miso",
      "interrupt",
@@ -237,6 +250,7 @@
      "onboard LED"
     ],
     "gpio": 13,
+    "chipio": "PE2",
     "caps": [
      "led",
      "spi_sck",
@@ -253,6 +267,7 @@
     "tags": [
      "ADC0"
     ],
+    "chipio": "PD3",
     "caps": [
      "adc",
      "interrupt"
@@ -267,6 +282,7 @@
     "tags": [
      "ADC1"
     ],
+    "chipio": "PD2",
     "caps": [
      "adc",
      "interrupt"
@@ -281,6 +297,7 @@
     "tags": [
      "ADC2"
     ],
+    "chipio": "PD1",
     "caps": [
      "adc",
      "interrupt"
@@ -295,6 +312,7 @@
     "tags": [
      "ADC3"
     ],
+    "chipio": "PD0",
     "caps": [
      "adc",
      "interrupt"
@@ -310,6 +328,7 @@
      "ADC4",
      "I2C SDA"
     ],
+    "chipio": "PF2",
     "caps": [
      "adc",
      "i2c_sda",
@@ -326,6 +345,7 @@
      "ADC5",
      "I2C SCL"
     ],
+    "chipio": "PF3",
     "caps": [
      "adc",
      "i2c_scl",
@@ -342,6 +362,7 @@
      "ADC6"
     ],
     "warn": false,
+    "chipio": "PD4",
     "caps": [
      "adc",
      "interrupt"
@@ -357,6 +378,7 @@
      "ADC7"
     ],
     "warn": false,
+    "chipio": "PD5",
     "caps": [
      "adc",
      "interrupt"
@@ -517,6 +539,47 @@
    "fqbn": "arduino:megaavr:nona4809",
    "libraries": [],
    "file": "code/every_blink/every_blink.ino"
+  },
+  "chip": {
+   "id": "atmega4809",
+   "name": "ATmega4809",
+   "sources": [
+    {
+     "label": "ATmega4808/4809 Data Sheet, DS40002173A (Microchip)",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega4808-4809-Data-Sheet-DS40002173A.pdf",
+     "used_for": "absolute maximum ratings and I/O pin characteristics"
+    },
+    {
+     "label": "ArduinoCore-megaavr 1.8.8: variants/nona4809/pins_arduino.h",
+     "url": "https://github.com/arduino/ArduinoCore-megaavr/blob/1.8.8/variants/nona4809/pins_arduino.h",
+     "used_for": "which chip GPIO each header pin is"
+    }
+   ],
+   "general": [
+    {
+     "kind": "current",
+     "sev": "warn",
+     "title": "Current per pin and per pin group",
+     "text": "Absolute maximum 40 mA sink or source per pin. Total I/O current per pin group is limited to 100 mA at 125 C and 200 mA at 25 C.",
+     "ref": "Section 32.2 Table 32-1 Absolute Maximum Ratings (IPIN); Section 32.11 Table 32-17 (Itotal)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Input limit: VDD + 0.5 V",
+     "text": "A pin must stay below VDD + 0.5 V; on a 5 V board about 5.5 V. Injection current beyond that is limited to 1 mA.",
+     "ref": "Section 32.2 Table 32-1 (VPIN, Ic1)",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 22,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip GPIOs with the ArduinoCore-megaavr 1.8.8: variants/nona4809/pins_arduino.h table."
   },
   "url": "https://jsa-masterchief.github.io/iot-visualized/components/arduino-nano-every/",
   "model": "https://jsa-masterchief.github.io/iot-visualized/components/arduino-nano-every/model.glb"

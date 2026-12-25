@@ -7,7 +7,7 @@ import kit, fam
 kit.start()
 P = kit.palette()
 BT = 1.6
-kit.box("pcb", 18.0, 23.5, BT, 0, 0, 0, kit.mat("pcb_rp2350_zero", (0.03, 0.14, 0.42), 0, .5), 0.0)
+kit.box("pcb", 18.0, 23.5, BT, 0, 0, 0, kit.mat("pcb_rp2350_zero", (0.017, 0.107, 0.33), 0, .5), 0.0)
 kit.box("usb_c", 8.9, 7.4, 3.2, 0, 10.6, BT, P["steel"], 0.8)
 kit.box("boot_btn", 2.2, 2.2, 1.4, -4.6, -2.9, BT, P["steel"], 0.2)
 kit.box("run_btn", 2.2, 2.2, 1.4, 4.6, -2.9, BT, P["steel"], 0.2)

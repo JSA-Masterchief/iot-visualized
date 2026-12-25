@@ -71,8 +71,10 @@
     "kind": "analog",
     "text": "Pad labelled 0, GPIO0 (ADC1 channel 0, datasheet GPIO table).",
     "tags": [],
+    "chipio": "0",
     "caps": [
-     "adc1"
+     "adc1",
+     "pwm"
     ]
    },
    {
@@ -81,8 +83,10 @@
     "kind": "analog",
     "text": "Pad labelled 1, GPIO1 (ADC1 channel 1, datasheet GPIO table).",
     "tags": [],
+    "chipio": "1",
     "caps": [
-     "adc1"
+     "adc1",
+     "pwm"
     ]
    },
    {
@@ -91,10 +95,24 @@
     "kind": "analog",
     "text": "Pad labelled 4, GPIO4 (ADC1 channel 4, also a JTAG pin, datasheet GPIO table).",
     "tags": [],
+    "chipio": "4",
+    "traps": [
+     {
+      "kind": "jtag",
+      "sev": "info",
+      "title": "JTAG pins",
+      "text": "These four pins are the JTAG interface (MTCK, MTDO, MTDI, MTMS). If you attach a JTAG debugger, anything else wired there will fight it.",
+      "ref": "Section 2.3.4 Peripheral Pin Assignment (GPIO4 to GPIO7: JTAG interface)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "adc1",
      "jtag",
-     "spi_sck"
+     "spi_sck",
+     "pwm"
     ],
     "capnote": "Arduino's default SCK (SPI clock) on this board."
    },
@@ -104,9 +122,23 @@
     "kind": "gpio",
     "text": "Pad labelled 6, GPIO6 (FSPICLK, datasheet GPIO table).",
     "tags": [],
+    "chipio": "6",
+    "traps": [
+     {
+      "kind": "jtag",
+      "sev": "info",
+      "title": "JTAG pins",
+      "text": "These four pins are the JTAG interface (MTCK, MTDO, MTDI, MTMS). If you attach a JTAG debugger, anything else wired there will fight it.",
+      "ref": "Section 2.3.4 Peripheral Pin Assignment (GPIO4 to GPIO7: JTAG interface)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "jtag",
-     "spi_mosi"
+     "spi_mosi",
+     "pwm"
     ],
     "capnote": "Arduino's default MOSI (SPI data out) on this board."
    },
@@ -116,10 +148,35 @@
     "kind": "analog",
     "text": "Pad labelled 5, GPIO5 (ADC2 channel 0, datasheet GPIO table).",
     "tags": [],
+    "chipio": "5",
+    "traps": [
+     {
+      "kind": "adc_unstable",
+      "sev": "warn",
+      "title": "ADC2: results are not stable",
+      "text": "GPIO5 is the only ADC2 pin. ESP-IDF says ADC2 oneshot mode is no longer supported on the C3 because of a hardware limitation and the results are not stable (see the ESP32-C3 errata). Use an ADC1 pin: GPIO0 to GPIO4.",
+      "ref": "Table 2-6 Analog Functions (GPIO5 = ADC2_CH0); ESP-IDF adc_oneshot 'Hardware Limitations' (esp32c3)",
+      "src": [
+       0,
+       1
+      ]
+     },
+     {
+      "kind": "jtag",
+      "sev": "info",
+      "title": "JTAG pins",
+      "text": "These four pins are the JTAG interface (MTCK, MTDO, MTDI, MTMS). If you attach a JTAG debugger, anything else wired there will fight it.",
+      "ref": "Section 2.3.4 Peripheral Pin Assignment (GPIO4 to GPIO7: JTAG interface)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "adc2",
      "jtag",
-     "spi_miso"
+     "spi_miso",
+     "pwm"
     ],
     "capnote": "Arduino's default MISO (SPI data in) on this board."
    },
@@ -129,9 +186,23 @@
     "kind": "gpio",
     "text": "Pad labelled 7, GPIO7 (FSPID, datasheet GPIO table).",
     "tags": [],
+    "chipio": "7",
+    "traps": [
+     {
+      "kind": "jtag",
+      "sev": "info",
+      "title": "JTAG pins",
+      "text": "These four pins are the JTAG interface (MTCK, MTDO, MTDI, MTMS). If you attach a JTAG debugger, anything else wired there will fight it.",
+      "ref": "Section 2.3.4 Peripheral Pin Assignment (GPIO4 to GPIO7: JTAG interface)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "jtag",
-     "spi_cs"
+     "spi_cs",
+     "pwm"
     ],
     "capnote": "Arduino's default SS (SPI chip select) on this board."
    },
@@ -167,8 +238,22 @@
     "kind": "uart",
     "text": "Pad labelled 20, GPIO20. The datasheet GPIO table lists it as U0RXD (UART0 receive).",
     "tags": [],
+    "chipio": "20",
+    "traps": [
+     {
+      "kind": "uart",
+      "sev": "info",
+      "title": "UART0 console",
+      "text": "The chip's UART0 (U0TXD, U0RXD): the default download and log port. A module wired to these pins also sees the boot log, and the same pins are used to download firmware.",
+      "ref": "Section 2.3.4 (GPIO20, GPIO21: UART0 interface); Table 2-4 IO MUX Pin Functions (GPIO20 = U0RXD, GPIO21 = U0TXD)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
-     "uart_rx"
+     "uart_rx",
+     "pwm"
     ],
     "capnote": "Arduino's default RX (serial receive) on this board."
    },
@@ -178,8 +263,22 @@
     "kind": "uart",
     "text": "Pad labelled 21, GPIO21. The datasheet GPIO table lists it as U0TXD (UART0 transmit).",
     "tags": [],
+    "chipio": "21",
+    "traps": [
+     {
+      "kind": "uart",
+      "sev": "info",
+      "title": "UART0 console",
+      "text": "The chip's UART0 (U0TXD, U0RXD): the default download and log port. A module wired to these pins also sees the boot log, and the same pins are used to download firmware.",
+      "ref": "Section 2.3.4 (GPIO20, GPIO21: UART0 interface); Table 2-4 IO MUX Pin Functions (GPIO20 = U0RXD, GPIO21 = U0TXD)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
-     "uart_tx"
+     "uart_tx",
+     "pwm"
     ],
     "capnote": "Arduino's default TX (serial transmit) on this board."
    },
@@ -189,9 +288,24 @@
     "kind": "strap",
     "text": "Pad labelled 8, GPIO8. A strapping pin: it sets the boot mode at reset (datasheet strapping section).",
     "tags": [],
+    "chipio": "8",
+    "traps": [
+     {
+      "kind": "strap",
+      "sev": "warn",
+      "title": "Boot mode and ROM log: GPIO8",
+      "text": "Read at reset and floating by default. It must be high to enter the download mode and it controls the ROM boot messages. A circuit that pulls it low at reset breaks uploads.",
+      "ref": "Section 3.1 Table 3-3; Section 3.2 Table 3-4; Table 3-1",
+      "src": [
+       0,
+       2
+      ]
+     }
+    ],
     "caps": [
      "strap",
-     "i2c_sda"
+     "i2c_sda",
+     "pwm"
     ],
     "capnote": "Strapping pin: its level at reset selects a boot option, so keep it at its default level while the chip resets. Arduino's default SDA on this board."
    },
@@ -201,10 +315,36 @@
     "kind": "strap",
     "text": "Pad labelled 9, GPIO9. The BOOT button is on this pin. A strapping pin with an internal pull-up (datasheet).",
     "tags": [],
+    "chipio": "9",
+    "traps": [
+     {
+      "kind": "strap",
+      "sev": "warn",
+      "title": "Boot mode: GPIO9",
+      "text": "Read at reset, weak pull-up. Low (with GPIO8 high) starts the download mode instead of your sketch. Do not put a button, sensor or LED here that holds it low at power-up.",
+      "ref": "Section 3 Table 3-1 and Table 3-3",
+      "src": [
+       0,
+       2
+      ]
+     },
+     {
+      "kind": "strap",
+      "sev": "warn",
+      "title": "On-board button on a strapping pin",
+      "text": "This board connects its button to this pin, which the chip also reads at reset (Boot mode: GPIO9). The button's circuit can pull the pin to a level that changes the boot; keep that in mind before adding your own load.",
+      "ref": "Section 3 Table 3-1 and Table 3-3",
+      "src": [
+       0,
+       2
+      ]
+     }
+    ],
     "caps": [
      "strap",
      "i2c_scl",
-     "button"
+     "button",
+     "pwm"
     ],
     "capnote": "Strapping pin: its level at reset selects a boot option, so keep it at its default level while the chip resets. The BOOT button is on this pin. Arduino's default SCL on this board."
    },
@@ -214,9 +354,23 @@
     "kind": "strap",
     "text": "Pad labelled 2, GPIO2 (ADC1 channel 2). A strapping pin: it sets the boot mode at reset (datasheet strapping section).",
     "tags": [],
+    "chipio": "2",
+    "traps": [
+     {
+      "kind": "strap",
+      "sev": "warn",
+      "title": "Boot strapping: GPIO2",
+      "text": "Read at reset and floating by default. It does not decide the boot mode, but the datasheet recommends pulling it up because of glitches. Do not let a sensor hold it low at reset.",
+      "ref": "Section 3.1 Table 3-3, note 2; Table 3-1",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "adc1",
-     "strap"
+     "strap",
+     "pwm"
     ],
     "capnote": "Strapping pin: its level at reset selects a boot option, so keep it at its default level while the chip resets."
    }
@@ -279,6 +433,11 @@
     "label": "DFRobot Beetle ESP32-C3 (DFR0868) wiki",
     "url": "https://wiki.dfrobot.com/dfr0868/",
     "used_for": "pin capabilities: board-specific LED, RGB, BOOT button or TFT pin role"
+   },
+   {
+    "label": "ESP32-C3 Series Datasheet v2.5 (Espressif)",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf",
+    "used_for": "pin capabilities: pwm on this chip: Table 2-7 Peripheral Pin Assignment (LED PWM column lists every GPIO); Section 4.2.1.7 LED PWM Controller"
    }
   ],
   "model_notes": "Board size (20.5 x 25 mm), thickness (1.0 mm) and the 2.54 mm pad positions in two columns of eight are from the DFRobot dimension drawing. Pad labels are the drawing's (GPIO numbers). The ESP32-C3 module outline is measured from the drawing (about 13.2 x 16.6 mm). The USB-C port and the two buttons are simplified boxes placed by eye. The drawing does not say which button is BOOT and which is RST, so the parts are not named by function. The battery voltage limits in the BAT pin are the usual single-cell range, not a wiki number.",
@@ -287,6 +446,62 @@
    "fqbn": "esp32:esp32:dfrobot_beetle_esp32c3",
    "libraries": [],
    "file": "code/blink_led10/blink_led10.ino"
+  },
+  "chip": {
+   "id": "esp32c3",
+   "name": "ESP32-C3 (C3-WROOM-02, C3-MINI-1 and similar)",
+   "sources": [
+    {
+     "label": "ESP32-C3 Series Datasheet v2.5 (Espressif)",
+     "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf",
+     "used_for": "strapping pins, pin tables, GPIO restrictions, DC characteristics"
+    },
+    {
+     "label": "ESP-IDF v5.3: ADC oneshot mode driver, 'Hardware Limitations'",
+     "url": "https://github.com/espressif/esp-idf/blob/v5.3/docs/en/api-reference/peripherals/adc_oneshot.rst",
+     "used_for": "ADC2 is also used by Wi-Fi"
+    },
+    {
+     "label": "esptool v4.8.1: Boot Mode Selection",
+     "url": "https://github.com/espressif/esptool/blob/v4.8.1/docs/en/advanced-topics/boot-mode-selection.rst",
+     "used_for": "what each strapping level does at reset"
+    }
+   ],
+   "general": [
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Not 5 V tolerant",
+     "text": "The high-level input limit is VDD + 0.3 V (3.6 V at 3.3 V). A 5 V signal on any GPIO can damage the chip: use a voltage divider or level shifter.",
+     "ref": "Section 5 Table 5-4 DC Characteristics (VIH max)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "current",
+     "sev": "info",
+     "title": "Current per pin",
+     "text": "Datasheet figures with PAD_DRIVER = 3: 40 mA source and 28 mA sink typical per pin. The absolute maximum for all IO outputs together is 1000 mA. Drive anything bigger than an LED through a transistor.",
+     "ref": "Section 5 Table 5-4 (IOH, IOL); Table 5-1 (cumulative IO output current)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "pull",
+     "sev": "info",
+     "title": "Internal pull resistors",
+     "text": "Pull-up and pull-down resistors are about 45 kOhm (typical), weak enough to be overpowered by a 10 kOhm external resistor.",
+     "ref": "Section 5 Table 5-4 (RPU, RPD)",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 11,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip GPIOs by the pin names printed on the board (IOn / GPIOn / GPn = GPIO n)."
   },
   "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-beetle-esp32-c3/",
   "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-beetle-esp32-c3/model.glb"

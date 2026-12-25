@@ -1,6 +1,7 @@
 // Plan a build: pick a board, add parts, get a pin assignment (auto or by hand), live wiring checks with the
 // site's own rules, and a starter sketch. Pin capabilities come from each board's pincaps data when it exists.
-import { checkWire } from './rules.js';
+import { checkWire, pinAdvice } from './rules.js';
+import { arduinoPin, starterSketch } from './sketchgen.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -18,14 +19,6 @@ $('#parts').innerHTML = parts.map(p => `<option value="${esc(p.name)}">`).join('
 const state = { board: null, items: [] };   // items: {uid, part, assign: {partPinId: boardPinId}}
 let uid = 0;
 
-// Arduino pin number from a board pin's printed name: IO21 / GPIO21 / GP21 / D13 / 21 -> 21, A0 -> A0.
-function arduinoPin(bp) {
-  const n = String(bp.name).trim();
-  let m = n.match(/^(?:GPIO|IO|GP|D)?(\d+)$/i);
-  if (m) return m[1];
-  m = n.match(/^A(\d+)$/i);
-  return m ? `A${m[1]}` : null;
-}
 const caps = bp => bp.caps || [];
 const isSignalBoardPin = bp => ['gpio', 'analog', 'strap', 'input'].includes(bp.kind) && arduinoPin(bp) !== null;
 const name = s => String(s).toUpperCase();
@@ -98,16 +91,17 @@ function render() {
       const sel = it.assign[p.id] || '';
       const opts = ['<option value="">not connected</option>', ...b.pins.map(bp =>
         `<option value="${bp.id}" ${bp.id === sel ? 'selected' : ''}>${esc(bp.name)}${caps(bp).length ? ' · ' + esc(caps(bp).slice(0, 3).join(', ')) : ''}</option>`)].join('');
-      let msgs = [];
+      let msgs = [], advice = [];
       if (sel) {
         const bp = b.pins.find(q => q.id === sel);
         msgs = checkWire(it.part.id, p, b, bp, { supply_v: sv });
+        advice = pinAdvice(p, b, bp);
         const shared = ['power', 'gnd'].includes(p.kind) || roleOf(p)?.startsWith('i2c');
         if (!shared) { if (taken.has(sel)) msgs.push(`${bp.name} is already used by ${taken.get(sel)}`); else taken.set(sel, `${it.part.name} ${p.name}`); }
       }
       problems += msgs.length;
       return `<tr><td>${esc(p.name)}</td><td><select data-uid="${it.uid}" data-pin="${p.id}">${opts}</select></td>
-        <td>${msgs.length ? msgs.map(m => `<span class="bad">${esc(m)}</span>`).join('<br>') : (sel ? '<span class="ok">ok</span>' : '')}</td></tr>`;
+        <td>${msgs.length ? msgs.map(m => `<span class="bad">${esc(m)}</span>`).join('<br>') : (sel ? '<span class="ok">ok</span>' : '')}${advice.map(m => `<br><span class="warn">${esc(m)}</span>`).join('')}</td></tr>`;
     }).join('');
     return `<section class="pblock"><header><h3><a href="${base}components/${it.part.id}/">${esc(it.part.name)}</a></h3>
       <span><button type="button" data-auto="${it.uid}">auto-assign</button> <button type="button" data-del="${it.uid}">remove</button></span></header>
@@ -124,20 +118,12 @@ function render() {
 
 function sketch() {
   const b = state.board; if (!b) return '';
-  const lines = [`// Pin plan for ${b.name}, made with IoT Visualized (https://jsa-masterchief.github.io/iot-visualized/plan/).`,
-    `// Check each pin against the board's page before you wire it.`, ''];
-  for (const it of state.items) {
-    const tag = it.part.id.toUpperCase().replace(/[^A-Z0-9]+/g, '_');
-    for (const p of it.part.pins) {
-      const bp = b.pins.find(q => q.id === it.assign[p.id]);
-      if (!bp || ['power', 'gnd'].includes(p.kind)) continue;
-      const n = arduinoPin(bp);
-      lines.push(n ? `const int ${tag}_${p.id.toUpperCase().replace(/[^A-Z0-9]+/g, '_')} = ${n};   // ${p.name} -> ${bp.name}`
-                   : `// ${it.part.name} ${p.name} -> ${bp.name} (no Arduino pin number for this pad)`);
-    }
+  const rows = [];
+  for (const it of state.items) for (const p of it.part.pins) {
+    const bp = b.pins.find(q => q.id === it.assign[p.id]);
+    if (bp && !['power', 'gnd'].includes(p.kind)) rows.push({ partId: it.part.id, partName: it.part.name, pin: p, bp });
   }
-  lines.push('', 'void setup() {', '  Serial.begin(115200);', '}', '', 'void loop() {', '}');
-  return lines.join('\n');
+  return starterSketch(b, rows);
 }
 
 async function setBoard(id) {

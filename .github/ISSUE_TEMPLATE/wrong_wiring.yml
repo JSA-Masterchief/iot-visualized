@@ -1,0 +1,44 @@
+name: Wiring check is wrong
+description: A wiring example fails or passes when it should not (a "checked" badge on something unsafe, or a wrong warning).
+title: "[wiring] "
+labels: ["wrong fact"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The part, project or wiring guide URL.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      options:
+        - A wire marked "checked" is unsafe or wrong
+        - A wire is flagged but is actually fine
+        - A pin trap on a board pin is wrong or missing
+        - The 3D wiring does not match the table
+    validations:
+      required: true
+  - type: input
+    id: wire
+    attributes:
+      label: The wire
+      description: For example "HC-SR04 ECHO -> Arduino UNO R3 D3" (and the pin name on the board's own silkscreen).
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is wrong
+      description: What happens (damage, wrong readings, no signal) and what the wiring should be.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Datasheet or official page that shows it, with the section or table number.
+    validations:
+      required: true

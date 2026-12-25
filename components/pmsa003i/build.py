@@ -14,4 +14,6 @@ for r in rows:
         kit.male_pin("hx_" + h["id"], h["x"], h["y"], 1.6, p["gold"], p["plastic"])
         st = 3.0 if i % 2 == 0 else 6.2
         kit.pin_anchor(h["id"], h["x"] + out * st, h["y"], 1.6 + 0.8)
+# W9 review additions
+kit.box("pm_sensor", 35.0, 38.0, 12.0, 0.0, 6.4, 1.6, kit.mat("plantower_blue", (0.0, 0.5, 0.78), 1, .35), 0.5)
 kit.export()

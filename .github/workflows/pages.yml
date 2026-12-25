@@ -22,11 +22,37 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history: part pages show their last update and recent changes
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Data, models and wiring must pass before publishing
         run: python tools/check.py
+      # Firmware for the in-browser simulator (site/assets/sim.js): compile the Uno / Nano / Mega / Pico sketches to site/sim/<id>.hex|.bin.
+      # Same cores and board index URLs as check.yml; libraries are installed per project by tools/build_sim.py into .cache/arduino.
+      - name: Cache Arduino cores and libraries
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.arduino15
+            .cache/arduino
+          key: arduino-sim-${{ hashFiles('.github/workflows/pages.yml') }}-${{ hashFiles('projects/*/project.json') }}
+          restore-keys: |
+            arduino-sim-${{ hashFiles('.github/workflows/pages.yml') }}-
+            arduino-sim-
+      - name: Compile simulator firmware
+        continue-on-error: true   # committed site/sim firmware still deploys; check.yml catches sketches that stop compiling
+        run: |
+          mkdir -p $HOME/bin
+          curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o install.sh https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh
+          BINDIR=$HOME/bin sh install.sh
+          export PATH=$HOME/bin:$PATH
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr rp2040:rp2040
+          python tools/build_sim.py   # one sketch at a time, -j 2 each; fails the job if a simulatable sketch does not compile
       - name: Build pages
         run: python tools/build_site.py
       - uses: actions/configure-pages@v5

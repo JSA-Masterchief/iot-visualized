@@ -5,11 +5,12 @@ import kit, fam
 kit.start()
 P = kit.palette()
 BT = 1.6
-kit.box("housing", 65.0, 42.0, 23.0, 0.0, 0.0, 0.0, P["white"], 1.0)
+kit.box("housing", 65.0, 42.0, 23.0, 0.0, 0.0, 0.0, P["ic"], 1.0)   # W9: the sensor is black in the photo
+kit.cyl("fan_port", 8.5, 0.4, 20.0, 0.0, 23.0, P["mesh"], 40)
 kit.box("front_connector", 22.0, 4.0, 4.0, 0.0, -23.0, 9.0, P["plastic"], 0.3)
 kit.cyl("inlet", 6.0, 3.0, 0.0, 0.0, 23.0, P["plastic"], 32)
 kit.cyl("grille", 5.0, 0.6, 0.0, 0.0, 26.0, P["mesh"], 32)
-kit.box("label", 40.0, 0.2, 14.0, 0.0, 21.0, 4.0, P["silk"], 0.0)
+kit.box("label", 30.0, 0.2, 10.0, -8.0, 21.0, 5.0, P["silk"], 0.0)
 kit.cyl("post_VCC", 0.32, 5.0, -8.89, -26.0, 0.0, P["tin"], 10)
 kit.pin_anchor("VCC", -8.89, -26.0, 5.5)
 kit.cyl("post_GND", 0.32, 5.0, -6.35, -26.0, 0.0, P["tin"], 10)

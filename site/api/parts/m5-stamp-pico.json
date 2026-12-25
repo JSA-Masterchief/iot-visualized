@@ -63,6 +63,20 @@
     "kind": "gpio",
     "text": "GPIO 26 on the left edge. The PinMap labels it MOSI and DAC2.",
     "tags": [],
+    "chipio": "26",
+    "traps": [
+     {
+      "kind": "adc_wifi",
+      "sev": "warn",
+      "title": "ADC2: unreliable while Wi-Fi is on",
+      "text": "These pins are on ADC2, which the Wi-Fi driver also uses. ESP-IDF lists this as a hardware limitation, so analogRead on them can fail while Wi-Fi is running. Read sensors on an ADC1 pin (GPIO32 to GPIO39) in Wi-Fi projects.",
+      "ref": "Table 2-1 (ADC2_CH0..9); ESP-IDF adc_oneshot 'Hardware Limitations'",
+      "src": [
+       0,
+       1
+      ]
+     }
+    ],
     "caps": [
      "dac",
      "adc2",
@@ -78,6 +92,19 @@
     "kind": "input",
     "text": "GPIO 36 on the left edge. Input only. The PinMap labels it MISO and ADC.",
     "tags": [],
+    "chipio": "36",
+    "traps": [
+     {
+      "kind": "input_only",
+      "sev": "warn",
+      "title": "Input only, no pull resistors",
+      "text": "These pins can only read. There is no output driver, and no internal pull-up or pull-down, so INPUT_PULLUP does nothing: add an external resistor for a button, and never plan an LED or relay on them.",
+      "ref": "Section 2.3.1 Restrictions for GPIOs ('Input only pins, output is not supported due to lack of pull-up/pull-down resistors'); Table 2-1 (Type I)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "input_only",
      "adc1",
@@ -92,6 +119,7 @@
     "kind": "gpio",
     "text": "GPIO 18 on the left edge. The PinMap labels it SCK (SPI).",
     "tags": [],
+    "chipio": "18",
     "caps": [
      "pwm",
      "spi_sck"
@@ -104,6 +132,7 @@
     "kind": "gpio",
     "text": "GPIO 19 on the left edge. The PinMap labels it CS (SPI).",
     "tags": [],
+    "chipio": "19",
     "caps": [
      "pwm",
      "spi_cs"
@@ -116,6 +145,7 @@
     "kind": "gpio",
     "text": "GPIO 21 on the left edge. The PinMap labels it SDA (I2C).",
     "tags": [],
+    "chipio": "21",
     "caps": [
      "pwm",
      "i2c_sda"
@@ -128,6 +158,7 @@
     "kind": "gpio",
     "text": "GPIO 22 on the left edge. The PinMap labels it SCL (I2C).",
     "tags": [],
+    "chipio": "22",
     "caps": [
      "pwm",
      "i2c_scl"
@@ -140,6 +171,20 @@
     "kind": "gpio",
     "text": "GPIO 25 on the left edge. The PinMap labels it DAC1.",
     "tags": [],
+    "chipio": "25",
+    "traps": [
+     {
+      "kind": "adc_wifi",
+      "sev": "warn",
+      "title": "ADC2: unreliable while Wi-Fi is on",
+      "text": "These pins are on ADC2, which the Wi-Fi driver also uses. ESP-IDF lists this as a hardware limitation, so analogRead on them can fail while Wi-Fi is running. Read sensors on an ADC1 pin (GPIO32 to GPIO39) in Wi-Fi projects.",
+      "ref": "Table 2-1 (ADC2_CH0..9); ESP-IDF adc_oneshot 'Hardware Limitations'",
+      "src": [
+       0,
+       1
+      ]
+     }
+    ],
     "caps": [
      "dac",
      "adc2",
@@ -177,6 +222,19 @@
     "kind": "gpio",
     "text": "GPIO 1 on the right edge. The PinMap labels it Tx0 (UART 0 transmit).",
     "tags": [],
+    "chipio": "1",
+    "traps": [
+     {
+      "kind": "uart",
+      "sev": "info",
+      "title": "UART0 console",
+      "text": "GPIO1 is U0TXD and GPIO3 is U0RXD, the chip's download and log port. The boot ROM prints on GPIO1 at start-up (Table 3-4), so a module wired to these pins also sees that text, and the same pins are used to download firmware.",
+      "ref": "Table 2-1 Pin Overview; Section 3.3 Table 3-4",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "uart_tx",
      "pwm"
@@ -189,6 +247,19 @@
     "kind": "gpio",
     "text": "GPIO 3 on the right edge. The PinMap labels it Rx0 (UART 0 receive).",
     "tags": [],
+    "chipio": "3",
+    "traps": [
+     {
+      "kind": "uart",
+      "sev": "info",
+      "title": "UART0 console",
+      "text": "GPIO1 is U0TXD and GPIO3 is U0RXD, the chip's download and log port. The boot ROM prints on GPIO1 at start-up (Table 3-4), so a module wired to these pins also sees that text, and the same pins are used to download firmware.",
+      "ref": "Table 2-1 Pin Overview; Section 3.3 Table 3-4",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "uart_rx",
      "pwm"
@@ -208,6 +279,31 @@
     "kind": "strap",
     "text": "GPIO 0 on the right edge. Boot pin: low at reset starts download mode.",
     "tags": [],
+    "chipio": "0",
+    "traps": [
+     {
+      "kind": "strap",
+      "sev": "warn",
+      "title": "Boot mode: GPIO0",
+      "text": "Read at reset. Low starts the serial download mode, so the sketch does not run; high (its default, internal pull-up) boots the sketch. Do not put a button, sensor or LED here that holds it low at power-up.",
+      "ref": "Section 3 Table 3-1 and Table 3-3 (SPI boot: GPIO0 = 1; download boot: GPIO0 = 0 and GPIO2 = 0)",
+      "src": [
+       0,
+       2
+      ]
+     },
+     {
+      "kind": "adc_wifi",
+      "sev": "warn",
+      "title": "ADC2: unreliable while Wi-Fi is on",
+      "text": "These pins are on ADC2, which the Wi-Fi driver also uses. ESP-IDF lists this as a hardware limitation, so analogRead on them can fail while Wi-Fi is running. Read sensors on an ADC1 pin (GPIO32 to GPIO39) in Wi-Fi projects.",
+      "ref": "Table 2-1 (ADC2_CH0..9); ESP-IDF adc_oneshot 'Hardware Limitations'",
+      "src": [
+       0,
+       1
+      ]
+     }
+    ],
     "caps": [
      "strap",
      "touch",
@@ -245,6 +341,7 @@
     "kind": "gpio",
     "text": "GPIO 32 on the bottom edge. The PinMap labels it ADC.",
     "tags": [],
+    "chipio": "32",
     "caps": [
      "touch",
      "adc1",
@@ -258,6 +355,7 @@
     "kind": "gpio",
     "text": "GPIO 33 on the bottom edge. The PinMap labels it ADC.",
     "tags": [],
+    "chipio": "33",
     "caps": [
      "touch",
      "adc1",
@@ -327,6 +425,62 @@
    "fqbn": "esp32:esp32:esp32",
    "libraries": [],
    "file": "code/stamp_pico_scan/stamp_pico_scan.ino"
+  },
+  "chip": {
+   "id": "esp32",
+   "name": "ESP32 (ESP32-D0WD, ESP32-WROOM-32 and similar)",
+   "sources": [
+    {
+     "label": "ESP32 Series Datasheet v5.3 (Espressif)",
+     "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "used_for": "strapping pins, pin overview, input-only and flash pins, DC characteristics"
+    },
+    {
+     "label": "ESP-IDF v5.3: ADC oneshot mode driver, 'Hardware Limitations'",
+     "url": "https://github.com/espressif/esp-idf/blob/v5.3/docs/en/api-reference/peripherals/adc_oneshot.rst",
+     "used_for": "ADC2 is also used by Wi-Fi"
+    },
+    {
+     "label": "esptool v4.8.1: Boot Mode Selection",
+     "url": "https://github.com/espressif/esptool/blob/v4.8.1/docs/en/advanced-topics/boot-mode-selection.rst",
+     "used_for": "what each strapping level does at reset"
+    }
+   ],
+   "general": [
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Not 5 V tolerant",
+     "text": "The high-level input limit is VDD + 0.3 V (3.6 V at 3.3 V). A 5 V signal on any GPIO can damage the chip: use a voltage divider or level shifter.",
+     "ref": "Section 5.3 Table 5-3 DC Characteristics (VIH max)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "current",
+     "sev": "info",
+     "title": "Current per pin",
+     "text": "Datasheet figures at the maximum drive-strength setting: 40 mA source and 28 mA sink typical per pin (20 mA source on the VDD_SDIO domain). The absolute maximum for all IO outputs together is 1200 mA. Drive anything bigger than an LED through a transistor.",
+     "ref": "Section 5.3 Table 5-3 (IOH, IOL); Section 5.1 Table 5-1 (cumulative IO output current)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "pull",
+     "sev": "info",
+     "title": "Internal pull resistors",
+     "text": "Pull-up and pull-down resistors are about 45 kOhm (typical), weak enough to be overpowered by a 10 kOhm external resistor.",
+     "ref": "Section 5.3 Table 5-3 (RPU, RPD)",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 12,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip GPIOs by the pin names printed on the board (IOn / GPIOn / GPn = GPIO n)."
   },
   "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-stamp-pico/",
   "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-stamp-pico/model.glb"

@@ -13,7 +13,7 @@ P = kit.palette()
 BT = 1.6
 W, H = 98.2, 52.7
 OX, OY = W / 2, H / 2
-board = kit.box("pcb", W, H, BT, 0, 0, 0, P["pcb_blue"])
+board = kit.box("pcb", W, H, BT, 0, 0, 0, P["pcb_teal"])
 for hx, hy in [(15.2, 50.4), (89.5, 50.4), (13.9, 2.5), (96.0, 2.5), (65.5, 35.3), (65.5, 7.5)]:
     x, y = hx - OX, hy - OY
     kit.drill(board, 1.6, x, y)

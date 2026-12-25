@@ -76,6 +76,30 @@
     "text": "GPIO 13. The pinout picture labels the blue LED on this pin (LED (Blue)), and the guide's Blink example uses it. 3.3 V logic: the guide says the I/O pins are not 5 V tolerant.",
     "tags": [],
     "drives_v": 0,
+    "chipio": "13",
+    "traps": [
+     {
+      "kind": "adc_wifi",
+      "sev": "warn",
+      "title": "ADC2: unreliable while Wi-Fi is on",
+      "text": "These pins are on ADC2, which the Wi-Fi driver also uses. ESP-IDF lists this as a hardware limitation, so analogRead on them can fail while Wi-Fi is running. Read sensors on an ADC1 pin (GPIO32 to GPIO39) in Wi-Fi projects.",
+      "ref": "Table 2-1 (ADC2_CH0..9); ESP-IDF adc_oneshot 'Hardware Limitations'",
+      "src": [
+       0,
+       1
+      ]
+     },
+     {
+      "kind": "jtag",
+      "sev": "info",
+      "title": "JTAG pins",
+      "text": "GPIO12 (MTDI), GPIO13 (MTCK), GPIO14 (MTMS) and GPIO15 (MTDO) are the JTAG interface. If you attach a JTAG debugger, anything else wired there will fight it.",
+      "ref": "Table 2-1 Pin Overview; Section 2.3.1",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "jtag",
      "touch",
@@ -92,6 +116,41 @@
     "kind": "strap",
     "text": "GPIO 12, also Touch5, ADC2_5 and HSPI_Q on the pinout picture. Strapping pin (ESP32 datasheet, MTDI): keep it low at reset. 3.3 V logic, not 5 V tolerant (guide).",
     "tags": [],
+    "chipio": "12",
+    "traps": [
+     {
+      "kind": "strap",
+      "sev": "danger",
+      "title": "Flash voltage: GPIO12 (MTDI)",
+      "text": "Read at reset: high selects a 1.8 V flash supply (VDD_SDIO) instead of the default 3.3 V. On a module with 3.3 V flash that can stop the chip booting or flashing (esptool: the flash may brown out). It has an internal pull-down, so leave it low or floating at reset.",
+      "ref": "Section 3.2 Internal LDO (VDD_SDIO) Voltage Control; Table 3-1",
+      "src": [
+       0,
+       2
+      ]
+     },
+     {
+      "kind": "adc_wifi",
+      "sev": "warn",
+      "title": "ADC2: unreliable while Wi-Fi is on",
+      "text": "These pins are on ADC2, which the Wi-Fi driver also uses. ESP-IDF lists this as a hardware limitation, so analogRead on them can fail while Wi-Fi is running. Read sensors on an ADC1 pin (GPIO32 to GPIO39) in Wi-Fi projects.",
+      "ref": "Table 2-1 (ADC2_CH0..9); ESP-IDF adc_oneshot 'Hardware Limitations'",
+      "src": [
+       0,
+       1
+      ]
+     },
+     {
+      "kind": "jtag",
+      "sev": "info",
+      "title": "JTAG pins",
+      "text": "GPIO12 (MTDI), GPIO13 (MTCK), GPIO14 (MTMS) and GPIO15 (MTDO) are the JTAG interface. If you attach a JTAG debugger, anything else wired there will fight it.",
+      "ref": "Table 2-1 Pin Overview; Section 2.3.1",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "strap",
      "jtag",
@@ -109,6 +168,20 @@
     "text": "GPIO 27, also Touch7 and ADC2_7 on the pinout picture. 3.3 V logic, not 5 V tolerant (guide).",
     "tags": [],
     "drives_v": 0,
+    "chipio": "27",
+    "traps": [
+     {
+      "kind": "adc_wifi",
+      "sev": "warn",
+      "title": "ADC2: unreliable while Wi-Fi is on",
+      "text": "These pins are on ADC2, which the Wi-Fi driver also uses. ESP-IDF lists this as a hardware limitation, so analogRead on them can fail while Wi-Fi is running. Read sensors on an ADC1 pin (GPIO32 to GPIO39) in Wi-Fi projects.",
+      "ref": "Table 2-1 (ADC2_CH0..9); ESP-IDF adc_oneshot 'Hardware Limitations'",
+      "src": [
+       0,
+       1
+      ]
+     }
+    ],
     "caps": [
      "touch",
      "adc2",
@@ -123,6 +196,7 @@
     "text": "GPIO 33, also Touch8 and ADC1_5 on the pinout picture. 3.3 V logic, not 5 V tolerant (guide).",
     "tags": [],
     "drives_v": 0,
+    "chipio": "33",
     "caps": [
      "touch",
      "adc1",
@@ -138,6 +212,41 @@
     "kind": "strap",
     "text": "GPIO 15, also HSPI_CS0 on the pinout picture. Strapping pin (ESP32 datasheet, MTDO). 3.3 V logic, not 5 V tolerant (guide).",
     "tags": [],
+    "chipio": "15",
+    "traps": [
+     {
+      "kind": "strap",
+      "sev": "warn",
+      "title": "Boot log: GPIO15 (MTDO)",
+      "text": "Read at reset, internal pull-up. Pulled low it silences the boot messages printed on U0TXD (GPIO1). It also selects SDIO slave timing together with GPIO5.",
+      "ref": "Section 3.3 Table 3-4 U0TXD Printing Control; Section 3.4 Table 3-5",
+      "src": [
+       0,
+       2
+      ]
+     },
+     {
+      "kind": "adc_wifi",
+      "sev": "warn",
+      "title": "ADC2: unreliable while Wi-Fi is on",
+      "text": "These pins are on ADC2, which the Wi-Fi driver also uses. ESP-IDF lists this as a hardware limitation, so analogRead on them can fail while Wi-Fi is running. Read sensors on an ADC1 pin (GPIO32 to GPIO39) in Wi-Fi projects.",
+      "ref": "Table 2-1 (ADC2_CH0..9); ESP-IDF adc_oneshot 'Hardware Limitations'",
+      "src": [
+       0,
+       1
+      ]
+     },
+     {
+      "kind": "jtag",
+      "sev": "info",
+      "title": "JTAG pins",
+      "text": "GPIO12 (MTDI), GPIO13 (MTCK), GPIO14 (MTMS) and GPIO15 (MTDO) are the JTAG interface. If you attach a JTAG debugger, anything else wired there will fight it.",
+      "ref": "Table 2-1 Pin Overview; Section 2.3.1",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "strap",
      "jtag",
@@ -155,6 +264,7 @@
     "text": "GPIO 32, also Touch9 and ADC1_4 on the pinout picture. 3.3 V logic, not 5 V tolerant (guide).",
     "tags": [],
     "drives_v": 0,
+    "chipio": "32",
     "caps": [
      "touch",
      "adc1",
@@ -169,6 +279,30 @@
     "text": "GPIO 14, also Touch6, HSPI_CLK and ADC2_6 on the pinout picture. 3.3 V logic, not 5 V tolerant (guide).",
     "tags": [],
     "drives_v": 0,
+    "chipio": "14",
+    "traps": [
+     {
+      "kind": "adc_wifi",
+      "sev": "warn",
+      "title": "ADC2: unreliable while Wi-Fi is on",
+      "text": "These pins are on ADC2, which the Wi-Fi driver also uses. ESP-IDF lists this as a hardware limitation, so analogRead on them can fail while Wi-Fi is running. Read sensors on an ADC1 pin (GPIO32 to GPIO39) in Wi-Fi projects.",
+      "ref": "Table 2-1 (ADC2_CH0..9); ESP-IDF adc_oneshot 'Hardware Limitations'",
+      "src": [
+       0,
+       1
+      ]
+     },
+     {
+      "kind": "jtag",
+      "sev": "info",
+      "title": "JTAG pins",
+      "text": "GPIO12 (MTDI), GPIO13 (MTCK), GPIO14 (MTMS) and GPIO15 (MTDO) are the JTAG interface. If you attach a JTAG debugger, anything else wired there will fight it.",
+      "ref": "Table 2-1 Pin Overview; Section 2.3.1",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "jtag",
      "touch",
@@ -184,6 +318,7 @@
     "kind": "sig_in",
     "text": "I2C clock: GPIO 22, labelled SCL on the board. The schematic also ties it to the Qwiic connector's SCL pin. The guide says the I/O pins are 3.3 V only.",
     "tags": [],
+    "chipio": "22",
     "caps": [
      "pwm",
      "i2c_scl"
@@ -197,6 +332,7 @@
     "text": "I2C data: GPIO 23, labelled SDA on the board. The schematic also ties it to the Qwiic connector's SDA pin. The guide says the I/O pins are 3.3 V only.",
     "tags": [],
     "drives_v": 0,
+    "chipio": "23",
     "caps": [
      "pwm",
      "i2c_sda"
@@ -239,6 +375,20 @@
     "text": "GPIO 26, labelled A0 on the pinout picture (ADC2_9 there, and DAC2). 3.3 V logic (guide).",
     "tags": [],
     "drives_v": 0,
+    "chipio": "26",
+    "traps": [
+     {
+      "kind": "adc_wifi",
+      "sev": "warn",
+      "title": "ADC2: unreliable while Wi-Fi is on",
+      "text": "These pins are on ADC2, which the Wi-Fi driver also uses. ESP-IDF lists this as a hardware limitation, so analogRead on them can fail while Wi-Fi is running. Read sensors on an ADC1 pin (GPIO32 to GPIO39) in Wi-Fi projects.",
+      "ref": "Table 2-1 (ADC2_CH0..9); ESP-IDF adc_oneshot 'Hardware Limitations'",
+      "src": [
+       0,
+       1
+      ]
+     }
+    ],
     "caps": [
      "dac",
      "adc2",
@@ -254,6 +404,20 @@
     "text": "GPIO 25, labelled A1 on the pinout picture (ADC2_8, and DAC1 there). 3.3 V logic (guide).",
     "tags": [],
     "drives_v": 0,
+    "chipio": "25",
+    "traps": [
+     {
+      "kind": "adc_wifi",
+      "sev": "warn",
+      "title": "ADC2: unreliable while Wi-Fi is on",
+      "text": "These pins are on ADC2, which the Wi-Fi driver also uses. ESP-IDF lists this as a hardware limitation, so analogRead on them can fail while Wi-Fi is running. Read sensors on an ADC1 pin (GPIO32 to GPIO39) in Wi-Fi projects.",
+      "ref": "Table 2-1 (ADC2_CH0..9); ESP-IDF adc_oneshot 'Hardware Limitations'",
+      "src": [
+       0,
+       1
+      ]
+     }
+    ],
     "caps": [
      "dac",
      "adc2",
@@ -268,6 +432,19 @@
     "kind": "input",
     "text": "GPIO 34, labelled A2. The pinout picture marks it with an asterisk, which its legend says is input only. Do not drive it as an output.",
     "tags": [],
+    "chipio": "34",
+    "traps": [
+     {
+      "kind": "input_only",
+      "sev": "warn",
+      "title": "Input only, no pull resistors",
+      "text": "These pins can only read. There is no output driver, and no internal pull-up or pull-down, so INPUT_PULLUP does nothing: add an external resistor for a button, and never plan an LED or relay on them.",
+      "ref": "Section 2.3.1 Restrictions for GPIOs ('Input only pins, output is not supported due to lack of pull-up/pull-down resistors'); Table 2-1 (Type I)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "input_only",
      "adc1",
@@ -281,6 +458,19 @@
     "kind": "input",
     "text": "GPIO 39 (SENSOR_VN on the schematic), labelled A3. Input only (the picture's asterisk). The pinout picture also says A3 and A4 can be used as a low-noise analog pre-amplifier.",
     "tags": [],
+    "chipio": "39",
+    "traps": [
+     {
+      "kind": "input_only",
+      "sev": "warn",
+      "title": "Input only, no pull resistors",
+      "text": "These pins can only read. There is no output driver, and no internal pull-up or pull-down, so INPUT_PULLUP does nothing: add an external resistor for a button, and never plan an LED or relay on them.",
+      "ref": "Section 2.3.1 Restrictions for GPIOs ('Input only pins, output is not supported due to lack of pull-up/pull-down resistors'); Table 2-1 (Type I)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "input_only",
      "adc1",
@@ -294,6 +484,19 @@
     "kind": "input",
     "text": "GPIO 36 (SENSOR_VP on the schematic), labelled A4. Input only (the picture's asterisk). The pinout picture also says A3 and A4 can be used as a low-noise analog pre-amplifier.",
     "tags": [],
+    "chipio": "36",
+    "traps": [
+     {
+      "kind": "input_only",
+      "sev": "warn",
+      "title": "Input only, no pull resistors",
+      "text": "These pins can only read. There is no output driver, and no internal pull-up or pull-down, so INPUT_PULLUP does nothing: add an external resistor for a button, and never plan an LED or relay on them.",
+      "ref": "Section 2.3.1 Restrictions for GPIOs ('Input only pins, output is not supported due to lack of pull-up/pull-down resistors'); Table 2-1 (Type I)",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "input_only",
      "adc1",
@@ -308,6 +511,20 @@
     "text": "GPIO 4, labelled A5 on the pinout picture (ADC2_0 and Touch0 there). 3.3 V logic (guide).",
     "tags": [],
     "drives_v": 0,
+    "chipio": "4",
+    "traps": [
+     {
+      "kind": "adc_wifi",
+      "sev": "warn",
+      "title": "ADC2: unreliable while Wi-Fi is on",
+      "text": "These pins are on ADC2, which the Wi-Fi driver also uses. ESP-IDF lists this as a hardware limitation, so analogRead on them can fail while Wi-Fi is running. Read sensors on an ADC1 pin (GPIO32 to GPIO39) in Wi-Fi projects.",
+      "ref": "Table 2-1 (ADC2_CH0..9); ESP-IDF adc_oneshot 'Hardware Limitations'",
+      "src": [
+       0,
+       1
+      ]
+     }
+    ],
     "caps": [
      "touch",
      "adc2",
@@ -321,6 +538,19 @@
     "kind": "strap",
     "text": "SPI clock, GPIO 5 (labelled 5 on the board, SCK on the picture). Strapping pin (ESP32 datasheet): keep external loads off it during power-up.",
     "tags": [],
+    "chipio": "5",
+    "traps": [
+     {
+      "kind": "strap",
+      "sev": "info",
+      "title": "SDIO timing: GPIO5",
+      "text": "Read at reset, internal pull-up. Together with GPIO15 it only sets the SDIO slave timing, so it matters only if you use the SDIO slave; keep it at its default level at reset.",
+      "ref": "Section 3.4 Table 3-5 Timing Control of SDIO Slave; Table 3-1",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "strap",
      "pwm",
@@ -335,6 +565,7 @@
     "text": "SPI data out from the board, GPIO 18 (labelled MOSI on the board and picture).",
     "tags": [],
     "drives_v": 0,
+    "chipio": "18",
     "caps": [
      "pwm",
      "spi_mosi"
@@ -348,6 +579,7 @@
     "text": "SPI data in to the board, GPIO 19 (labelled MISO on the board and picture).",
     "tags": [],
     "drives_v": 0,
+    "chipio": "19",
     "caps": [
      "pwm",
      "spi_miso"
@@ -360,6 +592,19 @@
     "kind": "gpio",
     "text": "UART receive, GPIO 16 (labelled RX1 on the pinout picture). This is not the USB serial port, which the board uses for programming.",
     "tags": [],
+    "chipio": "16",
+    "traps": [
+     {
+      "kind": "psram",
+      "sev": "info",
+      "title": "PSRAM on WROVER-type modules",
+      "text": "If the module has PSRAM (for example ESP32-WROVER), GPIO16 is its chip enable and GPIO17 its clock; leave them out of your design. Modules without PSRAM are not affected.",
+      "ref": "Table 2-6 Pin-to-Pin Mapping Between Chip and Off-Package Flash/PSRAM, notes 2 and 3",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "pwm",
      "uart_rx"
@@ -372,6 +617,19 @@
     "kind": "gpio",
     "text": "UART transmit, GPIO 17 (labelled TX1 on the pinout picture). This is not the USB serial port, which the board uses for programming.",
     "tags": [],
+    "chipio": "17",
+    "traps": [
+     {
+      "kind": "psram",
+      "sev": "info",
+      "title": "PSRAM on WROVER-type modules",
+      "text": "If the module has PSRAM (for example ESP32-WROVER), GPIO16 is its chip enable and GPIO17 its clock; leave them out of your design. Modules without PSRAM are not affected.",
+      "ref": "Table 2-6 Pin-to-Pin Mapping Between Chip and Off-Package Flash/PSRAM, notes 2 and 3",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "pwm",
      "uart_tx"
@@ -385,6 +643,7 @@
     "text": "GPIO 21, labelled 21 on the board (the pinout picture lists it with the V_SPI_HD function). 3.3 V I/O.",
     "tags": [],
     "drives_v": 0,
+    "chipio": "21",
     "caps": [
      "pwm"
     ]
@@ -465,12 +724,73 @@
     "used_for": "pin capabilities: Board pin labels (pinout drawing or page)"
    }
   ],
-  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file ESP32_Thing_Plus.brd (in ESP32_Thing_Plus_v20.zip) (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. Every header pad name was checked against the Eagle schematic's net names and the official pinout picture; the silkscreen text next to the pads is partly hidden by the logo, so the names are not read from it. The pinout picture lists the module as ESP32-WROOM-32D while the Eagle file names it ESP-WROOM-32NARROW (the same module family). The guide's stated operating range is 3.0 to 3.6 V; the pinout picture also lists the ESP32 chip's own range as 2.2 to 3.6 V.",
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file ESP32_Thing_Plus.brd (in ESP32_Thing_Plus_v20.zip) (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. Every header pad name was checked against the Eagle schematic's net names and the official pinout picture; the silkscreen text next to the pads is partly hidden by the logo, so the names are not read from it. The pinout picture lists the module as ESP32-WROOM-32D while the Eagle file names it ESP-WROOM-32NARROW (the same module family). The guide's stated operating range is 3.0 to 3.6 V; the pinout picture also lists the ESP32 chip's own range as 2.2 to 3.6 V. [W1 review] The WROOM module is now drawn as a silver shield over a 0.8 mm module PCB with a schematic antenna zone (module 18 x 25.5 mm, shield 19.2 mm long, i.e. a 6.3 mm antenna end, from the ESP32-WROOM-32D datasheet v2.8, Figure 8: module 18.00 x 25.50 x 3.10 mm; the 19.2 mm shield length is the shorter antenna-less body, (Figure 9)); its position (antenna end 1 mm from the board edge) is read off the SparkFun photo, and the antenna trace is only schematic. The black box from the Eagle package remains hidden inside it.",
   "code": {
    "title": "Blink the blue LED on GPIO 13",
    "fqbn": "esp32:esp32:esp32thing_plus",
    "libraries": [],
    "file": "code/blink_led/blink_led.ino"
+  },
+  "chip": {
+   "id": "esp32",
+   "name": "ESP32 (ESP32-D0WD, ESP32-WROOM-32 and similar)",
+   "sources": [
+    {
+     "label": "ESP32 Series Datasheet v5.3 (Espressif)",
+     "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "used_for": "strapping pins, pin overview, input-only and flash pins, DC characteristics"
+    },
+    {
+     "label": "ESP-IDF v5.3: ADC oneshot mode driver, 'Hardware Limitations'",
+     "url": "https://github.com/espressif/esp-idf/blob/v5.3/docs/en/api-reference/peripherals/adc_oneshot.rst",
+     "used_for": "ADC2 is also used by Wi-Fi"
+    },
+    {
+     "label": "esptool v4.8.1: Boot Mode Selection",
+     "url": "https://github.com/espressif/esptool/blob/v4.8.1/docs/en/advanced-topics/boot-mode-selection.rst",
+     "used_for": "what each strapping level does at reset"
+    },
+    {
+     "label": "arduino-esp32 3.2.0: variants/esp32thing_plus/pins_arduino.h",
+     "url": "https://github.com/espressif/arduino-esp32/blob/3.2.0/variants/esp32thing_plus/pins_arduino.h",
+     "used_for": "which chip GPIO each header pin is"
+    }
+   ],
+   "general": [
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Not 5 V tolerant",
+     "text": "The high-level input limit is VDD + 0.3 V (3.6 V at 3.3 V). A 5 V signal on any GPIO can damage the chip: use a voltage divider or level shifter.",
+     "ref": "Section 5.3 Table 5-3 DC Characteristics (VIH max)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "current",
+     "sev": "info",
+     "title": "Current per pin",
+     "text": "Datasheet figures at the maximum drive-strength setting: 40 mA source and 28 mA sink typical per pin (20 mA source on the VDD_SDIO domain). The absolute maximum for all IO outputs together is 1200 mA. Drive anything bigger than an LED through a transistor.",
+     "ref": "Section 5.3 Table 5-3 (IOH, IOL); Section 5.1 Table 5-1 (cumulative IO output current)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "pull",
+     "sev": "info",
+     "title": "Internal pull resistors",
+     "text": "Pull-up and pull-down resistors are about 45 kOhm (typical), weak enough to be overpowered by a 10 kOhm external resistor.",
+     "ref": "Section 5.3 Table 5-3 (RPU, RPD)",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 21,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip GPIOs with the arduino-esp32 3.2.0: variants/esp32thing_plus/pins_arduino.h table."
   },
   "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-thing-plus-esp32/",
   "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-thing-plus-esp32/model.glb"

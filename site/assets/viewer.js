@@ -38,6 +38,7 @@ export function pinHTML(p) {
   return `<div class="t"><span style="color:${col}">●</span> ${esc(label)}</div><h2>${esc(p.name)}</h2>` +
     `<p class="${p.warn ? 'warn' : ''}">${esc(p.text)}</p>` +
     (p.capnote ? `<p class="capnote">${esc(p.capnote)}</p>` : '') +
+    (p.traps || []).filter(t => t.sev !== 'info').map(t => `<p class="trapnote ${t.sev}"><b>${esc(t.title)}.</b> ${esc(t.text)} <i>${esc(t.ref)}</i></p>`).join('') +
     `<div class="tg">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join(' ')}` +
     `${(p.caps || []).map(t => `<span class="tag cap">${esc(CAPS[t] || t)}</span>`).join(' ')}</div>`;
 }

@@ -13,7 +13,7 @@ def eagle_big(g, t, p):
     glass = kit.mat("big_glass", (0.03, 0.035, 0.06), 0.3, 0.15)
     active = kit.mat("big_active", (0.20, 0.26, 0.40), 0.2, 0.2)
     paper = kit.mat("big_paper", (0.9, 0.88, 0.82), 0.0, 0.6)
-    blue = kit.mat("big_term", (0.1, 0.35, 0.75), 0.0, 0.5)
+    blue = kit.mat("big_term", (0.1, 0.6, 0.25), 0.0, 0.5)
     for b in g.get("big", []):
         k, x, y, w, h, d = b["kind"], b["x"], b["y"], b["w"], b["h"], b["d"]
         z0 = -d if b.get("bottom") else t
@@ -139,5 +139,6 @@ def eagle_multi(g, colour, parts_at, anchored, t=1.6):
 
 kit.start()
 g = {'width': 20.32, 'height': 24.13, 'holes': [{'x': -7.62, 'y': -9.525, 'drill': 2.5}, {'x': 7.62, 'y': -9.525, 'drill': 2.5}], 'headers': [{'horiz': True, 'out': -1, 'pins': [{'x': 3.81, 'y': -9.525, 'id': 'GND', 'label': 'GND'}, {'x': 1.27, 'y': -9.525, 'id': 'VM', 'label': 'VM'}, {'x': -1.27, 'y': -9.525, 'id': 'IN1', 'label': 'IN1'}, {'x': -3.81, 'y': -9.525, 'id': 'IN2', 'label': 'IN2'}]}], 'other_th': [(-6.461, -0.393), (-6.461, -1.893), (-4.461, -1.893), (-4.461, -0.393), (8.001, -5.715), (-2.159, -5.715), (-6.118, 8.255), (-2.618, 8.255), (2.518, 8.255), (6.018, 8.255)], 'smd': [{'name': 'U1', 'value': 'DRV8871', 'package': 'HSOP8', 'pads': [{'x': -5.461, 'y': -1.143, 'dx': 4.9, 'dy': 2.95}, {'x': -3.556, 'y': 1.732, 'dx': 0.45, 'dy': 2.15}, {'x': -7.366, 'y': -4.018, 'dx': 0.45, 'dy': 2.15}, {'x': -6.096, 'y': -4.018, 'dx': 0.45, 'dy': 2.15}, {'x': -4.826, 'y': -4.018, 'dx': 0.45, 'dy': 2.15}, {'x': -3.556, 'y': -4.018, 'dx': 0.45, 'dy': 2.15}, {'x': -4.826, 'y': 1.732, 'dx': 0.45, 'dy': 2.15}, {'x': -6.096, 'y': 1.732, 'dx': 0.45, 'dy': 2.15}, {'x': -7.366, 'y': 1.732, 'dx': 0.45, 'dy': 2.15}]}, {'name': 'C1', 'value': '0.1uF/50V', 'package': '0805-NO', 'pads': [{'x': -1.397, 'y': 1.331, 'dx': 1.5, 'dy': 1.24}, {'x': -1.397, 'y': -0.569, 'dx': 1.5, 'dy': 1.24}]}, {'name': 'C2', 'value': '22uF/63V', 'package': 'PANASONIC_D', 'pads': [{'x': 6.972, 'y': -0.889, 'dx': 3.556, 'dy': 1.4}, {'x': 1.664, 'y': -0.889, 'dx': 3.556, 'dy': 1.4}]}, {'name': 'FID1', 'value': 'FIDUCIAL""', 'package': 'FIDUCIAL_1MM', 'pads': [{'x': 8.89, 'y': 9.525, 'dx': 1.0, 'dy': 1.0}]}, {'name': 'FID2', 'value': 'FIDUCIAL""', 'package': 'FIDUCIAL_1MM', 'pads': [{'x': -8.763, 'y': -6.604, 'dx': 1.0, 'dy': 1.0}]}], 'big': [{'name': 'C2', 'kind': 'electro', 'package': 'PANASONIC_D', 'value': '22uF/63V', 'x': 4.318, 'y': -0.889, 'w': 7.3, 'h': 6.5, 'd': 5.4, 'bottom': False}, {'name': 'X1', 'kind': 'term', 'package': 'TERMBLOCK_1X2-3.5MM', 'value': 'DCMOTOR', 'x': -4.418, 'y': 8.355, 'w': 7.0, 'h': 7.0, 'd': 8.5, 'bottom': False}, {'name': 'X2', 'kind': 'term', 'package': 'TERMBLOCK_1X2-3.5MM', 'value': 'POWER', 'x': 4.218, 'y': 8.355, 'w': 7.0, 'h': 7.0, 'd': 8.5, 'bottom': False}]}
-eagle_multi(g, colour=(0.02, 0.02, 0.025), parts_at={'bulk_cap': 'C2', 'decoupling_cap': 'C1'}, anchored=['GND', 'IN1', 'IN2', 'VM'])
+eagle_multi(g, colour=(0.002, 0.10, 0.46), parts_at={'bulk_cap': 'C2', 'decoupling_cap': 'C1'}, anchored=['GND', 'IN1', 'IN2', 'VM'])
+# W9 colour
 kit.export()

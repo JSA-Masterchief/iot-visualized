@@ -1,0 +1,102 @@
+{
+ "id": "nrf52840",
+ "name": "nRF52840",
+ "vdd": 3.3,
+ "sources": [
+  {
+   "label": "nRF52840 Product Specification v1.1 (Nordic, PDF hosted by Arduino)",
+   "url": "https://content.arduino.cc/assets/Nano_BLE_MCU-nRF52840_PS_v1.1.pdf",
+   "used_for": "absolute maximum ratings, GPIO electrical specification, NFC pins, pin assignments with recommended usage"
+  }
+ ],
+ "facts": [
+  {
+   "id": "v",
+   "kind": "voltage",
+   "sev": "warn",
+   "gpios": "*",
+   "title": "Not 5 V tolerant: VDD + 0.3 V at most",
+   "text": "The absolute maximum on a GPIO is VDD + 0.3 V (3.9 V if VDD is above 3.6 V). A 5 V signal damages the chip: use a divider or a level shifter. USB VBUS and VDDH are separate pins with their own 5.8 V rating.",
+   "ref": "Chapter 9 Absolute maximum ratings, Table 173 (VI/O)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "i",
+   "kind": "current",
+   "sev": "info",
+   "gpios": "*",
+   "title": "Standard drive is weak; high drive is opt-in",
+   "text": "Every pin starts in standard drive (S0S1): about 2 mA typical, 1 mA minimum, 4 mA maximum at VOL/VOH of 0.4 V. High drive (H0H1, set in PIN_CNF.DRIVE) is about 10 mA typical (6 mA minimum) at VDD 2.7 V or more. Even then it is not an LED-strip driver: use a transistor for loads above a few mA.",
+   "ref": "Section 6.9.3.1 GPIO Electrical Specification (IOL,SD, IOH,SD, IOL,HDH, IOH,HDH); Section 6.9.2.10 PIN_CNF (DRIVE reset value S0S1)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "pull",
+   "kind": "pull",
+   "sev": "info",
+   "gpios": "*",
+   "title": "Internal pull resistors",
+   "text": "Pull-up and pull-down resistors are 11 to 16 kOhm, typically 13 kOhm: stronger than on most chips, which matters for I2C bus loading and for high-impedance sensing.",
+   "ref": "Section 6.9.3.1 GPIO Electrical Specification (RPU, RPD)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "nfc",
+   "kind": "nfc",
+   "sev": "warn",
+   "gpios": [
+    "P0.09",
+    "P0.10"
+   ],
+   "title": "NFC antenna pins, not GPIO, until the UICR is changed",
+   "text": "P0.09 and P0.10 are the NFC antenna pins NFC1 and NFC2. The UICR register NFCPINS erases to 1, which means NFC: the GPIO function is disabled and a protection circuit shorts the two pins if the voltage between them exceeds about 2 V. The firmware or bootloader has to write NFCPINS.PROTECT = Disabled (0) once to use them as GPIO. Even then they have higher pin capacitance and leakage, and are for standard-drive, low-frequency use only.",
+   "ref": "Section 4.5.1.6 NFCPINS (reset 0xFFFFFFFF, PROTECT 1 = NFC); Section 6.14.3 NFCT Pin configuration; Table 142 aQFN73 ball assignments (P0.09, P0.10)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "low",
+   "kind": "lowfreq",
+   "sev": "info",
+   "gpios": [
+    "P0.31",
+    "P0.29",
+    "P0.02",
+    "P1.15",
+    "P1.13",
+    "P1.10",
+    "P0.30",
+    "P0.28",
+    "P0.03",
+    "P1.14",
+    "P1.12",
+    "P1.11",
+    "P0.10",
+    "P0.09",
+    "P1.07",
+    "P1.06",
+    "P1.05",
+    "P1.04",
+    "P1.03",
+    "P1.02",
+    "P1.01"
+   ],
+   "title": "Recommended for standard drive and low frequency only",
+   "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+   "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+   "src": [
+    0
+   ]
+  }
+ ],
+ "valid": {
+  "re": "P[01]\\.\\d{2}"
+ }
+}

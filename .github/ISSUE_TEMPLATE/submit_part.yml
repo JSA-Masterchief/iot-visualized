@@ -1,0 +1,62 @@
+name: Submit a part (with sources)
+description: "Offer a part you have already researched: pins, specs and the official sources. Fields mirror components/<id>/component.json."
+title: "[part] "
+labels: ["part submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only parts whose pinout and key specs can be confirmed from an official source are added. If you only want to ask for a part, use "Request a part". If you can, a pull request is faster: see "Add a part" in CONTRIBUTING.md (it ends with `python tools/check.py --no-models`).
+  - type: input
+    id: name
+    attributes:
+      label: Part name and maker
+      description: component.json "name", for example "BME688 breakout (Adafruit 5046)".
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: component.json "category".
+      options: [board, sensor, module, output, display, wireless, power, ic, basic]
+    validations:
+      required: true
+  - type: textarea
+    id: pins
+    attributes:
+      label: Pins, in order
+      description: "component.json \"pins\". One per line as \"NAME: kind, voltage or role, what it does\". Copy the order from the datasheet drawing, not from memory."
+    validations:
+      required: true
+  - type: textarea
+    id: specs
+    attributes:
+      label: Key specs
+      description: "component.json \"specs\": supply voltage, logic level, current, interface, I2C address. Each with where you read it."
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: component.json "sources". One per line "label | URL | what you used it for | page or table". Each URL must open (HTTP 200).
+    validations:
+      required: true
+  - type: textarea
+    id: gotchas
+    attributes:
+      label: Mistakes people make with it
+      description: component.json "gotchas". Two to four, concrete.
+  - type: input
+    id: credit
+    attributes:
+      label: Your GitHub handle for the credit line
+      description: Optional. Becomes the "contributor" field shown on the part page. A handle only, no email.
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: Everything above is my own work or taken from the cited sources, and I agree it is released under CC BY-SA 4.0.
+          required: true

@@ -126,6 +126,7 @@
      "10-bit, 0-5 V"
     ],
     "gpio": 14,
+    "chipio": "PC0",
     "caps": [
      "adc"
     ]
@@ -140,6 +141,7 @@
      "10-bit, 0-5 V"
     ],
     "gpio": 15,
+    "chipio": "PC1",
     "caps": [
      "adc"
     ]
@@ -154,6 +156,7 @@
      "10-bit, 0-5 V"
     ],
     "gpio": 16,
+    "chipio": "PC2",
     "caps": [
      "adc"
     ]
@@ -168,6 +171,7 @@
      "10-bit, 0-5 V"
     ],
     "gpio": 17,
+    "chipio": "PC3",
     "caps": [
      "adc"
     ]
@@ -183,6 +187,7 @@
      "I2C SDA"
     ],
     "gpio": 18,
+    "chipio": "PC4",
     "caps": [
      "adc",
      "i2c_sda"
@@ -200,6 +205,7 @@
      "I2C SCL"
     ],
     "gpio": 19,
+    "chipio": "PC5",
     "caps": [
      "adc",
      "i2c_scl"
@@ -215,6 +221,7 @@
      "Serial RX"
     ],
     "gpio": 0,
+    "chipio": "PD0",
     "caps": [
      "uart_rx"
     ]
@@ -228,6 +235,7 @@
      "Serial TX"
     ],
     "gpio": 1,
+    "chipio": "PD1",
     "caps": [
      "uart_tx"
     ]
@@ -241,6 +249,7 @@
      "interrupt INT0"
     ],
     "gpio": 2,
+    "chipio": "PD2",
     "caps": [
      "interrupt"
     ]
@@ -255,6 +264,7 @@
      "interrupt INT1"
     ],
     "gpio": 3,
+    "chipio": "PD3",
     "caps": [
      "interrupt",
      "pwm"
@@ -267,6 +277,7 @@
     "text": "Digital pin 4: input or output at 5 V logic. Keep it under 20 mA (40 mA is the absolute limit) and use a resistor with LEDs.",
     "tags": [],
     "gpio": 4,
+    "chipio": "PD4",
     "caps": [],
     "capnote": "Also the Timer 0 external clock input (T0)."
    },
@@ -279,6 +290,7 @@
      "PWM (analogWrite)"
     ],
     "gpio": 5,
+    "chipio": "PD5",
     "caps": [
      "pwm"
     ]
@@ -292,6 +304,7 @@
      "PWM (analogWrite)"
     ],
     "gpio": 6,
+    "chipio": "PD6",
     "caps": [
      "pwm"
     ]
@@ -303,6 +316,7 @@
     "text": "Digital pin 7: input or output at 5 V logic. Keep it under 20 mA (40 mA is the absolute limit) and use a resistor with LEDs.",
     "tags": [],
     "gpio": 7,
+    "chipio": "PD7",
     "caps": [],
     "capnote": "Also the analog comparator input (AIN1)."
    },
@@ -313,6 +327,7 @@
     "text": "Digital pin 8: input or output at 5 V logic. Keep it under 20 mA (40 mA is the absolute limit) and use a resistor with LEDs.",
     "tags": [],
     "gpio": 8,
+    "chipio": "PB0",
     "caps": [],
     "capnote": "Also the Timer 1 input capture pin (ICP1). It is not a PWM pin."
    },
@@ -325,6 +340,7 @@
      "PWM (analogWrite)"
     ],
     "gpio": 9,
+    "chipio": "PB1",
     "caps": [
      "pwm"
     ]
@@ -339,6 +355,19 @@
      "SPI SS"
     ],
     "gpio": 10,
+    "chipio": "PB2",
+    "traps": [
+     {
+      "kind": "spi_ss",
+      "sev": "warn",
+      "title": "SPI SS: keep it an output",
+      "text": "In SPI master mode, if the SS pin (Arduino D10 on Uno/Nano/Pro Mini) is an input and gets driven low, the chip decides another master is selecting it, clears MSTR and turns into a slave, so your SPI transfers stop. Leave D10 as an output (or keep it high) when using SPI.",
+      "ref": "Section 18.3.2 SS Pin Functionality, Master Mode",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "pwm",
      "spi_cs"
@@ -355,6 +384,7 @@
      "SPI MOSI"
     ],
     "gpio": 11,
+    "chipio": "PB3",
     "caps": [
      "pwm",
      "spi_mosi"
@@ -370,6 +400,7 @@
      "SPI MISO"
     ],
     "gpio": 12,
+    "chipio": "PB4",
     "caps": [
      "spi_miso"
     ],
@@ -385,6 +416,7 @@
      "onboard LED"
     ],
     "gpio": 13,
+    "chipio": "PB5",
     "caps": [
      "led",
      "spi_sck"
@@ -416,6 +448,7 @@
      "I2C SDA",
      "= A4"
     ],
+    "chipio": "PC4",
     "caps": [
      "adc",
      "i2c_sda"
@@ -431,6 +464,7 @@
      "I2C SCL",
      "= A5"
     ],
+    "chipio": "PC5",
     "caps": [
      "adc",
      "i2c_scl"
@@ -541,6 +575,57 @@
    "file": "code/blink_read/blink_read.ino",
    "fqbn": "arduino:avr:uno",
    "libraries": []
+  },
+  "chip": {
+   "id": "atmega328p",
+   "name": "ATmega328P",
+   "sources": [
+    {
+     "label": "ATmega328P Datasheet, Atmel-7810 (Microchip)",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf",
+     "used_for": "absolute maximum ratings, DC characteristics, SPI SS pin, ADC6/ADC7"
+    },
+    {
+     "label": "ArduinoCore-avr 1.8.6: variants/standard/pins_arduino.h",
+     "url": "https://github.com/arduino/ArduinoCore-avr/blob/1.8.6/variants/standard/pins_arduino.h",
+     "used_for": "which chip GPIO each header pin is"
+    }
+   ],
+   "general": [
+    {
+     "kind": "current",
+     "sev": "warn",
+     "title": "Current per pin and per port group",
+     "text": "Absolute maximum 40 mA per pin, but the test conditions are 20 mA at 5 V (10 mA at 3 V). Also keep the total sunk by pins PC0-PC5, by PB0-PB5 with PD5-PD7, and by PD0-PD4 each under 100 mA, and the total sourced by PC0-PC5 with PD0-PD4, and by PB0-PB5 with PD5-PD7, each under 150 mA.",
+     "ref": "Section 28.1 Absolute Maximum Ratings (DC current per I/O pin 40.0 mA); Section 28.2 DC Characteristics, notes 3 and 4",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Input limit: VCC + 0.5 V",
+     "text": "A pin must stay below VCC + 0.5 V. On a 3.3 V board (Pro Mini 3.3 V) a 5 V signal is above that; on a 5 V board it is fine only up to 5.5 V.",
+     "ref": "Section 28.1 Absolute Maximum Ratings (voltage on any pin except RESET)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "pull",
+     "sev": "info",
+     "title": "Internal pull-ups",
+     "text": "Every digital pin has a selectable pull-up of 20 to 50 kOhm; there are no internal pull-downs.",
+     "ref": "Section 28.2 DC Characteristics (RPU)",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 22,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip GPIOs with the ArduinoCore-avr 1.8.6: variants/standard/pins_arduino.h table."
   },
   "url": "https://jsa-masterchief.github.io/iot-visualized/components/arduino-uno-r3/",
   "model": "https://jsa-masterchief.github.io/iot-visualized/components/arduino-uno-r3/model.glb"

@@ -4,10 +4,35 @@ Thanks for helping. Fixes, new parts and bug reports are all welcome. Every chan
 
 ## Ways to help
 
-- **Report a wrong fact.** Open an issue with the "Wrong pin or fact" template. Link the datasheet page that shows the right value. This is the most useful thing you can do.
-- **Request a part.** Use the "Request a part" template and link its official datasheet or product page.
-- **Report a site bug.** Use the "Site bug" template (browser, page and what happened).
-- **Send a pull request.** Fork the repo, make your change on a branch, and open a PR against `main`.
+Pick the path that matches what you have. Each one ends with the maintainer's review.
+
+| You have | Do this |
+|---|---|
+| A wrong pin, voltage or spec | Open "Wrong pin or fact" with the datasheet page that shows the right value. |
+| A wiring example or pin trap that is wrong (a "checked" wire that is unsafe, or a false warning) | Open "Wiring check is wrong" with the wire and the source. |
+| A part you want added | Open "Request a part" with its official datasheet or product page. |
+| A part you already researched (pins, specs, sources) | Open "Submit a part (with sources)", or send a pull request (below). |
+| A project (a board, parts, wiring, steps, a sketch) | Open "Submit a project", or send a pull request (below). |
+| A bug on the website | Open "Site bug" with the browser, page and what happened. |
+| A fix or feature in code | Fork, branch, open a PR against `main`. |
+
+## Add a part (pull request)
+
+1. Create `components/<id>/component.json` (lowercase id with dashes, same as the folder). Copy the shape of a similar part, for example `components/bme280/component.json`. Required: `id, name, category, summary, pins, parts, specs, gotchas, sources, code, model_notes`.
+2. Every pin, spec and voltage comes from a source you opened (datasheet, official page, maker's design files). List each one in `sources` with `label`, `url` and `used_for`; the URL must return HTTP 200. Verify the pin order against the drawing. If you cannot confirm it, leave the part out.
+3. Add 2 to 4 real `gotchas`, a `code` entry (title, `fqbn`, exact Library Manager names) and the sketch file it points to.
+4. Boards also need `pincaps.json` (which pins do PWM, ADC, I2C and so on, with its own sources) and an entry in `data/chips/boards.json` saying which chip it has and how header pins map to GPIOs.
+5. Optional wiring example: `"wiring": [{"pin": "VCC", "to": "arduino-uno-r3:5V"}, ...]`. Use `"via": "220 Ohm"` for a series resistor and `"tie": true` to tie an input to a rail on purpose.
+6. Optional credit: `"contributor": "your-github-handle"` (a handle only, never an email). It shows on the part page and on the Contributors page.
+7. Run the checks (next section). The model is built by the maintainer unless you have Blender 5.3 (`python tools/build_models.py <id>`).
+
+## Add a project (pull request)
+
+Create `projects/<id>/project.json` plus the sketch under `projects/<id>/code/`: `id, title, summary, level, board, parts [{ref, id}], wiring [{from: "ref:PIN", to: "board pin or ref:PIN", via?, tie?}], steps (3 or more), code {file, fqbn, libraries}`. Optional `"contributor"` as above. `python tools/check.py --no-models` runs every wire through the same rules as the part pages.
+
+## Report a wiring check that is wrong
+
+A "checked" badge means the wire passed `check_wire` in `tools/check.py`, which the browser mirrors in `site/assets/rules.js`. If it passed something unsafe (or flagged something fine), use the "Wiring check is wrong" form: name the wire, say what happens on the real board, and link the source. Fixing it means changing the rule or the pin data, with a test in `tests/`.
 
 ## The rules every part follows
 
@@ -23,11 +48,19 @@ The site promises it can't lie to you. A PR is merged only if it keeps that prom
 
 ```bash
 python tools/check.py --no-models     # data, sources and wiring rules
-python -m unittest discover tests     # checker tests
+python -W ignore -m pytest tests -q   # checker tests (python -m unittest discover tests also works)
 python tools/check.py --online        # every source link returns 200 (slow)
 ```
 
 If you have Blender 5.3 and arduino-cli, also run `python tools/build_models.py <id>` and `python tools/check.py --compile`. CI runs the full set on every PR, and a PR has to pass it before it can be merged.
+
+## Chip-level pin facts
+
+The "Pins to be careful with" table on a board page comes from `data/chips/`, not from the board. `<chip>.json` holds one MCU family: its sources and a list of facts (strapping pins, flash pins, input-only pins, ADC2 with Wi-Fi, 5 V tolerance, current limits). Every fact needs a `ref` (the datasheet section or table number) and a `src` (index into that chip's `sources`, each of which must answer HTTP 200). `boards.json` says which chip a board has and how its header pins map to GPIOs (`direct` when the pin names are GPIO numbers, or a `variant` table copied from the official Arduino core). `python tools/check.py --no-models` rejects unknown GPIOs, missing references and unmapped boards. Write facts from the document you read, never from memory.
+
+## Credit
+
+Contributors are listed on the site's Contributors page (`data/contributors.json`, refreshed from git with `python tools/contributors.py`, handles only) and on each part or project that names them in its `contributor` field. No email addresses are ever published.
 
 ## Licence of your contribution
 

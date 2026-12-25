@@ -1,0 +1,99 @@
+{
+ "id": "samd51",
+ "name": "SAMD51",
+ "vdd": 3.3,
+ "sources": [
+  {
+   "label": "SAM D5x/E5x Family Data Sheet DS60001507G (Microchip)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SAM_D5x_E5x_Family_Data_Sheet_DS60001507G.pdf",
+   "used_for": "absolute maximum ratings, I/O pin characteristics, drive strength, multiplexed signals (DAC, ANAREF)"
+  },
+  {
+   "label": "Adafruit ArduinoCore-samd 1.7.17 variants (feather_m4, itsybitsy_m4)",
+   "url": "https://github.com/adafruit/ArduinoCore-samd/blob/1.7.17/variants/feather_m4/variant.cpp",
+   "used_for": "which pins the on-board QSPI flash uses (rows 34-39 / 32-37 of g_APinDescription)"
+  }
+ ],
+ "facts": [
+  {
+   "id": "v",
+   "kind": "voltage",
+   "sev": "warn",
+   "gpios": "*",
+   "title": "Not 5 V tolerant: VDD + 0.6 V at most",
+   "text": "The absolute maximum on a pin is VDD + 0.6 V, and VDD itself must stay below 3.8 V. A 5 V signal exceeds it: use a divider or a level shifter.",
+   "ref": "Section 54.2 Absolute Maximum Ratings, Table 54-1 (VPIN, VDD)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "i",
+   "kind": "current",
+   "sev": "info",
+   "gpios": "*",
+   "title": "Two drive strengths: 2 mA or 8 mA",
+   "text": "At 3.0 V to 3.63 V a pin is rated for 2 mA out or in with the default setting (PORT.PINCFG.DRVSTR = 0) and 8 mA with DRVSTR = 1. Set DRVSTR only for the pins that need it. A VDD pin is limited to 60 mA absolute maximum.",
+   "ref": "Section 54.9 I/O Pin Characteristics, Table 54-13 I/O Pins Maximum Output Current; Table 54-1 (IVDD); Section 32.8.14 Pin Configuration (DRVSTR reset 0)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "pull",
+   "kind": "pull",
+   "sev": "info",
+   "gpios": "*",
+   "title": "Internal pull resistors",
+   "text": "Pull-up and pull-down resistors are 20 to 60 kOhm (typical 40 kOhm).",
+   "ref": "Section 54.9 Table 54-12 I/O Pins Common Characteristics (RPULL)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "dac",
+   "kind": "dac",
+   "sev": "info",
+   "gpios": [
+    "PA02",
+    "PA05"
+   ],
+   "title": "True DAC output pin",
+   "text": "PA02 and PA05 are the two 12-bit DAC outputs (VOUT[0], VOUT[1]); on these boards they are A0 and A1. They are also the ADC inputs AIN[0] and AIN[5].",
+   "ref": "Section 6 I/O Multiplexing and Considerations, Table 6-1 Multiplexed Peripheral Signals (PA02 DAC/VOUT[0], PA05 DAC/VOUT[1])",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "aref",
+   "kind": "adc",
+   "sev": "info",
+   "gpios": [
+    "PA03"
+   ],
+   "title": "AREF pin is the analog reference input",
+   "text": "PA03 is the analog reference pin (ANAREF/VREFA, also ADC0 AIN[1]). The board's AREF pad goes here: only apply a reference voltage to it deliberately, never a logic signal.",
+   "ref": "Section 6 Table 6-1 Multiplexed Peripheral Signals (PA03 ANAREF/VREFA)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "qspi",
+   "kind": "flash",
+   "sev": "info",
+   "gpios": "*",
+   "title": "Six pins carry the on-board flash",
+   "text": "The QSPI flash chip uses PB10 (SCK), PB11 (CS) and PA08 to PA11 (IO0 to IO3). None of them is on a header, but the core marks them as used: do not reuse them as GPIO on a custom build.",
+   "ref": "Adafruit core variant.cpp g_APinDescription, QSPI rows (PIN_QSPI_SCK ... PIN_QSPI_IO3)",
+   "src": [
+    1
+   ]
+  }
+ ],
+ "valid": {
+  "re": "P[AB]\\d{2}"
+ }
+}

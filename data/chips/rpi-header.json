@@ -1,0 +1,57 @@
+{
+ "id": "rpi-header",
+ "name": "Raspberry Pi 40-pin header (BCM GPIO)",
+ "vdd": 3.3,
+ "sources": [
+  {
+   "label": "Raspberry Pi documentation source (asciidoc): 40-pin GPIO header",
+   "url": "https://github.com/raspberrypi/documentation/blob/691dd2728542b8fe9942d92e195616a04547ee27/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc",
+   "used_for": "3.3 V logic, no 5 V tolerance, 16 mA / 50 mA limits, fixed pull-ups on GPIO2 and GPIO3"
+  }
+ ],
+ "facts": [
+  {
+   "id": "v",
+   "kind": "voltage",
+   "sev": "danger",
+   "gpios": "*",
+   "title": "3.3 V only, not 5 V tolerant",
+   "text": "Raspberry Pi GPIO pins operate at 3.3 V and are not 5 V tolerant. Applying 5 V to a GPIO pin can permanently damage the processor. Only the 5 V power pins carry 5 V.",
+   "ref": "40-pin GPIO header > GPIO pin inputs, outputs, and communication protocols > Inputs (WARNING: aren't 5 V tolerant); Voltage specifications",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "i",
+   "kind": "current",
+   "sev": "warn",
+   "gpios": "*",
+   "title": "Current per pin: 16 mA, 50 mA in total",
+   "text": "The documentation says an individual GPIO pin can supply up to 16 mA to an attached device and all GPIO pins combined up to 50 mA. Drive an LED through a resistor and anything bigger through a transistor.",
+   "ref": "40-pin GPIO header > GPIO pin inputs, outputs, and communication protocols > Outputs",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "i2c-pull",
+   "kind": "pull",
+   "sev": "warn",
+   "gpios": [
+    "2",
+    "3"
+   ],
+   "title": "Fixed 1.8 kOhm pull-ups (I2C pins)",
+   "text": "GPIO2 (SDA) and GPIO3 (SCL) have fixed 1.8 kOhm pull-up resistors to 3.3 V. They always pull the line high, so a software pull-down cannot change that, and an I2C bus here needs no extra pull-ups.",
+   "ref": "40-pin GPIO header > GPIO pin inputs, outputs, and communication protocols > Inputs ('GP2 (SDA) and GP3 (SCL) have fixed 1.8 kOhm resistors')",
+   "src": [
+    0
+   ]
+  }
+ ],
+ "valid": {
+  "min": 0,
+  "max": 27
+ }
+}

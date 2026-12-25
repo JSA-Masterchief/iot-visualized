@@ -55,6 +55,7 @@
      "Serial RX"
     ],
     "gpio": 0,
+    "chipio": "PD0",
     "caps": [
      "uart_rx"
     ]
@@ -68,6 +69,7 @@
      "Serial TX"
     ],
     "gpio": 1,
+    "chipio": "PD1",
     "caps": [
      "uart_tx"
     ]
@@ -81,6 +83,7 @@
      "interrupt INT0"
     ],
     "gpio": 2,
+    "chipio": "PD2",
     "caps": [
      "interrupt"
     ]
@@ -95,6 +98,7 @@
      "interrupt INT1"
     ],
     "gpio": 3,
+    "chipio": "PD3",
     "caps": [
      "interrupt",
      "pwm"
@@ -107,6 +111,7 @@
     "text": "Digital pin 4, 5 V logic. Keep it under 20 mA (40 mA absolute) and use a resistor with LEDs.",
     "tags": [],
     "gpio": 4,
+    "chipio": "PD4",
     "caps": [],
     "capnote": "Also the Timer 0 external clock input (T0)."
    },
@@ -119,6 +124,7 @@
      "PWM"
     ],
     "gpio": 5,
+    "chipio": "PD5",
     "caps": [
      "pwm"
     ]
@@ -132,6 +138,7 @@
      "PWM"
     ],
     "gpio": 6,
+    "chipio": "PD6",
     "caps": [
      "pwm"
     ]
@@ -143,6 +150,7 @@
     "text": "Digital pin 7, 5 V logic. Keep it under 20 mA (40 mA absolute) and use a resistor with LEDs.",
     "tags": [],
     "gpio": 7,
+    "chipio": "PD7",
     "caps": [],
     "capnote": "Also the analog comparator input (AIN1)."
    },
@@ -153,6 +161,7 @@
     "text": "Digital pin 8, 5 V logic. Keep it under 20 mA (40 mA absolute) and use a resistor with LEDs.",
     "tags": [],
     "gpio": 8,
+    "chipio": "PB0",
     "caps": [],
     "capnote": "Also the Timer 1 input capture pin (ICP1). It is not a PWM pin."
    },
@@ -165,6 +174,7 @@
      "PWM"
     ],
     "gpio": 9,
+    "chipio": "PB1",
     "caps": [
      "pwm"
     ]
@@ -179,6 +189,19 @@
      "SPI SS"
     ],
     "gpio": 10,
+    "chipio": "PB2",
+    "traps": [
+     {
+      "kind": "spi_ss",
+      "sev": "warn",
+      "title": "SPI SS: keep it an output",
+      "text": "In SPI master mode, if the SS pin (Arduino D10 on Uno/Nano/Pro Mini) is an input and gets driven low, the chip decides another master is selecting it, clears MSTR and turns into a slave, so your SPI transfers stop. Leave D10 as an output (or keep it high) when using SPI.",
+      "ref": "Section 18.3.2 SS Pin Functionality, Master Mode",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "pwm",
      "spi_cs"
@@ -195,6 +218,7 @@
      "SPI MOSI"
     ],
     "gpio": 11,
+    "chipio": "PB3",
     "caps": [
      "pwm",
      "spi_mosi"
@@ -210,6 +234,7 @@
      "SPI MISO"
     ],
     "gpio": 12,
+    "chipio": "PB4",
     "caps": [
      "spi_miso"
     ],
@@ -225,6 +250,7 @@
      "onboard LED"
     ],
     "gpio": 13,
+    "chipio": "PB5",
     "caps": [
      "led",
      "spi_sck"
@@ -239,6 +265,7 @@
     "tags": [
      "ADC0"
     ],
+    "chipio": "PC0",
     "caps": [
      "adc"
     ]
@@ -251,6 +278,7 @@
     "tags": [
      "ADC1"
     ],
+    "chipio": "PC1",
     "caps": [
      "adc"
     ]
@@ -263,6 +291,7 @@
     "tags": [
      "ADC2"
     ],
+    "chipio": "PC2",
     "caps": [
      "adc"
     ]
@@ -275,6 +304,7 @@
     "tags": [
      "ADC3"
     ],
+    "chipio": "PC3",
     "caps": [
      "adc"
     ]
@@ -288,6 +318,7 @@
      "ADC4",
      "I2C SDA"
     ],
+    "chipio": "PC4",
     "caps": [
      "adc",
      "i2c_sda"
@@ -303,6 +334,7 @@
      "ADC5",
      "I2C SCL"
     ],
+    "chipio": "PC5",
     "caps": [
      "adc",
      "i2c_scl"
@@ -319,6 +351,19 @@
      "analog only"
     ],
     "warn": true,
+    "chipio": "ADC6",
+    "traps": [
+     {
+      "kind": "analog_only",
+      "sev": "warn",
+      "title": "Analog input only",
+      "text": "ADC6 and ADC7 are analog inputs only: they have no digital input buffer, no pull-up and no output driver, so digitalRead, digitalWrite and INPUT_PULLUP do not work on them.",
+      "ref": "Section 1.1.9 ADC7:6; DIDR0 register description ('ADC7 and ADC6 do not have digital input buffers')",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "adc",
      "input_only"
@@ -335,6 +380,19 @@
      "analog only"
     ],
     "warn": true,
+    "chipio": "ADC7",
+    "traps": [
+     {
+      "kind": "analog_only",
+      "sev": "warn",
+      "title": "Analog input only",
+      "text": "ADC6 and ADC7 are analog inputs only: they have no digital input buffer, no pull-up and no output driver, so digitalRead, digitalWrite and INPUT_PULLUP do not work on them.",
+      "ref": "Section 1.1.9 ADC7:6; DIDR0 register description ('ADC7 and ADC6 do not have digital input buffers')",
+      "src": [
+       0
+      ]
+     }
+    ],
     "caps": [
      "adc",
      "input_only"
@@ -489,12 +547,63 @@
     "used_for": "pin capabilities: header pin names on this board"
    }
   ],
-  "model_notes": "Board size, holes and pin rows follow Arduino's drawing; pad positions follow the KiCad footprint. Chips, button, LEDs and the ICSP header are placed from photos.",
+  "model_notes": "Board size, holes and pin rows follow Arduino's drawing; pad positions follow the KiCad footprint. Chips, button, LEDs and the ICSP header are placed from photos. [W1 review] PCB colour set to teal-green, sampled from the product photo on page 1 of the A000005 datasheet (an earlier version used blue, which is the colour of many clones).",
   "code": {
    "title": "A6 is analog only: read it the right way",
    "file": "code/analog_only/analog_only.ino",
    "fqbn": "arduino:avr:nano",
    "libraries": []
+  },
+  "chip": {
+   "id": "atmega328p",
+   "name": "ATmega328P",
+   "sources": [
+    {
+     "label": "ATmega328P Datasheet, Atmel-7810 (Microchip)",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf",
+     "used_for": "absolute maximum ratings, DC characteristics, SPI SS pin, ADC6/ADC7"
+    },
+    {
+     "label": "ArduinoCore-avr 1.8.6: variants/eightanaloginputs/pins_arduino.h (includes variants/standard/pins_arduino.h)",
+     "url": "https://github.com/arduino/ArduinoCore-avr/blob/1.8.6/variants/eightanaloginputs/pins_arduino.h",
+     "used_for": "which chip GPIO each header pin is"
+    }
+   ],
+   "general": [
+    {
+     "kind": "current",
+     "sev": "warn",
+     "title": "Current per pin and per port group",
+     "text": "Absolute maximum 40 mA per pin, but the test conditions are 20 mA at 5 V (10 mA at 3 V). Also keep the total sunk by pins PC0-PC5, by PB0-PB5 with PD5-PD7, and by PD0-PD4 each under 100 mA, and the total sourced by PC0-PC5 with PD0-PD4, and by PB0-PB5 with PD5-PD7, each under 150 mA.",
+     "ref": "Section 28.1 Absolute Maximum Ratings (DC current per I/O pin 40.0 mA); Section 28.2 DC Characteristics, notes 3 and 4",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Input limit: VCC + 0.5 V",
+     "text": "A pin must stay below VCC + 0.5 V. On a 3.3 V board (Pro Mini 3.3 V) a 5 V signal is above that; on a 5 V board it is fine only up to 5.5 V.",
+     "ref": "Section 28.1 Absolute Maximum Ratings (voltage on any pin except RESET)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "pull",
+     "sev": "info",
+     "title": "Internal pull-ups",
+     "text": "Every digital pin has a selectable pull-up of 20 to 50 kOhm; there are no internal pull-downs.",
+     "ref": "Section 28.2 DC Characteristics (RPU)",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 22,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip GPIOs with the ArduinoCore-avr 1.8.6: variants/eightanaloginputs/pins_arduino.h (includes variants/standard/pins_arduino.h) table."
   },
   "url": "https://jsa-masterchief.github.io/iot-visualized/components/arduino-nano/",
   "model": "https://jsa-masterchief.github.io/iot-visualized/components/arduino-nano/model.glb"

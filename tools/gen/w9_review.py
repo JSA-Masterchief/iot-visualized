@@ -1,0 +1,503 @@
+"""W9 model review (second pass), applied by w1_review.apply() which common.emit() calls after a generator wrote a part.
+
+Same convention as w1_review: every fix lives here (or in the part's own generator) so that regenerating a batch
+reproduces it. Each fix replaces exact generator output text, skips quietly when already applied (marker comment
+"# W9") and appends a "[W9 review]" sentence to model_notes.
+"""
+import json
+from pathlib import Path
+
+R = Path(__file__).resolve().parent.parent.parent / "components"
+
+
+def _notes(cid, text):
+    cj = R / cid / "component.json"
+    d = json.loads(cj.read_text(encoding="utf-8"))
+    d["model_notes"] = d["model_notes"].rstrip() + " [W9 review] " + text
+    cj.write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+def patch(cid, subs, note, append=""):
+    """subs: list of (old, new) exact replacements in build.py; append: code inserted before kit.export()."""
+    p = R / cid / "build.py"
+    t = p.read_text(encoding="utf-8")
+    if "# W9" in t:
+        return
+    for old, new in subs:
+        assert old in t, (cid, old)
+        t = t.replace(old, new)
+    if append:
+        i = t.rindex("kit.export()")
+        t = t[:i] + "# W9 review additions\n" + append + t[i:]
+    else:
+        t = t.replace("kit.export()", "# W9 review applied\nkit.export()", 1) if "# W9" not in t else t
+    p.write_text(t, encoding="utf-8")
+    _notes(cid, note)
+
+
+FIXES = {}
+
+
+def fix(cid):
+    def deco(f):
+        FIXES[cid] = f
+        return f
+    return deco
+
+
+# ------------------------------------------------------------------ Unexpected Maker
+@fix("um-feathers3")
+def _feathers3(cid):
+    patch(cid, [
+        ('kit.box("rst_btn", 2.2, 2.2, 1.4, -5.0, 6.5, BT, P["steel"], 0.2)', 'kit.box("rst_btn", 3.6, 3.0, 1.6, -5.7, 6.2, BT, P["steel"], 0.15)\nkit.cyl("rst_cap", 0.95, 0.5, -5.7, 6.2, BT + 1.6, P["ic"], 16)'),
+        ('kit.box("boot_btn", 2.2, 2.2, 1.4, -4.4, -1.9, BT, P["steel"], 0.2)', 'kit.box("boot_btn", 3.6, 3.0, 1.6, -5.7, -1.8, BT, P["steel"], 0.15)\nkit.cyl("boot_cap", 0.95, 0.5, -5.7, -1.8, BT + 1.6, P["ic"], 16)'),
+        ('kit.box("rgb_led", 1.2, 1.2, 0.6, -3.6, -12.0, BT, P["white"], 0.1)', 'kit.box("rgb_led", 1.2, 1.2, 0.6, -5.3, -12.2, BT, P["white"], 0.1)'),
+        ('kit.part_anchor("rst", -5.0, 6.5, BT + 2.0)', 'kit.part_anchor("rst", -5.7, 6.2, BT + 2.6)'),
+        ('kit.part_anchor("boot", -4.4, -1.9, BT + 2.0)', 'kit.part_anchor("boot", -5.7, -1.8, BT + 2.6)'),
+        ('kit.part_anchor("rgb", -3.6, -12.0, BT + 1.4)', 'kit.part_anchor("rgb", -5.3, -12.2, BT + 1.4)'),
+    ], "The RST and BOOT buttons (3.6 x 3.0 mm, silver with a black cap), the RGB LED, the 2-pin LiPo connector at the right edge and the STEMMA QT connector at the bottom edge "
+       "were placed again by measuring the FeatherS3 pinout card (the card's own scale: 15.7 px per mm from the 2.54 mm pad pitch), good to about 0.5 mm; the connector bodies "
+       "(8 x 8 x 6 mm LiPo, 6.2 x 4.2 x 3 mm STEMMA QT) and button heights are typical values, not from a drawing.",
+    append='''kit.box("lipo_jst", 8.0, 8.0, 6.0, 7.0, 12.4, BT, P["plastic"], 0.15)     # 2-pin LiPo connector, card position
+kit.box("stemma_qt", 6.2, 4.2, 3.0, 3.9, -24.2, BT, P["plastic"], 0.15)    # STEMMA QT (JST SH), bottom edge
+''')
+
+
+@fix("um-pros3")
+def _pros3(cid):
+    patch(cid, [
+        ('kit.box("usb_c", 9.0, 7.5, 3.2, 0.0, 22.5, BT, P["steel"], 0.8)', 'kit.box("usb_c", 9.0, 7.5, 3.2, 0.0, 21.5, BT, P["steel"], 0.8)'),
+        ('kit.box("rst_btn", 2.2, 2.2, 1.4, -3.9, -1.4, BT, P["steel"], 0.2)', 'kit.box("rst_btn", 3.6, 3.0, 1.6, -3.7, -1.3, BT, P["steel"], 0.15)\nkit.cyl("rst_cap", 0.95, 0.5, -3.7, -1.3, BT + 1.6, P["ic"], 16)'),
+        ('kit.box("boot_btn", 2.2, 2.2, 1.4, -3.9, -8.9, BT, P["steel"], 0.2)', 'kit.box("boot_btn", 3.6, 3.0, 1.6, -3.7, -9.1, BT, P["steel"], 0.15)\nkit.cyl("boot_cap", 0.95, 0.5, -3.7, -9.1, BT + 1.6, P["ic"], 16)'),
+        ('kit.box("rgb_led", 1.2, 1.2, 0.6, -5.5, -21.7, BT, P["white"], 0.1)', 'kit.box("rgb_led", 1.2, 1.2, 0.6, -5.2, -21.8, BT, P["white"], 0.1)'),
+        ('kit.box("vbat_conn", 6.0, 4.0, 3.0, 0.0, -25.0, BT, P["plastic"], 0.1)', 'kit.box("vbat_conn", 7.6, 4.2, 4.0, 4.5, -25.6, BT, P["plastic"], 0.15)'),
+        ('kit.part_anchor("rst", -3.9, -1.4, BT + 2.0)', 'kit.part_anchor("rst", -3.7, -1.3, BT + 2.6)'),
+        ('kit.part_anchor("boot", -3.9, -8.9, BT + 2.0)', 'kit.part_anchor("boot", -3.7, -9.1, BT + 2.6)'),
+        ('kit.part_anchor("rgb", -5.5, -21.7, BT + 1.4)', 'kit.part_anchor("rgb", -5.2, -21.8, BT + 1.4)'),
+        ('kit.part_anchor("vbat", 0.0, -25.0, BT + 3.0)', 'kit.part_anchor("vbat", 4.5, -25.6, BT + 4.0)'),
+        ('kit.part_anchor("usb", 0.0, 22.5, BT + 3.4)', 'kit.part_anchor("usb", 0.0, 21.5, BT + 3.4)'),
+    ], "Re-measured on the ProS3 pinout card (about 15.85 px per mm from the pad pitch): the buttons are 3.6 x 3.0 mm with a black cap, the LiPo connector sits at the right of the bottom edge "
+       "(not centred), the USB-C front overhangs the board edge by about 1.3 mm, and a STEMMA QT connector (3.4 x 6.2 mm, left of the middle) was added. Good to about 0.5 mm; connector "
+       "and button heights are typical values, not from a drawing.",
+    append='''kit.box("stemma_qt", 3.4, 6.2, 3.0, -3.7, 5.6, BT, P["plastic"], 0.15)     # STEMMA QT (JST SH), card position
+''')
+
+
+@fix("um-tinys3")
+def _tinys3(cid):
+    patch(cid, [
+        ('kit.box("rst_btn", 2.2, 2.2, 1.4, -3.0, 2.4, BT, P["steel"], 0.2)', 'kit.box("rst_btn", 3.6, 3.0, 1.6, -3.0, 3.3, BT, P["steel"], 0.15)\nkit.cyl("rst_cap", 0.95, 0.5, -3.0, 3.3, BT + 1.6, P["ic"], 16)'),
+        ('kit.box("boot_btn", 2.2, 2.2, 1.4, -3.0, -2.0, BT, P["steel"], 0.2)', 'kit.box("boot_btn", 3.6, 3.0, 1.6, -3.0, -1.1, BT, P["steel"], 0.15)\nkit.cyl("boot_cap", 0.95, 0.5, -3.0, -1.1, BT + 1.6, P["ic"], 16)'),
+        ('kit.box("rgb_led", 1.2, 1.2, 0.6, -3.0, -15.6, BT, P["white"], 0.1)', 'kit.box("rgb_led", 1.2, 1.2, 0.6, -4.7, -14.9, BT, P["white"], 0.1)'),
+        ('kit.part_anchor("rst", -3.0, 2.4, BT + 2.0)', 'kit.part_anchor("rst", -3.0, 3.3, BT + 2.6)'),
+        ('kit.part_anchor("boot", -3.0, -2.0, BT + 2.0)', 'kit.part_anchor("boot", -3.0, -1.1, BT + 2.6)'),
+        ('kit.part_anchor("rgb", -3.0, -15.6, BT + 1.4)', 'kit.part_anchor("rgb", -4.7, -14.9, BT + 1.4)'),
+        ('kit.box("mcu", 6.9, 6.9, 1.2, 0.9, -7.8, BT, P["ic"], 0.05)', 'kit.box("mcu", 6.9, 6.9, 1.2, 0.9, -7.2, BT, P["ic"], 0.05)'),
+        ('fam.chip_text("ESP32-S3", 0.8, 0.9, -7.8, BT + 1.21)', 'fam.chip_text("ESP32-S3", 0.8, 0.9, -7.2, BT + 1.21)'),
+        ('kit.part_anchor("mcu", 0.9, -7.8, BT + 2.4)', 'kit.part_anchor("mcu", 0.9, -7.2, BT + 2.4)'),
+    ], "RST and BOOT buttons (3.6 x 3.0 mm, black cap), RGB LED and chip position were re-measured on the TinyS3 pinout card (about 21.1 px per mm from the pad pitch), good to about 0.5 mm; "
+       "button height is a typical value, not from a drawing.")
+
+
+@fix("um-tinyc6")
+def _tinyc6(cid):
+    patch(cid, [
+        ('kit.box("usb_c", 9.0, 6.0, 3.2, 0.0, 18.4, BT, P["steel"], 0.8)', 'kit.box("usb_c", 9.0, 7.5, 3.2, 0.0, 15.2, BT, P["steel"], 0.8)'),
+        ('kit.box("mcu", 6.9, 6.9, 1.2, 0.0, -0.6, BT, P["ic"], 0.05)', 'kit.box("mcu", 5.4, 5.4, 0.9, 1.0, -6.8, BT, P["ic"], 0.05)'),
+        ('fam.chip_text("ESP32-C6", 0.8, 0.0, -0.6, BT + 1.21)', 'fam.chip_text("ESP32-C6", 0.7, 1.0, -6.8, BT + 0.91)'),
+        ('kit.box("rst_btn", 2.2, 2.2, 1.4, -4.6, 1.0, BT, P["steel"], 0.2)', 'kit.box("rst_btn", 3.4, 3.0, 1.6, -4.0, 0.0, BT, P["steel"], 0.15)\nkit.cyl("rst_cap", 0.95, 0.5, -4.0, 0.0, BT + 1.6, P["ic"], 16)'),
+        ('kit.box("boot_btn", 2.2, 2.2, 1.4, 4.6, 1.0, BT, P["steel"], 0.2)', 'kit.box("boot_btn", 3.4, 3.0, 1.6, 4.1, 0.0, BT, P["steel"], 0.15)\nkit.cyl("boot_cap", 0.95, 0.5, 4.1, 0.0, BT + 1.6, P["ic"], 16)'),
+        ('kit.box("rgb_led", 1.2, 1.2, 0.6, -3.5, -15.0, BT, P["white"], 0.1)', 'kit.box("rgb_led", 1.2, 1.2, 0.6, -4.75, -14.9, BT, P["white"], 0.1)'),
+        ('kit.part_anchor("mcu", 0.0, -0.6, BT + 2.4)', 'kit.part_anchor("mcu", 1.0, -6.8, BT + 1.7)'),
+        ('kit.part_anchor("usb", 0.0, 18.4, BT + 3.4)', 'kit.part_anchor("usb", 0.0, 15.2, BT + 3.4)'),
+        ('kit.part_anchor("rst", -4.6, 1.0, BT + 2.0)', 'kit.part_anchor("rst", -4.0, 0.0, BT + 2.6)'),
+        ('kit.part_anchor("boot", 4.6, 1.0, BT + 2.0)', 'kit.part_anchor("boot", 4.1, 0.0, BT + 2.6)'),
+        ('kit.part_anchor("rgb", -3.5, -15.0, BT + 1.4)', 'kit.part_anchor("rgb", -4.75, -14.9, BT + 1.4)'),
+    ], "The TinyC6 pinout card (about 22.2 px per mm from the pad pitch) shows the ESP32-C6 as a 5.4 mm QFN in the lower half of the board (the earlier model put a 6.9 mm block in the middle), "
+       "a small flash chip between the two buttons, the buttons 3.4 x 3.0 mm and the USB-C front overhanging the edge by about 0.9 mm; all re-measured from the card (about 0.5 mm). "
+       "Heights are typical values, not from a drawing.",
+    append='''kit.box("flash", 4.0, 3.6, 0.9, -0.1, -0.5, BT, P["ic"], 0.05)           # small flash chip between the buttons, card position
+''')
+
+
+# ------------------------------------------------------------------ Waveshare
+@fix("waveshare-rp2040-zero")
+def _zero(cid):
+    patch(cid, [
+        ('kit.box("usb_c", 8.9, 7.4, 3.2, 0, 10.45, BT, P["steel"], 0.8)', 'kit.box("usb_c", 8.9, 7.4, 3.2, 0, 8.9, BT, P["steel"], 0.8)'),
+        ('kit.box("boot_btn", 2.2, 2.2, 1.4, -5.2, -4.2, BT, P["steel"], 0.2)', 'kit.box("boot_btn", 3.9, 3.9, 1.4, -5.9, -5.35, BT, P["steel"], 0.2)\nkit.cyl("boot_cap", 1.1, 0.4, -5.9, -5.35, BT + 1.4, P["ic"], 16)'),
+        ('kit.box("reset_btn", 2.2, 2.2, 1.4, 5.2, -4.2, BT, P["steel"], 0.2)', 'kit.box("reset_btn", 3.9, 3.9, 1.4, 4.3, -5.35, BT, P["steel"], 0.2)\nkit.cyl("reset_cap", 1.1, 0.4, 4.3, -5.35, BT + 1.4, P["ic"], 16)'),
+    ], "The USB-C shell now overhangs the board edge by about 0.9 mm (it was 2.4 mm), the BOOT and RESET buttons are 3.9 mm squares at the positions of the wiki's front-view "
+       "photo (BOOT left of centre, RESET right of it, both about 5 mm above the bottom pads) and the WS2812B RGB LED (2.7 mm) is drawn at the centre between them; "
+       "all measured from the photo at about 10.3 px per mm (good to about 0.5 mm), heights are typical values. The board has no battery connector.",
+    append='''kit.box("rgb_led", 2.7, 2.7, 0.8, 0.0, -4.7, BT, P["white"], 0.1)       # WS2812B on GP16, front view photo
+''')
+
+
+@fix("waveshare-rp2040-plus")
+def _plus(cid):
+    patch(cid, [
+        ('kit.box("usb_c", 8.95, 7.0, 3.2, -0.5, 24.0, BT, P["steel"], 0.8)', 'kit.box("usb_c", 8.95, 7.4, 3.2, -0.5, 23.2, BT, P["steel"], 0.8)'),
+        ('kit.box("mcu", 7.0, 7.0, 0.9, 0, -4.0, BT, P["ic"], 0.05)', 'kit.box("mcu", 7.0, 7.0, 0.9, 0.6, -8.6, BT, P["ic"], 0.05)'),
+        ('fam.chip_text("RP2040", 0.9, 0, -4.0, BT + 0.91)', 'fam.chip_text("RP2040", 0.9, 0.6, -8.6, BT + 0.91)'),
+        ('kit.box("boot_btn", 2.2, 2.2, 1.4, -4.5, 16.0, BT, P["steel"], 0.2)', 'kit.box("boot_btn", 3.6, 4.4, 1.4, -4.5, 3.4, BT, P["steel"], 0.2)\nkit.cyl("boot_cap", 1.1, 0.4, -4.5, 3.4, BT + 1.4, P["ic"], 16)'),
+        ('kit.box("reset_btn", 2.2, 2.2, 1.4, 4.5, 16.0, BT, P["steel"], 0.2)', 'kit.box("reset_btn", 3.6, 4.4, 1.4, 4.8, 3.4, BT, P["steel"], 0.2)\nkit.cyl("reset_cap", 1.1, 0.4, 4.8, 3.4, BT + 1.4, P["ic"], 16)'),
+        ('kit.part_anchor("mcu", 0, -4.0, BT + 2.0)', 'kit.part_anchor("mcu", 0.6, -8.6, BT + 2.0)'),
+        ('kit.part_anchor("usb", -0.5, 24.0, BT + 2.6)', 'kit.part_anchor("usb", -0.5, 23.2, BT + 2.6)'),
+        ('kit.part_anchor("boot", -4.5, 16.0, BT + 2.0)', 'kit.part_anchor("boot", -4.5, 3.4, BT + 2.0)'),
+        ('kit.part_anchor("reset", 4.5, 16.0, BT + 2.0)', 'kit.part_anchor("reset", 4.8, 3.4, BT + 2.0)'),
+    ], "Re-measured on the wiki's size photo (about 8.6 px per mm, it carries the 51 mm dimension): the BOOT and RESET buttons flank the flash chip about 3.4 mm above the board centre "
+       "(the first model put them near the USB end), the RP2040 is 8.6 mm below the centre, and the flash chip, crystal, status LED and the 2-pin BAT connector at the bottom edge "
+       "were added; good to about 0.5 mm. Body heights and the flash/crystal/BAT sizes are typical values, not from a drawing.",
+    append='''kit.box("flash", 5.4, 5.2, 1.2, 0.0, 3.4, BT, P["ic"], 0.1)                 # SOIC-8 flash between the buttons
+kit.box("crystal", 3.2, 2.5, 0.9, -2.1, -16.4, BT, P["steel"], 0.1)
+kit.box("led", 0.8, 1.6, 0.6, -5.9, 21.1, BT, P["green"], 0.05)
+kit.box("bat_jst", 6.4, 4.6, 4.5, -1.0, -22.0, BT, P["white"], 0.15)          # BAT connector, 2-pin
+''')
+
+
+# ------------------------------------------------------------------ LOLIN D1 mini shields
+# Product photos (wemos.cc/_images/<shield>_<ver>_1_16x16.jpg, top views) show a blue PCB of 25.6 x 28.2 mm (same outline as the PIR
+# dimension drawing), not the tan 25.4 x 34.3 D1-mini-sized board the first generation drew. Positions below are measured on
+# the photos mapped onto that 25.6 x 28.2 mm frame (about 0.5 mm); heights are typical values.
+SHIELD_OUTLINE = [(11.3, -14.1), (11.688, -14.049), (12.05, -13.899), (12.361, -13.661), (12.599, -13.35), (12.749, -12.988), (12.8, -12.6), (12.8, 12.6), (12.749, 12.988), (12.599, 13.35), (12.361, 13.661), (12.05, 13.899), (11.688, 14.049), (11.3, 14.1), (-11.3, 14.1), (-11.688, 14.049), (-12.05, 13.899), (-12.361, 13.661), (-12.599, 13.35), (-12.749, 12.988), (-12.8, 12.6), (-12.8, -6.2), (-10.8, -7.3), (-10.8, -12.6), (-10.749, -12.988), (-10.599, -13.35), (-10.361, -13.661), (-10.05, -13.899), (-9.688, -14.049), (-9.3, -14.1)]
+SHIELD_BLUE = "(0.026, 0.127, 0.55)"
+JST = 'P["white"]'
+BLUEC = 'kit.mat("shield_blue_part", (0.05, 0.25, 0.75), 0, .4)'
+SHIELD = {
+ "battery": (["kit.box(\"tp5400\", 4.0, 5.0, 1.5, 2.7, 8.9, BT, P[\"ic\"], 0.1)", "fam.chip_text(\"TP5400\", 0.8, 2.7, 8.9, BT + 1.51)", "kit.part_anchor(\"charger\", 2.7, 8.9, BT + 2.1)",
+   "kit.box(\"inductor\", 4.0, 4.0, 3.0, -4.8, 8.1, BT, P[\"steel\"], 0.2)", "kit.part_anchor(\"inductor\", -4.8, 8.1, BT + 3.6)",
+   "kit.box(\"battery_port\", 8.4, 8.0, 6.0, -5.8, -10.1, BT, P[\"white\"], 0.2)", "kit.part_anchor(\"battery_port\", -5.8, -10.1, BT + 6.6)",
+   "kit.box(\"usb_micro\", 7.7, 6.0, 2.9, 6.1, -11.1, BT, P[\"steel\"], 0.3)", "kit.part_anchor(\"usb\", 6.1, -11.1, BT + 3.5)",
+   "kit.box(\"leds\", 3.0, 1.0, 0.6, 8.1, 12.5, BT, P[\"red\"], 0.1)", "kit.part_anchor(\"leds\", 8.1, 12.5, BT + 1.2)",
+   "kit.box(\"a0_jumper\", 1.6, 3.2, 0.3, -1.9, -1.8, BT, P[\"gold\"], 0.05)", "kit.part_anchor(\"a0_jumper\", -1.9, -1.8, BT + 0.9)"],
+   {'kit.pin_anchor("BAT", -5.0, -14.0, BT + 0.8)': 'kit.pin_anchor("BAT", -5.8, -13.0, BT + 6.6)'},
+   "the battery connector (JST PH, bottom left) and the micro-USB port (bottom right) are both on the bottom edge, as in the photo (the first model had the USB port on the top edge); TP5400, inductor, LEDs and the A0 jumper pads are placed from the photo"),
+ "dc-power": (["kit.box(\"mp2359\", 3.0, 2.9, 1.1, -3.9, 8.0, BT, P[\"ic\"], 0.05)", "fam.chip_text(\"MP2359\", 0.5, -3.9, 8.0, BT + 1.11)", "kit.part_anchor(\"regulator\", -3.9, 8.0, BT + 1.7)",
+   "kit.box(\"inductor\", 3.6, 3.4, 3.0, 4.9, 5.8, BT, P[\"ic\"], 0.2)", "kit.part_anchor(\"inductor\", 4.9, 5.8, BT + 3.6)",
+   "kit.box(\"dc_jack\", 12.7, 14.0, 11.0, -1.1, -10.2, BT, P[\"ic\"], 0.3)",
+   "kit.cyl(\"j3_pad\", 0.9, 0.05, 7.1, -10.4, BT, P[\"gold\"], 20)", "kit.cyl(\"j3_pad\", 0.9, 0.05, 10.9, -10.4, BT, P[\"gold\"], 20)", "kit.part_anchor(\"input_terminal\", 9.0, -10.4, BT + 0.9)",
+   "kit.box(\"schottky\", 4.3, 2.6, 2.1, 0.8, 1.7, BT, P[\"ic\"], 0.05)", "kit.box(\"schottky_in\", 5.0, 2.3, 2.1, -2.5, 12.1, BT, P[\"ic\"], 0.05)", "kit.part_anchor(\"diode\", 0.8, 1.7, BT + 2.7)"],
+   {'kit.pin_anchor("VIN", -2.5, -15.8, BT + 0.8)': 'kit.pin_anchor("VIN", 10.9, -10.4, BT + 0.9)', 'kit.pin_anchor("GND_J3", 2.5, -15.8, BT + 0.8)': 'kit.pin_anchor("GND_J3", 7.1, -10.4, BT + 0.9)'},
+   "the photo shows a black DC barrel jack at the bottom edge (about 12.7 mm wide; its depth is cut off by the photo edge, so the 14 mm length and 11 mm height are typical values) and two oval pads marked - and + at the bottom right, so the VIN and GND (J3) pin anchors now sit on those two pads; whether the sources call the pad pair or the jack J3 is not stated, so the barrel jack is drawn as a plain body"),
+ "relay": (["kit.box(\"relay_body\", 15.6, 19.5, 15.3, -2.2, 4.3, BT, kit.mat(\"relay_blue\", (0.02, 0.2, 0.65), 0, .4), 0.3)", "kit.part_anchor(\"relay\", -2.2, 4.3, BT + 15.9)",
+   "kit.box(\"mosfet\", 2.4, 2.9, 1.0, 7.4, 6.1, BT, P[\"ic\"], 0.05)", "kit.part_anchor(\"mosfet\", 7.4, 6.1, BT + 1.6)",
+   "kit.box(\"terminal_block\", 15.9, 8.0, 10.0, -1.9, -10.1, BT, " + BLUEC + ", 0.2)", "kit.part_anchor(\"terminals\", -1.9, -10.1, BT + 10.6)"],
+   {'kit.pin_anchor("NO", -2.54, -11.6, BT + 0.8)': 'kit.pin_anchor("NO", -6.9, -11.6, BT + 10.6)', 'kit.pin_anchor("COM", 0.0, -11.6, BT + 0.8)': 'kit.pin_anchor("COM", -2.1, -11.6, BT + 10.6)', 'kit.pin_anchor("NC", 2.54, -11.6, BT + 0.8)': 'kit.pin_anchor("NC", 2.9, -11.6, BT + 10.6)'},
+   "the blue SRD relay (15.6 x 19.5 mm footprint measured on the photo) now covers the upper part of the board and the three-screw 5 mm terminal block (blue, 15.9 mm wide, depth/height typical) sits flush with the bottom edge; relay and terminal heights are typical values"),
+ "buzzer": (["kit.box(\"buzzer_body\", 9.4, 10.0, 5.5, 0.0, -9.1, BT, P[\"ic\"], 0.4)", "kit.part_anchor(\"buzzer\", 0.0, -9.1, BT + 6.1)",
+   "kit.box(\"transistor\", 2.5, 2.5, 1.1, -2.0, -0.1, BT, P[\"ic\"], 0.05)", "kit.part_anchor(\"transistor\", -2.0, -0.1, BT + 1.7)",
+   "kit.box(\"jumpers\", 2.4, 8.8, 0.5, -6.5, 1.5, BT, P[\"steel\"], 0.05)", "kit.part_anchor(\"jumpers\", -6.5, 1.5, BT + 1.1)"], {},
+   "the SMD buzzer (about 9.4 x 10 mm in the photo, black, height typical) sits at the bottom, not the middle, of the board and the solder-jumper pads for D5-D8 run along the left; transistor position from the photo"),
+ "rgb-led": (["kit.box(\"led_chain\", 4.6, 4.6, 1.6, -0.3, 5.0, BT, P[\"white\"], 0.1)", "kit.part_anchor(\"leds\", -0.3, 5.0, BT + 2.2)",
+   "kit.box(\"led_ring\", 4.6, 4.6, 1.6, -0.3, 9.6, BT, P[\"white\"], 0.1)", "kit.box(\"led_ring\", 4.6, 4.6, 1.6, -5.5, 6.6, BT, P[\"white\"], 0.1)", "kit.box(\"led_ring\", 4.6, 4.6, 1.6, 5.0, 6.6, BT, P[\"white\"], 0.1)",
+   "kit.box(\"led_ring\", 4.6, 4.6, 1.6, -5.5, 0.9, BT, P[\"white\"], 0.1)", "kit.box(\"led_ring\", 4.6, 4.6, 1.6, 5.0, 0.9, BT, P[\"white\"], 0.1)", "kit.box(\"led_ring\", 4.6, 4.6, 1.6, -0.3, -2.5, BT, P[\"white\"], 0.1)",
+   "kit.box(\"caps\", 8.0, 2.0, 1.5, 0.0, -2.0, BT, P[\"steel\"], 0.1)", "kit.part_anchor(\"caps\", 0.0, -2.0, BT + 2.1)",
+   "kit.box(\"jumpers\", 8.0, 3.0, 2.0, 0.0, -9.0, BT, P[\"steel\"], 0.1)", "kit.part_anchor(\"jumpers\", 0.0, -9.0, BT + 2.6)"], {},
+   "seven WS2812B LEDs (5 x 5 mm parts, drawn 4.6 mm so the measured positions do not overlap) are drawn where the photo shows them (a ring of six around one, centre LED slightly above the middle); the capacitors and jumpers are not visible in the photo and keep their earlier by-eye positions"),
+ "micro-sd": (["kit.box(\"card_slot\", 15.3, 15.0, 1.9, 0.35, -6.4, BT, P[\"steel\"], 0.2)", "kit.part_anchor(\"card_slot\", 0.35, -6.4, BT + 2.5)",
+   "kit.box(\"cs_jumper\", 6.0, 6.0, 1.0, 5.0, -9.0, BT, P[\"steel\"], 0.1)", "kit.part_anchor(\"cs_jumper\", 5.0, -9.0, BT + 1.6)"], {},
+   "the microSD socket (15.3 x 15 mm measured on the photo, height 1.9 mm typical) is moved to the lower half of the board; the CS jumper is not visible in the photo and keeps its earlier by-eye position"),
+ "ir": (["kit.box(\"ir_leds\", 1.4, 3.0, 0.8, -10.1, -10.1, BT, P[\"plastic\"], 0.1)", "kit.box(\"ir_leds\", 1.4, 3.0, 0.8, 10.4, -10.1, BT, P[\"plastic\"], 0.1)", "kit.box(\"ir_leds\", 2.4, 1.2, 0.8, -5.0, -13.4, BT, P[\"plastic\"], 0.1)", "kit.box(\"ir_leds\", 2.4, 1.2, 0.8, -2.5, 13.7, BT, P[\"plastic\"], 0.1)", "kit.part_anchor(\"leds\", -10.1, -10.1, BT + 1.4)",
+   "kit.box(\"bss138\", 2.4, 2.9, 1.0, 0.3, 2.5, BT, P[\"ic\"], 0.05)", "kit.part_anchor(\"driver\", 0.3, 2.5, BT + 1.6)",
+   "kit.box(\"irm_h638t\", 5.0, 5.0, 2.5, 2.8, -11.2, BT, P[\"ic\"], 0.1)", "fam.chip_text(\"IRM\", 0.8, 2.8, -11.2, BT + 2.51)", "kit.part_anchor(\"receiver\", 2.8, -11.2, BT + 3.1)",
+   "kit.box(\"jumpers\", 4.0, 12.0, 0.5, 6.0, -8.0, BT, P[\"steel\"], 0.05)", "kit.part_anchor(\"jumpers\", 6.0, -8.0, BT + 1.1)"], {},
+   "the four SMD IR LEDs (IR1-IR4 on the board silkscreen) sit at the four edges, the IRM-H638T receiver at the bottom and the BSS138 above it, as in the photo; the jumpers are not visible in the photo and keep their earlier by-eye position"),
+ "oled-066": (["kit.box(\"oled_panel\", 18.0, 13.0, 1.9, -0.2, 7.7, BT, P[\"ic\"], 0.3)", "kit.part_anchor(\"display\", -0.2, 7.7, BT + 2.5)",
+   "kit.box(\"button_mcu\", 4.0, 4.0, 1.0, 0.0, -2.0, BT, P[\"ic\"], 0.1)", "fam.chip_text(\"U2\", 0.8, 0.0, -2.0, BT + 1.01)", "kit.part_anchor(\"controller\", 0.0, -2.0, BT + 1.6)",
+   "kit.box(\"key_1\", 2.6, 3.4, 1.8, -12.0, -10.3, BT, P[\"steel\"], 0.2)", "kit.part_anchor(\"key_1\", -12.0, -10.3, BT + 2.4)",
+   "kit.box(\"key_2\", 2.6, 3.4, 1.8, 12.0, -10.3, BT, P[\"steel\"], 0.2)", "kit.part_anchor(\"key_2\", 12.0, -10.3, BT + 2.4)",
+   "kit.box(\"addr_jumper\", 2.0, 2.0, 0.3, 6.0, -5.0, BT, P[\"gold\"], 0.05)", "kit.part_anchor(\"address_jumper\", 6.0, -5.0, BT + 0.9)",
+   "kit.box(\"i2c_port\", 6.0, 4.0, 3.0, -6.0, -5.0, BT, P[\"white\"], 0.2)", "kit.part_anchor(\"i2c_port\", -6.0, -5.0, BT + 3.6)"], {},
+   "the 0.66 inch OLED glass (about 18 mm wide, 13 mm of glass plus its flex tail) covers the upper part of the board and the two side buttons A and B sit on the left and right edges near the bottom, as in the photo (the photo's top edge is hidden by the display, so the vertical scale is about 1 mm uncertain); the controller, I2C port and address jumper are not visible and are placed by eye under/below the display"),
+ "pir": (["kit.box(\"as312\", 3.0, 3.0, 1.5, -0.2, 2.3, BT, P[\"ic\"], 0.05)", "fam.chip_text(\"AS312\", 0.8, -0.2, 2.3, BT + 1.51)", "kit.part_anchor(\"sensor\", -0.2, 2.3, BT + 2.1)",
+   "kit.box(\"jumpers\", 2.4, 6.0, 0.5, -9.0, -3.0, BT, P[\"steel\"], 0.05)", "kit.part_anchor(\"jumpers\", -9.0, -3.0, BT + 1.1)",
+   "kit.box(\"p2_connector\", 6.0, 4.0, 3.0, 6.0, -8.0, BT, P[\"white\"], 0.2)", "kit.part_anchor(\"i2c_port\", 6.0, -8.0, BT + 3.6)",
+   "kit.dome(\"window\", 6.8, -0.2, 2.3, BT + 1.5, P[\"white\"], 0.7)"], {},
+   "the white Fresnel dome (13.6 mm across, measured on the photo) is a hemisphere centred 2.3 mm above the board centre instead of a flat disc at the centre; the jumper and connector positions are not visible in the photo and keep their earlier by-eye positions"),
+}
+SHIELD_SENSOR = {   # shields with a sensor on a small breakout tab (outline slot around the tab not modelled)
+ "bh1750": ((-2.6, -3.4, 6.8, 4.6), (2.1, -12.7, 3.0, 1.8), "BH1750"),
+ "hp303b": ((-2.7, -2.2, 6.4, 4.7), (2.0, -10.8, 4.1, 3.8), "HP303B"),
+ "sht30": ((-2.8, -3.1, 6.8, 4.5), (-1.6, -8.9, 2.5, 2.5), "SHT30"),
+}
+for _n, (_jst, _chip, _lbl) in SHIELD_SENSOR.items():
+    _x, _y, _w, _h = _jst
+    _cx, _cy, _cw, _ch = _chip
+    SHIELD[_n] = ([f"kit.box(\"{_n}\", {_cw}, {_ch}, 1.0, {_cx}, {_cy}, BT, P[\"ic\"], 0.05)", f"fam.chip_text(\"{_lbl}\", 0.6, {_cx}, {_cy}, BT + 1.01)", f"kit.part_anchor(\"sensor\", {_cx}, {_cy}, BT + 1.6)",
+                   f"kit.box(\"pullups\", 1.6, 0.8, 0.5, 0.2, -9.8, BT, P[\"ic\"], 0.05)", f"kit.box(\"pullups\", 1.6, 0.8, 0.5, 3.8, -8.9, BT, P[\"ic\"], 0.05)", "kit.part_anchor(\"pullups\", 0.2, -9.8, BT + 1.1)",
+                   f"kit.box(\"jumper\", 2.0, 2.0, 0.3, 5.0, -11.5, BT, P[\"gold\"], 0.05)",
+                   f"kit.part_anchor(\"{ {'bh1750':'adr_jumper','hp303b':'sdo_jumper','sht30':'addr_jumper'}[_n] }\", 5.0, -11.5, BT + 0.9)",
+                   f"kit.box(\"i2c_port\", {_w}, {_h}, 3.0, {_x}, {_y}, BT, P[\"white\"], 0.2)", f"kit.part_anchor(\"i2c_port\", {_x}, {_y}, BT + 3.6)"], {},
+                  f"the I2C connector (JST SH, {_w} x {_h} mm) and the {_lbl} chip are on the small breakout tab at the bottom of the board, as in the photo (the first model put the connector on the top edge); the slot cut around the tab is not modelled; the pull-up resistors and the address jumper are by eye")
+for _n in ("bh1750", "hp303b", "sht30"):
+    pass
+
+
+SHIELD_HOLES = {   # small mounting holes read off the photos (about 1 mm); PIR keeps the four holes of its dimension drawing
+    "battery": [(-8.8, 13.3), (11.7, -9.6)], "dc-power": [(4.2, 11.8), (-9.6, -9.5)], "relay": [(11.0, -12.1)], "buzzer": [(7.1, 11.5), (-8.9, -11.9)],
+    "bh1750": [(7.0, 11.9), (-9.7, -13.1)], "hp303b": [(7.1, 11.8), (-9.8, -12.7)], "ir": [(7.0, 13.3), (-8.6, -13.2)], "micro-sd": [(7.1, 11.4)],
+    "rgb-led": [(6.1, 12.1), (-8.7, -12.1)], "sht30": [(7.1, 11.5), (-9.5, -12.1)]}
+
+
+def _shield(cid):
+    n = cid.replace("lolin-shield-", "")
+    p = R / cid / "build.py"
+    t = p.read_text(encoding="utf-8")
+    if "# W9" in t or n not in SHIELD:
+        return
+    import re
+    lines, pins, note = SHIELD[n]
+    t = re.sub(r'outline_board\("pcb", \[.*?\], BT, kit\.mat\("(pcb_\w+)", \(0\.55, 0\.42, 0\.25\)',
+               lambda m: 'outline_board("pcb", ' + repr(SHIELD_OUTLINE) + ', BT, kit.mat("' + m.group(1) + '", ' + SHIELD_BLUE, t, flags=re.S)
+    assert SHIELD_BLUE in t, cid
+    out = []
+    for ln in t.splitlines():
+        s = ln.strip()
+        if s.startswith("kit.drill(") or s.startswith('kit.torus("hole_ring"'):
+            if n != "pir":
+                continue
+        if re.match(r'(kit\.box|fam\.chip_text|kit\.part_anchor|kit\.dome)\(', s) or s.startswith('kit.cyl("window"'):
+            continue
+        mp = re.match(r'(kit\.cyl\("pad", [\d.]+, [\d.]+, )(-?[\d.]+), (-?[\d.]+)(,.*)', s) or re.match(r'(kit\.pin_anchor\("\w+", )(-?[\d.]+), (-?[\d.]+)(,.*)', s)
+        if s in pins:
+            ln = pins[s]
+        elif mp and n != "pir" and abs(float(mp.group(2))) == 11.43:
+            ln = mp.group(1) + mp.group(2) + ", " + repr(round(float(mp.group(3)) + 3.15, 2)) + mp.group(4)
+        out.append(ln)
+    body = "\n".join(out)
+    holes = "".join(f"kit.drill(pcb, 0.8, {hx}, {hy})\nkit.torus(\"hole_ring\", 1.1, 0.12, {hx}, {hy}, BT, P[\"tin\"])\n" for hx, hy in SHIELD_HOLES.get(n, ()))
+    if holes:
+        body = body.replace("\nkit.cyl(\"pad\"", "\n" + holes + "kit.cyl(\"pad\"", 1)
+    i = body.rindex("kit.export()")
+    body = body[:i] + "# W9 review additions (positions measured on the wemos.cc product photo)\n" + "\n".join(lines) + "\n" + body[i:]
+    p.write_text(body + "\n", encoding="utf-8")
+    _notes(cid, "PCB set to the blue of the product photo (the first model was tan) and, except for the PIR shield, the outline replaced by the 25.6 x 28.2 mm outline of the PIR dimension drawing, "
+                "which the photos' proportions match (the first model drew a 34.3 mm tall D1-mini-sized board); header pads moved with it (first pad 12.6 mm above the centre, as on the PIR drawing), "
+                "small mounting holes read off the photo (OLED shield: none drawn). " + note[0].upper() + note[1:] + ". Photo-measured positions are good to about 0.5 mm.")
+
+
+for _n in list(SHIELD):
+    FIXES["lolin-shield-" + _n] = _shield
+
+
+# ------------------------------------------------------------------ Adafruit PCB colours (Eagle-based boards default to black)
+_ADA_BLUE = ("adafruit-7seg-backpack-1-2in adafruit-bicolor-24-bargraph adafruit-bicolor-8x8-backpack adafruit-bss138-4ch-level-shifter "
+             "adafruit-eink-2-13-tri-color adafruit-max98357-i2s-amp adafruit-microsd-breakout adafruit-oled-128x32-i2c adafruit-pam8302-amp "
+             "adafruit-rfm69-rfm9x-breakout adafruit-tft-2-8-breakout-v2 adafruit-ultimate-gps ads1015 as7262 drv8871 ds1307 ds3231 ina260").split()
+_ADA_COL = {i: ("(0.002, 0.10, 0.46)", "Adafruit blue") for i in _ADA_BLUE}
+_ADA_COL["adxl343"] = ("(0.55, 0.04, 0.02)", "red")
+_ADA_COL["adxl375"] = ("(0.30, 0.04, 0.38)", "purple")
+
+
+def _ada_colour(cid):
+    p = R / cid / "build.py"
+    t = p.read_text(encoding="utf-8")
+    if "# W9" in t or "colour=(0.02, 0.02, 0.025)" not in t:
+        return
+    rgb, nm = _ADA_COL[cid]
+    t = t.replace("colour=(0.02, 0.02, 0.025)", "colour=" + rgb, 1).replace("kit.export()", "# W9 colour\nkit.export()", 1)
+    extra = ""
+    if cid in _TERM:
+        old = 'blue = kit.mat("big_term", (0.1, 0.35, 0.75), 0.0, 0.5)'
+        assert old in t, cid
+        t = t.replace(old, f'blue = kit.mat("big_term", {_TERM[cid][0]}, 0.0, 0.5)')
+        extra = f" The screw terminal is drawn {_TERM[cid][1]}, as in the photo (the generic terminal colour was light blue)."
+    p.write_text(t, encoding="utf-8")
+    _notes(cid, f"PCB colour set to {nm}, as in the Adafruit product photo (the Eagle-based model defaulted to black)." + extra)
+
+
+_TERM = {"drv8871": ("(0.1, 0.6, 0.25)", "green"), "adafruit-max98357-i2s-amp": ("(0.1, 0.6, 0.25)", "green"), "ina260": ("(0.05, 0.05, 0.06)", "black")}
+for _c in _ADA_COL:
+    FIXES[_c] = _ada_colour
+
+
+@fix("adafruit-neokey-1x4-qt")
+def _neokey(cid):
+    sw = "\n".join(
+        f'kit.box("mx_switch", 14.0, 14.0, 11.6, {x}, 0.0, 1.6, kit.mat("mx_housing", (0.85, 0.85, 0.82), 0, .5), 0.4)\n'
+        f'kit.box("keycap", 18.0, 18.0, 7.0, {x}, 0.0, 1.6 + 11.6, kit.mat("keycap_clear", (0.75, 0.78, 0.8), 0, .3, 0.8), 1.0)' for x in (-28.575, -9.525, 9.525, 28.575))
+    patch(cid, [], "The four Cherry MX-style key switches and clear keycaps are added at the four 19.05 mm switch footprints found in the Eagle file (holes at x = -28.575, -9.525, 9.525, 28.575 mm); "
+          "the Eagle file holds only the PCB footprints, so the switch body (14 x 14 x 11.6 mm) and keycap (18 x 18 x 7 mm) are typical MX dimensions, not from a drawing.", append=sw + "\n")
+
+
+@fix("ina219")
+def _ina219(cid):
+    patch(cid, [], "The 2-position 3.5 mm screw terminal at the top edge (the product photo shows a green one) is added on the two through-hole pads the Eagle file has at (-1.8, 6.35) and (1.7, 6.35); "
+          "its 7 x 7 x 8.5 mm body is the size of the 3.5 mm terminal blocks in the Adafruit DRV8871 Eagle file, not drawn from this board's file.",
+          append='kit.box("terminal", 7.0, 7.0, 8.5, -0.05, 6.9, 1.6, kit.mat("term_green", (0.1, 0.6, 0.25), 0, .5), 0.2)\n'
+                 'kit.cyl("screw", 1.5, 0.5, -1.8, 6.9, 1.6 + 8.5, kit.mat("term_screw", (0.72, 0.73, 0.75), 1, .3), 20)\n'
+                 'kit.cyl("screw", 1.5, 0.5, 1.7, 6.9, 1.6 + 8.5, kit.mat("term_screw", (0.72, 0.73, 0.75), 1, .3), 20)\n')
+
+
+# ------------------------------------------------------------------ DFRobot Gravity boards: JST-PH 2.0 connector instead of a 2.54 mm header
+PH_HELPER = '''
+
+def _ph_row(pins, x0, y, t=1.6, pitch=2.54, direction="x", label_side=-1, label_text=None, **kw):
+    """DFRobot Gravity JST-PH 2.0 mm connector (white housing) on the row the first model drew as a 0.1 in header; pin anchors sit above the housing."""
+    n = len(pins)
+    pp = kit.palette()
+    span = (n - 1) * pitch
+    wid = (n - 1) * 2.0 + 4.9
+    if direction == "x":
+        cx = x0 + span / 2
+        kit.box("ph_connector", wid, 6.0, 5.5, cx, y, t, pp["white"], 0.2)
+        for i, pid in enumerate(pins):
+            kit.pin_anchor(pid, cx + (i - (n - 1) / 2) * 2.0, y, t + 6.3)
+    else:
+        cy = y - span / 2
+        kit.box("ph_connector", 6.0, wid, 5.5, x0, cy, t, pp["white"], 0.2)
+        for i, pid in enumerate(pins):
+            kit.pin_anchor(pid, x0, cy + ((n - 1) / 2 - i) * 2.0, t + 6.3)
+'''
+GRAVITY = {"dfrobot-ambient-light": 3, "dfrobot-vibration-motor": 3, "dfrobot-soil-moisture-analog": 3, "dfrobot-sound-sensor": 3,
+           "dfrobot-urm09-ultrasonic": 3, "dfrobot-capacitive-soil-sen0193": 3, "dfrobot-lcd1602-i2c": 4, "dfrobot-mlx90614-sen0206": 4}
+
+
+def _gravity(cid):
+    p = R / cid / "build.py"
+    t = p.read_text(encoding="utf-8")
+    if "# W9" in t or "fam.header_row(" not in t:
+        return
+    t = t.replace("import kit, fam\n", "import kit, fam\n# W9 review: Gravity connector helper" + PH_HELPER, 1).replace("fam.header_row(", "_ph_row(")
+    p.write_text(t, encoding="utf-8")
+    n = GRAVITY[cid]
+    _notes(cid, f"The product photo (DFRobot wiki) shows a white {n}-pin JST-PH 2.0 mm Gravity connector, not a 2.54 mm pin header, so the header pins are replaced by a PH housing (typical size 5.5 mm high, "
+                f"not from a drawing) with the pin anchors above it on the 2.0 mm pitch of the PH connector. Position of the connector is the first model's by-eye row position; the photo shows the same edge.")
+
+
+for _c in GRAVITY:
+    FIXES[_c] = _gravity
+
+
+@fix("pololu-drv8833")
+def _drv8833(cid):
+    patch(cid, [('kit.mat("pcb_red", (0.42, 0.05, 0.06), 0, .5)', 'kit.mat("pcb_green", (0.04, 0.32, 0.1), 0, .5)')],
+          "PCB colour set to green, as in the current Pololu product photo (the first model was red).")
+
+
+@fix("pololu-drv8834")
+def _drv8834(cid):
+    patch(cid, [('kit.mat("pcb_green", (0.04, 0.32, 0.1), 0, .5)', 'kit.mat("pcb_white", (0.85, 0.84, 0.8), 0, .5)')],
+          "PCB colour set to white, as in the Pololu product photo (the first model was green).")
+
+
+@fix("pmsa003i")
+def _pmsa(cid):
+    patch(cid, [], "The PMSA003 particle sensor itself (blue metal body, about 35 x 38 mm footprint and 12 mm height, sizes taken from the photo's proportions, not from a datasheet or the Eagle file) is added on the board, as in the Adafruit product photo; the Eagle file holds only the breakout PCB. Its placement over the far end of the board is by eye.",
+          append='kit.box("pm_sensor", 35.0, 38.0, 12.0, 0.0, 6.4, 1.6, kit.mat("plantower_blue", (0.0, 0.5, 0.78), 1, .35), 0.5)\n')
+
+
+@fix("dfrobot-i2c-mux-dfr0576")
+def _mux(cid):
+    code = ("for _r, _y in enumerate((-6.4, -8.9, -11.4)):\n"
+            "    for _k in range(8):\n"
+            "        kit.male_pin('port_pin', -13.5 + _k * 2.54, _y, BT, P['gold'], kit.mat('port_row_%d' % _r, [(0.75, 0.05, 0.05), (0.05, 0.2, 0.75), (0.05, 0.55, 0.15)][_r], 0, .5), below=True)\n")
+    patch(cid, [], "The eight I2C ports are added as three rows of eight 2.54 mm male pins (red, blue and green plastic as in the DFRobot photo, 24 pins), placed by eye on the left of the board; "
+          "the photo also shows a 4-pin PH input connector near the top right, not modelled. The 24 channel pins are not part of this part's pin list, so they have no anchors.", append=code)
+
+
+def _rebuild(cid, text, note):
+    p = R / cid / "build.py"
+    if "# W9" in p.read_text(encoding="utf-8"):
+        return
+    p.write_text(text, encoding="utf-8")
+    _notes(cid, note)
+
+
+@fix("dfrobot-ir-obstacle")
+def _ir_obstacle(cid):
+    _rebuild(cid, '''"""DFRobot Gravity digital adjustable IR proximity sensor (SEN0019). Units: mm. Z up, cylinder lying on the table, lens end toward +X.
+# W9 review: rebuilt from the wiki dimension drawing (45 mm long, 18 mm diameter, nuts 23.2 mm) and product photo: an M18 threaded cylinder with a cable, not a PCB."""
+import kit, fam
+kit.start()
+P = kit.palette()
+Z = 11.6                       # axis height: the 23.2 mm nuts rest on the table
+yel = kit.mat("m18_yellow", (0.85, 0.55, 0.02), 0, .5)
+blk = kit.mat("m18_black", (0.02, 0.02, 0.025), 0, .6)
+lens = kit.mat("ir_lens_dark_red", (0.18, 0.02, 0.03), 0, .2)
+kit.cyl("body", 9.0, 41.5, -1.25, 0, Z, yel, 48, axis="X")
+kit.cyl("nut_a", 11.6, 4.0, 6.0, 0, Z, blk, 6, axis="X")
+kit.cyl("nut_b", 11.6, 4.0, 11.0, 0, Z, blk, 6, axis="X")
+kit.cyl("lens_cap", 9.0, 3.0, 21.0, 0, Z, lens, 48, axis="X")
+kit.cyl("emitter_lens", 3.0, 0.4, 22.6, -3.8, Z, kit.mat("ir_lens2", (0.3, 0.04, 0.05), 0, .2), 24, axis="X")
+kit.cyl("receiver_lens", 3.0, 0.4, 22.6, 3.8, Z, kit.mat("ir_lens3", (0.3, 0.04, 0.05), 0, .2), 24, axis="X")
+kit.cyl("cable", 2.2, 22.0, -33.0, 0, Z, blk, 20, axis="X")
+for pid, y, col in (("VCC", -1.6, (0.35, 0.18, 0.05)), ("GND", 0.0, (0.05, 0.2, 0.7)), ("OUT", 1.6, (0.02, 0.02, 0.025))):
+    kit.cyl("wire_" + pid, 0.5, 7.0, -47.5, y, Z, kit.mat("wire_" + pid, col, 0, .5), 10, axis="X")
+    kit.pin_anchor(pid, -51.2, y, Z)
+kit.part_anchor("emitter", 22.8, -3.8, Z)
+kit.part_anchor("receiver", 22.8, 3.8, Z)
+kit.part_anchor("connector", -44.0, 0, Z + 1.5)
+kit.export()
+''', "Rebuilt: the wiki's dimension drawing and product photo show an M18 threaded cylinder (45 mm long, 18 mm body, two 23.2 mm nuts) with a three-wire cable (brown 5V, blue GND, black signal), "
+     "not a 45 x 18 mm circuit board with a header as the first model drew. Overall length, diameters and the wire colours are from the wiki; the nut thickness, hex shape, lens-cap length and cable length are "
+     "approximate, and the emitter and receiver lenses are placed by eye on the lens face. The pin anchors sit at the wire tips.")
+
+
+@fix("dfrobot-o2-sensor-sen0322")
+def _o2(cid):
+    _rebuild(cid, '''"""DFRobot Gravity electrochemical oxygen sensor (SEN0322). Units: mm. Z up, board bottom at z=0, sensing cell on top.
+# W9 review: board 37 x 27 mm with the sensor cell standing on it (total height 24.5 mm, wiki), Gravity PH connector at the front edge."""
+import kit, fam
+kit.start()
+P = kit.palette()
+BT = 1.6
+fam.board(37.0, 27.0, BT, (0.02, 0.02, 0.025), holes=[(-15.5, 10.5), (15.5, 10.5), (-15.5, -10.5), (15.5, -10.5)], hole_r=1.6)
+kit.cyl("sensing_cell", 10.5, 22.9, 0.0, 2.0, BT, kit.mat("o2_cell", (0.55, 0.62, 0.72), 0, .5), 40)
+kit.cyl("cell_top", 9.5, 0.1, 0.0, 2.0, BT + 22.8, P["ic"], 40)
+kit.box("ph_connector", 10.9, 6.0, 5.5, 0.0, -11.5, BT, P["white"], 0.2)
+for pid, x in (("SDA", -3.0), ("SCL", -1.0), ("GND", 1.0), ("VCC", 3.0)):
+    kit.pin_anchor(pid, x, -11.5, BT + 6.3)
+kit.part_anchor("cell", 0.0, 2.0, BT + 23.0)
+kit.part_anchor("board", -12.0, 8.0, BT + 0.5)
+kit.part_anchor("connector", 0.0, -11.5, BT + 6.3)
+kit.export()
+''', "Rebuilt: the wiki photo shows a black 37 x 27 mm board with the electrochemical cell standing on it (24.5 mm overall height from the wiki), not a white housing box. "
+     "Cell diameter (21 mm), its placement 2 mm above the board centre, the four corner holes and the 4-pin JST-PH Gravity connector (instead of loose posts) are approximate, placed from the photo by eye.")
+
+
+@fix("dfrobot-pm25-laser-sen0177")
+def _pm25(cid):
+    p = R / cid / "build.py"
+    t = p.read_text(encoding="utf-8")
+    if "# W9" in t:
+        return
+    old = 'kit.box("housing", 65.0, 42.0, 23.0, 0.0, 0.0, 0.0, P["white"], 1.0)'
+    assert old in t
+    t = t.replace(old, 'kit.box("housing", 65.0, 42.0, 23.0, 0.0, 0.0, 0.0, P["ic"], 1.0)   # W9: the sensor is black in the photo\nkit.cyl("fan_port", 8.5, 0.4, 20.0, 0.0, 23.0, P["mesh"], 40)')
+    t = t.replace('kit.box("label", 40.0, 0.2, 14.0, 0.0, 21.0, 4.0, P["silk"], 0.0)', 'kit.box("label", 30.0, 0.2, 10.0, -8.0, 21.0, 5.0, P["silk"], 0.0)')
+    p.write_text(t, encoding="utf-8")
+    _notes(cid, "The housing is now black, as in the DFRobot product photo (it was white), with a round fan opening on top; the photo also shows a separate PM2.5 adapter board that is not modelled. "
+                "Size is still the wiki's 65 x 42 x 23 mm and the fan opening is placed by eye.")
+
+
+@fix("dfrobot-water-flow-sen0216")
+def _flow(cid):
+    p = R / cid / "build.py"
+    t = p.read_text(encoding="utf-8")
+    if "# W9" in t:
+        return
+    old = 'kit.box("housing", 36.0, 26.0, 26.0, 0.0, 0.0, 0.0, P["white"], 1.0)'
+    assert old in t
+    new = ('kit.cyl("turbine_housing", 13.0, 26.0, 0.0, 0.0, 0.0, P["white"], 48)   # W9: round turbine body\n'
+           'kit.box("channel", 36.0, 13.0, 13.0, 0.0, 0.0, 6.5, P["white"], 1.0)\n'
+           'kit.cyl("lead", 1.8, 12.0, 0.0, 0.0, 26.0, P["ic"], 16)')
+    p.write_text(t.replace(old, new), encoding="utf-8")
+    _notes(cid, "The body is drawn as the photo shows it: a round turbine housing (26 mm across, 26 mm high) with a 36 mm in-line channel carrying the two fittings, and a black lead stub on top "
+                "(the first model was one 36 x 26 x 26 mm box). The wiki gives the overall length and body size only, so the housing diameter and channel width are approximate.")
+
+
+@fix("icm20948")
+def _icm(cid):
+    p = R / cid / "build.py"
+    t = p.read_text(encoding="utf-8")
+    if "MPU-9250_ICM20948" not in t:
+        return
+    p.write_text(t.replace("MPU-9250_ICM20948", "ICM-20948"), encoding="utf-8")
+    _notes(cid, "The chip label read MPU-9250 because the Eagle file's part value is 'MPU-9250_ICM20948'; it now reads ICM-20948.")
+
+
+def apply(cid):
+    if cid in FIXES:
+        FIXES[cid](cid)
