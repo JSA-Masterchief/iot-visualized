@@ -92,11 +92,15 @@ def build_text(doc, g, body_lines, pins, parts):
         f'BT = {BT}',
         f'fam.board({W}, {H}, BT, {g["colour"]}, {holes}, hole_r={HOLE_R})',
         f'kit.box("socket", 50.8, 5.08, 8.5, 0.0, {HY}, -8.5, P["plastic"], 0.2)',
+        '# the socket is soldered through the board: its 40 pads show on top',
     ]
+    for no in range(1, 41):
+        x, y = pin_xy(no, HY)
+        lines.append(f'kit.box("pad", 1.7, 1.7, 0.06, {x}, {y}, BT, P["gold"])')
     lines += body_lines
     for d, no in pins:
         x, y = pin_xy(no, HY)
-        lines.append(f'kit.pin_anchor("{d["id"]}", {x}, {y}, -4.25)')
+        lines.append(f'kit.pin_anchor("{d["id"]}", {x}, {y}, BT + 1.2)')
     for pid, x, y, z in parts:
         lines.append(f'kit.part_anchor("{pid}", {x}, {y}, {round(z, 2)})')
     lines.append('kit.export()')
