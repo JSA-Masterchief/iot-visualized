@@ -2,8 +2,6 @@
 
 Interactive 3D models of boards, sensors and modules. Rotate a part, tap a pin, and see what it does and the mistake people make with it.
 
-It is to hardware what [DSA-Visualized](https://github.com/JSA-Masterchief/DSA-Visualized) is to algorithms.
-
 **1148 parts, 13264 pins explained, 6894 wires checked, 2445 sources cited.** Live site: https://jsa-masterchief.github.io/iot-visualized/
 
 | | Parts |
