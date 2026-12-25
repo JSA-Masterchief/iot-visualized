@@ -4,20 +4,46 @@
   "summary": "A DS18B20 digital thermometer on one data wire prints the temperature in Celsius once a second.",
   "level": "intermediate",
   "board": "arduino-uno-r3",
-  "parts": [{"ref": "sensor", "id": "ds18b20"}],
+  "parts": [
+    {
+      "ref": "sensor",
+      "id": "ds18b20"
+    }
+  ],
   "wiring": [
-    {"from": "sensor:VDD", "to": "5V"},
-    {"from": "sensor:DQ", "to": "D2"},
-    {"from": "sensor:GND", "to": "GND_1"}
+    {
+      "from": "sensor:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "sensor:DQ",
+      "to": "D2"
+    },
+    {
+      "from": "sensor:DQ",
+      "to": "5V",
+      "via": "4.7 kOhm"
+    },
+    {
+      "from": "sensor:GND",
+      "to": "GND_1"
+    }
   ],
   "steps": [
     "Match the sensor's legs to the names on the datasheet for your package (GND, DQ, VDD), then wire VDD to 5V, DQ to D2, GND to GND_1.",
-    "Add a 4.7 kOhm resistor between DQ and 5V. The wiring view does not draw it. Without it every reading is -127 C or 85 C.",
+    "Add the 4.7 kOhm pull-up resistor between DQ and 5V, as drawn in the wiring diagram. Without it every reading is -127 C or 85 C.",
     "Install 'OneWire' and 'DallasTemperature' from the Library Manager, then upload ds18b20_thermometer.ino.",
     "Open the Serial Monitor at 9600 baud. The first line should say 'sensors found: 1'.",
     "Hold the sensor between your fingers. The reading climbs over a few seconds, then falls when you let go.",
     "Ignore an 85 C reading right after power-up: it is the sensor's reset value, not a real temperature.",
     "Try: add a second DS18B20 on the same three wires. The sketch reads index 0 only, so change it to 1 to read the second sensor."
   ],
-  "code": {"file": "code/ds18b20_thermometer/ds18b20_thermometer.ino", "fqbn": "arduino:avr:uno", "libraries": ["OneWire", "DallasTemperature"]}
+  "code": {
+    "file": "code/ds18b20_thermometer/ds18b20_thermometer.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "OneWire",
+      "DallasTemperature"
+    ]
+  }
 }

@@ -1,0 +1,28 @@
+{
+  "id": "esp32-s2-led-chaser",
+  "title": "LED chaser on ESP32-S2",
+  "summary": "Three LEDs on an ESP32-S2 DevKitM-1 light one after another in a loop, the classic chaser that shows how pins take turns.",
+  "level": "beginner",
+  "board": "esp32-s2-devkitm-1",
+  "parts": [
+    {"ref": "l1", "id": "led-5mm"},
+    {"ref": "l2", "id": "led-5mm"},
+    {"ref": "l3", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "l1:A", "to": "J1_3", "via": "220 Ohm"},
+    {"from": "l1:K", "to": "J3_1"},
+    {"from": "l2:A", "to": "J1_4", "via": "220 Ohm"},
+    {"from": "l2:K", "to": "J3_1"},
+    {"from": "l3:A", "to": "J1_5", "via": "220 Ohm"},
+    {"from": "l3:K", "to": "J1_21"}
+  ],
+  "steps": [
+    "Wire three LEDs in a row: anodes to GPIO1 (J1_3), GPIO2 (J1_4) and GPIO3 (J1_5), each through 220 Ohm. Cathodes go to GND (J3_1 or J1_21).",
+    "Select the board ESP32S2 Dev Module (esp32:esp32:esp32s2) and upload the sketch. No library is needed.",
+    "Watch the LEDs. Each one lights in turn and the pattern repeats about four times a second.",
+    "Open the Serial Monitor at 115200 baud. It prints which LED is lit on each step.",
+    "Next: change STEP_MS to 400 for a slow chase, then add a fourth LED to the array and the wiring list."
+  ],
+  "code": {"file": "code/esp32_s2_led_chaser/esp32_s2_led_chaser.ino", "fqbn": "esp32:esp32:esp32s2", "libraries": []}
+}

@@ -1,0 +1,20 @@
+{
+  "id": "pico-pwm-led-fade",
+  "title": "PWM LED fade",
+  "summary": "An LED on GP15 fades up and down with the Pico's hardware PWM, one step at a time.",
+  "level": "beginner",
+  "board": "raspberry-pi-pico",
+  "parts": [{"ref": "led", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "led:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_8"}
+  ],
+  "steps": [
+    "Wire the LED: long leg (anode) to GP15 (pin 20) through 220 Ohm, short leg (cathode) to GND (pin 8).",
+    "Select the board Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload the sketch. No library is needed.",
+    "Watch the LED. It should brighten over about a second, then dim back down, and repeat. The bottom of the fade looks off for a few steps because a red LED needs about 1.85 V before it glows.",
+    "Open the Serial Monitor at 115200 baud. It prints UP and DOWN at the start of each sweep.",
+    "Next: change STEP_DELAY_MS from 5 to 20. The fade gets four times slower. The step time is your choice; nothing in the part's data sets it."
+  ],
+  "code": {"file": "code/pwm_led_fade/pwm_led_fade.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": []}
+}

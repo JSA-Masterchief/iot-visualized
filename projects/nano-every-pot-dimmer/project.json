@@ -1,0 +1,24 @@
+{
+  "id": "nano-every-pot-dimmer",
+  "title": "Pot dims an LED on the Nano Every",
+  "summary": "On an Arduino Nano Every, a pot on A0 sets the PWM brightness of an LED on D9. The 470 Ohm resistor keeps the current near 7 mA.",
+  "level": "beginner",
+  "board": "arduino-nano-every",
+  "parts": [{"ref": "pot", "id": "potentiometer"}, {"ref": "led", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "pot:CCW", "to": "GND_1"},
+    {"from": "pot:WIPER", "to": "A0"},
+    {"from": "pot:CW", "to": "5V"},
+    {"from": "led:A", "to": "D9", "via": "470 Ohm"},
+    {"from": "led:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the pot: one end to GND (GND_1), the other end to 5V, and the wiper to A0.",
+    "Wire the LED: anode to D9 through 470 Ohm, cathode to GND (GND_2). The site's resistor part is 220 Ohm, but on 5 V that gives about 14 mA through one LED. (5 V minus 1.85 V) divided by 470 Ohm is about 7 mA, so 470 Ohm is the value to use here.",
+    "Select the board Arduino Nano Every (arduino:megaavr:nona4809) and upload the sketch. No library is needed.",
+    "Turn the knob. The LED should go from off at one end to full brightness at the other.",
+    "The sketch reads 0 to 1023 with analogRead() and writes 0 to 255 with analogWrite(). The scaling is in the code so you can see it.",
+    "Next: change the LED to D10 and move the wire. D9, D10 and D11 are PWM pins on this board."
+  ],
+  "code": {"file": "code/nano_every_pot_dimmer/nano_every_pot_dimmer.ino", "fqbn": "arduino:megaavr:nona4809", "libraries": []}
+}

@@ -4,13 +4,43 @@
   "summary": "A DHT22 reads the room temperature and an LED lights when it passes 28 C.",
   "level": "beginner",
   "board": "arduino-uno-r3",
-  "parts": [{"ref": "sensor", "id": "dht22"}, {"ref": "led", "id": "led-5mm"}],
+  "parts": [
+    {
+      "ref": "sensor",
+      "id": "dht22"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
   "wiring": [
-    {"from": "sensor:VDD", "to": "5V"},
-    {"from": "sensor:GND", "to": "GND_1"},
-    {"from": "sensor:DATA", "to": "D2"},
-    {"from": "led:A", "to": "D9", "via": "220 Ohm"},
-    {"from": "led:K", "to": "GND_2"}
+    {
+      "from": "sensor:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "sensor:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "sensor:DATA",
+      "to": "D2"
+    },
+    {
+      "from": "sensor:DATA",
+      "to": "5V",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "led:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
   ],
   "steps": [
     "Wire the DHT22: VDD to 5V, GND to GND, DATA to D2. Leave the NC pin empty.",
@@ -21,5 +51,12 @@
     "To test the alarm without heating anything, change ALARM_C to a value a little below the room temperature and upload again. The LED should light.",
     "Keep the sensor away from the board. The regulator and the USB chip heat the air around them, so the room reading goes high."
   ],
-  "code": {"file": "code/temperature_alarm/temperature_alarm.ino", "fqbn": "arduino:avr:uno", "libraries": ["DHT sensor library", "Adafruit Unified Sensor"]}
+  "code": {
+    "file": "code/temperature_alarm/temperature_alarm.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "DHT sensor library",
+      "Adafruit Unified Sensor"
+    ]
+  }
 }

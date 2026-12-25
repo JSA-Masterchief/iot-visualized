@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Climate station on ESP32-S3 · IoT Visualized projects</title><meta name="description" content="An SHT31 temperature and humidity sensor and a 128 x 32 OLED share the ESP32-S3&#x27;s I2C bus. The OLED shows both readings every two seconds."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="canonical" href="https://jsa-masterchief.github.io/iot-visualized/projects/esp32-s3-sht31-oled-station/"><meta property="og:type" content="website"><meta property="og:site_name" content="IoT Visualized"><meta property="og:title" content="Climate station on ESP32-S3 · IoT Visualized projects"><meta property="og:description" content="An SHT31 temperature and humidity sensor and a 128 x 32 OLED share the ESP32-S3&#x27;s I2C bus. The OLED shows both readings every two seconds."><meta property="og:url" content="https://jsa-masterchief.github.io/iot-visualized/projects/esp32-s3-sht31-oled-station/"><meta property="og:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Climate station on ESP32-S3 · IoT Visualized projects"><meta name="twitter:description" content="An SHT31 temperature and humidity sensor and a 128 x 32 OLED share the ESP32-S3&#x27;s I2C bus. The OLED shows both readings every two seconds."><meta name="twitter:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../../sw.js"))</script></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../compat/">Will it work?</a><a href="../../plan/">Plan a build</a><a href="../../projects/">Projects</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap tool">
+<div class="crumbs"><a href="../">Projects</a> / Climate station on ESP32-S3</div>
+<div class="eyebrow"><b>●</b> intermediate project</div><h1>Climate station on ESP32-S3</h1><p class="lead">An SHT31 temperature and humidity sensor and a 128 x 32 OLED share the ESP32-S3&#x27;s I2C bus. The OLED shows both readings every two seconds.</p>
+<div class="pchips"><a class="pchip" href="../../components/esp32-s3-devkitc-1/"><img src="../../components/esp32-s3-devkitc-1/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>ESP32-S3-DevKitC-1</span></a><a class="pchip" href="../../components/sht31/"><img src="../../components/sht31/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>SHT31-D humidity sensor (Adafruit)</span></a><a class="pchip" href="../../components/adafruit-oled-128x32-i2c/"><img src="../../components/adafruit-oled-128x32-i2c/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>0.91 in 128x32 I2C OLED (Adafruit)</span></a></div>
+<section class="sec wiring-views"><div class="eyebrow"><b>●</b> Wiring</div><h2>Wiring diagram</h2>
+<div class="vtabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="2d">Diagram</button><button type="button" role="tab" aria-selected="false" data-v="3d">3D wiring</button></div>
+<div class="wview" data-v="2d"><svg class="wdiag" viewBox="0 0 760 334" role="img" aria-label="Wiring diagram: ESP32-S3-DevKitC-1 and SHT31-D humidity sensor (Adafruit), 0.91 in 128x32 I2C OLED (Adafruit)" xmlns="http://www.w3.org/2000/svg"><rect class="blk" x="16" y="0" width="210" height="206" rx="10"/><text class="bt" x="30" y="26">ESP32-S3-DevKitC-1</text><text class="pn" x="212" y="58" text-anchor="end">3V3</text><circle class="pd" cx="226" cy="54" r="4"/><text class="pn" x="212" y="84" text-anchor="end">GND</text><circle class="pd" cx="226" cy="80" r="4"/><text class="pn" x="212" y="110" text-anchor="end">IO9</text><circle class="pd" cx="226" cy="106" r="4"/><text class="pn" x="212" y="136" text-anchor="end">IO8</text><circle class="pd" cx="226" cy="132" r="4"/><text class="pn" x="212" y="162" text-anchor="end">3V3</text><circle class="pd" cx="226" cy="158" r="4"/><text class="pn" x="212" y="188" text-anchor="end">GND</text><circle class="pd" cx="226" cy="184" r="4"/><rect class="blk" x="534" y="0" width="210" height="152" rx="10"/><text class="bt" x="548" y="26">SHT31-D humidity sensor (Adafruit)</text><text class="pn" x="548" y="58">VIN</text><circle class="pd" cx="534" cy="54" r="4"/><text class="pn" x="548" y="84">GND</text><circle class="pd" cx="534" cy="80" r="4"/><text class="pn" x="548" y="110">SCL</text><circle class="pd" cx="534" cy="106" r="4"/><text class="pn" x="548" y="136">SDA</text><circle class="pd" cx="534" cy="132" r="4"/><rect class="blk" x="534" y="170" width="210" height="152" rx="10"/><text class="bt" x="548" y="196">0.91 in 128x32 I2C OLED (Adafruit)</text><text class="pn" x="548" y="228">VIN</text><circle class="pd" cx="534" cy="224" r="4"/><text class="pn" x="548" y="254">GND</text><circle class="pd" cx="534" cy="250" r="4"/><text class="pn" x="548" y="280">SCL</text><circle class="pd" cx="534" cy="276" r="4"/><text class="pn" x="548" y="306">SDA</text><circle class="pd" cx="534" cy="302" r="4"/><g class="wr"><title>SHT31-D humidity sensor (Adafruit) VIN to ESP32-S3-DevKitC-1 3V3</title><path d="M226,54 C376,54 384,54 534,54" stroke="#e5484d"/></g><g class="wr"><title>SHT31-D humidity sensor (Adafruit) GND to ESP32-S3-DevKitC-1 GND</title><path d="M226,80 C376,80 384,80 534,80" stroke="#8a8f98"/></g><g class="wr"><title>SHT31-D humidity sensor (Adafruit) SCL to ESP32-S3-DevKitC-1 IO9</title><path d="M226,106 C376,106 384,106 534,106" stroke="#4fb3ff"/></g><g class="wr"><title>SHT31-D humidity sensor (Adafruit) SDA to ESP32-S3-DevKitC-1 IO8</title><path d="M226,132 C376,132 384,132 534,132" stroke="#f5a524"/></g><g class="wr"><title>0.91 in 128x32 I2C OLED (Adafruit) VIN to ESP32-S3-DevKitC-1 3V3</title><path d="M226,158 C376,158 384,224 534,224" stroke="#e5484d"/></g><g class="wr"><title>0.91 in 128x32 I2C OLED (Adafruit) GND to ESP32-S3-DevKitC-1 GND</title><path d="M226,184 C376,184 384,250 534,250" stroke="#8a8f98"/></g><g class="wr"><title>0.91 in 128x32 I2C OLED (Adafruit) SCL to ESP32-S3-DevKitC-1 IO9</title><path d="M226,106 C376,106 384,276 534,276" stroke="#3ccf91"/></g><g class="wr"><title>0.91 in 128x32 I2C OLED (Adafruit) SDA to ESP32-S3-DevKitC-1 IO8</title><path d="M226,132 C376,132 384,302 534,302" stroke="#c47bff"/></g></svg></div>
+<div class="wview" data-v="3d" hidden><div class="w3d"><div class="loading">LOADING MODELS</div></div><p class="note">Drag to rotate, scroll to zoom. Hover a wire in the list below to light it up.</p></div>
+<script type="application/json" class="wbuild">{"models": [{"key": "@board", "id": "esp32-s3-devkitc-1", "name": "ESP32-S3-DevKitC-1"}, {"key": "sht", "id": "sht31", "name": "SHT31-D humidity sensor (Adafruit)"}, {"key": "oled", "id": "adafruit-oled-128x32-i2c", "name": "0.91 in 128x32 I2C OLED (Adafruit)"}], "wires": [{"a": ["sht", "VIN"], "b": ["@board", "J1_1"], "color": "#e5484d", "via": null, "tie": false, "an": "SHT31-D humidity sensor (Adafruit) VIN", "bn": "ESP32-S3-DevKitC-1 3V3", "apin": "VIN", "bpin": "3V3"}, {"a": ["sht", "GND"], "b": ["@board", "J1_22"], "color": "#8a8f98", "via": null, "tie": false, "an": "SHT31-D humidity sensor (Adafruit) GND", "bn": "ESP32-S3-DevKitC-1 GND", "apin": "GND", "bpin": "GND"}, {"a": ["sht", "SCL"], "b": ["@board", "J1_15"], "color": "#4fb3ff", "via": null, "tie": false, "an": "SHT31-D humidity sensor (Adafruit) SCL", "bn": "ESP32-S3-DevKitC-1 IO9", "apin": "SCL", "bpin": "IO9"}, {"a": ["sht", "SDA"], "b": ["@board", "J1_12"], "color": "#f5a524", "via": null, "tie": false, "an": "SHT31-D humidity sensor (Adafruit) SDA", "bn": "ESP32-S3-DevKitC-1 IO8", "apin": "SDA", "bpin": "IO8"}, {"a": ["oled", "VIN"], "b": ["@board", "J1_2"], "color": "#e5484d", "via": null, "tie": false, "an": "0.91 in 128x32 I2C OLED (Adafruit) VIN", "bn": "ESP32-S3-DevKitC-1 3V3", "apin": "VIN", "bpin": "3V3"}, {"a": ["oled", "GND"], "b": ["@board", "J3_1"], "color": "#8a8f98", "via": null, "tie": false, "an": "0.91 in 128x32 I2C OLED (Adafruit) GND", "bn": "ESP32-S3-DevKitC-1 GND", "apin": "GND", "bpin": "GND"}, {"a": ["oled", "SCL"], "b": ["@board", "J1_15"], "color": "#3ccf91", "via": null, "tie": false, "an": "0.91 in 128x32 I2C OLED (Adafruit) SCL", "bn": "ESP32-S3-DevKitC-1 IO9", "apin": "SCL", "bpin": "IO9"}, {"a": ["oled", "SDA"], "b": ["@board", "J1_12"], "color": "#c47bff", "via": null, "tie": false, "an": "0.91 in 128x32 I2C OLED (Adafruit) SDA", "bn": "ESP32-S3-DevKitC-1 IO8", "apin": "SDA", "bpin": "IO8"}]}</script></section>
+<section class="sec"><h2>Every wire</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to (ESP32-S3-DevKitC-1 pin or another part)</th></tr></thead><tbody><tr data-wi="0"><td><span class="k"><i style="background:#e5484d"></i>SHT31-D humidity sensor (Adafruit)</span></td><td>VIN</td><td>3V3</td></tr><tr data-wi="1"><td><span class="k"><i style="background:#8a8f98"></i>SHT31-D humidity sensor (Adafruit)</span></td><td>GND</td><td>GND</td></tr><tr data-wi="2"><td><span class="k"><i style="background:#4fb3ff"></i>SHT31-D humidity sensor (Adafruit)</span></td><td>SCL</td><td>IO9</td></tr><tr data-wi="3"><td><span class="k"><i style="background:#f5a524"></i>SHT31-D humidity sensor (Adafruit)</span></td><td>SDA</td><td>IO8</td></tr><tr data-wi="4"><td><span class="k"><i style="background:#e5484d"></i>0.91 in 128x32 I2C OLED (Adafruit)</span></td><td>VIN</td><td>3V3</td></tr><tr data-wi="5"><td><span class="k"><i style="background:#8a8f98"></i>0.91 in 128x32 I2C OLED (Adafruit)</span></td><td>GND</td><td>GND</td></tr><tr data-wi="6"><td><span class="k"><i style="background:#3ccf91"></i>0.91 in 128x32 I2C OLED (Adafruit)</span></td><td>SCL</td><td>IO9</td></tr><tr data-wi="7"><td><span class="k"><i style="background:#c47bff"></i>0.91 in 128x32 I2C OLED (Adafruit)</span></td><td>SDA</td><td>IO8</td></tr></tbody></table></div>
+<p class="note">Every wire is run through the same checker that guards the part pages. <a href="../../plan/?board=esp32-s3-devkitc-1&parts=sht31,adafruit-oled-128x32-i2c">Open this build in the planner</a> to change pins.</p></section>
+<section class="sec"><h2>Steps</h2><ol class="steps"><li>Wire the SHT31 and the OLED to the same two I2C lines: VIN to 3V3 (J1_1 for the SHT31, J1_2 for the OLED), GND to GND, SCL to GPIO9 (J1_15), SDA to GPIO8 (J1_12).</li><li>In the Arduino IDE Library Manager, install Adafruit SHT31 Library, Adafruit SSD1306 and Adafruit GFX Library.</li><li>Select the board ESP32S3 Dev Module (esp32:esp32:esp32s3) and upload the sketch. The Serial Monitor at 115200 baud prints the same readings.</li><li>The screen shows the temperature in large type and the humidity below it. If the screen stays dark, check that the OLED is at 0x3C and the SHT31 is at 0x44 with a scan.</li><li>Breathe on the SHT31 and watch the humidity climb. Keep the sensor away from the board: the board&#x27;s own heat warms the reading.</li><li>Next: add a second SHT31 with its ADR pin tied high. It answers at 0x45, so both sensors can share the bus.</li></ol></section>
+
+<section class="sec"><h2>Code</h2><div class="code"><header>esp32_s3_sht31_oled_station.ino<span>Adafruit SHT31 Library, Adafruit SSD1306, Adafruit GFX Library</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// Climate station: an SHT31 (0x44) and a 128 x 32 OLED (0x3C) share the ESP32-S3&#x27;s I2C bus.</span>
+<span class="c">// Wiring: both VIN to 3V3, both GND to GND, SCL to GPIO9, SDA to GPIO8.</span>
+<span class="pp">#include &lt;Wire.h&gt;</span>
+<span class="pp">#include &lt;Adafruit_SHT31.h&gt;</span>
+<span class="pp">#include &lt;Adafruit_GFX.h&gt;</span>
+<span class="pp">#include &lt;Adafruit_SSD1306.h&gt;</span>
+
+<span class="kw">const</span> <span class="kw">int</span> SDA_PIN = <span class="n">8</span>;
+<span class="kw">const</span> <span class="kw">int</span> SCL_PIN = <span class="n">9</span>;
+
+Adafruit_SHT31 sht;
+Adafruit_SSD1306 display(<span class="n">128</span>, <span class="n">32</span>, &amp;Wire, -<span class="n">1</span>);
+
+<span class="kw">void</span> setup() {
+  Serial.begin(<span class="n">115200</span>);
+  Wire.begin(SDA_PIN, SCL_PIN);
+
+  <span class="kw">if</span> (!sht.begin(0x44)) {
+    Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;No SHT31 at 0x44. Check SDA 8, SCL 9, 3V3 and GND.&quot;</span>);
+    <span class="kw">while</span> (<span class="kw">true</span>) delay(<span class="n">1000</span>);
+  }
+  <span class="kw">if</span> (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;No OLED at 0x3C. Check SDA 8, SCL 9, 3V3 and GND.&quot;</span>);
+    <span class="kw">while</span> (<span class="kw">true</span>) delay(<span class="n">1000</span>);
+  }
+  display.setTextColor(SSD1306_WHITE);
+}
+
+<span class="kw">void</span> loop() {
+  <span class="kw">float</span> tempC = sht.readTemperature();
+  <span class="kw">float</span> humidity = sht.readHumidity();
+
+  display.clearDisplay();
+  <span class="kw">if</span> (isnan(tempC) || isnan(humidity)) {
+    display.setTextSize(<span class="n">1</span>);
+    display.setCursor(<span class="n">0</span>, <span class="n">12</span>);
+    display.pr<span class="kw">int</span>(<span class="s">&quot;Sensor read failed&quot;</span>);
+    Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;SHT31 read failed&quot;</span>);
+  } <span class="kw">else</span> {
+    display.setTextSize(<span class="n">2</span>);
+    display.setCursor(<span class="n">0</span>, <span class="n">2</span>);
+    display.pr<span class="kw">int</span>(tempC, <span class="n">1</span>);
+    display.pr<span class="kw">int</span>(<span class="s">&quot; C&quot;</span>);
+    display.setTextSize(<span class="n">1</span>);
+    display.setCursor(<span class="n">0</span>, <span class="n">22</span>);
+    display.pr<span class="kw">int</span>(<span class="s">&quot;Humidity &quot;</span>);
+    display.pr<span class="kw">int</span>(humidity, <span class="n">0</span>);
+    display.pr<span class="kw">int</span>(<span class="s">&quot; %&quot;</span>);
+
+    Serial.pr<span class="kw">int</span>(<span class="s">&quot;T &quot;</span>);
+    Serial.pr<span class="kw">int</span>(tempC, <span class="n">2</span>);
+    Serial.pr<span class="kw">int</span>(<span class="s">&quot; C  RH &quot;</span>);
+    Serial.pr<span class="kw">int</span>(humidity, <span class="n">1</span>);
+    Serial.pr<span class="kw">int</span>ln(<span class="s">&quot; %&quot;</span>);
+  }
+  display.display();
+  delay(<span class="n">2000</span>);
+}
+</code></pre></div>
+<p class="note">Compiled for esp32:esp32:esp32s3 with arduino-cli on every build.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span>© JSA-Masterchief · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, code MIT: reuse with credit (<a href="https://github.com/JSA-Masterchief/iot-visualized#using-this-project">how to credit</a>) · <a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · <a href="https://github.com/JSA-Masterchief/iot-visualized/issues/new/choose">report a mistake</a></span></div></footer>
+<script>document.querySelector('.copy').onclick=e=>{navigator.clipboard.writeText(document.querySelector('.code pre').innerText);e.target.textContent='copied';setTimeout(()=>e.target.textContent='copy',1400)}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script type="module">
+import { mountWiring } from '../../assets/wire3d.js';
+const sec = document.querySelector('.wiring-views');
+const build = JSON.parse(sec.querySelector('.wbuild').textContent);
+let api = null;
+sec.querySelectorAll('.vtabs button').forEach(b => b.onclick = async () => {
+  sec.querySelectorAll('.vtabs button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  sec.querySelectorAll('.wview').forEach(v => v.hidden = v.dataset.v !== b.dataset.v);
+  if (b.dataset.v === '3d' && !api) api = mountWiring({ el: sec.querySelector('.w3d'), build, base: '../../' });
+});
+if (new URLSearchParams(location.search).get('view') === '3d') { sec.querySelector('.vtabs [data-v="3d"]').click(); sec.scrollIntoView({ block: 'start' }); }
+document.querySelectorAll('[data-wi]').forEach(li => {
+  li.onmouseenter = () => { api && api.highlight(+li.dataset.wi); sec.querySelectorAll('.wr')[+li.dataset.wi]?.classList.add('hot'); };
+  li.onmouseleave = () => { api && api.highlight(-1); sec.querySelectorAll('.wr.hot').forEach(x => x.classList.remove('hot')); };
+});
+</script></body></html>

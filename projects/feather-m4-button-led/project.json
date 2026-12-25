@@ -1,0 +1,23 @@
+{
+  "id": "feather-m4-button-led",
+  "title": "Button lights an LED on the Feather M4",
+  "summary": "A push button on D5 lights an LED on D6 while it is held, with a software debounce.",
+  "level": "beginner",
+  "board": "adafruit-feather-m4-express",
+  "parts": [{"ref": "btn", "id": "push-button"}, {"ref": "led", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "btn:1a", "to": "D5"},
+    {"from": "btn:2a", "to": "GND"},
+    {"from": "led:A", "to": "D6", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the button: one leg to D5, the leg diagonally across from it to GND. Use legs from different pairs.",
+    "Wire the LED: anode to D6 through 220 Ohm, cathode to GND. The Feather's pin 13 is the red board LED, so D6 is a clean pin for your own LED.",
+    "Select the board Adafruit Feather M4 Express (adafruit:samd:adafruit_feather_m4) and upload the sketch. No library is needed.",
+    "Press the button. The LED lights while it is held. The pin uses INPUT_PULLUP, so it reads LOW when pressed.",
+    "The contacts bounce for a few milliseconds. The sketch waits DEBOUNCE_MS before it believes a change. It starts at 10 ms; on the bench, raise it if one press flickers the LED.",
+    "Next: make the LED stay on after each press, so every press toggles it."
+  ],
+  "code": {"file": "code/feather_m4_button_led/feather_m4_button_led.ino", "fqbn": "adafruit:samd:adafruit_feather_m4", "libraries": []}
+}

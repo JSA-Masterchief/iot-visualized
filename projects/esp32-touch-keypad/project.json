@@ -1,0 +1,35 @@
+{
+  "id": "esp32-touch-keypad",
+  "title": "Three-key touch pad",
+  "summary": "Three Grove touch sensors act as keys. Each touch prints its key number and lights a lamp on GPIO13 while a finger is on any key.",
+  "level": "beginner",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "key1", "id": "seeed-grove-touch"},
+    {"ref": "key2", "id": "seeed-grove-touch"},
+    {"ref": "key3", "id": "seeed-grove-touch"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "key1:VCC", "to": "J2_1"},
+    {"from": "key1:GND", "to": "J2_14"},
+    {"from": "key1:SIG", "to": "J2_7"},
+    {"from": "key2:VCC", "to": "J2_1"},
+    {"from": "key2:GND", "to": "J3_1"},
+    {"from": "key2:SIG", "to": "J2_8"},
+    {"from": "key3:VCC", "to": "J2_1"},
+    {"from": "key3:GND", "to": "J3_7"},
+    {"from": "key3:SIG", "to": "J2_9"},
+    {"from": "lamp:A", "to": "J2_15", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J3_1"}
+  ],
+  "steps": [
+    "Wire each touch sensor: VCC to 3V3 (J2_1), GND to GND, SIG to GPIO32 (key 1, J2_7), GPIO33 (key 2, J2_8) and GPIO25 (key 3, J2_9).",
+    "Wire the lamp: anode to GPIO13 (J2_15) through 220 Ohm, cathode to GND (J3_1).",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud and touch the pad of key 1. It prints Key 1 and the lamp lights while your finger stays on.",
+    "Try keys 2 and 3. A sensor can react from a short distance, so a finger just above the pad counts too.",
+    "Next: make the lamp blink once for each key number, so the lamp shows the key without the Serial Monitor."
+  ],
+  "code": {"file": "code/esp32_touch_keypad/esp32_touch_keypad.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

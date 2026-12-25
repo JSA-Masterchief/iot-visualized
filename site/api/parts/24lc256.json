@@ -72,7 +72,7 @@
     "id": "SDA",
     "name": "SDA",
     "kind": "io",
-    "text": "I2C data. Needs a pull-up resistor.",
+    "text": "I2C data, open drain. Needs a pull-up to VCC: the datasheet's typical value is 10 kOhm at 100 kHz (2 kOhm at 400 kHz). The example wiring adds 10 kOhm.",
     "tags": [
      "pin 5"
     ],
@@ -82,7 +82,7 @@
     "id": "SCL",
     "name": "SCL",
     "kind": "sig_in",
-    "text": "I2C clock.",
+    "text": "I2C clock. Needs a pull-up to VCC too: 10 kOhm, the same as SDA, in the example wiring.",
     "tags": [
      "pin 6"
     ]
@@ -163,6 +163,16 @@
     "pin": "A2",
     "to": "arduino-uno-r3:GND_2",
     "tie": true
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:5V",
+    "via": "10 kOhm"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:5V",
+    "via": "10 kOhm"
    }
   ],
   "sources": [

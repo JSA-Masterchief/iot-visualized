@@ -1,0 +1,55 @@
+{
+  "id": "neopixel-colour-button",
+  "title": "NeoPixel colour button",
+  "summary": "Each press of the button steps one WS2812B LED through red, green, blue, white and off.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "pixel",
+      "id": "ws2812b"
+    },
+    {
+      "ref": "btn",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pixel:DIN",
+      "to": "D6",
+      "via": "330 Ohm"
+    },
+    {
+      "from": "pixel:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "pixel:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "btn:1a",
+      "to": "D2"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the WS2812B: VDD to 5V, VSS to GND, and DIN to D6 through a 330 Ohm resistor. DIN is the data input; the DOUT pin passes data on to the next LED.",
+    "Wire the button: leg 1a to D2 and the diagonal leg 2b to GND.",
+    "Install 'Adafruit NeoPixel' from the Library Manager and upload neopixel_colour_button.ino.",
+    "Press the button: the LED steps through red, green, blue, white and off.",
+    "If red shows as green (or the colours are otherwise off), your LED uses RGB order: change NEO_GRB to NEO_RGB in the sketch.",
+    "Try: add a short fade between two colours instead of an instant change."
+  ],
+  "code": {
+    "file": "code/neopixel_colour_button/neopixel_colour_button.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit NeoPixel"
+    ]
+  }
+}

@@ -10,7 +10,7 @@
 <dl class="facts"><dt>ADC</dt><dd>ADS1115, 16 bit</dd><dt>Measurement range</dt><dd>+-4 A</dd><dt>I2C address</dt><dd>0x48</dd><dt>Calibration EEPROM</dt><dd>0x51 (do not write)</dd><dt>Isolation</dt><dd>CA-IS3020S</dd><dt>Connector</dt><dd>HY2.0-4P (Grove), PORT.A</dd><dt>Product size</dt><dd>56 x 24 x 8 mm</dd></dl></section>
 <nav class="downloads" aria-label="Downloads"><span>Download</span><a href="model.glb" download="m5-ameter.glb">3D model (.glb)</a><a href="../../api/parts/m5-ameter.json" download="m5-ameter.json">pin data (.json)</a><a href="card.html">printable pinout card</a><span class="lic">CC BY-SA 4.0: credit IoT Visualized</span></nav>
 
-<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>Address 0x48 is the same as Unit Step16&#x27;s default. Change one before you put both on one bus.</li><li>Do not write to the EEPROM at 0x51. It holds the factory calibration.</li><li>The range is +-4 A. Larger currents will not be measured correctly.</li></ul></section>
+<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>The docs give the I2C address as 0x48. A bus scan should list it.</li><li>Do not write to the EEPROM at 0x51. It holds the factory calibration.</li><li>The range is +-4 A. Larger currents will not be measured correctly.</li></ul></section>
 
 <section class="sec" id="pins"><div class="eyebrow"><b>●</b> 4 pins</div><h2>Every pin</h2>
 <div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody><tr data-pin="GND"><td>GND</td><td><span class="k"><i style="background:#6d695f"></i>Ground</span></td><td>Ground. The black wire of the Grove cable. Connect it to your board&#x27;s ground.<div class=tg><span class="tag">black wire</span></div></td></tr><tr data-pin="5V"><td>5V</td><td><span class="k"><i style="background:#c9a45c"></i>Power</span></td><td>5 V supply in (red wire). The docs give 5 V, so supply 5 V.<div class=tg><span class="tag">red wire</span></div></td></tr><tr data-pin="SDA"><td>SDA</td><td><span class="k"><i style="background:#9fd0b8"></i>Data (both ways)</span></td><td>I2C data (yellow wire). Connect it to your board&#x27;s SDA.<div class=tg><span class="tag">yellow wire</span></div></td></tr><tr data-pin="SCL"><td>SCL</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>I2C clock (white wire). Connect it to your board&#x27;s SCL.<div class=tg><span class="tag">white wire</span></div></td></tr></tbody></table></div></section>
@@ -89,7 +89,7 @@ sec.querySelectorAll('.vtabs button').forEach(b => b.onclick = async () => {
   sec.querySelectorAll('.wview').forEach(v => v.hidden = v.dataset.v !== b.dataset.v);
   if (b.dataset.v === '3d' && !api) api = mountWiring({ el: sec.querySelector('.w3d'), build, base: '../../' });
 });
-if (new URLSearchParams(location.search).get('view') === '3d') sec.querySelector('.vtabs [data-v="3d"]').click();
+if (new URLSearchParams(location.search).get('view') === '3d') { sec.querySelector('.vtabs [data-v="3d"]').click(); sec.scrollIntoView({ block: 'start' }); }
 document.querySelectorAll('[data-wi]').forEach(li => {
   li.onmouseenter = () => { api && api.highlight(+li.dataset.wi); sec.querySelectorAll('.wr')[+li.dataset.wi]?.classList.add('hot'); };
   li.onmouseleave = () => { api && api.highlight(-1); sec.querySelectorAll('.wr.hot').forEach(x => x.classList.remove('hot')); };

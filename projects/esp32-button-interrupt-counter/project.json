@@ -1,0 +1,23 @@
+{
+  "id": "esp32-button-interrupt-counter",
+  "title": "Interrupt button counter",
+  "summary": "Each press of a button on GPIO17 raises an interrupt. The interrupt flags the press, the main loop counts it and toggles an LED on GPIO25.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [{"ref": "btn", "id": "push-button"}, {"ref": "lamp", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "btn:1a", "to": "J3_11"},
+    {"from": "btn:2b", "to": "J3_1"},
+    {"from": "lamp:A", "to": "J2_9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J2_14"}
+  ],
+  "steps": [
+    "Wire the push button: one leg to GPIO17 (J3_11), the diagonal leg to GND (J3_1). Diagonal legs are always on different pairs.",
+    "Wire the LED: anode to GPIO25 (J2_9) through 220 Ohm, cathode to GND (J2_14).",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Press the button once: it prints Press 1 and the LED turns on. Press again: Press 2 and the LED turns off.",
+    "Press and hold the button. The sketch counts one press, not many, because it waits 30 ms and checks the pin again after the bounce.",
+    "Next: remove the debounce delay and press the button a few times. You will see the bounce as extra counts, which is why the delay is there."
+  ],
+  "code": {"file": "code/esp32_button_interrupt_counter/esp32_button_interrupt_counter.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

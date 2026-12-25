@@ -336,7 +336,7 @@ sec.querySelectorAll('.vtabs button').forEach(b => b.onclick = async () => {{
   sec.querySelectorAll('.wview').forEach(v => v.hidden = v.dataset.v !== b.dataset.v);
   if (b.dataset.v === '3d' && !api) api = mountWiring({{ el: sec.querySelector('.w3d'), build, base: '{base}' }});
 }});
-if (new URLSearchParams(location.search).get('view') === '3d') sec.querySelector('.vtabs [data-v="3d"]').click();
+if (new URLSearchParams(location.search).get('view') === '3d') {{ sec.querySelector('.vtabs [data-v="3d"]').click(); sec.scrollIntoView({{ block: 'start' }}); }}
 document.querySelectorAll('[data-wi]').forEach(li => {{
   li.onmouseenter = () => {{ api && api.highlight(+li.dataset.wi); sec.querySelectorAll('.wr')[+li.dataset.wi]?.classList.add('hot'); }};
   li.onmouseleave = () => {{ api && api.highlight(-1); sec.querySelectorAll('.wr.hot').forEach(x => x.classList.remove('hot')); }};
@@ -538,7 +538,7 @@ def project_pages(projects, by_id):
             ref, _, pin = w["from"].partition(":")
             wl.append((ref, pin, w["to"] if ":" in w["to"] else "@" + w["to"], w.get("via"), w.get("tie")))
         bld = build_of(board, list(refs.items()), wl)
-        wsec, wjs = wiring_section(bld, "../../", "Wiring diagram")
+        wsec, wjs = wiring_section(bld, "../../", "Wiring diagram") if bld["wires"] else ("", "")
         nm = {m["key"]: m["name"] for m in bld["models"]}
         rows = [f'<tr data-wi="{i}"><td><span class="k"><i style="background:{bld["wires"][i]["color"]}"></i>{E(nm[ref])}</span></td><td>{E(pn)}</td><td>{dest}{extra}</td></tr>'
                 for i, (ref, pn, dest, extra) in enumerate(rows)]
@@ -564,7 +564,7 @@ def project_pages(projects, by_id):
         (root / pid).mkdir(exist_ok=True)
         page = page.replace("<!--SIM-->", simulate_section(wokwi_from_build(bld), libs, root / pid))
         (root / pid / "index.html").write_text(page, encoding="utf-8")
-        thumb = next(iter(refs.values()))["id"]
+        thumb = next(iter(refs.values()), board)["id"]          # a board-only project shows the board
         cards.append(f'<a class="card" href="{pid}/"><img class="thumb" src="../components/{thumb}/thumb.webp" alt="" loading="lazy" width="800" height="600">'
                      f'<div class="body"><div class="cat">{E(pj["level"])} · {E(board["name"])}</div><h3>{E(pj["title"])}</h3><p>{E(pj["summary"])}</p></div></a>')
     page = head("Projects: guided builds with checked wiring · IoT Visualized",

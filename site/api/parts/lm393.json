@@ -28,7 +28,7 @@
     "id": "OUT1",
     "name": "1OUT",
     "kind": "sig_out",
-    "text": "Output 1: open collector, so it needs a pull-up resistor. Low when IN- is above IN+.",
+    "text": "Output 1: open collector, so it needs a pull-up to VCC. The sketch turns on the board's internal pull-up (INPUT_PULLUP); an external resistor is only needed for long wires. The datasheet's high-level leakage is at most 20 nA at 5 V, so the internal pull-up holds the high level. Low when IN- is above IN+.",
     "tags": [
      "pin 1",
      "open collector"
@@ -117,7 +117,7 @@
    }
   ],
   "gotchas": [
-   "No output pull-up = no high level. Add 10 kOhm to your logic supply, which also sets the output voltage.",
+   "No output pull-up = no high level. The sketch's INPUT_PULLUP provides one. For a long wire, add a resistor to your logic supply (the datasheet's tests use 5.1 kOhm); it also sets the output high level.",
    "Without a little hysteresis (positive feedback), a slowly changing input makes the output chatter.",
    "It is the chip on many cheap 'sensor modules' with a sensitivity pot."
   ],

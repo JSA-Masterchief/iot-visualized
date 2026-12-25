@@ -1,0 +1,24 @@
+{
+  "id": "nucleo-l432kc-button-led",
+  "title": "Button lights an LED on the Nucleo L432KC",
+  "summary": "On a Nucleo-32 L432KC, a push button on D2 lights an LED on D9 while it is held, with a software debounce.",
+  "level": "beginner",
+  "board": "nucleo-l432kc",
+  "parts": [{"ref": "btn", "id": "push-button"}, {"ref": "led", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "btn:1a", "to": "D2"},
+    {"from": "btn:2a", "to": "GND_1"},
+    {"from": "led:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the button: one leg to D2, the leg diagonally across from it to GND_1. Use legs from different pairs.",
+    "Wire the LED: anode to D9 through 220 Ohm, cathode to GND_2. Avoid A7: the guide says it shares PA2 with the ST-LINK's virtual serial port.",
+    "Select the board Nucleo-32 L432KC (STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC) and upload the sketch. The STM32 core is already installed. No library is needed.",
+    "Press the button. The LED lights while it is held. The pin uses INPUT_PULLUP, so it reads LOW when pressed.",
+    "The contacts bounce for a few milliseconds. The sketch waits DEBOUNCE_MS before it believes a change. It starts at 10 ms; on the bench, raise it if one press flickers the LED.",
+    "The sketch also lights the on-board LED, which is LED_BUILTIN (D13) on this board, so you can check the button even with the external LED unplugged.",
+    "Next: make the external LED blink while the button is held, instead of staying lit."
+  ],
+  "code": {"file": "code/nucleo_l432kc_button_led/nucleo_l432kc_button_led.ino", "fqbn": "STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC", "libraries": []}
+}

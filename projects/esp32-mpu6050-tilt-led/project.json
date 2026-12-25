@@ -1,0 +1,25 @@
+{
+  "id": "esp32-mpu6050-tilt-led",
+  "title": "Tilt lamp",
+  "summary": "An MPU-6050 on the ESP32's I2C bus works out how far the board is tilted from flat, and an LED on GPIO26 lights past 30 degrees.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [{"ref": "imu", "id": "mpu6050"}, {"ref": "lamp", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "imu:VIN", "to": "J2_1"},
+    {"from": "imu:GND", "to": "J3_1"},
+    {"from": "imu:SCL", "to": "J3_3"},
+    {"from": "imu:SDA", "to": "J3_6"},
+    {"from": "lamp:A", "to": "J2_10", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J3_7"}
+  ],
+  "steps": [
+    "Wire the MPU-6050: VIN to 3V3 (J2_1), GND to GND (J3_1), SCL to GPIO22 (J3_3), SDA to GPIO21 (J3_6). The breakout has its own pull-up resistors, so add none.",
+    "Wire the lamp: anode to GPIO26 (J2_10) through 220 Ohm, cathode to GND (J3_7).",
+    "In the Arduino IDE Library Manager, install Adafruit MPU6050 and Adafruit Unified Sensor.",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. Lay the board flat: the Serial Monitor at 115200 baud prints a tilt of about 0 degrees.",
+    "Tilt the board past 30 degrees. The lamp lights and the tilt value climbs. Lay it flat again and the lamp goes out.",
+    "Next: change TILT_DEGREES to 45, then to 10, and see how the threshold changes the feel of the lamp."
+  ],
+  "code": {"file": "code/esp32_mpu6050_tilt_led/esp32_mpu6050_tilt_led.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit MPU6050", "Adafruit Unified Sensor"]}
+}

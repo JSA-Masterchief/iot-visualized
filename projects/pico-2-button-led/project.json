@@ -1,0 +1,23 @@
+{
+  "id": "pico-2-button-led",
+  "title": "Button lights an LED",
+  "summary": "On a Pico 2, a push button on GP14 lights an LED on GP15 while it is held, with a software debounce.",
+  "level": "beginner",
+  "board": "raspberry-pi-pico-2",
+  "parts": [{"ref": "btn", "id": "push-button"}, {"ref": "led", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "btn:1a", "to": "GP14"},
+    {"from": "btn:2a", "to": "GND_18"},
+    {"from": "led:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_13"}
+  ],
+  "steps": [
+    "Wire the button: one leg to GP14 (pin 19), the leg diagonally across from it to GND (pin 18). Use legs from different pairs, because the two legs on one side are always joined.",
+    "Wire the LED: long leg (anode) to GP15 (pin 20) through 220 Ohm, short leg (cathode) to GND (pin 13).",
+    "Select the board Raspberry Pi Pico 2 (rp2040:rp2040:rpipico2) and upload the sketch. No library is needed.",
+    "Press the button. The LED lights while it is held and goes out on release. The pin uses INPUT_PULLUP, so the pin reads LOW when the button is pressed.",
+    "The contacts bounce for a few milliseconds, so one press can register as several. The sketch waits DEBOUNCE_MS before it believes a change. It starts at 10 ms. On the bench, raise it if one press flickers the LED.",
+    "Next: print a press count in the Serial Monitor at 115200 baud."
+  ],
+  "code": {"file": "code/pico_2_button_led/pico_2_button_led.ino", "fqbn": "rp2040:rp2040:rpipico2", "libraries": []}
+}

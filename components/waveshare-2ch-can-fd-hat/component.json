@@ -1,0 +1,228 @@
+{
+ "id": "waveshare-2ch-can-fd-hat",
+ "name": "Waveshare 2-CH CAN FD HAT",
+ "category": "module",
+ "summary": "A HAT with two CAN FD channels, each an MCP2518FD controller on SPI, in the default A mode that uses both SPI buses.",
+ "interfaces": [
+  "SPI",
+  "CAN FD"
+ ],
+ "specs": [
+  [
+   "Form factor",
+   "65.0 x 56.5 mm (wiki)"
+  ],
+  [
+   "CAN controllers",
+   "two MCP2518FD (wiki)"
+  ],
+  [
+   "Bus",
+   "SPI: A mode (default) uses SPI0-0 and SPI1-0 (wiki)"
+  ],
+  [
+   "Interrupts",
+   "GPIO25 (CAN_0) and GPIO24 (CAN_1) in A mode (wiki overlay lines)"
+  ]
+ ],
+ "gotchas": [
+  "A mode (the default) uses SPI0-0 for CAN_0 (CE0, GPIO8, interrupt GPIO25) and SPI1-0 for CAN_1 (GPIO18, interrupt GPIO24). Add the wiki's dtoverlay lines to config.txt.",
+  "The wiki's table gives alternative CE and interrupt pins for each channel, chosen by 0 ohm resistors on the back. Changing a pin needs a matching dtoverlay line.",
+  "The wiki says to keep A mode when stacking. B mode uses one SPI bus for both channels."
+ ],
+ "model_notes": "The outline 65.0 x 56.5 mm is the wiki's (exact). The pin table and the default A-mode routes (CE0, GPIO25, GPIO18, GPIO24) come from the wiki. The Pi header positions are the Pi's own (Pi 4 datasheet). The wiki's table does not give 5 V or ground pins, so none are modelled. The controllers and terminals are placeholder boxes placed by eye.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: 2-CH CAN FD HAT",
+   "url": "https://www.waveshare.com/wiki/2-CH_CAN_FD_HAT",
+   "used_for": "65.0 x 56.5 mm, MCP2518FD x2, pin table (MISO_0 9, MOSI_0 10, SCK_0 11, CS_0 8, INT_0 25, MISO_1 19, MOSI_1 20, SCK_1 21, CS_1 SPI1 CE0 18, INT_1 24), A mode default and dtoverlay lines"
+  },
+  {
+   "label": "Raspberry Pi HAT mechanical specification",
+   "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/hat-board-mechanical.pdf",
+   "used_for": "65 x 56.5 mm outline, mounting holes and header position"
+  },
+  {
+   "label": "Raspberry Pi 4 datasheet (40-pin header)",
+   "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+   "used_for": "physical pin numbers of GPIO8 to GPIO11, GPIO18 to GPIO21, GPIO24 and GPIO25"
+  }
+ ],
+ "code": {
+  "title": "Check the two CAN FD interfaces",
+  "fqbn": "python",
+  "libraries": [],
+  "file": "code/can_state/can_state.py"
+ },
+ "pins": [
+  {
+   "id": "GPIO9",
+   "name": "MISO_0",
+   "kind": "sig_out",
+   "text": "SPI0 data from CAN_0 to the Pi (GPIO9, MISO). The wiki's table lists MISO_0 on BCM 9.",
+   "tags": [
+    "pin 21",
+    "SPI0 MISO"
+   ]
+  },
+  {
+   "id": "GPIO10",
+   "name": "MOSI_0",
+   "kind": "sig_in",
+   "text": "SPI0 data from the Pi to CAN_0 (GPIO10, MOSI).",
+   "tags": [
+    "pin 19",
+    "SPI0 MOSI"
+   ]
+  },
+  {
+   "id": "GPIO11",
+   "name": "SCK_0",
+   "kind": "sig_in",
+   "text": "SPI0 clock from the Pi to CAN_0 (GPIO11, SCLK).",
+   "tags": [
+    "pin 23",
+    "SPI0 SCLK"
+   ]
+  },
+  {
+   "id": "GPIO8",
+   "name": "CS_0",
+   "kind": "sig_in",
+   "text": "Chip select for CAN_0 (GPIO8, CE0). The wiki's A mode (its default) uses SPI0-0, which is CE0.",
+   "tags": [
+    "pin 24",
+    "SPI0 CE0"
+   ]
+  },
+  {
+   "id": "GPIO25",
+   "name": "INT_0",
+   "kind": "sig_out",
+   "text": "Interrupt from CAN_0 (GPIO25). The wiki's A-mode overlay line is dtoverlay=mcp251xfd,spi0-0,interrupt=25.",
+   "tags": [
+    "pin 22",
+    "CAN_0 interrupt"
+   ]
+  },
+  {
+   "id": "GPIO19",
+   "name": "MISO_1",
+   "kind": "sig_out",
+   "text": "SPI1 data from CAN_1 to the Pi (GPIO19, SPI1 MISO).",
+   "tags": [
+    "pin 35",
+    "SPI1 MISO"
+   ]
+  },
+  {
+   "id": "GPIO20",
+   "name": "MOSI_1",
+   "kind": "sig_in",
+   "text": "SPI1 data from the Pi to CAN_1 (GPIO20, SPI1 MOSI).",
+   "tags": [
+    "pin 38",
+    "SPI1 MOSI"
+   ]
+  },
+  {
+   "id": "GPIO21",
+   "name": "SCK_1",
+   "kind": "sig_in",
+   "text": "SPI1 clock from the Pi to CAN_1 (GPIO21, SPI1 SCLK).",
+   "tags": [
+    "pin 40",
+    "SPI1 SCLK"
+   ]
+  },
+  {
+   "id": "GPIO18",
+   "name": "CS_1",
+   "kind": "sig_in",
+   "text": "Chip select for CAN_1 (GPIO18, SPI1 CE0). The wiki's A mode uses SPI1-0, which is SPI1 CE0 on GPIO18.",
+   "tags": [
+    "pin 12",
+    "SPI1 CE0"
+   ]
+  },
+  {
+   "id": "GPIO24",
+   "name": "INT_1",
+   "kind": "sig_out",
+   "text": "Interrupt from CAN_1 (GPIO24). The wiki's A-mode overlay line is dtoverlay=mcp251xfd,spi1-0,interrupt=24.",
+   "tags": [
+    "pin 18",
+    "CAN_1 interrupt"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "mcp2518fd_0",
+   "name": "MCP2518FD CAN FD controller (CAN_0)",
+   "text": "The CAN FD controller for the first channel, on SPI0 with CE0 (wiki: CAN controller MCP2518FD). Placed by eye."
+  },
+  {
+   "id": "mcp2518fd_1",
+   "name": "MCP2518FD CAN FD controller (CAN_1)",
+   "text": "The CAN FD controller for the second channel, on SPI1 (wiki). Placed by eye."
+  },
+  {
+   "id": "can_terminal_0",
+   "name": "CAN_0 terminal",
+   "text": "The screw terminal for the first channel. Placed by eye."
+  },
+  {
+   "id": "can_terminal_1",
+   "name": "CAN_1 terminal",
+   "text": "The screw terminal for the second channel. Placed by eye."
+  },
+  {
+   "id": "socket",
+   "name": "2 x 20 socket",
+   "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+  }
+ ],
+ "wiring": [
+  {
+   "pin": "GPIO9",
+   "to": "raspberry-pi-4-model-b:P21"
+  },
+  {
+   "pin": "GPIO10",
+   "to": "raspberry-pi-4-model-b:P19"
+  },
+  {
+   "pin": "GPIO11",
+   "to": "raspberry-pi-4-model-b:P23"
+  },
+  {
+   "pin": "GPIO8",
+   "to": "raspberry-pi-4-model-b:P24"
+  },
+  {
+   "pin": "GPIO25",
+   "to": "raspberry-pi-4-model-b:P22"
+  },
+  {
+   "pin": "GPIO19",
+   "to": "raspberry-pi-4-model-b:P35"
+  },
+  {
+   "pin": "GPIO20",
+   "to": "raspberry-pi-4-model-b:P38"
+  },
+  {
+   "pin": "GPIO21",
+   "to": "raspberry-pi-4-model-b:P40"
+  },
+  {
+   "pin": "GPIO18",
+   "to": "raspberry-pi-4-model-b:P12"
+  },
+  {
+   "pin": "GPIO24",
+   "to": "raspberry-pi-4-model-b:P18"
+  }
+ ]
+}

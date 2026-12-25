@@ -1,0 +1,22 @@
+{
+  "id": "esp32-light-meter-temt6000",
+  "title": "Light meter",
+  "summary": "A TEMT6000 ambient light sensor on ADC1 pin GPIO35 reports the light level in millivolts and draws a bar that grows as the room gets brighter.",
+  "level": "beginner",
+  "board": "esp32-devkitc",
+  "parts": [{"ref": "light", "id": "temt6000"}],
+  "wiring": [
+    {"from": "light:C", "to": "J2_1"},
+    {"from": "light:E", "to": "J2_6"},
+    {"from": "light:E", "to": "J2_14", "via": "10 kOhm"}
+  ],
+  "steps": [
+    "Find the emitter pad on the TEMT6000 (the drawing shows it on the left). Wire the collector to 3V3 (J2_1) and the emitter to GPIO35 (J2_6).",
+    "Wire the 10 kOhm resistor from the same emitter line to GND (J2_14). Without it the reading floats in the dark.",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Each line shows the millivolts and a bar of hashes.",
+    "Cover the sensor with your hand: the bar shortens. Point a phone torch at it: the bar grows.",
+    "Next: write down the millivolts in a dark room and in daylight. Those two numbers tell you the range your room uses."
+  ],
+  "code": {"file": "code/esp32_light_meter_temt6000/esp32_light_meter_temt6000.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

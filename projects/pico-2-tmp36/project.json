@@ -1,0 +1,23 @@
+{
+  "id": "pico-2-tmp36",
+  "title": "TMP36 thermometer",
+  "summary": "A TMP36 on a Pico 2's ADC0 pin (GP26) turns its voltage into degrees Celsius and Fahrenheit, averaged over 16 reads.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico-2",
+  "parts": [{"ref": "temp", "id": "tmp36"}],
+  "wiring": [
+    {"from": "temp:VS", "to": "3V3"},
+    {"from": "temp:VOUT", "to": "GP26"},
+    {"from": "temp:GND", "to": "GND_8"}
+  ],
+  "steps": [
+    "Check the sensor's flat face before you wire it. Swapping +Vs and GND makes it hot within seconds. It looks like a transistor, so read the label.",
+    "Wire the TMP36: +Vs to 3V3 (pin 36), Vout to GP26 (pin 31, ADC0), GND to GND (pin 8).",
+    "Select the board Raspberry Pi Pico 2 (rp2040:rp2040:rpipico2) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. The reading should be close to the room temperature. Pinch the sensor between two fingers and the number climbs.",
+    "The sketch sets the ADC to 12 bits and converts with the TMP36's own numbers: 750 mV at 25 C, plus 10 mV for each degree. The ADC reference is the 3.3 V rail.",
+    "The TMP36 is accurate to about 2 C, so a gap of a degree or two from a real thermometer is normal. Compare it with a second thermometer to judge the gap on your bench.",
+    "Next: change AVERAGE_READS from 16 to 64 and watch the number settle."
+  ],
+  "code": {"file": "code/pico_2_tmp36/pico_2_tmp36.ino", "fqbn": "rp2040:rp2040:rpipico2", "libraries": []}
+}

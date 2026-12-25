@@ -1,0 +1,212 @@
+{
+ "id": "waveshare-7-5-epaper-hat",
+ "name": "Waveshare 7.5 inch e-Paper HAT",
+ "summary": "A pHAT-size driver board for a 7.5 inch black and white e-paper panel, on SPI0 with a reset, a data/command pin, a busy pin and a PWR line.",
+ "interfaces": [
+  "SPI"
+ ],
+ "specs": [
+  [
+   "Driver board",
+   "65.0 x 30.2 mm (wiki)"
+  ],
+  [
+   "Panel",
+   "7.5 inch, 800 x 480 pixels, black and white (wiki)"
+  ],
+  [
+   "Panel outline",
+   "170.2 x 111.2 x 1.18 mm, raw panel (wiki)"
+  ],
+  [
+   "Operating voltage",
+   "3.3 V or 5 V, the IO level must match the supply (wiki)"
+  ],
+  [
+   "Interface",
+   "SPI (wiki)"
+  ]
+ ],
+ "gotchas": [
+  "Wire the pins as the wiki's table says: DIN to MOSI, CLK to SCLK, CS to CE0, DC to GPIO25, RST to GPIO17, BUSY to GPIO24.",
+  "Enable SPI with raspi-config first. The wiki checks /dev/spidev0.0.",
+  "The wiki says the flat cable is fragile: do not bend it toward the screen face or bend it repeatedly.",
+  "The wiki says to refresh at least every 180 seconds and at least once every 24 hours."
+ ],
+ "model_notes": "The driver board outline (65.0 x 30.2 mm) and the pin table are the wiki's (exact as listed). The Pi pin numbers come from the wiki table's Board column and match the Pi 4 header. The panel is far wider than the HAT, so it is not drawn. The driver chip and the connector are placeholder boxes placed by eye. The hole layout is the uHAT (pHAT) layout, 58 x 23 mm, assumed for this board.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: 7.5inch e-Paper HAT manual",
+   "url": "https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_Manual",
+   "used_for": "driver board 65.0 x 30.2 mm, panel sizes, SPI, pin table (VCC 3.3V, GND, DIN MOSI pin 19, CLK SCLK pin 23, CS CE0 pin 24, DC GPIO25 pin 22, RST GPIO17 pin 11, BUSY GPIO24 pin 18, PWR GPIO18 pin 12)"
+  },
+  {
+   "label": "Raspberry Pi uHAT mechanical specification (pHAT size)",
+   "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/uhat-board-mechanical.pdf",
+   "used_for": "65 x 30 mm outline, 58 x 23 mm hole spacing, 2.75 mm holes"
+  },
+  {
+   "label": "Raspberry Pi 4 datasheet (40-pin header)",
+   "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+   "used_for": "physical pin numbers of GPIO8, GPIO10, GPIO11, GPIO17, GPIO18, GPIO24, GPIO25"
+  }
+ ],
+ "code": {
+  "title": "Read the e-Paper BUSY line",
+  "fqbn": "python",
+  "libraries": [
+   "gpiozero"
+  ],
+  "file": "code/epd_busy/epd_busy.py"
+ },
+ "category": "module",
+ "pins": [
+  {
+   "id": "3V3",
+   "name": "3.3 V in",
+   "kind": "power",
+   "text": "3.3 V power input. The wiki's table gives 3.3V without a pin number; pin 1 is one of the header's 3.3 V pins.",
+   "tags": [
+    "pin 1"
+   ],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "GND_6",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "GPIO10",
+   "name": "DIN (MOSI)",
+   "kind": "sig_in",
+   "text": "SPI data from the Pi to the panel (GPIO10, MOSI; the wiki's table says DIN).",
+   "tags": [
+    "pin 19",
+    "SPI0 MOSI"
+   ]
+  },
+  {
+   "id": "GPIO11",
+   "name": "CLK (SCLK)",
+   "kind": "sig_in",
+   "text": "SPI clock from the Pi to the panel (GPIO11, SCLK).",
+   "tags": [
+    "pin 23",
+    "SPI0 SCLK"
+   ]
+  },
+  {
+   "id": "GPIO8",
+   "name": "CS (CE0)",
+   "kind": "sig_in",
+   "text": "Chip select for the panel (GPIO8, CE0). Low selects the panel.",
+   "tags": [
+    "pin 24",
+    "SPI0 CE0"
+   ]
+  },
+  {
+   "id": "GPIO25",
+   "name": "DC",
+   "kind": "sig_in",
+   "text": "Data/command select from the Pi (GPIO25). Low for a command, high for data.",
+   "tags": [
+    "pin 22",
+    "D/C"
+   ]
+  },
+  {
+   "id": "GPIO17",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "Reset from the Pi (GPIO17).",
+   "tags": [
+    "pin 11",
+    "reset"
+   ]
+  },
+  {
+   "id": "GPIO24",
+   "name": "BUSY",
+   "kind": "sig_out",
+   "text": "Busy line from the panel to the Pi (GPIO24). The wiki's table lists it as BUSY.",
+   "tags": [
+    "pin 18",
+    "busy"
+   ]
+  },
+  {
+   "id": "GPIO18",
+   "name": "PWR",
+   "kind": "sig_in",
+   "text": "The wiki's table lists PWR on BCM 18 (pin 12). The wiki text does not say what this line does, so the model only shows the pin.",
+   "tags": [
+    "pin 12",
+    "PWR"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "driver_chip",
+   "name": "Panel driver chip",
+   "text": "The chip on the driver board that drives the panel. The wiki text read does not name it. Placed by eye."
+  },
+  {
+   "id": "panel_connector",
+   "name": "Panel flat-cable connector",
+   "text": "The connector for the flat cable to the 7.5 inch panel. The panel (170.2 x 111.2 mm) is far wider than the board, so it is not drawn; the wiki gives its size but not its place."
+  },
+  {
+   "id": "socket",
+   "name": "2 x 20 socket",
+   "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+  }
+ ],
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "raspberry-pi-4-model-b:P1"
+  },
+  {
+   "pin": "GND_6",
+   "to": "raspberry-pi-4-model-b:P6"
+  },
+  {
+   "pin": "GPIO10",
+   "to": "raspberry-pi-4-model-b:P19"
+  },
+  {
+   "pin": "GPIO11",
+   "to": "raspberry-pi-4-model-b:P23"
+  },
+  {
+   "pin": "GPIO8",
+   "to": "raspberry-pi-4-model-b:P24"
+  },
+  {
+   "pin": "GPIO25",
+   "to": "raspberry-pi-4-model-b:P22"
+  },
+  {
+   "pin": "GPIO17",
+   "to": "raspberry-pi-4-model-b:P11"
+  },
+  {
+   "pin": "GPIO24",
+   "to": "raspberry-pi-4-model-b:P18"
+  },
+  {
+   "pin": "GPIO18",
+   "to": "raspberry-pi-4-model-b:P12"
+  }
+ ]
+}

@@ -34,7 +34,8 @@ jobs:
       - name: Install arduino-cli and cores
         run: |
           mkdir -p $HOME/bin
-          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=$HOME/bin sh
+          curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o install.sh https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh
+          BINDIR=$HOME/bin sh install.sh
           echo "$HOME/bin" >> $GITHUB_PATH
           $HOME/bin/arduino-cli config init --overwrite
           $HOME/bin/arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json

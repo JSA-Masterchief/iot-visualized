@@ -1,0 +1,171 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pimoroni-pirate-audio-headphone-amp",
+  "name": "Pimoroni Pirate Audio Headphone Amp",
+  "category": "module",
+  "summary": "A pHAT-size audio board with an I2S DAC and headphone amplifier, a colour display on SPI and four playback buttons.",
+  "interfaces": [
+   "I2S",
+   "SPI",
+   "GPIO buttons"
+  ],
+  "specs": [
+   [
+    "Overall size",
+    "65 x 30.5 x 9.5 mm (Pimoroni product page)"
+   ],
+   [
+    "Audio",
+    "I2S DAC with headphone amplifier; the page uses the hifiberry-dac overlay"
+   ],
+   [
+    "Buttons",
+    "BCM 5, 6, 16 and 24, active low (product page)"
+   ],
+   [
+    "DAC enable",
+    "BCM 25, driven high (product page)"
+   ],
+   [
+    "Display",
+    "colour display on SPI (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GPIO5",
+    "name": "BUTTON_1",
+    "kind": "sig_out",
+    "text": "Playback button 1 (BCM 5). The product page says the buttons are active low.",
+    "tags": [
+     "pin 29",
+     "button"
+    ]
+   },
+   {
+    "id": "GPIO6",
+    "name": "BUTTON_2",
+    "kind": "sig_out",
+    "text": "Playback button 2 (BCM 6). Active low.",
+    "tags": [
+     "pin 31",
+     "button"
+    ]
+   },
+   {
+    "id": "GPIO16",
+    "name": "BUTTON_3",
+    "kind": "sig_out",
+    "text": "Playback button 3 (BCM 16). Active low.",
+    "tags": [
+     "pin 36",
+     "button"
+    ]
+   },
+   {
+    "id": "GPIO24",
+    "name": "BUTTON_4",
+    "kind": "sig_out",
+    "text": "Playback button 4 (BCM 24). Active low.",
+    "tags": [
+     "pin 18",
+     "button"
+    ]
+   },
+   {
+    "id": "GPIO25",
+    "name": "DAC_ENABLE",
+    "kind": "sig_in",
+    "text": "DAC enable (BCM 25). The product page says it must be driven high to enable the DAC.",
+    "tags": [
+     "pin 22",
+     "DAC enable"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "dac_amp",
+    "name": "I2S DAC and headphone amplifier",
+    "text": "The audio chip on the board. The product page says it is an I2S DAC with a headphone amplifier and does not name the chip. Placed by eye."
+   },
+   {
+    "id": "display",
+    "name": "Colour display",
+    "text": "The display on SPI. The product page does not give its size; the model's box is a placeholder placed by eye."
+   },
+   {
+    "id": "buttons",
+    "name": "Playback buttons",
+    "text": "Four playback control buttons (product page). Placed by eye."
+   },
+   {
+    "id": "headphone_jack",
+    "name": "Headphone jack",
+    "text": "The headphone output. Placed by eye."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "Drive GPIO25 high to enable the DAC. The page's own line for config.txt is gpio=25=op,dh.",
+   "The buttons are active low on GPIO5, GPIO6, GPIO16 and GPIO24.",
+   "The page does not number its I2S or SPI pins, so this model does not wire them. The audio and display software sets them up."
+  ],
+  "wiring": [
+   {
+    "pin": "GPIO5",
+    "to": "raspberry-pi-4-model-b:P29"
+   },
+   {
+    "pin": "GPIO6",
+    "to": "raspberry-pi-4-model-b:P31"
+   },
+   {
+    "pin": "GPIO16",
+    "to": "raspberry-pi-4-model-b:P36"
+   },
+   {
+    "pin": "GPIO24",
+    "to": "raspberry-pi-4-model-b:P18"
+   },
+   {
+    "pin": "GPIO25",
+    "to": "raspberry-pi-4-model-b:P22"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pimoroni product page: Pirate Audio Headphone Amp",
+    "url": "https://shop.pimoroni.com/products/pirate-audio-headphone-amp",
+    "used_for": "overall size 65 x 30.5 x 9.5 mm; buttons active low on BCM 5, 6, 16, 24; DAC enable BCM 25 (gpio=25=op,dh)"
+   },
+   {
+    "label": "Raspberry Pi uHAT mechanical specification (pHAT size)",
+    "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/uhat-board-mechanical.pdf",
+    "used_for": "pHAT hole layout"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers of GPIO5, 6, 16, 24 and 25"
+   }
+  ],
+  "model_notes": "The overall size 65 x 30.5 x 9.5 mm is from the Pimoroni product page (exact as stated); the outline is drawn at 65 x 30.5 with the uHAT hole layout, assumed for this board. The button and DAC enable pins come from the product page's text (BCM numbers, converted to header pins with the Pi 4 datasheet). The I2S and SPI pins are not numbered on the page, so they are not modelled. The DAC, display, buttons and jack are placed by eye.",
+  "code": {
+   "title": "Print Pirate Audio button presses",
+   "fqbn": "python",
+   "libraries": [
+    "gpiozero"
+   ],
+   "file": "code/buttons_dac/buttons_dac.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pimoroni-pirate-audio-headphone-amp/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pimoroni-pirate-audio-headphone-amp/model.glb"
+ }
+}

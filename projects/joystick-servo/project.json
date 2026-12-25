@@ -1,0 +1,63 @@
+{
+  "id": "joystick-servo",
+  "title": "Joystick steers a servo",
+  "summary": "A Qwiic joystick reports its position over I2C, and pushing it sideways turns a servo.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "stick",
+      "id": "sparkfun-qwiic-joystick"
+    },
+    {
+      "ref": "servo",
+      "id": "servo-sg90"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "stick:VCC",
+      "to": "3V3"
+    },
+    {
+      "from": "stick:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "stick:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "stick:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "servo:SIG",
+      "to": "D9"
+    },
+    {
+      "from": "servo:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "servo:GND",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the joystick: VCC to 3V3 (it is a 3.3 V part), GND to GND, SDA to SDA, SCL to SCL.",
+    "Wire the servo: SIG to D9, VCC to 5V, GND to GND. If the Uno resets when the servo moves, the servo needs its own 5 V supply with the grounds joined.",
+    "Install 'SparkFun Qwiic Joystick Arduino Library' and 'Servo' from the Library Manager. Upload joystick_servo.ino.",
+    "Push the stick left and right: the servo turns to follow. Press the stick itself to snap the servo back to the middle.",
+    "If the sketch says the joystick is not found, check the 3V3, GND, SDA and SCL wires.",
+    "Try: limit the servo to 45 to 135 degrees by changing the map() range."
+  ],
+  "code": {
+    "file": "code/joystick_servo/joystick_servo.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "SparkFun Qwiic Joystick Arduino Library",
+      "Servo"
+    ]
+  }
+}

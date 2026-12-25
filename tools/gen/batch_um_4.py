@@ -80,12 +80,12 @@ PINS = [
     pin("IO18", "IO18", "gpio", "GPIO 18, labelled D18 on the card. No other function is labelled for this pin."),
     pin("IO7", "IO7", "gpio", "GPIO 7, labelled D7 and SCL (I2C clock) on the card."),
     pin("IO6", "IO6", "gpio", "GPIO 6, labelled D6, A6, ADC1 CH6 and SDA (I2C data) on the card."),
-    pin("IO5", "IO5", "gpio", "GPIO 5, labelled D5, A5 and ADC1 CH5 on the card."),
-    pin("IO15", "IO15", "gpio", "GPIO 15, printed on the card with the label D6. IO6 is also labelled D6 on the card, so use the GPIO number (IO15) when you write code."),
+    pin("IO5", "IO5", "strap", "GPIO 5, labelled D5, A5 and ADC1 CH5 on the card. Strapping pin (ESP32-C6 datasheet): check it before using it during boot."),
+    pin("IO15", "IO15", "strap", "GPIO 15, printed on the card with the label D6. IO6 is also labelled D6 on the card, so use the GPIO number (IO15) when you write code. Strapping pin (ESP32-C6 datasheet)."),
     pin("RESET", "RESET", "ctl", "Reset pad, labelled RESET on the card."),
     pin("GND_2", "GND", "gnd", "Ground pad, left edge, second from the bottom."),
-    pin("IO16", "TX", "uart", "GPIO 16, labelled D16 and TX on the card. Serial transmit. Wire it to the RX pin of the other device."),
-    pin("IO17", "RX", "uart", "GPIO 17, labelled D17 and RX on the card. Serial receive. Wire it to the TX pin of the other device."),
+    pin("IO16", "TX", "gpio", "GPIO 16, labelled D16 and TX on the card. Serial transmit. Wire it to the RX pin of the other device."),
+    pin("IO17", "RX", "gpio", "GPIO 17, labelled D17 and RX on the card. Serial receive. Wire it to the TX pin of the other device."),
 ]
 
 PARTS = [

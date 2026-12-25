@@ -1,0 +1,52 @@
+{
+  "id": "nano-a6-dimmer",
+  "title": "Dimmer on the analog-only pin",
+  "summary": "A knob on A6, the Nano's analog-only pin, sets the brightness of an LED on D9.",
+  "level": "beginner",
+  "board": "arduino-nano",
+  "parts": [
+    {
+      "ref": "knob",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "knob:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "knob:WIPER",
+      "to": "A6"
+    },
+    {
+      "from": "knob:CW",
+      "to": "5V"
+    },
+    {
+      "from": "led:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the knob: CCW to GND, CW to 5V, and the middle pin (WIPER) to A6. A6 is analog-only on the Nano, so it works with analogRead but not as a digital pin.",
+    "Wire the LED: its long leg through a 220 Ohm resistor to D9 (a PWM pin), and its short leg to GND.",
+    "Upload nano_a6_dimmer.ino. Turn the knob: the LED brightens and dims.",
+    "Open the Serial Monitor at 9600 baud. The raw value runs from 0 at one end of the knob to 1023 at the other.",
+    "Try: move the knob's WIPER to A7 (the other analog-only pin) and print both values side by side."
+  ],
+  "code": {
+    "file": "code/nano_a6_dimmer/nano_a6_dimmer.ino",
+    "fqbn": "arduino:avr:nano",
+    "libraries": []
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "mega-temperature-lcd",
+  "title": "Temperature and highest reading on an LCD",
+  "summary": "A TMP36 reads the room in Celsius, and a 16x2 LCD shows the current and the highest temperature since reset.",
+  "level": "intermediate",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {
+      "ref": "temp",
+      "id": "tmp36"
+    },
+    {
+      "ref": "screen",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "contrast",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "temp:VS",
+      "to": "5V"
+    },
+    {
+      "from": "temp:VOUT",
+      "to": "A0"
+    },
+    {
+      "from": "temp:GND",
+      "to": "GND_R"
+    },
+    {
+      "from": "screen:VSS",
+      "to": "GND_T"
+    },
+    {
+      "from": "screen:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "screen:V0",
+      "to": "contrast:WIPER"
+    },
+    {
+      "from": "screen:RS",
+      "to": "D12"
+    },
+    {
+      "from": "screen:RW",
+      "to": "GND_B1",
+      "tie": true
+    },
+    {
+      "from": "screen:E",
+      "to": "D11"
+    },
+    {
+      "from": "screen:D4",
+      "to": "D5"
+    },
+    {
+      "from": "screen:D5",
+      "to": "D4"
+    },
+    {
+      "from": "screen:D6",
+      "to": "D3"
+    },
+    {
+      "from": "screen:D7",
+      "to": "D2"
+    },
+    {
+      "from": "screen:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "screen:K",
+      "to": "GND_L"
+    },
+    {
+      "from": "contrast:CCW",
+      "to": "GND_B2"
+    },
+    {
+      "from": "contrast:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the TMP36 with its flat face toward you: VS to 5V, VOUT to A0, GND to GND. A swapped supply heats it within seconds.",
+    "Wire the LCD in 4-bit mode: VSS to GND, VDD to 5V, RS to D12, E to D11, D4 to D5, D5 to D4, D6 to D3, D7 to D2, RW to GND. Backlight A through 220 Ohm to 5V, K to GND.",
+    "Wire the contrast pot: its ends go to GND and 5V, and its middle pin goes to the LCD's V0. Turn it until the text is clear.",
+    "Upload mega_temperature_lcd.ino. The top line shows the current temperature, and the bottom line the highest since reset.",
+    "Hold your fingers near (not on) the sensor: the reading rises, and the highest value stays put until you reset the board.",
+    "Try: change the sketch to show Fahrenheit, using F = C x 9 / 5 + 32."
+  ],
+  "code": {
+    "file": "code/mega_temperature_lcd/mega_temperature_lcd.ino",
+    "fqbn": "arduino:avr:mega",
+    "libraries": [
+      "LiquidCrystal"
+    ]
+  }
+}

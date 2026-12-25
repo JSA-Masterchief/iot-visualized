@@ -1,0 +1,46 @@
+{
+  "id": "esp32-s3-qtpy-neokey",
+  "title": "NeoKey keypad on QT Py ESP32-S3",
+  "summary": "A four-key NeoKey on the I2C bus of an Adafruit QT Py ESP32-S3. Each key prints its name and lights its own NeoPixel while held.",
+  "level": "intermediate",
+  "board": "adafruit-qt-py-esp32-s3",
+  "parts": [
+    {
+      "ref": "keys",
+      "id": "adafruit-neokey-1x4-qt"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "keys:VIN",
+      "to": "3V3"
+    },
+    {
+      "from": "keys:M",
+      "to": "GND"
+    },
+    {
+      "from": "keys:C",
+      "to": "SCL"
+    },
+    {
+      "from": "keys:D",
+      "to": "SDA"
+    }
+  ],
+  "steps": [
+    "Wire the NeoKey to the QT Py's SDA and SCL pads: VIN to 3V3, M (its ground) to GND, C to SCL (GPIO6), D to SDA (GPIO7). The QT Py's STEMMA QT port is a separate I2C bus (Wire1 on GPIO41/GPIO40 in the core's pin file), so a STEMMA QT cable needs Wire1 in the sketch instead of Wire.",
+    "In the Arduino IDE Library Manager, install Adafruit seesaw Library. It also provides the NeoPixel driver the NeoKey uses.",
+    "Select the board Adafruit QT Py ESP32-S3 (no PSRAM) (esp32:esp32:adafruit_qtpy_esp32s3_nopsram) and upload the sketch.",
+    "Open the Serial Monitor at 115200 baud. It prints NeoKey ready, or tells you to check wiring if the chip does not answer at 0x30.",
+    "Press the four keys. Each key prints Key 1 to Key 4 and lights its NeoPixel while held.",
+    "Next: set a jumper on the back of the NeoKey to change its address, then change NEOKEY_ADDR in the sketch to match."
+  ],
+  "code": {
+    "file": "code/esp32_s3_qtpy_neokey/esp32_s3_qtpy_neokey.ino",
+    "fqbn": "esp32:esp32:adafruit_qtpy_esp32s3_nopsram",
+    "libraries": [
+      "Adafruit seesaw Library"
+    ]
+  }
+}

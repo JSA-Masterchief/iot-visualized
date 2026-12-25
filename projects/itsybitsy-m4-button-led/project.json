@@ -1,0 +1,23 @@
+{
+  "id": "itsybitsy-m4-button-led",
+  "title": "Button lights an LED on the ItsyBitsy M4",
+  "summary": "On an ItsyBitsy M4 Express, a push button on D2 lights an LED on D9 while it is held, with a software debounce.",
+  "level": "beginner",
+  "board": "adafruit-itsybitsy-m4",
+  "parts": [{"ref": "btn", "id": "push-button"}, {"ref": "led", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "btn:1a", "to": "D2"},
+    {"from": "btn:2a", "to": "GND"},
+    {"from": "led:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the button: one leg to D2, the leg diagonally across from it to GND. Use legs from different pairs.",
+    "Wire the LED: anode to D9 through 220 Ohm, cathode to GND. Do not use D5 for an input: the guide says it is output only, shifted up to the Vhi voltage.",
+    "Select the board Adafruit ItsyBitsy M4 (adafruit:samd:adafruit_itsybitsy_m4) and upload the sketch. No library is needed.",
+    "Press the button. The LED lights while it is held. The pin uses INPUT_PULLUP, so it reads LOW when pressed.",
+    "The contacts bounce for a few milliseconds. The sketch waits DEBOUNCE_MS before it believes a change. It starts at 10 ms; on the bench, raise it if one press flickers the LED.",
+    "Next: count the presses and print the count in the Serial Monitor at 115200 baud."
+  ],
+  "code": {"file": "code/itsybitsy_m4_button_led/itsybitsy_m4_button_led.ino", "fqbn": "adafruit:samd:adafruit_itsybitsy_m4", "libraries": []}
+}

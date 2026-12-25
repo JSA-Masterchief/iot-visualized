@@ -292,7 +292,7 @@ mk("drv5023", "DRV5023 Hall-effect switch", "sensor",
    to92_build("TI DRV5023 digital Hall switch, TO-92 (LPG) package.", ["VCC", "GND", "OUT"], "DRV5023"),
    [pin("VCC", "Supply", "power", "Supply, 2.5 V to 38 V. Put a 0.01 uF (or bigger) ceramic capacitor from VCC to GND, close to the part.", ["pin 1"], accepts=[2.5, 38.0]),
     G("GND", "GND", "Ground.", ["pin 2"]),
-    pin("OUT", "Output", "sig_out", "Open-drain output: it pulls low when the magnet is close and floats high otherwise. It needs a pull-up to VCC.", ["pin 3"], drives_v=0.0)],
+    pin("OUT", "Output", "sig_out", "Open-drain output: it pulls low when the magnet is close and floats high otherwise. It needs a pull-up to VCC. The sketch turns on the board's internal pull-up (INPUT_PULLUP); an external resistor is only needed for long wires. The datasheet asks for an external pull-up, but its layout section also allows the microcontroller's internal pull-up.", ["pin 3"], drives_v=0.0)],
    [part("die", "Hall element", "The magnetic sensing element sits near the front face of the package, so the magnet should face the flat side.")],
    [["Supply voltage", "2.5 to 38 V"], ["Output", "Open drain, 30 mA sink"], ["Package", "TO-92 (LPG)"], ["Variants", "Several operate and release thresholds (BOP/BRP): pick one from the table"]],
    ["It needs a pull-up resistor on OUT. Without one the output never goes high, and the Arduino reads LOW all the time.",
@@ -302,7 +302,7 @@ mk("drv5023", "DRV5023 Hall-effect switch", "sensor",
    [S("TI DRV5023 datasheet (PDF)", "https://www.ti.com/lit/ds/symlink/drv5023.pdf", "pin order (LPG: VCC 1, GND 2, OUT 3), 2.5 to 38 V, open drain 30 mA, BOP/BRP behaviour"), TO92],
    TO92_NOTE, "Count magnet passes", "hall_drv5023", """
 // Count magnet passes on pin 2. The output is open drain and LOW when the magnet is close.
-// Wiring: VCC -> 5 V, GND -> GND, OUT -> pin 2. Add a 10 kOhm pull-up from OUT to 5 V for reliable reads.
+// Wiring: VCC -> 5 V, GND -> GND, OUT -> pin 2. The internal pull-up below is enough for a short wire; for a long wire add a 10 kOhm pull-up from OUT to 5 V.
 
 const int HALL_OUT = 2;
 int passes = 0;
@@ -353,7 +353,7 @@ mk("led-bicolour-5mm", "Bi-colour LED (red + green, 5 mm)", "output",
     pin("AG", "Anode (green)", "anode", "Green chip anode. Pin 3 on the datasheet drawing.", ["pin 3"])],
    [part("die_red", "Red chip", "The red chip sits on one side of the cup."),
     part("die_green", "Green chip", "The green chip sits beside it, in the same cup.")],
-   [["Red DC forward current", "30 mA max"], ["Green DC forward current", "25 mA max"], ["Peak forward current", "160 mA red, 140 mA green (pulsed)"], ["Lens", "T-1 3/4 (5 mm), water-clear"], ["Lead spacing", "2.54 mm"]],
+   [["Red DC forward current", "30 mA max"], ["Green DC forward current", "25 mA max"], ["Peak forward current", "160 mA red, 140 mA green (pulsed)"], ["Lens", "T-1 3/4 (5 mm), white diffused"], ["Lead spacing", "2.54 mm"]],
    ["The middle lead is the common cathode and the outer two are the anodes. Do not assume a common anode.",
     "Each colour needs its own series resistor: a shared one lets one colour rob the other.",
     "The leads are the same length; bend them with the flat side in mind, and keep 3 mm clear of the lens.",

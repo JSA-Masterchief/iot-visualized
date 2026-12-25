@@ -203,9 +203,9 @@ void loop() {
 
 # ----------------------------------------------------------------- shared pin texts
 FEATHER_SPEC = {
-    "DB": ("uart", "Hardware UART debug pin. Connect a USB console cable here to see boot messages. Leave it alone otherwise.", {}),
-    "TX": ("uart", "UART transmit (the board's TX). Connect to the RX pin of a sensor or breakout.", {}),
-    "RX": ("uart", "UART receive (the board's RX). Connect to the TX pin of a sensor or breakout.", {}),
+    "DB": ("gpio", "Hardware UART debug pin. Connect a USB console cable here to see boot messages. Leave it alone otherwise.", {}),
+    "TX": ("gpio", "UART transmit (the board's TX). Connect to the RX pin of a sensor or breakout.", {}),
+    "RX": ("gpio", "UART receive (the board's RX). Connect to the TX pin of a sensor or breakout.", {}),
     "MI": ("sig_out", "SPI MISO, labelled MI on the silkscreen: data coming from the device into the board.", dict(drives_v=3.3)),
     "MO": ("sig_in", "SPI MOSI, labelled MO on the silkscreen: data from the board to the device.", {}),
     "SCK": ("sig_in", "SPI clock: the board drives the clock line for SPI devices.", {}),

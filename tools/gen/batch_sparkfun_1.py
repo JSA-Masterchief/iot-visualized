@@ -344,7 +344,8 @@ def board(cid, pid_num, repo, brd, name, chip_key, summary, specs, gotchas, rows
           eagle_zip, guide, datasheet=None, category="sensor", colour=(0.55, 0.0, 0.0), interfaces=("I2C",),
           accepts=(3.0, 3.6), logic_v=3.3, drives=3.3, expect="", wiring="i2c3", sketch=None, sketch_name="find_it",
           code_title="Find it on the I2C bus", libs=(), chip_text="", parts_extra=(), qwiic=None, reg=None,
-          note="", extra_sources=(), fqbn="arduino:avr:uno", camera=None, max_input_v=None, tail=""):
+          note="", extra_sources=(), fqbn="arduino:avr:uno", camera=None, max_input_v=None, tail="",
+          guide_used_for=None):
     """rows: [(element, [labels in pad order])]; pins_text: {label: (kind, text[, extra dict])}."""
     g, header_rows, drawn, main, d = geometry(Path(src_dir) / f"{pid_num}.brd", rows, chip_key, ())
     if camera is None:
@@ -397,7 +398,7 @@ def board(cid, pid_num, repo, brd, name, chip_key, summary, specs, gotchas, rows
     srcs = [S(f"SparkFun product {pid_num}: {name}", f"https://www.sparkfun.com/products/{pid_num}", "features, specifications, supply voltage, documentation links"),
             S(f"SparkFun Eagle files ({brd})", eagle_zip, "board outline, holes, header positions and silkscreen labels, component placement")]
     if guide and "sparkfun.com/products/" not in guide:   # a product-page link is not a hookup guide
-        srcs.insert(1, S(f"SparkFun hookup guide", guide, "pinout and what each pin does, I2C address, jumpers"))
+        srcs.insert(1, S(f"SparkFun hookup guide", guide, guide_used_for or "pinout and what each pin does, I2C address, jumpers"))
     if repo:
         srcs.append(S(f"SparkFun GitHub: {repo}", f"https://github.com/sparkfun/{repo}", "design files and example code"))
     if datasheet:

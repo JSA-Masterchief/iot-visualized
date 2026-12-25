@@ -68,7 +68,7 @@ def chip(cid, name, summary, order, meta, label, inside, specs, gotchas, ti_pdf,
         model_notes=(f"Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-{n}_W7.62mm footprint. "
                      "Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. "
                      "Pin names and numbering follow the TI datasheet's pin drawing (top view, pin 1 at the notch)." + model_extra),
-        sources=[S(f"TI {label} datasheet (PDF)", TI + ti_pdf, "pin numbers, recommended operating conditions, function"),
+        sources=[S(f"TI {label} datasheet (PDF)", TI + ti_pdf, "pin numbers, recommended operating conditions, function" + (", switching characteristics (max clock)" if any(k.startswith(("Max clock", "Count frequency", "Shift clock")) for k, _ in specs) else "")),
                  kicad(fp, "pin pitch, row spacing, package outline")],
         code=dict(title=code_title, fqbn="arduino:avr:uno", libraries=[]), logic_v=5.0,
     )
@@ -581,7 +581,7 @@ ff_wiring = [W("CLR", "5V", True), W("1D", "D2"), W("2D", "D3"), W("3D", "D4"), 
              W("VCC", "5V"), W("GND", "GND_1")]
 chip("74ls273", "74LS273 octal D flip-flop", "Eight D flip-flops sharing one clock and one clear. Stores a byte on each clock edge: the usual way to hold outputs steady.",
      FF_ORDER, FF_META, "SN74LS273", "Bipolar TTL octal D-type flip-flop with common clock and clear.",
-     STD_SPECS("DIP-20", [["Flip-flops", "8 D-type, common clock and clear"], ["Clock", "rising edge"], ["Clock frequency (max)", "30 MHz"]]),
+     STD_SPECS("DIP-20", [["Flip-flops", "8 D-type, common clock and clear"], ["Clock", "rising edge"], ["Max clock", "at least 30 MHz guaranteed (typ 40 MHz)"]]),
      ["Only the rising edge of CLK loads D into Q. Changing D between edges changes nothing on the outputs.",
       "CLR is active low and clears all eight outputs at once. Tie it to 5V when you do not want a clear.",
       "The Q outputs are ordinary LS outputs: drive LEDs through resistors and use a buffer for anything bigger.",

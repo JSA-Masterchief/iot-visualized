@@ -675,8 +675,8 @@ dip_part("at24c02", "AT24C02 2 Kbit I2C EEPROM",
           IN("A1", 2, "A1", "Device address bit 1."),
           IN("A2", 3, "A2", "Device address bit 2."),
           GND(4),
-          IO("SDA", 5, "SDA", "Serial data. Open-drain, so it needs a pull-up resistor to the bus voltage (4.7 kOhm is typical)."),
-          IN("SCL", 6, "SCL", "Serial clock. Open-drain input, it needs its own pull-up to the bus voltage."),
+          IO("SDA", 5, "SDA", "Serial data. Open-drain, so it needs a pull-up resistor to the bus voltage. 4.7 kOhm is a typical choice (the datasheet gives no value); the example wiring adds it."),
+          IN("SCL", 6, "SCL", "Serial clock. It needs its own pull-up to the bus voltage: 4.7 kOhm is a typical choice; the example wiring adds it."),
           IN("WP", 7, "WP", "Write protect. GND allows normal writes. VCC blocks writes (datasheet, Table 2)."),
           P("VCC", 8, "power", "VCC", "Supply, 1.8 V to 5.5 V (the 2.7 V and 1.8 V versions of the same part; check the suffix).", accepts=[1.8, 5.5])],
          "AT24C02", "Atmel AT24C01A/02/04/08A/16A",
@@ -687,7 +687,7 @@ dip_part("at24c02", "AT24C02 2 Kbit I2C EEPROM",
           ["Address", "device address 1010 A2 A1 A0 (datasheet); 0x50 with A2..A0 at GND"],
           ["Package", "DIP-8"]],
          ["Wait 5 ms after each write before you talk to the chip again. A read during a write cycle gets no answer.",
-          "Pull-up resistors on SDA and SCL are needed unless your board or module already has them.",
+          "Pull-up resistors on SDA and SCL are needed. The Uno has none on its board, so the example wiring adds 4.7 kOhm on each line.",
           "The datasheet is the older Atmel AT24C01A/02/04/08A/16A family. Newer AT24C02B parts have different specs, so check the suffix on your chip."],
          S("Atmel AT24C01A/02/04/08A/16A datasheet (PDF, doc0180, rev 0180Z)", MCHP + "doc0180.pdf",
            "pin description (SCL, SDA, A0 to A2, WP), pin table (1 A0, 2 A1, 3 A2, 4 GND, 5 SDA, 6 SCL, 7 WP, 8 VCC), device address 1010, write protect, 5 ms write cycle"),
@@ -695,7 +695,7 @@ dip_part("at24c02", "AT24C02 2 Kbit I2C EEPROM",
 // AT24C02: write 0x42 to address 0, wait for the write cycle, then read it back over I2C.
 // The device address is 0x50 (1010 A2 A1 A0 with A2..A0 at GND).
 // Wiring: A0, A1, A2 (1, 2, 3) -> GND, GND (4) -> GND, SDA (5) -> SDA, SCL (6) -> SCL,
-//         WP (7) -> GND (writes allowed), VCC (8) -> 5V. Add 4.7 kOhm pull-ups from SDA and SCL to 5V if needed.
+//         WP (7) -> GND (writes allowed), VCC (8) -> 5V. The example wiring adds 4.7 kOhm pull-ups from SDA and SCL to 5V.
 #include <Wire.h>
 
 const byte EEPROM_ADDR = 0x50;
@@ -730,5 +730,6 @@ void loop() {
   Serial.println(readByte(0), HEX);
 }
 """, wiring=[W("A0", "GND_1", tie=True), W("A1", "GND_1", tie=True), W("A2", "GND_1", tie=True),
-             W("GND", "GND_2"), W("SDA", "SDA"), W("SCL", "SCL"), W("WP", "GND_1", tie=True), W("VCC", "5V")],
+             W("GND", "GND_2"), W("SDA", "SDA"), W("SCL", "SCL"), W("WP", "GND_1", tie=True), W("VCC", "5V"),
+             W("SDA", "5V", via="4.7 kOhm"), W("SCL", "5V", via="4.7 kOhm")],
          logic_v=5.0)

@@ -1,0 +1,23 @@
+{
+  "id": "esp32-c6-bh1750-light",
+  "title": "Lux meter on ESP32-C6",
+  "summary": "A BH1750 light sensor on the ESP32-C6's I2C bus reports the ambient light in lux once a second.",
+  "level": "intermediate",
+  "board": "esp32-c6-devkitc-1",
+  "parts": [{"ref": "light", "id": "bh1750"}],
+  "wiring": [
+    {"from": "light:VIN", "to": "J1_1"},
+    {"from": "light:GND", "to": "J1_15"},
+    {"from": "light:SCL", "to": "J3_6"},
+    {"from": "light:SDA", "to": "J3_5"}
+  ],
+  "steps": [
+    "Wire the BH1750: VIN to 3V3 (J1_1), GND to GND (J1_15), SCL to GPIO22 (J3_6), SDA to GPIO23 (J3_5). Leave ADDR open, which gives the default address 0x23.",
+    "In the Arduino IDE Library Manager, install BH1750.",
+    "Select the board ESP32C6 Dev Module (esp32:esp32:esp32c6) and upload the sketch.",
+    "Open the Serial Monitor at 115200 baud. Each second it prints the lux value. If it prints an error, run an I2C scan and check that SDA and SCL are not swapped.",
+    "Cover the sensor with your hand: the lux value falls. Point a lamp at it: the value rises.",
+    "Next: change the measurement mode to CONTINUOUS_LOW_RES_MODE and compare the speed of the readings with the detail in them."
+  ],
+  "code": {"file": "code/esp32_c6_bh1750_light/esp32_c6_bh1750_light.ino", "fqbn": "esp32:esp32:esp32c6", "libraries": ["BH1750"]}
+}

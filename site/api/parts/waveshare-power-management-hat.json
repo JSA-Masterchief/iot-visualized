@@ -1,0 +1,124 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-power-management-hat",
+  "name": "Waveshare Power Management HAT",
+  "category": "module",
+  "summary": "A HAT with an ATmega328P that runs power on and off with the Pi over two GPIO lines, and takes USB or a 7 to 28 V battery.",
+  "interfaces": [
+   "GPIO",
+   "UART"
+  ],
+  "specs": [
+   [
+    "Form factor",
+    "56.5 x 65 mm (wiki)"
+   ],
+   [
+    "Controller",
+    "ATmega328P-AU (wiki)"
+   ],
+   [
+    "Pi link",
+    "UART and two GPIO lines, GPIO20 and GPIO21 (wiki)"
+   ],
+   [
+    "UART baud",
+    "115200 bps by default (wiki)"
+   ],
+   [
+    "Power input",
+    "USB 5 V, or PH2.0 7 to 28 V (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GPIO20",
+    "name": "SHUTDOWN_REQUEST",
+    "kind": "sig_out",
+    "text": "Shutdown request from the HAT's ATmega328P to the Pi (GPIO20). The wiki's table: the Pi shuts down when this pin reads high, so keep it low while the Pi works.",
+    "tags": [
+     "pin 38",
+     "shutdown request"
+    ]
+   },
+   {
+    "id": "GPIO21",
+    "name": "RUNNING",
+    "kind": "sig_in",
+    "text": "Running signal from the Pi to the HAT (GPIO21). The wiki's table: set it high after power-on and low after shutdown.",
+    "tags": [
+     "pin 40",
+     "running"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "atmega328p",
+    "name": "ATmega328P controller",
+    "text": "The microcontroller on the board (wiki: ATmega328P-AU). It runs the power sequence and talks to the Pi over UART and two GPIO lines. Placed by eye."
+   },
+   {
+    "id": "ph20_connector",
+    "name": "PH2.0 power connector",
+    "text": "Battery or 7 to 28 V input connector (wiki)."
+   },
+   {
+    "id": "usb_connector",
+    "name": "USB power input",
+    "text": "5 V USB input (wiki)."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "GPIO20 and GPIO21 are the HAT's shutdown link. Do not use them for other jobs.",
+   "GPIO21 must go high after the Pi boots, or the HAT treats the Pi as off (wiki).",
+   "If GPIO20 goes high the Pi shuts down (wiki): keep it low while the Pi works.",
+   "The wiki says the input has reverse-connection protection. Still check the battery polarity before you connect it."
+  ],
+  "wiring": [
+   {
+    "pin": "GPIO20",
+    "to": "raspberry-pi-4-model-b:P38"
+   },
+   {
+    "pin": "GPIO21",
+    "to": "raspberry-pi-4-model-b:P40"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: Power Management HAT",
+    "url": "https://www.waveshare.com/wiki/Power_Management_HAT",
+    "used_for": "56.5 x 65 mm, ATmega328P-AU, UART and GPIO link, GPIO20 and GPIO21 roles (table), baud rate, USB 5 V and PH2.0 7 to 28 V input"
+   },
+   {
+    "label": "Raspberry Pi HAT mechanical specification",
+    "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/hat-board-mechanical.pdf",
+    "used_for": "65 x 56.5 mm outline, mounting holes and header position"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers of GPIO20 (pin 38) and GPIO21 (pin 40)"
+   }
+  ],
+  "model_notes": "The outline 56.5 x 65 mm is the wiki's (the long side is 65 mm, so the board is drawn as a 65 x 56.5 HAT). The two GPIO lines and their roles come from the wiki's table (exact as listed). The wiki names the UART link but not its pins, so no UART pin is modelled. The ATmega328P, connectors and the USB input are placeholder boxes placed by eye.",
+  "code": {
+   "title": "Report the HAT shutdown request",
+   "fqbn": "python",
+   "libraries": [
+    "gpiozero"
+   ],
+   "file": "code/shutdown_watch/shutdown_watch.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-power-management-hat/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-power-management-hat/model.glb"
+ }
+}

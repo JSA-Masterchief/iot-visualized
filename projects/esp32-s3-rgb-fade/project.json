@@ -1,0 +1,23 @@
+{
+  "id": "esp32-s3-rgb-fade",
+  "title": "RGB colour fade on ESP32-S3",
+  "summary": "A common-cathode RGB LED on three PWM pins of an ESP32-S3 DevKitC-1 cycles smoothly through the colour wheel.",
+  "level": "beginner",
+  "board": "esp32-s3-devkitc-1",
+  "parts": [{"ref": "rgb", "id": "rgb-led"}],
+  "wiring": [
+    {"from": "rgb:R", "to": "J1_4", "via": "220 Ohm"},
+    {"from": "rgb:G", "to": "J1_5", "via": "220 Ohm"},
+    {"from": "rgb:B", "to": "J1_6", "via": "220 Ohm"},
+    {"from": "rgb:K", "to": "J1_22"}
+  ],
+  "steps": [
+    "Find the cathode on the RGB LED: it is the longest leg, or the flat side of the case. Each colour leg needs its own 220 Ohm resistor.",
+    "Wire red to GPIO4 (J1_4), green to GPIO5 (J1_5), blue to GPIO6 (J1_6), each through 220 Ohm. Wire the cathode to GND (J1_22).",
+    "Select the board ESP32S3 Dev Module (esp32:esp32:esp32s3) and upload the sketch. No library is needed.",
+    "Watch the LED. It fades through red, green and blue, then back to red, about every ten seconds.",
+    "Notice that red looks dimmer than green at the same duty. The sketch scales the red channel to compensate, so change RED_SCALE to taste.",
+    "Next: remove the scale and see the white balance change. Then try a steady colour by setting the three values in setColour by hand."
+  ],
+  "code": {"file": "code/esp32_s3_rgb_fade/esp32_s3_rgb_fade.ino", "fqbn": "esp32:esp32:esp32s3", "libraries": []}
+}

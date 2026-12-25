@@ -1,5 +1,5 @@
 // Count magnet passes on pin 2. The output is open drain and LOW when the magnet is close.
-// Wiring: VCC -> 5 V, GND -> GND, OUT -> pin 2. Add a 10 kOhm pull-up from OUT to 5 V for reliable reads.
+// Wiring: VCC -> 5 V, GND -> GND, OUT -> pin 2. The internal pull-up below is enough for a short wire; for a long wire add a 10 kOhm pull-up from OUT to 5 V.
 
 const int HALL_OUT = 2;
 int passes = 0;

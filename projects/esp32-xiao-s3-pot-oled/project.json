@@ -1,0 +1,29 @@
+{
+  "id": "esp32-xiao-s3-pot-oled",
+  "title": "Pot meter on XIAO ESP32-S3",
+  "summary": "A potentiometer on pad D0 sets a bar graph on a 128 x 32 OLED wired to the XIAO ESP32-S3's I2C pads.",
+  "level": "intermediate",
+  "board": "seeed-xiao-esp32s3",
+  "parts": [
+    {"ref": "pot", "id": "potentiometer"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "pot:CCW", "to": "GND"},
+    {"from": "pot:WIPER", "to": "D0"},
+    {"from": "pot:CW", "to": "3V3"},
+    {"from": "oled:VIN", "to": "3V3"},
+    {"from": "oled:GND", "to": "GND"},
+    {"from": "oled:SCL", "to": "D5"},
+    {"from": "oled:SDA", "to": "D4"}
+  ],
+  "steps": [
+    "Wire the potentiometer: one end to GND, the other end to 3V3, the middle pin to pad D0.",
+    "Wire the OLED: VIN to 3V3, GND to GND, SCL to pad D5, SDA to pad D4. The pads are the XIAO's labelled pins, so check the silkscreen before you plug in.",
+    "In the Arduino IDE Library Manager, install Adafruit SSD1306 and Adafruit GFX Library.",
+    "Select the board XIAO_ESP32S3 (esp32:esp32:XIAO_ESP32S3) and upload the sketch. The XIAO's own pads are its only connections.",
+    "Turn the pot. The bar on the OLED grows and shrinks, and the number beside it shows the millivolts.",
+    "Next: change the bar to show a percentage of the range instead of millivolts, and set the top of the scale to the highest reading you see at the pot's end."
+  ],
+  "code": {"file": "code/esp32_xiao_s3_pot_oled/esp32_xiao_s3_pot_oled.ino", "fqbn": "esp32:esp32:XIAO_ESP32S3", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

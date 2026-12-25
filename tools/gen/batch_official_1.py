@@ -54,9 +54,9 @@ def esp_pins(rows, j):
         elif kind == "ctl":
             text = f"{func}. {note}" if note else func
         elif kind == "strap":
-            text = f"{func}. Strapping pin: its level at power-up or reset selects a boot option, so do not force it with a strong pull. {ESP_LOGIC}"
+            text = f"{func}. Strapping pin: the chip latches its level at power-up or reset as a boot or chip option (see the datasheet's strapping table), so do not force it with a strong pull. {ESP_LOGIC}"
         elif kind == "uart":
-            text = f"{func}. The board's serial console uses this. {ESP_LOGIC}"
+            text = f"{func}. It goes to the board's USB-to-UART bridge, which carries uploads and the serial console. {ESP_LOGIC}"
         else:
             text = f"{func}. {ESP_LOGIC} {note}".strip()
         out.append(pin(pid, name, k, text, [f"J{j}-{i}"]))
@@ -124,7 +124,7 @@ ESP_PARTS = [part("module", "Wi-Fi and Bluetooth module", "A small module with t
              part("boot", "BOOT button", "Hold it while pressing RESET to enter the firmware download mode."),
              part("reset", "RESET button", "Restarts the chip.")]
 
-ESP_BOARD_SPECS = dict(category="board", logic_v=3.3, max_input_v=3.6, camera=[55, 95, 85])
+ESP_BOARD_SPECS = dict(category="board", logic_v=3.3, max_input_v=3.3, camera=[55, 95, 85])
 
 
 def esp_entry(cid, name, summary, rows1, rows3, module_name, specs, gotchas, notes, sources, code, title, interfaces, extra_parts=None):
@@ -232,9 +232,9 @@ H2_J1 = [("3V3", "3v3", "", ""), ("RST", "ctl", "RST (chip enable; low powers th
          ("IO5", "gpio", "GPIO5, FSPID, ADC1_CH4, MTDI", ""), ("NC", "nc", "", ""), ("VBAT", "vbat", "", ""),
          ("GND", "gnd", "", ""), ("5V", "5v", "", ""), ("GND", "gnd", "", "")]
 H2_J3 = [("GND", "gnd", "", ""), ("TX", "uart", "GPIO24, FSPICS2, U0TXD (serial transmit)", ""), ("RX", "uart", "GPIO23, FSPICS1, U0RXD (serial receive)", ""),
-         ("IO10", "gpio", "GPIO10, ZCD0", ""), ("IO11", "gpio", "GPIO11, ZCD1", ""), ("IO25", "gpio", "GPIO25, FSPICS3", ""),
-         ("IO12", "gpio", "GPIO12", ""), ("IO8", "gpio", "GPIO8, drives the RGB LED inside the module, LOG", "The RGB LED is on this pin."),
-         ("IO22", "gpio", "GPIO22", ""), ("GND", "gnd", "", ""), ("IO9", "gpio", "GPIO9, BOOT (boot select)", ""),
+         ("IO10", "gpio", "GPIO10, ZCD0", ""), ("IO11", "gpio", "GPIO11, ZCD1", ""), ("IO25", "strap", "GPIO25, FSPICS3", ""),
+         ("IO12", "gpio", "GPIO12", ""), ("IO8", "strap", "GPIO8, drives the RGB LED inside the module, LOG", ""),
+         ("IO22", "gpio", "GPIO22", ""), ("GND", "gnd", "", ""), ("IO9", "strap", "GPIO9, BOOT (boot select)", ""),
          ("GND", "gnd", "", ""), ("IO27", "gpio", "GPIO27, FSPICS5, USB_D+", "The native USB data line."),
          ("IO26", "gpio", "GPIO26, FSPICS4, USB_D-", "The native USB data line."), ("GND", "gnd", "", "")]
 H2_CHIPS = esp_chips(mw=13.2, mh=11.1, my=18.6, lx=4.6, ly=6.2, rx=-8.0, ry=-3.6, ux=7.3, uy=-20.5, tx=-7.3, ty=-20.5,
@@ -263,8 +263,8 @@ S3_J1 = [("3V3", "3v3", "", ""), ("3V3", "3v3", "", ""), ("RST", "ctl", "EN (chi
          ("IO6", "gpio", "RTC_GPIO6, GPIO6, TOUCH6, ADC1_CH5", ""), ("IO7", "gpio", "RTC_GPIO7, GPIO7, TOUCH7, ADC1_CH6", ""),
          ("IO15", "gpio", "RTC_GPIO15, GPIO15, U0RTS, ADC2_CH4, XTAL_32K_P", ""), ("IO16", "gpio", "RTC_GPIO16, GPIO16, U0CTS, ADC2_CH5, XTAL_32K_N", ""),
          ("IO17", "gpio", "RTC_GPIO17, GPIO17, U1TXD, ADC2_CH6", ""), ("IO18", "gpio", "RTC_GPIO18, GPIO18, U1RXD, ADC2_CH7, CLK_OUT3", ""),
-         ("IO8", "gpio", "RTC_GPIO8, GPIO8, TOUCH8, ADC1_CH7, SUBSPICS1", ""), ("IO3", "gpio", "RTC_GPIO3, GPIO3, TOUCH3, ADC1_CH2", ""),
-         ("IO46", "gpio", "GPIO46", ""), ("IO9", "gpio", "RTC_GPIO9, GPIO9, TOUCH9, ADC1_CH8, FSPIHD", ""),
+         ("IO8", "gpio", "RTC_GPIO8, GPIO8, TOUCH8, ADC1_CH7, SUBSPICS1", ""), ("IO3", "strap", "RTC_GPIO3, GPIO3, TOUCH3, ADC1_CH2", ""),
+         ("IO46", "strap", "GPIO46", ""), ("IO9", "gpio", "RTC_GPIO9, GPIO9, TOUCH9, ADC1_CH8, FSPIHD", ""),
          ("IO10", "gpio", "RTC_GPIO10, GPIO10, TOUCH10, ADC1_CH9, FSPICS0", ""), ("IO11", "gpio", "RTC_GPIO11, GPIO11, TOUCH11, ADC2_CH0, FSPID", ""),
          ("IO12", "gpio", "RTC_GPIO12, GPIO12, TOUCH12, ADC2_CH1, FSPICLK", ""), ("IO13", "gpio", "RTC_GPIO13, GPIO13, TOUCH13, ADC2_CH2, FSPIQ", ""),
          ("IO14", "gpio", "RTC_GPIO14, GPIO14, TOUCH14, ADC2_CH3, FSPIWP", ""), ("5V", "5v", "", ""), ("GND", "gnd", "", "")]
@@ -273,8 +273,8 @@ S3_J3 = [("GND", "gnd", "", ""), ("TX", "uart", "U0TXD, GPIO43, CLK_OUT1 (serial
          ("IO42", "gpio", "MTMS, GPIO42", ""), ("IO41", "gpio", "MTDI, GPIO41, CLK_OUT1", ""), ("IO40", "gpio", "MTDO, GPIO40, CLK_OUT2", ""),
          ("IO39", "gpio", "MTCK, GPIO39, CLK_OUT3, SUBSPICS1", ""), ("IO38", "gpio", "GPIO38, FSPIWP, SUBSPIWP, drives the RGB LED", ""),
          ("IO37", "gpio", "SPIDQS, GPIO37, FSPIQ, SUBSPIQ", ""), ("IO36", "gpio", "SPIIO7, GPIO36, FSPICLK, SUBSPICLK", ""),
-         ("IO35", "gpio", "SPIIO6, GPIO35, FSPID, SUBSPID", ""), ("IO0", "gpio", "RTC_GPIO0, GPIO0 (the boot select pin)", ""),
-         ("IO45", "gpio", "GPIO45", ""), ("IO48", "gpio", "GPIO48, SPICLK_N, SUBSPICLK_N_DIFF", ""), ("IO47", "gpio", "GPIO47, SPICLK_P, SUBSPICLK_P_DIFF", ""),
+         ("IO35", "gpio", "SPIIO6, GPIO35, FSPID, SUBSPID", ""), ("IO0", "strap", "RTC_GPIO0, GPIO0 (the boot select pin)", ""),
+         ("IO45", "strap", "GPIO45", ""), ("IO48", "gpio", "GPIO48, SPICLK_N, SUBSPICLK_N_DIFF", ""), ("IO47", "gpio", "GPIO47, SPICLK_P, SUBSPICLK_P_DIFF", ""),
          ("IO21", "gpio", "RTC_GPIO21, GPIO21", ""), ("IO20", "gpio", "RTC_GPIO20, GPIO20, U1CTS, ADC2_CH9, CLK_OUT1, USB_D+", "The native USB data line."),
          ("IO19", "gpio", "RTC_GPIO19, GPIO19, U1RTS, ADC2_CH8, CLK_OUT2, USB_D-", "The native USB data line."), ("GND", "gnd", "", ""), ("GND", "gnd", "", "")]
 S3_CHIPS = esp_chips(mw=18.0, mh=25.5, my=16.0, lx=4.5, ly=-5.0, rx=-4.0, ry=0.5, ux=7.0, uy=-28.0, tx=-8.4, ty=-28.0,
@@ -287,11 +287,12 @@ S3 = esp_entry(
      ["Radios", "Wi-Fi and Bluetooth Low Energy"], ["RGB LED", "Addressable, on GPIO38"], ["Board", "25.40 x 62.74 mm"]],
     ["The 5V pin is the input from USB, not a logic level. Connect only 3.3 V signals to the GPIO pins.",
      "GPIO19 and GPIO20 are the native USB data lines. Using them as plain GPIO breaks native USB.",
-     "GPIO43 and GPIO44 are the serial console pins (U0TXD and U0RXD) used by the serial bridge.",
-     "This entry follows the v1.1 guide (RGB LED on GPIO38). The guide lists an older v1.0 board too, so check the board's revision label."],
+     "GPIO43 and GPIO44 are the serial pins (U0TXD and U0RXD) for the USB-to-UART bridge. On modules with octal flash or PSRAM (for example the N16R8 boards), GPIO35, GPIO36 and GPIO37 are used by that memory and are not free.",
+     "The RGB LED is on GPIO38 on the v1.1 board. The v1.0 board uses GPIO48 (the guide), and the Arduino core also defines LED_BUILTIN as GPIO48, so the on-board LED is dark on a v1.1 board unless you use GPIO38."],
     "Board outline (25.40 x 62.74 mm), the 22-pin rows and the 2.54 mm pitch are from the v1.1 guide and the board's dimension drawing. The module, pad heights, USB ports and buttons are approximate. The dimension drawing's title block reads ESP32-C3-DevKitC-1, which looks like a template carry-over; the outline and pin rows match the S3 guide, so the S3 guide was followed for pin names.",
     [S("ESP32-S3-DevKitC-1 v1.1 user guide (HTML)", "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html", "pin tables J1/J3 (22 pins per side), RGB LED on GPIO38, serial and USB pins"),
-     S("ESP32-S3-DevKitC-1 v1.1 dimension drawing (PDF)", "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.pdf", "board size 25.40 x 62.74 mm and 2.54 mm pitch")],
+     S("ESP32-S3-DevKitC-1 v1.1 dimension drawing (PDF)", "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.pdf", "board size 25.40 x 62.74 mm and 2.54 mm pitch"),
+     S("Arduino-ESP32 3.2.0 esp32s3 board variant (pins_arduino.h)", "https://raw.githubusercontent.com/espressif/arduino-esp32/3.2.0/variants/esp32s3/pins_arduino.h", "PIN_RGB_LED 48, so LED_BUILTIN and RGB_BUILTIN are GPIO48 in the core")],
     dict(title="Cycle the RGB LED", fqbn="esp32:esp32:esp32s3", libraries=[]),
     "ESP32-S3-DevKitC-1", ["Wi-Fi", "Bluetooth LE", "I2C", "SPI", "UART", "ADC", "PWM", "Touch", "USB"],
 )
@@ -452,7 +453,7 @@ pause()
 '''
 
 pi4_pins = pi_pins()
-pi4 = dict(category="board", logic_v=3.3, max_input_v=3.6, camera=[40, 70, 60],
+pi4 = dict(category="board", logic_v=3.3, max_input_v=3.3, camera=[40, 70, 60],
            name="Raspberry Pi 4 Model B",
            summary="A quad-core 1.5 GHz Arm Linux computer on an 85 x 56 mm board, with two micro-HDMI ports, Gigabit Ethernet and the 40-pin GPIO header.",
            interfaces=["Wi-Fi", "Bluetooth", "Ethernet", "I2C", "SPI", "UART", "PWM", "USB"],
@@ -476,7 +477,7 @@ pi4["code"] = dict(title="Blink an LED with gpiozero", fqbn="python", libraries=
 emit("raspberry-pi-4-model-b", PI_BUILD.format(title="Raspberry Pi 4 Model B", mech="raspberry-pi-4-mechanical-drawing.pdf", chips=PI4_CHIPS).replace("{{n}}", "{n}"), pi4, "blink_gpiozero", PI_CODE_TXT, ext="py")
 
 pi5_pins = pi_pins()
-pi5 = dict(category="board", logic_v=3.3, max_input_v=3.6, camera=[40, 70, 60],
+pi5 = dict(category="board", logic_v=3.3, max_input_v=3.3, camera=[40, 70, 60],
            name="Raspberry Pi 5",
            summary="A quad-core 2.4 GHz Arm Linux computer on the same 85 x 56 mm board, with an RP1 I/O chip, PCIe for fast add-ons, two USB 3 ports, and the 40-pin header.",
            interfaces=["Wi-Fi", "Bluetooth", "Ethernet", "I2C", "SPI", "UART", "PWM", "USB", "PCIe"],
@@ -503,6 +504,7 @@ emit("raspberry-pi-5", PI_BUILD.format(title="Raspberry Pi 5", mech="raspberry-p
 # ------------------------------------------------------------------ Raspberry Pi Pico 2 W (same board as the Pico 2, with the CYW43439 wireless chip)
 pico_head = head_of(src("raspberry-pi-pico"), 'kit.box("rp2040"')
 p2 = base("raspberry-pi-pico-2")
+p2["max_input_v"] = 3.3
 pw2 = dict(p2)
 pw2.pop("id", None)
 pw2_pins = []
@@ -595,6 +597,12 @@ lp["D8"].update(text="Digital pin 8. Also analog input A8.", tags=["A8"], kind="
 lp["D9"].update(text="Digital pin 9, PWM. Also analog input A9.", tags=["PWM", "A9"], kind="gpio")
 lp["D10"].update(text="Digital pin 10, PWM. Also analog input A10.", tags=["PWM", "A10"], kind="gpio")
 lp["D12"].update(text="Digital pin 12. Also analog input A11.", tags=["A11"], kind="gpio")
+lp["A4"].update(text="Analog input: analogRead(A4) gives 0 to 1023 for 0 to 5 V. Works as a normal digital pin too.", tags=["ADC4", "10-bit, 0-5 V"])
+lp["A5"].update(text="Analog input: analogRead(A5) gives 0 to 1023 for 0 to 5 V. Works as a normal digital pin too.", tags=["ADC5", "10-bit, 0-5 V"])
+lp["SDA"].update(text="I2C data. The same signal as D2, brought out next to AREF for R3 shields.", tags=["I2C SDA", "= D2"])
+lp["SCL"].update(text="I2C clock. The same signal as D3, brought out next to AREF for R3 shields.", tags=["I2C SCL", "= D3"])
+lp["D11"].update(tags=["PWM (analogWrite)"])
+lp["D13"].update(tags=["onboard LED"])
 lp["AREF"].update(text="Analog reference input for analogReference().")
 leo_pins = [p for p in ldo_pins]
 for p in leo_pins:
@@ -640,7 +648,7 @@ leo = dict(category="board", logic_v=5.0, max_input_v=5.5, camera=[55, 95, 85], 
                   part("regulator", "5 V regulator", "Makes 5 V from VIN or USB."),
                   part("reset", "Reset button", "Restarts the sketch."),
                   part("leds", "L, TX and RX LEDs", "L follows pin 13. TX and RX blink with serial traffic."),
-                  part("icsp", "ICSP header", "The six-pin SPI programming header.")],
+                  part("icsp", "ICSP header", "The six-pin ICSP header. Its pins are the SPI bus (CIPO, SCK, COPI); D11 and D13 are not SPI on this board.")],
            gotchas=["Serial is the USB port. Use Serial1 (pins D0 and D1) for a real hardware serial line.",
                     "Keyboard and Mouse code controls the computer you plug it into. A bug can make it type or move the mouse, so keep a way to unplug it.",
                     "A6 to A11 are not separate pins. They are digital pins 4, 6, 8, 9, 10 and 12, so one pin can be analog or digital, not both.",
@@ -673,8 +681,8 @@ void loop() {
 r4w_pins = [dict(p) for p in uno["pins"]]
 rw = {p["id"]: p for p in r4w_pins}
 rw["A0"].update(text="Analog input 0 and the 12-bit DAC output (analogWrite after analogWriteResolution(12)). Keep it under 8 mA.", tags=["ADC", "DAC"], kind="analog")
-rw["D0"].update(text="RX of the UART (pins D0 and D1). Connected to the RA4M1 microcontroller.", tags=["UART RX"], kind="uart")
-rw["D1"].update(text="TX of the UART (pins D0 and D1).", tags=["UART TX"], kind="uart")
+rw["D0"].update(text="RX of the UART (pins D0 and D1). Connected to the RA4M1 microcontroller.", tags=["UART RX"], kind="gpio")
+rw["D1"].update(text="TX of the UART (pins D0 and D1).", tags=["UART TX"], kind="gpio")
 rw["VIN"].update(text="Barrel jack and VIN input, 6 to 24 V recommended.", tags=["6-24 V"])
 rw["IOREF"].update(text="Logic reference: 5 V on the UNO R4 WiFi. The ESP32-S3 side runs at 3.3 V.")
 rw["3V3"].update(text="3.3 V output from the board's SGM2205-3.3 regulator. Small loads only. The ESP32-S3 module runs at 3.3 V on its own supply.")
@@ -689,7 +697,7 @@ for pid, name, text in (("ESP_IO42", "ESP_IO42", "GPIO42 of the ESP32-S3 (MTMS d
                         ("ESP_DOWNLOAD", "ESP_DOWNLOAD", "The ESP32-S3's boot pin. Hold it low during reset to enter the download mode. 3.3 V logic only."),
                         ("ESP_RXD0", "ESP_RXD0", "UART receive of the ESP32-S3 (its own console). 3.3 V logic only."),
                         ("ESP_GND", "GND", "Ground for the ESP header.")):
-    kind = "gnd" if pid == "ESP_GND" else ("ctl" if pid == "ESP_DOWNLOAD" else ("uart" if "TXD" in pid or "RXD" in pid else "gpio"))
+    kind = "gnd" if pid == "ESP_GND" else ("ctl" if pid == "ESP_DOWNLOAD" else "gpio")
     r4w_pins.append(pin(pid, name, kind, text, [f"ESP header"]))
 
 R4W_CHIPS = '''

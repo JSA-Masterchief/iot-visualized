@@ -20,7 +20,7 @@ PI_LOGIC = "3.3 V logic and NOT 5 V tolerant. A 5 V signal here can destroy the 
 # J1 (left column, top to bottom) and J3 (right column, top to bottom), copied from the user guide's tables.
 S2_J1 = [
     ("3V3", "3v3", "3.3 V power pin"),
-    ("IO0", "gpio", "RTC_GPIO0, GPIO0"),
+    ("IO0", "strap", "RTC_GPIO0, GPIO0"),
     ("IO1", "gpio", "RTC_GPIO1, GPIO1, TOUCH1, ADC1_CH0"),
     ("IO2", "gpio", "RTC_GPIO2, GPIO2, TOUCH2, ADC1_CH1"),
     ("IO3", "gpio", "RTC_GPIO3, GPIO3, TOUCH3, ADC1_CH2"),
@@ -44,8 +44,8 @@ S2_J1 = [
 S2_J3 = [
     ("GND", "gnd", "Ground"),
     ("RST", "ctl", "CHIP_PU, the reset pin (low resets the chip)"),
-    ("IO46", "gpio", "GPIO46"),
-    ("IO45", "gpio", "GPIO45"),
+    ("IO46", "strap", "GPIO46"),
+    ("IO45", "strap", "GPIO45"),
     ("RX", "uart", "U0RXD, GPIO44, CLK_OUT2 (serial receive)"),
     ("TX", "uart", "U0TXD, GPIO43, CLK_OUT1 (serial transmit)"),
     ("IO42", "gpio", "MTMS, GPIO42"),
@@ -85,6 +85,8 @@ def s2_pins():
                 out.append(pin(pid, name, "ctl", f"{func}. {S2_LOGIC}", tag))
             elif kind == "uart":
                 out.append(pin(pid, name, "uart", f"{func}. {S2_LOGIC}", tag))
+            elif kind == "strap":
+                out.append(pin(pid, name, "strap", f"{func}. Strapping pin: the chip latches its level at power-up or reset (datasheet strapping table), so do not force it with a strong pull. {S2_LOGIC}", tag))
             else:
                 out.append(pin(pid, name, "gpio", f"{func}. {S2_LOGIC}", tag))
     return out
@@ -180,12 +182,12 @@ emit("esp32-s2-devkitm-1", S2_BUILD, s2, "s2_i2c_scan", S2_CODE)
 NANO_TOP = [("D13", "gpio"), ("3V3", "3v3"), ("AREF", "analog"), ("A0", "analog"), ("A1", "analog"), ("A2", "analog"),
             ("A3", "analog"), ("A4", "analog"), ("A5", "analog"), ("A6", "input"), ("A7", "input"), ("5V", "5v"),
             ("REC", "ctl"), ("GND_2", "gnd"), ("VIN", "vin")]
-NANO_BOTTOM = [("D1", "uart"), ("D0", "uart"), ("RESET_1", "ctl"), ("GND_1", "gnd"), ("D2", "gpio"), ("D3", "gpio"), ("D4", "gpio"),
+NANO_BOTTOM = [("D1", "gpio"), ("D0", "gpio"), ("RESET_1", "ctl"), ("GND_1", "gnd"), ("D2", "gpio"), ("D3", "gpio"), ("D4", "gpio"),
                ("D5", "gpio"), ("D6", "gpio"), ("D7", "gpio"), ("D8", "gpio"), ("D9", "gpio"), ("D10", "gpio"), ("D11", "gpio"), ("D12", "gpio")]
 NANO_GPIO = {"D0": "GPIO1", "D1": "GPIO0", "D2": "GPIO25", "D3": "GPIO15", "D4": "GPIO16", "D5": "GPIO17", "D6": "GPIO18",
              "D7": "GPIO19", "D8": "GPIO20", "D9": "GPIO21", "D10": "GPIO5", "D11": "GPIO7", "D12": "GPIO4", "D13": "GPIO6",
              "A0": "GPIO26", "A1": "GPIO27", "A2": "GPIO28", "A3": "GPIO29", "A4": "GPIO12", "A5": "GPIO13"}
-NANO_ALT = {"D11": "COPI (SPI TX)", "D12": "CIPO (SPI RX)", "D13": "SCK (SPI clock)", "A4": "I2C SDA", "A5": "I2C SCL", "D0": "Serial1 RX", "D1": "Serial1 TX"}
+NANO_ALT = {"D11": "COPI (SPI TX)", "D12": "CIPO (SPI RX)", "D13": "SCK (SPI clock); onboard LED", "A4": "I2C SDA", "A5": "I2C SCL", "D0": "Serial1 RX", "D1": "Serial1 TX"}
 NANO_LOGIC = "3.3 V logic: the GPIO are not 5 V tolerant (3.3 V max input, 50 mA total sunk across GPIO and QSPI pins)."
 
 
@@ -220,7 +222,7 @@ def nano_pins():
             out.append(pin(pid, pid, "analog", f"Analog input {pid[1:]}, also digital pin D{14 + int(pid[1:])}, {g} on the RP2040.{extra} {NANO_LOGIC}", tags + ([NANO_ALT[pid]] if pid in NANO_ALT else [])))
         elif pid in ("D0", "D1"):
             tag = NANO_ALT[pid]
-            out.append(pin(pid, pid, "uart", f"{'RX' if pid == 'D0' else 'TX'} of Serial1 on the RP2040 ({NANO_GPIO[pid]}). {NANO_LOGIC}", tags + [tag]))
+            out.append(pin(pid, pid, "gpio", f"{'RX' if pid == 'D0' else 'TX'} of Serial1 on the RP2040 ({NANO_GPIO[pid]}). {NANO_LOGIC}", tags + [tag]))
         else:
             g = NANO_GPIO.get(pid, "")
             tg = [NANO_ALT[pid]] if pid in NANO_ALT else []

@@ -1,0 +1,21 @@
+{
+  "id": "esp32-wifi-led-dimmer",
+  "title": "Wi-Fi LED dimmer",
+  "summary": "A slider on the ESP32's web page sets how bright an LED on GPIO26 glows, using PWM from the ESP32's LED controller.",
+  "level": "beginner",
+  "board": "esp32-devkitc",
+  "parts": [{"ref": "led", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "led:A", "to": "J2_10", "via": "220 Ohm"},
+    {"from": "led:K", "to": "J3_1"}
+  ],
+  "steps": [
+    "Wire the LED: anode to GPIO26 (pin J2_10) through 220 Ohm, cathode to GND (J3_1).",
+    "Set WIFI_SSID and WIFI_PASS in the sketch to your own 2.4 GHz network.",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud, note the address it prints, and open that address on a phone on the same network.",
+    "Drag the slider to the left: the LED dims. Drag it to the right: the LED brightens. The Serial Monitor prints each duty value from 0 to 255.",
+    "Next: change the PWM frequency from 5000 Hz to 500 Hz. At a low frequency you can see the LED flicker; at 5000 Hz it looks steady."
+  ],
+  "code": {"file": "code/esp32_wifi_led_dimmer/esp32_wifi_led_dimmer.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

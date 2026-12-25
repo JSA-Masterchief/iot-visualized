@@ -90,6 +90,27 @@ class UnwiredSupply(unittest.TestCase):
         self.assertTrue(any("level is unknown" in e for e in errs), errs)
 
 
+class PullUps(unittest.TestCase):
+    """A signal may go to a supply rail only through a resistor, and only to a rail the board's inputs can take."""
+    def pin(self, cid, i):
+        return next(p for p in C[cid]["pins"] if p["id"] == i)
+
+    def test_pullup_to_5v_on_uno_is_fine(self):
+        d, u = C["dht22"], C["arduino-uno-r3"]
+        self.assertEqual(check.check_wire(d, self.pin("dht22", "DATA"), u, self.pin("arduino-uno-r3", "5V"), {"via": "10 kOhm"}), [])
+
+    def test_signal_straight_to_5v_is_caught(self):
+        d, u = C["dht22"], C["arduino-uno-r3"]
+        errs = check.check_wire(d, self.pin("dht22", "DATA"), u, self.pin("arduino-uno-r3", "5V"), {})
+        self.assertTrue(any("is a signal but" in e for e in errs), errs)
+
+    def test_pullup_to_5v_on_esp32_is_caught(self):
+        d, e = C["dht22"], C["esp32-devkitc"]
+        five = next(p for p in e["pins"] if p["kind"] == "power" and p.get("volts", 0) >= 5)
+        errs = check.check_wire(d, self.pin("dht22", "DATA"), e, five, {"via": "10 kOhm"})
+        self.assertTrue(any("pull-up" in x for x in errs), errs)
+
+
 class PartToPartLinks(unittest.TestCase):
     """Project wires between two parts (for example a 74HC595 output driving an LED)."""
     def pins(self, cid, *ids):

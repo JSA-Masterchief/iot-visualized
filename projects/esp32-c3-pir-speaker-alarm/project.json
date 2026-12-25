@@ -1,0 +1,27 @@
+{
+  "id": "esp32-c3-pir-speaker-alarm",
+  "title": "PIR alarm with a speaker",
+  "summary": "An HC-SR501 motion sensor on an ESP32-C3 sounds a 2 kHz tone through a 40 mm speaker for as long as it sees movement.",
+  "level": "intermediate",
+  "board": "esp32-c3-devkitm-1",
+  "parts": [
+    {"ref": "pir", "id": "hc-sr501"},
+    {"ref": "spk", "id": "speaker-40mm-8ohm"}
+  ],
+  "wiring": [
+    {"from": "pir:VCC", "to": "J1_13"},
+    {"from": "pir:OUT", "to": "J1_9"},
+    {"from": "pir:GND", "to": "J1_15"},
+    {"from": "spk:T1", "to": "J1_11", "via": "100 Ohm"},
+    {"from": "spk:T2", "to": "J1_12"}
+  ],
+  "steps": [
+    "Wire the HC-SR501: VCC to 5V (J1_13), GND to GND (J1_15), OUT to GPIO0 (J1_9). Its OUT pin swings to 3.3 V, which is safe on the ESP32-C3.",
+    "Wire the speaker: one terminal to GPIO10 (J1_11) through 100 Ohm, the other terminal to GND (J1_12). A bare speaker from a pin is quiet, so expect a soft alarm.",
+    "Select the board ESP32C3 Dev Module (esp32:esp32:esp32c3) and upload the sketch. No library is needed.",
+    "Wait about a minute while the sensor settles. The Serial Monitor prints Armed when it is ready.",
+    "Walk in front of the sensor. The speaker sounds and Motion prints. Keep still and the tone stops when the sensor's output drops.",
+    "Next: change ALARM_HZ to 1000 and compare. The speaker is loudest near its resonance, so a different pitch can sound very different."
+  ],
+  "code": {"file": "code/esp32_c3_pir_speaker_alarm/esp32_c3_pir_speaker_alarm.ino", "fqbn": "esp32:esp32:esp32c3", "libraries": []}
+}

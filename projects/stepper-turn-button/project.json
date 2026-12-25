@@ -1,0 +1,91 @@
+{
+  "id": "stepper-turn-button",
+  "title": "Stepper turns, button reverses",
+  "summary": "A 28BYJ-48 stepper turns slowly, and a push button reverses it through a ULN2003 driver.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "motor",
+      "id": "stepper-28byj48"
+    },
+    {
+      "ref": "drv",
+      "id": "uln2003a"
+    },
+    {
+      "ref": "btn",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "drv:IN1",
+      "to": "D8"
+    },
+    {
+      "from": "drv:IN2",
+      "to": "D9"
+    },
+    {
+      "from": "drv:IN3",
+      "to": "D10"
+    },
+    {
+      "from": "drv:IN4",
+      "to": "D11"
+    },
+    {
+      "from": "drv:E",
+      "to": "GND_1"
+    },
+    {
+      "from": "drv:COM",
+      "to": "5V"
+    },
+    {
+      "from": "motor:RED",
+      "to": "5V"
+    },
+    {
+      "from": "motor:BLUE",
+      "to": "drv:OUT1"
+    },
+    {
+      "from": "motor:PINK",
+      "to": "drv:OUT2"
+    },
+    {
+      "from": "motor:YELLOW",
+      "to": "drv:OUT3"
+    },
+    {
+      "from": "motor:ORANGE",
+      "to": "drv:OUT4"
+    },
+    {
+      "from": "btn:1a",
+      "to": "D2"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the ULN2003 driver: IN1 to D8, IN2 to D9, IN3 to D10, IN4 to D11, E to GND, and COM to 5V. COM feeds the flyback diodes, so do not leave it out.",
+    "Plug the motor's wires into OUT1 to OUT4 in colour order: blue to OUT1, pink to OUT2, yellow to OUT3, orange to OUT4. The red wire is the common supply and goes to 5V.",
+    "Wire the button: leg 1a to D2 and the diagonal leg 2b to GND. Legs in the same pair are always joined, so use the diagonal pair.",
+    "The Stepper library ships with the Arduino IDE, so there is nothing to install. Upload stepper_turn_button.ino.",
+    "The motor turns slowly. Each press of the button reverses it, and the Serial Monitor at 9600 baud prints the direction.",
+    "If it only buzzes without turning, check the four coil wires are on OUT1 to OUT4 in colour order. The sketch's pin order is IN1, IN3, IN2, IN4.",
+    "Try: change setSpeed(10) to 15 RPM, the most this motor manages before it skips steps."
+  ],
+  "code": {
+    "file": "code/stepper_turn_button/stepper_turn_button.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Stepper"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "pico-pot-volt-meter",
+  "title": "Pot volt meter",
+  "summary": "A 10 kOhm pot on the Pico's ADC0 pin (GP26) prints the voltage at its wiper, read with the 12-bit ADC.",
+  "level": "beginner",
+  "board": "raspberry-pi-pico",
+  "parts": [{"ref": "pot", "id": "potentiometer"}],
+  "wiring": [
+    {"from": "pot:CCW", "to": "GND_3"},
+    {"from": "pot:WIPER", "to": "GP26"},
+    {"from": "pot:CW", "to": "3V3"}
+  ],
+  "steps": [
+    "Wire the pot: one end to GND (pin 3), the other end to 3V3 (pin 36), and the middle leg (wiper) to GP26 (pin 31, ADC0).",
+    "The pot's ends sit on the 3.3 V rail, so the wiper can never read above 3.3 V, which is under the Pico's 3.6 V limit on its GPIO pins.",
+    "Select the board Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Turn the knob to one end, then the other. The volts should go from close to 0 V to close to 3.3 V.",
+    "The sketch sets the ADC to 12 bits with analogReadResolution(12). The core's default is 10 bits, so without that call the raw numbers would stop at 1023.",
+    "Next: add a percentage line that prints raw divided by 4095 times 100, and compare it with the volts."
+  ],
+  "code": {"file": "code/pot_volt_meter/pot_volt_meter.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": []}
+}

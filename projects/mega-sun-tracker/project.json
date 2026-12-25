@@ -1,0 +1,74 @@
+{
+  "id": "mega-sun-tracker",
+  "title": "Light-seeking servo",
+  "summary": "Two light sensors on either side of a card: the servo turns toward the brighter side.",
+  "level": "intermediate",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {
+      "ref": "left",
+      "id": "seeed-grove-light-sensor"
+    },
+    {
+      "ref": "right",
+      "id": "seeed-grove-light-sensor"
+    },
+    {
+      "ref": "pan",
+      "id": "servo-sg90"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "left:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "left:GND",
+      "to": "GND_T"
+    },
+    {
+      "from": "left:SIG",
+      "to": "A0"
+    },
+    {
+      "from": "right:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "right:GND",
+      "to": "GND_B1"
+    },
+    {
+      "from": "right:SIG",
+      "to": "A1"
+    },
+    {
+      "from": "pan:SIG",
+      "to": "D9"
+    },
+    {
+      "from": "pan:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pan:GND",
+      "to": "GND_B2"
+    }
+  ],
+  "steps": [
+    "Wire the two light sensors: VCC to 5V, GND to ground, and SIG to A0 (left) and A1 (right). Tape them on either side of a card standing up on the servo.",
+    "Wire the servo: SIG to D9, VCC to 5V, GND to ground. If the Mega resets when the servo moves, give the servo its own 5 V supply with the grounds joined.",
+    "Install 'Servo' from the Library Manager if your IDE does not already have it. Upload mega_sun_tracker.ino and open the Serial Monitor at 9600 baud.",
+    "Cover one sensor with your hand: that side's number should change clearly.",
+    "The sketch assumes a higher number means more light. Shine a torch on one side: if the servo turns away from the light, swap the two move lines in the sketch.",
+    "Try: make DEAD larger so the servo stops shaking when the two sides are nearly equal."
+  ],
+  "code": {
+    "file": "code/mega_sun_tracker/mega_sun_tracker.ino",
+    "fqbn": "arduino:avr:mega",
+    "libraries": [
+      "Servo"
+    ]
+  }
+}

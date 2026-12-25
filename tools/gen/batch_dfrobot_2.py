@@ -318,7 +318,7 @@ IR_BUILD = module_build(
 IR_PINS = [
     P_("VCC", "5V", "power", "Power, 5 V (wiki: brown wire, 5V). The module draws under 100 mA (wiki).", accepts=[5.0, 5.0]),
     P_("GND", "GND", "gnd", "Ground (wiki: blue wire, GND)."),
-    P_("OUT", "Signal", "sig_out", "Digital output (wiki: black wire, Signal). LOW (about 0 V) means something is in front of the sensor; HIGH (about 4 V) means nothing is. The wiki says a pull-up of about 10 k may be needed.", drives_v=4.0),
+    P_("OUT", "Signal", "sig_out", "Digital output (wiki: black wire, Signal). LOW (about 0 V) means something is in front of the sensor; HIGH (about 4 V) means nothing is. The wiki's FAQ gives about 10 kOhm for a pull-up; the example wiring adds one from OUT to 5V.", drives_v=4.0),
 ]
 IR_DATA = dict(
     name="DFRobot Gravity IR obstacle avoidance sensor (SEN0019)", category="sensor",
@@ -336,12 +336,12 @@ IR_DATA = dict(
            part("receiver", "IR receiver", "The infrared receiver that picks up the light reflected back from an obstacle."),
            part("connector", "Three-pin connector", "The three pins (5V, GND, OUT) in the order of the wiki's pinout: brown 5V, blue GND, black Signal.")],
     gotchas=["The output is LOW when something is in front of the sensor. The wiki says LOW is about 0 V and HIGH about 4 V, so a LOW means a barrier, not a HIGH.",
-             "The wiki says a pull-up of about 10 k may be needed on the signal line. Add one if the output floats.",
+             "The wiki's FAQ says a pull-up on the signal line should be about 10 kOhm. The wiki does not say whether this module always needs one, so the example wiring adds 10 kOhm from OUT to 5V.",
              "The distances depend on the surface. A black surface cuts the minimum to 3 cm and a white reflective one raises the maximum to 90 cm (wiki)."],
     model_notes="Board size (45 x 18 mm), supply (5 V), output levels (about 0 V and about 4 V), the distance figures and the pin colours and names are from the wiki. The emitter and receiver lenses are cylinders placed by eye; the wiki gives no drawing with their positions. The header is placed by eye at one end.",
     sources=[S("DFRobot SEN0019 IR obstacle sensor wiki", WIKI + "sen0019/", "specs (5 V, under 100 mA, 3 to 90 cm, 45 x 18 mm), pin colours (brown 5V, blue GND, black Signal), output levels (0 V barrier, 4 V clear), FAQ (about 10 k pull-up)")],
     code=dict(title="Print barrier or clear on D2", fqbn="arduino:avr:uno", libraries=[]),
-    wiring=[U("VCC", "5V"), U("GND", "GND_1"), U("OUT", "D2")],
+    wiring=[U("VCC", "5V"), U("GND", "GND_1"), U("OUT", "D2"), U("OUT", "5V", via="10 kOhm")],
 )
 IR_SKETCH = """
 // Read the IR obstacle sensor on D2. The sensor's output is LOW when something is in front of it.

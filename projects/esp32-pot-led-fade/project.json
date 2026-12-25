@@ -1,0 +1,24 @@
+{
+  "id": "esp32-pot-led-fade",
+  "title": "Pot LED dimmer",
+  "summary": "A potentiometer on ADC1 pin GPIO34 sets how bright an LED on GPIO26 glows, using PWM from the ESP32's LED controller.",
+  "level": "beginner",
+  "board": "esp32-devkitc",
+  "parts": [{"ref": "pot", "id": "potentiometer"}, {"ref": "lamp", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "pot:CCW", "to": "J2_14"},
+    {"from": "pot:WIPER", "to": "J2_5"},
+    {"from": "pot:CW", "to": "J2_1"},
+    {"from": "lamp:A", "to": "J2_10", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J3_1"}
+  ],
+  "steps": [
+    "Wire the potentiometer: one end to GND (J2_14), the other end to 3V3 (J2_1), the middle pin (wiper) to GPIO34 (J2_5). GPIO34 is input only, which is fine for a reading.",
+    "Wire the LED: anode to GPIO26 (J2_10) through 220 Ohm, cathode to GND (J3_1).",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Turn the pot: the LED brightens and dims, and the duty value prints from 0 to 255.",
+    "Turn the pot to each end. The ESP32 ADC does not read exactly 0 and full scale at the ends, so the LED may never go fully dark or fully bright.",
+    "Next: change PWM_HZ from 5000 to 1000 and watch for flicker at low brightness."
+  ],
+  "code": {"file": "code/esp32_pot_led_fade/esp32_pot_led_fade.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

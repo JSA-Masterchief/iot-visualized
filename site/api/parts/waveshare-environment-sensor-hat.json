@@ -1,0 +1,167 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-environment-sensor-hat",
+  "name": "Waveshare Environment Sensor HAT",
+  "category": "module",
+  "summary": "A pHAT-size board with five I2C sensors: ambient light, UV, VOC, a 9-axis motion sensor, and temperature, humidity and pressure.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Form factor",
+    "65 x 30 mm (size drawing)"
+   ],
+   [
+    "Hole spacing",
+    "58 x 23 mm (size drawing)"
+   ],
+   [
+    "Sensors",
+    "TSL25911FN light, LTR-390UV-1 UV, SGP40 VOC, ICM-20948 9-axis, BME280 temperature, humidity and pressure (wiki)"
+   ],
+   [
+    "I2C addresses",
+    "0x29, 0x53, 0x59 (SGP40, size drawing and demo), 0x68, 0x76 (size drawing)"
+   ],
+   [
+    "Power",
+    "5 V input, 3.3 V and 1.8 V regulators (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "5V",
+    "name": "5 V in",
+    "kind": "power",
+    "text": "5 V input to the board's regulator (the wiki's pinout: 5V to 3.3V/1.8V regulator). The size drawing labels pins 2 and 4 as 5V; pin 2 is used here.",
+    "tags": [
+     "pin 2"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND_6",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "GPIO2",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (GPIO2, SDA1) for all five sensors. The size drawing labels pin 3 as SDA.",
+    "tags": [
+     "pin 3",
+     "I2C1 SDA"
+    ]
+   },
+   {
+    "id": "GPIO3",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock (GPIO3, SCL1). The size drawing labels pin 5 as SCL.",
+    "tags": [
+     "pin 5",
+     "I2C1 SCL"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tsl25911",
+    "name": "TSL25911FN light sensor",
+    "text": "Ambient light sensor at I2C address 0x29 (wiki specifications and size drawing)."
+   },
+   {
+    "id": "ltr390",
+    "name": "LTR-390UV-1 UV sensor",
+    "text": "UV sensor at I2C address 0x53 (wiki specifications and size drawing)."
+   },
+   {
+    "id": "sgp40",
+    "name": "SGP40 VOC sensor",
+    "text": "VOC sensor. The size drawing and the wiki demo give address 0x59; the wiki's specification list gives 0x60. Placed by eye."
+   },
+   {
+    "id": "icm20948",
+    "name": "ICM-20948 9-axis sensor",
+    "text": "Accelerometer, gyroscope and magnetometer at I2C address 0x68 (wiki specifications and size drawing)."
+   },
+   {
+    "id": "bme280",
+    "name": "BME280 temperature, humidity and pressure",
+    "text": "Environment sensor at I2C address 0x76 (wiki specifications and size drawing)."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "The SGP40 address is 0x59 on the wiki's size drawing and in its demo, but 0x60 in the specification list. Scan the bus to see which one your board answers on.",
+   "Enable I2C with raspi-config first.",
+   "Only SDA, SCL and 5 V are modelled. The wiki's drawing also labels the SPI pins and other header pins, but the sensors use only I2C."
+  ],
+  "wiring": [
+   {
+    "pin": "5V",
+    "to": "raspberry-pi-4-model-b:P2"
+   },
+   {
+    "pin": "GND_6",
+    "to": "raspberry-pi-4-model-b:P6"
+   },
+   {
+    "pin": "GPIO2",
+    "to": "raspberry-pi-4-model-b:P3"
+   },
+   {
+    "pin": "GPIO3",
+    "to": "raspberry-pi-4-model-b:P5"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: Environment Sensor HAT",
+    "url": "https://www.waveshare.com/wiki/Environment_Sensor_HAT",
+    "used_for": "sensor list, I2C addresses (specification list, demo), 5 V input and regulators"
+   },
+   {
+    "label": "Waveshare Environment Sensor HAT size drawing (image)",
+    "url": "https://www.waveshare.com/w/upload/1/1d/Environment-Sensor-HAT-details-size.jpg",
+    "used_for": "65.00 x 30.00 mm outline, 58.00 x 23.00 mm hole spacing, 3.00 mm edge distance, header pin labels (SDA pin 3, SCL pin 5, 5V pins 2 and 4) and the I2C address table (0x29, 0x53, 0x59, 0x68, 0x76)"
+   },
+   {
+    "label": "Raspberry Pi uHAT mechanical specification (pHAT size)",
+    "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/uhat-board-mechanical.pdf",
+    "used_for": "hole diameter (2.75 mm)"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers of GPIO2 (pin 3), GPIO3 (pin 5) and the 5 V and ground pins"
+   }
+  ],
+  "model_notes": "The outline 65 x 30 mm and the 58 x 23 mm hole spacing come from the wiki's size drawing (exact as drawn). The header pin labels (SDA on pin 3, SCL on pin 5, 5V on pin 2) are read from the same drawing; they match the Pi 4 header. The sensor bodies are placed by eye. The hole diameter is the uHAT value (2.75 mm), assumed for this board. The SGP40 address conflict is flagged in the gotchas.",
+  "code": {
+   "title": "Scan the Environment Sensor HAT sensors",
+   "fqbn": "python",
+   "libraries": [
+    "smbus2"
+   ],
+   "file": "code/i2c_scan/i2c_scan.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-environment-sensor-hat/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-environment-sensor-hat/model.glb"
+ }
+}

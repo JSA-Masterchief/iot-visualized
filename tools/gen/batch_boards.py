@@ -199,7 +199,7 @@ kit.text("NANO ESP32", 1.6, -12.0, 4.6, BT + 0.02, P["silk"])
 kit.export()
 '''
 esp["pins"] = [p for p in esp["pins"]]
-esp.update(name="Arduino Nano ESP32", logic_v=3.3, max_input_v=3.6,
+esp.update(name="Arduino Nano ESP32", logic_v=3.3, max_input_v=3.3,
            summary="The Nano shape with an ESP32-S3 inside: Wi-Fi, Bluetooth LE and 3.3 V logic, programmable from the Arduino IDE or MicroPython.",
            interfaces=["Wi-Fi", "Bluetooth LE", "I2C", "SPI", "UART", "ADC", "PWM"],
            specs=[["Module", "u-blox NORA-W106 (ESP32-S3)"], ["CPU", "dual-core Xtensa LX7, up to 240 MHz"], ["Flash", "16 MB external"], ["Logic level", "3.3 V"],
@@ -239,6 +239,7 @@ void loop() {
 
 # ------------------------------------------------------------------ Pico W and Pico 2
 pico = base("raspberry-pi-pico")
+pico["max_input_v"] = 3.3
 pico_head = head_of(src("raspberry-pi-pico"), 'kit.box("rp2040"')
 pw = copy.deepcopy(pico)
 pw.update(name="Raspberry Pi Pico W",
@@ -348,7 +349,7 @@ for n, nm in HDR.items():
         if g in ALT:
             tags.append(ALT[g])
         zpins.append(pin(pid, nm, "gpio", f"{nm} (BCM numbering): 3.3 V logic and NOT 5 V tolerant. A 5 V signal here can destroy the processor.", tags))
-zero = dict(name="Raspberry Pi Zero 2 W", category="board", logic_v=3.3, max_input_v=3.6,
+zero = dict(name="Raspberry Pi Zero 2 W", category="board", logic_v=3.3, max_input_v=3.3,
             summary="A full Linux computer the size of a stick of gum: a quad-core 1 GHz Arm with 512 MB of RAM, Wi-Fi, Bluetooth and the standard 40-pin GPIO header.",
             interfaces=["Wi-Fi", "Bluetooth", "I2C", "SPI", "UART", "PWM"], camera=[40, 70, 60],
             specs=[["SoC", "RP3A0: Broadcom BCM2710A1, 4 x Cortex-A53 at 1 GHz"], ["RAM", "512 MB LPDDR2"], ["Wireless", "2.4 GHz Wi-Fi, Bluetooth"],

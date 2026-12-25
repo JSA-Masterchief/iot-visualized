@@ -1,0 +1,22 @@
+{
+  "id": "r4-wifi-tmp36",
+  "title": "TMP36 on the R4 WiFi",
+  "summary": "A TMP36 on the UNO R4 WiFi's A0 pin prints the temperature in Celsius and Fahrenheit, read with the 10-bit ADC.",
+  "level": "intermediate",
+  "board": "arduino-uno-r4-wifi",
+  "parts": [{"ref": "temp", "id": "tmp36"}],
+  "wiring": [
+    {"from": "temp:VS", "to": "5V"},
+    {"from": "temp:VOUT", "to": "A0"},
+    {"from": "temp:GND", "to": "GND_1"}
+  ],
+  "steps": [
+    "Check the sensor's flat face before you wire it. Swapping +Vs and GND makes it hot within seconds.",
+    "Wire the TMP36: +Vs to 5V, Vout to A0, GND to GND (GND_1).",
+    "Select the board Arduino UNO R4 WiFi (arduino:renesas_uno:unor4wifi) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. The reading should be close to room temperature. Pinch the sensor and it climbs.",
+    "The sketch sets the ADC to 10 bits and converts with the TMP36 numbers from its data: 750 mV at 25 C, plus 10 mV per degree. It assumes the reference is the 5 V supply; the TMP36 is accurate to about 2 C, so compare with a thermometer before you trust a degree.",
+    "Next: put the sensor in a cup of warm tap water and watch the reading rise, then fall as it cools."
+  ],
+  "code": {"file": "code/r4_wifi_tmp36/r4_wifi_tmp36.ino", "fqbn": "arduino:renesas_uno:unor4wifi", "libraries": []}
+}

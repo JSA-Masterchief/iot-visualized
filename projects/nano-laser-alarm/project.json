@@ -1,0 +1,63 @@
+{
+  "id": "nano-laser-alarm",
+  "title": "Laser distance alarm",
+  "summary": "A VL53L0X laser sensor sounds a Grove buzzer when something comes closer than 30 cm.",
+  "level": "intermediate",
+  "board": "arduino-nano",
+  "parts": [
+    {
+      "ref": "laser",
+      "id": "vl53l0x"
+    },
+    {
+      "ref": "buzzer",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "laser:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "laser:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "laser:SCL",
+      "to": "A5"
+    },
+    {
+      "from": "laser:SDA",
+      "to": "A4"
+    },
+    {
+      "from": "buzzer:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buzzer:SIG",
+      "to": "D6"
+    },
+    {
+      "from": "buzzer:GND",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Peel the protective film off the sensor's windows. The film blocks the laser.",
+    "Wire the sensor: VIN to 5V, GND to GND, SCL to A5 and SDA to A4. On the Nano, A4 and A5 are the I2C pins.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND, SIG to D6.",
+    "Install 'Adafruit_VL53L0X' from the Library Manager and upload nano_laser_alarm.ino.",
+    "Open the Serial Monitor at 9600 baud. Distances print in millimetres. Move a hand in front of the sensor: under 300 mm, the buzzer sounds.",
+    "If the sketch says the sensor is not found, check that SDA is on A4 and SCL on A5, not swapped.",
+    "Try: change ALARM_MM to 1000 mm and see how far away the alarm can reach."
+  ],
+  "code": {
+    "file": "code/nano_laser_alarm/nano_laser_alarm.ino",
+    "fqbn": "arduino:avr:nano",
+    "libraries": [
+      "Adafruit_VL53L0X"
+    ]
+  }
+}

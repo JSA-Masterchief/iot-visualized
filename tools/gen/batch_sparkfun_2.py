@@ -129,7 +129,7 @@ board("sparkfun-mcp4725", 12918, None, "MCP4725_Breakout_v14.brd", "MCP4725 12-b
        "OUT is a real analog voltage, so measure it with a meter or scope, the way the guide does.",
        "On a bus with several MCP4725 boards, disable the pull-ups on all but one (cut the back jumper trace)."],
       [("JP5", ["SCL", "SDA", "VCC", "GND"]), ("JP6", ["GND", "OUT"])], MCP_PINS,
-      src_dir=SRC, eagle_zip="https://cdn.sparkfun.com/assets/0/9/1/2/4/MCP4725_Breakout_v14.zip",
+      extra_sources=[("SparkFun MCP4725 breakout schematic (PDF)", "https://cdn.sparkfun.com/assets/d/c/2/2/f/MCP4725_Breakout_v14-Schematic.pdf", "pull-up resistors R1 and R2 (4.7 kOhm) on SCL and SDA; address jumper (default 0x60 with A0 low)")], src_dir=SRC, eagle_zip="https://cdn.sparkfun.com/assets/0/9/1/2/4/MCP4725_Breakout_v14.zip",
       guide=LEARN + "mcp4725-digital-to-analog-converter-hookup-guide", accepts=(2.7, 5.5), logic_v=5.0, drives=5.0,
       expect="Expect 0x60 (0x61 with A0 pulled high).",
       chip_text="The MCP4725 12-bit I2C DAC, with EEPROM that keeps the output setting across power cycles (product page).")
@@ -269,7 +269,7 @@ board("sparkfun-tb6612fng", 14451, None, "SparkFun_Motor_Driver-TB6612FNG_v11c.b
       [("JP1", ["GND", "B01", "B02", "A02", "A01", "GND", "VCC", "VM"]), ("JP2", ["PWMA", "AI2", "AI1", "ST", "BI1", "BI2", "PWMB", "GND@GND_3"])],
       TB_PINS,
       src_dir=SRC, eagle_zip="https://cdn.sparkfun.com/assets/4/0/c/e/4/SparkFun_Motor_Driver-TB6612FNG_v11c.zip",
-      guide=LEARN + "tb6612fng-hookup-guide", accepts=(2.7, 5.5), logic_v=5.0, drives=5.0, category="output",
+      guide=LEARN + "tb6612fng-hookup-guide", guide_used_for="pinout and what each pin does, jumpers", accepts=(2.7, 5.5), logic_v=5.0, drives=5.0, category="output",
       interfaces=("PWM", "digital direction"), sketch=TB_SKETCH, sketch_name="spin_motor_a", code_title="Spin one motor both ways",
       wiring=[dict(pin="VM", to=f"{UNO}:5V"), dict(pin="VCC", to=f"{UNO}:5V"), dict(pin="GND", to=f"{UNO}:GND_1"),
               dict(pin="AI1", to=f"{UNO}:D7"), dict(pin="AI2", to=f"{UNO}:D8"), dict(pin="PWMA", to=f"{UNO}:D9"),
@@ -309,7 +309,7 @@ BTN_PINS = {
 }
 board("sparkfun-qwiic-button", 15932, None, "Qwiic_Button.brd", "Qwiic button with red LED (SparkFun)", "ATtiny84",
       "A tactile button with a built-in red LED and its own microcontroller, so you read presses over I2C without debouncing.",
-      [["Input", "12 mm tactile button"], ["Light", "built-in red LED"], ["I2C address", "0x6F factory default (guide)"],
+      [["Input", "12 mm tactile button"], ["Light", "built-in red LED"], ["I2C address", "0x6F factory default (register map)"],
        ["Address jumpers", "A0 to A3, solder to change"], ["Board", "25.4 x 25.4 mm"]],
       ["Four address jumpers (A0 to A3) change the I2C address (guide). Two buttons on one bus need different jumper settings.",
        "The switch and LED are handled by the board's own ATtiny84. Your code talks to it over I2C, not to the switch.",
@@ -317,7 +317,8 @@ board("sparkfun-qwiic-button", 15932, None, "Qwiic_Button.brd", "Qwiic button wi
       [("J1", ["SCL", "SDA", "3.3V", "GND"]), ("J5", ["INT"])], BTN_PINS,
       src_dir=SRC, eagle_zip="https://cdn.sparkfun.com/assets/4/b/f/d/d/Hardware.zip",
       guide=LEARN + "sparkfun-qwiic-button-hookup-guide", accepts=(3.0, 3.6), logic_v=3.3, drives=3.3,
-      expect="Expect 0x6F.", chip_text="An ATtiny84 runs the button's firmware. It handles debouncing, clicks and the I2C interface (guide).")
+      expect="Expect 0x6F.", chip_text="An ATtiny84 runs the button's firmware. It handles debouncing, clicks and the I2C interface (guide).",
+      extra_sources=[("SparkFun Qwiic Button I2C register map (PDF)", "https://cdn.sparkfun.com/assets/learn_tutorials/1/1/0/8/Qwiic_Button_I2C_Register_Map.pdf", "I2C address byte: factory default 0x6F; the user-set address can be changed")])
 
 
 # ---------------------------------------------------------------- 9. Qwiic keypad
@@ -386,7 +387,7 @@ board("sparkfun-qwiic-relay", 15093, None, "Qwiic_Single_Relay.brd", "Qwiic sing
 # ---------------------------------------------------------------- 12. ADXL313 accelerometer
 ADX_PINS = {
     "GND": ("gnd", "Ground."),
-    "3.3V": ("power", "Power in, 2.0 to 3.6 V (guide). Not 5 V tolerant.", {"accepts": [2.0, 3.6]}),
+    "3.3V": ("power", "Power in, 2.0 to 3.6 V (datasheet). Not 5 V tolerant.", {"accepts": [2.0, 3.6]}),
     "SDI": ("io", "I2C data (SDA). On SPI, this same pin is data in (SDI)."),
     "SCL": ("sig_in", "I2C clock (SCL)."),
     "CS": ("sig_in", "Chip select, used for SPI. The I2C sketch here does not use it."),
@@ -396,13 +397,13 @@ ADX_PINS = {
 }
 board("sparkfun-adxl313", 12786, None, "SparkFun_Qwiic_ADXL313.brd", "ADXL313 accelerometer (SparkFun Qwiic)", "ADXL313",
       "A low-power 3-axis accelerometer, up to plus or minus 4 g, that measures gravity for tilt sensing and motion over I2C.",
-      [["Range", "up to +-4 g (product page)"], ["Resolution", "up to 13 bits (product page)"], ["Supply", "2.0 to 3.6 V (guide)"],
+      [["Range", "up to +-4 g (product page)"], ["Resolution", "up to 13 bits (product page)"], ["Supply", "2.0 to 3.6 V (datasheet)"],
        ["I2C address", "0x1D default, 0x53 with the ADR jumper (guide)"], ["Board", "25.4 x 25.4 mm"]],
-      ["It is a 3.3 V part, with a supply range of 2.0 to 3.6 V (guide). Do not feed it 5 V.",
+      ["It is a 3.3 V part, with a supply range of 2.0 to 3.6 V (datasheet). Do not feed it 5 V.",
        "The default I2C address is 0x1D. Solder the ADR jumper to change it to 0x53 (guide).",
        "The interrupt pins are optional. The sketch that reads the accelerometer does not need them."],
       [("J5", ["GND", "3.3V", "SDI@SDA", "SCL"]), ("J7", ["CS", "SDO"]), ("J1", ["INT1", "INT2"])], ADX_PINS,
-      src_dir=SRC, eagle_zip="https://cdn.sparkfun.com/assets/2/8/1/3/1/SparkFun_Qwiic_ADXL313.zip",
+      extra_sources=[("ADXL313 datasheet (Analog Devices, copy on SparkFun CDN)", "https://cdn.sparkfun.com/assets/1/d/a/8/8/ADXL313_datasheet.pdf", "supply and I/O voltage range 2.0 to 3.6 V; I2C address 0x1D (ALT ADDRESS high) or 0x53 (ALT ADDRESS grounded)")], src_dir=SRC, eagle_zip="https://cdn.sparkfun.com/assets/2/8/1/3/1/SparkFun_Qwiic_ADXL313.zip",
       guide=LEARN + "sparkfun-qwiic-3-axis-accelerometer-adxl313-hookup-guide", accepts=(2.0, 3.6), logic_v=3.3, drives=3.3,
       expect="Expect 0x1D (0x53 with the ADR jumper closed).", chip_text="The ADXL313 3-axis accelerometer, in an LFCSP package (board parts list).")
 

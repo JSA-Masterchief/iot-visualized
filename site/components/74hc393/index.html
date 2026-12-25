@@ -7,7 +7,7 @@
 
 <section class="intro"><div><p class="lead">Two independent 4-bit ripple counters. Chain them for divide-by-256, or take any output to divide a clock by 2, 4, 8 or 16.</p>
 <div class="tg" style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Logic</span></div></div>
-<dl class="facts"><dt>Supply</dt><dd>2 to 6 V</dd><dt>Counters</dt><dd>2 x 4-bit</dd><dt>Clock</dt><dd>falling edge</dd><dt>Max clock</dt><dd>25 MHz at 4.5 V (SN74HC393, -40 to 85 C)</dd><dt>Output drive</dt><dd>4 mA at 5 V</dd><dt>Package</dt><dd>DIP-14</dd></dl></section>
+<dl class="facts"><dt>Supply</dt><dd>2 to 6 V</dd><dt>Counters</dt><dd>2 x 4-bit</dd><dt>Clock</dt><dd>falling edge</dd><dt>Clock frequency</dt><dd>at least 25 MHz at 4.5 V, guaranteed over -40 to 85 C (SN74HC393 minimum f clock)</dd><dt>Output drive</dt><dd>4 mA at 5 V</dd><dt>Package</dt><dd>DIP-14</dd></dl></section>
 <nav class="downloads" aria-label="Downloads"><span>Download</span><a href="model.glb" download="74hc393.glb">3D model (.glb)</a><a href="../../api/parts/74hc393.json" download="74hc393.json">pin data (.json)</a><a href="card.html">printable pinout card</a><span class="lic">CC BY-SA 4.0: credit IoT Visualized</span></nav>
 
 <section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>It counts on the falling edge, and clear is active HIGH. Both are the opposite of what many people assume.</li><li>It is a ripple counter: the bits change one after another a few nanoseconds apart, so decoding the outputs can glitch briefly.</li><li>There is no preset or enable; to stop counting, stop the clock or hold CLR high.</li></ul></section>
@@ -77,7 +77,7 @@ sec.querySelectorAll('.vtabs button').forEach(b => b.onclick = async () => {
   sec.querySelectorAll('.wview').forEach(v => v.hidden = v.dataset.v !== b.dataset.v);
   if (b.dataset.v === '3d' && !api) api = mountWiring({ el: sec.querySelector('.w3d'), build, base: '../../' });
 });
-if (new URLSearchParams(location.search).get('view') === '3d') sec.querySelector('.vtabs [data-v="3d"]').click();
+if (new URLSearchParams(location.search).get('view') === '3d') { sec.querySelector('.vtabs [data-v="3d"]').click(); sec.scrollIntoView({ block: 'start' }); }
 document.querySelectorAll('[data-wi]').forEach(li => {
   li.onmouseenter = () => { api && api.highlight(+li.dataset.wi); sec.querySelectorAll('.wr')[+li.dataset.wi]?.classList.add('hot'); };
   li.onmouseleave = () => { api && api.highlight(-1); sec.querySelectorAll('.wr.hot').forEach(x => x.classList.remove('hot')); };

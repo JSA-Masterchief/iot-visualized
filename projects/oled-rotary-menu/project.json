@@ -1,0 +1,71 @@
+{
+  "id": "oled-rotary-menu",
+  "title": "Rotary menu on an OLED",
+  "summary": "A rotary encoder scrolls a three-item menu on a small OLED, and pressing the knob picks an item.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "knob",
+      "id": "rotary-encoder"
+    },
+    {
+      "ref": "screen",
+      "id": "adafruit-oled-128x32-i2c"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "knob:A",
+      "to": "D2"
+    },
+    {
+      "from": "knob:B",
+      "to": "D3"
+    },
+    {
+      "from": "knob:C",
+      "to": "GND_1"
+    },
+    {
+      "from": "knob:SW1",
+      "to": "D4"
+    },
+    {
+      "from": "knob:SW2",
+      "to": "GND_2"
+    },
+    {
+      "from": "screen:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "screen:GND",
+      "to": "GND_3"
+    },
+    {
+      "from": "screen:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "screen:SDA",
+      "to": "SDA"
+    }
+  ],
+  "steps": [
+    "Wire the encoder: A to D2, B to D3, C to GND, SW1 to D4, SW2 to GND. The push switch connects SW1 and SW2 when pressed.",
+    "Wire the OLED: VIN to 5V, GND to GND, SCL to the SCL pin and SDA to the SDA pin.",
+    "Install 'Adafruit SSD1306' and 'Adafruit GFX Library' from the Library Manager, then upload oled_rotary_menu.ino.",
+    "Turn the knob: the menu moves between Start, Settings and About. Press the knob to pick the item shown.",
+    "If the menu moves the wrong way, swap the two branches of the direction test in the sketch.",
+    "If one click moves two items, the contacts are bouncing. Raise the 2 ms settle delay in the sketch to 5 ms."
+  ],
+  "code": {
+    "file": "code/oled_rotary_menu/oled_rotary_menu.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit SSD1306",
+      "Adafruit GFX Library"
+    ]
+  }
+}

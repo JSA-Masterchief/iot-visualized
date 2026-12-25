@@ -1,0 +1,130 @@
+{
+  "id": "rtc-alarm-clock",
+  "title": "RTC alarm clock on an LCD",
+  "summary": "A DS3231 keeps the time with a coin cell, a 16x2 LCD shows it, and a buzzer sounds at the alarm time.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "clock",
+      "id": "ds3231"
+    },
+    {
+      "ref": "screen",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "contrast",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "buzzer",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "clock:Vin",
+      "to": "5V"
+    },
+    {
+      "from": "clock:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "clock:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "clock:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "screen:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "screen:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "screen:V0",
+      "to": "contrast:WIPER"
+    },
+    {
+      "from": "screen:RS",
+      "to": "D12"
+    },
+    {
+      "from": "screen:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "screen:E",
+      "to": "D11"
+    },
+    {
+      "from": "screen:D4",
+      "to": "D5"
+    },
+    {
+      "from": "screen:D5",
+      "to": "D4"
+    },
+    {
+      "from": "screen:D6",
+      "to": "D3"
+    },
+    {
+      "from": "screen:D7",
+      "to": "D2"
+    },
+    {
+      "from": "screen:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "screen:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "contrast:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "contrast:CW",
+      "to": "5V"
+    },
+    {
+      "from": "buzzer:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buzzer:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "buzzer:SIG",
+      "to": "D6"
+    }
+  ],
+  "steps": [
+    "Wire the DS3231: Vin to 5V, GND to GND, SCL to SCL and SDA to SDA. Put a CR2032 coin cell in the board, or the time is lost after every power cut.",
+    "Wire the LCD in 4-bit mode: VSS and RW to GND, VDD to 5V, RS to D12, E to D11, D4 to D5, D5 to D4, D6 to D3, D7 to D2. Backlight A through 220 Ohm to 5V, K to GND.",
+    "Wire the contrast pot: its two ends go to GND and 5V, and its middle pin goes to the LCD's V0. The LCD page on this site says to use a 10 kOhm pot here.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND, SIG to D6.",
+    "Install 'RTClib' from the Library Manager (LiquidCrystal ships with the Arduino IDE). Upload rtc_alarm_clock.ino. The first upload sets the clock to the time the sketch was compiled, so upload right after you open the sketch.",
+    "The LCD shows the time. At the alarm time (07:30 in the sketch) the buzzer beeps for one minute.",
+    "Try: change ALARM_HOUR and ALARM_MIN to a time two minutes from now and watch it ring."
+  ],
+  "code": {
+    "file": "code/rtc_alarm_clock/rtc_alarm_clock.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "RTClib",
+      "LiquidCrystal"
+    ]
+  }
+}

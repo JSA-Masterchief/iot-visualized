@@ -1,0 +1,24 @@
+{
+  "id": "r4-minima-pot-dimmer",
+  "title": "Pot dims an LED on the R4 Minima",
+  "summary": "On an UNO R4 Minima, a pot on A0 sets the PWM brightness of an LED on D9. The 470 Ohm resistor keeps the pin under its 8 mA limit.",
+  "level": "beginner",
+  "board": "arduino-uno-r4-minima",
+  "parts": [{"ref": "pot", "id": "potentiometer"}, {"ref": "led", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "pot:CCW", "to": "GND_1"},
+    {"from": "pot:WIPER", "to": "A0"},
+    {"from": "pot:CW", "to": "5V"},
+    {"from": "led:A", "to": "D9", "via": "470 Ohm"},
+    {"from": "led:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the pot: one end to GND (GND_1), the other end to 5V, and the wiper to A0.",
+    "Wire the LED: anode to D9 through a 470 Ohm resistor, cathode to GND (GND_2). The site's resistor part is 220 Ohm, so you need a 470 Ohm resistor for this build. The reason: this board's pins take 8 mA at most, and (5 V minus 1.85 V) divided by 220 Ohm is about 14 mA. (5 V minus 1.85 V) divided by 470 Ohm is about 7 mA.",
+    "Select the board Arduino UNO R4 Minima (arduino:renesas_uno:minima) and upload the sketch. No library is needed.",
+    "Turn the knob. The LED should go from off at one end to full brightness at the other.",
+    "The sketch reads 10 bits (0 to 1023) and writes 8-bit PWM (0 to 255). The two maximums are in the code, so the scaling is visible.",
+    "Next: move the LED to D10 and the resistor with it. D9, D10 and D11 are the PWM pins on this board."
+  ],
+  "code": {"file": "code/r4_minima_pot_dimmer/r4_minima_pot_dimmer.ino", "fqbn": "arduino:renesas_uno:minima", "libraries": []}
+}

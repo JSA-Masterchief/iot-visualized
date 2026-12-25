@@ -1,0 +1,32 @@
+{
+  "id": "esp32-rotary-oled-menu",
+  "title": "Rotary menu on an OLED",
+  "summary": "A rotary encoder scrolls a three-item menu on a 128 x 32 OLED. Pressing the knob ticks or unticks the highlighted item.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "knob", "id": "rotary-encoder"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "knob:A", "to": "J2_7"},
+    {"from": "knob:B", "to": "J2_8"},
+    {"from": "knob:C", "to": "J3_1"},
+    {"from": "knob:SW1", "to": "J2_9"},
+    {"from": "knob:SW2", "to": "J3_7"},
+    {"from": "oled:VIN", "to": "J2_1"},
+    {"from": "oled:GND", "to": "J2_14"},
+    {"from": "oled:SCL", "to": "J3_3"},
+    {"from": "oled:SDA", "to": "J3_6"}
+  ],
+  "steps": [
+    "Wire the encoder: A to GPIO32 (J2_7), B to GPIO33 (J2_8), C (common) to GND (J3_1), SW1 (the press switch) to GPIO25 (J2_9), SW2 to GND (J3_7).",
+    "Wire the OLED: VIN to 3V3 (J2_1), GND to GND (J2_14), SCL to GPIO22 (J3_3), SDA to GPIO21 (J3_6).",
+    "In the Arduino IDE Library Manager, install Adafruit SSD1306 and Adafruit GFX Library.",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. The sketch turns on the ESP32's internal pull-ups, so the encoder needs no extra resistors.",
+    "Turn the knob. The highlight moves one item per click. If the highlight moves two items per click, change CLICK_TRANSITIONS from 4 to 2.",
+    "Press the knob to tick the highlighted item. Ticked items show ON. If turning goes the wrong way, swap the A and B wires.",
+    "Next: add a fourth item and watch how the menu scrolls when the highlight leaves the 3-line window."
+  ],
+  "code": {"file": "code/esp32_rotary_oled_menu/esp32_rotary_oled_menu.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

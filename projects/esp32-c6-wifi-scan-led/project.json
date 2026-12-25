@@ -1,0 +1,21 @@
+{
+  "id": "esp32-c6-wifi-scan-led",
+  "title": "Network-in-range LED",
+  "summary": "An ESP32-C6 scans for Wi-Fi networks every five seconds. Its LED lights while a network with your chosen name is in range.",
+  "level": "beginner",
+  "board": "esp32-c6-devkitc-1",
+  "parts": [{"ref": "lamp", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "lamp:A", "to": "J3_9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J3_15"}
+  ],
+  "steps": [
+    "Wire the LED: anode to GPIO19 (J3_9) through 220 Ohm, cathode to GND (J3_15).",
+    "Set TARGET_SSID in the sketch to the name of a network near you. Scans see networks, so you do not need its password.",
+    "Select the board ESP32C6 Dev Module (esp32:esp32:esp32c6) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Each scan prints how many networks it found and whether your network is among them.",
+    "When your network is in range the LED lights. Move the board away from the router and watch the LED go out.",
+    "Next: print the signal strength of your network with the RSSI value, and count how many scans it takes to find it after a reset."
+  ],
+  "code": {"file": "code/esp32_c6_wifi_scan_led/esp32_c6_wifi_scan_led.ino", "fqbn": "esp32:esp32:esp32c6", "libraries": []}
+}

@@ -84,7 +84,7 @@ sec.querySelectorAll('.vtabs button').forEach(b => b.onclick = async () => {
   sec.querySelectorAll('.wview').forEach(v => v.hidden = v.dataset.v !== b.dataset.v);
   if (b.dataset.v === '3d' && !api) api = mountWiring({ el: sec.querySelector('.w3d'), build, base: '../../' });
 });
-if (new URLSearchParams(location.search).get('view') === '3d') sec.querySelector('.vtabs [data-v="3d"]').click();
+if (new URLSearchParams(location.search).get('view') === '3d') { sec.querySelector('.vtabs [data-v="3d"]').click(); sec.scrollIntoView({ block: 'start' }); }
 document.querySelectorAll('[data-wi]').forEach(li => {
   li.onmouseenter = () => { api && api.highlight(+li.dataset.wi); sec.querySelectorAll('.wr')[+li.dataset.wi]?.classList.add('hot'); };
   li.onmouseleave = () => { api && api.highlight(-1); sec.querySelectorAll('.wr.hot').forEach(x => x.classList.remove('hot')); };

@@ -1,0 +1,179 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pimoroni-inky-phat",
+  "name": "Pimoroni Inky pHAT",
+  "category": "module",
+  "summary": "A pHAT-size e-ink display board on SPI0 with reset, data/command and busy lines. This model follows the SSD1608 driver of the 250 x 122 version.",
+  "interfaces": [
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Overall size",
+    "65 x 30 x 8.5 mm, width x height x depth (Pimoroni product page)"
+   ],
+   [
+    "Display",
+    "2.13 inch e-ink, 250 x 122 pixels on boards shipped from late 2020 (Pimoroni product page)"
+   ],
+   [
+    "Driver",
+    "SSD1608 (library file inky_ssd1608.py)"
+   ],
+   [
+    "Interface",
+    "SPI0 with DC, RESET and BUSY (library file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GPIO27",
+    "name": "RESET",
+    "kind": "sig_in",
+    "text": "Reset for the e-ink driver (GPIO27). The library's comment gives it as PIN13.",
+    "tags": [
+     "pin 13",
+     "reset"
+    ]
+   },
+   {
+    "id": "GPIO17",
+    "name": "BUSY",
+    "kind": "sig_out",
+    "text": "Busy line from the driver to the Pi (GPIO17). The library's comment gives it as PIN11.",
+    "tags": [
+     "pin 11",
+     "busy"
+    ]
+   },
+   {
+    "id": "GPIO22",
+    "name": "DC",
+    "kind": "sig_in",
+    "text": "Data/command select (GPIO22). The library's comment gives it as PIN15.",
+    "tags": [
+     "pin 15",
+     "D/C"
+    ]
+   },
+   {
+    "id": "GPIO8",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select (GPIO8, CE0). The library sets CS0_PIN = 8.",
+    "tags": [
+     "pin 24",
+     "SPI0 CE0"
+    ]
+   },
+   {
+    "id": "GPIO10",
+    "name": "MOSI",
+    "kind": "sig_in",
+    "text": "SPI data from the Pi (GPIO10, MOSI). The library sets MOSI_PIN = 10.",
+    "tags": [
+     "pin 19",
+     "SPI0 MOSI"
+    ]
+   },
+   {
+    "id": "GPIO11",
+    "name": "SCLK",
+    "kind": "sig_in",
+    "text": "SPI clock from the Pi (GPIO11, SCLK). The library sets SCLK_PIN = 11.",
+    "tags": [
+     "pin 23",
+     "SPI0 SCLK"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "panel",
+    "name": "2.13 inch e-ink panel",
+    "text": "The black, white and red e-paper panel. The Pimoroni page gives 250 x 122 pixels for boards shipped from late 2020. Placed by eye."
+   },
+   {
+    "id": "driver_chip",
+    "name": "SSD1608 driver",
+    "text": "The e-paper driver chip. The library file inky_ssd1608.py is for this driver. Placed by eye."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "The Pimoroni page says boards from late 2020 have the 250 x 122 SSD1608 panel. Older boards are 212 x 104 and use a different driver file, which this model does not follow.",
+   "The library's chip select is GPIO8 (CE0). The Inky README says that the kernel can claim it; the README gives the dtoverlay=spi0-0cs line to free it.",
+   "The library's pins are GPIO27 (reset), GPIO17 (busy) and GPIO22 (data/command). Do not share them."
+  ],
+  "wiring": [
+   {
+    "pin": "GPIO27",
+    "to": "raspberry-pi-4-model-b:P13"
+   },
+   {
+    "pin": "GPIO17",
+    "to": "raspberry-pi-4-model-b:P11"
+   },
+   {
+    "pin": "GPIO22",
+    "to": "raspberry-pi-4-model-b:P15"
+   },
+   {
+    "pin": "GPIO8",
+    "to": "raspberry-pi-4-model-b:P24"
+   },
+   {
+    "pin": "GPIO10",
+    "to": "raspberry-pi-4-model-b:P19"
+   },
+   {
+    "pin": "GPIO11",
+    "to": "raspberry-pi-4-model-b:P23"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pimoroni product page: Inky pHAT",
+    "url": "https://shop.pimoroni.com/products/inky-phat",
+    "used_for": "overall size 65 x 30 x 8.5 mm, 250 x 122 SSD1608 panel on boards from late 2020"
+   },
+   {
+    "label": "Pimoroni Inky library: inky_ssd1608.py",
+    "url": "https://raw.githubusercontent.com/pimoroni/inky/master/inky/inky_ssd1608.py",
+    "used_for": "RESET_PIN 27 (PIN13), BUSY_PIN 17 (PIN11), DC_PIN 22 (PIN15), CS0_PIN 8, MOSI 10, SCLK 11"
+   },
+   {
+    "label": "Pimoroni Inky README",
+    "url": "https://raw.githubusercontent.com/pimoroni/inky/master/README.md",
+    "used_for": "chip select on GPIO8 claimed by SPI0 CS0; dtoverlay=spi0-0cs"
+   },
+   {
+    "label": "Raspberry Pi uHAT mechanical specification (pHAT size)",
+    "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/uhat-board-mechanical.pdf",
+    "used_for": "pHAT hole layout"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers of GPIO8, GPIO10, GPIO11, GPIO17, GPIO22, GPIO27"
+   }
+  ],
+  "model_notes": "The overall size 65 x 30 x 8.5 mm is from the Pimoroni product page (exact as stated). The outline is drawn at the pHAT size, with the uHAT hole layout (assumed for this board). The pins come from the library file inky_ssd1608.py; its own comments give the physical pins 13, 11 and 15 for reset, busy and data/command, which match the Pi 4 header. The older 212 x 104 driver was not read, so it is not modelled. The panel and driver bodies are placed by eye.",
+  "code": {
+   "title": "Read the Inky pHAT BUSY line",
+   "fqbn": "python",
+   "libraries": [
+    "gpiozero"
+   ],
+   "file": "code/busy_read/busy_read.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pimoroni-inky-phat/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pimoroni-inky-phat/model.glb"
+ }
+}

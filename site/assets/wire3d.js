@@ -67,18 +67,61 @@ export function mountWiring({ el, build, base }) {
     }
     scene.updateMatrixWorld(true);
 
-    // wires: a cubic arc from anchor to anchor, lifted so it clears the parts in between
+    // Wire ends. A model's P__<pin> anchor is where that pin's LABEL floats (lifted and staggered out so labels
+    // don't overlap), not the metal. The label always sits straight out from its own pin, so the pin is the
+    // nearest pin-shaped mesh: thin in two directions (header pins, socket mouths, leads, chip legs). Silk text,
+    // holes and the board itself are skipped. The wire lands on the point of that mesh nearest the label.
+    const SKIP = /^(silk|hole|label|slot|text)/i;
+    const pinMeshes = new Map();
+    const meshesOf = k => {
+      if (!pinMeshes.has(k)) {
+        const list = [];
+        inst.get(k).traverse(o => {
+          if (!o.isMesh || SKIP.test(o.name) || SKIP.test(o.parent?.name || '')) return;
+          const box = new THREE.Box3().setFromObject(o), s = box.getSize(new THREE.Vector3());
+          const d = [s.x, s.y, s.z].sort((p, q) => p - q);
+          if (d[1] <= 3.2 && d[2] <= 40) list.push(box);
+        });
+        pinMeshes.set(k, list);
+      }
+      return pinMeshes.get(k);
+    };
     const anchor = (k, pin) => {
       const o = inst.get(k)?.getObjectByName('P__' + pin);
-      return o ? o.getWorldPosition(new THREE.Vector3()) : null;
+      if (!o) return null;
+      const lab = o.getWorldPosition(new THREE.Vector3());
+      let best = null, bd = 22;                       // a label is never more than ~20 mm from its pin
+      for (const box of meshesOf(k)) {
+        const p = box.clampPoint(lab, new THREE.Vector3()), d = p.distanceTo(lab);
+        if (d < bd) { bd = d; best = p; }
+      }
+      return best || lab;
     };
+    // Turn any part whose wired pins point away from the board, so its wires come straight back instead of
+    // doubling over the part (an HC-SR04's pins stick out of its far edge otherwise).
+    const boardMid = new THREE.Box3().setFromObject(board).getCenter(new THREE.Vector3());
+    let turned = false;
+    for (const m of build.models) {
+      if (m.key === '@board') continue;
+      const part = inst.get(m.key);
+      const ends = build.wires.flatMap(w => [w.a, w.b]).filter(e => e[0] === m.key).map(e => anchor(...e)).filter(Boolean);
+      if (!ends.length) continue;
+      const pin = ends.reduce((s, p) => s.add(p), new THREE.Vector3()).divideScalar(ends.length);
+      const mid = new THREE.Box3().setFromObject(part).getCenter(new THREE.Vector3());
+      if ((pin.z - mid.z) * (boardMid.z - mid.z) < 0) {   // pins on the side facing away from the board
+        const pivot = new THREE.Group(); pivot.position.copy(mid); scene.add(pivot);
+        pivot.attach(part); pivot.rotation.y = Math.PI; turned = true;
+      }
+    }
+    if (turned) { scene.updateMatrixWorld(true); pinMeshes.clear(); }
+
     const all = new THREE.Box3().setFromObject(scene);
     const span = all.getSize(new THREE.Vector3()).length();
     const rad = Math.max(0.35, span * 0.0032);
     build.wires.forEach((w, i) => {
       const a = anchor(...w.a), b = anchor(...w.b);
       if (!a || !b) { wires.push(null); return; }
-      const lift = 6 + a.distanceTo(b) * 0.35 + (i % 5) * rad * 3;     // stagger so parallel wires don't merge
+      const lift = 5 + a.distanceTo(b) * 0.22 + (i % 5) * rad * 3;     // stagger so parallel wires don't merge
       const up = new THREE.Vector3(0, lift, 0);
       const curve = new THREE.CubicBezierCurve3(a, a.clone().add(up), b.clone().add(up), b);
       const mat = new THREE.MeshStandardMaterial({ color: w.color, roughness: 0.45, metalness: 0.05, emissive: w.color, emissiveIntensity: 0 });

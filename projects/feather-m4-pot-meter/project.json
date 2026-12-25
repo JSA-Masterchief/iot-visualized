@@ -1,0 +1,22 @@
+{
+  "id": "feather-m4-pot-meter",
+  "title": "Pot meter on the Feather M4",
+  "summary": "A 10 kOhm pot on the Feather M4 Express's A0 pin prints its wiper voltage, read with the 12-bit ADC.",
+  "level": "beginner",
+  "board": "adafruit-feather-m4-express",
+  "parts": [{"ref": "pot", "id": "potentiometer"}],
+  "wiring": [
+    {"from": "pot:CCW", "to": "GND"},
+    {"from": "pot:WIPER", "to": "A0"},
+    {"from": "pot:CW", "to": "3V"}
+  ],
+  "steps": [
+    "Wire the pot: one end to GND, the other end to 3V (the 3.3 V output), and the wiper to A0.",
+    "The pot's ends sit on 3.3 V, so the wiper cannot read above 3.3 V. All of the Feather M4's I/O pins are 3.3 V logic, so that is the right range.",
+    "Select the board Adafruit Feather M4 Express (adafruit:samd:adafruit_feather_m4) and upload the sketch. The Adafruit SAMD board package is already installed. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Turn the knob. The volts should go from close to 0 V to close to 3.3 V.",
+    "The sketch sets the ADC to 12 bits with analogReadResolution(12). Without that call the core reads 10 bits, and the raw numbers stop at 1023.",
+    "Next: print the percentage of full scale next to the volts, and compare it with where the knob points."
+  ],
+  "code": {"file": "code/feather_m4_pot_meter/feather_m4_pot_meter.ino", "fqbn": "adafruit:samd:adafruit_feather_m4", "libraries": []}
+}

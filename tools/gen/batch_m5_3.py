@@ -160,7 +160,7 @@ void loop() {
 FINGER = """// @TITLE@
 // Prints every byte the fingerprint unit sends, in hex, from a software serial port.
 // Wiring: the unit's UART_TX (white) -> D2 (the board receives on D2), the unit's UART_RX (yellow) -> D3 (the board
-// sends on D3), plus 5V and GND. The docs give 19200 baud, 8 data bits, 1 stop bit, no parity.
+// sends on D3), plus 5V and GND. The docs do not confirm this direction: if no bytes arrive, swap the yellow and white wires. The docs give 19200 baud, 8 data bits, 1 stop bit, no parity.
 // This sketch only prints what the unit sends. Its command frames are not in the docs text read for this part.
 #include <SoftwareSerial.h>
 SoftwareSerial finger(2, 3);  // RX on D2, TX on D3
@@ -472,7 +472,7 @@ port_unit(cid="m5-finger", name="M5Stack Unit Finger", category="sensor",
                  ("chip", "Processor", "The chip that matches and stores fingerprints.")],
           gotchas=["The docs give 19200 baud as the default, with the UART settings listed above. Change the baud rate only with the unit's own command.",
                    "The docs do not give the logic level of the UART lines. Check it before you connect a 3.3 V board.",
-                   "The white wire is the unit's transmit line: it goes to the board's receive pin. The yellow wire goes to the board's transmit pin."],
+                   "The docs label the yellow wire UART_RX and the white wire UART_TX, but do not confirm which end of the link those labels are on. If no bytes arrive, swap the yellow and white wires."],
           code_title="Print the fingerprint unit's bytes", sketch_name="finger_bytes", template=FINGER,
           wire_text="yellow and white to D2/D3 (swap them if no reply: the direction is not confirmed)", wiring_pairs=[],
           interfaces=("UART",))

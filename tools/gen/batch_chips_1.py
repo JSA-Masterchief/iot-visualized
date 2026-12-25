@@ -434,7 +434,7 @@ chip("74hc393", "74HC393 dual 4-bit binary counter", "Two independent 4-bit ripp
       O("2QD", 8, "Counter 2 bit D."), O("2QC", 9, "Counter 2 bit C."), O("2QB", 10, "Counter 2 bit B."), O("2QA", 11, "Counter 2 bit A."),
       I("2CLR", 12, "Clear of counter 2, active high."), I("2CLK", 13, "Clock of counter 2, falling edge.", "2CLK (falling)"), VCC(14)],
      "74HC393", "Eight toggle flip-flops arranged as two 4-bit ripple counters with clear.",
-     HC_SPECS([["Counters", "2 x 4-bit"], ["Clock", "falling edge"], ["Max clock", "25 MHz at 4.5 V (SN74HC393, -40 to 85 C)"], ["Output drive", "4 mA at 5 V"]], "DIP-14"),
+     HC_SPECS([["Counters", "2 x 4-bit"], ["Clock", "falling edge"], ["Clock frequency", "at least 25 MHz at 4.5 V, guaranteed over -40 to 85 C (SN74HC393 minimum f clock)"], ["Output drive", "4 mA at 5 V"]], "DIP-14"),
      ["It counts on the falling edge, and clear is active HIGH. Both are the opposite of what many people assume.",
       "It is a ripple counter: the bits change one after another a few nanoseconds apart, so decoding the outputs can glitch briefly.",
       "There is no preset or enable; to stop counting, stop the clock or hold CLR high."],

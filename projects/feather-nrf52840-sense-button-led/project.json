@@ -1,0 +1,23 @@
+{
+  "id": "feather-nrf52840-sense-button-led",
+  "title": "Button lights an LED on the nRF52840 Sense",
+  "summary": "On a Feather nRF52840 Sense, a push button on D5 lights an LED on D6 while it is held. D2 is left alone because it is an NFC pin.",
+  "level": "beginner",
+  "board": "adafruit-feather-nrf52840-sense",
+  "parts": [{"ref": "btn", "id": "push-button"}, {"ref": "led", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "btn:1a", "to": "D5"},
+    {"from": "btn:2a", "to": "GND"},
+    {"from": "led:A", "to": "D6", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the button: one leg to D5, the leg diagonally across from it to GND. Use legs from different pairs.",
+    "Wire the LED: anode to D6 through 220 Ohm, cathode to GND. Avoid D2, which the board's pinout says is shared with NFC.",
+    "Select the board Adafruit Feather nRF52840 Sense (adafruit:nrf52:feather52840sense) and upload the sketch. The Adafruit nRF52 core is already installed. No library is needed.",
+    "Press the button. The LED lights while it is held. The pin uses INPUT_PULLUP, so it reads LOW when pressed.",
+    "The contacts bounce for a few milliseconds. The sketch waits DEBOUNCE_MS before it believes a change. It starts at 10 ms; on the bench, raise it if one press flickers the LED.",
+    "Next: add a second digitalWrite so the on-board red LED on D13 follows the button too, then compare it with your own LED."
+  ],
+  "code": {"file": "code/feather_nrf52840_sense_button_led/feather_nrf52840_sense_button_led.ino", "fqbn": "adafruit:nrf52:feather52840sense", "libraries": []}
+}

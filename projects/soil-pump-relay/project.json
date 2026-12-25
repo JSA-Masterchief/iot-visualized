@@ -1,0 +1,56 @@
+{
+  "id": "soil-pump-relay",
+  "title": "Soil moisture switches a relay",
+  "summary": "A soil probe reads how wet the soil is, and when it reads dry, a relay switches a pump on for 5 seconds.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "soil",
+      "id": "sparkfun-soil-moisture"
+    },
+    {
+      "ref": "relay",
+      "id": "dfrobot-gravity-digital-relay"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "soil:SIG",
+      "to": "A0"
+    },
+    {
+      "from": "soil:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "soil:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "relay:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "relay:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "relay:D",
+      "to": "D7"
+    }
+  ],
+  "steps": [
+    "Wire the soil sensor: SIG to A0, VCC to 5V, GND to GND. Push the probes into a pot of soil and keep the rest of the board out of the soil.",
+    "Wire the relay module: VCC to 5V, GND to GND, D to D7.",
+    "Before you connect any pump, upload soil_pump_relay.ino and open the Serial Monitor at 9600 baud. The reading rises as the soil gets wetter, so dry soil gives a low number.",
+    "The site's relay page does not say which signal level switches the relay on. Watch whether it clicks when D7 is HIGH. If it clicks when D7 is LOW, change RELAY_ON in the sketch.",
+    "Set DRY_LEVEL between your dry and wet readings. When the soil reads dry, the relay clicks on for 5 seconds and then off again.",
+    "The pump is not one of the parts on this site. Give it its own supply, and put the relay's COM and NO contacts in the pump's positive wire. Keep the pump's supply separate from the Uno's 5 V."
+  ],
+  "code": {
+    "file": "code/soil_pump_relay/soil_pump_relay.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

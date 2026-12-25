@@ -1,0 +1,23 @@
+{
+  "id": "esp32-wifi-servo-page",
+  "title": "Servo slider page",
+  "summary": "Open the ESP32's web page in a browser and drag a slider to turn an SG90 servo to any angle from 0 to 180 degrees.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [{"ref": "servo", "id": "servo-sg90"}],
+  "wiring": [
+    {"from": "servo:GND", "to": "J3_1"},
+    {"from": "servo:VCC", "to": "J2_19"},
+    {"from": "servo:SIG", "to": "J2_9"}
+  ],
+  "steps": [
+    "Wire the servo: brown to GND (J3_1), red to 5V (J2_19), orange signal to GPIO25 (J2_9). The signal is a 3.3 V pulse, which the SG90 accepts.",
+    "Set WIFI_SSID and WIFI_PASS in the sketch to your own network. The ESP32 joins only 2.4 GHz networks.",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud and note the address it prints. Open that address in a browser on the same network.",
+    "Drag the slider. The arm turns to the matching angle, and the Serial Monitor prints each new angle.",
+    "If the ESP32 resets when the arm moves, the servo is taking too much current from USB. Power the servo from a separate 5 V supply and join its ground to the ESP32 GND.",
+    "Next: change SERVO_MIN_US and SERVO_MAX_US by 20 microseconds at a time until your servo reaches both end stops without buzzing."
+  ],
+  "code": {"file": "code/esp32_wifi_servo_page/esp32_wifi_servo_page.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

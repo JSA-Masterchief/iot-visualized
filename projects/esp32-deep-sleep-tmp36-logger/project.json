@@ -1,0 +1,22 @@
+{
+  "id": "esp32-deep-sleep-tmp36-logger",
+  "title": "Deep-sleep temperature logger",
+  "summary": "A TMP36 is read every ten seconds. Between readings the ESP32 sleeps in deep sleep, and a counter kept in RTC memory counts the wake-ups.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [{"ref": "tmp", "id": "tmp36"}],
+  "wiring": [
+    {"from": "tmp:VS", "to": "J2_1"},
+    {"from": "tmp:GND", "to": "J2_14"},
+    {"from": "tmp:VOUT", "to": "J2_5"}
+  ],
+  "steps": [
+    "Wire the TMP36 by its flat face: VS (left) to 3V3 (J2_1), VOUT (middle) to GPIO34 (J2_5), GND (right) to GND (J2_14). A reversed supply heats the part quickly, so check the pins twice.",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Every ten seconds a line prints with the boot number and the temperature, then the board goes quiet while it sleeps.",
+    "Hold the TMP36 between two fingers for a minute. The reading climbs, and the next wake-up shows it.",
+    "Notice that the boot number goes up by one each time. RTC memory survives deep sleep, but a full reset or a power cut clears it.",
+    "Next: change SLEEP_SECONDS to 60 for one reading a minute. The board uses far less power, but each reading is then a minute apart."
+  ],
+  "code": {"file": "code/esp32_deep_sleep_tmp36_logger/esp32_deep_sleep_tmp36_logger.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

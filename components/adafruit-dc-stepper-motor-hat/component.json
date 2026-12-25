@@ -1,0 +1,161 @@
+{
+ "id": "adafruit-dc-stepper-motor-hat",
+ "name": "Adafruit DC and Stepper Motor HAT",
+ "category": "module",
+ "summary": "A HAT that drives up to four DC motors or two stepper motors, with the PWM driver on I2C so only two Pi pins are used.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "Form factor",
+   "65 x 56 mm with components (Adafruit product page)"
+  ],
+  [
+   "Motor driver",
+   "TB6612, four H-bridges, 1.2 A per bridge (guide)"
+  ],
+  [
+   "Motor supply",
+   "4.5 to 13.5 V (guide)"
+  ],
+  [
+   "External power",
+   "polarity-protected 5 to 12 V terminal (guide)"
+  ],
+  [
+   "Control",
+   "I2C, default address 0x60 (Adafruit Motor HAT library)"
+  ]
+ ],
+ "gotchas": [
+  "Only SDA and SCL are needed for control. If you connect the HAT by jumpers, also connect GND and 3.3 V (guide).",
+  "The motors need their own supply (4.5 to 13.5 V). The Pi cannot drive them alone.",
+  "The guide says the HAT version with the header soldered in cannot be stacked. Use a stacking header if you need more HATs."
+ ],
+ "model_notes": "The outline 65 x 56 mm with components is from the Adafruit product page (the page's stated size, not a board drawing). The hole layout is the HAT specification's, assumed for this board. The I2C pins are the Pi's I2C1 pins (GPIO2 and GPIO3), named by the guide as SDA and SCL. The 3.3 V and GND pins are named by the guide for jumper connections. The default address 0x60 comes from the Adafruit Motor HAT library's constructor. The chips and terminals are placed by eye.",
+ "sources": [
+  {
+   "label": "Adafruit learn guide: DC and Stepper Motor HAT",
+   "url": "https://learn.adafruit.com/adafruit-dc-and-stepper-motor-hat-for-raspberry-pi",
+   "used_for": "SDA and SCL only, GND and 3.3 V for jumper connection, TB6612 with 1.2 A per bridge, 4.5 to 13.5 V motor supply, 5 to 12 V external power, stacking note"
+  },
+  {
+   "label": "Adafruit product page: DC and Stepper Motor HAT (2348)",
+   "url": "https://www.adafruit.com/product/2348",
+   "used_for": "dimensions with components 65 mm x 56 mm x 13 mm"
+  },
+  {
+   "label": "Adafruit Motor HAT library: Adafruit_MotorHAT_Motors.py",
+   "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Motor-HAT-Python-Library/master/Adafruit_MotorHAT/Adafruit_MotorHAT_Motors.py",
+   "used_for": "constructor default addr = 0x60"
+  },
+  {
+   "label": "Raspberry Pi HAT mechanical specification",
+   "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/hat-board-mechanical.pdf",
+   "used_for": "65 x 56.5 mm outline, mounting holes and header position"
+  },
+  {
+   "label": "Raspberry Pi 4 datasheet (40-pin header)",
+   "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+   "used_for": "physical pin numbers of GPIO2 (pin 3), GPIO3 (pin 5), 3.3 V (pin 1) and GND (pin 6)"
+  }
+ ],
+ "code": {
+  "title": "Check the Motor HAT address",
+  "fqbn": "python",
+  "libraries": [
+   "smbus2"
+  ],
+  "file": "code/motor_hat_check/motor_hat_check.py"
+ },
+ "pins": [
+  {
+   "id": "3V3",
+   "name": "3.3 V in",
+   "kind": "power",
+   "text": "3.3 V supply. The Adafruit guide says that when the HAT is connected by jumpers, GND and 3.3 V are needed in addition to SDA and SCL. Pin 1 is one of the header's 3.3 V pins.",
+   "tags": [
+    "pin 1"
+   ],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "GND_6",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "GPIO2",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (GPIO2, SDA1). The guide says only SDA and SCL are required to control the HAT.",
+   "tags": [
+    "pin 3",
+    "I2C1 SDA"
+   ]
+  },
+  {
+   "id": "GPIO3",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (GPIO3, SCL1). The guide says only SDA and SCL are required.",
+   "tags": [
+    "pin 5",
+    "I2C1 SCL"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "pwm_chip",
+   "name": "PWM driver chip",
+   "text": "The guide's dedicated PWM driver chip, controlled over I2C. Placed by eye."
+  },
+  {
+   "id": "tb6612",
+   "name": "TB6612 motor driver",
+   "text": "The TB6612 motor driver: four H-bridges, 1.2 A per bridge (guide)."
+  },
+  {
+   "id": "motor_terminals",
+   "name": "Motor terminal blocks",
+   "text": "The terminal blocks for the DC and stepper motors (guide). Placed by eye."
+  },
+  {
+   "id": "power_terminal",
+   "name": "External power terminal",
+   "text": "The polarity-protected 2-pin terminal for 5 to 12 V external power (guide). Placed by eye."
+  },
+  {
+   "id": "socket",
+   "name": "2 x 20 socket",
+   "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+  }
+ ],
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "raspberry-pi-4-model-b:P1"
+  },
+  {
+   "pin": "GND_6",
+   "to": "raspberry-pi-4-model-b:P6"
+  },
+  {
+   "pin": "GPIO2",
+   "to": "raspberry-pi-4-model-b:P3"
+  },
+  {
+   "pin": "GPIO3",
+   "to": "raspberry-pi-4-model-b:P5"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "esp32-s3-sht31-oled-station",
+  "title": "Climate station on ESP32-S3",
+  "summary": "An SHT31 temperature and humidity sensor and a 128 x 32 OLED share the ESP32-S3's I2C bus. The OLED shows both readings every two seconds.",
+  "level": "intermediate",
+  "board": "esp32-s3-devkitc-1",
+  "parts": [
+    {"ref": "sht", "id": "sht31"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "sht:VIN", "to": "J1_1"},
+    {"from": "sht:GND", "to": "J1_22"},
+    {"from": "sht:SCL", "to": "J1_15"},
+    {"from": "sht:SDA", "to": "J1_12"},
+    {"from": "oled:VIN", "to": "J1_2"},
+    {"from": "oled:GND", "to": "J3_1"},
+    {"from": "oled:SCL", "to": "J1_15"},
+    {"from": "oled:SDA", "to": "J1_12"}
+  ],
+  "steps": [
+    "Wire the SHT31 and the OLED to the same two I2C lines: VIN to 3V3 (J1_1 for the SHT31, J1_2 for the OLED), GND to GND, SCL to GPIO9 (J1_15), SDA to GPIO8 (J1_12).",
+    "In the Arduino IDE Library Manager, install Adafruit SHT31 Library, Adafruit SSD1306 and Adafruit GFX Library.",
+    "Select the board ESP32S3 Dev Module (esp32:esp32:esp32s3) and upload the sketch. The Serial Monitor at 115200 baud prints the same readings.",
+    "The screen shows the temperature in large type and the humidity below it. If the screen stays dark, check that the OLED is at 0x3C and the SHT31 is at 0x44 with a scan.",
+    "Breathe on the SHT31 and watch the humidity climb. Keep the sensor away from the board: the board's own heat warms the reading.",
+    "Next: add a second SHT31 with its ADR pin tied high. It answers at 0x45, so both sensors can share the bus."
+  ],
+  "code": {"file": "code/esp32_s3_sht31_oled_station/esp32_s3_sht31_oled_station.ino", "fqbn": "esp32:esp32:esp32s3", "libraries": ["Adafruit SHT31 Library", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

@@ -1,0 +1,232 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pimoroni-display-hat-mini",
+  "name": "Pimoroni Display HAT Mini",
+  "category": "module",
+  "summary": "A 320 x 240 colour LCD on SPI with four buttons and an RGB LED, on a board a little taller than a pHAT.",
+  "interfaces": [
+   "SPI",
+   "GPIO buttons",
+   "PWM"
+  ],
+  "specs": [
+   [
+    "Board size",
+    "approx. 65.5 x 35 x 9 mm, width x height x depth (Pimoroni product page)"
+   ],
+   [
+    "Display",
+    "320 x 240 IPS LCD on SPI (Pimoroni product page)"
+   ],
+   [
+    "Buttons",
+    "A, B, X and Y on GPIO5, GPIO6, GPIO16 and GPIO24 (library)"
+   ],
+   [
+    "Backlight",
+    "GPIO13, PWM (library)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GPIO5",
+    "name": "BUTTON_A",
+    "kind": "sig_out",
+    "text": "Button A (GPIO5). The library sets a pull-up, so a press reads low.",
+    "tags": [
+     "pin 29",
+     "button A"
+    ]
+   },
+   {
+    "id": "GPIO6",
+    "name": "BUTTON_B",
+    "kind": "sig_out",
+    "text": "Button B (GPIO6). Active low, with a pull-up in the library.",
+    "tags": [
+     "pin 31",
+     "button B"
+    ]
+   },
+   {
+    "id": "GPIO16",
+    "name": "BUTTON_X",
+    "kind": "sig_out",
+    "text": "Button X (GPIO16). Active low, with a pull-up in the library.",
+    "tags": [
+     "pin 36",
+     "button X"
+    ]
+   },
+   {
+    "id": "GPIO24",
+    "name": "BUTTON_Y",
+    "kind": "sig_out",
+    "text": "Button Y (GPIO24). Active low, with a pull-up in the library.",
+    "tags": [
+     "pin 18",
+     "button Y"
+    ]
+   },
+   {
+    "id": "GPIO17",
+    "name": "LED_R",
+    "kind": "sig_in",
+    "text": "Red LED (GPIO17), driven by PWM in the library.",
+    "tags": [
+     "pin 11",
+     "LED red"
+    ]
+   },
+   {
+    "id": "GPIO27",
+    "name": "LED_G",
+    "kind": "sig_in",
+    "text": "Green LED (GPIO27), driven by PWM in the library.",
+    "tags": [
+     "pin 13",
+     "LED green"
+    ]
+   },
+   {
+    "id": "GPIO22",
+    "name": "LED_B",
+    "kind": "sig_in",
+    "text": "Blue LED (GPIO22), driven by PWM in the library.",
+    "tags": [
+     "pin 15",
+     "LED blue"
+    ]
+   },
+   {
+    "id": "GPIO13",
+    "name": "BACKLIGHT",
+    "kind": "sig_in",
+    "text": "Backlight (GPIO13), driven by PWM in the library.",
+    "tags": [
+     "pin 33",
+     "backlight"
+    ]
+   },
+   {
+    "id": "GPIO9",
+    "name": "DC",
+    "kind": "sig_in",
+    "text": "Data/command select for the display (GPIO9). The library sets SPI_DC = 9.",
+    "tags": [
+     "pin 21",
+     "D/C"
+    ]
+   },
+   {
+    "id": "GPIO7",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select for the display: the library uses SPI port 0 with chip select 1, which is CE1 (GPIO7).",
+    "tags": [
+     "pin 26",
+     "SPI0 CE1"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "lcd",
+    "name": "320 x 240 IPS LCD",
+    "text": "A 320 x 240 colour IPS display on SPI (product page). Its size and place on the board are placed by eye."
+   },
+   {
+    "id": "buttons",
+    "name": "Four user buttons",
+    "text": "Buttons A, B, X and Y (library)."
+   },
+   {
+    "id": "rgb_led",
+    "name": "RGB status LED",
+    "text": "An RGB LED driven by three PWM lines (library). Placed by eye."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "The board is 35 mm tall, taller than a standard pHAT (Pimoroni product page). Check that your case fits it.",
+   "The display's DC line is GPIO9, which is also SPI0 MISO on the header. Do not use the MISO line for another part on this board.",
+   "The buttons are active low. The library turns on the pull-ups, so a press reads low."
+  ],
+  "wiring": [
+   {
+    "pin": "GPIO5",
+    "to": "raspberry-pi-4-model-b:P29"
+   },
+   {
+    "pin": "GPIO6",
+    "to": "raspberry-pi-4-model-b:P31"
+   },
+   {
+    "pin": "GPIO16",
+    "to": "raspberry-pi-4-model-b:P36"
+   },
+   {
+    "pin": "GPIO24",
+    "to": "raspberry-pi-4-model-b:P18"
+   },
+   {
+    "pin": "GPIO17",
+    "to": "raspberry-pi-4-model-b:P11"
+   },
+   {
+    "pin": "GPIO27",
+    "to": "raspberry-pi-4-model-b:P13"
+   },
+   {
+    "pin": "GPIO22",
+    "to": "raspberry-pi-4-model-b:P15"
+   },
+   {
+    "pin": "GPIO13",
+    "to": "raspberry-pi-4-model-b:P33"
+   },
+   {
+    "pin": "GPIO9",
+    "to": "raspberry-pi-4-model-b:P21"
+   },
+   {
+    "pin": "GPIO7",
+    "to": "raspberry-pi-4-model-b:P26"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pimoroni product page: Display HAT Mini",
+    "url": "https://shop.pimoroni.com/products/display-hat-mini",
+    "used_for": "approx. 65.5 x 35 x 9 mm, 320 x 240 IPS LCD on SPI"
+   },
+   {
+    "label": "Pimoroni Display HAT Mini library: __init__.py",
+    "url": "https://raw.githubusercontent.com/pimoroni/displayhatmini-python/main/library/displayhatmini/__init__.py",
+    "used_for": "BUTTON_A 5, BUTTON_B 6, BUTTON_X 16, BUTTON_Y 24, LED_R 17, LED_G 27, LED_B 22, BACKLIGHT 13, SPI_DC 9, SPI_CS 1 on SPI port 0"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers of GPIO5, 6, 7, 9, 13, 16, 17, 22, 24 and 27"
+   }
+  ],
+  "model_notes": "The outline 65.5 x 35 mm is the size the Pimoroni product page states (approximate, as the page says); it is not a HAT outline. The page does not give the header position or mounting holes, so the header is placed along the top edge, centred, and no holes are drawn. The pin numbers come from the library file, which uses BCM numbers; their physical pins come from the Pi 4 header. The display, buttons and LED bodies are placed by eye.",
+  "code": {
+   "title": "Print Display HAT Mini button presses",
+   "fqbn": "python",
+   "libraries": [
+    "gpiozero"
+   ],
+   "file": "code/buttons/buttons.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pimoroni-display-hat-mini/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pimoroni-display-hat-mini/model.glb"
+ }
+}

@@ -1,0 +1,162 @@
+{
+  "id": "knight-rider-595",
+  "title": "Knight rider on a shift register",
+  "summary": "A 74HC595 turns three Arduino pins into eight outputs, and a light runs back and forth across eight LEDs.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "sr",
+      "id": "74hc595"
+    },
+    {
+      "ref": "led1",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "led2",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "led3",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "led4",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "led5",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "led6",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "led7",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "led8",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "sr:SER",
+      "to": "D11"
+    },
+    {
+      "from": "sr:SRCLK",
+      "to": "D12"
+    },
+    {
+      "from": "sr:RCLK",
+      "to": "D8"
+    },
+    {
+      "from": "sr:OE",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "sr:SRCLR",
+      "to": "5V",
+      "tie": true
+    },
+    {
+      "from": "sr:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "sr:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "led1:A",
+      "to": "sr:QA",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "led2:A",
+      "to": "sr:QB",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "led3:A",
+      "to": "sr:QC",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "led4:A",
+      "to": "sr:QD",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "led5:A",
+      "to": "sr:QE",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "led6:A",
+      "to": "sr:QF",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "led7:A",
+      "to": "sr:QG",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "led8:A",
+      "to": "sr:QH",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "led1:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "led2:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "led3:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "led4:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "led5:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "led6:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "led7:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "led8:K",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Place the 74HC595 across the middle of the breadboard with its notch up. Pin 16 to 5V and pin 8 to GND.",
+    "Wire the shift register's control pins: SER to D11, SRCLK to D12, RCLK to D8. Tie SRCLR to 5V and OE to GND so the outputs are always enabled.",
+    "Wire the eight LEDs in order: each long leg goes to QA through QH through its own 680 Ohm resistor, and each short leg goes to GND.",
+    "Install nothing extra: shiftOut() is built into the Arduino IDE. Upload knight_rider_595.ino.",
+    "Eight LEDs should light one at a time, sweeping left to right and back. If the sweep is out of order, two LED wires are swapped.",
+    "Try: change the delay from 80 ms to 30 ms for a faster sweep. Only one LED is lit at a time, so each 680 Ohm resistor is enough."
+  ],
+  "code": {
+    "file": "code/knight_rider_595/knight_rider_595.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

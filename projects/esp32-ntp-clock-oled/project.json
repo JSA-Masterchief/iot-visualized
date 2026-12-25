@@ -1,0 +1,24 @@
+{
+  "id": "esp32-ntp-clock-oled",
+  "title": "Internet clock on an OLED",
+  "summary": "The ESP32 joins Wi-Fi, asks an NTP time server for the time, and shows hours, minutes, seconds and the date on a 128 x 32 OLED.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [{"ref": "oled", "id": "adafruit-oled-128x32-i2c"}],
+  "wiring": [
+    {"from": "oled:VIN", "to": "J2_1"},
+    {"from": "oled:GND", "to": "J3_7"},
+    {"from": "oled:SCL", "to": "J3_3"},
+    {"from": "oled:SDA", "to": "J3_6"}
+  ],
+  "steps": [
+    "Wire the OLED: VIN to 3V3 (J2_1), GND to GND (J3_7), SCL to GPIO22 (J3_3), SDA to GPIO21 (J3_6). Leave RST open.",
+    "In the Arduino IDE Library Manager, install Adafruit SSD1306 and Adafruit GFX Library.",
+    "Set WIFI_SSID and WIFI_PASS to your 2.4 GHz network, and set GMT_OFFSET_SEC to your offset from UTC in seconds (0 for UTC).",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch.",
+    "The screen shows Wi-Fi... while it joins, then the time. The first time can take a few seconds while the NTP reply arrives.",
+    "Check the time against a clock you trust. If it is off by whole hours, fix GMT_OFFSET_SEC; if it is off by an hour in summer, set DAYLIGHT_OFFSET_SEC to 3600.",
+    "Next: unplug the USB cable and power the board from a battery pack. The clock keeps time only while the board is powered, so the time is set again after each reset."
+  ],
+  "code": {"file": "code/esp32_ntp_clock_oled/esp32_ntp_clock_oled.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

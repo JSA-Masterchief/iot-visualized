@@ -1,0 +1,60 @@
+{
+  "id": "parking-sensor-buzzer",
+  "title": "Parking sensor with a beeper",
+  "summary": "An HC-SR04 measures the distance to an object, and a buzzer beeps faster as the object gets closer.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "sonar",
+      "id": "hc-sr04"
+    },
+    {
+      "ref": "buzzer",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "sonar:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "sonar:TRIG",
+      "to": "D9"
+    },
+    {
+      "from": "sonar:ECHO",
+      "to": "D10"
+    },
+    {
+      "from": "sonar:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "buzzer:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buzzer:SIG",
+      "to": "D6"
+    },
+    {
+      "from": "buzzer:GND",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the HC-SR04: VCC to 5V, GND to GND, TRIG to D9, ECHO to D10. ECHO gives 5 V, which the Uno reads directly.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND, SIG to D6.",
+    "Upload parking_sensor_buzzer.ino and open the Serial Monitor at 9600 baud. It prints the distance in centimetres.",
+    "Move a box toward the sensor. Beeps speed up as it gets closer, and under 20 cm the buzzer sounds steadily. Past 100 cm it stays silent.",
+    "If the reading is always -1, the echo is not reaching the sensor. Soft, angled or very small objects scatter the sound.",
+    "This is a learning build, not a safety system for cars. Try: change the 20 cm and 100 cm limits to suit your own test setup."
+  ],
+  "code": {
+    "file": "code/parking_sensor_buzzer/parking_sensor_buzzer.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

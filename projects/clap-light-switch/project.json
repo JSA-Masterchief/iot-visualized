@@ -1,0 +1,53 @@
+{
+  "id": "clap-light-switch",
+  "title": "Clap to switch a light",
+  "summary": "A sound sensor watches for a sudden jump in loudness, and each clap toggles an LED.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "mic",
+      "id": "dfrobot-sound-sensor"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "mic:A",
+      "to": "A0"
+    },
+    {
+      "from": "mic:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "mic:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "led:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the sound sensor: A to A0, VCC to 5V, GND to GND. Its output sits between about 0.6 V and 2.6 V.",
+    "Wire the LED: its long leg through a 220 Ohm resistor to D9, and its short leg to GND.",
+    "Upload clap_light_switch.ino and open the Serial Monitor at 9600 baud.",
+    "Clap once close to the sensor. The monitor prints the swing for that clap, and the LED toggles on or off.",
+    "Note the smallest swing a clap gives, then set CLAP_SWING a little below it. A lower number makes the switch more sensitive.",
+    "Try: make the LED change only after two claps in a row."
+  ],
+  "code": {
+    "file": "code/clap_light_switch/clap_light_switch.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

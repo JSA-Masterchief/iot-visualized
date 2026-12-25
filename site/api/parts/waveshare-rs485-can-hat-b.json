@@ -1,0 +1,280 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-rs485-can-hat-b",
+  "name": "Waveshare RS485/CAN HAT (B)",
+  "category": "module",
+  "summary": "A HAT with one CAN channel (MCP2515 on SPI0) and two isolated RS485 channels (SC16IS752 and SP3485 on SPI1).",
+  "interfaces": [
+   "SPI",
+   "CAN",
+   "RS485"
+  ],
+  "specs": [
+   [
+    "Form factor",
+    "65 x 56.5 mm (wiki)"
+   ],
+   [
+    "CAN",
+    "1 channel, MCP2515 controller, SIT65HVD230DR or SN65HVD23D transceiver, up to 1 Mbps (wiki)"
+   ],
+   [
+    "RS485",
+    "2 channels, SC16IS752 and SP3485, 300 to 921600 bps (wiki)"
+   ],
+   [
+    "Power",
+    "8 to 28 V on the screw terminal, or the Raspberry Pi (wiki)"
+   ],
+   [
+    "Isolation",
+    "power and digital isolation (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "5V",
+    "name": "5 V in",
+    "kind": "power",
+    "text": "5 V power input (the wiki's feature list and the RS485/CAN HAT (B) power section). The wiki also takes 8 to 28 V on the screw terminal; this model uses the header's 5 V. Pin 2 is one of the header's 5 V pins; the wiki does not give the pin number.",
+    "tags": [
+     "pin 2"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND_6",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "GPIO11",
+    "name": "SCLK_0",
+    "kind": "sig_in",
+    "text": "SPI0 clock from the Pi to the CAN controller (GPIO11, SCLK).",
+    "tags": [
+     "pin 23",
+     "SPI0 SCLK"
+    ]
+   },
+   {
+    "id": "GPIO10",
+    "name": "MOSI_0",
+    "kind": "sig_in",
+    "text": "SPI0 data from the Pi to the CAN controller (GPIO10, MOSI).",
+    "tags": [
+     "pin 19",
+     "SPI0 MOSI"
+    ]
+   },
+   {
+    "id": "GPIO9",
+    "name": "MISO_0",
+    "kind": "sig_out",
+    "text": "SPI0 data from the CAN controller to the Pi (GPIO9, MISO).",
+    "tags": [
+     "pin 21",
+     "SPI0 MISO"
+    ]
+   },
+   {
+    "id": "GPIO8",
+    "name": "CE_0",
+    "kind": "sig_in",
+    "text": "Chip select for CAN_0 (GPIO8, CE0). The wiki says CE_0 is soldered to CE0 by default.",
+    "tags": [
+     "pin 24",
+     "SPI0 CE0"
+    ]
+   },
+   {
+    "id": "GPIO25",
+    "name": "INT_0",
+    "kind": "sig_out",
+    "text": "Interrupt from CAN_0 (GPIO25). The wiki says INT_0 is soldered to D25 by default; a 0 ohm change on the back moves it to D13.",
+    "tags": [
+     "pin 22",
+     "CAN_0 interrupt"
+    ]
+   },
+   {
+    "id": "GPIO21",
+    "name": "SCLK_1",
+    "kind": "sig_in",
+    "text": "SPI1 clock from the Pi to the RS485 bridge (GPIO21, SPI1 SCLK).",
+    "tags": [
+     "pin 40",
+     "SPI1 SCLK"
+    ]
+   },
+   {
+    "id": "GPIO20",
+    "name": "MOSI_1",
+    "kind": "sig_in",
+    "text": "SPI1 data from the Pi to the RS485 bridge (GPIO20, SPI1 MOSI).",
+    "tags": [
+     "pin 38",
+     "SPI1 MOSI"
+    ]
+   },
+   {
+    "id": "GPIO19",
+    "name": "MISO_1",
+    "kind": "sig_out",
+    "text": "SPI1 data from the RS485 bridge to the Pi (GPIO19, SPI1 MISO).",
+    "tags": [
+     "pin 35",
+     "SPI1 MISO"
+    ]
+   },
+   {
+    "id": "GPIO18",
+    "name": "CE_1",
+    "kind": "sig_in",
+    "text": "Chip select for the RS485 bridge (GPIO18, SPI1 CE0). The wiki's table lists D18 for CE_1 with no alternative.",
+    "tags": [
+     "pin 12",
+     "SPI1 CE0"
+    ]
+   },
+   {
+    "id": "GPIO24",
+    "name": "INT_1",
+    "kind": "sig_out",
+    "text": "Interrupt from the RS485 bridge (GPIO24). The wiki says INT_1 is soldered to D24 by default; the table lists D25, D16 and D12 as alternatives.",
+    "tags": [
+     "pin 18",
+     "RS485 interrupt"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "mcp2515",
+    "name": "MCP2515 CAN controller",
+    "text": "The CAN controller on SPI0 (wiki). Its CE is GPIO8 and its interrupt GPIO25 by default. Placed by eye."
+   },
+   {
+    "id": "can_transceiver",
+    "name": "CAN transceiver",
+    "text": "Turns the controller signal into the CAN pair. The wiki names SIT65HVD230DR or SN65HVD23D."
+   },
+   {
+    "id": "sc16is752",
+    "name": "SC16IS752 dual UART",
+    "text": "The dual UART that turns SPI1 into the two RS485 channels (wiki)."
+   },
+   {
+    "id": "sp3485",
+    "name": "SP3485 RS485 transceiver",
+    "text": "Turns the UART signal into an RS485 pair (wiki)."
+   },
+   {
+    "id": "can_terminal",
+    "name": "CAN terminal",
+    "text": "The CAN screw terminal. Placed by eye."
+   },
+   {
+    "id": "rs485_terminal",
+    "name": "RS485 terminal",
+    "text": "The RS485 screw terminal. Placed by eye."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "The CAN controller and the RS485 bridge use two SPI buses: SPI0 for CAN, SPI1 for RS485. Set up both before you use the board.",
+   "The default solder routes are CE_0 on CE0, INT_0 on D25 and INT_1 on D24. Changing one needs a 0 ohm resistor move on the back (wiki).",
+   "The wiki says the board takes 8 to 28 V and can power the Pi. The model shows only the header's 5 V pin.",
+   "The wiki's table lists the RS485 interrupt and chip select with BCM numbers only; check the bus wiring before you connect a line."
+  ],
+  "wiring": [
+   {
+    "pin": "5V",
+    "to": "raspberry-pi-4-model-b:P2"
+   },
+   {
+    "pin": "GND_6",
+    "to": "raspberry-pi-4-model-b:P6"
+   },
+   {
+    "pin": "GPIO11",
+    "to": "raspberry-pi-4-model-b:P23"
+   },
+   {
+    "pin": "GPIO10",
+    "to": "raspberry-pi-4-model-b:P19"
+   },
+   {
+    "pin": "GPIO9",
+    "to": "raspberry-pi-4-model-b:P21"
+   },
+   {
+    "pin": "GPIO8",
+    "to": "raspberry-pi-4-model-b:P24"
+   },
+   {
+    "pin": "GPIO25",
+    "to": "raspberry-pi-4-model-b:P22"
+   },
+   {
+    "pin": "GPIO21",
+    "to": "raspberry-pi-4-model-b:P40"
+   },
+   {
+    "pin": "GPIO20",
+    "to": "raspberry-pi-4-model-b:P38"
+   },
+   {
+    "pin": "GPIO19",
+    "to": "raspberry-pi-4-model-b:P35"
+   },
+   {
+    "pin": "GPIO18",
+    "to": "raspberry-pi-4-model-b:P12"
+   },
+   {
+    "pin": "GPIO24",
+    "to": "raspberry-pi-4-model-b:P18"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: RS485/CAN HAT (B)",
+    "url": "https://www.waveshare.com/wiki/RS485_CAN_HAT_(B)",
+    "used_for": "65 x 56.5 mm, MCP2515, SIT65HVD230DR or SN65HVD23D, SC16IS752 and SP3485, 8 to 28 V input, pin table (SCLK_0 P11, MOSI_0 P10, MISO_0 P9, CE_0 P8, INT_0 D25, SCLK_1 D21, MOSI_1 D20, MISO_1 D19, CE_1 D18, INT_1 D24) and default solder routes"
+   },
+   {
+    "label": "Raspberry Pi HAT mechanical specification",
+    "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/hat-board-mechanical.pdf",
+    "used_for": "65 x 56.5 mm outline, mounting holes and header position"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers of GPIO8 to GPIO11, GPIO18 to GPIO21, GPIO24 and GPIO25"
+   }
+  ],
+  "model_notes": "The outline 65 x 56.5 mm and the pin table are the wiki's (exact as listed). The default solder routes are the ones the wiki marks as default (CE0, D25, D24). The header positions are the Pi's own (Pi 4 datasheet). The 5 V pin is pin 2; the wiki does not give a pin number. The controller, transceivers and terminals are placeholder boxes placed by eye.",
+  "code": {
+   "title": "Check the CAN and RS485 SPI buses",
+   "fqbn": "python",
+   "libraries": [],
+   "file": "code/spi_buses/spi_buses.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-rs485-can-hat-b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-rs485-can-hat-b/model.glb"
+ }
+}

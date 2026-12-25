@@ -1,0 +1,23 @@
+{
+  "id": "r4-minima-rgb-colour-cycle",
+  "title": "RGB colour cycle",
+  "summary": "A common-cathode RGB LED on three PWM pins of the UNO R4 Minima steps through colours, one channel at a time.",
+  "level": "intermediate",
+  "board": "arduino-uno-r4-minima",
+  "parts": [{"ref": "rgb", "id": "rgb-led"}],
+  "wiring": [
+    {"from": "rgb:R", "to": "D9", "via": "470 Ohm"},
+    {"from": "rgb:G", "to": "D10", "via": "470 Ohm"},
+    {"from": "rgb:B", "to": "D11", "via": "470 Ohm"},
+    {"from": "rgb:K", "to": "GND_1"}
+  ],
+  "steps": [
+    "Check the leads first: the longest lead is the common cathode. Its order on this part is R, cathode, G, B.",
+    "Wire each colour leg through its own 470 Ohm resistor: red to D9, green to D10, blue to D11. The cathode goes to GND_1. Each colour needs its own resistor, because one shared resistor makes the colours change each other's brightness.",
+    "The 470 Ohm resistors are not the site's 220 Ohm part. The reason is the pin limit: this board's pins take 8 mA at most, and 220 Ohm on 5 V would draw about 14 mA through a red LED. Use 470 Ohm.",
+    "Select the board Arduino UNO R4 Minima (arduino:renesas_uno:minima) and upload the sketch. No library is needed.",
+    "Watch the LED step through red, green, blue, yellow, cyan, magenta and white. Red needs less voltage than green and blue, so the white looks pinkish. The RED_SCALE value in the code is a bench setting: lower it until white looks white.",
+    "Next: change the colour table to make a colour you like, and set each colour with the three values from 0 to 255."
+  ],
+  "code": {"file": "code/r4_minima_rgb_colour_cycle/r4_minima_rgb_colour_cycle.ino", "fqbn": "arduino:renesas_uno:minima", "libraries": []}
+}

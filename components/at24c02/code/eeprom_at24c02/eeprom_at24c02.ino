@@ -1,7 +1,7 @@
 // AT24C02: write 0x42 to address 0, wait for the write cycle, then read it back over I2C.
 // The device address is 0x50 (1010 A2 A1 A0 with A2..A0 at GND).
 // Wiring: A0, A1, A2 (1, 2, 3) -> GND, GND (4) -> GND, SDA (5) -> SDA, SCL (6) -> SCL,
-//         WP (7) -> GND (writes allowed), VCC (8) -> 5V. Add 4.7 kOhm pull-ups from SDA and SCL to 5V if needed.
+//         WP (7) -> GND (writes allowed), VCC (8) -> 5V. The example wiring adds 4.7 kOhm pull-ups from SDA and SCL to 5V.
 #include <Wire.h>
 
 const byte EEPROM_ADDR = 0x50;

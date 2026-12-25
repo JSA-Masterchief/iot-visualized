@@ -1,6 +1,6 @@
 // 74LS33 NOR buffer 1, open collector: step through every input combination and print the output.
 // Wiring: inputs on D2, D3, output on D4, VCC -> 5V, GND -> GND.
-// Gate 1: A = pin 2 (D2), B = pin 3 (D3), Y = pin 1 (D4). Uses the internal pull-up (about 35 kOhm). A real design needs 1-10 kOhm to 5 V.
+// Gate 1: A = pin 2 (D2), B = pin 3 (D3), Y = pin 1 (D4). The 10 kOhm pull-up from Y to 5 V is in the wiring; INPUT_PULLUP adds a weak one as well.
 
 const int IN[2] = {2, 3};
 const int OUT = 4;

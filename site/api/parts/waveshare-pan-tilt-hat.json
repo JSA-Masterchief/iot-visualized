@@ -1,0 +1,122 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-pan-tilt-hat",
+  "name": "Waveshare Pan-Tilt HAT",
+  "category": "module",
+  "summary": "A HAT with a PCA9685 PWM driver for a pan and a tilt servo, and an ambient light sensor, all on I2C.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Form factor",
+    "56.6 x 65 mm (wiki product size)"
+   ],
+   [
+    "Driver",
+    "PCA9685, 16 channels, 12-bit (wiki)"
+   ],
+   [
+    "Light sensor",
+    "TSL2581 (wiki)"
+   ],
+   [
+    "I2C address",
+    "PCA9685 0x40 by default (wiki)"
+   ],
+   [
+    "Servos",
+    "pan servo on S1, tilt servo on S0 (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GPIO2",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (GPIO2, SDA1) to the PCA9685 and the light sensor. The wiki names the I2C interface; the Pi's I2C1 pins are the bus.",
+    "tags": [
+     "pin 3",
+     "I2C1 SDA"
+    ]
+   },
+   {
+    "id": "GPIO3",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock (GPIO3, SCL1) to the PCA9685 and the light sensor.",
+    "tags": [
+     "pin 5",
+     "I2C1 SCL"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "pca9685",
+    "name": "PCA9685 PWM driver",
+    "text": "A 16-channel, 12-bit PWM controller on I2C (wiki). Its address is 0x40 by default (wiki). It drives the pan servo on S1 and the tilt servo on S0."
+   },
+   {
+    "id": "tsl2581",
+    "name": "TSL2581 light sensor",
+    "text": "An ambient light sensor on the same I2C bus (wiki). Placed by eye."
+   },
+   {
+    "id": "servo_headers",
+    "name": "Servo headers",
+    "text": "The servo connectors for the pan (S1) and tilt (S0) servos (wiki). Placed by eye."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "Enable I2C with raspi-config first.",
+   "The wiki says not to fit the servos before testing: a servo that starts away from its start position can jam.",
+   "The PCA9685 address pins are all 0 by default, which gives 0x40. Another board on the bus needs a different address."
+  ],
+  "wiring": [
+   {
+    "pin": "GPIO2",
+    "to": "raspberry-pi-4-model-b:P3"
+   },
+   {
+    "pin": "GPIO3",
+    "to": "raspberry-pi-4-model-b:P5"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: Pan-Tilt HAT",
+    "url": "https://www.waveshare.com/wiki/Pan-Tilt_HAT",
+    "used_for": "product size 56.6 x 65 mm, PCA9685 and TSL2581 on I2C, PCA9685 address 0x40 by default, pan servo S1 and tilt servo S0"
+   },
+   {
+    "label": "Raspberry Pi HAT mechanical specification",
+    "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/hat-board-mechanical.pdf",
+    "used_for": "65 mm long outline, mounting holes and header position"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers of GPIO2 (pin 3) and GPIO3 (pin 5)"
+   }
+  ],
+  "model_notes": "The product size 56.6 x 65 mm is the wiki's (drawn as a 65 x 56.6 HAT). The wiki gives no hole layout, so the HAT specification's holes are assumed. The I2C pins are the Pi's I2C1 pins (GPIO2 and GPIO3), because the wiki names the I2C interface. The chips and servo headers are placed by eye.",
+  "code": {
+   "title": "Check the Pan-Tilt HAT PCA9685 address",
+   "fqbn": "python",
+   "libraries": [
+    "smbus2"
+   ],
+   "file": "code/pca9685_check/pca9685_check.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-pan-tilt-hat/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-pan-tilt-hat/model.glb"
+ }
+}

@@ -582,6 +582,8 @@ S3_PADS = [dict(p, text=p["text"] + (" The docs' picture labels it I2C SDA (defa
                                      " Also the board's button (BTN) and boot pin: press it at reset to enter download mode." if p["id"] == "G0" else
                                      "")) for p in S3_PADS]
 
+S3_PADS = [dict(p, kind="strap", text=p["text"] + " Strapping pin (ESP32-S3 datasheet): keep external loads off it during power-up.") if p["id"] in ("G0", "G3", "G46") else p for p in S3_PADS]
+
 S3_STAMP_SCAN = """// Reads the button on G0 and prints the level.
 // Board: M5Stamp S3 (esp32:esp32:m5stack_stamp_s3). G0 is the programmable button and boot pin (docs).
 const int BUTTON = 0;
@@ -623,6 +625,7 @@ controller(
 C3_LEFT_NAMES = ["GND_L", "G4", "G5", "G6", "G7", "G8", "G10", "5V_L", "GND_L2", "5V_L2", "G1", "G0"]
 C3_RIGHT_NAMES = ["3V3", "G21", "G20", "EN", "G9", "GND_R", "G18", "G19", "5V_R", "GND_R2"]
 C3_PADS = edge_pads(C3_LEFT_NAMES, -9.0, 14.0, 2.54, "left") + edge_pads(C3_RIGHT_NAMES, 9.0, 8.9, 2.54, "right")
+C3_PADS = [dict(p, kind="strap", text=p["text"] + " Strapping pin (ESP32-C3 datasheet): keep external loads off it during power-up.") if p["id"] in ("G2", "G8", "G9") else p for p in C3_PADS]
 C3_PADS = [dict(p, text=p["text"] + (" Labelled UART Tx0 in the docs picture." if p["id"] == "G21" else
                                      " Labelled UART Rx0 in the docs picture." if p["id"] == "G20" else
                                      " Labelled USB D- in the docs picture." if p["id"] == "G18" else
@@ -762,7 +765,7 @@ i2c_unit(cid="m5-weight-i2c", name="M5Stack Unit Weight-I2C", category="sensor",
          tops=[("board", 26, 18, 1.6, 0, 0, "pcb"), ("chip", 6, 6, 1.4, -4, 0, "ic")],
          parts=[("board", "Weight board", "The board with the STM32 and the HX711 converter."),
                 ("chip", "STM32 microcontroller", "The chip that runs the HX711 and talks I2C.")],
-         gotchas=["The docs list this unit at 0x26, the same address as Unit 4Relay. Keep them on separate buses.",
+         gotchas=["The docs list this unit at 0x26. A bus scan should list it.",
                   "The load range depends on the load cell you attach. The unit itself has no fixed range.",
                   "The firmware is on the STM32. The docs describe a DAPLink procedure for updating it."],
          code_title="Unit Weight-I2C: I2C address check", sketch_name="weight_i2c_scan")
@@ -851,7 +854,7 @@ i2c_unit(cid="m5-ameter", name="M5Stack Unit AMeter", category="sensor",
          tops=[("chip", 10, 10, 1.6, -12, 0, "ic"), ("isolator", 6, 6, 1.6, 6, 0, "ic")],
          parts=[("chip", "ADS1115 ADC", "A 16-bit ADC that reads the shunt voltage."),
                 ("isolator", "CA-IS3020S isolator", "Keeps the measured side electrically separate from the Grove side.")],
-         gotchas=["Address 0x48 is the same as Unit Step16's default. Change one before you put both on one bus.",
+         gotchas=["The docs give the I2C address as 0x48. A bus scan should list it.",
                   "Do not write to the EEPROM at 0x51. It holds the factory calibration.",
                   "The range is +-4 A. Larger currents will not be measured correctly."],
          code_title="Unit AMeter: I2C address check", sketch_name="ameter_scan")

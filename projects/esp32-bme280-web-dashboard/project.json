@@ -1,0 +1,23 @@
+{
+  "id": "esp32-bme280-web-dashboard",
+  "title": "Weather web dashboard",
+  "summary": "The ESP32 serves a web page with the temperature, humidity and pressure from a BME280. The page reloads itself every five seconds.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [{"ref": "bme", "id": "bme280"}],
+  "wiring": [
+    {"from": "bme:VIN", "to": "J2_1"},
+    {"from": "bme:GND", "to": "J2_14"},
+    {"from": "bme:SCK", "to": "J3_3"},
+    {"from": "bme:SDI", "to": "J3_6"}
+  ],
+  "steps": [
+    "Wire the BME280 in I2C mode: VIN to 3V3 (J2_1), GND to GND (J2_14), SCK to GPIO22 (J3_3), SDI to GPIO21 (J3_6). Leave SDO and CS open, which sets address 0x77.",
+    "In the Arduino IDE Library Manager, install Adafruit BME280 Library and Adafruit Unified Sensor.",
+    "Set WIFI_SSID and WIFI_PASS to your 2.4 GHz network, and set SEA_LEVEL_HPA to today's sea-level pressure for your town if you want altitude later.",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. Open the Serial Monitor at 115200 baud to read the address.",
+    "Open that address on a phone on the same network. The page shows three readings and updates every five seconds.",
+    "Breathe on the sensor. The humidity climbs within a few seconds. The temperature moves less, because the sensor warms itself slightly when read quickly."
+  ],
+  "code": {"file": "code/esp32_bme280_web_dashboard/esp32_bme280_web_dashboard.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit BME280 Library", "Adafruit Unified Sensor"]}
+}

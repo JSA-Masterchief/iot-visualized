@@ -1,0 +1,22 @@
+{
+  "id": "feather-nrf52840-sense-pot-meter",
+  "title": "Pot meter on the nRF52840 Sense",
+  "summary": "A 10 kOhm pot on the Feather nRF52840 Sense's A0 pin prints its wiper voltage, read with the ADC set to 10 bits.",
+  "level": "beginner",
+  "board": "adafruit-feather-nrf52840-sense",
+  "parts": [{"ref": "pot", "id": "potentiometer"}],
+  "wiring": [
+    {"from": "pot:CCW", "to": "GND"},
+    {"from": "pot:WIPER", "to": "A0"},
+    {"from": "pot:CW", "to": "3V"}
+  ],
+  "steps": [
+    "Wire the pot: one end to GND, the other end to 3V (the 3.3 V output), and the wiper to A0.",
+    "The pot's ends sit on 3.3 V, the level every GPIO on this board uses, so the wiper stays in range.",
+    "Select the board Adafruit Feather nRF52840 Sense (adafruit:nrf52:feather52840sense) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Turn the knob. The volts should go from close to 0 V to close to 3.3 V.",
+    "The sketch sets analogReadResolution(10), so the count runs from 0 to 1023. The reference is the 3.3 V supply.",
+    "Next: change the sketch to set analogReadResolution(12) and watch the count go up to 4095; then update ADC_MAX to match."
+  ],
+  "code": {"file": "code/feather_nrf52840_sense_pot_meter/feather_nrf52840_sense_pot_meter.ino", "fqbn": "adafruit:nrf52:feather52840sense", "libraries": []}
+}

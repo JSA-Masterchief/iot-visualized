@@ -175,10 +175,10 @@ OUT = lambda k, n: pin(f"OUT{k}", f"{k}OUT", "sig_out", f"Output of amplifier {k
 INM = lambda k, n: pin(f"IN{k}M", f"{k}IN-", "lead", f"Inverting input of amplifier {k}.", [f"pin {n}"])
 INP = lambda k, n: pin(f"IN{k}P", f"{k}IN+", "lead", f"Non-inverting input of amplifier {k}.", [f"pin {n}"])
 dipchip("lm324", "LM324 quad op-amp", "Four LM358-style amplifiers in one chip, running from a single supply: for sensor conditioning, filters and comparators on a budget.",
-        [OUT(1, 1), INM(1, 2), INP(1, 3), pin("VCC", "VCC", "power", "Supply, up to 32 V.", ["pin 4"], accepts=[3.0, 32.0]), INP(2, 5), INM(2, 6), OUT(2, 7),
+        [OUT(1, 1), INM(1, 2), INP(1, 3), pin("VCC", "VCC", "power", "Supply, 3 to 30 V recommended (absolute maximum 32 V).", ["pin 4"], accepts=[3.0, 30.0]), INP(2, 5), INM(2, 6), OUT(2, 7),
          OUT(3, 8), INM(3, 9), INP(3, 10), G("GND", "GND", ["pin 11"]), INP(4, 12), INM(4, 13), OUT(4, 14)],
         "LM324N", "Four op-amps sharing one supply, with inputs that work down to ground.",
-        [["Supply", "up to 32 V"], ["Amplifiers", "4"], ["Package", "DIP-14"]],
+        [["Supply", "3 to 30 V recommended; absolute maximum 32 V (datasheet)"], ["Amplifiers", "4"], ["Package", "DIP-14"]],
         ["Supply is pin 4 and ground pin 11, unlike most 14-pin chips.", "Outputs cannot reach the positive rail (about 1.5 V short).", "Tie off unused amplifiers."],
         S("TI LM324 datasheet (PDF)", TI + "lm324.pdf", "pinout (N package), supply limit"),
         "Read four amplified channels", "quad_amp", """
@@ -257,7 +257,7 @@ dipchip("lm311", "LM311 comparator", "A fast comparator whose output transistor 
          pin("VCCM", "VCC-", "gnd", "Negative supply (ground in single-supply use).", ["pin 4"]),
          pin("BAL", "BALANCE", "lead", "Offset balance; usually unconnected.", ["pin 5"]),
          pin("STRB", "BAL/STRB", "lead", "Balance / strobe: pulling it low turns the output off.", ["pin 6"]),
-         pin("COL", "COL OUT", "sig_out", "Output collector: needs a pull-up, which sets the output voltage.", ["pin 7"], drives_v=0),
+         pin("COL", "COL OUT", "sig_out", "Output collector: needs a pull-up to VCC+, which sets the output high level. The sketch turns on the board's internal pull-up (INPUT_PULLUP); an external resistor is only needed for long wires. The datasheet's output leakage is at most 0.5 uA over the full temperature range (at 35 V), so the internal pull-up holds the high level.", ["pin 7"], drives_v=0),
          pin("VCCP", "VCC+", "power", "Positive supply (5 V up to +-15 V).", ["pin 8"], accepts=[3.5, 36.0])],
         "LM311P", "A comparator with an output transistor whose collector and emitter are both brought out.",
         [["Output", "switches up to 50 V at 50 mA"], ["Supply", "5 V to +-15 V"], ["Package", "DIP-8"]],

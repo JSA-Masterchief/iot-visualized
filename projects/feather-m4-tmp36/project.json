@@ -1,0 +1,23 @@
+{
+  "id": "feather-m4-tmp36",
+  "title": "TMP36 on the Feather M4",
+  "summary": "A TMP36 on the Feather M4 Express's A1 pin prints the temperature in Celsius and Fahrenheit, averaged over 16 reads.",
+  "level": "intermediate",
+  "board": "adafruit-feather-m4-express",
+  "parts": [{"ref": "temp", "id": "tmp36"}],
+  "wiring": [
+    {"from": "temp:VS", "to": "3V"},
+    {"from": "temp:VOUT", "to": "A1"},
+    {"from": "temp:GND", "to": "GND"}
+  ],
+  "steps": [
+    "Check the sensor's flat face before you wire it. Swapping +Vs and GND makes it hot within seconds. It looks like a transistor, so read the label.",
+    "Wire the TMP36: +Vs to 3V, Vout to A1, GND to GND.",
+    "Select the board Adafruit Feather M4 Express (adafruit:samd:adafruit_feather_m4) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. The reading should be close to room temperature. Pinch the sensor between two fingers and it climbs.",
+    "The sketch sets the ADC to 12 bits and converts with the TMP36's numbers: 750 mV at 25 C, plus 10 mV per degree. The reference is the 3.3 V supply.",
+    "The TMP36 is accurate to about 2 C, so compare it with a second thermometer before you judge a degree.",
+    "Next: move the Vout wire to A0 and change TMP_PIN in the sketch to match. The same sketch works on either analog pin."
+  ],
+  "code": {"file": "code/feather_m4_tmp36/feather_m4_tmp36.ino", "fqbn": "adafruit:samd:adafruit_feather_m4", "libraries": []}
+}

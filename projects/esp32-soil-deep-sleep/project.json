@@ -1,0 +1,22 @@
+{
+  "id": "esp32-soil-deep-sleep",
+  "title": "Soil check with deep sleep",
+  "summary": "A capacitive soil sensor on GPIO32 is read once a minute. The ESP32 sleeps between readings, so the board spends most of its time asleep.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [{"ref": "soil", "id": "dfrobot-capacitive-soil-sen0193"}],
+  "wiring": [
+    {"from": "soil:GND_1", "to": "J3_1"},
+    {"from": "soil:VCC", "to": "J2_1"},
+    {"from": "soil:SIG", "to": "J2_7"}
+  ],
+  "steps": [
+    "Check the connector first: it is a PH2.0 three-pin plug, pin 1 GND, pin 2 VCC, pin 3 signal. Wire GND to GND (J3_1), VCC to 3V3 (J2_1), signal to GPIO32 (J2_7).",
+    "Keep only the probe end in the soil. The electronics end must stay dry.",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Each minute a line prints the millivolts on the signal pin, then the board sleeps.",
+    "Write down the reading in dry air and the reading with the probe in a glass of water. The wiki gives no calibration numbers, so these two readings are your scale.",
+    "Next: turn the two readings into a 0 to 100 percent scale in the code. Note that the sensor stays powered from 3V3 during sleep, so the battery drain is higher than the ESP32 alone."
+  ],
+  "code": {"file": "code/esp32_soil_deep_sleep/esp32_soil_deep_sleep.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

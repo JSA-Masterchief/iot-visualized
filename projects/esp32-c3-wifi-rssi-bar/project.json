@@ -1,0 +1,29 @@
+{
+  "id": "esp32-c3-wifi-rssi-bar",
+  "title": "Wi-Fi signal bar",
+  "summary": "An ESP32-C3 reads its Wi-Fi signal strength once a second and lights one, two or three LEDs as the signal gets stronger.",
+  "level": "beginner",
+  "board": "esp32-c3-devkitm-1",
+  "parts": [
+    {"ref": "bar1", "id": "led-5mm"},
+    {"ref": "bar2", "id": "led-5mm"},
+    {"ref": "bar3", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "bar1:A", "to": "J3_11", "via": "220 Ohm"},
+    {"from": "bar1:K", "to": "J3_12"},
+    {"from": "bar2:A", "to": "J3_10", "via": "220 Ohm"},
+    {"from": "bar2:K", "to": "J3_15"},
+    {"from": "bar3:A", "to": "J3_8", "via": "220 Ohm"},
+    {"from": "bar3:K", "to": "J1_6"}
+  ],
+  "steps": [
+    "Wire three LEDs as a bar. Each anode goes to its pin through 220 Ohm: first LED to GPIO4 (J3_11), second to GPIO5 (J3_10), third to GPIO7 (J3_8). Each cathode goes to a GND pin.",
+    "Set WIFI_SSID and WIFI_PASS to the network you want to measure, on 2.4 GHz.",
+    "Select the board ESP32C3 Dev Module (esp32:esp32:esp32c3) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Each line shows the RSSI in dBm and how many bars are lit.",
+    "Walk away from the router. The reading falls, and the bars go out one at a time.",
+    "Next: move the thresholds in the code. The cut-offs are a choice, not a standard, so set them to suit where you use the board."
+  ],
+  "code": {"file": "code/esp32_c3_wifi_rssi_bar/esp32_c3_wifi_rssi_bar.ino", "fqbn": "esp32:esp32:esp32c3", "libraries": []}
+}

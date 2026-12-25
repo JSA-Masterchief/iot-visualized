@@ -1,0 +1,23 @@
+{
+  "id": "itsybitsy-m4-tmp36",
+  "title": "TMP36 on the ItsyBitsy M4",
+  "summary": "A TMP36 on the ItsyBitsy M4 Express's A2 pin prints the temperature in Celsius and Fahrenheit, averaged over 16 reads.",
+  "level": "intermediate",
+  "board": "adafruit-itsybitsy-m4",
+  "parts": [{"ref": "temp", "id": "tmp36"}],
+  "wiring": [
+    {"from": "temp:VS", "to": "3V"},
+    {"from": "temp:VOUT", "to": "A2"},
+    {"from": "temp:GND", "to": "GND"}
+  ],
+  "steps": [
+    "Check the sensor's flat face before you wire it. Swapping +Vs and GND makes it hot within seconds.",
+    "Wire the TMP36: +Vs to 3V (the regulated 3.3 V output), Vout to A2, GND to GND. Keep the sensor off the VHI and USB pins, which carry about 5 V, so the 3.3 V reference in the sketch matches the supply.",
+    "Select the board Adafruit ItsyBitsy M4 (adafruit:samd:adafruit_itsybitsy_m4) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. The reading should be close to room temperature. Pinch the sensor and it climbs.",
+    "The sketch sets the ADC to 12 bits and converts with the TMP36's numbers: 750 mV at 25 C, plus 10 mV per degree. The reference is the 3.3 V supply.",
+    "The TMP36 is accurate to about 2 C, so compare it with a second thermometer before you judge a degree.",
+    "Next: move the sensor to a different analog pin and change TMP_PIN to match."
+  ],
+  "code": {"file": "code/itsybitsy_m4_tmp36/itsybitsy_m4_tmp36.ino", "fqbn": "adafruit:samd:adafruit_itsybitsy_m4", "libraries": []}
+}

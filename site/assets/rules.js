@@ -43,6 +43,12 @@ export function checkWire(src, spin, board, bpin, w = {}) {
   } else if (sk === 'lead') {
     if (['flash', 'uart', 'nc'].includes(bk)) out.push(`${bname} is a ${bk} pin; leave it alone`);
   } else {
+    if (bk === 'power' && via && /\d\s*[kKmM]?\s*(ohm|Ω)/i.test(String(via))) {
+      // a pull-up: the line idles at that rail's voltage, so the rail must be safe for the board's inputs
+      if ((bpin.volts || 0) > board.max_input_v)
+        out.push(`a pull-up to ${bname} (${bpin.volts} V) lifts ${spin.name} above ${board.name}'s ${board.max_input_v} V input limit; pull up to the 3.3 V rail instead`);
+      return out;
+    }
     if (['power', 'gnd', 'nc', 'flash', 'ctl'].includes(bk)) out.push(`${spin.name} is a signal but ${bname} is a ${bk} pin`);
     if ((sk === 'sig_in' || sk === 'io') && bk === 'input') out.push(`${spin.name} must be driven, but ${bname} is input-only`);
     let drives = spin.drives_v || 0;

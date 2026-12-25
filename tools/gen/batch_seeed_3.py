@@ -309,14 +309,14 @@ emit_part("seeed-grove-infrared-reflective-sensor",
 # ---------------------------------------------------------------- 6. Grove temperature sensor V1.2 (NTC, analog)
 TEMP_SKETCH = """
 // Grove temperature sensor V1.1/1.2 (NTC thermistor) on A0.
-// Constants and the equation are from the wiki's demo: B = 4275000, R0 = 100 kOhm (the zero power resistance).
-// B is declared as long here, because 4275000 does not fit in a 16-bit int on an AVR Uno.
+// Constants from the wiki's Python demo: B = 4275 K, R0 = 100 kOhm (the zero power resistance).
+// The wiki's C demo writes B as 4275000, which makes the equation read about 25 C for every reading.
 // Wiring: VCC -> 5V, GND -> GND, SIG -> A0 (NC not used).
 
 #include <math.h>
 
-const long B = 4275000;
-const long R0 = 100000;
+const float B = 4275.0;
+const float R0 = 100000.0;
 const int TEMP_PIN = A0;
 
 void setup() {
@@ -350,12 +350,12 @@ emit_part("seeed-grove-temperature-v1-2",
                     P_("VCC", "VCC", "power", "Supply, 3.3 to 5 V (wiki).", accepts=[3.3, 5.0]),
                     P_("GND", "GND", "gnd", "Ground.")],
            "parts": [part("thermistor", "NTC thermistor", "A negative temperature coefficient bead: its resistance falls as the temperature rises (wiki description).")],
-           "gotchas": ["The wiki's demo declares B as int. 4275000 does not fit in a 16-bit int on an AVR Uno, so this sketch uses long.",
-                       "The sketch gives a temperature from the B value and the 100 kOhm R0 in the wiki's demo. Other modules' B values can differ, so check the datasheet before you trust the number.",
-                       "Wire VCC to 3.3 V or 5 V (wiki). The sketch uses 1023 as full scale, so it assumes the ADC reference is 5 V: on a 3.3 V board, change the constant.",
+           "gotchas": ["The wiki's C demo writes B as 4275000. With that value the equation reads about 25 C for any resistance, so this sketch uses the wiki's Python value, B = 4275.",
+                       "The wiki gives a nominal B of 4250 to 4299 K for this thermistor. Other modules' B values can differ, so check the datasheet before you trust the number.",
+                       "Wire VCC to 3.3 V or 5 V (wiki). The formula treats the ADC's 1023 as the full supply voltage, so the ADC reference must equal the sensor's supply (5 V on an Uno).",
                        "The wiki's sketch reads the module's own thermistor. Keep the sensor away from heat sources to read room temperature."],
            "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The thermistor bead and its leads are simplified and placed by eye.",
-           "sources": [src("Grove-Temperature_Sensor_V1.2", "NTC thermistor, 100 kOhm zero power resistance, +/-1%, -40 to +125 C, 3.3 to 5 V, the B = 4275000 and R0 = 100 kOhm constants and equation from the demo code, A0 wiring")],
+           "sources": [src("Grove-Temperature_Sensor_V1.2", "NTC thermistor, 100 kOhm zero power resistance, +/-1%, -40 to +125 C, 3.3 to 5 V, the B = 4275 (Python demo; the C demo's 4275000 is a typo) and R0 = 100 kOhm constants, the nominal B of 4250 to 4299 K, A0 wiring")],
            "code": dict(title="Print temperature from A0", fqbn="arduino:avr:uno", libraries=[]),
            "wiring": [UNO_W("VCC", "5V"), UNO_W("GND", "GND_1"), UNO_W("SIG", "A0")]},
           "print_temperature", TEMP_SKETCH)
@@ -490,7 +490,7 @@ emit_part("seeed-grove-uv-sensor",
                     P_("VCC", "VCC", "power", "Supply, 3.0 to 5.1 V (wiki table). Use the Uno's 5V pin.", accepts=[3.0, 5.1]),
                     P_("GND", "GND", "gnd", "Ground.")],
            "parts": [part("uv_window", "UV window", "The optical window over the UV photodetector. It passes 240 to 370 nm (wiki table).")],
-           "gotchas": ["The wiki's formula is 307 times Vsig, and the page does not state its unit. Quote the number as the wiki's value, not as a calibrated SI reading.",
+           "gotchas": ["The wiki's formula is 307 times Vsig, and it gives mW/m2 (the wiki also divides it by 200 for a UV index). Quote the number as the wiki's value, not as a calibrated reading.",
                        "The sketch assumes a 5 V ADC reference. On a 3.3 V board the same formula needs a different reference voltage.",
                        "The response covers 240 to 370 nm only (wiki table). Light outside that band is outside the sensor's stated range.",
                        "The wiki gives 3.0 to 5.1 V as the operating range, so wire VCC to the Uno's 5V pin."],

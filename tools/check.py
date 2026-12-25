@@ -12,7 +12,7 @@ What it enforces:
   * every wiring example is electrically sane (see check_wire)
   * every sketch exists (and, with --compile, compiles for its board)
 """
-import json, os, re, shutil, struct, subprocess, sys, urllib.request
+import json, os, re, shutil, struct, subprocess, sys, time, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -309,6 +309,12 @@ def check_wire(src, spin, board, bpin, w=None):
         if bk in ("flash", "uart", "nc"):
             out.append(f"{bname} is a {bk} pin; leave it alone")
     else:
+        if bk == "power" and via and re.search(r"\d\s*[kKmM]?\s*(ohm|Ω)", str(via), re.I):
+            # a pull-up: the line idles at that rail's voltage, so the rail must be safe for the board's inputs
+            if bpin.get("volts", 0) > board["max_input_v"]:
+                out.append(f"a pull-up to {bname} ({bpin.get('volts')} V) lifts {spin['name']} above "
+                           f"{board['name']}'s {board['max_input_v']} V input limit; pull up to the 3.3 V rail instead")
+            return out
         if bk in ("power", "gnd", "nc", "flash", "ctl"):
             out.append(f"{spin['name']} is a signal but {bname} is a {bk} pin")
         if sk in ("sig_in", "io") and bk == "input":
@@ -364,15 +370,18 @@ def check_wiring(cid, c, comps, errs):
 def fetch_ok(url):
     """(ok, reason). Slow publisher servers get a long wait and one retry; a timeout is not a dead link."""
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (iot-visualized link check)"})
-    for attempt in (1, 2):
+    for attempt in (1, 2, 3):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.status == 200, r.status
         except urllib.error.HTTPError as e:
-            return False, e                      # a real answer (404, 403...): no retry
+            if e.code < 500 or attempt == 3:
+                return False, e                  # 404, 403...: a real answer, no retry
+            time.sleep(10 * attempt)             # 502/503/504: the publisher's server is struggling; try again
         except Exception as e:
-            if attempt == 2:
+            if attempt == 3:
                 return False, e
+            time.sleep(5)
 
 
 def check_links(comps, errs):

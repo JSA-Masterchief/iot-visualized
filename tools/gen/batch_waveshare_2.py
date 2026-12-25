@@ -173,19 +173,19 @@ void loop() {
 """
 
 C6_PINS = [
-    pin("5V", "5V", "power", "5 V pad, top left, marked red as power on the pinout chart. The USB 5 V rail; USB supplies 5 V nominal (Pico datasheet, VBUS). Do not feed it from a 3.3 V source.", volts=5.0),
+    pin("5V", "5V", "power", "5 V pad, top left, marked red as power on the pinout chart. The USB 5 V rail; USB supplies 5 V nominal. Do not feed it from a 3.3 V source.", volts=5.0),
     pin("GND", "GND", "gnd", "Ground pad under the 5V pad."),
     pin("3V3", "3V3", "power", "3V3(OUT) pad: the board's 3.3 V output (pinout chart, marked red as a power output). Do not feed 5 V into this pad.", volts=3.3),
     pin("GP0", "GP0", "analog", "GP0 (pinout chart: UART, PWM, I2S, ADC, I2C, SPI). An ADC input and a general I/O pin."),
     pin("GP1", "GP1", "analog", "GP1 (pinout chart: UART, PWM, I2S, ADC, I2C, SPI). An ADC input and a general I/O pin."),
     pin("GP2", "GP2", "analog", "GP2 (pinout chart: UART, PWM, I2S, ADC, I2C, SPI). An ADC input and a general I/O pin."),
     pin("GP3", "GP3", "analog", "GP3 (pinout chart: UART, PWM, I2S, ADC, I2C, SPI). An ADC input and a general I/O pin."),
-    pin("GP4", "GP4", "analog", "GP4 (pinout chart: UART, PWM, I2S, ADC, I2C, SPI). The pinout chart lists it as an ADC pin; the wiki's UART example shorts GPIO4 and GPIO5."),
-    pin("GP5", "GP5", "analog", "GP5 (pinout chart: UART, PWM, I2S, ADC, I2C, SPI). The wiki's UART example shorts GPIO4 and GPIO5 to loop data back."),
+    pin("GP4", "GP4", "strap", "GP4 (pinout chart: UART, PWM, I2S, ADC, I2C, SPI). The pinout chart lists it as an ADC pin; the wiki's UART example shorts GPIO4 and GPIO5. Strapping pin (ESP32-C6 datasheet): keep external loads off it during power-up."),
+    pin("GP5", "GP5", "strap", "GP5 (pinout chart: UART, PWM, I2S, ADC, I2C, SPI). The wiki's UART example shorts GPIO4 and GPIO5 to loop data back. Strapping pin (ESP32-C6 datasheet): keep external loads off it during power-up."),
     pin("TX", "TX", "uart", "UART0 TX (pinout chart). The wiki's download steps select the UART method, so this UART carries the upload. Do not wire a module here while you upload."),
     pin("RX", "RX", "uart", "UART0 RX (pinout chart). The default serial receive line used by the upload path. Do not wire a module here while you upload."),
     pin("GP14", "GP14", "gpio", "GP14 (pinout chart: SPI, I2C, I2S, PWM, UART). A general I/O pin."),
-    pin("GP15", "GP15", "gpio", "GP15 (pinout chart: SPI, I2C, I2S, PWM, UART). A general I/O pin."),
+    pin("GP15", "GP15", "strap", "GP15 (pinout chart: SPI, I2C, I2S, PWM, UART). Strapping pin (ESP32-C6 datasheet): keep external loads off it during power-up."),
     pin("GP18", "GP18", "gpio", "GP18 (pinout chart: SPI, I2C, I2S, PWM, UART). A general I/O pin."),
     pin("GP19", "GP19", "gpio", "GP19 (pinout chart: SPI, I2C, I2S, PWM, UART). A general I/O pin."),
     pin("GP20", "GP20", "gpio", "GP20 (pinout chart: SPI, I2C, I2S, PWM, UART). A general I/O pin."),
@@ -195,7 +195,7 @@ C6_PINS = [
     pin("GP12", "GP12", "gpio", "GP12, on the underside test pad (back view of the pinout chart: UART, PWM, I2S, I2C, SPI). Reach it from below.", ["underside"]),
     pin("GP23", "GP23", "gpio", "GP23, on the underside test pad (back view of the pinout chart: UART, PWM, I2S, I2C, SPI). Reach it from below.", ["underside"]),
     pin("GP9", "GP9", "strap", "GP9 is the BOOT button line (pinout chart, marked BOOT). Held low at reset it enters the download mode. It is on an underside test pad.", ["underside"]),
-    pin("GP8", "GP8", "gpio", "GP8 drives the on-board WS2812 RGB LED (pinout chart: 'WS2812 RGB LED used pin'). It is on an underside test pad, so an external wire is hard to add.", ["underside", "WS2812"]),
+    pin("GP8", "GP8", "strap", "GP8 drives the on-board WS2812 RGB LED (pinout chart: 'WS2812 RGB LED used pin'). Strapping pin (ESP32-C6 datasheet). It is on an underside test pad, so an external wire is hard to add.", ["underside", "WS2812"]),
     pin("GP7", "GP7", "gpio", "GP7 (pinout chart: UART, PWM, I2S, I2C, SPI). On an underside test pad.", ["underside"]),
     pin("GP6", "GP6", "analog", "GP6 (pinout chart: UART, PWM, I2S, ADC, I2C, SPI). An ADC pin on an underside test pad.", ["underside"]),
 ]
@@ -327,7 +327,7 @@ TINY_DATA = dict(
            ["Memory", "264 KB SRAM, 2 MB onboard flash (wiki)"],
            ["GPIO", "20 multi-function pins on the pads (wiki)"],
            ["USB", "Onboard 8-pin FPC connector; USB Type-C is on the adapter board (wiki)"],
-           ["Logic level", "3.3 V (the RP2040 IO supply; Pico datasheet: IOVDD 3.3 V)"],
+           ["Logic level", "3.3 V (the RP2040 IO supply, IOVDD 3.3 V; RP2040 datasheet)"],
            ["RGB LED", "WS2812B on GP16 (pinout drawing and schematic)"],
            ["Board", "18.00 x 23.50 mm (wiki dimension drawing)"]],
     pins=TINY_PINS,
@@ -343,7 +343,7 @@ TINY_DATA = dict(
              S("Waveshare pinout drawing (RP2040-Tiny)", PIC_TINY, "pad names and order, ADC and I2C/SPI/UART alternates, WS2812 on GP16"),
              S("Waveshare dimension drawing (RP2040-Tiny)", DIM_TINY, "18.00 x 23.50 mm, 1.38 mm edge offset, 2.54 mm pitch, bottom pad row"),
              S("RP2040-Tiny schematic (PDF)", TINY_SCH, "GPIO16 to the WS2812B DIN net, 3V3 and VSYS nets, the FPC connector"),
-             S("Raspberry Pi Pico datasheet", PICO_DS, "RP2040 IOVDD 3.3 V and the GPIO voltage rule (ADC pins must not exceed IOVDD + 0.3 V)")],
+             S("RP2040 datasheet", "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf", "RP2040 IOVDD 3.3 V and the GPIO voltage rule (ADC pins must not exceed IOVDD + 0.3 V)")],
     code=dict(title="Cycle the RGB LED on GP16", fqbn="rp2040:rp2040:generic", libraries=["Adafruit NeoPixel"]),
     max_input_v=3.3, logic_v=3.3,
 )
@@ -409,7 +409,7 @@ void loop() {
 """
 
 RP2350_PINS = [
-    pin("5V", "5V", "power", "5 V pad, top left (red power key on the pinout drawing). It is the USB 5 V rail; USB supplies 5 V nominal (Pico datasheet, VBUS). Do not feed it from a 3.3 V source.", volts=5.0),
+    pin("5V", "5V", "power", "5 V pad, top left (red power key on the pinout drawing). It is the USB 5 V rail; USB supplies 5 V nominal. Do not feed it from a 3.3 V source.", volts=5.0),
     pin("GND", "GND", "gnd", "Ground pad under the 5V pad."),
     pin("3V3", "3V3", "power", "3V3 pad: the board's 3.3 V rail (red power key on the pinout drawing). Do not feed 5 V into it.", volts=3.3),
     pin("GP29", "GP29", "analog", "GP29, ADC3 (pinout drawing)."),
@@ -480,13 +480,13 @@ PLUS_RIGHT = ["VBUS", "VSYS", "GND_5", "3V3_EN", "3V3", "ADC_VREF", "GP28", "AGN
               "RUN", "GP22", "GND_6", "GP21", "GP20", "GP19", "GP18", "GND_7", "GP17", "GP16"]
 # Pico-format pin text shared by the RP2040 boards (pin numbers from the drawing).
 PICO_PIN_NOTES = {
-    "VBUS": ("power", dict(volts=5.0), "VBUS: the USB 5 V input (pinout drawing: power). Pico datasheet: nominally 5 V from the micro-USB port."),
+    "VBUS": ("power", dict(volts=5.0), "VBUS: the USB 5 V input (pinout drawing: power). "),
     "VSYS": ("lead", {}, "VSYS: the main system power input (pinout drawing: power). Waveshare does not state an input range for this board on its wiki, so none is given here: read the board's schematic and regulator datasheet before feeding it anything other than USB power."),
     "3V3": ("power", dict(volts=3.3), "3V3(OUT): the 3.3 V output of the on-board regulator (pinout drawing). Waveshare does not state how much current it can supply, so keep external loads small."),
-    "3V3_EN": ("ctl", {}, "3V3_EN: the regulator enable (pinout drawing: system control). It is pulled high to VSYS through 100 kOhm. Short it to GND to switch the 3.3 V off (Pico datasheet)."),
-    "ADC_VREF": ("analog", {}, "ADC_VREF: the ADC supply and reference voltage, generated on the board (pinout drawing; Pico datasheet pin description). Do not load it with an external supply."),
-    "AGND": ("gnd", {}, "AGND: analogue ground for the ADC (pinout drawing). The Pico datasheet says it can be tied to digital ground if the ADC is not critical."),
-    "RUN": ("ctl", {}, "RUN: the RP2040 enable pin, with an internal pull-up to 3.3 V of about 50 kOhm. Short it to GND to reset the chip (Pico datasheet)."),
+    "3V3_EN": ("ctl", {}, "3V3_EN: the regulator enable (pinout drawing: system control). Short it to GND to switch the 3.3 V off."),
+    "ADC_VREF": ("analog", {}, "ADC_VREF: the ADC supply and reference voltage, generated on the board (pinout drawing). Do not load it with an external supply."),
+    "AGND": ("gnd", {}, "AGND: analogue ground for the ADC (pinout drawing). "),
+    "RUN": ("ctl", {}, "RUN: the RP2040 enable pin, with an internal pull-up to 3.3 V of about 50 kOhm. Short it to GND to reset the chip (RP2040 datasheet)."),
     "GND": ("gnd", {}, "Ground pin."),
 }
 
@@ -618,7 +618,7 @@ PLUS_DATA = dict(
            ["Board", "21.00 x 51.00 mm, 17.78 mm row spacing (wiki dimension drawing)"]],
     pins=PLUS_PINS,
     parts=PLUS_PARTS,
-    gotchas=["The pads are 3.3 V logic. GP26 to GP28 are ADC inputs that must not go above IOVDD plus about 0.3 V (Pico datasheet).",
+    gotchas=["The pads are 3.3 V logic. GP26 to GP28 are ADC inputs that must not go above IOVDD plus about 0.3 V (RP2040 datasheet).",
              "The user LED is on GP25 (core variant file), which is not on the 40-pin header. The sketch uses LED_BUILTIN.",
              "Waveshare does not publish a VSYS range for this board; do not assume the Raspberry Pi Pico figure. Do not feed 5 V into a 3V3 pin: 3V3 is an output.",
              "Pin 1 is at the top left of the front view. The wiki's pinout drawing is the back view, so its numbers look mirrored."],
@@ -627,7 +627,7 @@ PLUS_DATA = dict(
              S("Waveshare pinout drawing (RP2040-Plus, back view)", PIC_PLUS, "pin names and order (mirrored to the front), ADC, I2C, SPI and UART alternates, SWD pads"),
              S("Waveshare dimension drawing (RP2040-Plus)", DIM_PLUS, "21.00 x 51.00 mm, 17.78 mm row spacing, 2.54 mm pitch, 1.37 mm end offset"),
              S("Arduino-Pico core variant file (waveshare_rp2040_plus)", CORE_VAR + "waveshare_rp2040_plus/pins_arduino.h", "PIN_LED is GP25, I2C0 on GP8 and GP9"),
-             S("Raspberry Pi Pico datasheet", PICO_DS, "VBUS nominal 5 V, GPIO26-29 ADC voltage rule (for the RP2040 chip this board shares with the Pico)")],
+             S("RP2040 datasheet", "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf", "GPIO26-29 ADC voltage rule (RP2040 chip)")],
     code=dict(title="Blink LED and scan I2C0", fqbn="rp2040:rp2040:waveshare_rp2040_plus", libraries=[]),
     max_input_v=3.3, logic_v=3.3,
 )
@@ -696,7 +696,7 @@ LCD_DATA = dict(
              S("Waveshare dimension drawing (RP2040-LCD-0.96)", DIM_LCD, "21.00 x 51.00 mm board, 13.50 x 28.00 mm LCD and its position"),
              S("RP2040-LCD-0.96 schematic (PDF)", LCD_SCH, "the 0.96-inch LCD net names DC, RST, CS, BL and the GP8 to GP12 wiring"),
              S("Arduino-Pico core variant file (waveshare_rp2040_lcd_0_96)", CORE_VAR + "waveshare_rp2040_lcd_0_96/pins_arduino.h", "PIN_LCD_DC 8, PIN_LCD_CS 9, PIN_LCD_SCLK 10, PIN_LCD_MOSI 11, PIN_LCD_RST 12, PIN_LCD_BL 25"),
-             S("Raspberry Pi Pico datasheet", PICO_DS, "VBUS nominal 5 V, GPIO26-29 ADC voltage rule (for the RP2040 chip this board shares with the Pico)")],
+             S("RP2040 datasheet", "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf", "GPIO26-29 ADC voltage rule (RP2040 chip)")],
     code=dict(title="Fade the LCD backlight on GP25", fqbn="rp2040:rp2040:waveshare_rp2040_lcd_0_96", libraries=[]),
     max_input_v=3.3, logic_v=3.3,
 )

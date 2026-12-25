@@ -172,8 +172,8 @@ chip("pcf8574", "PCF8574 I/O expander", "Eight extra I/O pins over I2C. It is th
       pin("A1", "A1", "sig_in", "Address bit 1.", ["pin 2"]), pin("A2", "A2", "sig_in", "Address bit 2.", ["pin 3"]),
       P8(0, 4), P8(1, 5), P8(2, 6), P8(3, 7), G("GND", "GND", ["pin 8"]), P8(4, 9), P8(5, 10), P8(6, 11), P8(7, 12),
       pin("INT", "INT", "sig_out", "Interrupt, open drain, active low: an input changed.", ["pin 13"], drives_v=0),
-      pin("SCL", "SCL", "sig_in", "I2C clock (up to 100 kHz).", ["pin 14"]),
-      pin("SDA", "SDA", "io", "I2C data; needs a pull-up resistor.", ["pin 15"], drives_v=0),
+      pin("SCL", "SCL", "sig_in", "I2C clock (up to 100 kHz). Connect to VCC through a pull-up: 4.7 kOhm is a typical choice (the datasheet gives a formula, not a value). The example wiring adds it.", ["pin 14"]),
+      pin("SDA", "SDA", "io", "I2C data. Connect to VCC through a pull-up: 4.7 kOhm is a typical choice (the datasheet gives a formula, not a value). The example wiring adds it.", ["pin 15"], drives_v=0),
       pin("VCC", "VCC", "power", "Supply, 2.5 to 6 V.", ["pin 16"], accepts=[2.5, 6.0])],
      "PCF8574N", "TI", "An I2C interface driving eight quasi-bidirectional port pins.",
      [["Supply", "2.5 to 6 V"], ["I/O", "8, quasi-bidirectional"], ["I2C", "100 kHz"], ["Package", "DIP-16"]],
@@ -201,7 +201,8 @@ void loop() {
   }
 }
 """, wiring=[dict(pin="SDA", to=f"{UNO}:A4"), dict(pin="SCL", to=f"{UNO}:A5"), dict(pin="VCC", to=f"{UNO}:5V"), dict(pin="GND", to=f"{UNO}:GND_1"),
-             dict(pin="A0", to=f"{UNO}:GND_2", tie=True), dict(pin="A1", to=f"{UNO}:GND_2", tie=True), dict(pin="A2", to=f"{UNO}:GND_2", tie=True)],
+             dict(pin="A0", to=f"{UNO}:GND_2", tie=True), dict(pin="A1", to=f"{UNO}:GND_2", tie=True), dict(pin="A2", to=f"{UNO}:GND_2", tie=True),
+             dict(pin="SDA", to=f"{UNO}:5V", via="4.7 kOhm"), dict(pin="SCL", to=f"{UNO}:5V", via="4.7 kOhm")],
      interfaces=["I2C", "GPIO"])
 
 chip("sn75176b", "SN75176B RS-485 transceiver", "Sends serial data over long twisted-pair cables (hundreds of metres) as a difference between two wires, which shrugs off noise.",
@@ -380,7 +381,7 @@ void loop() {
      interfaces=["SPI", "DAC"])
 
 chip("lm393", "LM393 dual comparator", "Two comparators: each output says which of its two inputs is higher. Turns an analog level into a clean on/off signal.",
-     [pin("OUT1", "1OUT", "sig_out", "Output 1: open collector, so it needs a pull-up resistor. Low when IN- is above IN+.", ["pin 1", "open collector"], drives_v=0),
+     [pin("OUT1", "1OUT", "sig_out", "Output 1: open collector, so it needs a pull-up to VCC. The sketch turns on the board's internal pull-up (INPUT_PULLUP); an external resistor is only needed for long wires. The datasheet's high-level leakage is at most 20 nA at 5 V, so the internal pull-up holds the high level. Low when IN- is above IN+.", ["pin 1", "open collector"], drives_v=0),
       pin("IN1M", "1IN-", "lead", "Inverting input of comparator 1.", ["pin 2"]),
       pin("IN1P", "1IN+", "lead", "Non-inverting input of comparator 1.", ["pin 3"]),
       G("GND", "GND", ["pin 4"]),
@@ -390,7 +391,7 @@ chip("lm393", "LM393 dual comparator", "Two comparators: each output says which 
       pin("VCC", "VCC", "power", "Supply, up to 36 V (single supply).", ["pin 8"], accepts=[2.0, 36.0])],
      "LM393P", "TI", "Two high-gain comparators with open-collector outputs.",
      [["Supply", "up to 36 V"], ["Outputs", "open collector"], ["Package", "DIP-8 (same pinout as the LM358)"]],
-     ["No output pull-up = no high level. Add 10 kOhm to your logic supply, which also sets the output voltage.",
+     ["No output pull-up = no high level. The sketch's INPUT_PULLUP provides one. For a long wire, add a resistor to your logic supply (the datasheet's tests use 5.1 kOhm); it also sets the output high level.",
       "Without a little hysteresis (positive feedback), a slowly changing input makes the output chatter.",
       "It is the chip on many cheap 'sensor modules' with a sensitivity pot."],
      [S("TI LM393 datasheet (PDF)", TI + "lm393.pdf", "pinout, supply limit, open-collector outputs")], "Threshold detector", "threshold", """

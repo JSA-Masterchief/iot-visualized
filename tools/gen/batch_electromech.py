@@ -541,7 +541,7 @@ mk("dht11", "DHT11 temperature and humidity sensor", "sensor",
    kit.export()
    ''',
    [pin("VDD", "VDD", "power", "Supply, 3 to 5 V.", ["pin 1"], accepts=[3.0, 5.5]),
-    pin("DATA", "DATA", "io", "Single-wire data; needs a pull-up resistor (10 kOhm is typical).", ["pin 2"], drives_v=0),
+    pin("DATA", "DATA", "io", "Single-wire data; needs a pull-up resistor to VDD. 10 kOhm is the value Adafruit's DHT guide gives; the example wiring adds it.", ["pin 2"], drives_v=0),
     pin("NC", "NC", "nc", "Not connected.", ["pin 3"]),
     G("GND", "GND", "Ground.", ["pin 4"])],
    [part("sensor", "Sensing element", "A resistive humidity sensor and a thermistor, read by a small chip.")],
@@ -549,7 +549,7 @@ mk("dht11", "DHT11 temperature and humidity sensor", "sensor",
    ["Below 0 C it simply cannot measure. Use a DHT22 or a digital sensor for outdoors.",
     "Resolution is whole degrees, so readings look 'stuck' even when the room changes a little.",
     "Set the library to DHT11; DHT22 settings give nonsense values."],
-   [S("Adafruit: DHT11, DHT22 and AM2302 sensors", "https://learn.adafruit.com/dht", "supply, ranges, accuracy, rate, body size, pin pitch")],
+   [S("Adafruit: DHT11, DHT22 and AM2302 sensors", "https://learn.adafruit.com/dht", "supply, ranges, accuracy, rate, body size, pin pitch, 10 kOhm pull-up (Connecting page)")],
    "Body size and pin pitch follow the Adafruit guide; the grille pattern is approximate.", "Temperature and humidity", "read_dht11", """
    // DHT11 on an Uno, one reading per second.
    // Wiring: VDD -> 5V, DATA -> D2 (10 kOhm to 5V), GND -> GND
@@ -571,7 +571,8 @@ mk("dht11", "DHT11 temperature and humidity sensor", "sensor",
      delay(1000);
    }
    """, libs=["DHT sensor library", "Adafruit Unified Sensor"], interfaces=["Single-wire (Aosong protocol)"], camera=(26, 46, 50),
-   wiring=[dict(pin="VDD", to=f"{UNO}:5V"), dict(pin="DATA", to=f"{UNO}:D2"), dict(pin="GND", to=f"{UNO}:GND_1")])
+   wiring=[dict(pin="VDD", to=f"{UNO}:5V"), dict(pin="DATA", to=f"{UNO}:D2"), dict(pin="GND", to=f"{UNO}:GND_1"),
+           dict(pin="DATA", to=f"{UNO}:5V", via="10 kOhm")])
 
 # ------------------------------------------------------------------ solenoid
 mk("solenoid-12v", "Push-pull solenoid (12 V)", "output",

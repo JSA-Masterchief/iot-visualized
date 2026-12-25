@@ -1,0 +1,113 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-current-power-monitor-hat",
+  "name": "Waveshare Current/Power Monitor HAT",
+  "category": "module",
+  "summary": "A pHAT-size board with an INA219 that reads the voltage, current and power of a DC load over I2C.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Form factor",
+    "65 x 30 mm (wiki)"
+   ],
+   [
+    "Monitor chip",
+    "INA219 (wiki)"
+   ],
+   [
+    "Interface",
+    "I2C / SMBus (wiki)"
+   ],
+   [
+    "Channels",
+    "4-channel monitoring (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GPIO2",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (GPIO2, SDA1) to the INA219 monitor. The wiki names the I2C/SMBus interface; the Pi's I2C1 pins are the bus.",
+    "tags": [
+     "pin 3",
+     "I2C1 SDA"
+    ]
+   },
+   {
+    "id": "GPIO3",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock (GPIO3, SCL1) to the INA219 monitor.",
+    "tags": [
+     "pin 5",
+     "I2C1 SCL"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "ina219",
+    "name": "INA219 current and power monitor",
+    "text": "The monitor chip that reads voltage, current and power over I2C/SMBus (wiki). Placed by eye."
+   },
+   {
+    "id": "load_terminals",
+    "name": "Monitored terminals",
+    "text": "The terminals for the monitored load (wiki). Placed by eye."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "Enable I2C with raspi-config first.",
+   "The wiki says the INA219 address cannot be changed on this board, so only one of these boards fits on a Pi.",
+   "The wiki says the INA219 is for DC power monitoring only."
+  ],
+  "wiring": [
+   {
+    "pin": "GPIO2",
+    "to": "raspberry-pi-4-model-b:P3"
+   },
+   {
+    "pin": "GPIO3",
+    "to": "raspberry-pi-4-model-b:P5"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: Current/Power Monitor HAT",
+    "url": "https://www.waveshare.com/wiki/Current/Power_Monitor_HAT",
+    "used_for": "65 x 30 mm, INA219, I2C/SMBus, 4-channel monitoring, the address cannot be changed"
+   },
+   {
+    "label": "Raspberry Pi uHAT mechanical specification (pHAT size)",
+    "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/uhat-board-mechanical.pdf",
+    "used_for": "65 x 30 mm outline and hole layout"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers of GPIO2 (pin 3) and GPIO3 (pin 5)"
+   }
+  ],
+  "model_notes": "The outline 65 x 30 mm is the wiki's (exact). The hole layout is the uHAT (pHAT) layout, assumed for this board. The I2C pins are the Pi's I2C1 pins (GPIO2 and GPIO3), because the wiki names the interface without pin numbers. The INA219 address is not on the wiki page, so the sketch probes every address rather than assuming one. The chip and terminals are placed by eye.",
+  "code": {
+   "title": "Scan the Current/Power Monitor HAT",
+   "fqbn": "python",
+   "libraries": [
+    "smbus2"
+   ],
+   "file": "code/i2c_probe/i2c_probe.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-current-power-monitor-hat/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-current-power-monitor-hat/model.glb"
+ }
+}

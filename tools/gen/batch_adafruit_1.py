@@ -192,16 +192,29 @@ void loop() {
 """
 
 
+EXTRA_SOURCES = {
+    "veml6075": [("VEML6075 datasheet (Vishay, copy at cdn.components.ru)", "https://cdn.components.ru/media/PDF/3212368.pdf",
+                  "operating supply voltage VDD 1.7 to 3.6 V (recommended operating conditions); 7-bit I2C slave address 0x10")],
+    "htu31d": [("HTU31D datasheet (TE Connectivity REV3, copy on SparkFun CDN)", "https://cdn.sparkfun.com/assets/0/8/1/7/2/ENG_DS_HTU31_RHT_SENSOR_IC_3.pdf",
+                "I2C address 0x40 (IC_Add pin to GND) or 0x41 (IC_Add to VDD through 10 kOhm); RST pin pulse width and unused-pin recommendation")],
+    "bmp390": [("BMP390 datasheet (Bosch Sensortec)", "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp390-ds002.pdf",
+                "I2C slave address 0x77 (SDO to VDDIO) or 0x76 (SDO to GND)")],
+    "dps310": [("DPS310 datasheet (Infineon)", "https://community.infineon.com/gfawx74859/attachments/gfawx74859/KnowledgeBaseArticles/10104/3/Infineon-DPS310-DataSheet.pdf",
+                "I2C address 0x77 by default, 0x76 when SDO is pulled to GND")],
+}
+
+
 def board(cid, pid_num, repo, brd_name, name, chip_key, summary, specs, gotchas, expect, overrides,
           learn=None, heads=("JP1",), interfaces=("I2C",),
           i2c=("SCL", "SDA"), wiring_pins=None, expect_text="It prints whatever address the board answers on.",
           sketch=None, sketch_name="find_it", code_title="Find it on the I2C bus", note="", chip_name="", chip_desc="",
-          category="sensor"):
+          category="sensor", reg_part=None):
     g, extra_rows, chip_el, chip_txt, reg, qt = geometry(cid, chip_key, list(heads), expect)
     parts = [part("chip", chip_name or name, chip_desc)]
     at = {"chip": chip_el}
     if reg:
-        parts.append(part("regulator", "3.3 V regulator", "Lets the board run from 5 V as well as 3.3 V."))
+        rn, rt = reg_part or ("3.3 V regulator", "Lets the board run from 5 V as well as 3.3 V.")
+        parts.append(part("regulator", rn, rt))
         at["regulator"] = reg
     if qt:
         parts.append(part("qt", "STEMMA QT connector", "A 4-pin JST SH socket carrying power and I2C: plug-and-play cables, no soldering."))
@@ -250,6 +263,7 @@ def board(cid, pid_num, repo, brd_name, name, chip_key, summary, specs, gotchas,
                 sources=[S(f"Adafruit product {pid_num}", f"https://www.adafruit.com/product/{pid_num}", "specifications, I2C address and pin notes on the product page"),
                          S(f"Adafruit PCB files: {repo}", f"https://github.com/adafruit/{repo}", "board outline, header positions and labels, component placement")],
                 code=dict(title=code_title, fqbn="arduino:avr:uno", libraries=[]))
+    data["sources"] += [S(*s) for s in EXTRA_SOURCES.get(cid, [])]
     if learn:
         data["sources"].insert(1, S(f"Adafruit learn guide: {learn.split('/')[-1]}", learn, "pin descriptions in the Adafruit guide"))
     if wiring:
@@ -261,16 +275,18 @@ def board(cid, pid_num, repo, brd_name, name, chip_key, summary, specs, gotchas,
 board("as7341", 4698, "Adafruit-AS7341-PCB", "Adafruit_AS7341.brd", "AS7341 colour sensor (Adafruit)", "AS7341",
       "A 10-channel light sensor: it measures how much light falls in eight overlapping colour bands, plus white, near-infrared and flicker.",
       [["Channels", "8 colour bands, clear, near-infrared and flicker detection"], ["ADC", "16-bit, 6 channels (an internal SuperMUX routes the sensors to them)"],
-       ["Supply", "3 to 5 V into the regulator; the chip itself runs at 1.8 V"], ["Interface", "I2C, plus optional INT and GPIO pins"]],
+       ["Supply", "3.3 V or 5 V boards (product guide)"], ["Interface", "I2C, plus optional INT and GPIO pins"]],
       ["Eleven readable sensor elements share six ADC channels, so one full reading takes several steps inside the chip.",
        "The colour bands overlap, so a reading is a set of counts per band, not a single colour name.",
        "INT and GPIO need setup from the datasheet; the basic code does not use them."],
       ["VIN", "GND", "SCL", "SDA", "GPIO", "INT"],
-      {"INT": ("sig_out", "Interrupt pin. Set up the AS7341 to pull it low when a condition is met, such as new measurement data being ready. The datasheet explains the setup."),
+      {"VIN": ("power", "Power in, 3 to 5 V. The onboard regulator makes 1.8 V for the sensor chip, not 3.3 V."),
+       "INT": ("sig_out", "Interrupt pin. Set up the AS7341 to pull it low when a condition is met, such as new measurement data being ready. The datasheet explains the setup."),
        "GPIO": ("io", "General-purpose input/output on the AS7341. It can be used to trigger measurements. Optional.")},
       learn="https://learn.adafruit.com/adafruit-as7341-10-channel-light-color-sensor-breakout",
       heads=["JP1"], chip_name="AS7341 light sensor", chip_desc="The AS7341 spectral sensor: photodiodes, filters and a 16-bit ADC, in a 3 x 2 mm package.",
-      note="The AS7341 chip is in a small package that the model shows only as a box.")
+      note="The AS7341 chip is in a small package that the model shows only as a box.",
+      reg_part=("1.8 V regulator", "Lets the board run from 3 to 5 V and makes the 1.8 V the sensor chip needs."))
 
 board("bh1750", 4681, "Adafruit-BH1750-PCB", "Adafruit BH1750.brd", "BH1750 light sensor (Adafruit)", "BH1750",
       "A digital ambient light sensor that reports light in lux over I2C: useful for dimming a screen or telling day from night.",
@@ -357,20 +373,25 @@ board("htu21d", 1899, "Adafruit-HTU21D-Breakout-PCB", "Adafruit HTU21D-F STEMMA 
       ["The address is fixed at 0x40, so only one HTU21D-F can sit on an I2C bus.",
        "Accuracy drops outside 5 to 95 % RH; readings still work there.",
        "The white plastic on top is the PTFE filter that keeps the sensor clean."],
-      ["VIN", "3Vo", "GND", "SCL", "SDA"], {},
+      ["VIN", "3Vo", "GND", "SCL", "SDA"],
+      {"SCL": ("sig_in", "I2C clock. Level-shifted on the board, so it works with 3.3 V and 5 V boards."),
+       "SDA": ("io", "I2C data. Level-shifted on the board, so it works with 3.3 V and 5 V boards.")},
       learn="https://learn.adafruit.com/adafruit-htu21d-f-temperature-humidity-sensor", heads=["JP1"],
       chip_name="HTU21D-F sensor", chip_desc="The HTU21D-F humidity and temperature sensor chip, with a PTFE filter.")
 
 board("htu31d", 4832, "Adafruit-HTU31-PCB", "Adafruit HTU31D.brd", "HTU31-D humidity sensor (Adafruit)", None,
       "A third-generation TE humidity and temperature sensor with CRC-checked data, an on-board heater and a reset pin.",
-      [["Humidity", "+-2 % at 20 to 100 % RH, at 0 to 70 C"], ["Temperature", "+-0.2 C from 0 to 100 C"], ["I2C address", "0x40 or 0x41 (ADDR pin)"],
+      [["Humidity", "+-2 % at 20 to 100 % RH, at 0 to 70 C"], ["Temperature", "+-0.2 C from 0 to 100 C"], ["I2C address", "0x40 or 0x41 (ADDR pin, sensor IC_Add)"],
        ["Extras", "on-board heater, reset pin, CRC on every reading"]],
       ["Use the heater only to dry condensation: temperature readings are not accurate while it is on.",
        "Each reading carries a CRC, so check it in your code before you trust the value.",
        "The ADDR pin picks 0x40 or 0x41, which lets two sensors share one bus."],
       ["VIN", "GND", "SCL", "SDA", "RST", "ADDR"],
-      {"RST": ("sig_in", "Hardware reset pin for the sensor. Leave it unconnected for normal use."),
-       "ADDR": ("sig_in", "Address select, so two HTU31-D sensors can share one I2C bus: the addresses are 0x40 and 0x41.")},
+      {"VIN": ("power", "Power in. The product page says the sensor works with 3.3 V to 5 V power and logic."),
+       "SCL": ("sig_in", "I2C clock. Connect it to your board's SCL."),
+       "SDA": ("io", "I2C data. Connect it to your board's SDA."),
+       "RST": ("sig_in", "Reset input (sensor pin RST): a pulse of at least 1 us resets the sensor. If you do not use it, the datasheet recommends a 10 kOhm pull-up to VDD."),
+       "ADDR": ("sig_in", "Address select (the sensor's IC_Add pin): to GND gives 0x40, to VDD through 10 kOhm gives 0x41, so two sensors can share one bus. Hold it steady during each I2C transfer (datasheet).")},
       heads=["JP1"], learn=None,
       chip_name="HTU31-D sensor", chip_desc="The TE HTU31-D humidity and temperature sensor chip, with a heater.",
       expect_text="Expect 0x40 (or 0x41 with ADDR set).")
@@ -395,7 +416,9 @@ board("mprls", 3965, "Adafruit-MPRLS-Pressure-Sensor-Breakout-PCB", "Adafruit MP
        "No tubing is included; buy tubing that fits the 2.5 mm port.",
        "The address is fixed at 0x18 and cannot be changed."],
       ["VIN", "3Vo", "GND", "SCL", "SDA", "EOC", "RST"],
-      {"RST": ("sig_in", "Hardware reset input. It is pulled up by default; drive it to ground to reset the board. 3 to 5 V logic safe."),
+      {"SCL": ("sig_in", "I2C clock. Level-shifted on the board, so it works with 3.3 V and 5 V boards."),
+       "SDA": ("io", "I2C data. Level-shifted on the board, so it works with 3.3 V and 5 V boards."),
+       "RST": ("sig_in", "Hardware reset input. It is pulled up by default; drive it to ground to reset the board. 3 to 5 V logic safe."),
        "EOC": ("sig_out", "End-of-conversion output. It toggles when a reading is ready. Optional: leave it disconnected and the code asks the chip instead.")},
       learn="https://learn.adafruit.com/adafruit-mprls-ported-pressure-sensor-breakout", heads=["JP1"],
       chip_name="MPRLS pressure sensor", chip_desc="The Honeywell MPR series pressure sensor, mounted in a metal port.",
@@ -455,11 +478,11 @@ board("si1145", 1777, "Adafruit-Si1145-Light-Sensor-PCB", "Adafruit Si1145 Break
       [["Visible light", "400 to 800 nm"], ["Infrared", "550 to 1000 nm"], ["Output", "visible, IR and an estimated UV index"],
        ["I2C address", "0x60"], ["Supply", "3 to 5 V (onboard regulator and level shifting)"]],
       ["The UV index is an estimate from visible and IR light, not a real UV measurement; the VEML6075 has real UVA and UVB sensors.",
-       "The LED pin is an open-collector driver that can sink a 300 mA spike; use it only with an IR LED wired as the guide shows.",
-       "INT has a 10K pull-up to 3.3 V; the Adafruit library does not use it."],
+       "The LED pin is for an IR LED used for proximity sensing, as the guide shows. The guide gives no current limit for that LED.",
+       "The guide does not use the INT pin; leave it unconnected unless your code reads it."],
       ["Vin", "GND", "3Vo", "INT", "LED", "SCL", "SDA"],
-      {"INT": ("sig_out", "Interrupt output with a 10K pull-up to 3.3 V. You can watch it to see when the next set of conversions is done. The library does not use it."),
-       "LED": ("sig_out", "Open-collector LED driver. For proximity, connect an IR LED's cathode (-) here and its anode (+) to 3 to 5 V.", {"drives_v": 0})},
+      {"INT": ("sig_out", "Interrupt output from the chip. The guide does not use it."),
+       "LED": ("sig_out", "Drives an IR LED for proximity sensing: the guide connects an IR LED to this pin.", {"drives_v": 0})},
       learn="https://learn.adafruit.com/adafruit-si1145-breakout-board-uv-ir-visible-sensor", heads=["JP1"],
       chip_name="Si1145 sensor", chip_desc="The Silicon Labs Si1145 optical sensor chip, with visible, IR and UV-index measurements.",
       expect_text="Expect 0x60.")
@@ -471,7 +494,9 @@ board("si7021", 3251, "Adafruit-Si7021-PCB", "Adafruit Si7021 Temperature and Hu
       ["The humidity accuracy is specified for 0 to 80 % RH only.",
        "The white flat part on top is a PTFE filter that keeps the sensor clean.",
        "The product page describes 3.3 V and 5 V use; the onboard regulator and level shifting make both safe."],
-      ["VIN", "3Vo", "GND", "SCL", "SDA"], {},
+      ["VIN", "3Vo", "GND", "SCL", "SDA"],
+      {"SCL": ("sig_in", "I2C clock. Level-shifted on the board, so it works with 3.3 V and 5 V boards."),
+       "SDA": ("io", "I2C data. Level-shifted on the board, so it works with 3.3 V and 5 V boards.")},
       learn="https://learn.adafruit.com/adafruit-si7021-temperature-plus-humidity-sensor", heads=["JP1"],
       chip_name="Si7021 sensor", chip_desc="The Silicon Labs Si7021 humidity and temperature sensor chip.")
 
@@ -484,7 +509,10 @@ board("tca9548a", 2717, "Adafruit-TCA9548A-I2C-Multiplexer-PCB", "Adafruit TCA95
        "Changing A0 to A2 gives each TCA9548A its own address, so two can share one control bus."],
       ["VIN", "GND", "SDA", "SCL", "RST", "A0", "A1", "A2", "SD0", "SC0", "SD1", "SC1",
        "SD2", "SC2", "SD3", "SC3", "SD4", "SC4", "SD5", "SC5", "SD6", "SC6", "SD7", "SC7"],
-      {"RST": ("sig_in", "Reset, active low: pulled high by default. Connect it to GND to reset the multiplexer."),
+      {"VIN": ("power", "Power in, 3 to 5 V, straight to the chip. The guide gives no regulator: give VIN the same voltage as your board's logic level.", {"accepts": [3.0, 5.0]}),
+       "SCL": ("sig_in", "I2C clock for the multiplexer chip itself. Connect it to your board's SCL."),
+       "SDA": ("io", "I2C data for the multiplexer chip itself. Connect it to your board's SDA."),
+       "RST": ("sig_in", "Reset, active low: pulled high by default. Connect it to GND to reset the multiplexer."),
        "A0": ("sig_in", "Address select, lowest bit. Low by default (address 0x70); connect it to Vin to set this bit."),
        "A1": ("sig_in", "Address select, middle bit. Low by default; connect it to Vin to set this bit."),
        "A2": ("sig_in", "Address select, highest bit. Low by default; connect it to Vin to set this bit."),
@@ -503,18 +531,22 @@ board("vcnl4040", 4161, "Adafruit-VCNL4040-PCB", "Adafruit VCNL4040.brd", "VCNL4
        "Proximity readings are approximations, as the product page says; they are not a precise ruler.",
        "The INT pin is pulled low when a threshold you set is crossed."],
       ["VIN", "3Vo", "GND", "SCL", "SDA", "INT"],
-      {"INT": ("sig_out", "Interrupt pin: pulled low when a proximity or lux threshold you set is crossed.")},
+      {"INT": ("sig_out", "Interrupt pin: pulled low when a proximity or lux threshold you set is crossed."),
+       "SCL": ("sig_in", "I2C clock. Connect it to your board's SCL. The product page says the board is made for 3.3 V and 5 V logic."),
+       "SDA": ("io", "I2C data. Connect it to your board's SDA. The product page says the board is made for 3.3 V and 5 V logic.")},
       learn="https://learn.adafruit.com/adafruit-vcnl4040-proximity-sensor", heads=["JP1"],
       chip_name="VCNL4040 sensor", chip_desc="The Vishay VCNL4040 proximity and ambient light sensor chip.")
 
 board("veml6075", 3964, "Adafruit-VEML6075-UV-Sensor-PCB", "Adafruit VEML6075.brd", "VEML6075 UVA and UVB sensor (Adafruit)", None,
       "A real UVA and UVB light sensor with a UV index calculation, over I2C.",
-      [["Bands", "UVA and UVB (true UV sensing)"], ["I2C address", "0x10"], ["Supply", "2.7 to 5.5 V"],
+      [["Bands", "UVA and UVB (true UV sensing)"], ["I2C address", "0x10"], ["Supply", "chip 1.7 to 3.6 V (datasheet); board VIN 3 to 5 V"],
        ["Output", "UVA and UVB counts; UV index with the calibration registers"]],
       ["The UVA and UVB counts become a UV index only after the calibration step in the datasheet.",
        "Unlike the Si1145, which estimates UV from visible and IR light, this one has a real UV-sensitive element.",
        "The breakout includes a regulator and level shifting, so 3 V and 5 V boards both work."],
-      ["VIN", "3Vo", "GND", "SCL", "SDA"], {},
+      ["VIN", "3Vo", "GND", "SCL", "SDA"],
+      {"SCL": ("sig_in", "I2C clock. Level-shifted on the board, so it works with 3.3 V and 5 V boards."),
+       "SDA": ("io", "I2C data. Level-shifted on the board, so it works with 3.3 V and 5 V boards.")},
       learn="https://learn.adafruit.com/adafruit-veml6075-uva-uvb-uv-index-sensor", heads=["JP2"],
       chip_name="VEML6075 sensor", chip_desc="The Vishay VEML6075 UVA and UVB sensor chip.",
       expect_text="Expect 0x10.")
@@ -527,10 +559,14 @@ board("vl6180x", 3316, "Adafruit-VL6180X-ToF-Distance-Sensor-PCB", "Adafruit VL6
        "The GPIO pin is not level shifted and runs at 2.8 V logic, so a 3.3 V or 5 V input may not read it reliably.",
        "XSHUT is pulled high; pull it low to put the sensor in shutdown."],
       ["VIN", "GND", "SCL", "SDA", "GPIO", "XSHUT"],
-      {"GPIO": ("sig_out", "Data-ready output. It signals that a measurement is ready, which saves polling. It runs at 2.8 V and has no level shifting.", {"drives_v": 2.8}),
+      {"VIN": ("power", "Power in, 3 to 5 V. The onboard regulator makes 2.8 V for the sensor chip, not 3.3 V."),
+       "SCL": ("sig_in", "I2C clock. Level-shifted on the board, so it works with 3.3 V and 5 V boards."),
+       "SDA": ("io", "I2C data. Level-shifted on the board, so it works with 3.3 V and 5 V boards."),
+       "GPIO": ("sig_out", "Data-ready output. It signals that a measurement is ready, which saves polling. It runs at 2.8 V and has no level shifting.", {"drives_v": 2.8}),
        "XSHUT": ("sig_in", "Shutdown pin, active low, pulled high by default. Pulling it low shuts the sensor down. A level-shifting diode makes 3 to 5 V logic safe.")},
       learn="https://learn.adafruit.com/adafruit-vl6180x-time-of-flight-micro-lidar-distance-sensor-breakout", heads=["JP2"],
-      chip_name="VL6180X sensor", chip_desc="The ST VL6180X time-of-flight ranging and ambient light sensor chip.")
+      chip_name="VL6180X sensor", chip_desc="The ST VL6180X time-of-flight ranging and ambient light sensor chip.",
+      reg_part=("2.8 V regulator", "Lets the board run from 3 to 5 V and makes the 2.8 V the sensor chip needs."))
 
 board("vl53l1x", 3967, "Adafruit-VL53L1X-PCB", "Adafruit VL53L1X.brd", "VL53L1X distance sensor (Adafruit)", None,
       "A long-range time-of-flight distance sensor: about 30 mm to 4 m, with a narrow 940 nm laser beam.",
@@ -540,10 +576,12 @@ board("vl53l1x", 3967, "Adafruit-VL53L1X-PCB", "Adafruit VL53L1X.brd", "VL53L1X 
        "XSHUT (shutdown) lets you give several sensors different addresses: hold the others low while you set each one's address in software.",
        "The GPIO interrupt output runs at 2.8 V logic."],
       ["VIN", "GND", "SCL", "SDA", "GPIO", "XSHUT"],
-      {"GPIO": ("sig_out", "Interrupt output from the sensor, at 2.8 V logic. It can be read by 3.3 V and most 5 V inputs.", {"drives_v": 2.8}),
+      {"VIN": ("power", "Power in, 3 to 5 V. The onboard regulator makes 2.8 V for the sensor chip, not 3.3 V."),
+       "GPIO": ("sig_out", "Interrupt output from the sensor, at 2.8 V logic. It can be read by 3.3 V and most 5 V inputs.", {"drives_v": 2.8}),
        "XSHUT": ("sig_in", "Shutdown pin, active low. It is level shifted, so 3 V or 5 V logic is safe. Hold it low to shut the sensor down.")},
       learn="https://learn.adafruit.com/adafruit-vl53l1x", heads=["JP2"],
       chip_name="VL53L1X sensor", chip_desc="The ST VL53L1X long-range time-of-flight sensor chip, with a 940 nm laser.",
-      expect_text="Expect 0x29.")
+      expect_text="Expect 0x29.",
+      reg_part=("2.8 V regulator", "Lets the board run from 3 to 5 V and makes the 2.8 V the sensor chip needs."))
 
 print("adafruit batch 1 written")

@@ -1,0 +1,63 @@
+{
+  "id": "keypad-door-lock",
+  "title": "Keypad door lock with a servo",
+  "summary": "A Qwiic keypad takes a four-digit code, and a servo turns the latch when the code is right.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "pad",
+      "id": "sparkfun-qwiic-keypad"
+    },
+    {
+      "ref": "latch",
+      "id": "servo-sg90"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pad:3V3",
+      "to": "3V3"
+    },
+    {
+      "from": "pad:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "pad:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "pad:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "latch:SIG",
+      "to": "D9"
+    },
+    {
+      "from": "latch:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "latch:GND",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the keypad: 3V3 to 3V3 (it is a 3.3 V part), GND to GND, SDA to SDA, SCL to SCL.",
+    "Wire the servo: SIG to D9, VCC to 5V, GND to GND. If the Uno resets when the servo moves, give the servo its own 5 V supply with the grounds joined.",
+    "Install 'SparkFun Qwiic Keypad Arduino Library' and 'Servo'. Upload keypad_door_lock.ino and open the Serial Monitor at 9600 baud.",
+    "Type 1, 2, 3, 4 on the keypad. The servo turns to unlock for 5 seconds, then locks again. A wrong code prints 'Wrong code'.",
+    "Change CODE in the sketch to your own four digits. The code is plain text in the sketch, so this is a learning lock, not a secure one.",
+    "Try: add a short delay after each wrong code so guessing gets slow."
+  ],
+  "code": {
+    "file": "code/keypad_door_lock/keypad_door_lock.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "SparkFun Qwiic Keypad Arduino Library",
+      "Servo"
+    ]
+  }
+}

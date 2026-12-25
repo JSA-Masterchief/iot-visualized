@@ -1,0 +1,21 @@
+{
+  "id": "esp32-h2-ble-led",
+  "title": "Bluetooth LED switch",
+  "summary": "An ESP32-H2 advertises a Bluetooth Low Energy service. A phone writes 1 or 0 to a characteristic to switch an LED on GPIO1.",
+  "level": "intermediate",
+  "board": "esp32-h2-devkitm-1",
+  "parts": [{"ref": "lamp", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "lamp:A", "to": "J1_4", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J1_13"}
+  ],
+  "steps": [
+    "Wire the LED: anode to GPIO1 (J1_4) through 220 Ohm, cathode to GND (J1_13).",
+    "Select the board ESP32H2 Dev Module (esp32:esp32:esp32h2) and upload the sketch. No library is needed; the Bluetooth stack is part of the core.",
+    "Open the Serial Monitor at 115200 baud. It prints Advertising as ESP32-H2 LED.",
+    "On a phone, open a Bluetooth scanner app such as nRF Connect, connect to ESP32-H2 LED and open the service with the UUID 7a1c0001.",
+    "Write the text 1 to characteristic 7a1c0002 and the LED lights. Write 0 and it goes dark. The Serial Monitor prints each change.",
+    "Next: add a read on the characteristic that returns the LED state, so the phone can show whether the LED is on before it writes."
+  ],
+  "code": {"file": "code/esp32_h2_ble_led/esp32_h2_ble_led.ino", "fqbn": "esp32:esp32:esp32h2", "libraries": []}
+}

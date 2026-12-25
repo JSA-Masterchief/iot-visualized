@@ -1,0 +1,25 @@
+{
+  "id": "pico-2-pot-dimmer",
+  "title": "Pot dims an LED",
+  "summary": "On a Pico 2, a 10 kOhm pot on GP26 sets the PWM brightness of an LED on GP15.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico-2",
+  "parts": [{"ref": "pot", "id": "potentiometer"}, {"ref": "led", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "pot:CCW", "to": "GND_3"},
+    {"from": "pot:WIPER", "to": "GP26"},
+    {"from": "pot:CW", "to": "3V3"},
+    {"from": "led:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_8"}
+  ],
+  "steps": [
+    "Wire the pot: one end to GND (pin 3), the other end to 3V3 (pin 36), and the wiper to GP26 (pin 31, ADC0).",
+    "Wire the LED: anode to GP15 (pin 20) through 220 Ohm, cathode to GND (pin 8).",
+    "Select the board Raspberry Pi Pico 2 (rp2040:rp2040:rpipico2) and upload the sketch. No library is needed.",
+    "Turn the knob. The LED should go from off at one end to full brightness at the other.",
+    "The sketch reads 12 bits (0 to 4095) and writes 8-bit PWM (0 to 255). It scales one to the other with the two maximums in the code, so you can see the mapping.",
+    "At 3.3 V the 220 Ohm resistor sets the LED's current: (3.3 V minus about 1.85 V) divided by 220 Ohm, or about 6.6 mA. The knob changes the duty cycle, so it changes the brightness, but the resistor still sets the top current.",
+    "Next: add a Serial print of the duty value and compare it with the knob at one end, the middle and the other end."
+  ],
+  "code": {"file": "code/pico_2_pot_dimmer/pico_2_pot_dimmer.ino", "fqbn": "rp2040:rp2040:rpipico2", "libraries": []}
+}

@@ -199,9 +199,9 @@ chip("lm358", "LM358 dual op-amp", "Two general-purpose amplifiers in one chip t
       pin("IN2P", "IN2+", "lead", "Non-inverting input of amplifier 2.", ["pin 5"]),
       pin("IN2M", "IN2-", "lead", "Inverting input of amplifier 2.", ["pin 6"]),
       pin("OUT2", "OUT2", "sig_out", "Output of amplifier 2.", ["pin 7"], drives_v="vcc"),
-      pin("VCC", "V+", "power", "Supply, 3 to 32 V (single supply).", ["pin 8", "3-32 V"], accepts=[3.0, 32.0])],
+      pin("VCC", "V+", "power", "Supply, 3 to 30 V (single supply; 32 V absolute maximum; LM358B up to 36 V).", ["pin 8", "3-30 V"], accepts=[3.0, 30.0])],
      "LM358P", "TI", "Two op-amps sharing one supply. Their inputs work all the way down to ground, which is what makes single-supply use easy.",
-     [["Supply", "3 to 32 V single (36 V for newer B grades)"], ["Amplifiers", "2"], ["Inputs", "include ground"], ["Package", "DIP-8"]],
+     [["Supply", "3 to 30 V single (32 V absolute maximum; 36 V for the LM358B)"], ["Amplifiers", "2"], ["Inputs", "include ground"], ["Package", "DIP-8"]],
      ["The output cannot reach the supply rail: on 5 V it tops out around 3.5 V.",
       "Unused amplifiers should be tied off (follower with input to ground), not left floating.",
       "It is slow (about 1 MHz). Fine for sensors, not for audio-quality or fast signals."],
@@ -381,8 +381,8 @@ chip("mcp23017", "MCP23017 I/O expander", "Sixteen extra input/output pins over 
      [pin("VDD", "VDD", "power", "Supply, 1.8 to 5.5 V.", ["pin 9"], accepts=[1.8, 5.5]),
       G("VSS", "VSS", "Ground.", ["pin 10"]),
       pin("NC11", "NC", "nc", "Not connected.", ["pin 11"]),
-      pin("SCK", "SCL", "sig_in", "I2C clock.", ["pin 12"]),
-      pin("SDA", "SDA", "io", "I2C data. Needs pull-up resistors (many boards have them).", ["pin 13"], drives_v=0),
+      pin("SCK", "SCL", "sig_in", "I2C clock. Needs a pull-up to VDD too: 4.7 kOhm is a typical choice (the datasheet gives no value). The example wiring adds it.", ["pin 12"]),
+      pin("SDA", "SDA", "io", "I2C data. Needs a pull-up to VDD: 4.7 kOhm is a typical choice (the datasheet gives no value). The example wiring adds it. Many breakout boards already have one.", ["pin 13"], drives_v=0),
       pin("NC14", "NC", "nc", "Not connected.", ["pin 14"]),
       pin("A0", "A0", "sig_in", "Address bit 0. Tie to GND or VDD; with all three low the address is 0x20.", ["pin 15"]),
       pin("A1", "A1", "sig_in", "Address bit 1.", ["pin 16"]),
@@ -429,7 +429,8 @@ chip("mcp23017", "MCP23017 I/O expander", "Sixteen extra input/output pins over 
      """, interfaces=["I2C", "GPIO"],
      wiring=[dict(pin="SCK", to=f"{UNO}:A5"), dict(pin="SDA", to=f"{UNO}:A4"), dict(pin="VDD", to=f"{UNO}:5V"), dict(pin="VSS", to=f"{UNO}:GND_1"),
              dict(pin="A0", to=f"{UNO}:GND_2", tie=True), dict(pin="A1", to=f"{UNO}:GND_2", tie=True), dict(pin="A2", to=f"{UNO}:GND_2", tie=True),
-             dict(pin="RESET", to=f"{UNO}:5V", tie=True)])
+             dict(pin="RESET", to=f"{UNO}:5V", tie=True),
+             dict(pin="SCK", to=f"{UNO}:5V", via="4.7 kOhm"), dict(pin="SDA", to=f"{UNO}:5V", via="4.7 kOhm")])
 
 # ------------------------------------------------------------------ ATmega328P
 def avr(pid, name, text, tags, kind="io"):
@@ -484,12 +485,12 @@ chip("attiny85", "ATtiny85", "A whole microcontroller in 8 pins: 8 KB of flash a
       pin("PB0", "PB0", "io", "I/O, PWM, MOSI and I2C SDA (USI).", ["pin 5", "PWM", "SDA"], drives_v="vcc"),
       pin("PB1", "PB1", "io", "I/O, PWM, MISO.", ["pin 6", "PWM"], drives_v="vcc"),
       pin("PB2", "PB2", "io", "I/O, analog input ADC1, SCK and I2C SCL (USI).", ["pin 7", "ADC1", "SCL"], drives_v="vcc"),
-      pin("VCC", "VCC", "power", "Supply, 2.7 to 5.5 V (1.8 V for the ATtiny85V).", ["pin 8"], accepts=[1.8, 5.5])],
+      pin("VCC", "VCC", "power", "Supply, 2.7 to 5.5 V (1.8 V for the ATtiny85V).", ["pin 8"], accepts=[2.7, 5.5])],
      "ATTINY85", "-20PU", "An 8-bit AVR core with 8 KB flash, 512 bytes each of RAM and EEPROM, two timers and an ADC.",
      [["Flash / SRAM / EEPROM", "8 KB / 512 B / 512 B"], ["Supply", "2.7 to 5.5 V (V version 1.8 V)"], ["I/O", "6 (5 without giving up reset)"], ["Package", "DIP-8"]],
      ["It has no USB and no serial port. Program it with an Uno running 'Arduino as ISP'.",
       "Install a core (ATTinyCore) to compile for it from the Arduino IDE.",
-      "Out of the box it runs at 1 MHz. Burn the bootloader/fuses to get 8 MHz.",
+      "Out of the box it runs at 1 MHz: the CKDIV8 fuse divides the 8 MHz RC clock by 8. Change the fuses with a programmer to run at 8 MHz.",
       "There is no hardware I2C; libraries use the USI unit instead."],
      [S("Microchip ATtiny25/45/85 datasheet (PDF)", "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2586-AVR-8-bit-Microcontroller-ATtiny25-ATtiny45-ATtiny85_Datasheet.pdf", "pinout, memory, supply")],
      "Fade an LED", "fade_tiny", """
@@ -561,8 +562,8 @@ chip("24lc256", "24LC256 EEPROM", "32 KB of memory that keeps its contents with 
       pin("A1", "A1", "sig_in", "Address bit 1.", ["pin 2"]),
       pin("A2", "A2", "sig_in", "Address bit 2.", ["pin 3"]),
       G("VSS", "VSS", "Ground.", ["pin 4"]),
-      pin("SDA", "SDA", "io", "I2C data. Needs a pull-up resistor.", ["pin 5"], drives_v=0),
-      pin("SCL", "SCL", "sig_in", "I2C clock.", ["pin 6"]),
+      pin("SDA", "SDA", "io", "I2C data, open drain. Needs a pull-up to VCC: the datasheet's typical value is 10 kOhm at 100 kHz (2 kOhm at 400 kHz). The example wiring adds 10 kOhm.", ["pin 5"], drives_v=0),
+      pin("SCL", "SCL", "sig_in", "I2C clock. Needs a pull-up to VCC too: 10 kOhm, the same as SDA, in the example wiring.", ["pin 6"]),
       pin("WP", "WP", "sig_in", "Write protect. High blocks all writes; tie to GND to allow them.", ["pin 7"]),
       pin("VCC", "VCC", "power", "Supply, 2.5 to 5.5 V.", ["pin 8"], accepts=[2.5, 5.5])],
      "24LC256", "-I/P", "A 256-kilobit (32 KB) EEPROM array with an I2C interface and a 64-byte write buffer.",
@@ -608,7 +609,8 @@ chip("24lc256", "24LC256 EEPROM", "32 KB of memory that keeps its contents with 
      void loop() {}
      """, interfaces=["I2C"],
      wiring=[dict(pin="SDA", to=f"{UNO}:A4"), dict(pin="SCL", to=f"{UNO}:A5"), dict(pin="VCC", to=f"{UNO}:5V"), dict(pin="VSS", to=f"{UNO}:GND_1"),
-             dict(pin="WP", to=f"{UNO}:GND_2", tie=True), dict(pin="A0", to=f"{UNO}:GND_2", tie=True), dict(pin="A1", to=f"{UNO}:GND_2", tie=True), dict(pin="A2", to=f"{UNO}:GND_2", tie=True)])
+             dict(pin="WP", to=f"{UNO}:GND_2", tie=True), dict(pin="A0", to=f"{UNO}:GND_2", tie=True), dict(pin="A1", to=f"{UNO}:GND_2", tie=True), dict(pin="A2", to=f"{UNO}:GND_2", tie=True),
+             dict(pin="SDA", to=f"{UNO}:5V", via="10 kOhm"), dict(pin="SCL", to=f"{UNO}:5V", via="10 kOhm")])
 
 # ------------------------------------------------------------------ CD4017B
 Qd = lambda k, n: pin(f"Q{k}", f"Q{k}", "sig_out", f"Decoded output {k}: high during count {k}, low otherwise.", [f"pin {n}"], drives_v="vcc")

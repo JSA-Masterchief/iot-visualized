@@ -1,0 +1,69 @@
+{
+  "id": "bme280-oled-weather",
+  "title": "Weather on an OLED",
+  "summary": "A BME280 reads temperature, humidity and pressure, and a small OLED shows the readings every 3 seconds.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "env",
+      "id": "bme280"
+    },
+    {
+      "ref": "screen",
+      "id": "adafruit-oled-128x32-i2c"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "env:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "env:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "env:SCK",
+      "to": "SCL"
+    },
+    {
+      "from": "env:SDI",
+      "to": "SDA"
+    },
+    {
+      "from": "screen:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "screen:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "screen:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "screen:SDA",
+      "to": "SDA"
+    }
+  ],
+  "steps": [
+    "Wire the BME280 in I2C mode: VIN to 5V, GND to GND, SCK to SCL, SDI to SDA. Leave SDO and CS empty.",
+    "Wire the OLED: VIN to 5V, GND to GND, SCL to SCL, SDA to SDA.",
+    "Install 'Adafruit BME280 Library', 'Adafruit Unified Sensor', 'Adafruit SSD1306' and 'Adafruit GFX Library'. Upload bme280_oled_weather.ino.",
+    "The screen shows temperature and humidity on the top line and pressure below. Breathe gently on the sensor: the humidity reading should rise.",
+    "If the BME280 is not found, its address is different. Tie SDO to GND and change begin(0x77) to begin(0x76) in the sketch.",
+    "Pressure changes with the weather and with height. It is not a height reading, so do not use it as an altimeter without today's sea-level pressure."
+  ],
+  "code": {
+    "file": "code/bme280_oled_weather/bme280_oled_weather.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit BME280 Library",
+      "Adafruit Unified Sensor",
+      "Adafruit SSD1306",
+      "Adafruit GFX Library"
+    ]
+  }
+}

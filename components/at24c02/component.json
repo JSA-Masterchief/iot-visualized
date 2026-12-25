@@ -74,7 +74,7 @@
    "id": "SDA",
    "name": "SDA",
    "kind": "io",
-   "text": "Serial data. Open-drain, so it needs a pull-up resistor to the bus voltage (4.7 kOhm is typical).",
+   "text": "Serial data. Open-drain, so it needs a pull-up resistor to the bus voltage. 4.7 kOhm is a typical choice (the datasheet gives no value); the example wiring adds it.",
    "tags": [
     "pin 5"
    ]
@@ -83,7 +83,7 @@
    "id": "SCL",
    "name": "SCL",
    "kind": "sig_in",
-   "text": "Serial clock. Open-drain input, it needs its own pull-up to the bus voltage.",
+   "text": "Serial clock. It needs its own pull-up to the bus voltage: 4.7 kOhm is a typical choice; the example wiring adds it.",
    "tags": [
     "pin 6"
    ]
@@ -125,7 +125,7 @@
  ],
  "gotchas": [
   "Wait 5 ms after each write before you talk to the chip again. A read during a write cycle gets no answer.",
-  "Pull-up resistors on SDA and SCL are needed unless your board or module already has them.",
+  "Pull-up resistors on SDA and SCL are needed. The Uno has none on its board, so the example wiring adds 4.7 kOhm on each line.",
   "The datasheet is the older Atmel AT24C01A/02/04/08A/16A family. Newer AT24C02B parts have different specs, so check the suffix on your chip."
  ],
  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the Atmel AT24C01A/02/04/08A/16A datasheet.",
@@ -184,6 +184,16 @@
   {
    "pin": "VCC",
    "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:5V",
+   "via": "4.7 kOhm"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:5V",
+   "via": "4.7 kOhm"
   }
  ]
 }

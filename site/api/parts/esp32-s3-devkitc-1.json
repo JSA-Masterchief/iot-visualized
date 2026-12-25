@@ -18,7 +18,7 @@
    "USB"
   ],
   "logic_v": 3.3,
-  "max_input_v": 3.6,
+  "max_input_v": 3.3,
   "specs": [
    [
     "Module",
@@ -202,8 +202,8 @@
    {
     "id": "J1_13",
     "name": "IO3",
-    "kind": "gpio",
-    "text": "RTC_GPIO3, GPIO3, TOUCH3, ADC1_CH2. 3.3 V logic, not 5 V tolerant.",
+    "kind": "strap",
+    "text": "RTC_GPIO3, GPIO3, TOUCH3, ADC1_CH2. Strapping pin: the chip latches its level at power-up or reset as a boot or chip option (see the datasheet's strapping table), so do not force it with a strong pull. 3.3 V logic, not 5 V tolerant.",
     "tags": [
      "J1-13"
     ],
@@ -218,8 +218,8 @@
    {
     "id": "J1_14",
     "name": "IO46",
-    "kind": "gpio",
-    "text": "GPIO46. 3.3 V logic, not 5 V tolerant.",
+    "kind": "strap",
+    "text": "GPIO46. Strapping pin: the chip latches its level at power-up or reset as a boot or chip option (see the datasheet's strapping table), so do not force it with a strong pull. 3.3 V logic, not 5 V tolerant.",
     "tags": [
      "J1-14"
     ],
@@ -354,7 +354,7 @@
     "id": "J3_2",
     "name": "TX",
     "kind": "uart",
-    "text": "U0TXD, GPIO43, CLK_OUT1 (serial transmit). The board's serial console uses this. 3.3 V logic, not 5 V tolerant.",
+    "text": "U0TXD, GPIO43, CLK_OUT1 (serial transmit). It goes to the board's USB-to-UART bridge, which carries uploads and the serial console. 3.3 V logic, not 5 V tolerant.",
     "tags": [
      "J3-2"
     ],
@@ -367,7 +367,7 @@
     "id": "J3_3",
     "name": "RX",
     "kind": "uart",
-    "text": "U0RXD, GPIO44, CLK_OUT2 (serial receive). The board's serial console uses this. 3.3 V logic, not 5 V tolerant.",
+    "text": "U0RXD, GPIO44, CLK_OUT2 (serial receive). It goes to the board's USB-to-UART bridge, which carries uploads and the serial console. 3.3 V logic, not 5 V tolerant.",
     "tags": [
      "J3-3"
     ],
@@ -507,8 +507,8 @@
    {
     "id": "J3_14",
     "name": "IO0",
-    "kind": "gpio",
-    "text": "RTC_GPIO0, GPIO0 (the boot select pin). 3.3 V logic, not 5 V tolerant.",
+    "kind": "strap",
+    "text": "RTC_GPIO0, GPIO0 (the boot select pin). Strapping pin: the chip latches its level at power-up or reset as a boot or chip option (see the datasheet's strapping table), so do not force it with a strong pull. 3.3 V logic, not 5 V tolerant.",
     "tags": [
      "J3-14"
     ],
@@ -521,8 +521,8 @@
    {
     "id": "J3_15",
     "name": "IO45",
-    "kind": "gpio",
-    "text": "GPIO45. 3.3 V logic, not 5 V tolerant.",
+    "kind": "strap",
+    "text": "GPIO45. Strapping pin: the chip latches its level at power-up or reset as a boot or chip option (see the datasheet's strapping table), so do not force it with a strong pull. 3.3 V logic, not 5 V tolerant.",
     "tags": [
      "J3-15"
     ],
@@ -650,8 +650,8 @@
   "gotchas": [
    "The 5V pin is the input from USB, not a logic level. Connect only 3.3 V signals to the GPIO pins.",
    "GPIO19 and GPIO20 are the native USB data lines. Using them as plain GPIO breaks native USB.",
-   "GPIO43 and GPIO44 are the serial console pins (U0TXD and U0RXD) used by the serial bridge.",
-   "This entry follows the v1.1 guide (RGB LED on GPIO38). The guide lists an older v1.0 board too, so check the board's revision label."
+   "GPIO43 and GPIO44 are the serial pins (U0TXD and U0RXD) for the USB-to-UART bridge. On modules with octal flash or PSRAM (for example the N16R8 boards), GPIO35, GPIO36 and GPIO37 are used by that memory and are not free.",
+   "The RGB LED is on GPIO38 on the v1.1 board. The v1.0 board uses GPIO48 (the guide), and the Arduino core also defines LED_BUILTIN as GPIO48, so the on-board LED is dark on a v1.1 board unless you use GPIO38."
   ],
   "sources": [
    {
@@ -663,6 +663,11 @@
     "label": "ESP32-S3-DevKitC-1 v1.1 dimension drawing (PDF)",
     "url": "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.pdf",
     "used_for": "board size 25.40 x 62.74 mm and 2.54 mm pitch"
+   },
+   {
+    "label": "Arduino-ESP32 3.2.0 esp32s3 board variant (pins_arduino.h)",
+    "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/3.2.0/variants/esp32s3/pins_arduino.h",
+    "used_for": "PIN_RGB_LED 48, so LED_BUILTIN and RGB_BUILTIN are GPIO48 in the core"
    },
    {
     "label": "ESP32-S3 Series Datasheet v2.2: Table 2-1 Pin Overview, Table 2-4 IO MUX Functions, Table 2-8 Analog Functions, Table 2-14 flash/PSRAM mapping, Table 3-1 strapping pins, Table 3-5 JTAG source",

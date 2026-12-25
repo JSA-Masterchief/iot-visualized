@@ -23,7 +23,7 @@
   ],
   [
    "I2C address",
-   "0x40 or 0x41 (ADDR pin)"
+   "0x40 or 0x41 (ADDR pin, sensor IC_Add)"
   ],
   [
    "Extras",
@@ -35,7 +35,7 @@
    "id": "VIN",
    "name": "VIN",
    "kind": "power",
-   "text": "Power in, 3 to 5 V. The onboard regulator makes the 3.3 V the sensor needs, so you can power it from either a 3.3 V or a 5 V board.",
+   "text": "Power in. The product page says the sensor works with 3.3 V to 5 V power and logic.",
    "tags": [],
    "accepts": [
     3.0,
@@ -53,14 +53,14 @@
    "id": "SCL",
    "name": "SCL",
    "kind": "sig_in",
-   "text": "I2C clock. Level-shifted and pulled up on the board, so it works with 3.3 V and 5 V boards.",
+   "text": "I2C clock. Connect it to your board's SCL.",
    "tags": []
   },
   {
    "id": "SDA",
    "name": "SDA",
    "kind": "io",
-   "text": "I2C data. Level-shifted and pulled up on the board.",
+   "text": "I2C data. Connect it to your board's SDA.",
    "tags": [],
    "drives_v": 0
   },
@@ -68,14 +68,14 @@
    "id": "RST",
    "name": "RST",
    "kind": "sig_in",
-   "text": "Hardware reset pin for the sensor. Leave it unconnected for normal use.",
+   "text": "Reset input (sensor pin RST): a pulse of at least 1 us resets the sensor. If you do not use it, the datasheet recommends a 10 kOhm pull-up to VDD.",
    "tags": []
   },
   {
    "id": "ADDR",
    "name": "ADDR",
    "kind": "sig_in",
-   "text": "Address select, so two HTU31-D sensors can share one I2C bus: the addresses are 0x40 and 0x41.",
+   "text": "Address select (the sensor's IC_Add pin): to GND gives 0x40, to VDD through 10 kOhm gives 0x41, so two sensors can share one bus. Hold it steady during each I2C transfer (datasheet).",
    "tags": []
   }
  ],
@@ -107,6 +107,11 @@
    "label": "Adafruit PCB files: Adafruit-HTU31-PCB",
    "url": "https://github.com/adafruit/Adafruit-HTU31-PCB",
    "used_for": "board outline, header positions and labels, component placement"
+  },
+  {
+   "label": "HTU31D datasheet (TE Connectivity REV3, copy on SparkFun CDN)",
+   "url": "https://cdn.sparkfun.com/assets/0/8/1/7/2/ENG_DS_HTU31_RHT_SENSOR_IC_3.pdf",
+   "used_for": "I2C address 0x40 (IC_Add pin to GND) or 0x41 (IC_Add to VDD through 10 kOhm); RST pin pulse width and unused-pin recommendation"
   }
  ],
  "code": {

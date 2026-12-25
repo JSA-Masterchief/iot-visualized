@@ -1,0 +1,157 @@
+{
+ "id": "waveshare-rtc-watchdog-hat",
+ "name": "Waveshare RTC WatchDog HAT",
+ "category": "module",
+ "summary": "A pHAT-size board with a DS3231 real-time clock on I2C and a MAX705 watchdog that the Pi must keep feeding on GPIO4.",
+ "interfaces": [
+  "I2C",
+  "GPIO watchdog"
+ ],
+ "specs": [
+  [
+   "Form factor",
+   "65 x 30.5 mm (wiki)"
+  ],
+  [
+   "RTC",
+   "DS3231SN, I2C, with a backup battery holder (wiki)"
+  ],
+  [
+   "Watchdog",
+   "MAX705 (wiki)"
+  ],
+  [
+   "Power supply",
+   "5 V (wiki)"
+  ]
+ ],
+ "gotchas": [
+  "The watchdog must be fed on GPIO4 (the wiki's D4 pin). If it is not fed in time, the MAX705 cuts the power and the Pi restarts.",
+  "The wiki's timeout is T = 0.7 x R x C + 1.6 s, with R = 5.1 MOhm and C = 44 uF by default.",
+  "Enable I2C with raspi-config first, so the RTC appears."
+ ],
+ "model_notes": "The outline is the wiki's 30.5 x 65 mm, drawn as a 65 x 30.5 pHAT. The hole layout is the uHAT (pHAT) layout, assumed for this board. The I2C pins are the Pi's I2C1 pins (GPIO2 and GPIO3), because the wiki names the I2C interface without pin numbers. The watchdog pin is the wiki's D4, which is GPIO4 (the wiki writes D-numbers for BCM pins, as on its RS485/CAN HAT (B) table). The chips and the battery holder are placed by eye.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: RTC WatchDog HAT",
+   "url": "https://www.waveshare.com/wiki/RTC_WatchDog_HAT",
+   "used_for": "30.5 x 65 mm, DS3231SN on I2C, MAX705 watchdog, 5 V supply, D4 pin feed, watchdog timeout formula"
+  },
+  {
+   "label": "Raspberry Pi uHAT mechanical specification (pHAT size)",
+   "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/uhat-board-mechanical.pdf",
+   "used_for": "65 x 30 mm outline and hole layout"
+  },
+  {
+   "label": "Raspberry Pi 4 datasheet (40-pin header)",
+   "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+   "used_for": "physical pin numbers of GPIO2 (pin 3), GPIO3 (pin 5), GPIO4 (pin 7) and the 5 V and ground pins"
+  }
+ ],
+ "code": {
+  "title": "Read the RTC and feed the watchdog",
+  "fqbn": "python",
+  "libraries": [
+   "gpiozero"
+  ],
+  "file": "code/rtc_watchdog/rtc_watchdog.py"
+ },
+ "pins": [
+  {
+   "id": "5V",
+   "name": "5 V in",
+   "kind": "power",
+   "text": "5 V power input (the wiki's parameters list Power Supply 5V). Pin 2 is one of the header's 5 V pins.",
+   "tags": [
+    "pin 2"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND_6",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "GPIO2",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data for the DS3231 real-time clock (GPIO2, SDA1). The wiki names the I2C interface without pin numbers, so the Pi's I2C1 pins are used.",
+   "tags": [
+    "pin 3",
+    "I2C1 SDA"
+   ]
+  },
+  {
+   "id": "GPIO3",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock for the DS3231 real-time clock (GPIO3, SCL1).",
+   "tags": [
+    "pin 5",
+    "I2C1 SCL"
+   ]
+  },
+  {
+   "id": "GPIO4",
+   "name": "WDT",
+   "kind": "sig_in",
+   "text": "Watchdog feed line. The wiki calls it the D4 pin: the MAX705 watchdog is fed when this pin toggles.",
+   "tags": [
+    "pin 7",
+    "watchdog feed"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "ds3231",
+   "name": "DS3231SN real-time clock",
+   "text": "A high precision real-time clock on I2C (wiki). Placed by eye."
+  },
+  {
+   "id": "max705",
+   "name": "MAX705 watchdog",
+   "text": "The watchdog chip. If it is not fed in time it cuts the power and the Pi restarts (wiki)."
+  },
+  {
+   "id": "battery_holder",
+   "name": "Backup battery holder",
+   "text": "The holder for the RTC's backup battery (wiki). Placed by eye."
+  },
+  {
+   "id": "socket",
+   "name": "2 x 20 socket",
+   "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+  }
+ ],
+ "wiring": [
+  {
+   "pin": "5V",
+   "to": "raspberry-pi-4-model-b:P2"
+  },
+  {
+   "pin": "GND_6",
+   "to": "raspberry-pi-4-model-b:P6"
+  },
+  {
+   "pin": "GPIO2",
+   "to": "raspberry-pi-4-model-b:P3"
+  },
+  {
+   "pin": "GPIO3",
+   "to": "raspberry-pi-4-model-b:P5"
+  },
+  {
+   "pin": "GPIO4",
+   "to": "raspberry-pi-4-model-b:P7"
+  }
+ ]
+}

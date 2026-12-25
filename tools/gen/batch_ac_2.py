@@ -486,7 +486,7 @@ add(cid="74ac175", src="CD", fam="AC", label="CD74AC175", pdf="cd74ac175.pdf", f
 # ------------------------------------------------------------------ 109 dual JK flip-flop (16-pin)
 SPEC109 = [
     ("CLR1", "1CLR (active low)", "in", "Asynchronous clear for flip-flop 1, active LOW. Forces 1Q LOW while held LOW."),
-    ("J1", "1J", "in", "J input for flip-flop 1. Sampled on the falling edge of CLK."),
+    ("J1", "1J", "in", "J input for flip-flop 1. Sampled on the rising edge of CLK."),
     ("K1", "1K (active low)", "in", "Active-LOW K input for flip-flop 1. K-bar LOW means K is active."),
     ("CLK1", "1CLK", "in", "Clock for flip-flop 1."),
     ("PRE1", "1PRE (active low)", "in", "Asynchronous preset for flip-flop 1, active LOW. Forces 1Q HIGH while held LOW."),
@@ -504,10 +504,10 @@ SPEC109 = [
 ]
 USED109 = [("CLK1", "D2"), ("Q1", "D3")]
 TIES109 = [("J1", "H"), ("K1", "L"), ("PRE1", "H"), ("CLR1", "H"), ("J2", "L"), ("K2", "H"), ("PRE2", "H"), ("CLR2", "H")]
-SK109 = sk("CD74AC109 / CD74ACT109: dual JK flip-flop, toggle mode on flip-flop 1", r"""
+SK109 = sk("CD74AC109: dual JK flip-flop, toggle mode on flip-flop 1", r"""
 // Flip-flop 1 is a toggle flip-flop: J (pin 2) tied HIGH, K-bar (pin 3) tied LOW (so K is active), clear and preset
 // tied HIGH (inactive). CLK (pin 4) on D2, output 1Q (pin 6) read on D3.
-// Each falling edge of CLK toggles 1Q. The sketch makes CLK edges and prints the output.
+// Each rising edge of CLK toggles 1Q. The sketch makes CLK edges and prints the output.
 const int CLK_PIN = 2;
 const int Q_PIN = 3;
 
@@ -541,7 +541,7 @@ add(cid="74ac109", src="CD", fam="AC", label="CD74AC109", pdf="cd74ac109.pdf", f
     summary="Two JK flip-flops, each with an asynchronous active-LOW preset and clear. With J high and K-bar low, each clock "
             "edge toggles the output.",
     inside="Two JK edge-triggered flip-flops, each with an active-LOW asynchronous preset and an active-LOW asynchronous clear.",
-    spec=SPEC109, specs=[["Clock", "Falling edge of CLK for data sampling; the datasheet's toggle mode is per CLK edge"],
+    spec=SPEC109, specs=[["Clock", "Rising edge of CLK (positive-edge triggered); J and K are sampled on that edge"],
                          ["Preset and clear", "active LOW, asynchronous"]],
     gotchas=["The K input here is active LOW (K-bar). Tying K-bar LOW makes K active, which is how the toggle example is wired.",
              "Preset and clear are asynchronous and override the clock: a LOW on either forces the output, whatever J and K are doing.",

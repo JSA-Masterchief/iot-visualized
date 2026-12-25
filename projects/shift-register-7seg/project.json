@@ -1,0 +1,106 @@
+{
+  "id": "shift-register-7seg",
+  "title": "Count 0 to 9 with a shift register",
+  "summary": "A 74HC595 drives one 7-segment digit from three Arduino pins, counting 0 to 9 once a second.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "sr",
+      "id": "74hc595"
+    },
+    {
+      "ref": "seg",
+      "id": "seven-segment-5161as"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "sr:SER",
+      "to": "D11"
+    },
+    {
+      "from": "sr:SRCLK",
+      "to": "D12"
+    },
+    {
+      "from": "sr:RCLK",
+      "to": "D8"
+    },
+    {
+      "from": "sr:OE",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "sr:SRCLR",
+      "to": "5V",
+      "tie": true
+    },
+    {
+      "from": "sr:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "sr:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "seg:A",
+      "to": "sr:QA",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "seg:B",
+      "to": "sr:QB",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "seg:C",
+      "to": "sr:QC",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "seg:D",
+      "to": "sr:QD",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "seg:E",
+      "to": "sr:QE",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "seg:F",
+      "to": "sr:QF",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "seg:G",
+      "to": "sr:QG",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "seg:DP",
+      "to": "sr:QH",
+      "via": "680 Ohm"
+    },
+    {
+      "from": "seg:COM_3",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the 74HC595 as in the knight rider build: SER to D11, SRCLK to D12, RCLK to D8, SRCLR to 5V, OE to GND, VCC to 5V, GND to GND.",
+    "Wire the 7-segment digit: segments A to G and DP go to QA through QH in that order, each through a 680 Ohm resistor. The site's 74HC595 page says each output drives about 6 mA, so the larger resistor keeps the chip cool.",
+    "Connect the common pin (COM_3) to GND. Use the letters printed on the part's pins: they are the segment names.",
+    "Upload shift_register_7seg.ino. The digit should count from 0 to 9, one step each second.",
+    "If a digit shows the wrong shape, one segment is on the wrong output. Check its wire against the bit list in the sketch.",
+    "Try: make the decimal point blink by setting bit 7 (DP) in each pattern."
+  ],
+  "code": {
+    "file": "code/shift_register_7seg/shift_register_7seg.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

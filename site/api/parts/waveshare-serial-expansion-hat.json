@@ -1,0 +1,123 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-serial-expansion-hat",
+  "name": "Waveshare Serial Expansion HAT",
+  "category": "module",
+  "summary": "A pHAT-size board that adds two UART channels and eight GPIO pins over I2C, with an SC16IS752.",
+  "interfaces": [
+   "I2C",
+   "UART"
+  ],
+  "specs": [
+   [
+    "Form factor",
+    "65 x 30 mm (wiki)"
+   ],
+   [
+    "Chip",
+    "SC16IS752: two UARTs and eight programmable I/O pins (wiki)"
+   ],
+   [
+    "Interface",
+    "I2C (wiki)"
+   ],
+   [
+    "I2C address",
+    "0x48 by default; A0 and A1 change it with 0 ohm resistors (wiki)"
+   ],
+   [
+    "Stacking",
+    "up to 16 modules by address (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GPIO2",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (GPIO2, SDA1) to the SC16IS752. The wiki gives the I2C interface; the Pi's I2C1 pins are the bus.",
+    "tags": [
+     "pin 3",
+     "I2C1 SDA"
+    ]
+   },
+   {
+    "id": "GPIO3",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock (GPIO3, SCL1) to the SC16IS752.",
+    "tags": [
+     "pin 5",
+     "I2C1 SCL"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "sc16is752",
+    "name": "SC16IS752 dual UART",
+    "text": "A dual UART chip on I2C, with eight extra GPIO pins (wiki). Placed by eye."
+   },
+   {
+    "id": "uart_a",
+    "name": "UART channel A",
+    "text": "The first of the two UART channels (wiki: 2-ch UART). Placed by eye."
+   },
+   {
+    "id": "uart_b",
+    "name": "UART channel B",
+    "text": "The second UART channel. Placed by eye."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "Enable I2C with raspi-config first.",
+   "The default address is 0x48. Boards on the same bus need different addresses, set by the A0 and A1 resistors.",
+   "The wiki says older boards wire the interrupt pin straight to a Pi GPIO, and newer boards set it by resistor. The model does not wire the interrupt."
+  ],
+  "wiring": [
+   {
+    "pin": "GPIO2",
+    "to": "raspberry-pi-4-model-b:P3"
+   },
+   {
+    "pin": "GPIO3",
+    "to": "raspberry-pi-4-model-b:P5"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: Serial Expansion HAT",
+    "url": "https://www.waveshare.com/wiki/Serial_Expansion_HAT",
+    "used_for": "65 x 30 mm, SC16IS752 on I2C, 2-ch UART and 8 GPIO, default address 0x48, A0 and A1 resistors, stacking up to 16"
+   },
+   {
+    "label": "Raspberry Pi uHAT mechanical specification (pHAT size)",
+    "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/uhat-board-mechanical.pdf",
+    "used_for": "65 x 30 mm outline and hole layout"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers of GPIO2 (pin 3) and GPIO3 (pin 5)"
+   }
+  ],
+  "model_notes": "The outline 65 x 30 mm is the wiki's (exact). The hole layout is the uHAT (pHAT) layout, assumed for this board. Only the I2C pins are modelled: the wiki names the I2C interface and the Pi's I2C1 pins (GPIO2 and GPIO3) are the bus. The interrupt pin depends on the board version and resistors, so it is left out. The chip and UART connectors are placed by eye.",
+  "code": {
+   "title": "Check the Serial Expansion HAT address",
+   "fqbn": "python",
+   "libraries": [
+    "smbus2"
+   ],
+   "file": "code/address_check/address_check.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-serial-expansion-hat/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-serial-expansion-hat/model.glb"
+ }
+}

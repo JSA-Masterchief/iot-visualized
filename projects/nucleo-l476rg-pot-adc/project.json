@@ -1,0 +1,21 @@
+{
+  "id": "nucleo-l476rg-pot-adc",
+  "title": "Pot ADC meter on the Nucleo L476RG",
+  "summary": "A 10 kOhm pot on the Nucleo-64 L476RG's A0 pin prints its wiper voltage, read with the 12-bit ADC.",
+  "level": "beginner",
+  "board": "nucleo-l476rg",
+  "parts": [{"ref": "pot", "id": "potentiometer"}],
+  "wiring": [
+    {"from": "pot:CCW", "to": "GND_1"},
+    {"from": "pot:WIPER", "to": "A0"},
+    {"from": "pot:CW", "to": "3V3"}
+  ],
+  "steps": [
+    "Wire the pot: one end to GND_1, the other end to 3V3, and the wiper to A0. Use the 3V3 pin, not 5V, because the board's I/O is 3.3 V logic.",
+    "Select the board Nucleo-64 L476RG (STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_L476RG) and upload the sketch. The STM32 core is already installed. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Turn the knob. The volts should go from close to 0 V to close to 3.3 V.",
+    "The sketch sets the ADC to 12 bits with analogReadResolution(12), so the raw count runs from 0 to 4095.",
+    "Next: print the raw count only and watch how little it jitters with the wiper still. Then add the 16-read average and compare."
+  ],
+  "code": {"file": "code/nucleo_l476rg_pot_adc/nucleo_l476rg_pot_adc.ino", "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_L476RG", "libraries": []}
+}
