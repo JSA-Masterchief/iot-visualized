@@ -415,7 +415,8 @@ def compile_all(comps, errs):
     run = lambda *a: subprocess.run([cli, *a], capture_output=True, text=True, env=env,
                                     encoding="utf-8", errors="replace")
     only_ids = set(filter(None, os.environ.get("ONLY", "").split(",")))
-    libs = sorted({l for cid, c in comps.items() if not only_ids or cid in only_ids for l in c["code"].get("libraries", [])})
+    libs = sorted({l for cid, c in comps.items() if (not only_ids or cid in only_ids) and c["code"]["fqbn"] not in ("python", "micropython")
+                   for l in c["code"].get("libraries", [])})   # python parts list pip packages
     if libs:
         r = run("lib", "install", *libs)
         if r.returncode != 0:
