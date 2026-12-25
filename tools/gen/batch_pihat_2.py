@@ -46,6 +46,30 @@ COL0 = -24.13            # first column of the header (20 columns at 2.54 mm, ce
 BLUE = "(0.03, 0.14, 0.42)"
 
 
+# Build.py helper text shared by the HATs that draw servo headers and screw terminals.
+SERVO_BLOCK_FN = [
+    'def servo_block(name, cols, x, y):',
+    '    """cols x 3 male header pins (0.1 in) on a black base, centred on (x, y)."""',
+    '    w = cols * 2.54',
+    '    kit.box(name + "_base", w, 7.62, 2.5, x, y, BT, P["plastic"], 0.15)',
+    '    for i in range(cols):',
+    '        for j in range(3):',
+    '            kit.box(name + "_pin", 0.64, 0.64, 8.0, x - w / 2 + 1.27 + i * 2.54, y + (j - 1) * 2.54, BT + 0.5, P["gold"], 0.05)',
+]
+TBLOCK_FN = [
+    'BLUE_TB = kit.mat("terminal_blue", (0.02, 0.12, 0.5), 0, .45)',
+    'def tblock(name, n, x, y, pitch=5.08, depth=8.0, h=9.0):',
+    '    """A screw terminal block: n ways, wire openings on the -y face, a screw head with a slot on top of each way."""',
+    '    w = n * pitch',
+    '    kit.box(name, w, depth, h, x, y, BT, BLUE_TB, 0.2)',
+    '    for i in range(n):',
+    '        cx = x - w / 2 + pitch * (i + 0.5)',
+    '        kit.cyl(name + "_screw", 1.8, 0.5, cx, y + 1.0, BT + h, P["steel"], 24)',
+    '        kit.box(name + "_slot", 2.6, 0.45, 0.2, cx, y + 1.0, BT + h + 0.5, P["ic"])',
+    '        kit.box(name + "_wire", 3.4, 0.3, 3.6, cx, y - depth / 2 - 0.05, BT + 2.4, P["ic"])',
+]
+
+
 def geom(w, h, hy, holes):
     return dict(W=w, H=h, HY=hy, holes=holes, colour=BLUE)
 
@@ -94,9 +118,19 @@ def build_text(doc, g, body_lines, pins, parts):
         f'kit.box("socket", 50.8, 5.08, 8.5, 0.0, {HY}, -8.5, P["plastic"], 0.2)',
         '# the socket is soldered through the board: its 40 pads show on top',
     ]
+    if g.get("socket_holes", True):
+        # the open face of the socket (down): a 2 x 20 grid of square contact openings with a gold contact in each
+        lines += [
+            'for _c in range(20):',
+            '    for _r in (-1.27, 1.27):',
+            f'        kit.box("socket_mouth", 1.5, 1.5, 0.06, {COL0} + _c * 2.54, {HY} + _r, -8.56, P["ic"])',
+            f'        kit.box("socket_contact", 0.9, 0.9, 0.1, {COL0} + _c * 2.54, {HY} + _r, -8.6, P["gold"])',
+        ]
     for no in range(1, 41):
         x, y = pin_xy(no, HY)
         lines.append(f'kit.box("pad", 1.7, 1.7, 0.06, {x}, {y}, BT, P["gold"])')
+    for fn in g.get("fns", ()):
+        lines += fn
     lines += body_lines
     for d, no in pins:
         x, y = pin_xy(no, HY)
@@ -135,11 +169,12 @@ EPD75_PINS = [
 ]
 EPD75_BODY = [
     'kit.box("driver_chip", 6.0, 6.0, 1.2, -18.0, 0.0, BT, P["ic"], 0.1)',
-    'kit.box("panel_connector", 12.0, 3.0, 3.0, 22.0, 0.0, BT, P["plastic"], 0.2)',
+    'kit.box("panel_connector", 12.0, 3.0, 3.0, 12.0, -12.6, BT, P["plastic"], 0.2)',
+    'kit.box("panel_connector_flap", 10.4, 1.4, 0.5, 12.0, -12.0, BT + 3.0, P["ceramic"], 0.1)',
 ]
 EPD75_PARTS = [
     (part("driver_chip", "Panel driver chip", "The chip on the driver board that drives the panel. The wiki text read does not name it. Placed by eye."), -18.0, 0.0, BT + 1.2),
-    (part("panel_connector", "Panel flat-cable connector", "The connector for the flat cable to the 7.5 inch panel. The panel (170.2 x 111.2 mm) is far wider than the board, so it is not drawn; the wiki gives its size but not its place."), 22.0, 0.0, BT + 3.0),
+    (part("panel_connector", "Panel flat-cable connector", "The connector for the flat cable to the 7.5 inch panel. The panel (170.2 x 111.2 mm) is a separate part joined by that cable and is far wider than the board, so it is not drawn. Placed on the bottom edge by eye."), 12.0, -12.6, BT + 3.5),
 ]
 EPD75_SKETCH = '''
 # Check the SPI device and read the BUSY line of the 7.5 inch e-Paper HAT.
@@ -587,12 +622,16 @@ PANTILT_PINS = [
 PANTILT_BODY = [
     'kit.box("pca9685", 6.0, 6.0, 1.2, -14.0, -2.0, BT, P["ic"], 0.1)',
     'kit.box("tsl2581", 3.0, 3.0, 1.0, 8.0, -2.0, BT, P["ic"], 0.1)',
-    'kit.box("servo_headers", 40.6, 2.54, 8.0, 0.0, -18.0, BT, P["plastic"], 0.2)',
+    'for _x, _t in ((-8.0, "S1"), (8.0, "S0")):',
+    '    kit.box("servo_header_base", 7.62, 2.54, 2.5, _x, -22.0, BT, P["plastic"], 0.15)',
+    '    for _i in range(3):',
+    '        kit.box("servo_header_pin", 0.64, 0.64, 8.0, _x + (_i - 1) * 2.54, -22.0, BT + 0.5, P["gold"], 0.05)',
+    '    kit.text(_t, 1.2, _x, -19.2, BT + 0.02, P["silk"])',
 ]
 PANTILT_PARTS = [
     (part("pca9685", "PCA9685 PWM driver", "A 16-channel, 12-bit PWM controller on I2C (wiki). Its address is 0x40 by default (wiki). It drives the pan servo on S1 and the tilt servo on S0."), -14.0, -2.0, BT + 1.2),
     (part("tsl2581", "TSL2581 light sensor", "An ambient light sensor on the same I2C bus (wiki). Placed by eye."), 8.0, -2.0, BT + 1.0),
-    (part("servo_headers", "Servo headers", "The servo connectors for the pan (S1) and tilt (S0) servos (wiki). Placed by eye."), 0.0, -18.0, BT + 8.0),
+    (part("servo_headers", "Servo headers", "The 3-pin male servo headers S1 (pan) and S0 (tilt) (wiki). Two headers drawn; their exact place is by eye."), 0.0, -22.0, BT + 8.5),
 ]
 PANTILT_SKETCH = '''
 # Check that the PCA9685 on the Pan-Tilt HAT answers at its default address, 0x40 (the wiki's default address).
@@ -934,14 +973,15 @@ AF_DC_PINS = [
 AF_DC_BODY = [
     'kit.box("pwm_chip", 6.0, 6.0, 1.2, -20.0, 6.0, BT, P["ic"], 0.1)',
     'kit.box("tb6612", 8.0, 8.0, 1.2, -6.0, 6.0, BT, P["ic"], 0.1)',
-    'kit.box("motor_terminals", 16.0, 10.0, 9.0, 22.0, -8.0, BT, P["plastic"], 0.2)',
-    'kit.box("power_terminal", 10.0, 6.0, 9.0, 22.0, -22.0, BT, P["plastic"], 0.2)',
+    'tblock("motor_terminals", 3, 8.0, -22.0)',
+    'tblock("motor_terminals_2", 3, 24.0, -22.0)',
+    'tblock("power_terminal", 2, -22.0, -22.0)',
 ]
 AF_DC_PARTS = [
     (part("pwm_chip", "PWM driver chip", "The guide's dedicated PWM driver chip, controlled over I2C. Placed by eye."), -20.0, 6.0, BT + 1.2),
     (part("tb6612", "TB6612 motor driver", "The TB6612 motor driver: four H-bridges, 1.2 A per bridge (guide)."), -6.0, 6.0, BT + 1.2),
-    (part("motor_terminals", "Motor terminal blocks", "The terminal blocks for the DC and stepper motors (guide). Placed by eye."), 22.0, -8.0, BT + 9.0),
-    (part("power_terminal", "External power terminal", "The polarity-protected 2-pin terminal for 5 to 12 V external power (guide). Placed by eye."), 22.0, -22.0, BT + 9.0),
+    (part("motor_terminals", "Motor terminal blocks", "The screw terminal blocks for the DC and stepper motors (product page: big terminal blocks for 18 to 26 AWG wire). Drawn as two 3-way blocks at 5.08 mm pitch along the bottom edge; the way count and grouping are by eye."), 16.0, -22.0, BT + 9.0),
+    (part("power_terminal", "External power terminal", "The polarity-protected 2-pin screw terminal for 5 to 12 V external power (product page). Placed by eye."), -22.0, -22.0, BT + 9.0),
 ]
 AF_DC_SKETCH = '''
 # Check that the DC and Stepper Motor HAT answers on I2C bus 1 at address 0x60, the default in the Adafruit library.
@@ -967,7 +1007,7 @@ AF_DC_DATA = dict(
     gotchas=["Only SDA and SCL are needed for control. If you connect the HAT by jumpers, also connect GND and 3.3 V (guide).",
              "The motors need their own supply (4.5 to 13.5 V). The Pi cannot drive them alone.",
              "The guide says the HAT version with the header soldered in cannot be stacked. Use a stacking header if you need more HATs."],
-    model_notes="The outline 65 x 56 mm with components is from the Adafruit product page (the page's stated size, not a board drawing). The hole layout is the HAT specification's, assumed for this board. The I2C pins are the Pi's I2C1 pins (GPIO2 and GPIO3), named by the guide as SDA and SCL. The 3.3 V and GND pins are named by the guide for jumper connections. The default address 0x60 comes from the Adafruit Motor HAT library's constructor. The chips and terminals are placed by eye.",
+    model_notes="The outline 65 x 56 mm with components is from the Adafruit product page (the page's stated size, not a board drawing). The hole layout is the HAT specification's, assumed for this board. The I2C pins are the Pi's I2C1 pins (GPIO2 and GPIO3), named by the guide as SDA and SCL. The 3.3 V and GND pins are named by the guide for jumper connections. The default address 0x60 comes from the Adafruit Motor HAT library's constructor. The chips and terminals are placed by eye. The terminal blocks are drawn blue; the product page only says their colour may vary.",
     sources=[S("Adafruit learn guide: DC and Stepper Motor HAT", AF_MOTOR_GUIDE, "SDA and SCL only, GND and 3.3 V for jumper connection, TB6612 with 1.2 A per bridge, 4.5 to 13.5 V motor supply, 5 to 12 V external power, stacking note"),
              S("Adafruit product page: DC and Stepper Motor HAT (2348)", AF_MOTOR_PAGE, "dimensions with components 65 mm x 56 mm x 13 mm"),
              S("Adafruit Motor HAT library: Adafruit_MotorHAT_Motors.py", AF_MOTOR_LIB, "constructor default addr = 0x60"),
@@ -984,13 +1024,14 @@ AF_PWM_PINS = [
 ]
 AF_PWM_BODY = [
     'kit.box("pwm_chip", 6.0, 6.0, 1.2, -16.0, 4.0, BT, P["ic"], 0.1)',
-    'kit.box("servo_headers", 40.6, 2.54, 8.0, 0.0, -12.0, BT, P["plastic"], 0.2)',
-    'kit.box("power_terminal", 10.0, 6.0, 9.0, 22.0, -22.0, BT, P["plastic"], 0.2)',
+    'for _k in range(4):',
+    '    servo_block("servo_headers", 4, -26.0 + _k * 13.0, -12.0)',
+    'tblock("power_terminal", 2, 24.0, -21.0)',
 ]
 AF_PWM_PARTS = [
     (part("pwm_chip", "12-bit PWM controller", "The guide's 16-channel, 12-bit PWM controller on I2C. Placed by eye."), -16.0, 4.0, BT + 1.2),
-    (part("servo_headers", "16 servo headers", "Sixteen servo or PWM outputs (guide). Placed by eye."), 0.0, -12.0, BT + 8.0),
-    (part("power_terminal", "Servo power terminal", "The external supply terminal for the servos. Placed by eye."), 22.0, -22.0, BT + 9.0),
+    (part("servo_headers", "16 servo headers", "Sixteen servo or PWM outputs: four 3 x 4 pin male header blocks (product page: the kit includes four 3x4 headers), each channel a row of three pins. Layout by eye."), -7.0, -12.0, BT + 8.5),
+    (part("power_terminal", "Servo power terminal", "The 2-pin screw terminal block for the servo supply (product page: the kit includes a 2-pin terminal block; blue or black). Placed by eye."), 24.0, -21.0, BT + 9.0),
 ]
 AF_PWM_SKETCH = '''
 # Scan I2C bus 1 and list the addresses that answer. The guide says the HAT uses two pins (I2C) and does not
@@ -1039,12 +1080,14 @@ EPD27_PINS = [
     hp("GPIO24", 18, "sig_out", "BUSY", "Busy line from the panel to the Pi (GPIO24). The wiki's table lists it as BUSY.", ["busy"]),
 ]
 EPD27_BODY = [
-    'kit.box("driver_chip", 6.0, 6.0, 1.2, -30.0, -8.0, BT, P["ic"], 0.1)',
-    'kit.box("panel_connector", 12.0, 3.0, 3.0, 26.0, -20.0, BT, P["plastic"], 0.2)',
+    'kit.box("panel", 70.42, 45.8, 0.98, 0.0, -2.0, BT, kit.mat("epaper", (0.74, 0.76, 0.72), 0, .6), 0.05)',
+    'kit.box("driver_chip", 6.0, 6.0, 1.2, -39.0, -8.0, BT, P["ic"], 0.1)',
+    'kit.box("panel_connector", 12.0, 3.0, 3.0, 26.0, -26.5, BT, P["plastic"], 0.2)',
 ]
 EPD27_PARTS = [
-    (part("driver_chip", "Panel driver chip", "The chip on the driver board that drives the panel. The wiki text read does not name it. Placed by eye."), -30.0, -8.0, BT + 1.2),
-    (part("panel_connector", "Panel flat-cable connector", "The connector for the flat cable to the 2.7 inch panel (264 x 176 pixels). The panel is not drawn; the wiki gives its screen size but not its place on the board."), 26.0, -20.0, BT + 3.0),
+    (part("panel", "e-Paper panel", "The 2.7 inch e-paper screen, 264 x 176 pixels, 70.42 x 45.8 x 0.98 mm (wiki). Shown lying on the driver board; its flat cable runs to the connector at the bottom edge."), 0.0, -2.0, BT + 0.98),
+    (part("driver_chip", "Panel driver chip", "The chip on the driver board that drives the panel. The wiki text read does not name it. Placed by eye."), -39.0, -8.0, BT + 1.2),
+    (part("panel_connector", "Panel flat-cable connector", "The connector for the flat cable to the 2.7 inch panel (264 x 176 pixels). Placed on the bottom edge by eye."), 26.0, -26.5, BT + 3.0),
 ]
 EPD27_SKETCH = '''
 # Check the SPI device and read the BUSY line of the 2.7 inch e-Paper HAT.
@@ -1069,7 +1112,7 @@ EPD27_DATA = dict(
     gotchas=["Wire the pins as the wiki's Raspberry Pi table says: DIN to MOSI, CLK to SCLK, CS to CE0, DC to GPIO25, RST to GPIO17, BUSY to GPIO24.",
              "The wiki's general spec line says 5 V is required for power and signal, but its Raspberry Pi table gives VCC on 3.3V. This model follows the Pi table. Check the board's label before you connect it.",
              "Enable SPI with raspi-config first."],
-    model_notes="The driver board size 85 x 56 mm is the wiki's (exact as stated). It is not a HAT size, and the wiki does not say where the 40-pin header sits on it, so the header is placed along the top edge, centred, as an assumption. No holes are drawn (the wiki gives none). The pin table is the wiki's Raspberry Pi table, with the Pi pin numbers taken from its Board column (they match the Pi 4 header). The panel is not drawn. The driver chip and connector are placeholder boxes placed by eye.",
+    model_notes="The driver board size 85 x 56 mm is the wiki's (exact as stated). It is not a HAT size, and the wiki does not say where the 40-pin header sits on it, so the header is placed along the top edge, centred, as an assumption. No holes are drawn (the wiki gives none). The pin table is the wiki's Raspberry Pi table, with the Pi pin numbers taken from its Board column (they match the Pi 4 header). The panel is drawn as a flat box of the wiki screen size 70.42 x 45.8 x 0.98 mm, lying on the board centred near y = -2 clear of the header pads; where the real panel sits on the board is by eye. The driver chip and connector are placeholder boxes placed by eye.",
     sources=[S("Waveshare wiki: 2.7inch e-Paper HAT manual", WS + "2.7inch_e-Paper_HAT_Manual", "driver board 85 x 56 mm, panel 264 x 176, outline 70.42 x 45.8 x 0.98 mm, Raspberry Pi pin table (VCC 3.3V, GND, DIN MOSI pin 19, CLK SCLK pin 23, CS CE0 pin 24, DC GPIO25 pin 22, RST GPIO17 pin 11, BUSY GPIO24 pin 18)"),
              S("Raspberry Pi 4 datasheet (40-pin header)", PI_DS, "physical pin numbers of GPIO8, GPIO10, GPIO11, GPIO17, GPIO24, GPIO25 and the 3.3 V and ground pins")],
     code=dict(title="Read the e-Paper BUSY line", fqbn="python", libraries=["gpiozero"]),
@@ -1078,9 +1121,9 @@ EPD27_DATA = dict(
 
 # ------------------------------------------------------------------ emit everything
 def emit_all():
-    make("waveshare-7-5-epaper-hat", "Waveshare 7.5 inch e-Paper HAT.", PHAT | dict(H=30.2), EPD75_DATA,
+    make("waveshare-7-5-epaper-hat", "Waveshare 7.5 inch e-Paper HAT.", PHAT | dict(H=30.2, socket_holes=True), EPD75_DATA,
          EPD75_PINS, EPD75_PARTS, EPD75_BODY, "epd_busy", EPD75_SKETCH)
-    make("waveshare-2-7-epaper-hat", "Waveshare 2.7 inch e-Paper HAT.", geom(85.0, 56.0, 24.25, []), EPD27_DATA,
+    make("waveshare-2-7-epaper-hat", "Waveshare 2.7 inch e-Paper HAT.", geom(85.0, 56.0, 24.25, []) | dict(socket_holes=True), EPD27_DATA,
          EPD27_PINS, EPD27_PARTS, EPD27_BODY, "epd_busy", EPD27_SKETCH)
     make("waveshare-1-3-lcd-hat", "Waveshare 1.3 inch LCD HAT.", PHAT | dict(H=30.2), LCD13_DATA,
          LCD13_PINS, LCD13_PARTS, LCD13_BODY, "keys_joystick", LCD13_SKETCH)
@@ -1096,7 +1139,7 @@ def emit_all():
          RTCWD_PINS, RTCWD_PARTS, RTCWD_BODY, "rtc_watchdog", RTCWD_SKETCH)
     make("waveshare-serial-expansion-hat", "Waveshare Serial Expansion HAT.", PHAT, SERIALX_DATA,
          SERIALX_PINS, SERIALX_PARTS, SERIALX_BODY, "address_check", SERIALX_SKETCH)
-    make("waveshare-pan-tilt-hat", "Waveshare Pan-Tilt HAT.", HAT | dict(H=56.6), PANTILT_DATA,
+    make("waveshare-pan-tilt-hat", "Waveshare Pan-Tilt HAT.", HAT | dict(H=56.6, socket_holes=True, fns=[]), PANTILT_DATA,
          PANTILT_PINS, PANTILT_PARTS, PANTILT_BODY, "pca9685_check", PANTILT_SKETCH)
     make("waveshare-2ch-can-fd-hat", "Waveshare 2-CH CAN FD HAT.", HAT, CANFD_DATA,
          CANFD_PINS, CANFD_PARTS, CANFD_BODY, "can_state", CANFD_SKETCH)
@@ -1110,9 +1153,9 @@ def emit_all():
          PIRATE_PINS, PIRATE_HP_PARTS, PIRATE_HP_BODY, "buttons_dac", PIRATE_SKETCH)
     make("pimoroni-pirate-audio-line-out", "Pimoroni Pirate Audio Line-out.", PHAT | dict(H=30.5), PIRATE_LO_DATA,
          PIRATE_PINS, PIRATE_LO_PARTS, PIRATE_LO_BODY, "buttons_dac", PIRATE_SKETCH)
-    make("adafruit-dc-stepper-motor-hat", "Adafruit DC and Stepper Motor HAT.", HAT | dict(H=56.0), AF_DC_DATA,
+    make("adafruit-dc-stepper-motor-hat", "Adafruit DC and Stepper Motor HAT.", HAT | dict(H=56.0, socket_holes=True, fns=[TBLOCK_FN]), AF_DC_DATA,
          AF_DC_PINS, AF_DC_PARTS, AF_DC_BODY, "motor_hat_check", AF_DC_SKETCH)
-    make("adafruit-16-channel-pwm-servo-hat", "Adafruit 16-Channel PWM Servo HAT.", HAT | dict(H=56.0), AF_PWM_DATA,
+    make("adafruit-16-channel-pwm-servo-hat", "Adafruit 16-Channel PWM Servo HAT.", HAT | dict(H=56.0, socket_holes=True, fns=[SERVO_BLOCK_FN, TBLOCK_FN]), AF_PWM_DATA,
          AF_PWM_PINS, AF_PWM_PARTS, AF_PWM_BODY, "i2c_probe", AF_PWM_SKETCH)
 
 

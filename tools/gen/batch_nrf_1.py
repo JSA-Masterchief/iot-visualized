@@ -20,6 +20,9 @@ from common import S, pin, part, emit, COMP
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import eagle  # noqa: E402
+import eaglebig  # noqa: E402
+
+emit = eaglebig.wrap_emit(emit)
 
 BRD = Path("C:/Users/Admin/AppData/Local/Temp/claude/f71a20a9200e4bbb/2beec7d4-d20b-437a-a291-7b8834ec33c7/"
            "scratchpad/agents/nrf52-mbed/brd")
@@ -51,6 +54,7 @@ def header_row(els, element, ids, ycond=None):
 
 def load(fname, rows, usb_el):
     d = eagle.read(str(BRD / fname))
+    _big = eaglebig.extract(str(BRD / fname), d)
     els = {e["name"]: e for e in d["elements"]}
     headers, seen = [], set()
     for hr in rows:
@@ -79,7 +83,7 @@ def load(fname, rows, usb_el):
     uy = [q["y"] for q in els[usb_el]["pads"] if q["drill"] > 0]
     usb_xy = (sum(ux) / len(ux), sum(uy) / len(uy))
     g = dict(width=d["width"], height=d["height"], holes=d["holes"], headers=headers, other_th=other,
-             smd=smd, main=None)
+             smd=smd, big=_big, main=None)
     return g, usb_xy
 
 
@@ -93,6 +97,7 @@ def eagle_rows(g, colour, anchored, t=1.6):
     """Breakout from Eagle geometry: outline, holes, SMD parts (boxes sized to pads), header pads.
     Each header row gets its own outward direction; pin anchors only for the ids in `anchored`."""
     p = kit.palette()
+    bigs = {b["name"] for b in g.get("big", []) if not b.get("bottom")}
     fam.board(g["width"], g["height"], t, colour, [(h["x"], h["y"]) for h in g["holes"]],
               hole_r=max(0.6, g["holes"][0]["drill"] / 2) if g["holes"] else 1.25)
     for e in g["smd"]:
@@ -104,6 +109,8 @@ def eagle_rows(g, colour, anchored, t=1.6):
         pk = (e.get("package") or "").upper()
         for q in pads:
             kit.box("pad", q["dx"], q["dy"], 0.04, q["x"], q["y"], t, p["tin"])
+        if e["name"] in bigs:
+            continue
         if "JST" in pk or "SH4" in pk or "STEMMA" in pk:
             kit.box("qt_conn", max(x1 - x0, 4.25) + 0.4, max(y1 - y0, 3.0) + 1.2, 2.9, mx, my, t,
                     kit.mat("qt_white", (0.9, 0.88, 0.82), 0, .5), 0.1)
@@ -120,6 +127,7 @@ def eagle_rows(g, colour, anchored, t=1.6):
             dpad = min(min(q["dx"], q["dy"]) for q in pads)
             bw, bh = max(x1 - x0 - dpad * 0.6, 0.8), max(y1 - y0 - dpad * 0.6, 0.8)
             kit.box("ic", bw, bh, 0.9 if bw * bh > 4 else 0.7, mx, my, t, p["ic"], 0.05)
+    eagle_big(g, t, p)
     for (x, y) in g["other_th"]:
         kit.cyl("pad", 0.85, 0.04, x, y, t, p["gold"], 20)
     for hi, row in enumerate(g["headers"]):
@@ -130,7 +138,7 @@ def eagle_rows(g, colour, anchored, t=1.6):
                 continue
             st = 3.0 if i % 2 == 0 else 6.2
             kit.pin_anchor(h["id"], h["x"], h["y"] + row["out"] * st, t + 0.8)
-'''
+''' + eaglebig.HELPER
 
 
 def build_text(doc, g, anchored, chip_xy, usb_xy):
@@ -142,12 +150,11 @@ g = {g!r}
 T = 1.6
 eagle_rows(g, colour=(0.02, 0.02, 0.025), anchored={sorted(anchored)!r})
 P = kit.palette()
-CX, CY = {chip_xy[0]!r}, {chip_xy[1]!r}
 UX, UY = {usb_xy[0]!r}, {usb_xy[1]!r}
-kit.box("chip", 8.0, 8.0, 0.9, CX, CY, T, P["ic"], 0.05)
-fam.chip_text("nRF52840", 0.9, CX, CY, T + 0.92)
-kit.part_anchor("chip", CX, CY, T + 2.2)
-kit.box("usb_c", 8.0, 6.0, 3.0, UX, UY, T, P["steel"], 0.8)
+mod = next(b for b in g["big"] if b["kind"] == "rfmod")      # the MDBT50 module (nRF52840) from the Eagle package outline
+CX, CY = mod["x"], mod["y"]
+fam.chip_text("nRF52840", 0.9, CX, CY, T + mod["d"] + 0.02)
+kit.part_anchor("chip", CX, CY, T + mod["d"] + 0.5)
 kit.part_anchor("usb", UX, UY, T + 1.8)
 kit.export()
 '''

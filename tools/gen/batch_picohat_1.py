@@ -49,7 +49,12 @@ def hp(pid, no, kind, text, name=None, tags=(), **kw):
 def pcb_code(W, L):
     return (f'kit.box("pcb", {W}, {L}, BT, 0, 0, 0, kit.mat("pcb_ws_hat", {PCB_RGB}, 0, .5), 0.0)\n'
             f'kit.box("socket_left", 2.54, {2 * HALF:.2f}, 8.5, {-ROW_X}, 0, -8.5, P["plastic"], 0.0)\n'
-            f'kit.box("socket_right", 2.54, {2 * HALF:.2f}, 8.5, {ROW_X}, 0, -8.5, P["plastic"], 0.0)')
+            f'kit.box("socket_right", 2.54, {2 * HALF:.2f}, 8.5, {ROW_X}, 0, -8.5, P["plastic"], 0.0)\n'
+            '# open face of the sockets (down): 40 square contact openings, each with a gold contact\n'
+            'for _i in range(20):\n'
+            f'    for _x in ({-ROW_X}, {ROW_X}):\n'
+            f'        kit.box("socket_mouth", 1.5, 1.5, 0.06, _x, {-HALF} + _i * 2.54, -8.56, P["ic"])\n'
+            f'        kit.box("socket_contact", 0.9, 0.9, 0.1, _x, {-HALF} + _i * 2.54, -8.6, P["gold"])')
 
 
 def build_text(doc, W, L, pins, parts, body):

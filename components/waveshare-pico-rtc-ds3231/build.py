@@ -9,6 +9,11 @@ BT = 1.6
 kit.box("pcb", 21, 52, BT, 0, 0, 0, kit.mat("pcb_ws_hat", (0.03, 0.14, 0.42), 0, .5), 0.0)
 kit.box("socket_left", 2.54, 48.26, 8.5, -8.89, 0, -8.5, P["plastic"], 0.0)
 kit.box("socket_right", 2.54, 48.26, 8.5, 8.89, 0, -8.5, P["plastic"], 0.0)
+# open face of the sockets (down): 40 square contact openings, each with a gold contact
+for _i in range(20):
+    for _x in (-8.89, 8.89):
+        kit.box("socket_mouth", 1.5, 1.5, 0.06, _x, -24.13 + _i * 2.54, -8.56, P["ic"])
+        kit.box("socket_contact", 0.9, 0.9, 0.1, _x, -24.13 + _i * 2.54, -8.6, P["gold"])
 kit.box("ds3231", 6.0, 6.0, 1.2, 0, 2.0, BT, kit.mat("ic_ds3231", (0.03, 0.03, 0.035), 0, .4), 0.0)
 kit.cyl("cr1220_holder", 7.2, 1.2, 0, -10.0, BT, P["steel"], 40)
 kit.cyl("cr1220", 6.25, 2.0, 0, -10.0, BT + 1.2, P["steel"], 40)

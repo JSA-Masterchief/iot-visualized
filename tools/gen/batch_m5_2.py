@@ -297,7 +297,7 @@ def gnd_pad(pid, x, y, text="Ground. Connect it to the ground of your circuit.")
 
 
 def controller(*, cid, name, fqbn, summary, specs, size, slug, interfaces, pads, tops, parts, gotchas, code_title,
-               sketch_name, sketch_text, image, image_label, notes, libraries=()):
+               sketch_name, sketch_text, image, image_label, notes, libraries=(), extra_lines=""):
     W, D, H = size
     pins = [{k: v for k, v in p.items() if k not in ("x", "y")} for p in pads]
     docs_src = S(f"M5Stack docs: {name}", DOCS + "core/" + slug,
@@ -322,7 +322,7 @@ W, D, H = {W}, {D}, {H}
 PCB_T = 1.2
 kit.box("pcb", W, D, PCB_T, 0, 0, 0, P["pcb"], 0.2)
 {chr(10).join(top_lines)}
-{chr(10).join(pad_lines)}
+{extra_lines}{chr(10).join(pad_lines)}
 kit.export()
 '''
     data = dict(name=name, category="board", summary=summary, interfaces=list(interfaces), camera=camera(W, D),
@@ -427,6 +427,14 @@ void loop() {
 }
 """
 
+MATRIX_LINES = """# 5 x 5 LED matrix: a dark panel on top of the shell with 25 lit cells (cell pitch by eye)
+kit.box("matrix_panel", 14.4, 14.4, 0.3, 0.0, 0.0, PCB_T + 6.0, P["ic"], 0.05)
+for _i in range(5):
+    for _j in range(5):
+        kit.box("matrix_cell", 1.8, 1.8, 0.2, (_i - 2) * 2.7, (_j - 2) * 2.7, PCB_T + 6.3, P["silk"], 0.05)
+kit.part_anchor("matrix", 0.0, 0.0, PCB_T + 6.5)
+"""
+
 controller(
     cid="m5-atom-matrix", name="M5Stack ATOM Matrix", fqbn="esp32:esp32:m5stack_atom",
     summary="An ATOM with a 5 x 5 RGB LED matrix on top, a built-in MPU6886 motion sensor and an IR transmitter.",
@@ -437,7 +445,8 @@ controller(
            ("Button", "1, on G39"), ("IR", "IR transmitter (on G12)"),
            ("Product size", "24.0 x 24.0 x 13.8 mm")],
     size=(24.0, 24.0, 13.8), slug="Atom-Matrix", interfaces=["GPIO", "I2C", "UART", "ADC", "DAC", "Wi-Fi", "Bluetooth LE", "USB"],
-    pads=atom_pads(), tops=ATOM_TOPS, parts=ATOM_PARTS,
+    pads=atom_pads(), tops=ATOM_TOPS, extra_lines=MATRIX_LINES + "\n",
+    parts=ATOM_PARTS + [("matrix", "5 x 5 RGB LED matrix", "Twenty-five WS2812C-2020 RGB LEDs under the top panel, on one data pin (G27, docs). Drawn as a dark panel with 25 lit cells; the cell pitch is by eye.")],
     gotchas=["The LED matrix is on G27. The docs warn that high brightness heats the acrylic panel: their library maps brightness to 0 to 100, and FastLED's recommended value is 20.",
              "The IMU's I2C pins are G25 (SDA) and G21 (SCL). The Grove socket uses G26 and G32 on its own, so the IMU and the Grove bus are separate.",
              "G39 is the button. It sits under the LED panel, so it is not a separate pad.",

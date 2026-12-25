@@ -464,8 +464,8 @@ for i, pid in enumerate(PINS[:4]):
     kit.pin_anchor(pid, W / 2 + 6.0, y, 3.0)
 for i, pid in enumerate(PINS[4:]):
     x = -6.0 + 4.0 * i
-    kit.cyl("term%d" % i, 0.4, 4.0, x, -D / 2 - 2.0, 3.0, P["gold"], 12)
-    kit.pin_anchor(pid, x, -D / 2 - 4.0, 3.0)
+    kit.cyl("term%d" % i, 0.4, 3.0, x, -D / 2 - 1.5, 3.0, P["gold"], 12, axis="Y")
+    kit.pin_anchor(pid, x, -D / 2 - 3.0, 3.0)
 kit.export()
 '''
     notes = ("Overall size is exact, from the docs Product Size. The Grove connector pins follow the docs PinMap. "
@@ -607,7 +607,7 @@ hat(cid="m5-hat-pir", name="M5Stack Hat PIR", category="sensor",
     specs=[("Sensor", "passive pyroelectric infrared detector"), ("Detection distance", "500 cm"),
            ("Static current", "below 60 uA"), ("Output", "OUT on the Hat-Bus, digital"), ("Product size", "24.0 x 25.0 x 20.0 mm")],
     size=(24.0, 25.0, 20.0), slug="Hat_PIR", bus=["NC", "3V3", "NC", "NC", "OUT", "NC", "NC", "GND"],
-    tops=[("dome", 14.0, 14.0, 9.0, 0.0, 2.0, "plastic"), ("pyro", 6.0, 6.0, 1.5, 0.0, 0.0, "ic")],
+    tops=[("dome", 14.0, 14.0, 9.0, 0.0, 2.0, "white"), ("pyro", 6.0, 6.0, 1.5, 0.0, 0.0, "ic")],
     parts=[("dome", "Fresnel lens dome", "The plastic dome that splits the view into zones."),
            ("pyro", "Pyroelectric sensor", "The infrared sensor under the dome.")],
     gotchas=["The docs give a 2 second delay after each detection. Do not expect a fast response.",

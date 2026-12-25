@@ -446,10 +446,10 @@ IP_BUILD = case_build(
     [
         'kit.box("probe_strip", 150.0, 30.0, 2.0, 12.0, 0.0, 0.0, P["pcb"], 0.2)',
         'kit.box("sensing_fingers", 140.0, 14.0, 0.2, 12.0, 0.0, 2.0, P["gold"], 0.0)',
-        'kit.box("connector_block", 12.0, 14.0, 6.0, -80.0, 0.0, 0.0, P["white"], 0.5)',
+        'kit.box("connector_block", 12.0, 14.0, 6.0, -69.0, 0.0, 0.0, P["white"], 0.5)',
     ],
-    [("VCC", -84.0, -3.81), ("GND_1", -84.0, -1.27), ("SIG", -84.0, 1.27), ("GND_2", -84.0, 3.81)],
-    [("probe", 12.0, 0.0, 3.0), ("connector", -80.0, 0.0, 8.0)],
+    [("VCC", -73.0, -3.81), ("GND_1", -73.0, -1.27), ("SIG", -73.0, 1.27), ("GND_2", -73.0, 3.81)],
+    [("probe", 12.0, 0.0, 3.0), ("connector", -69.0, 0.0, 8.0)],
 )
 IP_PINS = [
     P_("VCC", "VCC", "power", "Power input, 3.3 V to 5.5 V DC (wiki, red wire).", accepts=[3.3, 5.5]),

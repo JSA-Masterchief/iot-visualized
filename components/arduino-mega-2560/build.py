@@ -5,6 +5,7 @@ pinout picture. Header pitch is 2.54 mm; the positions are measured off the draw
 column that holds the 5V and GND pins of D22-D53 is placed on the inner side (left column = LHS in the datasheet); the
 Arduino's full-pinout PDF (page 3, D22-D53) confirms it: even pins D22-D52 in the inner column, odd pins D23-D53 at the board edge, +5V at the digital-header end. The chips, connectors,
 LEDs, crystal, reset button and ICSP header are placed by eye from the pinout picture (approximate).
+The shield headers are drawn as female housings (8.5 mm) over the pin positions, and the DC jack as a black barrel socket.
 """
 import kit
 kit.start()
@@ -22,12 +23,18 @@ for pid, x, y in [('D21_SCL', -29.97, 24.15), ('D20_SDA', -27.43, 24.15), ('AREF
     kit.drill(board, 0.5, x, y)
     for zz in (BT, -0.035):
         kit.cyl("pad", 0.8, 0.035, x, y, zz, P["gold"], 24)
-    kit.male_pin("h_" + pid, x, y, BT, P["gold"], P["plastic"])
-    kit.pin_anchor(pid, x, y, BT + 0.8)
+    kit.box("mouth", 1.0, 1.0, 0.05, x, y, BT + 8.5, P["gold"])
+    kit.pin_anchor(pid, x, y, BT + 9.0)
+
+# female shield headers (black housings 8.5 mm tall; each pin position above shows a gold contact opening)
+for cx, cy, hw, hh in [(-11.41, -23.85, 20.32, 2.54), (9.89, -23.85, 20.32, 2.54), (32.69, -23.85, 20.32, 2.54), (-18.54, 24.15, 25.4, 2.54), (4.52, 24.15, 20.32, 2.54), (27.58, 24.15, 20.32, 2.54), (45.65, 2.56, 5.04, 45.72)]:
+    kit.box("header", hw, hh, 8.5, cx, cy, BT, P["plastic"], 0.12)
 
 for name, (x, y, sx, sy, sz) in {'mcu': (55.0, 27.0, 14.0, 14.0, 1.6), 'usb_chip': (20.0, 38.0, 7.0, 7.0, 1.2), 'usb': (1.7, 37.6, 16.0, 12.0, 10.0), 'power_jack': (3.8, 7.4, 14.4, 9.2, 10.0), 'reset': (7.5, 22.0, 4.0, 4.0, 2.0), 'crystal': (33.0, 36.0, 11.0, 4.0, 4.0), 'leds': (32.0, 46.0, 8.0, 2.0, 1.2), 'icsp': (70.0, 28.0, 5.1, 7.6, 2.5)}.items():
     mx, my = x - OX, y - OY
-    color = P["ic"] if name in ("mcu", "usb_chip") else P["steel"] if name in ("usb", "power_jack", "reset") else P["ic"]
+    color = P["ic"] if name in ("mcu", "usb_chip") else P["steel"] if name in ("usb", "reset") else P["plastic"] if name == "power_jack" else P["ic"]
     kit.box(name, sx, sy, sz, mx, my, BT, color, 0.1)
+    if name == "power_jack":   # the round barrel opening on the outer face
+        kit.cyl("power_jack_hole", 3.0, 0.3, mx - sx / 2 - 0.1, my, BT + sz / 2, P["ic"], 32, axis="X")
     kit.part_anchor(name, mx, my, BT + sz)
 kit.export()

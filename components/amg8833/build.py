@@ -4,13 +4,84 @@ import math
 import kit, fam
 
 
+def eagle_big(g, t, p):
+    """Major components from the Eagle package outlines (x, y, w, h = footprint box, mm; d = body height).
+    The footprint is the Eagle package outline; the height is a standard datasheet body height per kind.
+    Parts the Eagle file puts on the bottom layer hang under the board (z from -d to 0)."""
+    steel = kit.mat("big_steel", (0.72, 0.73, 0.75), 0.9, 0.3)
+    black = kit.mat("big_black", (0.02, 0.02, 0.025), 0.1, 0.35)
+    glass = kit.mat("big_glass", (0.03, 0.035, 0.06), 0.3, 0.15)
+    active = kit.mat("big_active", (0.20, 0.26, 0.40), 0.2, 0.2)
+    paper = kit.mat("big_paper", (0.9, 0.88, 0.82), 0.0, 0.6)
+    blue = kit.mat("big_term", (0.1, 0.35, 0.75), 0.0, 0.5)
+    for b in g.get("big", []):
+        k, x, y, w, h, d = b["kind"], b["x"], b["y"], b["w"], b["h"], b["d"]
+        z0 = -d if b.get("bottom") else t
+        face = z0 if b.get("bottom") else z0 + d
+        if k == "usb":
+            kit.box("usb", w, h, d, x, y, z0, steel, 0.3)
+        elif k == "microsd":
+            kit.box("microsd", w, h, d, x, y, z0, steel, 0.2)
+        elif k == "term":
+            n = max(1, int(round(max(w, h) / (5.08 if d > 9 else 3.5))))
+            kit.box("term", w, h, d, x, y, z0, blue, 0.2)
+            for i in range(n):
+                off = (i - (n - 1) / 2) * (max(w, h) / n)
+                sx, sy = (x + off, y) if w >= h else (x, y + off)
+                kit.cyl("screw", min(w, h) * 0.22, 0.5, sx, sy, face - (0.5 if b.get("bottom") else 0), steel, 20)
+        elif k == "display":
+            kit.box("glass", w, h, d, x, y, z0, glass, 0.15)
+            aw, ah = b.get("active") or [w * 0.84, h * 0.72]
+            kit.box("active", aw, ah, 0.05, x, y, face - (0.05 if b.get("bottom") else 0), active)
+        elif k == "mic":
+            if "ELECTRET" in b["package"].upper():
+                kit.cyl("mic", min(w, h) / 2, d, x, y, z0, steel, 32)
+                kit.cyl("mic_mesh", min(w, h) / 2 * 0.8, 0.1, x, y, face - (0.1 if b.get("bottom") else 0), black, 32)
+            else:
+                kit.box("mems", w, h, d, x, y, z0, steel, 0.1)
+        elif k == "coin":
+            kit.box("holder", w, h, d, x, y, z0, steel, 0.4)
+        elif k == "jstph":
+            kit.box("jstph", w, h, d, x, y, z0, paper, 0.2)
+        elif k == "segment":
+            kit.box("segdisp", w, h, d, x, y, z0, black, 0.2)
+            kit.box("segface", w * 0.9, h * 0.8, 0.05, x, y, face - (0.05 if b.get("bottom") else 0), glass)
+        elif k == "rfmod":
+            kit.box("module", w, h, d, x, y, z0, steel, 0.2)
+            if b["name"] == g.get("main") and b.get("value"):
+                fam.chip_text(b["value"][:10], min(w, h) * 0.12 + 0.3, x, y, face + 0.02)
+        elif k == "trimpot":
+            kit.box("trimpot", w, h, d, x, y, z0, kit.mat("big_trim", (0.1, 0.2, 0.6), 0, .5), 0.2)
+        elif k == "electro":
+            kit.cyl("electro", min(w, h) / 2, d, x, y, z0, kit.mat("big_electro", (0.55, 0.57, 0.6), 0.6, .4), 24)
+        elif k == "crystal":
+            kit.cyl("crystal", min(w, h) / 2, max(w, h), x - (max(w, h) / 2 if w >= h else 0), y - (0 if w >= h else max(w, h) / 2), z0 + min(w, h) / 2, steel, 24, axis="X" if w >= h else "Y")
+        elif k == "ufl":
+            kit.box("ufl", w, h, d, x, y, z0, steel, 0.1)
+
+
+def flip_board(t):
+    """Turn the whole model over (rotate 180 degrees about the Y axis through the board mid-plane). Anchors keep
+    their height above the board face so labels stay readable; only their x is mirrored."""
+    import bpy
+    from mathutils import Matrix
+    R = Matrix.Translation((0, 0, t / 2)) @ Matrix.Rotation(math.pi, 4, "Y") @ Matrix.Translation((0, 0, -t / 2))
+    for o in list(bpy.data.objects):
+        if o.type == "EMPTY":
+            o.location = (-o.location.x, o.location.y, o.location.z)
+        else:
+            o.matrix_world = R @ o.matrix_world
+
+
 def eagle_multi(g, colour, parts_at, anchored, t=1.6):
     """Breakout from Eagle geometry with one or more labelled header rows.
     Each header row gets its own outward direction; pin anchors only for the ids in `anchored`."""
     p = fam._p()
+    flip = any(b.get("bottom") and (b["kind"] in ("display", "segment") or "ELECTRET" in b["package"].upper()) for b in g.get("big", []))
     fam.board(g["width"], g["height"], t, colour, [(h["x"], h["y"]) for h in g["holes"]],
               hole_r=max(0.6, g["holes"][0]["drill"] / 2) if g["holes"] else 1.25)
     cx = {}
+    bigs = {b["name"] for b in g.get("big", []) if not b.get("bottom")}
     for e in g["smd"]:
         pads = e["pads"]
         xs = [q["x"] for q in pads]
@@ -21,9 +92,13 @@ def eagle_multi(g, colour, parts_at, anchored, t=1.6):
         pk = (e.get("package") or "").upper()
         for q in pads:
             kit.box("pad", q["dx"], q["dy"], 0.04, q["x"], q["y"], t, p["tin"])
+        if e["name"] in bigs:
+            continue
         if "JST" in pk or "SH4" in pk or "STEMMA" in pk:
             kit.box("qt_conn", max(x1 - x0, 4.25) + 0.4, max(y1 - y0, 3.0) + 1.2, 2.9, mx, my, t,
                     kit.mat("qt_white", (0.9, 0.88, 0.82), 0, .5), 0.1)
+            continue
+        if "TERMBLOCK" in pk or "USB" in pk or "MICROSD" in pk:
             continue
         if len(pads) == 2:
             L = math.hypot(x1 - x0, y1 - y0)
@@ -39,14 +114,15 @@ def eagle_multi(g, colour, parts_at, anchored, t=1.6):
             dpad = min(min(q["dx"], q["dy"]) for q in pads)
             bw, bh = max(x1 - x0 - dpad * 0.6, 0.8), max(y1 - y0 - dpad * 0.6, 0.8)
             kit.box("ic", bw, bh, 0.9 if bw * bh > 4 else 0.7, mx, my, t, p["ic"], 0.05)
-            if e["name"] == g["main"] and e.get("value"):
+            if e["name"] == g.get("main") and e.get("value"):
                 fam.chip_text(e["value"][:10], min(bw, bh) * 0.2 + 0.25, mx, my, t + 0.92)
+    eagle_big(g, t, p)
     for (x, y) in g["other_th"]:
         kit.cyl("pad", 0.85, 0.04, x, y, t, p["gold"], 20)
     for hi, row in enumerate(g["headers"]):
         for i, h in enumerate(row["pins"]):
             kit.cyl("pad", 0.85, 0.04, h["x"], h["y"], t, p["gold"], 20)
-            kit.male_pin(f"h{hi}_{i}", h["x"], h["y"], t, p["gold"], p["plastic"])
+            kit.male_pin(f"h{hi}_{i}", h["x"], h["y"], t, p["gold"], p["plastic"], below=not flip)   # flipped boards: drawn on the face that ends up underneath
             if h["id"] not in anchored:
                 continue
             st = 3.0 if i % 2 == 0 else 6.2
@@ -55,11 +131,13 @@ def eagle_multi(g, colour, parts_at, anchored, t=1.6):
             else:
                 kit.pin_anchor(h["id"], h["x"] + row["out"] * st, h["y"], t + 0.8)
     for pid, ename in parts_at.items():
-        x, y = cx[ename]
+        x, y = cx.get(ename, (0.0, 0.0))
         kit.part_anchor(pid, x, y, t + 2.2)
+    if flip:
+        flip_board(t)
 
 
 kit.start()
-g = {'width': 25.4, 'height': 25.4, 'holes': [{'x': -10.16, 'y': 10.16, 'drill': 2.5}, {'x': 10.16, 'y': 10.16, 'drill': 2.5}, {'x': -10.16, 'y': -10.16, 'drill': 2.5}, {'x': 10.16, 'y': -10.16, 'drill': 2.5}], 'headers': [{'horiz': True, 'out': -1, 'pins': [{'x': -6.35, 'y': -10.16, 'id': 'VIN', 'label': 'VIN'}, {'x': -3.81, 'y': -10.16, 'id': '3Vo', 'label': '3Vo'}, {'x': -1.27, 'y': -10.16, 'id': 'GND', 'label': 'GND'}, {'x': 1.27, 'y': -10.16, 'id': 'SCL', 'label': 'SCL'}, {'x': 3.81, 'y': -10.16, 'id': 'SDA', 'label': 'SDA'}, {'x': 6.35, 'y': -10.16, 'id': 'INT', 'label': 'INT'}]}], 'other_th': [(-6.35, 10.16), (-3.81, 10.16), (-1.27, 10.16), (1.27, 10.16), (3.81, 10.16), (6.35, 10.16)], 'smd': [{'name': 'U1', 'value': 'AMG8833', 'package': 'AMG8833', 'pads': [{'x': -3.05, 'y': 4.23, 'dx': 2.6, 'dy': 0.8}, {'x': -3.05, 'y': -6.77, 'dx': 2.6, 'dy': 0.8}, {'x': 3.05, 'y': 4.23, 'dx': 2.6, 'dy': 0.8}, {'x': 2.55, 'y': -6.77, 'dx': 3.6, 'dy': 0.8}, {'x': 3.05, 'y': -3.81, 'dx': 2.6, 'dy': 0.7}, {'x': 3.05, 'y': -2.54, 'dx': 2.6, 'dy': 0.7}, {'x': 3.05, 'y': -1.27, 'dx': 2.6, 'dy': 0.7}, {'x': 3.05, 'y': 0.0, 'dx': 2.6, 'dy': 0.7}, {'x': 3.05, 'y': 1.27, 'dx': 2.6, 'dy': 0.7}, {'x': -3.05, 'y': 1.27, 'dx': 2.6, 'dy': 0.7}, {'x': -3.05, 'y': 0.0, 'dx': 2.6, 'dy': 0.7}, {'x': -3.05, 'y': -1.27, 'dx': 2.6, 'dy': 0.7}, {'x': -3.05, 'y': -2.54, 'dx': 2.6, 'dy': 0.7}, {'x': -3.05, 'y': -3.81, 'dx': 2.6, 'dy': 0.7}]}, {'name': 'C1', 'value': '10uF', 'package': '0805-NO', 'pads': [{'x': -0.95, 'y': 5.842, 'dx': 1.24, 'dy': 1.5}, {'x': 0.95, 'y': 5.842, 'dx': 1.24, 'dy': 1.5}]}, {'name': 'C2', 'value': '1uF', 'package': '0603-NO', 'pads': [{'x': -5.334, 'y': -1.358, 'dx': 1.0, 'dy': 1.075}, {'x': -5.334, 'y': 0.342, 'dx': 1.0, 'dy': 1.075}]}, {'name': 'C3', 'value': '2.2uF', 'package': '0805-NO', 'pads': [{'x': -5.273, 'y': -3.048, 'dx': 1.24, 'dy': 1.5}, {'x': -7.173, 'y': -3.048, 'dx': 1.24, 'dy': 1.5}]}, {'name': 'R2', 'value': '22', 'package': '0603-NO', 'pads': [{'x': -5.334, 'y': 3.39, 'dx': 1.0, 'dy': 1.075}, {'x': -5.334, 'y': 1.69, 'dx': 1.0, 'dy': 1.075}]}, {'name': 'R1', 'value': '10K', 'package': '0603-NO', 'pads': [{'x': 6.819, 'y': -5.461, 'dx': 1.075, 'dy': 1.0}, {'x': 5.119, 'y': -5.461, 'dx': 1.075, 'dy': 1.0}]}, {'name': 'R5', 'value': '10K', 'package': '0603-NO', 'pads': [{'x': 5.715, 'y': 0.166, 'dx': 1.0, 'dy': 1.075}, {'x': 5.715, 'y': 1.866, 'dx': 1.0, 'dy': 1.075}]}, {'name': 'C6', 'value': '0.1uF', 'package': '0603-NO', 'pads': [{'x': -2.452, 'y': 5.715, 'dx': 1.075, 'dy': 1.0}, {'x': -4.152, 'y': 5.715, 'dx': 1.075, 'dy': 1.0}]}, {'name': 'C7', 'value': '10uF', 'package': '0805-NO', 'pads': [{'x': -5.461, 'y': -6.792, 'dx': 1.5, 'dy': 1.24}, {'x': -5.461, 'y': -4.892, 'dx': 1.5, 'dy': 1.24}]}, {'name': 'U3', 'value': 'AP2112K-3.3', 'package': 'SOT23-5', 'pads': [{'x': -7.209, 'y': -6.538, 'dx': 1.2, 'dy': 0.55}, {'x': -7.209, 'y': -5.588, 'dx': 1.2, 'dy': 0.55}, {'x': -7.209, 'y': -4.638, 'dx': 1.2, 'dy': 0.55}, {'x': -9.809, 'y': -4.638, 'dx': 1.2, 'dy': 0.55}, {'x': -9.809, 'y': -6.538, 'dx': 1.2, 'dy': 0.55}]}, {'name': 'C8', 'value': '10uF', 'package': '0805-NO', 'pads': [{'x': -11.43, 'y': -6.538, 'dx': 1.5, 'dy': 1.24}, {'x': -11.43, 'y': -4.638, 'dx': 1.5, 'dy': 1.24}]}, {'name': 'R8', 'value': '10K', 'package': 'RESPACK_4X0603', 'pads': [{'x': 9.056, 'y': 4.161, 'dx': 0.9, 'dy': 0.45}, {'x': 10.756, 'y': 4.161, 'dx': 0.9, 'dy': 0.45}, {'x': 9.056, 'y': 5.061, 'dx': 0.9, 'dy': 0.45}, {'x': 9.056, 'y': 5.861, 'dx': 0.9, 'dy': 0.45}, {'x': 9.056, 'y': 6.761, 'dx': 0.9, 'dy': 0.45}, {'x': 10.756, 'y': 6.761, 'dx': 0.9, 'dy': 0.45}, {'x': 10.756, 'y': 5.061, 'dx': 0.9, 'dy': 0.45}, {'x': 10.756, 'y': 5.861, 'dx': 0.9, 'dy': 0.45}]}, {'name': 'Q3', 'value': 'BSS138', 'package': 'SOT363', 'pads': [{'x': 6.973, 'y': 4.837, 'dx': 0.5, 'dy': 0.5}, {'x': 6.223, 'y': 4.837, 'dx': 0.4, 'dy': 0.5}, {'x': 5.473, 'y': 4.837, 'dx': 0.5, 'dy': 0.5}, {'x': 5.473, 'y': 3.037, 'dx': 0.5, 'dy': 0.5}, {'x': 6.223, 'y': 3.037, 'dx': 0.4, 'dy': 0.5}, {'x': 6.973, 'y': 3.037, 'dx': 0.5, 'dy': 0.5}]}, {'name': 'CONN3', 'value': 'STEMMA_I2C_QT', 'package': 'JST_SH4', 'pads': [{'x': 7.646, 'y': -0.5, 'dx': 1.55, 'dy': 0.6}, {'x': 7.646, 'y': 0.5, 'dx': 1.55, 'dy': 0.6}, {'x': 7.646, 'y': -1.5, 'dx': 1.55, 'dy': 0.6}, {'x': 7.646, 'y': 1.5, 'dx': 1.55, 'dy': 0.6}, {'x': 11.546, 'y': -2.8, 'dx': 1.8, 'dy': 1.2}, {'x': 11.546, 'y': 2.8, 'dx': 1.8, 'dy': 1.2}]}, {'name': 'CONN4', 'value': 'STEMMA_I2C_QT', 'package': 'JST_SH4', 'pads': [{'x': -7.646, 'y': 0.5, 'dx': 1.55, 'dy': 0.6}, {'x': -7.646, 'y': -0.5, 'dx': 1.55, 'dy': 0.6}, {'x': -7.646, 'y': 1.5, 'dx': 1.55, 'dy': 0.6}, {'x': -7.646, 'y': -1.5, 'dx': 1.55, 'dy': 0.6}, {'x': -11.546, 'y': 2.8, 'dx': 1.8, 'dy': 1.2}, {'x': -11.546, 'y': -2.8, 'dx': 1.8, 'dy': 1.2}]}, {'name': 'FID1', 'value': 'FIDUCIAL_1MM', 'package': 'FIDUCIAL_1MM', 'pads': [{'x': 11.303, 'y': -6.604, 'dx': 1.0, 'dy': 1.0}]}, {'name': 'FID4', 'value': 'FIDUCIAL_1MM', 'package': 'FIDUCIAL_1MM', 'pads': [{'x': -11.049, 'y': 6.604, 'dx': 1.0, 'dy': 1.0}]}, {'name': 'D1', 'value': 'GREEN', 'package': 'CHIPLED_0603_NOOUTLINE', 'pads': [{'x': -9.894, 'y': 4.445, 'dx': 0.8, 'dy': 0.8}, {'x': -8.394, 'y': 4.445, 'dx': 0.8, 'dy': 0.8}]}, {'name': 'R9', 'value': '10K', 'package': '0603-NO', 'pads': [{'x': -6.858, 'y': 2.96, 'dx': 1.0, 'dy': 1.075}, {'x': -6.858, 'y': 4.66, 'dx': 1.0, 'dy': 1.075}]}], 'main': 'U1'}
+g = {'width': 25.4, 'height': 25.4, 'holes': [{'x': -10.16, 'y': 10.16, 'drill': 2.5}, {'x': 10.16, 'y': 10.16, 'drill': 2.5}, {'x': -10.16, 'y': -10.16, 'drill': 2.5}, {'x': 10.16, 'y': -10.16, 'drill': 2.5}], 'headers': [{'horiz': True, 'out': -1, 'pins': [{'x': -6.35, 'y': -10.16, 'id': 'VIN', 'label': 'VIN'}, {'x': -3.81, 'y': -10.16, 'id': '3Vo', 'label': '3Vo'}, {'x': -1.27, 'y': -10.16, 'id': 'GND', 'label': 'GND'}, {'x': 1.27, 'y': -10.16, 'id': 'SCL', 'label': 'SCL'}, {'x': 3.81, 'y': -10.16, 'id': 'SDA', 'label': 'SDA'}, {'x': 6.35, 'y': -10.16, 'id': 'INT', 'label': 'INT'}]}], 'other_th': [(-6.35, 10.16), (-3.81, 10.16), (-1.27, 10.16), (1.27, 10.16), (3.81, 10.16), (6.35, 10.16)], 'smd': [{'name': 'U1', 'value': 'AMG8833', 'package': 'AMG8833', 'pads': [{'x': -3.05, 'y': 4.23, 'dx': 2.6, 'dy': 0.8}, {'x': -3.05, 'y': -6.77, 'dx': 2.6, 'dy': 0.8}, {'x': 3.05, 'y': 4.23, 'dx': 2.6, 'dy': 0.8}, {'x': 2.55, 'y': -6.77, 'dx': 3.6, 'dy': 0.8}, {'x': 3.05, 'y': -3.81, 'dx': 2.6, 'dy': 0.7}, {'x': 3.05, 'y': -2.54, 'dx': 2.6, 'dy': 0.7}, {'x': 3.05, 'y': -1.27, 'dx': 2.6, 'dy': 0.7}, {'x': 3.05, 'y': 0.0, 'dx': 2.6, 'dy': 0.7}, {'x': 3.05, 'y': 1.27, 'dx': 2.6, 'dy': 0.7}, {'x': -3.05, 'y': 1.27, 'dx': 2.6, 'dy': 0.7}, {'x': -3.05, 'y': 0.0, 'dx': 2.6, 'dy': 0.7}, {'x': -3.05, 'y': -1.27, 'dx': 2.6, 'dy': 0.7}, {'x': -3.05, 'y': -2.54, 'dx': 2.6, 'dy': 0.7}, {'x': -3.05, 'y': -3.81, 'dx': 2.6, 'dy': 0.7}]}, {'name': 'C1', 'value': '10uF', 'package': '0805-NO', 'pads': [{'x': -0.95, 'y': 5.842, 'dx': 1.24, 'dy': 1.5}, {'x': 0.95, 'y': 5.842, 'dx': 1.24, 'dy': 1.5}]}, {'name': 'C2', 'value': '1uF', 'package': '0603-NO', 'pads': [{'x': -5.334, 'y': -1.358, 'dx': 1.0, 'dy': 1.075}, {'x': -5.334, 'y': 0.342, 'dx': 1.0, 'dy': 1.075}]}, {'name': 'C3', 'value': '2.2uF', 'package': '0805-NO', 'pads': [{'x': -5.273, 'y': -3.048, 'dx': 1.24, 'dy': 1.5}, {'x': -7.173, 'y': -3.048, 'dx': 1.24, 'dy': 1.5}]}, {'name': 'R2', 'value': '22', 'package': '0603-NO', 'pads': [{'x': -5.334, 'y': 3.39, 'dx': 1.0, 'dy': 1.075}, {'x': -5.334, 'y': 1.69, 'dx': 1.0, 'dy': 1.075}]}, {'name': 'R1', 'value': '10K', 'package': '0603-NO', 'pads': [{'x': 6.819, 'y': -5.461, 'dx': 1.075, 'dy': 1.0}, {'x': 5.119, 'y': -5.461, 'dx': 1.075, 'dy': 1.0}]}, {'name': 'R5', 'value': '10K', 'package': '0603-NO', 'pads': [{'x': 5.715, 'y': 0.166, 'dx': 1.0, 'dy': 1.075}, {'x': 5.715, 'y': 1.866, 'dx': 1.0, 'dy': 1.075}]}, {'name': 'C6', 'value': '0.1uF', 'package': '0603-NO', 'pads': [{'x': -2.452, 'y': 5.715, 'dx': 1.075, 'dy': 1.0}, {'x': -4.152, 'y': 5.715, 'dx': 1.075, 'dy': 1.0}]}, {'name': 'C7', 'value': '10uF', 'package': '0805-NO', 'pads': [{'x': -5.461, 'y': -6.792, 'dx': 1.5, 'dy': 1.24}, {'x': -5.461, 'y': -4.892, 'dx': 1.5, 'dy': 1.24}]}, {'name': 'U3', 'value': 'AP2112K-3.3', 'package': 'SOT23-5', 'pads': [{'x': -7.209, 'y': -6.538, 'dx': 1.2, 'dy': 0.55}, {'x': -7.209, 'y': -5.588, 'dx': 1.2, 'dy': 0.55}, {'x': -7.209, 'y': -4.638, 'dx': 1.2, 'dy': 0.55}, {'x': -9.809, 'y': -4.638, 'dx': 1.2, 'dy': 0.55}, {'x': -9.809, 'y': -6.538, 'dx': 1.2, 'dy': 0.55}]}, {'name': 'C8', 'value': '10uF', 'package': '0805-NO', 'pads': [{'x': -11.43, 'y': -6.538, 'dx': 1.5, 'dy': 1.24}, {'x': -11.43, 'y': -4.638, 'dx': 1.5, 'dy': 1.24}]}, {'name': 'R8', 'value': '10K', 'package': 'RESPACK_4X0603', 'pads': [{'x': 9.056, 'y': 4.161, 'dx': 0.9, 'dy': 0.45}, {'x': 10.756, 'y': 4.161, 'dx': 0.9, 'dy': 0.45}, {'x': 9.056, 'y': 5.061, 'dx': 0.9, 'dy': 0.45}, {'x': 9.056, 'y': 5.861, 'dx': 0.9, 'dy': 0.45}, {'x': 9.056, 'y': 6.761, 'dx': 0.9, 'dy': 0.45}, {'x': 10.756, 'y': 6.761, 'dx': 0.9, 'dy': 0.45}, {'x': 10.756, 'y': 5.061, 'dx': 0.9, 'dy': 0.45}, {'x': 10.756, 'y': 5.861, 'dx': 0.9, 'dy': 0.45}]}, {'name': 'Q3', 'value': 'BSS138', 'package': 'SOT363', 'pads': [{'x': 6.973, 'y': 4.837, 'dx': 0.5, 'dy': 0.5}, {'x': 6.223, 'y': 4.837, 'dx': 0.4, 'dy': 0.5}, {'x': 5.473, 'y': 4.837, 'dx': 0.5, 'dy': 0.5}, {'x': 5.473, 'y': 3.037, 'dx': 0.5, 'dy': 0.5}, {'x': 6.223, 'y': 3.037, 'dx': 0.4, 'dy': 0.5}, {'x': 6.973, 'y': 3.037, 'dx': 0.5, 'dy': 0.5}]}, {'name': 'CONN3', 'value': 'STEMMA_I2C_QT', 'package': 'JST_SH4', 'pads': [{'x': 7.646, 'y': -0.5, 'dx': 1.55, 'dy': 0.6}, {'x': 7.646, 'y': 0.5, 'dx': 1.55, 'dy': 0.6}, {'x': 7.646, 'y': -1.5, 'dx': 1.55, 'dy': 0.6}, {'x': 7.646, 'y': 1.5, 'dx': 1.55, 'dy': 0.6}, {'x': 11.546, 'y': -2.8, 'dx': 1.8, 'dy': 1.2}, {'x': 11.546, 'y': 2.8, 'dx': 1.8, 'dy': 1.2}]}, {'name': 'CONN4', 'value': 'STEMMA_I2C_QT', 'package': 'JST_SH4', 'pads': [{'x': -7.646, 'y': 0.5, 'dx': 1.55, 'dy': 0.6}, {'x': -7.646, 'y': -0.5, 'dx': 1.55, 'dy': 0.6}, {'x': -7.646, 'y': 1.5, 'dx': 1.55, 'dy': 0.6}, {'x': -7.646, 'y': -1.5, 'dx': 1.55, 'dy': 0.6}, {'x': -11.546, 'y': 2.8, 'dx': 1.8, 'dy': 1.2}, {'x': -11.546, 'y': -2.8, 'dx': 1.8, 'dy': 1.2}]}, {'name': 'FID1', 'value': 'FIDUCIAL_1MM', 'package': 'FIDUCIAL_1MM', 'pads': [{'x': 11.303, 'y': -6.604, 'dx': 1.0, 'dy': 1.0}]}, {'name': 'FID4', 'value': 'FIDUCIAL_1MM', 'package': 'FIDUCIAL_1MM', 'pads': [{'x': -11.049, 'y': 6.604, 'dx': 1.0, 'dy': 1.0}]}, {'name': 'D1', 'value': 'GREEN', 'package': 'CHIPLED_0603_NOOUTLINE', 'pads': [{'x': -9.894, 'y': 4.445, 'dx': 0.8, 'dy': 0.8}, {'x': -8.394, 'y': 4.445, 'dx': 0.8, 'dy': 0.8}]}, {'name': 'R9', 'value': '10K', 'package': '0603-NO', 'pads': [{'x': -6.858, 'y': 2.96, 'dx': 1.0, 'dy': 1.075}, {'x': -6.858, 'y': 4.66, 'dx': 1.0, 'dy': 1.075}]}], 'big': [], 'main': 'U1'}
 eagle_multi(g, colour=(0.02, 0.02, 0.025), parts_at={'grid': 'U1', 'reg': 'U3', 'qt': 'CONN3'}, anchored=['3Vo', 'GND', 'INT', 'SCL', 'SDA', 'VIN'])
 kit.export()

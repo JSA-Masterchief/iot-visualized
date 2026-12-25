@@ -9,6 +9,10 @@ BT = 1.6
 fam.board(65.0, 56.0, BT, (0.03, 0.14, 0.42), [(-29.0, -24.75), (29.0, -24.75), (-29.0, 24.25), (29.0, 24.25)], hole_r=1.375)
 kit.box("socket", 50.8, 5.08, 8.5, 0.0, 24.25, -8.5, P["plastic"], 0.2)
 # the socket is soldered through the board: its 40 pads show on top
+for _c in range(20):
+    for _r in (-1.27, 1.27):
+        kit.box("socket_mouth", 1.5, 1.5, 0.06, -24.13 + _c * 2.54, 24.25 + _r, -8.56, P["ic"])
+        kit.box("socket_contact", 0.9, 0.9, 0.1, -24.13 + _c * 2.54, 24.25 + _r, -8.6, P["gold"])
 kit.box("pad", 1.7, 1.7, 0.06, -24.13, 22.98, BT, P["gold"])
 kit.box("pad", 1.7, 1.7, 0.06, -24.13, 25.52, BT, P["gold"])
 kit.box("pad", 1.7, 1.7, 0.06, -21.59, 22.98, BT, P["gold"])
@@ -49,17 +53,28 @@ kit.box("pad", 1.7, 1.7, 0.06, 21.59, 22.98, BT, P["gold"])
 kit.box("pad", 1.7, 1.7, 0.06, 21.59, 25.52, BT, P["gold"])
 kit.box("pad", 1.7, 1.7, 0.06, 24.13, 22.98, BT, P["gold"])
 kit.box("pad", 1.7, 1.7, 0.06, 24.13, 25.52, BT, P["gold"])
+BLUE_TB = kit.mat("terminal_blue", (0.02, 0.12, 0.5), 0, .45)
+def tblock(name, n, x, y, pitch=5.08, depth=8.0, h=9.0):
+    """A screw terminal block: n ways, wire openings on the -y face, a screw head with a slot on top of each way."""
+    w = n * pitch
+    kit.box(name, w, depth, h, x, y, BT, BLUE_TB, 0.2)
+    for i in range(n):
+        cx = x - w / 2 + pitch * (i + 0.5)
+        kit.cyl(name + "_screw", 1.8, 0.5, cx, y + 1.0, BT + h, P["steel"], 24)
+        kit.box(name + "_slot", 2.6, 0.45, 0.2, cx, y + 1.0, BT + h + 0.5, P["ic"])
+        kit.box(name + "_wire", 3.4, 0.3, 3.6, cx, y - depth / 2 - 0.05, BT + 2.4, P["ic"])
 kit.box("pwm_chip", 6.0, 6.0, 1.2, -20.0, 6.0, BT, P["ic"], 0.1)
 kit.box("tb6612", 8.0, 8.0, 1.2, -6.0, 6.0, BT, P["ic"], 0.1)
-kit.box("motor_terminals", 16.0, 10.0, 9.0, 22.0, -8.0, BT, P["plastic"], 0.2)
-kit.box("power_terminal", 10.0, 6.0, 9.0, 22.0, -22.0, BT, P["plastic"], 0.2)
+tblock("motor_terminals", 3, 8.0, -22.0)
+tblock("motor_terminals_2", 3, 24.0, -22.0)
+tblock("power_terminal", 2, -22.0, -22.0)
 kit.pin_anchor("3V3", -24.13, 22.98, BT + 1.2)
 kit.pin_anchor("GND_6", -19.05, 25.52, BT + 1.2)
 kit.pin_anchor("GPIO2", -21.59, 22.98, BT + 1.2)
 kit.pin_anchor("GPIO3", -19.05, 22.98, BT + 1.2)
 kit.part_anchor("pwm_chip", -20.0, 6.0, 2.8)
 kit.part_anchor("tb6612", -6.0, 6.0, 2.8)
-kit.part_anchor("motor_terminals", 22.0, -8.0, 10.6)
-kit.part_anchor("power_terminal", 22.0, -22.0, 10.6)
+kit.part_anchor("motor_terminals", 16.0, -22.0, 10.6)
+kit.part_anchor("power_terminal", -22.0, -22.0, 10.6)
 kit.part_anchor("socket", 0.0, 24.25, -4.25)
 kit.export()

@@ -15,7 +15,13 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 BROWSERS = [os.environ.get("BROWSER", ""), r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\Google\Chrome\Application\chrome.exe", "/usr/bin/google-chrome", "/usr/bin/chromium"]
-PORT_DBG = 9341
+def _free_port():
+    import socket
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0)); return s.getsockname()[1]
+
+
+PORT_DBG = _free_port()   # one per process, so parallel captures never share a browser
 
 
 def serve():

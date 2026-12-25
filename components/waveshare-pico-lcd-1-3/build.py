@@ -9,6 +9,11 @@ BT = 1.6
 kit.box("pcb", 26.5, 52, BT, 0, 0, 0, kit.mat("pcb_ws_hat", (0.03, 0.14, 0.42), 0, .5), 0.0)
 kit.box("socket_left", 2.54, 48.26, 8.5, -8.89, 0, -8.5, P["plastic"], 0.0)
 kit.box("socket_right", 2.54, 48.26, 8.5, 8.89, 0, -8.5, P["plastic"], 0.0)
+# open face of the sockets (down): 40 square contact openings, each with a gold contact
+for _i in range(20):
+    for _x in (-8.89, 8.89):
+        kit.box("socket_mouth", 1.5, 1.5, 0.06, _x, -24.13 + _i * 2.54, -8.56, P["ic"])
+        kit.box("socket_contact", 0.9, 0.9, 0.1, _x, -24.13 + _i * 2.54, -8.6, P["gold"])
 kit.box("lcd_glass", 23.4, 23.4, 1.4, 0, 9.0, BT, kit.mat("lcd_glass", (0.03, 0.04, 0.07), 0, .2), 0.0)
 kit.box("key_a", 2.4, 2.4, 1.2, 5.0, -16.0, BT, P["steel"], 0.2)
 kit.box("key_b", 2.4, 2.4, 1.2, 9.0, -16.0, BT, P["steel"], 0.2)

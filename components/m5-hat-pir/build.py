@@ -8,7 +8,7 @@ P = kit.palette()
 W, D, H = 24.0, 25.0, 20.0
 PCB_T = 1.2
 kit.box("pcb", W, D, PCB_T, 0, 0, 0, P["pcb"], 0.2)
-kit.box("dome", 14.0, 14.0, 9.0, 0.0, 2.0, PCB_T, P["plastic"], 0.1)
+kit.box("dome", 14.0, 14.0, 9.0, 0.0, 2.0, PCB_T, P["white"], 0.1)
 kit.part_anchor("dome", 0.0, 2.0, PCB_T + 9.0)
 kit.box("pyro", 6.0, 6.0, 1.5, 0.0, 0.0, PCB_T, P["ic"], 0.1)
 kit.part_anchor("pyro", 0.0, 0.0, PCB_T + 1.5)

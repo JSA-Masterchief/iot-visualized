@@ -77,6 +77,14 @@ def build_text(doc, g, body_lines, pins, parts):
         f'kit.box("socket", 50.8, 5.08, 8.5, 0.0, {HY}, -8.5, P["plastic"], 0.2)',
         '# the socket is soldered through the board: its 40 pads show on top',
     ]
+    if g.get("socket_holes", True):
+        # the open face of the socket (down): a 2 x 20 grid of square contact openings with a gold contact in each
+        lines += [
+            'for _c in range(20):',
+            '    for _r in (-1.27, 1.27):',
+            f'        kit.box("socket_mouth", 1.5, 1.5, 0.06, {COL0} + _c * 2.54, {HY} + _r, -8.56, P["ic"])',
+            f'        kit.box("socket_contact", 0.9, 0.9, 0.1, {COL0} + _c * 2.54, {HY} + _r, -8.6, P["gold"])',
+        ]
     for no in range(1, 41):
         x, y = pin_xy(no, HY)
         lines.append(f'kit.box("pad", 1.7, 1.7, 0.06, {x}, {y}, BT, P["gold"])')
@@ -484,11 +492,15 @@ SERVO_PINS = [
 ]
 SERVO_BODY = [
     'kit.box("pca9685", 6.0, 6.0, 1.2, -14.0, -2.0, BT, P["ic"], 0.1)',
-    'kit.box("servo_headers", 40.6, 2.54, 8.0, 0.0, -9.0, BT, P["plastic"], 0.2)',
+    '# 16 channels: 16 columns x 3 male pins (signal, 5 V, GND), black base',
+    'kit.box("servo_headers_base", 40.64, 7.62, 2.5, 0.0, -10.0, BT, P["plastic"], 0.15)',
+    'for _i in range(16):',
+    '    for _j in range(3):',
+    '        kit.box("servo_header_pin", 0.64, 0.64, 8.0, -19.05 + _i * 2.54, -10.0 + (_j - 1) * 2.54, BT + 0.5, P["gold"], 0.05)',
 ]
 SERVO_PARTS = [
     (part("pca9685", "PCA9685 PWM driver", "A 16-channel, 12-bit PWM controller on I2C. Its address is 0x40 by default, and a second address 0x70 answers as ALLCALL (wiki)."), -14.0, -2.0, BT + 1.2),
-    (part("servo_headers", "Servo header (16 channels)", "Sixteen channel headers, each with GND, 5 V and PWM pins for one servo. Power for the servos comes from the 5 V regulator (wiki)."), 0.0, -9.0, BT + 8.0),
+    (part("servo_headers", "Servo header (16 channels)", "Sixteen channel headers, each with GND, 5 V and PWM pins for one servo. Power for the servos comes from the 5 V regulator (wiki)."), 0.0, -10.0, BT + 8.5),
 ]
 SERVO_SKETCH = '''
 # Scan I2C bus 1 for the PCA9685 on the Servo Driver HAT. The wiki says the default address is 0x40 and that
@@ -743,7 +755,7 @@ def emit_all():
          RSCAN_PINS, RSCAN_PARTS, RSCAN_BODY, "can_spi_check", RSCAN_SKETCH)
     make("waveshare-2-13-epaper-hat", "Waveshare 2.13 inch e-Paper HAT.", PHAT, EPD_DATA,
          EPD_PINS, EPD_PARTS, EPD_BODY, "epd_busy", EPD_SKETCH)
-    make("waveshare-servo-driver-hat", "Waveshare Servo Driver HAT.", PHAT, SERVO_DATA,
+    make("waveshare-servo-driver-hat", "Waveshare Servo Driver HAT.", PHAT | dict(socket_holes=True), SERVO_DATA,
          SERVO_PINS, SERVO_PARTS, SERVO_BODY, "pca9685_scan", SERVO_SKETCH)
     make("waveshare-1-44-lcd-hat", "Waveshare 1.44 inch LCD HAT.", PHAT, LCD144_DATA,
          LCD144_PINS, LCD144_PARTS, LCD144_BODY, "keys_joystick", LCD144_SKETCH)

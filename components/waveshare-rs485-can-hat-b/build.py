@@ -9,6 +9,10 @@ BT = 1.6
 fam.board(65.0, 56.5, BT, (0.03, 0.14, 0.42), [(-29.0, -24.75), (29.0, -24.75), (-29.0, 24.25), (29.0, 24.25)], hole_r=1.375)
 kit.box("socket", 50.8, 5.08, 8.5, 0.0, 24.25, -8.5, P["plastic"], 0.2)
 # the socket is soldered through the board: its 40 pads show on top
+for _c in range(20):
+    for _r in (-1.27, 1.27):
+        kit.box("socket_mouth", 1.5, 1.5, 0.06, -24.13 + _c * 2.54, 24.25 + _r, -8.56, P["ic"])
+        kit.box("socket_contact", 0.9, 0.9, 0.1, -24.13 + _c * 2.54, 24.25 + _r, -8.6, P["gold"])
 kit.box("pad", 1.7, 1.7, 0.06, -24.13, 22.98, BT, P["gold"])
 kit.box("pad", 1.7, 1.7, 0.06, -24.13, 25.52, BT, P["gold"])
 kit.box("pad", 1.7, 1.7, 0.06, -21.59, 22.98, BT, P["gold"])

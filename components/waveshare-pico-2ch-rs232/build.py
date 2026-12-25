@@ -9,6 +9,11 @@ BT = 1.6
 kit.box("pcb", 21, 52, BT, 0, 0, 0, kit.mat("pcb_ws_hat", (0.03, 0.14, 0.42), 0, .5), 0.0)
 kit.box("socket_left", 2.54, 48.26, 8.5, -8.89, 0, -8.5, P["plastic"], 0.0)
 kit.box("socket_right", 2.54, 48.26, 8.5, 8.89, 0, -8.5, P["plastic"], 0.0)
+# open face of the sockets (down): 40 square contact openings, each with a gold contact
+for _i in range(20):
+    for _x in (-8.89, 8.89):
+        kit.box("socket_mouth", 1.5, 1.5, 0.06, _x, -24.13 + _i * 2.54, -8.56, P["ic"])
+        kit.box("socket_contact", 0.9, 0.9, 0.1, _x, -24.13 + _i * 2.54, -8.6, P["gold"])
 kit.box("transceiver", 5.0, 4.0, 1.2, 0, 0, BT, kit.mat("ic_sp3", (0.03, 0.03, 0.035), 0, .4), 0.0)
 kit.box("connector", 12.0, 8.0, 8.0, 0, 16.0, BT, P["plastic"], 0.4)
 kit.pin_anchor("VSYS", 12.39, 21.59, -4.25)

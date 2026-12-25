@@ -9,6 +9,10 @@ BT = 1.6
 fam.board(65.0, 56.6, BT, (0.03, 0.14, 0.42), [(-29.0, -24.75), (29.0, -24.75), (-29.0, 24.25), (29.0, 24.25)], hole_r=1.375)
 kit.box("socket", 50.8, 5.08, 8.5, 0.0, 24.25, -8.5, P["plastic"], 0.2)
 # the socket is soldered through the board: its 40 pads show on top
+for _c in range(20):
+    for _r in (-1.27, 1.27):
+        kit.box("socket_mouth", 1.5, 1.5, 0.06, -24.13 + _c * 2.54, 24.25 + _r, -8.56, P["ic"])
+        kit.box("socket_contact", 0.9, 0.9, 0.1, -24.13 + _c * 2.54, 24.25 + _r, -8.6, P["gold"])
 kit.box("pad", 1.7, 1.7, 0.06, -24.13, 22.98, BT, P["gold"])
 kit.box("pad", 1.7, 1.7, 0.06, -24.13, 25.52, BT, P["gold"])
 kit.box("pad", 1.7, 1.7, 0.06, -21.59, 22.98, BT, P["gold"])
@@ -51,11 +55,15 @@ kit.box("pad", 1.7, 1.7, 0.06, 24.13, 22.98, BT, P["gold"])
 kit.box("pad", 1.7, 1.7, 0.06, 24.13, 25.52, BT, P["gold"])
 kit.box("pca9685", 6.0, 6.0, 1.2, -14.0, -2.0, BT, P["ic"], 0.1)
 kit.box("tsl2581", 3.0, 3.0, 1.0, 8.0, -2.0, BT, P["ic"], 0.1)
-kit.box("servo_headers", 40.6, 2.54, 8.0, 0.0, -18.0, BT, P["plastic"], 0.2)
+for _x, _t in ((-8.0, "S1"), (8.0, "S0")):
+    kit.box("servo_header_base", 7.62, 2.54, 2.5, _x, -22.0, BT, P["plastic"], 0.15)
+    for _i in range(3):
+        kit.box("servo_header_pin", 0.64, 0.64, 8.0, _x + (_i - 1) * 2.54, -22.0, BT + 0.5, P["gold"], 0.05)
+    kit.text(_t, 1.2, _x, -19.2, BT + 0.02, P["silk"])
 kit.pin_anchor("GPIO2", -21.59, 22.98, BT + 1.2)
 kit.pin_anchor("GPIO3", -19.05, 22.98, BT + 1.2)
 kit.part_anchor("pca9685", -14.0, -2.0, 2.8)
 kit.part_anchor("tsl2581", 8.0, -2.0, 2.6)
-kit.part_anchor("servo_headers", 0.0, -18.0, 9.6)
+kit.part_anchor("servo_headers", 0.0, -22.0, 10.1)
 kit.part_anchor("socket", 0.0, 24.25, -4.25)
 kit.export()

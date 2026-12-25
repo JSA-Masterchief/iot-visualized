@@ -20,6 +20,6 @@ for i, pid in enumerate(PINS[:4]):
     kit.pin_anchor(pid, W / 2 + 6.0, y, 3.0)
 for i, pid in enumerate(PINS[4:]):
     x = -6.0 + 4.0 * i
-    kit.cyl("term%d" % i, 0.4, 4.0, x, -D / 2 - 2.0, 3.0, P["gold"], 12)
-    kit.pin_anchor(pid, x, -D / 2 - 4.0, 3.0)
+    kit.cyl("term%d" % i, 0.4, 3.0, x, -D / 2 - 1.5, 3.0, P["gold"], 12, axis="Y")
+    kit.pin_anchor(pid, x, -D / 2 - 3.0, 3.0)
 kit.export()

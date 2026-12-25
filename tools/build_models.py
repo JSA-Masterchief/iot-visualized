@@ -21,7 +21,9 @@ def build(cid):
     out.parent.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, PYTHONPATH=str(KIT))
     t = time.time()
-    r = subprocess.run([BLENDER, "--background", "--factory-startup", "--python-use-system-env",
+    # -t caps Blender's threads (default 2, BLENDER_THREADS to change) so a rebuild does not pin every core
+    r = subprocess.run([BLENDER, "--background", "--factory-startup", "-t", os.environ.get("BLENDER_THREADS", "2"),
+                        "--python-use-system-env",
                         "--python", str(script), "--", str(out)],
                        env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0 or not out.exists() or "Traceback" in r.stdout + r.stderr:

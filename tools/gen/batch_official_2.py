@@ -371,7 +371,7 @@ BT = 1.6
 W, H = 85.0, 56.0
 HX, HY = -10.0, 24.5
 fam.board(W, H, BT, (0.02, 0.3, 0.1), [(-39.0, 24.5), (19.0, 24.5), (-39.0, -24.5), (19.0, -24.5)], hole_r=1.35)
-kit.box("header_body", 50.8, 5.08, 8.5, HX, HY, BT, P["plastic"], 0.2)
+kit.box("header_body", 50.8, 5.08, 2.5, HX, HY, BT, P["plastic"], 0.2)
 for n in range(1, 41):
     col = (n - 1) // 2
     inner = (n % 2 == 1)

@@ -121,6 +121,26 @@ PARTS_POS = {   # part id: (x, y, sx, sy, sz) in drawing mm, approximate (placed
 }
 HOLES = [(15.2, 50.4), (89.5, 50.4), (13.9, 2.5), (96.0, 2.5), (65.5, 35.3), (65.5, 7.5)]
 
+def _groups(vals, gap=2.6):
+    vals = sorted(vals)
+    out, cur = [], [vals[0]]
+    for v in vals[1:]:
+        if v - cur[-1] > gap:
+            out.append(cur); cur = [v]
+        else:
+            cur.append(v)
+    out.append(cur)
+    return out
+
+
+HDRS = []   # (centre x, centre y, width, depth) of each female header housing, from the pin positions
+for _row_y in sorted({y for _i, x, y in POS if x < 43}):
+    for g in _groups([x for _i, x, y in POS if y == _row_y and x < 43]):
+        HDRS.append((round((g[0] + g[-1]) / 2, 3), _row_y, round(g[-1] - g[0] + 2.54, 3), 2.54))
+_col = [(x, y) for _i, x, y in POS if x > 43]
+_xs, _ys = sorted({x for x, y in _col}), sorted({y for x, y in _col})
+HDRS.append((round((_xs[0] + _xs[-1]) / 2, 3), round((_ys[0] + _ys[-1]) / 2, 3), round(_xs[-1] - _xs[0] + 2.54, 3), round(_ys[-1] - _ys[0] + 2.54, 3)))
+
 BUILD = '''
 """Arduino Mega 2560 Rev3. Units: mm, Z up.
 Board outline is about 98.2 x 52.7 mm: measured on the datasheet outline drawing (A000067 page 14), scaled from its printed
@@ -129,6 +149,7 @@ pinout picture. Header pitch is 2.54 mm; the positions are measured off the draw
 column that holds the 5V and GND pins of D22-D53 is placed on the inner side (left column = LHS in the datasheet); the
 Arduino's full-pinout PDF (page 3, D22-D53) confirms it: even pins D22-D52 in the inner column, odd pins D23-D53 at the board edge, +5V at the digital-header end. The chips, connectors,
 LEDs, crystal, reset button and ICSP header are placed by eye from the pinout picture (approximate).
+The shield headers are drawn as female housings (8.5 mm) over the pin positions, and the DC jack as a black barrel socket.
 """
 import kit
 kit.start()
@@ -146,17 +167,23 @@ for pid, x, y in {POS}:
     kit.drill(board, 0.5, x, y)
     for zz in (BT, -0.035):
         kit.cyl("pad", 0.8, 0.035, x, y, zz, P["gold"], 24)
-    kit.male_pin("h_" + pid, x, y, BT, P["gold"], P["plastic"])
-    kit.pin_anchor(pid, x, y, BT + 0.8)
+    kit.box("mouth", 1.0, 1.0, 0.05, x, y, BT + 8.5, P["gold"])
+    kit.pin_anchor(pid, x, y, BT + 9.0)
+
+# female shield headers (black housings 8.5 mm tall; each pin position above shows a gold contact opening)
+for cx, cy, hw, hh in {HDRS}:
+    kit.box("header", hw, hh, 8.5, cx, cy, BT, P["plastic"], 0.12)
 
 for name, (x, y, sx, sy, sz) in {PARTS}.items():
     mx, my = x - OX, y - OY
-    color = P["ic"] if name in ("mcu", "usb_chip") else P["steel"] if name in ("usb", "power_jack", "reset") else P["ic"]
+    color = P["ic"] if name in ("mcu", "usb_chip") else P["steel"] if name in ("usb", "reset") else P["plastic"] if name == "power_jack" else P["ic"]
     kit.box(name, sx, sy, sz, mx, my, BT, color, 0.1)
+    if name == "power_jack":   # the round barrel opening on the outer face
+        kit.cyl("power_jack_hole", 3.0, 0.3, mx - sx / 2 - 0.1, my, BT + sz / 2, P["ic"], 32, axis="X")
     kit.part_anchor(name, mx, my, BT + sz)
 kit.export()
 '''.replace("{W}", repr(BOARD_W)).replace("{H}", repr(BOARD_H)).replace("{HOLES}", repr([(round(a, 2), round(b, 2)) for a, b in HOLES])) \
-    .replace("{POS}", repr(POS)).replace("{PARTS}", repr(PARTS_POS))
+    .replace("{HDRS}", repr(HDRS)).replace("{POS}", repr(POS)).replace("{PARTS}", repr(PARTS_POS))
 
 PARTS = [
     part("mcu", "ATmega2560", "The main chip: 16 MHz, 256 KB flash, 8 KB SRAM. It runs your sketch. Its pins reach the headers."),

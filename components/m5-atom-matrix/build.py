@@ -12,6 +12,13 @@ kit.box("shell", 16.0, 16.0, 6.0, 0.0, 0.0, PCB_T, P["white"], 0.1)
 kit.part_anchor("shell", 0.0, 0.0, PCB_T + 6.0)
 kit.box("grove", 8.0, 4.0, 3.5, 0.0, -10.2, PCB_T, P["white"], 0.1)
 kit.part_anchor("grove", 0.0, -10.2, PCB_T + 3.5)
+# 5 x 5 LED matrix: a dark panel on top of the shell with 25 lit cells (cell pitch by eye)
+kit.box("matrix_panel", 14.4, 14.4, 0.3, 0.0, 0.0, PCB_T + 6.0, P["ic"], 0.05)
+for _i in range(5):
+    for _j in range(5):
+        kit.box("matrix_cell", 1.8, 1.8, 0.2, (_i - 2) * 2.7, (_j - 2) * 2.7, PCB_T + 6.3, P["silk"], 0.05)
+kit.part_anchor("matrix", 0.0, 0.0, PCB_T + 6.5)
+
 kit.cyl("pad_P3V3", 0.45, 0.05, -9.0, 5.08, PCB_T, P["gold"], 16)
 kit.pin_anchor("P3V3", -9.0, 5.08, PCB_T + 0.6)
 kit.cyl("pad_G22", 0.45, 0.05, -9.0, 2.54, PCB_T, P["gold"], 16)
