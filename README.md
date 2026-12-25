@@ -72,6 +72,7 @@ You may reuse IoT Visualized, including commercially, **as long as you give cred
 
 - **Content** (part write-ups, data, 3D models, images, site text) is licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit the project, link to it and to the licence, say if you changed anything, and share what you build from it under the same licence.
 - **Code** (tools, site scripts, Arduino sketches) is [MIT](LICENSE). Keep the copyright notice.
+- **Data for developers:** every part's pins, specs and sources are published as JSON: an index at [`api/parts.json`](https://jsa-masterchief.github.io/iot-visualized/api/parts.json), one file per part at `api/parts/<id>.json`, and every board's full pin list at [`api/boards.json`](https://jsa-masterchief.github.io/iot-visualized/api/boards.json). Each file carries its licence and credit line.
 
 Credit line to paste:
 
