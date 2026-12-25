@@ -1,625 +1,855 @@
 {
-  "source": "https://docs.wokwi.com/",
-  "parts": {
-    "dht22": {
-      "type": "wokwi-dht22",
-      "doc": "https://docs.wokwi.com/parts/wokwi-dht22",
-      "note": "exact: DHT22 humidity/temperature sensor; Wokwi page names the same pins except DATA is called SDA",
-      "pins": {
-        "VDD": "VCC",
-        "DATA": "SDA",
-        "NC": "NC",
-        "GND": "GND"
-      }
-    },
-    "ds18b20": {
-      "type": "wokwi-ds18b20",
-      "doc": "https://docs.wokwi.com/parts/wokwi-ds18b20",
-      "note": "exact: DS18B20 1-Wire temperature sensor",
-      "pins": {
-        "VDD": "VCC",
-        "DQ": "DQ",
-        "GND": "GND"
-      }
-    },
-    "hc-sr04": {
-      "type": "wokwi-hc-sr04",
-      "doc": "https://docs.wokwi.com/parts/wokwi-hc-sr04",
-      "note": "exact: HC-SR04 ultrasonic distance sensor",
-      "pins": {
-        "VCC": "VCC",
-        "TRIG": "TRIG",
-        "ECHO": "ECHO",
-        "GND": "GND"
-      }
-    },
-    "servo-sg90": {
-      "type": "wokwi-servo",
-      "doc": "https://docs.wokwi.com/parts/wokwi-servo",
-      "note": "exact: Wokwi models a standard micro servo, 0-180 degrees (SG90-style). The page does not name the SG90 itself",
-      "pins": {
-        "VCC": "V+",
-        "SIG": "PWM",
-        "GND": "GND"
-      }
-    },
-    "led-5mm": {
-      "type": "wokwi-led",
-      "doc": "https://docs.wokwi.com/parts/wokwi-led",
-      "note": "exact: standard 5 mm LED (set color red to match ours)",
-      "pins": {
-        "A": "A",
-        "K": "C"
-      }
-    },
-    "rgb-led": {
-      "type": "wokwi-rgb-led",
-      "doc": "https://docs.wokwi.com/parts/wokwi-rgb-led",
-      "note": "exact: 5 mm RGB LED; set attribute common=\"cathode\" to match ours (common cathode)",
-      "pins": {
-        "R": "R",
-        "G": "G",
-        "B": "B",
-        "K": "COM"
-      }
-    },
-    "push-button": {
-      "type": "wokwi-pushbutton-6mm",
-      "doc": "https://docs.wokwi.com/parts/wokwi-pushbutton-6mm",
-      "note": "exact: 6 mm tactile switch; Wokwi says its pinout is the same as wokwi-pushbutton (1.l/1.r are one contact, 2.l/2.r the other)",
-      "pins": {
-        "1a": "1.l",
-        "1b": "1.r",
-        "2a": "2.l",
-        "2b": "2.r"
-      }
-    },
-    "potentiometer": {
-      "type": "wokwi-potentiometer",
-      "doc": "https://docs.wokwi.com/parts/wokwi-potentiometer",
-      "note": "generic: 10 kOhm rotary pot; Wokwi part is a generic linear potentiometer with only SIG/VCC/GND (CW/CCW end mapping is not determinable)",
-      "pins": {
-        "WIPER": "SIG"
-      }
-    },
-    "resistor": {
-      "type": "wokwi-resistor",
-      "doc": "https://docs.wokwi.com/parts/wokwi-resistor",
-      "note": "generic: fixed resistor; value set via the Wokwi value attribute (ohms)",
-      "pins": {
-        "L1": "1",
-        "L2": "2"
-      }
-    },
-    "ldr-gl5528": {
-      "type": "wokwi-photoresistor-sensor",
-      "doc": "https://docs.wokwi.com/parts/wokwi-photoresistor-sensor",
-      "note": "generic: LDR. Wokwi part is an LDR module (LDR + 10k, DO/AO outputs); ours is the bare LDR, so no pin map",
-      "pins": {}
-    },
-    "ntc-thermistor": {
-      "type": "wokwi-ntc-temperature-sensor",
-      "doc": "https://docs.wokwi.com/parts/wokwi-ntc-temperature-sensor",
-      "note": "generic: NTC thermistor. Wokwi part is a module with VCC/OUT/GND; ours is the bare thermistor, so no pin map",
-      "pins": {}
-    },
-    "hc-sr501": {
-      "type": "wokwi-pir-motion-sensor",
-      "doc": "https://docs.wokwi.com/parts/wokwi-pir-motion-sensor",
-      "note": "generic: PIR motion sensor module with VCC/OUT/GND pins like HC-SR501; the Wokwi page does not name the model",
-      "pins": {
-        "VCC": "VCC",
-        "OUT": "OUT",
-        "GND": "GND"
-      }
-    },
-    "relay-srd-05vdc": {
-      "type": "wokwi-relay-module",
-      "doc": "https://docs.wokwi.com/parts/wokwi-relay-module",
-      "note": "generic: relay module (COM/NC/NO contacts). Ours is the bare SRD-05VDC relay with coil pins, which Wokwi's module does not expose, so only contacts are mapped",
-      "pins": {
-        "COM": "COM",
-        "NC": "NC",
-        "NO": "NO"
-      }
-    },
-    "74hc595": {
-      "type": "wokwi-74hc595",
-      "doc": "https://docs.wokwi.com/parts/wokwi-74hc595",
-      "note": "exact: 74HC595 shift register (pins follow the datasheet names)",
-      "pins": {
-        "SER": "DS",
-        "SRCLK": "SHCP",
-        "RCLK": "STCP",
-        "OE": "OE",
-        "SRCLR": "MR",
-        "QA": "Q0",
-        "QB": "Q1",
-        "QC": "Q2",
-        "QD": "Q3",
-        "QE": "Q4",
-        "QF": "Q5",
-        "QG": "Q6",
-        "QH": "Q7",
-        "QH_": "Q7S",
-        "GND": "GND",
-        "VCC": "VCC"
-      }
-    },
-    "74hc165": {
-      "type": "wokwi-74hc165",
-      "doc": "https://docs.wokwi.com/parts/wokwi-74hc165",
-      "note": "exact: 74HC165 parallel-in serial-out shift register",
-      "pins": {
-        "A": "D0",
-        "B": "D1",
-        "C": "D2",
-        "D": "D3",
-        "E": "D4",
-        "F": "D5",
-        "G": "D6",
-        "H": "D7",
-        "SH_LD": "PL",
-        "CLK": "CP",
-        "CLK_INH": "CE",
-        "QH": "Q7",
-        "QH_N": "Q7_N",
-        "SER": "DS",
-        "GND": "GND",
-        "VCC": "VCC"
-      }
-    },
-    "lcd-1602": {
-      "type": "wokwi-lcd1602",
-      "doc": "https://docs.wokwi.com/parts/wokwi-lcd1602",
-      "note": "exact: HD44780 16x2 character LCD, standard parallel configuration (the Wokwi default, pins=\"full\")",
-      "pins": {
-        "VSS": "VSS",
-        "VDD": "VDD",
-        "V0": "V0",
-        "RS": "RS",
-        "RW": "RW",
-        "E": "E",
-        "D0": "D0",
-        "D1": "D1",
-        "D2": "D2",
-        "D3": "D3",
-        "D4": "D4",
-        "D5": "D5",
-        "D6": "D6",
-        "D7": "D7",
-        "A": "A",
-        "K": "K"
-      }
-    },
-    "mpu6050": {
-      "type": "wokwi-mpu6050",
-      "doc": "https://docs.wokwi.com/parts/wokwi-mpu6050",
-      "note": "exact: MPU-6050 6-axis IMU (Adafruit breakout pins VIN/GND/SCL/SDA/INT). 3Vo has no Wokwi counterpart",
-      "pins": {
-        "VIN": "VCC",
-        "GND": "GND",
-        "SCL": "SCL",
-        "SDA": "SDA",
-        "INT": "INT"
-      }
-    },
-    "ds1307": {
-      "type": "wokwi-ds1307",
-      "doc": "https://docs.wokwi.com/parts/wokwi-ds1307",
-      "note": "exact: DS1307 real-time clock (Adafruit breakout)",
-      "pins": {
-        "5V": "5V",
-        "GND": "GND",
-        "SCL": "SCL",
-        "SDA": "SDA",
-        "SQW": "SQW"
-      }
-    },
-    "sparkfun-hx711": {
-      "type": "wokwi-hx711",
-      "doc": "https://docs.wokwi.com/parts/wokwi-hx711",
-      "note": "exact: HX711 load cell amplifier. VDD/VCC and the load-cell wire colours are not mapped (the Wokwi power pin and E+/E-/A+/A- wiring are not certain)",
-      "pins": {
-        "DAT": "DT",
-        "CLK": "SCK",
-        "GND": "GND"
-      }
-    },
-    "rotary-encoder": {
-      "type": "wokwi-ky-040",
-      "doc": "https://docs.wokwi.com/parts/wokwi-ky-040",
-      "note": "generic: rotary encoder with push switch. Wokwi part is the KY-040 module, ours is a bare PEC11R; A/B map to CLK/DT, the switch and common pins are not mapped",
-      "pins": {
-        "A": "CLK",
-        "B": "DT"
-      }
-    },
-    "pololu-a4988": {
-      "type": "wokwi-a4988",
-      "doc": "https://docs.wokwi.com/parts/wokwi-a4988",
-      "note": "exact: A4988 stepper driver (Pololu carrier pins match the Wokwi names)",
-      "pins": {
-        "VMOT": "VMOT",
-        "GND_1": "GND",
-        "2B": "2B",
-        "2A": "2A",
-        "1A": "1A",
-        "1B": "1B",
-        "VDD": "VDD",
-        "GND_2": "GND",
-        "EN": "ENABLE",
-        "MS1": "MS1",
-        "MS2": "MS2",
-        "MS3": "MS3",
-        "RST": "RESET",
-        "SLP": "SLEEP",
-        "STEP": "STEP",
-        "DIR": "DIR"
-      }
-    },
-    "tsop38238": {
-      "type": "wokwi-ir-receiver",
-      "doc": "https://docs.wokwi.com/parts/wokwi-ir-receiver",
-      "note": "exact: 38 kHz IR receiver (TSOP38238 class). The Wokwi page does not name the chip",
-      "pins": {
-        "OUT": "DAT",
-        "GND": "GND",
-        "VS": "VCC"
-      }
-    },
-    "seeed-grove-gas-mq2": {
-      "type": "wokwi-gas-sensor",
-      "doc": "https://docs.wokwi.com/parts/wokwi-gas-sensor",
-      "note": "exact: MQ2 gas sensor module; ours is the analog output version (SIG to AOUT)",
-      "pins": {
-        "SIG": "AOUT",
-        "VCC": "VCC",
-        "GND": "GND"
-      }
-    },
-    "attiny85": {
-      "type": "wokwi-attiny85",
-      "doc": "https://docs.wokwi.com/parts/wokwi-attiny85",
-      "note": "exact: ATtiny85 8-pin AVR microcontroller",
-      "pins": {
-        "PB5": "PB5",
-        "PB3": "PB3",
-        "PB4": "PB4",
-        "GND": "GND",
-        "PB0": "PB0",
-        "PB1": "PB1",
-        "PB2": "PB2",
-        "VCC": "VCC"
-      }
-    },
-    "arduino-uno-r3": {
-      "type": "wokwi-arduino-uno",
-      "doc": "https://docs.wokwi.com/parts/wokwi-arduino-uno",
-      "note": "exact: Arduino Uno R3 (ATmega328P). SDA/SCL are A4/A5 per the Wokwi page",
-      "pins": {
-        "D0": "0",
-        "D1": "1",
-        "D2": "2",
-        "D3": "3",
-        "D4": "4",
-        "D5": "5",
-        "D6": "6",
-        "D7": "7",
-        "D8": "8",
-        "D9": "9",
-        "D10": "10",
-        "D11": "11",
-        "D12": "12",
-        "D13": "13",
-        "A0": "A0",
-        "A1": "A1",
-        "A2": "A2",
-        "A3": "A3",
-        "A4": "A4",
-        "A5": "A5",
-        "SDA": "A4",
-        "SCL": "A5",
-        "GND_1": "GND.1",
-        "GND_2": "GND.2",
-        "GND_3": "GND.3",
-        "5V": "5V",
-        "VIN": "VIN",
-        "3V3": "3.3V",
-        "IOREF": "IOREF",
-        "AREF": "AREF",
-        "RESET": "RESET"
-      }
-    },
-    "arduino-nano": {
-      "type": "wokwi-arduino-nano",
-      "doc": "https://docs.wokwi.com/parts/wokwi-arduino-nano",
-      "note": "exact: Arduino Nano (ATmega328P). The Wokwi page refers to the Uno pin reference, so only digital and analog pins are mapped",
-      "pins": {
-        "D0": "0",
-        "D1": "1",
-        "D2": "2",
-        "D3": "3",
-        "D4": "4",
-        "D5": "5",
-        "D6": "6",
-        "D7": "7",
-        "D8": "8",
-        "D9": "9",
-        "D10": "10",
-        "D11": "11",
-        "D12": "12",
-        "D13": "13",
-        "A0": "A0",
-        "A1": "A1",
-        "A2": "A2",
-        "A3": "A3",
-        "A4": "A4",
-        "A5": "A5",
-        "A6": "A6",
-        "A7": "A7"
-      }
-    },
-    "arduino-mega-2560": {
-      "type": "wokwi-arduino-mega",
-      "doc": "https://docs.wokwi.com/parts/wokwi-arduino-mega",
-      "note": "exact: Arduino Mega 2560 Rev3 (ATmega2560)",
-      "pins": {
-        "D0": "0",
-        "D1": "1",
-        "D2": "2",
-        "D3": "3",
-        "D4": "4",
-        "D5": "5",
-        "D6": "6",
-        "D7": "7",
-        "D8": "8",
-        "D9": "9",
-        "D10": "10",
-        "D11": "11",
-        "D12": "12",
-        "D13": "13",
-        "D14": "14",
-        "D15": "15",
-        "D16": "16",
-        "D17": "17",
-        "D18": "18",
-        "D19": "19",
-        "D20": "20",
-        "D21": "21",
-        "D22": "22",
-        "D23": "23",
-        "D24": "24",
-        "D25": "25",
-        "D26": "26",
-        "D27": "27",
-        "D28": "28",
-        "D29": "29",
-        "D30": "30",
-        "D31": "31",
-        "D32": "32",
-        "D33": "33",
-        "D34": "34",
-        "D35": "35",
-        "D36": "36",
-        "D37": "37",
-        "D38": "38",
-        "D39": "39",
-        "D40": "40",
-        "D41": "41",
-        "D42": "42",
-        "D43": "43",
-        "D44": "44",
-        "D45": "45",
-        "D46": "46",
-        "D47": "47",
-        "D48": "48",
-        "D49": "49",
-        "D50": "50",
-        "D51": "51",
-        "D52": "52",
-        "D53": "53",
-        "A0": "A0",
-        "A1": "A1",
-        "A2": "A2",
-        "A3": "A3",
-        "A4": "A4",
-        "A5": "A5",
-        "A6": "A6",
-        "A7": "A7",
-        "A8": "A8",
-        "A9": "A9",
-        "A10": "A10",
-        "A11": "A11",
-        "A12": "A12",
-        "A13": "A13",
-        "A14": "A14",
-        "A15": "A15",
-        "D20_SDA": "20",
-        "D21_SCL": "21",
-        "5V": "5V",
-        "VIN": "VIN",
-        "3V3": "3.3V",
-        "IOREF": "IOREF",
-        "AREF": "AREF",
-        "RESET": "RESET"
-      }
-    },
-    "raspberry-pi-pico": {
-      "type": "wokwi-pi-pico",
-      "doc": "https://docs.wokwi.com/parts/wokwi-pi-pico",
-      "note": "exact: Raspberry Pi Pico (RP2040). GND pins map by physical pin order (GND.1 = pin 3, ... GND.8 = pin 38)",
-      "pins": {
-        "GP0": "GP0",
-        "GP1": "GP1",
-        "GP2": "GP2",
-        "GP3": "GP3",
-        "GP4": "GP4",
-        "GP5": "GP5",
-        "GP6": "GP6",
-        "GP7": "GP7",
-        "GP8": "GP8",
-        "GP9": "GP9",
-        "GP10": "GP10",
-        "GP11": "GP11",
-        "GP12": "GP12",
-        "GP13": "GP13",
-        "GP14": "GP14",
-        "GP15": "GP15",
-        "GP16": "GP16",
-        "GP17": "GP17",
-        "GP18": "GP18",
-        "GP19": "GP19",
-        "GP20": "GP20",
-        "GP21": "GP21",
-        "GP22": "GP22",
-        "GP26": "GP26",
-        "GP27": "GP27",
-        "GP28": "GP28",
-        "GND_3": "GND.1",
-        "GND_8": "GND.2",
-        "GND_13": "GND.3",
-        "GND_18": "GND.4",
-        "GND_23": "GND.5",
-        "GND_28": "GND.6",
-        "GND_38": "GND.8",
-        "3V3": "3V3",
-        "VSYS": "VSYS",
-        "VBUS": "VBUS"
-      }
-    },
-    "raspberry-pi-pico-2": {
-      "type": "board-pi-pico-2",
-      "doc": "https://docs.wokwi.com/parts/board-pi-pico-2",
-      "note": "exact: Raspberry Pi Pico 2 (RP2350), same pinout as Pico",
-      "pins": {
-        "GP0": "GP0",
-        "GP1": "GP1",
-        "GP2": "GP2",
-        "GP3": "GP3",
-        "GP4": "GP4",
-        "GP5": "GP5",
-        "GP6": "GP6",
-        "GP7": "GP7",
-        "GP8": "GP8",
-        "GP9": "GP9",
-        "GP10": "GP10",
-        "GP11": "GP11",
-        "GP12": "GP12",
-        "GP13": "GP13",
-        "GP14": "GP14",
-        "GP15": "GP15",
-        "GP16": "GP16",
-        "GP17": "GP17",
-        "GP18": "GP18",
-        "GP19": "GP19",
-        "GP20": "GP20",
-        "GP21": "GP21",
-        "GP22": "GP22",
-        "GP26": "GP26",
-        "GP27": "GP27",
-        "GP28": "GP28",
-        "GND_3": "GND.1",
-        "GND_8": "GND.2",
-        "GND_13": "GND.3",
-        "GND_18": "GND.4",
-        "GND_23": "GND.5",
-        "GND_28": "GND.6",
-        "GND_38": "GND.8",
-        "3V3": "3V3",
-        "VSYS": "VSYS",
-        "VBUS": "VBUS"
-      }
-    },
-    "raspberry-pi-pico-2-w": {
-      "type": "board-pi-pico-2w",
-      "doc": "https://docs.wokwi.com/parts/board-pi-pico-2w",
-      "note": "exact: Raspberry Pi Pico 2 W (RP2350 + CYW43439). The Wokwi page lists no pin table, so no pin map",
-      "pins": {}
-    },
-    "passive-buzzer": {
-      "type": "wokwi-buzzer",
-      "doc": "https://docs.wokwi.com/parts/wokwi-buzzer",
-      "note": "generic: piezo buzzer driven by tone(). Ours is a magnetic passive buzzer that also needs a square wave; the transducer type differs",
-      "pins": {
-        "PLUS": "2",
-        "MINUS": "1"
-      }
-    },
-    "dc10ewa-bar-graph": {
-      "type": "wokwi-led-bar-graph",
-      "doc": "https://docs.wokwi.com/parts/wokwi-led-bar-graph",
-      "note": "generic: 10-segment LED bar graph. Pin assignment to Wokwi An/Cn is not determinable from our component",
-      "pins": {}
-    },
-    "seven-segment-5161as": {
-      "type": "wokwi-7segment",
-      "doc": "https://docs.wokwi.com/parts/wokwi-7segment",
-      "note": "generic: single-digit 7-segment display. Ours is common cathode, so set attribute common=\"cathode\"",
-      "pins": {
-        "A": "A",
-        "B": "B",
-        "C": "C",
-        "D": "D",
-        "E": "E",
-        "F": "F",
-        "G": "G",
-        "DP": "DP",
-        "COM_3": "COM",
-        "COM_8": "COM"
-      }
-    },
-    "sa52-11ewa-7seg": {
-      "type": "wokwi-7segment",
-      "doc": "https://docs.wokwi.com/parts/wokwi-7segment",
-      "note": "generic: single-digit 7-segment display, common anode (the Wokwi default)",
-      "pins": {
-        "A": "A",
-        "B": "B",
-        "C": "C",
-        "D": "D",
-        "E": "E",
-        "F": "F",
-        "G": "G",
-        "DP": "DP",
-        "COM_3": "COM",
-        "COM_8": "COM"
-      }
-    },
-    "ws2812b": {
-      "type": "wokwi-neopixel",
-      "doc": "https://docs.wokwi.com/parts/wokwi-neopixel",
-      "note": "exact: WS2812 NeoPixel-compatible addressable LED",
-      "pins": {
-        "VDD": "VDD",
-        "DOUT": "DOUT",
-        "VSS": "VSS",
-        "DIN": "DIN"
-      }
-    },
-    "adafruit-microsd-breakout": {
-      "type": "wokwi-microsd-card",
-      "doc": "https://docs.wokwi.com/parts/wokwi-microsd-card",
-      "note": "generic: microSD card socket with SPI pins; ours is a breakout with a regulator",
-      "pins": {
-        "5v": "VCC",
-        "CLK": "SCK",
-        "DO": "DO",
-        "DI": "DI",
-        "CS": "CS",
-        "GND": "GND"
-      }
-    },
-    "seeed-grove-oled-096": {
-      "type": "board-ssd1306",
-      "doc": "https://docs.wokwi.com/parts/board-ssd1306",
-      "note": "generic: 128x64 I2C OLED. Ours uses the SSD1315 driver (close to the SSD1306 command set), so the chip is not identical",
-      "pins": {
-        "GND": "GND",
-        "VCC": "VCC",
-        "SDA": "SDA",
-        "SCL": "SCL"
-      }
-    }
+ "source": "https://docs.wokwi.com/",
+ "parts": {
+  "dht22": {
+   "type": "wokwi-dht22",
+   "doc": "https://docs.wokwi.com/parts/wokwi-dht22",
+   "note": "exact: DHT22 humidity/temperature sensor; Wokwi page names the same pins except DATA is called SDA",
+   "pins": {
+    "VDD": "VCC",
+    "DATA": "SDA",
+    "NC": "NC",
+    "GND": "GND"
+   }
+  },
+  "ds18b20": {
+   "type": "wokwi-ds18b20",
+   "doc": "https://docs.wokwi.com/parts/wokwi-ds18b20",
+   "note": "exact: DS18B20 1-Wire temperature sensor",
+   "pins": {
+    "VDD": "VCC",
+    "DQ": "DQ",
+    "GND": "GND"
+   }
+  },
+  "hc-sr04": {
+   "type": "wokwi-hc-sr04",
+   "doc": "https://docs.wokwi.com/parts/wokwi-hc-sr04",
+   "note": "exact: HC-SR04 ultrasonic distance sensor",
+   "pins": {
+    "VCC": "VCC",
+    "TRIG": "TRIG",
+    "ECHO": "ECHO",
+    "GND": "GND"
+   }
+  },
+  "servo-sg90": {
+   "type": "wokwi-servo",
+   "doc": "https://docs.wokwi.com/parts/wokwi-servo",
+   "note": "exact: Wokwi models a standard micro servo, 0-180 degrees (SG90-style). The page does not name the SG90 itself",
+   "pins": {
+    "VCC": "V+",
+    "SIG": "PWM",
+    "GND": "GND"
+   }
+  },
+  "led-5mm": {
+   "type": "wokwi-led",
+   "doc": "https://docs.wokwi.com/parts/wokwi-led",
+   "note": "exact: standard 5 mm LED (set color red to match ours)",
+   "pins": {
+    "A": "A",
+    "K": "C"
+   }
+  },
+  "rgb-led": {
+   "type": "wokwi-rgb-led",
+   "doc": "https://docs.wokwi.com/parts/wokwi-rgb-led",
+   "note": "exact: 5 mm RGB LED; set attribute common=\"cathode\" to match ours (common cathode)",
+   "pins": {
+    "R": "R",
+    "G": "G",
+    "B": "B",
+    "K": "COM"
+   }
+  },
+  "push-button": {
+   "type": "wokwi-pushbutton-6mm",
+   "doc": "https://docs.wokwi.com/parts/wokwi-pushbutton-6mm",
+   "note": "exact: 6 mm tactile switch; Wokwi says its pinout is the same as wokwi-pushbutton (1.l/1.r are one contact, 2.l/2.r the other)",
+   "pins": {
+    "1a": "1.l",
+    "1b": "1.r",
+    "2a": "2.l",
+    "2b": "2.r"
+   }
+  },
+  "potentiometer": {
+   "type": "wokwi-potentiometer",
+   "doc": "https://docs.wokwi.com/parts/wokwi-potentiometer",
+   "note": "generic: 10 kOhm rotary pot; Wokwi part is a generic linear potentiometer with only SIG/VCC/GND (CW/CCW end mapping is not determinable)",
+   "pins": {
+    "WIPER": "SIG"
+   }
+  },
+  "resistor": {
+   "type": "wokwi-resistor",
+   "doc": "https://docs.wokwi.com/parts/wokwi-resistor",
+   "note": "generic: fixed resistor; value set via the Wokwi value attribute (ohms)",
+   "pins": {
+    "L1": "1",
+    "L2": "2"
+   }
+  },
+  "ldr-gl5528": {
+   "type": "wokwi-photoresistor-sensor",
+   "doc": "https://docs.wokwi.com/parts/wokwi-photoresistor-sensor",
+   "note": "generic: LDR. Wokwi part is an LDR module (LDR + 10k, DO/AO outputs); ours is the bare LDR, so no pin map",
+   "pins": {}
+  },
+  "ntc-thermistor": {
+   "type": "wokwi-ntc-temperature-sensor",
+   "doc": "https://docs.wokwi.com/parts/wokwi-ntc-temperature-sensor",
+   "note": "generic: NTC thermistor. Wokwi part is a module with VCC/OUT/GND; ours is the bare thermistor, so no pin map",
+   "pins": {}
+  },
+  "hc-sr501": {
+   "type": "wokwi-pir-motion-sensor",
+   "doc": "https://docs.wokwi.com/parts/wokwi-pir-motion-sensor",
+   "note": "generic: PIR motion sensor module with VCC/OUT/GND pins like HC-SR501; the Wokwi page does not name the model",
+   "pins": {
+    "VCC": "VCC",
+    "OUT": "OUT",
+    "GND": "GND"
+   }
+  },
+  "relay-srd-05vdc": {
+   "type": "wokwi-relay-module",
+   "doc": "https://docs.wokwi.com/parts/wokwi-relay-module",
+   "note": "generic: relay module (COM/NC/NO contacts). Ours is the bare SRD-05VDC relay with coil pins, which Wokwi's module does not expose, so only contacts are mapped",
+   "pins": {
+    "COM": "COM",
+    "NC": "NC",
+    "NO": "NO"
+   }
+  },
+  "74hc595": {
+   "type": "wokwi-74hc595",
+   "doc": "https://docs.wokwi.com/parts/wokwi-74hc595",
+   "note": "exact: 74HC595 shift register (pins follow the datasheet names)",
+   "pins": {
+    "SER": "DS",
+    "SRCLK": "SHCP",
+    "RCLK": "STCP",
+    "OE": "OE",
+    "SRCLR": "MR",
+    "QA": "Q0",
+    "QB": "Q1",
+    "QC": "Q2",
+    "QD": "Q3",
+    "QE": "Q4",
+    "QF": "Q5",
+    "QG": "Q6",
+    "QH": "Q7",
+    "QH_": "Q7S",
+    "GND": "GND",
+    "VCC": "VCC"
+   }
+  },
+  "74hc165": {
+   "type": "wokwi-74hc165",
+   "doc": "https://docs.wokwi.com/parts/wokwi-74hc165",
+   "note": "exact: 74HC165 parallel-in serial-out shift register",
+   "pins": {
+    "A": "D0",
+    "B": "D1",
+    "C": "D2",
+    "D": "D3",
+    "E": "D4",
+    "F": "D5",
+    "G": "D6",
+    "H": "D7",
+    "SH_LD": "PL",
+    "CLK": "CP",
+    "CLK_INH": "CE",
+    "QH": "Q7",
+    "QH_N": "Q7_N",
+    "SER": "DS",
+    "GND": "GND",
+    "VCC": "VCC"
+   }
+  },
+  "lcd-1602": {
+   "type": "wokwi-lcd1602",
+   "doc": "https://docs.wokwi.com/parts/wokwi-lcd1602",
+   "note": "exact: HD44780 16x2 character LCD, standard parallel configuration (the Wokwi default, pins=\"full\")",
+   "pins": {
+    "VSS": "VSS",
+    "VDD": "VDD",
+    "V0": "V0",
+    "RS": "RS",
+    "RW": "RW",
+    "E": "E",
+    "D0": "D0",
+    "D1": "D1",
+    "D2": "D2",
+    "D3": "D3",
+    "D4": "D4",
+    "D5": "D5",
+    "D6": "D6",
+    "D7": "D7",
+    "A": "A",
+    "K": "K"
+   }
+  },
+  "mpu6050": {
+   "type": "wokwi-mpu6050",
+   "doc": "https://docs.wokwi.com/parts/wokwi-mpu6050",
+   "note": "exact: MPU-6050 6-axis IMU (Adafruit breakout pins VIN/GND/SCL/SDA/INT). 3Vo has no Wokwi counterpart",
+   "pins": {
+    "VIN": "VCC",
+    "GND": "GND",
+    "SCL": "SCL",
+    "SDA": "SDA",
+    "INT": "INT"
+   }
+  },
+  "ds1307": {
+   "type": "wokwi-ds1307",
+   "doc": "https://docs.wokwi.com/parts/wokwi-ds1307",
+   "note": "exact: DS1307 real-time clock (Adafruit breakout)",
+   "pins": {
+    "5V": "5V",
+    "GND": "GND",
+    "SCL": "SCL",
+    "SDA": "SDA",
+    "SQW": "SQW"
+   }
+  },
+  "sparkfun-hx711": {
+   "type": "wokwi-hx711",
+   "doc": "https://docs.wokwi.com/parts/wokwi-hx711",
+   "note": "exact: HX711 load cell amplifier. VDD/VCC and the load-cell wire colours are not mapped (the Wokwi power pin and E+/E-/A+/A- wiring are not certain)",
+   "pins": {
+    "DAT": "DT",
+    "CLK": "SCK",
+    "GND": "GND"
+   }
+  },
+  "rotary-encoder": {
+   "type": "wokwi-ky-040",
+   "doc": "https://docs.wokwi.com/parts/wokwi-ky-040",
+   "note": "generic: rotary encoder with push switch. Wokwi part is the KY-040 module, ours is a bare PEC11R; A/B map to CLK/DT, the switch and common pins are not mapped",
+   "pins": {
+    "A": "CLK",
+    "B": "DT"
+   }
+  },
+  "pololu-a4988": {
+   "type": "wokwi-a4988",
+   "doc": "https://docs.wokwi.com/parts/wokwi-a4988",
+   "note": "exact: A4988 stepper driver (Pololu carrier pins match the Wokwi names)",
+   "pins": {
+    "VMOT": "VMOT",
+    "GND_1": "GND",
+    "2B": "2B",
+    "2A": "2A",
+    "1A": "1A",
+    "1B": "1B",
+    "VDD": "VDD",
+    "GND_2": "GND",
+    "EN": "ENABLE",
+    "MS1": "MS1",
+    "MS2": "MS2",
+    "MS3": "MS3",
+    "RST": "RESET",
+    "SLP": "SLEEP",
+    "STEP": "STEP",
+    "DIR": "DIR"
+   }
+  },
+  "tsop38238": {
+   "type": "wokwi-ir-receiver",
+   "doc": "https://docs.wokwi.com/parts/wokwi-ir-receiver",
+   "note": "exact: 38 kHz IR receiver (TSOP38238 class). The Wokwi page does not name the chip",
+   "pins": {
+    "OUT": "DAT",
+    "GND": "GND",
+    "VS": "VCC"
+   }
+  },
+  "seeed-grove-gas-mq2": {
+   "type": "wokwi-gas-sensor",
+   "doc": "https://docs.wokwi.com/parts/wokwi-gas-sensor",
+   "note": "exact: MQ2 gas sensor module; ours is the analog output version (SIG to AOUT)",
+   "pins": {
+    "SIG": "AOUT",
+    "VCC": "VCC",
+    "GND": "GND"
+   }
+  },
+  "attiny85": {
+   "type": "wokwi-attiny85",
+   "doc": "https://docs.wokwi.com/parts/wokwi-attiny85",
+   "note": "exact: ATtiny85 8-pin AVR microcontroller",
+   "pins": {
+    "PB5": "PB5",
+    "PB3": "PB3",
+    "PB4": "PB4",
+    "GND": "GND",
+    "PB0": "PB0",
+    "PB1": "PB1",
+    "PB2": "PB2",
+    "VCC": "VCC"
+   }
+  },
+  "arduino-uno-r3": {
+   "type": "wokwi-arduino-uno",
+   "doc": "https://docs.wokwi.com/parts/wokwi-arduino-uno",
+   "note": "exact: Arduino Uno R3 (ATmega328P). SDA/SCL are A4/A5 per the Wokwi page",
+   "pins": {
+    "D0": "0",
+    "D1": "1",
+    "D2": "2",
+    "D3": "3",
+    "D4": "4",
+    "D5": "5",
+    "D6": "6",
+    "D7": "7",
+    "D8": "8",
+    "D9": "9",
+    "D10": "10",
+    "D11": "11",
+    "D12": "12",
+    "D13": "13",
+    "A0": "A0",
+    "A1": "A1",
+    "A2": "A2",
+    "A3": "A3",
+    "A4": "A4",
+    "A5": "A5",
+    "SDA": "A4",
+    "SCL": "A5",
+    "GND_1": "GND.1",
+    "GND_2": "GND.2",
+    "GND_3": "GND.3",
+    "5V": "5V",
+    "VIN": "VIN",
+    "3V3": "3.3V",
+    "IOREF": "IOREF",
+    "AREF": "AREF",
+    "RESET": "RESET"
+   }
+  },
+  "arduino-nano": {
+   "type": "wokwi-arduino-nano",
+   "doc": "https://docs.wokwi.com/parts/wokwi-arduino-nano",
+   "note": "exact: Arduino Nano (ATmega328P). The Wokwi page refers to the Uno pin reference, so only digital and analog pins are mapped",
+   "pins": {
+    "D0": "0",
+    "D1": "1",
+    "D2": "2",
+    "D3": "3",
+    "D4": "4",
+    "D5": "5",
+    "D6": "6",
+    "D7": "7",
+    "D8": "8",
+    "D9": "9",
+    "D10": "10",
+    "D11": "11",
+    "D12": "12",
+    "D13": "13",
+    "A0": "A0",
+    "A1": "A1",
+    "A2": "A2",
+    "A3": "A3",
+    "A4": "A4",
+    "A5": "A5",
+    "A6": "A6",
+    "A7": "A7"
+   }
+  },
+  "arduino-mega-2560": {
+   "type": "wokwi-arduino-mega",
+   "doc": "https://docs.wokwi.com/parts/wokwi-arduino-mega",
+   "note": "exact: Arduino Mega 2560 Rev3 (ATmega2560)",
+   "pins": {
+    "D0": "0",
+    "D1": "1",
+    "D2": "2",
+    "D3": "3",
+    "D4": "4",
+    "D5": "5",
+    "D6": "6",
+    "D7": "7",
+    "D8": "8",
+    "D9": "9",
+    "D10": "10",
+    "D11": "11",
+    "D12": "12",
+    "D13": "13",
+    "D14": "14",
+    "D15": "15",
+    "D16": "16",
+    "D17": "17",
+    "D18": "18",
+    "D19": "19",
+    "D20": "20",
+    "D21": "21",
+    "D22": "22",
+    "D23": "23",
+    "D24": "24",
+    "D25": "25",
+    "D26": "26",
+    "D27": "27",
+    "D28": "28",
+    "D29": "29",
+    "D30": "30",
+    "D31": "31",
+    "D32": "32",
+    "D33": "33",
+    "D34": "34",
+    "D35": "35",
+    "D36": "36",
+    "D37": "37",
+    "D38": "38",
+    "D39": "39",
+    "D40": "40",
+    "D41": "41",
+    "D42": "42",
+    "D43": "43",
+    "D44": "44",
+    "D45": "45",
+    "D46": "46",
+    "D47": "47",
+    "D48": "48",
+    "D49": "49",
+    "D50": "50",
+    "D51": "51",
+    "D52": "52",
+    "D53": "53",
+    "A0": "A0",
+    "A1": "A1",
+    "A2": "A2",
+    "A3": "A3",
+    "A4": "A4",
+    "A5": "A5",
+    "A6": "A6",
+    "A7": "A7",
+    "A8": "A8",
+    "A9": "A9",
+    "A10": "A10",
+    "A11": "A11",
+    "A12": "A12",
+    "A13": "A13",
+    "A14": "A14",
+    "A15": "A15",
+    "D20_SDA": "20",
+    "D21_SCL": "21",
+    "5V": "5V",
+    "VIN": "VIN",
+    "3V3": "3.3V",
+    "IOREF": "IOREF",
+    "AREF": "AREF",
+    "RESET": "RESET"
+   }
+  },
+  "raspberry-pi-pico": {
+   "type": "wokwi-pi-pico",
+   "doc": "https://docs.wokwi.com/parts/wokwi-pi-pico",
+   "note": "exact: Raspberry Pi Pico (RP2040). GND pins map by physical pin order (GND.1 = pin 3, ... GND.8 = pin 38)",
+   "pins": {
+    "GP0": "GP0",
+    "GP1": "GP1",
+    "GP2": "GP2",
+    "GP3": "GP3",
+    "GP4": "GP4",
+    "GP5": "GP5",
+    "GP6": "GP6",
+    "GP7": "GP7",
+    "GP8": "GP8",
+    "GP9": "GP9",
+    "GP10": "GP10",
+    "GP11": "GP11",
+    "GP12": "GP12",
+    "GP13": "GP13",
+    "GP14": "GP14",
+    "GP15": "GP15",
+    "GP16": "GP16",
+    "GP17": "GP17",
+    "GP18": "GP18",
+    "GP19": "GP19",
+    "GP20": "GP20",
+    "GP21": "GP21",
+    "GP22": "GP22",
+    "GP26": "GP26",
+    "GP27": "GP27",
+    "GP28": "GP28",
+    "GND_3": "GND.1",
+    "GND_8": "GND.2",
+    "GND_13": "GND.3",
+    "GND_18": "GND.4",
+    "GND_23": "GND.5",
+    "GND_28": "GND.6",
+    "GND_38": "GND.8",
+    "3V3": "3V3",
+    "VSYS": "VSYS",
+    "VBUS": "VBUS"
+   }
+  },
+  "raspberry-pi-pico-2": {
+   "type": "board-pi-pico-2",
+   "doc": "https://docs.wokwi.com/parts/board-pi-pico-2",
+   "note": "exact: Raspberry Pi Pico 2 (RP2350), same pinout as Pico",
+   "pins": {
+    "GP0": "GP0",
+    "GP1": "GP1",
+    "GP2": "GP2",
+    "GP3": "GP3",
+    "GP4": "GP4",
+    "GP5": "GP5",
+    "GP6": "GP6",
+    "GP7": "GP7",
+    "GP8": "GP8",
+    "GP9": "GP9",
+    "GP10": "GP10",
+    "GP11": "GP11",
+    "GP12": "GP12",
+    "GP13": "GP13",
+    "GP14": "GP14",
+    "GP15": "GP15",
+    "GP16": "GP16",
+    "GP17": "GP17",
+    "GP18": "GP18",
+    "GP19": "GP19",
+    "GP20": "GP20",
+    "GP21": "GP21",
+    "GP22": "GP22",
+    "GP26": "GP26",
+    "GP27": "GP27",
+    "GP28": "GP28",
+    "GND_3": "GND.1",
+    "GND_8": "GND.2",
+    "GND_13": "GND.3",
+    "GND_18": "GND.4",
+    "GND_23": "GND.5",
+    "GND_28": "GND.6",
+    "GND_38": "GND.8",
+    "3V3": "3V3",
+    "VSYS": "VSYS",
+    "VBUS": "VBUS"
+   }
+  },
+  "raspberry-pi-pico-2-w": {
+   "type": "board-pi-pico-2w",
+   "doc": "https://docs.wokwi.com/parts/board-pi-pico-2w",
+   "note": "exact: Raspberry Pi Pico 2 W (RP2350 + CYW43439). The Wokwi page lists no pin table, so no pin map",
+   "pins": {}
+  },
+  "passive-buzzer": {
+   "type": "wokwi-buzzer",
+   "doc": "https://docs.wokwi.com/parts/wokwi-buzzer",
+   "note": "generic: piezo buzzer driven by tone(). Ours is a magnetic passive buzzer that also needs a square wave; the transducer type differs",
+   "pins": {
+    "PLUS": "2",
+    "MINUS": "1"
+   }
+  },
+  "dc10ewa-bar-graph": {
+   "type": "wokwi-led-bar-graph",
+   "doc": "https://docs.wokwi.com/parts/wokwi-led-bar-graph",
+   "note": "generic: 10-segment LED bar graph. Pin assignment to Wokwi An/Cn is not determinable from our component",
+   "pins": {}
+  },
+  "seven-segment-5161as": {
+   "type": "wokwi-7segment",
+   "doc": "https://docs.wokwi.com/parts/wokwi-7segment",
+   "note": "generic: single-digit 7-segment display. Ours is common cathode, so set attribute common=\"cathode\"",
+   "pins": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G",
+    "DP": "DP",
+    "COM_3": "COM",
+    "COM_8": "COM"
+   }
+  },
+  "sa52-11ewa-7seg": {
+   "type": "wokwi-7segment",
+   "doc": "https://docs.wokwi.com/parts/wokwi-7segment",
+   "note": "generic: single-digit 7-segment display, common anode (the Wokwi default)",
+   "pins": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G",
+    "DP": "DP",
+    "COM_3": "COM",
+    "COM_8": "COM"
+   }
+  },
+  "ws2812b": {
+   "type": "wokwi-neopixel",
+   "doc": "https://docs.wokwi.com/parts/wokwi-neopixel",
+   "note": "exact: WS2812 NeoPixel-compatible addressable LED",
+   "pins": {
+    "VDD": "VDD",
+    "DOUT": "DOUT",
+    "VSS": "VSS",
+    "DIN": "DIN"
+   }
+  },
+  "adafruit-microsd-breakout": {
+   "type": "wokwi-microsd-card",
+   "doc": "https://docs.wokwi.com/parts/wokwi-microsd-card",
+   "note": "generic: microSD card socket with SPI pins; ours is a breakout with a regulator",
+   "pins": {
+    "5v": "VCC",
+    "CLK": "SCK",
+    "DO": "DO",
+    "DI": "DI",
+    "CS": "CS",
+    "GND": "GND"
+   }
+  },
+  "seeed-grove-oled-096": {
+   "type": "board-ssd1306",
+   "doc": "https://docs.wokwi.com/parts/board-ssd1306",
+   "note": "generic: 128x64 I2C OLED. Ours uses the SSD1315 driver (close to the SSD1306 command set), so the chip is not identical",
+   "pins": {
+    "GND": "GND",
+    "VCC": "VCC",
+    "SDA": "SDA",
+    "SCL": "SCL"
+   }
+  },
+  "esp32-devkitc": {
+   "type": "wokwi-esp32-devkit-v1",
+   "doc": "https://docs.wokwi.com/guides/esp32",
+   "note": "equivalent: ESP32-DevKitC V4 mapped to Wokwi's ESP32 DevKit V1 part. Wokwi has no docs page for it, so the pins come from the wokwi-elements esp32-devkit-v1 source, and the doc link is Wokwi's ESP32 guide. The boards differ, but the GPIO names match (Wokwi's D<n> is GPIO<n>), so only pins that exist on both are mapped. GPIO0, the flash pins and the input-only extras with no Wokwi name are left out. Grounds map to GND.1/GND.2 (one net on both boards). 5V maps to VIN",
+   "pins": {
+    "J2_1": "3V3",
+    "J2_2": "EN",
+    "J2_3": "VP",
+    "J2_4": "VN",
+    "J2_5": "D34",
+    "J2_6": "D35",
+    "J2_7": "D32",
+    "J2_8": "D33",
+    "J2_9": "D25",
+    "J2_10": "D26",
+    "J2_11": "D27",
+    "J2_12": "D14",
+    "J2_13": "D12",
+    "J2_14": "GND.1",
+    "J2_15": "D13",
+    "J2_19": "VIN",
+    "J3_1": "GND.2",
+    "J3_2": "D23",
+    "J3_3": "D22",
+    "J3_4": "TX0",
+    "J3_5": "RX0",
+    "J3_6": "D21",
+    "J3_7": "GND.2",
+    "J3_8": "D19",
+    "J3_9": "D18",
+    "J3_10": "D5",
+    "J3_11": "TX2",
+    "J3_12": "RX2",
+    "J3_13": "D4",
+    "J3_15": "D2",
+    "J3_16": "D15"
+   }
+  },
+  "esp32-devkitm-1": {
+   "type": "wokwi-esp32-devkit-v1",
+   "doc": "https://docs.wokwi.com/guides/esp32",
+   "note": "equivalent: ESP32-DevKitM-1 mapped to Wokwi's ESP32 DevKit V1 part. Wokwi has no docs page for it, so the pins come from the wokwi-elements esp32-devkit-v1 source, and the doc link is Wokwi's ESP32 guide. The boards differ, but the GPIO names match (Wokwi's D<n> is GPIO<n>), so only pins that exist on both are mapped. GPIO0, the flash pins and the input-only extras with no Wokwi name are left out. Grounds map to GND.1/GND.2 (one net on both boards). RST is the chip reset, which is EN on the Wokwi part. 5V maps to VIN",
+   "pins": {
+    "P1": "GND.1",
+    "P2": "3V3",
+    "P3": "VP",
+    "P6": "VN",
+    "P7": "EN",
+    "P8": "D34",
+    "P9": "D35",
+    "P10": "D32",
+    "P11": "D33",
+    "P12": "D25",
+    "P13": "D26",
+    "P14": "D27",
+    "P15": "D14",
+    "P16": "VIN",
+    "P17": "GND.2",
+    "P18": "D12",
+    "P19": "D13",
+    "P20": "D15",
+    "P21": "D2",
+    "P23": "D4",
+    "P26": "D5",
+    "P27": "D18",
+    "P28": "D23",
+    "P29": "D19",
+    "P30": "D22",
+    "P31": "D21",
+    "P32": "RX0",
+    "P33": "TX0",
+    "P34": "GND.2"
+   }
+  },
+  "raspberry-pi-pico-w": {
+   "type": "wokwi-pi-pico",
+   "doc": "https://docs.wokwi.com/parts/wokwi-pi-pico",
+   "note": "equivalent: Raspberry Pi Pico W. Wokwi has no Pico W part, so the Pico part is used. The Pico W has the same GP names, ground positions and rails. The CYW43439 Wi-Fi/Bluetooth chip is not simulated. GP23-GP25 are not mapped because the Pico W uses them internally for that chip",
+   "pins": {
+    "GP0": "GP0",
+    "GP1": "GP1",
+    "GP2": "GP2",
+    "GP3": "GP3",
+    "GP4": "GP4",
+    "GP5": "GP5",
+    "GP6": "GP6",
+    "GP7": "GP7",
+    "GP8": "GP8",
+    "GP9": "GP9",
+    "GP10": "GP10",
+    "GP11": "GP11",
+    "GP12": "GP12",
+    "GP13": "GP13",
+    "GP14": "GP14",
+    "GP15": "GP15",
+    "GP16": "GP16",
+    "GP17": "GP17",
+    "GP18": "GP18",
+    "GP19": "GP19",
+    "GP20": "GP20",
+    "GP21": "GP21",
+    "GP22": "GP22",
+    "GP26": "GP26",
+    "GP27": "GP27",
+    "GP28": "GP28",
+    "GND_3": "GND.1",
+    "GND_8": "GND.2",
+    "GND_13": "GND.3",
+    "GND_18": "GND.4",
+    "GND_23": "GND.5",
+    "GND_28": "GND.6",
+    "GND_38": "GND.8",
+    "3V3": "3V3",
+    "VSYS": "VSYS",
+    "VBUS": "VBUS"
+   }
+  },
+  "seeed-grove-4-digit-display": {
+   "type": "wokwi-tm1637-7segment",
+   "doc": "https://docs.wokwi.com/parts/wokwi-tm1637-7segment",
+   "note": "exact: Grove 4-digit display, a TM1637 module, which is the Wokwi TM1637 seven-segment part. Wokwi's type attribute defaults to \"colon\"; set type=\"dp\" if the board has decimal points instead (not checked against the Seeed board)",
+   "pins": {
+    "CLK": "CLK",
+    "DIO": "DIO",
+    "VCC": "VCC",
+    "GND": "GND"
+   }
+  },
+  "seeed-grove-infrared-receiver": {
+   "type": "wokwi-ir-receiver",
+   "doc": "https://docs.wokwi.com/parts/wokwi-ir-receiver",
+   "note": "equivalent: 38 kHz IR receiver module (the Seeed wiki says its demodulator looks for 38 kHz, as the Wokwi part does). Neither the Wokwi page nor our data names the chip. SIG maps to DAT; NC is not mapped",
+   "pins": {
+    "VCC": "VCC",
+    "GND": "GND",
+    "SIG": "DAT"
+   }
+  },
+  "seeed-grove-light-sensor": {
+   "type": "wokwi-photoresistor-sensor",
+   "doc": "https://docs.wokwi.com/parts/wokwi-photoresistor-sensor",
+   "note": "equivalent: Grove light sensor, a photo-resistor with an LM358 op-amp and an analog output, mapped to Wokwi's LDR module. Ours is analog only, so SIG maps to AO and DO is not used. The circuit values are not identical",
+   "pins": {
+    "VCC": "VCC",
+    "GND": "GND",
+    "SIG": "AO"
+   }
+  },
+  "seeed-grove-oled-112": {
+   "type": "board-grove-oled-sh1107",
+   "doc": "https://docs.wokwi.com/parts/board-grove-oled-sh1107",
+   "note": "equivalent: Grove OLED 1.12 inch, mapped to Wokwi's 128x128 SH1107 I2C board. Only the v2.1 (SH1107G) matches that chip; our wiki data also lists a v1.0 with an SSD1327 driver, which Wokwi does not simulate. Pin names are identical",
+   "pins": {
+    "GND": "GND",
+    "VCC": "VCC",
+    "SDA": "SDA",
+    "SCL": "SCL"
+   }
+  },
+  "m5-oled": {
+   "type": "board-grove-oled-sh1107",
+   "doc": "https://docs.wokwi.com/parts/board-grove-oled-sh1107",
+   "note": "equivalent: M5Stack Unit OLED uses the SH1107 controller at I2C 0x3C (M5Stack docs), the same chip as Wokwi's SH1107 I2C board. The panel size is not checked against Wokwi's 128x128. 5V maps to VCC",
+   "pins": {
+    "GND": "GND",
+    "5V": "VCC",
+    "SDA": "SDA",
+    "SCL": "SCL"
+   }
+  },
+  "adafruit-oled-128x32-i2c": {
+   "type": "board-ssd1306",
+   "doc": "https://docs.wokwi.com/parts/board-ssd1306",
+   "note": "equivalent: Adafruit 0.91 inch 128x32 I2C OLED (SSD1306). Wokwi's SSD1306 part is 128x64, so the panel size differs and the simulated display is taller than the real one. VIN maps to VCC; 3.3V and RST have no Wokwi counterpart",
+   "pins": {
+    "VIN": "VCC",
+    "GND": "GND",
+    "SCL": "SCL",
+    "SDA": "SDA"
+   }
+  },
+  "lolin-shield-oled-066": {
+   "type": "board-ssd1306",
+   "doc": "https://docs.wokwi.com/parts/board-ssd1306",
+   "note": "equivalent: LOLIN 0.66 inch OLED shield, SSD1306 at 64x48 (our data). Wokwi's SSD1306 part is 128x64, so the panel size differs. The shield's I2C buttons are not simulated. 3V3 maps to VCC; RST has no Wokwi counterpart",
+   "pins": {
+    "3V3": "VCC",
+    "GND": "GND",
+    "SCL": "SCL",
+    "SDA": "SDA"
+   }
+  },
+  "sparkfun-micro-oled-qwiic": {
+   "type": "board-ssd1306",
+   "doc": "https://docs.wokwi.com/parts/board-ssd1306",
+   "note": "equivalent: SparkFun Micro OLED (Qwiic). SSD1306 is confirmed on the SparkFun product page. Mapped to Wokwi's 128x64 SSD1306 I2C board; the real panel is smaller. V3V3 maps to VCC",
+   "pins": {
+    "V3V3": "VCC",
+    "GND": "GND",
+    "SDA": "SDA",
+    "SCL": "SCL"
+   }
+  },
+  "dfrobot-lcd1602-i2c": {
+   "type": "wokwi-lcd1602",
+   "doc": "https://docs.wokwi.com/parts/wokwi-lcd1602",
+   "note": "equivalent: DFRobot DFR0464 16x2 character LCD on an I2C backpack, the same HD44780 16x2 display as Wokwi's LCD1602. Set attribute pins=\"i2c\" on the Wokwi part to use these pins. The backpack chip is not named in the sources checked. The RGB backlight is not simulated (Wokwi's background attribute sets the colour)",
+   "pins": {
+    "VCC": "VCC",
+    "GND": "GND",
+    "SDA": "SDA",
+    "SCL": "SCL"
+   },
+   "attrs": {
+    "pins": "i2c"
+   }
+  },
+  "m5-rgb": {
+   "type": "wokwi-led-strip",
+   "doc": "https://docs.wokwi.com/parts/wokwi-led-strip",
+   "note": "equivalent: M5Stack Unit RGB, a strip of three SK6812 LEDs (WS2812-compatible protocol) on a Grove cable. Mapped to Wokwi's WS2812-compatible strip; set attribute pixels=\"3\". NC is not mapped, and the unit has no data output",
+   "pins": {
+    "5V": "VDD",
+    "LED": "DIN",
+    "GND": "VSS"
+   },
+   "attrs": {
+    "pixels": "3"
+   }
   }
+ }
 }

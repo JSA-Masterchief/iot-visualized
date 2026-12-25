@@ -228,3 +228,48 @@ body.thumb.clear,body.thumb.clear .stage-wrap{background:transparent}
 .pchip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:6px 12px 6px 6px;background:var(--panel);color:var(--ink);font-size:.88rem}
 .pchip img{width:64px;height:48px;object-fit:cover;border-radius:8px;background:#0b0b0d}
 .steps li{margin:.5em 0;line-height:1.55}
+
+/* wiring views: 2D diagram + 3D wires */
+.vtabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:999px;margin:4px 0 14px}
+.vtabs button{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:none;border:0;padding:9px 16px;border-radius:999px;cursor:pointer}
+.vtabs button[aria-selected="true"]{background:var(--brass-dim);color:var(--brass2)}
+.vtabs button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.wview{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.wdiag{display:block;width:100%;height:auto;max-height:78vh}
+.wdiag .blk{fill:var(--panel2);stroke:var(--line2)}
+.wdiag .bt{fill:var(--ink);font:500 13px var(--sans)}
+.wdiag .pn{fill:var(--ink2);font:12px var(--mono)}
+.wdiag .pd{fill:var(--bg);stroke:var(--brass);stroke-width:1.5}
+.wdiag .wr path{fill:none;stroke-width:3;stroke-linecap:round;opacity:.9;transition:opacity .15s,stroke-width .15s}
+.wdiag .wr:hover path,.wdiag .wr.hot path{stroke-width:5;opacity:1}
+.wdiag:has(.wr:hover) .wr:not(:hover) path,.wdiag:has(.wr.hot) .wr:not(.hot) path{opacity:.22}
+.wdiag .res{fill:#d8c9a3;stroke:#0009}
+.wdiag .rv{fill:var(--warn,#f5a524);font:11px var(--mono)}
+.w3d{position:relative;height:min(68vh,560px);cursor:grab}
+.w3d canvas{display:block;width:100%;height:100%}
+.w3d .loading{position:absolute;inset:0;display:grid;place-items:center;font:500 11px/1 var(--mono);letter-spacing:.2em;color:var(--ink3)}
+.wview .note{margin:0;padding:10px 14px;border-top:1px solid var(--line)}
+.wlegend{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px;font:13px/1.4 var(--mono);color:var(--ink2)}
+.wlegend li{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:6px;cursor:default}
+.wlegend li:hover{background:var(--panel2);color:var(--ink)}
+.wlegend i{flex:none;width:18px;height:4px;border-radius:2px}
+.wlegend .arrow{color:var(--brass)}.wlegend .via{color:var(--warn,#f5a524)}
+@media (max-width:640px){.wdiag{max-height:none}.w3d{height:60vh}}
+tr[data-wi],.wire[data-wi]{cursor:default;transition:background .15s}
+tr[data-wi]:hover,.wire[data-wi]:hover{background:var(--panel2)}
+.wdiag{max-width:920px;margin:0 auto}
+.cgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px;margin-bottom:10px}
+.cgroup .ch,.cgroup summary{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:14px}
+.cgroup summary{cursor:pointer;list-style:none}.cgroup summary::-webkit-details-marker{display:none}
+.cgroup summary::after{content:"show";margin-left:auto;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass2)}
+.cgroup[open] summary::after{content:"hide"}
+.cgroup[open] summary{margin-bottom:10px}
+.cbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:220px;overflow:auto}
+.cb{font:12px/1 var(--mono);padding:6px 9px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2)}
+.cb:hover{border-color:var(--brass);color:var(--brass2)}
+.simbox{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 20px}
+.simbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;font:500 12px/1 var(--mono);letter-spacing:.06em;padding:11px 16px;border-radius:999px;border:1px solid var(--line2);color:var(--ink)}
+.btn:hover{border-color:var(--brass);color:var(--brass2)}
+.btn.primary{background:var(--brass);border-color:var(--brass);color:var(--bg)}.btn.primary:hover{background:var(--brass2);color:var(--bg)}
+.simbox code{font:13px var(--mono);color:var(--brass2)}
