@@ -1,0 +1,122 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm2596",
+  "name": "LM2596 buck regulator",
+  "category": "power",
+  "summary": "A switching step-down regulator: up to 3 A, at much higher efficiency than a 7805, so it runs cool. The chip on countless blue buck modules.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output current",
+    "3 A"
+   ],
+   [
+    "Input",
+    "up to 40 V"
+   ],
+   [
+    "Switching",
+    "150 kHz"
+   ],
+   [
+    "Feedback reference",
+    "1.23 V (adjustable version)"
+   ],
+   [
+    "Package",
+    "TO-220, 5 leads"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input, up to 40 V. Needs a large input capacitor right at the pin.",
+    "tags": [
+     "pin 1"
+    ],
+    "accepts": [
+     4.5,
+     40.0
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "Output (switch)",
+    "kind": "lead",
+    "text": "The internal switch: connect it to the inductor and the catch diode, not directly to your load.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "FB",
+    "name": "Feedback",
+    "kind": "lead",
+    "text": "Senses the output through a divider; it regulates to 1.23 V here on the adjustable version.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "ON_OFF",
+    "name": "ON/OFF",
+    "kind": "sig_in",
+    "text": "Pull high to shut the regulator down (about 80 uA). Tie to GND to run.",
+    "tags": [
+     "pin 5"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab",
+    "text": "Bolts to a heatsink. It is connected to ground on this part."
+   },
+   {
+    "id": "die",
+    "name": "Regulator die",
+    "text": "Flat face toward you, legs down: pin 1 is on the left."
+   }
+  ],
+  "gotchas": [
+   "It needs an inductor, a Schottky catch diode and capacitors: four external parts, laid out tightly.",
+   "Cheap 'LM2596 modules' often carry counterfeit chips that cannot really do 3 A.",
+   "Keep the switching node (pin 2) trace short; it is noisy."
+  ],
+  "sources": [
+   {
+    "label": "TI LM2596 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm2596.pdf",
+    "used_for": "pinout, current, input range, frequency, feedback voltage"
+   },
+   {
+    "label": "KiCad footprint TO-220-3_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+    "used_for": "lead pitch, body outline"
+   }
+  ],
+  "model_notes": "Outline and lead pitch follow KiCad's TO-220 footprints (5-lead version); pin functions follow the TI datasheet.",
+  "code": {
+   "title": "Check the output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/rail_lm2596/rail_lm2596.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm2596/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm2596/model.glb"
+ }
+}

@@ -30,19 +30,51 @@ LOGO = ('<svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4
         '<circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>')
 
 
-def head(title, desc, depth):
+SITE_URL = "https://jsa-masterchief.github.io/iot-visualized/"
+
+
+def head(title, desc, depth, path="", image=None, ld=None):
+    """path: the page's path under SITE_URL (for canonical and share tags); image: absolute share image URL."""
     up = "../" * depth
+    url = SITE_URL + path
+    img = image or SITE_URL + "assets/og.png"
+    social = (f'<link rel="canonical" href="{url}">'
+              f'<meta property="og:type" content="website"><meta property="og:site_name" content="IoT Visualized">'
+              f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">'
+              f'<meta property="og:url" content="{url}"><meta property="og:image" content="{img}">'
+              f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}">'
+              f'<meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{img}">'
+              f'<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">')
+    if ld:
+        social += '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>'
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}">'
             f'<meta name="theme-color" content="#09090b"><link rel="icon" href="{up}assets/favicon.svg">'
-            f'{FONTS}<link rel="stylesheet" href="{up}assets/style.css"></head>')
+            f'{social}{FONTS}<link rel="stylesheet" href="{up}assets/style.css">'
+            f'<link rel="manifest" href="{up}manifest.webmanifest">'
+            f'<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("{up}sw.js"))</script></head>')
+
+
+def part_ld(c):
+    """schema.org data for a part page: a TechArticle about the part, with breadcrumbs and the licence."""
+    url = SITE_URL + f"components/{c['id']}/"
+    return {"@context": "https://schema.org", "@graph": [
+        {"@type": "TechArticle", "headline": f"{c['name']} pinout in 3D", "description": c["summary"], "url": url,
+         "image": url + "thumb.webp", "about": {"@type": "Thing", "name": c["name"]},
+         "author": {"@type": "Person", "name": "JSA-Masterchief", "url": "https://github.com/JSA-Masterchief"},
+         "license": "https://creativecommons.org/licenses/by-sa/4.0/", "isAccessibleForFree": True,
+         "citation": [s["url"] for s in c["sources"]][:20]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Parts", "item": SITE_URL},
+            {"@type": "ListItem", "position": 2, "name": CAT[c["category"]], "item": SITE_URL + f"?cat={c['category']}"},
+            {"@type": "ListItem", "position": 3, "name": c["name"], "item": url}]}]}
 
 
 def bar(depth):
     up = "../" * depth
     return (f'<header class="bar"><div class="wrap"><a class="brand" href="{up}">{LOGO}IoT Visualized</a>'
-            f'<nav><a href="{up}#parts">Parts</a><a href="{up}#rules">How it stays right</a><a href="{REPO}">GitHub</a></nav></div></header>')
+            f'<nav><a href="{up}#parts">Parts</a><a href="{up}compat/">Will it work?</a><a href="{up}plan/">Plan a build</a><a href="{up}projects/">Projects</a><a href="{up}#rules">How it stays right</a><a href="{REPO}">GitHub</a></nav></div></header>')
 
 
 FOOT = (f'<footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span>'
@@ -136,7 +168,11 @@ def gallery(comps):
     chips = '<button class="chip" aria-pressed="true" data-cat="all">All</button>' + "".join(
         f'<button class="chip" aria-pressed="false" data-cat="{k}">{CAT[k]}</button>' for k in cats)
     page = head("IoT Visualized: every pin, in 3D",
-                "Interactive 3D models of boards, sensors and modules, with every pin explained from its datasheet.", 0)
+                f"Interactive 3D models of {len(comps)} boards, sensors, chips and modules, with every pin explained from its datasheet, every wire checked and every sketch compiled.", 0,
+                path="", ld={"@context": "https://schema.org", "@type": "WebSite", "name": "IoT Visualized", "url": SITE_URL,
+                             "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                             "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "?q={query}",
+                                                 "query-input": "required name=query"}})
     page += f"""<body>{bar(0)}<main>
 <section class="hero"><div class="wrap">
 <div class="eyebrow"><b>●</b> IoT Visualized</div>
@@ -164,6 +200,36 @@ def gallery(comps):
     (SITE / "search.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
+CAP_NAMES = {"adc": "ADC", "adc1": "ADC1", "adc2": "ADC2", "dac": "DAC", "pwm": "PWM", "touch": "Touch",
+             "interrupt": "Interrupt", "wake": "Wake", "rtc": "RTC", "i2c_sda": "I2C SDA", "i2c_scl": "I2C SCL",
+             "spi_sck": "SPI SCK", "spi_mosi": "SPI MOSI", "spi_miso": "SPI MISO", "spi_cs": "SPI CS",
+             "uart_tx": "UART TX", "uart_rx": "UART RX", "i2s": "I2S", "can_tx": "CAN TX", "can_rx": "CAN RX",
+             "usb_dp": "USB D+", "usb_dm": "USB D-", "jtag": "JTAG", "swd": "SWD", "led": "LED", "rgb_led": "RGB LED",
+             "button": "Button", "strap": "Strapping", "flash": "Flash", "psram": "PSRAM",
+             "input_only": "Input only", "output_only": "Output only"}
+
+
+def cap_label(cap):
+    return CAP_NAMES.get(cap, cap)
+
+
+def merge_caps(c):
+    """Copy pincaps.json data onto the pins (so the viewer and the table see it) and append its sources."""
+    pc = c.get("_caps")
+    if not pc:
+        return
+    base = len(c["sources"])
+    for s in pc.get("sources", []):
+        c["sources"].append(dict(s, used_for="pin capabilities: " + s["used_for"]))
+    info = pc.get("pins", {})
+    for p in c["pins"]:
+        if p["id"] in info:
+            p["caps"] = info[p["id"]].get("caps", [])
+            if info[p["id"]].get("note"):
+                p["capnote"] = info[p["id"]]["note"]
+    c["_capsrc0"] = base
+
+
 def component_page(c, comps_by_id, boards):
     cid = c["id"]
     code_src = (ROOT / "components" / cid / c["code"]["file"]).read_text(encoding="utf-8")
@@ -177,8 +243,10 @@ def component_page(c, comps_by_id, boards):
               "flash": "#c9644c", "uart": "#b59bd6", "ctl": "#ece7dd", "sig_in": "#8fb8a8", "sig_out": "#e2c387", "io": "#9fd0b8", "nc": "#3d3a35", "lead": "#b9b2a6", "anode": "#e2876b", "cathode": "#7d8aa0"}
     for p in c["pins"]:
         tg = "".join(f'<span class="tag">{E(t)}</span>' for t in p.get("tags", []))
+        tg += "".join(f'<span class="tag cap">{E(cap_label(t))}</span>' for t in p.get("caps", []))
+        capnote = f'<p class="capnote">{E(p["capnote"])}</p>' if p.get("capnote") else ""
         rows.append(f'<tr data-pin="{p["id"]}"><td>{E(p["name"])}</td><td><span class="k"><i style="background:{colors[p["kind"]]}"></i>{from_kind[p["kind"]]}</span></td>'
-                    f'<td>{E(p["text"])}{f"<div class=tg>{tg}</div>" if tg else ""}</td></tr>')
+                    f'<td>{E(p["text"])}{capnote}{f"<div class=tg>{tg}</div>" if tg else ""}</td></tr>')
 
     wiring = ""
     if c.get("wiring"):
@@ -210,7 +278,15 @@ def component_page(c, comps_by_id, boards):
     libline = f'<span>libraries: {E(", ".join(libs))}</span>' if libs else f'<span>{E(c["code"]["fqbn"])}</span>'
     data = json.dumps({k: c[k] for k in ("id", "name", "pins", "parts", "camera", "effect") if k in c}, ensure_ascii=False).replace("</", "<\\/")
     effect_btn = '<button class="tbtn" id="fx" aria-pressed="true" type="button">Sound pulse</button>' if c.get("effect") == "ultrasonic" else ""
-    page = head(f"{c['name']} pinout in 3D · IoT Visualized", c["summary"], 2)
+    diagram = wokwi_diagram(c)
+    wokwi_link = ""
+    if diagram:
+        (SITE / "components" / cid).mkdir(parents=True, exist_ok=True)
+        (SITE / "components" / cid / "wokwi-diagram.json").write_text(json.dumps(diagram, indent=1), encoding="utf-8")
+        wokwi_link = (f'<a href="wokwi-diagram.json" download="diagram.json" title="In a new Wokwi Arduino Uno project, '
+                      f'replace diagram.json with this file">simulate in Wokwi (diagram.json)</a>')
+    page = head(f"{c['name']} pinout in 3D · IoT Visualized", c["summary"], 2, path=f"components/{cid}/",
+                image=SITE_URL + f"components/{cid}/thumb.webp", ld=part_ld(c))
     page += f"""<body>{bar(2)}<main class="wrap">
 <div class="crumbs"><a href="../../">Parts</a> / {E(CAT[c['category']])} / {E(c['name'])}</div>
 <div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
@@ -221,6 +297,7 @@ def component_page(c, comps_by_id, boards):
 <section class="intro"><div><p class="lead">{E(c['summary'])}</p>
 <div class="tg" style="display:flex;flex-wrap:wrap;gap:6px">{''.join(f'<span class="tag">{E(t)}</span>' for t in c.get('interfaces', []))}</div></div>
 <dl class="facts">{facts}</dl></section>
+<nav class="downloads" aria-label="Downloads"><span>Download</span><a href="model.glb" download="{cid}.glb">3D model (.glb)</a><a href="../../api/parts/{cid}.json" download="{cid}.json">pin data (.json)</a><a href="card.html">printable pinout card</a>{wokwi_link}<span class="lic">CC BY-SA 4.0: credit IoT Visualized</span></nav>
 
 <section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas">{gotchas}</ul></section>
 
@@ -261,15 +338,189 @@ document.querySelector('.copy').onclick = e => {{ navigator.clipboard.writeText(
     out.write_text(page, encoding="utf-8")
 
 
+CREDIT = "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)"
+PUBLIC = ("id", "name", "category", "summary", "interfaces", "logic_v", "max_input_v", "specs", "pins", "parts",
+          "gotchas", "wiring", "sources", "model_notes", "code")
+
+
+def write_api(comps):
+    """Open data: api/parts.json (index) and api/parts/<id>.json (one part), each carrying its licence and credit line."""
+    d = SITE / "api" / "parts"
+    d.mkdir(parents=True, exist_ok=True)
+    meta = {"license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)", "credit": CREDIT}
+    index = []
+    for c in comps:
+        part = {k: c[k] for k in PUBLIC if k in c}
+        part["url"] = SITE_URL + f"components/{c['id']}/"
+        part["model"] = SITE_URL + f"components/{c['id']}/model.glb"
+        (d / f"{c['id']}.json").write_text(json.dumps(dict(meta, part=part), ensure_ascii=False, indent=1), encoding="utf-8")
+        index.append({"id": c["id"], "name": c["name"], "category": c["category"], "summary": c["summary"],
+                      "pins": len(c["pins"]), "interfaces": c.get("interfaces", []), "url": part["url"],
+                      "data": SITE_URL + f"api/parts/{c['id']}.json"})
+    (SITE / "api" / "parts.json").write_text(json.dumps(dict(meta, count=len(index), parts=index), ensure_ascii=False), encoding="utf-8")
+    boards = {c["id"]: {k: c[k] for k in ("id", "name", "max_input_v", "logic_v", "pins") if k in c}
+              for c in comps if c["category"] == "board"}
+    (SITE / "api" / "boards.json").write_text(json.dumps(dict(meta, boards=boards), ensure_ascii=False), encoding="utf-8")
+
+
+def compat_page(n_parts, n_boards):
+    page = head("Will it work? Board and part compatibility · IoT Visualized",
+                f"Check whether any of {n_parts} parts can connect directly to any of {n_boards} boards: supply voltage, "
+                "logic levels and signal limits, with the same rules the site's checker uses.", 1, path="compat/")
+    page += f"""<body>{bar(1)}<main class="wrap tool">
+<div class="eyebrow"><b>●</b> Will it work?</div><h1>Board + part compatibility</h1>
+<p class="lead">Pick a board and a part. You get the same answer the build's checker gives: supply voltage, logic levels, and outputs that would overload a pin.</p>
+<form class="pick" onsubmit="return false"><label>Board<input id="board" list="boards" placeholder="Arduino UNO R3" autocomplete="off"></label>
+<label>Part<input id="part" list="parts" placeholder="BME280, HC-SR04, 74HC595..." autocomplete="off"></label>
+<button id="go" type="button">Check</button><datalist id="boards"></datalist><datalist id="parts"></datalist></form>
+<div id="result" aria-live="polite"></div></main>{FOOT}
+<script type="module" src="../assets/compat.js"></script></body></html>"""
+    d = SITE / "compat"
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(page, encoding="utf-8")
+
+
+def project_pages(projects, by_id):
+    """projects/ index and one page per guided build (data checked by tools/check.py check_project)."""
+    root = SITE / "projects"
+    root.mkdir(exist_ok=True)
+    cards = []
+    for pid, pj in projects.items():
+        board = by_id[pj["board"]]
+        refs = {p["ref"]: by_id[p["id"]] for p in pj["parts"]}
+        bp = {q["id"]: q for q in board["pins"]}
+        parts_html = "".join(
+            f'<a class="pchip" href="../../components/{c["id"]}/"><img src="../../components/{c["id"]}/thumb.webp" alt="" width="96" height="72" loading="lazy">'
+            f'<span>{E(c["name"])}</span></a>' for c in [board, *refs.values()])
+        rows = []
+        for w in pj["wiring"]:
+            ref, _, pin = w["from"].partition(":")
+            sp = next(q for q in refs[ref]["pins"] if q["id"] == pin)
+            extra = f' <span class="via">via {E(w["via"])}</span>' if w.get("via") else ""
+            rows.append(f'<tr><td>{E(refs[ref]["name"])}</td><td>{E(sp["name"])}</td><td>{E(bp[w["to"]]["name"])}{extra}</td></tr>')
+        steps = "".join(f"<li>{E(s)}</li>" for s in pj["steps"])
+        code_src = (ROOT / "projects" / pid / pj["code"]["file"]).read_text(encoding="utf-8")
+        libs = pj["code"].get("libraries") or []
+        plan = f'../../plan/?board={pj["board"]}&parts={",".join(p["id"] for p in pj["parts"])}'
+        page = head(f"{pj['title']} · IoT Visualized projects", pj["summary"], 2, path=f"projects/{pid}/")
+        page += f"""<body>{bar(2)}<main class="wrap tool">
+<div class="crumbs"><a href="../">Projects</a> / {E(pj['title'])}</div>
+<div class="eyebrow"><b>●</b> {E(pj['level'])} project</div><h1>{E(pj['title'])}</h1><p class="lead">{E(pj['summary'])}</p>
+<div class="pchips">{parts_html}</div>
+<section class="sec"><h2>Wiring</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>{E(board['name'])} pin</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<p class="note">Every wire is run through the same checker that guards the part pages. <a href="{plan}">Open this build in the planner</a> to change pins.</p></section>
+<section class="sec"><h2>Steps</h2><ol class="steps">{steps}</ol></section>
+<section class="sec"><h2>Code</h2><div class="code"><header>{E(Path(pj['code']['file']).name)}<span>{E(', '.join(libs) if libs else pj['code']['fqbn'])}</span><button class="copy" type="button">copy</button></header><pre><code>{highlight(code_src)}</code></pre></div>
+<p class="note">Compiled for {E(pj['code']['fqbn'])} with arduino-cli on every build.</p></section>
+</main>{FOOT}
+<script>document.querySelector('.copy').onclick=e=>{{navigator.clipboard.writeText(document.querySelector('.code pre').innerText);e.target.textContent='copied';setTimeout(()=>e.target.textContent='copy',1400)}}</script></body></html>"""
+        (root / pid).mkdir(exist_ok=True)
+        (root / pid / "index.html").write_text(page, encoding="utf-8")
+        thumb = next(iter(refs.values()))["id"]
+        cards.append(f'<a class="card" href="{pid}/"><img class="thumb" src="../components/{thumb}/thumb.webp" alt="" loading="lazy" width="800" height="600">'
+                     f'<div class="body"><div class="cat">{E(pj["level"])} · {E(board["name"])}</div><h3>{E(pj["title"])}</h3><p>{E(pj["summary"])}</p></div></a>')
+    page = head("Projects: guided builds with checked wiring · IoT Visualized",
+                f"{len(projects)} guided builds: every wire checked by the site's rules, every sketch compiled.", 1, path="projects/")
+    page += f"""<body>{bar(1)}<main class="wrap tool wide"><div class="eyebrow"><b>●</b> Projects</div><h1>Guided builds</h1>
+<p class="lead">Small builds that combine parts from the site. Every wire passes the same checks as the part pages, and every sketch compiles.</p>
+<div class="grid">{''.join(cards) or '<p class="note">Projects are on the way.</p>'}</div></main>{FOOT}</body></html>"""
+    (root / "index.html").write_text(page, encoding="utf-8")
+
+
+def plan_page():
+    page = head("Plan a build: pin planner and wiring checker · IoT Visualized",
+                "Pick a board, add parts, and get a pin assignment that is checked wire by wire with the site's rules, "
+                "plus a starter Arduino sketch.", 1, path="plan/")
+    page += f"""<body>{bar(1)}<main class="wrap tool wide">
+<div class="eyebrow"><b>●</b> Plan a build</div><h1>Pin planner + wiring checker</h1>
+<p class="lead">Choose a board and add your parts. Pins are assigned for you (I2C and SPI on the board's default pins, analog outputs on ADC pins, boot and flash pins avoided), and you can change any of them. Every connection is checked as you go, and you get a starter sketch.</p>
+<form class="pick" onsubmit="return false"><label>Board<input id="board" list="boards" autocomplete="off"></label>
+<label>Add a part<input id="part" list="parts" placeholder="BME280, SG90 servo, 74HC595..." autocomplete="off"></label>
+<button id="add" type="button">Add</button><datalist id="boards"></datalist><datalist id="parts"></datalist></form>
+<div class="plan-grid"><div id="plan" aria-live="polite"></div>
+<aside class="code"><header>starter sketch<button class="copy" id="copy" type="button">copy sketch</button></header><pre><code id="sketch"></code></pre></aside></div>
+</main>{FOOT}
+<script type="module" src="../assets/planner.js"></script></body></html>"""
+    d = SITE / "plan"
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(page, encoding="utf-8")
+
+
+def write_sitemap(comps):
+    urls = [SITE_URL, SITE_URL + "compat/", SITE_URL + "plan/", SITE_URL + "projects/"]
+    urls += [SITE_URL + f"projects/{p}/" for p in check.load_projects()] + [SITE_URL + f"components/{c['id']}/" for c in comps]
+    body = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
+    (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>'
+                                      f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>', encoding="utf-8")
+    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
+
+
+WOKWI = json.loads((ROOT / "tools" / "wokwi_map.json").read_text(encoding="utf-8"))["parts"] if (ROOT / "tools" / "wokwi_map.json").exists() else {}
+
+
+def wokwi_diagram(c):
+    """A Wokwi diagram.json for the part's Uno wiring example, when every wire maps to Wokwi pin names. Else None."""
+    part, uno = WOKWI.get(c["id"]), WOKWI.get("arduino-uno-r3")
+    wires = c.get("wiring") or []
+    if not part or not uno or not wires or c["category"] == "board":
+        return None
+    conns = []
+    for w in wires:
+        bid, _, bp = w["to"].partition(":")
+        a, b = part.get("pins", {}).get(w["pin"]), uno.get("pins", {}).get(bp)
+        if bid != "arduino-uno-r3" or not a or not b or w.get("via"):
+            return None          # a resistor in the wire or an unmapped pin: don't guess
+        conns.append([f"part1:{a}", f"uno:{b}", "green", []])
+    return {"version": 1, "author": "IoT Visualized (CC BY-SA 4.0)", "editor": "wokwi",
+            "parts": [{"type": uno["type"], "id": "uno", "top": 0, "left": 0, "attrs": {}},
+                      {"type": part["type"], "id": "part1", "top": -180, "left": 120, "attrs": {}}],
+            "connections": conns}
+
+
+def card_page(c):
+    """A one-page printable pinout card (A4 or Letter): pins with roles and capabilities, key specs, top mistakes."""
+    cid = c["id"]
+    rows = "".join(
+        f'<tr><td class="pn">{E(p["name"])}</td><td>{E(KIND_SHORT.get(p["kind"], p["kind"]))}</td>'
+        f'<td>{E(", ".join(cap_label(x) for x in p.get("caps", [])))}</td></tr>' for p in c["pins"])
+    specs = "".join(f"<dt>{E(k)}</dt><dd>{E(v)}</dd>" for k, v in c["specs"][:8])
+    gotchas = "".join(f"<li>{E(g)}</li>" for g in c["gotchas"][:3])
+    page = head(f"{c['name']} pinout card · IoT Visualized", f"Printable pinout card for the {c['name']}.", 2,
+                path=f"components/{cid}/card.html", image=SITE_URL + f"components/{cid}/thumb.webp")
+    page += f"""<body class="card-page"><main class="pcard">
+<header><div><div class="eyebrow">IoT Visualized · {E(ONE[c['category']])}</div><h1>{E(c['name'])}</h1><p>{E(c['summary'])}</p></div>
+<img src="thumb.webp" alt="" width="240" height="180"></header>
+<div class="cols"><table class="ctab"><thead><tr><th>Pin</th><th>Kind</th><th>Can also do</th></tr></thead><tbody>{rows}</tbody></table>
+<div><dl class="cfacts">{specs}</dl><h2>Watch out</h2><ul>{gotchas}</ul></div></div>
+<footer>{E(CREDIT)} · {E(SITE_URL)}components/{cid}/ · sources listed on the part page</footer>
+<button class="print" type="button" onclick="print()">Print</button></main></body></html>"""
+    (SITE / "components" / cid / "card.html").write_text(page, encoding="utf-8")
+
+
+KIND_SHORT = {"power": "Power", "gnd": "Ground", "gpio": "GPIO", "analog": "Analog", "input": "Input only",
+              "strap": "Strapping", "flash": "Flash", "uart": "USB serial", "ctl": "Reset/enable", "sig_in": "In",
+              "sig_out": "Out", "io": "I/O", "nc": "NC", "lead": "Lead", "anode": "Anode", "cathode": "Cathode"}
+
+
 def main():
-    comps = [check.load_all()[k] for k in sorted(check.load_all())]
+    loaded = check.load_all()
+    comps = [loaded[k] for k in sorted(loaded)]
+    for c in comps:
+        merge_caps(c)
     order = {k: i for i, k in enumerate(CAT)}
     comps.sort(key=lambda c: (order[c["category"]], c["name"]))
     by_id = {c["id"]: c for c in comps}
     boards = [c for c in comps if c["category"] == "board"]
     for c in comps:
         component_page(c, by_id, boards)
+        card_page(c)
     gallery(comps)
+    write_api(comps)
+    compat_page(len(comps), len(boards))
+    plan_page()
+    projects = check.load_projects()
+    project_pages(projects, by_id)
+    write_sitemap(comps)
     (SITE / "assets" / "favicon.svg").write_text(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
     print(f"site: {len(comps)} component pages + gallery")

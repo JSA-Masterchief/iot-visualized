@@ -1,0 +1,103 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm338",
+  "name": "LM338 adjustable regulator (5 A, TO-220)",
+  "category": "power",
+  "summary": "An adjustable positive regulator rated for 5 A, from 1.2 V to 32 V set by two resistors.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Output",
+    "1.2 V to 32 V, adjustable"
+   ],
+   [
+    "Current",
+    "5 A (datasheet)"
+   ],
+   [
+    "Input-output difference",
+    "3 V to 35 V (datasheet)"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "ADJ",
+    "name": "ADJ",
+    "kind": "lead",
+    "text": "Adjust pin (pin 1). The output is set by a resistor divider between OUTPUT and ADJ (datasheet).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "lead",
+    "text": "Regulated output (pin 2). Rated for more than 5 A (datasheet).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input (pin 3). The input-to-output difference must stay between 3 V and 35 V (datasheet conditions).",
+    "tags": [
+     "pin 3"
+    ],
+    "accepts": [
+     3.0,
+     35.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Metal tab",
+    "text": "Metal tab. Bolt to a heatsink. The datasheet's package drawing shows the tab connection."
+   },
+   {
+    "id": "die",
+    "name": "Regulator chip",
+    "text": "Adjustable regulator die with a 1.25 V reference, an error amplifier, a pass transistor and current, thermal and safe-area protection."
+   }
+  ],
+  "gotchas": [
+   "Output = reference x (1 + R2 / R1) plus the adjust current. Keep the divider current well above the adjust pin's current.",
+   "The input-to-output difference must stay under 35 V. Heat is (VIN - VOUT) x current.",
+   "A 5 A part still needs a heatsink at a few watts of dissipation."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "TI LM138 / LM338 adjustable 5 A regulator datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm338.pdf",
+    "used_for": "pin table (ADJ 1, VOUT 2, VIN 3), 1.2 V to 32 V output range, 5 A output, input-output differential limit"
+   },
+   {
+    "label": "KiCad footprint TO-220-3_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+    "used_for": "lead spacing, body outline"
+   }
+  ],
+  "model_notes": "Lead spacing and body outline follow KiCad's TO-220-3 footprint; pin order follows the TI datasheet (front view, tab at the back). Tab height and the mounting hole are approximate.",
+  "code": {
+   "title": "Read the adjustable output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/lm338_read/lm338_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm338/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm338/model.glb"
+ }
+}

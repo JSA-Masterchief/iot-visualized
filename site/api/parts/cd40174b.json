@@ -1,0 +1,293 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd40174b",
+  "name": "CD40174B hex D-type flip-flop",
+  "category": "ic",
+  "summary": "Six D flip-flops sharing one clock and one active-low clear. On each rising clock edge, every Q takes its D input. CLEAR LOW resets all six Q outputs to 0.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "5 V, 10 V and 15 V parametric ratings; absolute maximum 20 V"
+   ],
+   [
+    "Flip-flops",
+    "6 x D-type, common CLOCK and CLEAR"
+   ],
+   [
+    "Outputs",
+    "Q only, buffered"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CLEAR",
+    "name": "CLEAR",
+    "kind": "sig_in",
+    "text": "Clear, active LOW. LOW sets all six Q outputs to 0, whatever the clock does.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "Q1",
+    "name": "Q1",
+    "kind": "sig_out",
+    "text": "Output of flip-flop 1.",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "D1",
+    "name": "D1",
+    "kind": "sig_in",
+    "text": "Data input of flip-flop 1.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "D2",
+    "name": "D2",
+    "kind": "sig_in",
+    "text": "Data input of flip-flop 2.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "Q2",
+    "name": "Q2",
+    "kind": "sig_out",
+    "text": "Output of flip-flop 2.",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "D3",
+    "name": "D3",
+    "kind": "sig_in",
+    "text": "Data input of flip-flop 3.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "Q3",
+    "name": "Q3",
+    "kind": "sig_out",
+    "text": "Output of flip-flop 3.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground (0 V).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "CLK",
+    "name": "CLOCK",
+    "kind": "sig_in",
+    "text": "Clock. Data is copied to Q on the positive-going (rising) edge.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "Q4",
+    "name": "Q4",
+    "kind": "sig_out",
+    "text": "Output of flip-flop 4.",
+    "tags": [
+     "pin 10"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "D4",
+    "name": "D4",
+    "kind": "sig_in",
+    "text": "Data input of flip-flop 4.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "Q5",
+    "name": "Q5",
+    "kind": "sig_out",
+    "text": "Output of flip-flop 5.",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "D5",
+    "name": "D5",
+    "kind": "sig_in",
+    "text": "Data input of flip-flop 5.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "D6",
+    "name": "D6",
+    "kind": "sig_in",
+    "text": "Data input of flip-flop 6.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "Q6",
+    "name": "Q6",
+    "kind": "sig_out",
+    "text": "Output of flip-flop 6.",
+    "tags": [
+     "pin 15"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, rated for 5 V, 10 V and 15 V (parametric ratings). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     5.0,
+     15.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Six D-type flip-flops with a common clock and clear. Only true Q outputs (no Q-bar). Used as a 6-bit storage register."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The data pins and outputs are not in order: D1 is pin 3 and Q1 is pin 2; D2 is pin 4 and Q2 is pin 5; D4 is pin 11 and Q4 is pin 10.",
+   "CLEAR is active LOW. Keep it HIGH for normal operation, or the outputs stay at 0.",
+   "Data goes in on the rising clock edge only. Changing D between edges has no effect on Q.",
+   "Pin 8 is VSS and pin 16 is VDD."
+  ],
+  "wiring": [
+   {
+    "pin": "D1",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "D2",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "D3",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "D4",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "D5",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "D6",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "CLEAR",
+    "to": "arduino-uno-r3:D8"
+   },
+   {
+    "pin": "CLK",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "Q1",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "Q2",
+    "to": "arduino-uno-r3:A1"
+   },
+   {
+    "pin": "Q3",
+    "to": "arduino-uno-r3:A2"
+   },
+   {
+    "pin": "Q4",
+    "to": "arduino-uno-r3:A3"
+   },
+   {
+    "pin": "Q5",
+    "to": "arduino-uno-r3:A4"
+   },
+   {
+    "pin": "Q6",
+    "to": "arduino-uno-r3:A5"
+   },
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD40174B datasheet (PDF, SCHS104C)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd40174b.pdf",
+    "used_for": "FUNCTIONAL DIAGRAM pin numbers (D1 to D6, Q1 to Q6, CLOCK, CLEAR), truth table for one of six flip-flops, logic diagram pin list"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD40174B datasheet.",
+  "code": {
+   "title": "Store and read 6 bits",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/dff6_cd40174b/dff6_cd40174b.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd40174b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd40174b/model.glb"
+ }
+}

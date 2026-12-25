@@ -1,0 +1,129 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-pam8302-amp",
+  "name": "PAM8302 mono audio amplifier (Adafruit)",
+  "category": "output",
+  "summary": "A 2.5 W mono class-D amplifier board that drives a small speaker straight from a microcontroller's audio pin.",
+  "interfaces": [
+   "Analog audio"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "2.0 to 5.5 V"
+   ],
+   [
+    "Output",
+    "2.5 W mono class D, bridge-tied speaker outputs"
+   ],
+   [
+    "Inputs",
+    "differential audio (A+ and A-), 1 uF input capacitors"
+   ],
+   [
+    "Board",
+    "24.1 x 15.2 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "Gnd",
+    "name": "Gnd",
+    "kind": "gnd",
+    "text": "Ground, shared with the microcontroller.",
+    "tags": []
+   },
+   {
+    "id": "Vin",
+    "name": "Vin",
+    "kind": "power",
+    "text": "Power in, 2.0 to 5.5 V. Power it from the same supply as the microcontroller.",
+    "tags": [],
+    "accepts": [
+     2.0,
+     5.5
+    ]
+   },
+   {
+    "id": "SD",
+    "name": "SD",
+    "kind": "ctl",
+    "text": "Shutdown: tie to ground to power the amplifier down.",
+    "tags": []
+   },
+   {
+    "id": "AM",
+    "name": "A-",
+    "kind": "sig_in",
+    "text": "Audio input, A- (negative). Tie it to ground for a single-ended input.",
+    "tags": []
+   },
+   {
+    "id": "AP",
+    "name": "A+",
+    "kind": "sig_in",
+    "text": "Audio input, A+ (positive). The signal goes through 1 uF capacitors, so the inputs are differential.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "amp",
+    "name": "PAM8302 class-D amplifier",
+    "text": "The PAM8302 chip: it turns the audio input into a high-current PWM output that drives the speaker directly."
+   }
+  ],
+  "gotchas": [
+   "The output is bridge-tied: neither speaker wire goes to ground, so do not short either one to GND.",
+   "Tie A- to ground for a single-ended input, as the guide describes.",
+   "It is a speaker amplifier, not a pre-amp: it needs an audio signal already on A+ and A-."
+  ],
+  "wiring": [
+   {
+    "pin": "Vin",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "Gnd",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "AP",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "AM",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 2130: Mono 2.5W Class D Audio Amplifier - PAM8302",
+    "url": "https://www.adafruit.com/product/2130",
+    "used_for": "product name and dimensions"
+   },
+   {
+    "label": "Adafruit PAM8302 guide pinouts",
+    "url": "https://learn.adafruit.com/adafruit-pam8302-mono-2-5w-class-d-audio-amplifier/pinouts",
+    "used_for": "VIN 2.0-5.5 V, A+ and A- inputs, SD shutdown pin, bridge-tied outputs"
+   },
+   {
+    "label": "Adafruit PAM8302 Eagle file (Adafruit PAM8302.brd)",
+    "url": "https://github.com/adafruit/Adafruit-PAM8302-Mono-Amplifier-PCB",
+    "used_for": "board outline, holes, header pads and silkscreen labels"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads with silkscreen labels and component positions are exact, from https://github.com/adafruit/Adafruit-PAM8302-Mono-Amplifier-PCB (Adafruit PAM8302.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product guide describes.",
+  "code": {
+   "title": "Play a 440 Hz tone",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tone_440/tone_440.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-pam8302-amp/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-pam8302-amp/model.glb"
+ }
+}

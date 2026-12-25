@@ -1,0 +1,179 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-pico-10dof-imu",
+  "name": "Waveshare Pico-10DOF-IMU (Rev2.1)",
+  "category": "sensor",
+  "summary": "A 10-degree-of-freedom sensor board for the Raspberry Pi Pico: an MPU9250 (accelerometer, gyro, magnetometer) and an LPS22HB barometer on I2C1.",
+  "interfaces": [
+   "I2C",
+   "GPIO"
+  ],
+  "specs": [
+   [
+    "Accelerometer",
+    "16-bit, +/-2, 4, 8 or 16 g (wiki)"
+   ],
+   [
+    "Gyroscope",
+    "16-bit, +/-250 to 2000 deg/s (wiki)"
+   ],
+   [
+    "Magnetometer",
+    "14-bit, +/-4800 uT on the MPU9250 (wiki)"
+   ],
+   [
+    "Barometer",
+    "260 to 1260 hPa, +/-0.025 hPa at room temperature (wiki)"
+   ],
+   [
+    "Operating voltage",
+    "5 V (wiki specification)"
+   ],
+   [
+    "Board",
+    "21.00 x 52.00 mm (wiki dimension picture)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VSYS",
+    "name": "VSYS",
+    "kind": "power",
+    "text": "5 V power for the module. The wiki's pinout picture says 5 V and the module is powered from VSYS by default.",
+    "tags": [],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND_38",
+    "name": "GND_38",
+    "kind": "gnd",
+    "text": "Ground. The wiki's pinout picture marks GND on pin 38.",
+    "tags": []
+   },
+   {
+    "id": "GP4",
+    "name": "GP4",
+    "kind": "sig_out",
+    "text": "MPU.INT: interrupt output from the MPU9250 (wiki pinout picture; the default route, with a 0-ohm option to GP22).",
+    "tags": []
+   },
+   {
+    "id": "GP5",
+    "name": "GP5",
+    "kind": "sig_out",
+    "text": "LPS.INT: interrupt output from the LPS22HB barometer (wiki pinout picture; default route).",
+    "tags": []
+   },
+   {
+    "id": "GP6",
+    "name": "GP6",
+    "kind": "io",
+    "text": "SDA, I2C1 data (wiki: SDA fixed to GPIO6; the pinout picture labels it SDA).",
+    "tags": []
+   },
+   {
+    "id": "GP7",
+    "name": "GP7",
+    "kind": "sig_in",
+    "text": "SCL, I2C1 clock (wiki: SCL fixed to GPIO7; the pinout picture labels it SCL).",
+    "tags": []
+   },
+   {
+    "id": "GP22",
+    "name": "GP22",
+    "kind": "sig_in",
+    "text": "FSYNC: MPU9250 frame sync input (wiki pinout picture: default route, with a 0-ohm option to GP16).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "imu",
+    "name": "MPU9250 motion sensor",
+    "text": "Accelerometer, gyroscope and magnetometer in one chip. Its interrupt is on GP4 and its frame sync on GP22."
+   },
+   {
+    "id": "baro",
+    "name": "LPS22HB barometer",
+    "text": "Air pressure sensor on the same I2C bus. Its interrupt is on GP5."
+   },
+   {
+    "id": "socket",
+    "name": "2x20 socket",
+    "text": "A row of female sockets that the board plugs onto. Each pin sits on the Pico pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "This model is Rev2.1 (MPU9250). Rev3.1 uses an ICM20948 and its pins are not in the wiki's pin table here, so it is not modelled.",
+   "The 40-pin power comes from VSYS by default. The wiki says zero-ohm resistors R13 to R15 let GP14 switch the module's power instead.",
+   "The interrupt pins are routed by zero-ohm resistors: the default MPU INT is GP4, FSYNC is GP22 and LPS INT is GP5. The wiki gives the alternatives (INT GP22, FSYNC GP16, LPS INT GP3).",
+   "The sensor I2C is on GP6 and GP7 (I2C1). Use Wire1 in the sketch, not the default Wire."
+  ],
+  "wiring": [
+   {
+    "pin": "VSYS",
+    "to": "raspberry-pi-pico:VSYS"
+   },
+   {
+    "pin": "GND_38",
+    "to": "raspberry-pi-pico:GND_38"
+   },
+   {
+    "pin": "GP4",
+    "to": "raspberry-pi-pico:GP4"
+   },
+   {
+    "pin": "GP5",
+    "to": "raspberry-pi-pico:GP5"
+   },
+   {
+    "pin": "GP6",
+    "to": "raspberry-pi-pico:GP6"
+   },
+   {
+    "pin": "GP7",
+    "to": "raspberry-pi-pico:GP7"
+   },
+   {
+    "pin": "GP22",
+    "to": "raspberry-pi-pico:GP22"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: Pico-10DOF-IMU",
+    "url": "https://www.waveshare.com/wiki/Pico-10DOF-IMU",
+    "used_for": "sensor specifications, Rev2.1 pinout text (SDA GPIO6, SCL GPIO7, MPU9250 INT GPIO4, FSYNC GPIO22, LPS22HB INT GPIO5, alternative 0-ohm routes), VSYS power and GPIO14 switch option, revision list"
+   },
+   {
+    "label": "Waveshare pinout picture (Pico-10DOF-IMU Rev2.1)",
+    "url": "https://www.waveshare.com/w/upload/9/9a/Pico-10DOF-IMU-details.jpg",
+    "used_for": "pin names and order: VSYS 5 V, GND, GP4 MPU.INT, GP5 LPS.INT, GP6 SDA, GP7 SCL, GP22 FSYNC"
+   },
+   {
+    "label": "Waveshare dimension picture (Pico-10DOF-IMU)",
+    "url": "https://www.waveshare.com/w/upload/f/f2/Pico-10DOF-IMU-details-size02.jpg",
+    "used_for": "21.00 x 52.00 mm outline, 48.26 mm header span, 17.78 mm row spacing"
+   },
+   {
+    "label": "Raspberry Pi Pico datasheet (PDF)",
+    "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+    "used_for": "40-pin numbering: which Pico pin is GP8, GP20, VSYS, 3V3 and the GND pins (socket layout)"
+   }
+  ],
+  "model_notes": "Board 21 x 52 mm and the 48.26 mm header span are from the wiki's dimension picture. Pin names and Pico pins come from the wiki's Rev2.1 pinout picture and text. The MPU9250 and LPS22HB chips, the GP14 and resistor-option pads are simplified or placed by eye. The board thickness and socket height are standard values.",
+  "code": {
+   "title": "Scan the I2C bus on GP6 and GP7",
+   "fqbn": "rp2040:rp2040:rpipico",
+   "libraries": [],
+   "file": "code/i2c_scan/i2c_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-pico-10dof-imu/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-pico-10dof-imu/model.glb"
+ }
+}

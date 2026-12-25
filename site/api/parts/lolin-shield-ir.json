@@ -1,0 +1,145 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lolin-shield-ir",
+  "name": "LOLIN IR controller shield (D1 mini)",
+  "category": "module",
+  "summary": "A D1 mini shield with four 940 nm IR LEDs for sending and a 38 kHz IR receiver. Send is on D3 (GPIO0), receive on D4 (GPIO2) by default.",
+  "interfaces": [
+   "GPIO",
+   "Infrared"
+  ],
+  "specs": [
+   [
+    "IR LEDs",
+    "4 x IR12-21C, 940 nm, through 51 Ohm resistors (page and schematic)"
+   ],
+   [
+    "Receiver",
+    "IRM-H638T, 38 kHz (page: IR receiver 38 kHz)"
+   ],
+   [
+    "Default pins",
+    "Send D3 (GPIO0), receive D4 (GPIO2) (page)"
+   ],
+   [
+    "Supply",
+    "+3V3 from the D1 mini (schematic)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "D3",
+    "name": "D3 (GPIO0): IR send by default",
+    "kind": "sig_in",
+    "text": "D3 (GPIO0): IR send. It drives the gate of the BSS138 switch (schematic IR_SEND), which lights the four IR LEDs on +3V3 through 51 Ohm resistors. The page gives D3 as the default send pin; jumpers SJ1 to SJ6 select other pads.",
+    "tags": []
+   },
+   {
+    "id": "D4",
+    "name": "D4 (GPIO2): IR receive by default",
+    "kind": "sig_out",
+    "text": "D4 (GPIO2): IR receive. It takes the data output of the IRM-H638T receiver (schematic IR_RECV). The page gives D4 as the default receive pin; jumpers SJ7 and SJ8 select other pads. The sources give no output high level for the receiver, so this model does not state one.",
+    "tags": []
+   },
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "+3V3 from the D1 mini (header pin 8 on the schematic). It powers the IR LEDs and the receiver. The sources give no supply range for the receiver; the shield is designed for 3.3 V.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (0 V). Share it with the D1 mini and every module you wire to this board.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "leds",
+    "name": "IR LEDs IR1 to IR4",
+    "text": "Four IR12-21C 940 nm emitters, each with a 51 Ohm resistor (schematic)."
+   },
+   {
+    "id": "driver",
+    "name": "Driver Q1 (BSS138)",
+    "text": "The switch that lets current flow through the IR LEDs when IR_SEND is HIGH (schematic)."
+   },
+   {
+    "id": "receiver",
+    "name": "IR receiver U1 (IRM-H638T)",
+    "text": "Demodulating 38 kHz receiver with a DATA output (schematic)."
+   },
+   {
+    "id": "jumpers",
+    "name": "Pad jumpers SJ1 to SJ8",
+    "text": "Solder jumpers that choose the header pads for IR_SEND and IR_RECV (schematic)."
+   }
+  ],
+  "gotchas": [
+   "The sketch needs the IRremoteESP8266 library from the Arduino Library Manager.",
+   "Do not use the 5 V pad here: the IR LEDs and receiver are on +3V3 (schematic).",
+   "The send and receive pads move with the jumpers. If you change SJ1 to SJ8, change the pin numbers in the sketch too.",
+   "The sketch sends and receives in the same loop. The sources do not say how the receiver behaves with the LEDs next to it, so test it."
+  ],
+  "wiring": [
+   {
+    "pin": "D3",
+    "to": "lolin-d1-mini:0"
+   },
+   {
+    "pin": "D4",
+    "to": "lolin-d1-mini:2"
+   },
+   {
+    "pin": "3V3",
+    "to": "lolin-d1-mini:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "lolin-d1-mini:GND"
+   }
+  ],
+  "sources": [
+   {
+    "label": "LOLIN shield page",
+    "url": "https://www.wemos.cc/en/latest/d1_mini_shield/ir.html",
+    "used_for": "features (four 940 nm LEDs, 38 kHz receiver, default D3 send and D4 receive), pin table, documents (IR12-21C and IRM-H638T datasheets)"
+   },
+   {
+    "label": "LOLIN shield schematic (PDF)",
+    "url": "https://www.wemos.cc/en/latest/_static/files/sch_ir_v1.0.0.pdf",
+    "used_for": "header pins D3, D4, 3V3, GND; the BSS138 gate on IR_SEND; the four 51 Ohm LED branches; the IRM-H638T DATA on IR_RECV; the default jumper pads"
+   },
+   {
+    "label": "LOLIN D1 mini dimension drawing (PDF)",
+    "url": "https://www.wemos.cc/en/latest/_static/files/dim_d1_mini_v4.0.0.pdf",
+    "used_for": "header column (+-11.43 mm) and row (7.7 mm to the first row, 2.54 mm pitch) positions"
+   },
+   {
+    "label": "LOLIN D1 mini pinout drawing",
+    "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_5_16x9.png",
+    "used_for": "which GPIO sits on each D1 mini header pad (D0 = 16, D5 = 14, D6 = 12, D7 = 13, D8 = 15, D1 = 5, D2 = 4, D3 = 0, D4 = 2)"
+   }
+  ],
+  "model_notes": "Outline, holes and header pads use the D1 mini layout, which is approximate for this shield (no outline drawing in the sources). The header pins used (D3, D4, 3V3, GND) sit on the D1 mini pads. The LEDs, driver, receiver and jumpers are boxes placed by eye.",
+  "code": {
+   "title": "Send and receive IR codes",
+   "fqbn": "esp8266:esp8266:d1_mini",
+   "libraries": [
+    "IRremoteESP8266"
+   ],
+   "file": "code/ir_send_recv/ir_send_recv.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lolin-shield-ir/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lolin-shield-ir/model.glb"
+ }
+}

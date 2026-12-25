@@ -1,0 +1,186 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp41010",
+  "name": "MCP41010 digital potentiometer",
+  "category": "ic",
+  "summary": "A 10 kOhm potentiometer you set over SPI with a number from 0 to 255 instead of turning a knob.",
+  "interfaces": [
+   "SPI"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Resistance",
+    "10 kOhm (A to B)"
+   ],
+   [
+    "Steps",
+    "256 taps (8-bit)"
+   ],
+   [
+    "Interface",
+    "SPI, modes 0,0 and 1,1"
+   ],
+   [
+    "Supply",
+    "2.7 to 5.5 V"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select, active LOW. Pull it LOW to send a command; the command runs when it goes HIGH again.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "SCK",
+    "name": "SCK",
+    "kind": "sig_in",
+    "text": "SPI clock. The chip works in SPI mode 0,0 or 1,1.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "SI",
+    "name": "SI",
+    "kind": "sig_in",
+    "text": "SPI data in (MOSI).",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "PA0",
+    "name": "PA0",
+    "kind": "lead",
+    "text": "End A of the resistive track. Resistance from A to B is 10 kOhm.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "PW0",
+    "name": "PW0",
+    "kind": "lead",
+    "text": "Wiper: the moving tap. Its position is set by the data byte (0 = B end, 255 = A end).",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "PB0",
+    "name": "PB0",
+    "kind": "lead",
+    "text": "End B of the resistive track.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 2.7 to 5.5 V. Put a 100 nF capacitor from here to VSS, close to the chip.",
+    "tags": [
+     "pin 8"
+    ],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A 256-step resistor ladder with a wiper that an SPI shift register sets."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "This is the single-pot MCP41XXX. The MCP42XXX (two pots, a SHDN pin) has the same pin style but different pinout.",
+   "A write only takes effect if the frame is a multiple of 16 clock pulses. Send exactly two bytes per write with CS held low.",
+   "The wiper is a resistance, not a voltage source. Use it into an analog input or a buffer, and keep the current through it small."
+  ],
+  "wiring": [
+   {
+    "pin": "CS",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "SCK",
+    "to": "arduino-uno-r3:D13"
+   },
+   {
+    "pin": "SI",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "PA0",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "PB0",
+    "to": "arduino-uno-r3:GND_2"
+   },
+   {
+    "pin": "PW0",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Microchip MCP41XXX/42XXX datasheet DS11195C (PDF)",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/11195c.pdf",
+    "used_for": "pin drawing (page 1), command byte and write command (page 17), SPI modes, supply range"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-8_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the MCP datasheet's pin table or pin drawing.",
+  "code": {
+   "title": "Sweep the wiper",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/sweep_mcp41010/sweep_mcp41010.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp41010/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp41010/model.glb"
+ }
+}

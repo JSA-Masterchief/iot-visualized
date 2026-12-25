@@ -1,0 +1,100 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm2936",
+  "name": "LM2936 5 V low-dropout regulator (TO-92)",
+  "category": "power",
+  "summary": "A 5 V, 50 mA low-dropout regulator in a TO-92 package. Its input tolerates up to 40 V, so it can take a 12 V or 24 V supply.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Output",
+    "5 V (this model; the datasheet also lists 3.0 V and 3.3 V fixed versions)"
+   ],
+   [
+    "Current",
+    "50 mA (datasheet)"
+   ],
+   [
+    "Input",
+    "5.5 V to 40 V (datasheet operating range)"
+   ],
+   [
+    "Package",
+    "TO-92"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "power",
+    "text": "Regulated 5 V output (pin 1). 50 mA maximum (datasheet). Needs an output capacitor with a specific ESR range.",
+    "tags": [
+     "pin 1",
+     "50 mA"
+    ],
+    "volts": 5.0
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (pin 2).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "IN",
+    "name": "IN",
+    "kind": "power",
+    "text": "Unregulated input (pin 3). Operating range 5.5 V to 40 V (datasheet). Survives -50 V to 60 V.",
+    "tags": [
+     "pin 3"
+    ],
+    "accepts": [
+     5.5,
+     40.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Chip",
+    "text": "Low-dropout regulator die: a PNP pass device with low quiescent current, a reference, an error amplifier and protection."
+   }
+  ],
+  "gotchas": [
+   "Operating range starts at 5.5 V in, so a 5 V in does not regulate 5 V out.",
+   "Dropout is about 200 mV at 50 mA (datasheet typical), so it is an efficient choice for 6 V to 12 V input.",
+   "Output capacitor ESR matters for stability; check the datasheet's ESR range before you pick a part."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "TI LM2936 low-dropout 50 mA regulator datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm2936.pdf",
+    "used_for": "TO-92 pin table (OUT 1, GND 2, IN 3), 5 V fixed output, 50 mA, 5.5 to 40 V input, dropout typical"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing (1.27 mm) follows KiCad's TO-92 footprint. Pins are listed in the order of the datasheet's pin table, pin 1 first. The body shape is approximate. Pin order follows the datasheet pin table: OUT 1, GND 2, IN 3.",
+  "code": {
+   "title": "Read the 5 V rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/lm2936_rail/lm2936_rail.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm2936/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm2936/model.glb"
+ }
+}

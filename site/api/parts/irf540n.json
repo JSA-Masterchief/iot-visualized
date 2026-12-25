@@ -1,0 +1,110 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "irf540n",
+  "name": "IRF540N N-channel power MOSFET",
+  "category": "basic",
+  "summary": "A 100 V, 33 A MOSFET for motors and lamps, with 10 V on the gate for its rated on-resistance.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Drain-source voltage",
+    "100 V"
+   ],
+   [
+    "Drain current",
+    "33 A (at 10 V gate)"
+   ],
+   [
+    "On resistance",
+    "44 mOhm max at VGS = 10 V, 16 A"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "lead",
+    "text": "Control input. The rated 44 mOhm needs 10 V on the gate. Add a 100-220 Ohm series resistor and a 10 kOhm pull-down to GND.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "D",
+    "name": "Drain",
+    "kind": "lead",
+    "text": "To the low side of the load. The metal tab is also the drain.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "S",
+    "name": "Source",
+    "kind": "lead",
+    "text": "To GND.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (drain)",
+    "text": "Electrically the drain. Insulate it from a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: G, D, S from left to right."
+   }
+  ],
+  "gotchas": [
+   "It is not a logic-level part. From a 5 V pin its on-resistance is well above 44 mOhm, so it runs hot. Use the IRLZ44N for 5 V logic.",
+   "The IRF540 (without N) has different limits. Check the suffix on the part.",
+   "Inductive loads need a flyback diode across them.",
+   "Its 33 A rating needs a heatsink; a bare TO-220 is good for a few amps at most."
+  ],
+  "wiring": [
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:D9",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "S",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Infineon IRF540NPbF datasheet (PDF)",
+    "url": "https://www.infineon.com/dgdl/irf540npbf.pdf?fileId=5546d462533600a4015355e39f0d19a1",
+    "used_for": "pin order G-D-S, 100 V, 33 A, 44 mOhm at VGS 10 V"
+   },
+   {
+    "label": "KiCad footprint TO-220-3_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+    "used_for": "lead spacing, body outline"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and marking are approximate.",
+  "code": {
+   "title": "PWM a motor",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/pwm_irf540n/pwm_irf540n.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/irf540n/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/irf540n/model.glb"
+ }
+}

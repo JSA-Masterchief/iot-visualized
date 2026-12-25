@@ -1,0 +1,259 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74hc4017",
+  "name": "74HC4017 decade counter (Johnson, 10 outputs)",
+  "category": "ic",
+  "summary": "A counter with ten decoded outputs. Each clock pulse moves the one HIGH output along by one place.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "2 to 6 V (HC)"
+   ],
+   [
+    "Logic",
+    "CMOS, 5 V compatible"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "Q5",
+    "name": "5 (Q5)",
+    "kind": "sig_out",
+    "text": "Decoded output 5. HIGH for one count.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q1",
+    "name": "1 (Q1)",
+    "kind": "sig_out",
+    "text": "Decoded output 1.",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q0",
+    "name": "0 (Q0)",
+    "kind": "sig_out",
+    "text": "Decoded output 0. HIGH at the start of the count.",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q2",
+    "name": "2 (Q2)",
+    "kind": "sig_out",
+    "text": "Decoded output 2.",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q6",
+    "name": "6 (Q6)",
+    "kind": "sig_out",
+    "text": "Decoded output 6.",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q7",
+    "name": "7 (Q7)",
+    "kind": "sig_out",
+    "text": "Decoded output 7.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q3",
+    "name": "3 (Q3)",
+    "kind": "sig_out",
+    "text": "Decoded output 3.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "Q8",
+    "name": "8 (Q8)",
+    "kind": "sig_out",
+    "text": "Decoded output 8.",
+    "tags": [
+     "pin 9"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q4",
+    "name": "4 (Q4)",
+    "kind": "sig_out",
+    "text": "Decoded output 4.",
+    "tags": [
+     "pin 10"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q9",
+    "name": "9 (Q9)",
+    "kind": "sig_out",
+    "text": "Decoded output 9.",
+    "tags": [
+     "pin 11"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "TC",
+    "name": "TC (carry)",
+    "kind": "sig_out",
+    "text": "Carry output: goes LOW when the count passes 5, for cascading another counter.",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "CE",
+    "name": "CE (clock enable)",
+    "kind": "sig_in",
+    "text": "Clock enable, active LOW. HIGH stops the counting.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "CP",
+    "name": "CP (clock)",
+    "kind": "sig_in",
+    "text": "Clock input: counts on the low-to-high edge.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "MR",
+    "name": "MR (reset)",
+    "kind": "sig_in",
+    "text": "Reset, active HIGH. Forces count 0.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 2 to 6 V. Put a 100 nF capacitor from here to GND, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     2.0,
+     6.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Ten decoded outputs, one HIGH at a time, advanced by a clock. The '4017 is a Johnson counter, not a binary counter."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "It is not the CD4017B in the library: the 74HC4017 runs from 2 to 6 V; check the supply before you swap them.",
+   "Outputs go HIGH one at a time. You do not read a binary number from them; read the output that is HIGH.",
+   "Tie MR LOW (GND) and CE LOW when not used, so the count is not reset or stopped by accident."
+  ],
+  "wiring": [
+   {
+    "pin": "CP",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "Q0",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "Q1",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "MR",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "CE",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD74HC4017 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd74hc4017.pdf",
+    "used_for": "pin drawing (top view), supply range, function description"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet's pin drawing.",
+  "code": {
+   "title": "Step through the outputs",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/count_74hc4017/count_74hc4017.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74hc4017/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74hc4017/model.glb"
+ }
+}

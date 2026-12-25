@@ -1,0 +1,103 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tip122",
+  "name": "TIP122 Darlington transistor (5 A, 100 V)",
+  "category": "basic",
+  "summary": "The 100 V member of the TIP120 family: a Darlington NPN that switches up to 5 A from a small base current.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN Darlington, TO-220"
+   ],
+   [
+    "Collector current",
+    "5 A"
+   ],
+   [
+    "Collector-emitter voltage",
+    "100 V (TIP122)"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Control input through a resistor (1 kOhm from a 5 V pin).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "To the low side of the load. The tab is also the collector.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "To ground.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (collector)",
+    "text": "Electrically the collector. Insulate it if it touches a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Darlington pair",
+    "text": "Two NPN transistors in one package, with built-in base-emitter resistors."
+   }
+  ],
+  "gotchas": [
+   "A Darlington's on-state drop is well above a MOSFET's at the same current, so it heats up more (see VCE(sat) in the datasheet).",
+   "The TIP120 is the 60 V member: they are not interchangeable at higher voltages.",
+   "Motors and solenoids need a flyback diode."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D9",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ON Semiconductor TIP120 / TIP121 / TIP122 datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/tip120-d.pdf",
+    "used_for": "pin order (style 1), 100 V and 5 A for TIP122"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet.",
+  "code": {
+   "title": "PWM a motor",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/pwm_tip122/pwm_tip122.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tip122/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tip122/model.glb"
+ }
+}

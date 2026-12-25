@@ -1,0 +1,233 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "uc3825",
+  "name": "UC3825 high-speed PWM controller",
+  "category": "ic",
+  "summary": "A high-speed PWM controller with two output drivers (0.5 A DC, 2 A pulse), a 5.1 V reference and soft start, for DC-DC converters.",
+  "interfaces": [
+   "PWM"
+  ],
+  "specs": [
+   [
+    "Supply (VCC, VC)",
+    "30 V absolute maximum (datasheet)"
+   ],
+   [
+    "UVLO start",
+    "8.8 to 9.6 V (typical 9.2 V), 0.8 V hysteresis"
+   ],
+   [
+    "Outputs",
+    "0.5 A DC, 2.0 A pulse for 0.5 s (datasheet)"
+   ],
+   [
+    "Reference",
+    "5.1 V"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "INV",
+    "name": "INV",
+    "kind": "sig_in",
+    "text": "Error amplifier inverting input (pin 1). Feedback from the output divider.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "NI",
+    "name": "NI",
+    "kind": "sig_in",
+    "text": "Error amplifier non-inverting input (pin 2). Reference divider or set point.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "EA_OUT",
+    "name": "E/A OUT",
+    "kind": "analog",
+    "text": "Error amplifier output (pin 3). The datasheet limits its output current to 5 mA.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "CLOCK",
+    "name": "CLOCK",
+    "kind": "analog",
+    "text": "Clock output (pin 4). The datasheet limits its current to 5 mA; use it to sync a second chip.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "RT",
+    "name": "RT",
+    "kind": "analog",
+    "text": "Oscillator timing resistor (pin 5). The frequency is set by RT and CT.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "CT",
+    "name": "CT",
+    "kind": "analog",
+    "text": "Oscillator timing capacitor (pin 6).",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "RAMP",
+    "name": "RAMP",
+    "kind": "analog",
+    "text": "Ramp input to the PWM comparator (pin 7).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "SOFT_START",
+    "name": "SOFT START",
+    "kind": "analog",
+    "text": "Soft-start capacitor (pin 8). The datasheet gives a 20 mA sink limit on this pin.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "ILIM_SD",
+    "name": "ILIM/SD",
+    "kind": "ctl",
+    "text": "Current limit and shutdown input (pin 9). It sets the cycle-by-cycle current limit and shuts the outputs down (datasheet).",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for the logic and reference (pin 10). Use one clean ground for the controller's small signals.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "OUT_A",
+    "name": "OUT A",
+    "kind": "sig_out",
+    "text": "Output A (pin 11). Drives a MOSFET gate. Datasheet limits: 0.5 A DC, 2.0 A for 0.5 s pulses.",
+    "tags": [
+     "pin 11",
+     "2 A pulse"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "PWR_GND",
+    "name": "PWR GND",
+    "kind": "gnd",
+    "text": "Power ground (pin 12) for the output drivers. Keep its return path short.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "VC",
+    "name": "VC",
+    "kind": "power",
+    "text": "Output stage supply (pin 13). Datasheet absolute maximum is 30 V, the same as VCC.",
+    "tags": [
+     "pin 13"
+    ],
+    "accepts": [
+     0.0,
+     30.0
+    ]
+   },
+   {
+    "id": "OUT_B",
+    "name": "OUT B",
+    "kind": "sig_out",
+    "text": "Output B (pin 14). Same drive as OUT A. In push-pull operation the two outputs alternate.",
+    "tags": [
+     "pin 14",
+     "2 A pulse"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply (pin 15). The UVLO start threshold is 8.8 to 9.6 V (typical 9.2 V) with 0.8 V hysteresis (datasheet). Absolute maximum 30 V.",
+    "tags": [
+     "pin 15"
+    ],
+    "accepts": [
+     9.6,
+     30.0
+    ]
+   },
+   {
+    "id": "VREF",
+    "name": "VREF",
+    "kind": "power",
+    "text": "5.1 V reference output (pin 16). Bypass it with a ceramic capacitor close to the pin.",
+    "tags": [
+     "pin 16"
+    ],
+    "volts": 5.1
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "PWM controller die with a 5.1 V reference, an oscillator, a soft-start block, two output drivers and a current-limit comparator."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The datasheet's absolute maximum for VCC is 30 V. Above that the chip is damaged; use a regulator for the 12 V or 24 V rail.",
+   "Outputs are 0.5 A DC. Gate drive for a large MOSFET needs the 2 A pulse rating, and a series gate resistor controls ringing.",
+   "The UVLO start threshold is about 9.2 V, so the chip does not start from a 5 V or 9 V rail that sags below it."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "TI UC1825 / UC2825 / UC3825 high-speed PWM datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/uc3825.pdf",
+    "used_for": "pin numbers (DIL-16 and SOIC-16 drawing read by eye), absolute maximum ratings, UVLO thresholds, output limits"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body size and marking text are derived from that footprint; the lead shape is approximate. Pin numbers and names follow the TI datasheet, top view with pin 1 at the notch. Pin numbers were read from the SOIC-16 pin drawing, which uses the same numbering as the DIL-16 package.",
+  "code": {
+   "title": "Count the switching frequency",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/uc3825_freq/uc3825_freq.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/uc3825/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/uc3825/model.glb"
+ }
+}

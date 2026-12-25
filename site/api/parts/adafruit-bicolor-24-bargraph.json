@@ -1,0 +1,124 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-bicolor-24-bargraph",
+  "name": "Bi-color 24-bar bargraph LED backpack (Adafruit)",
+  "category": "display",
+  "summary": "Two 12-bar red and green bargraph modules on an I2C backpack that drives all 24 bars.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Bargraph",
+    "two 12-bar bi-colour (red/green) modules, KWL-R1230CDUGB (product page)"
+   ],
+   [
+    "Bars",
+    "24 bars, colours red, yellow, green or off (guide)"
+   ],
+   [
+    "Addresses",
+    "0x70 to 0x77 with the address jumpers (guide)"
+   ],
+   [
+    "Board",
+    "about 100 x 13 mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (guide: SCL on the bargraph wiring).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (guide: SDA).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "G",
+    "kind": "gnd",
+    "text": "Ground. The board labels this G.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power for the LEDs. The guide says 5 V is best; 3 V also seems to work with 3 V microcontrollers (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "driver",
+    "name": "LED driver chip (Eagle file U2, 28-pin SOIC)",
+    "text": "The LED driver chip on the backpack (Eagle file U2). The guide describes it as an I2C constant-current matrix controller and does not name the part."
+   }
+  ],
+  "gotchas": [
+   "Check the side of each bargraph module that has printing, and line it up with the outline marked 'Text on this side' on the PCB (guide, assembly).",
+   "The guide says 5 V is best for the LED power, and 3 V also seems to work with 3 V microcontrollers (guide).",
+   "The product page says the 2024 revision added STEMMA QT connectors. The Eagle file is the earlier board with only the 4-pin header."
+  ],
+  "wiring": [
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 1721: Bi-Color (Red/Green) 24-Bar Bargraph w/I2C Backpack Kit",
+    "url": "https://www.adafruit.com/product/1721",
+    "used_for": "product name, two 12-bar modules, KWL-R1230CDUGB, board size 13 x 101 mm, the Feb 2024 STEMMA QT revision"
+   },
+   {
+    "label": "Adafruit LED Backpacks learn guide (all backpack types)",
+    "url": "https://learn.adafruit.com/adafruit-led-backpack",
+    "used_for": "the sections for each backpack: pin meanings (guide), the 0x70 default address and address jumpers, the library names and the Arduino API used in the sketch"
+   },
+   {
+    "label": "Adafruit LED Backpacks Eagle files (Adafruit-LED-Backpacks, Adafruit bicolor bargraph 24.brd)",
+    "url": "https://github.com/adafruit/Adafruit-LED-Backpacks",
+    "used_for": "board outline, holes, 4-pin header and its labels (SCL, SDA, G, VCC), the driver chip position"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads with silkscreen labels and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-LED-Backpacks (Adafruit bicolor bargraph 24.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The Eagle file is the earlier board without the STEMMA QT connectors that the product page now describes. The bargraph modules are drawn as pads, not as parts.",
+  "code": {
+   "title": "Light the bargraph from left to right",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Adafruit LED Backpack Library",
+    "Adafruit GFX Library"
+   ],
+   "file": "code/bargraph_sweep/bargraph_sweep.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-bicolor-24-bargraph/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-bicolor-24-bargraph/model.glb"
+ }
+}

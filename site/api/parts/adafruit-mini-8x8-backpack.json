@@ -1,0 +1,122 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-mini-8x8-backpack",
+  "name": "Mini 8x8 LED matrix backpack (Adafruit)",
+  "category": "display",
+  "summary": "An I2C backpack for a 0.8 inch 8x8 LED matrix: one I2C connection drives all 64 LEDs through an HT16K33 driver.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "I2C address",
+    "0x70 to 0x73, set with the A0-A2 jumpers"
+   ],
+   [
+    "Supply",
+    "3 to 5 V (the VCC pin)"
+   ],
+   [
+    "Matrix",
+    "0.8 in 8x8 LED matrix, red"
+   ],
+   [
+    "Board",
+    "20 x 28 x 4 mm, mounting holes 12 x 22 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock. The backpack is level-shifted, so 3 to 5 V logic works.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, level-shifted on the backpack.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with the microcontroller.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power for the backpack, 3 to 5 V. Give it the same voltage as your microcontroller logic.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "driver",
+    "name": "HT16K33 driver",
+    "text": "The HT16K33 chip: it scans the matrix for you and listens on I2C."
+   }
+  ],
+  "gotchas": [
+   "Each backpack on one bus needs its own address: cut or solder the A0-A2 jumpers before you chain two.",
+   "The VCC pin sets the logic level and the power: give it the same voltage as your microcontroller's logic.",
+   "The matrix is multiplexed by the driver chip, so you do not need 16 pins; do not wire the matrix pins to the Uno."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 870: Mini 8x8 LED Matrix w/I2C Backpack - Red",
+    "url": "https://www.adafruit.com/product/870",
+    "used_for": "I2C address range 0x70-0x73, dimensions, mounting holes"
+   },
+   {
+    "label": "Adafruit LED Backpacks guide pinouts",
+    "url": "https://learn.adafruit.com/adafruit-led-backpack/pinouts",
+    "used_for": "SCL, SDA, GND and VCC meanings, default address 0x70, address jumpers"
+   },
+   {
+    "label": "Adafruit LED backpack Eagle file (Adafruit min8x8 backpack.brd)",
+    "url": "https://github.com/adafruit/Adafruit-LED-Backpacks",
+    "used_for": "board outline, holes, header pads and silkscreen labels"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads with silkscreen labels and component positions are exact, from https://github.com/adafruit/Adafruit-LED-Backpacks (Adafruit min8x8 backpack.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product guide describes.",
+  "code": {
+   "title": "Find the backpack on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-mini-8x8-backpack/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-mini-8x8-backpack/model.glb"
+ }
+}

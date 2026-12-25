@@ -24,13 +24,22 @@ export const KIND = {
   cathode: ['#7d8aa0', 'Cathode (-)'],
 };
 
+// Labels for pincaps.json capabilities (same names as tools/build_site.py CAP_NAMES).
+const CAPS = { adc: 'ADC', adc1: 'ADC1', adc2: 'ADC2', dac: 'DAC', pwm: 'PWM', touch: 'Touch', interrupt: 'Interrupt',
+  wake: 'Wake', rtc: 'RTC', i2c_sda: 'I2C SDA', i2c_scl: 'I2C SCL', spi_sck: 'SPI SCK', spi_mosi: 'SPI MOSI',
+  spi_miso: 'SPI MISO', spi_cs: 'SPI CS', uart_tx: 'UART TX', uart_rx: 'UART RX', i2s: 'I2S', can_tx: 'CAN TX',
+  can_rx: 'CAN RX', usb_dp: 'USB D+', usb_dm: 'USB D-', jtag: 'JTAG', swd: 'SWD', led: 'LED', rgb_led: 'RGB LED',
+  button: 'Button', strap: 'Strapping', flash: 'Flash', psram: 'PSRAM', input_only: 'Input only', output_only: 'Output only' };
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 export function pinHTML(p) {
   const [col, label] = KIND[p.kind];
   return `<div class="t"><span style="color:${col}">●</span> ${esc(label)}</div><h2>${esc(p.name)}</h2>` +
     `<p class="${p.warn ? 'warn' : ''}">${esc(p.text)}</p>` +
-    `<div class="tg">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join(' ')}</div>`;
+    (p.capnote ? `<p class="capnote">${esc(p.capnote)}</p>` : '') +
+    `<div class="tg">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join(' ')}` +
+    `${(p.caps || []).map(t => `<span class="tag cap">${esc(CAPS[t] || t)}</span>`).join(' ')}</div>`;
 }
 export function partHTML(part, n) {
   return `<div class="t">Part ${n}</div><h2>${esc(part.name)}</h2><p>${esc(part.text)}</p>`;
@@ -127,6 +136,20 @@ export function mountViewer({ el, labelsEl, infoEl, legendEl, data, modelUrl, th
     resolve();
   }));
 
+  // Keep dense boards readable: place pin labels front to back, and any label that would overlap one already
+  // placed collapses to its coloured dot (still tappable). The selected pin always keeps its full label.
+  function declutter() {
+    const placed = [];
+    const order = tags.filter(t => t.pin).sort((a, b) => (b.el.classList.contains('on') - a.el.classList.contains('on')) || (a.z - b.z));
+    for (const t of order) {
+      if (!t.w) { t.w = t.el.offsetWidth || 60; t.h = t.el.offsetHeight || 16; }
+      const box = [t.x - t.w / 2 - 2, t.y - t.h / 2 - 1, t.x + t.w / 2 + 2, t.y + t.h / 2 + 1];
+      const hit = !t.el.classList.contains('on') && placed.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
+      t.el.classList.toggle('dot', hit);
+      if (!hit) placed.push(box);
+    }
+  }
+
   const effects = [];
   const v = new THREE.Vector3();
   const clock = new THREE.Clock();
@@ -140,9 +163,11 @@ export function mountViewer({ el, labelsEl, infoEl, legendEl, data, modelUrl, th
     for (const t of tags) {
       t.o.getWorldPosition(v); v.project(cam);
       const behind = v.z > 1;
-      t.el.style.transform = `translate(${(v.x * .5 + .5) * w}px,${(-v.y * .5 + .5) * h}px) translate(-50%,-50%)`;
+      t.x = (v.x * .5 + .5) * w; t.y = (-v.y * .5 + .5) * h; t.z = v.z;
+      t.el.style.transform = `translate(${t.x}px,${t.y}px) translate(-50%,-50%)`;
       t.el.style.visibility = behind ? 'hidden' : '';
     }
+    if (frames % 6 === 0) declutter();
     if (++frames === 30) document.title = thumb ? 'ready' : document.title;
     requestAnimationFrame(loop);
   })();

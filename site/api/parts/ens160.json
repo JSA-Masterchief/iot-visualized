@@ -1,0 +1,167 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ens160",
+  "name": "ENS160 gas sensor (Adafruit)",
+  "category": "sensor",
+  "summary": "A gas sensor that estimates indoor air quality: TVOC, eCO2 and an AQI value, over I2C.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Outputs",
+    "TVOC, eCO2 and AQI"
+   ],
+   [
+    "Gases",
+    "reducing gases (VOCs) and oxidising gases"
+   ],
+   [
+    "Warm-up",
+    "under 3 minutes; under 1 hour to reach full start-up"
+   ],
+   [
+    "I2C address",
+    "0x53 (default)"
+   ],
+   [
+    "Supply",
+    "3 to 5 V into the regulator"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3 to 5 V. The onboard regulator makes the 3.3 V the sensor needs, so you can power it from either a 3.3 V or a 5 V board.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.5
+    ]
+   },
+   {
+    "id": "3Vo",
+    "name": "3Vo",
+    "kind": "power",
+    "text": "3.3 V output from the onboard regulator. You can draw a little current (up to about 100 mA) for other parts.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "SCK",
+    "name": "SCK",
+    "kind": "sig_in",
+    "text": "I2C clock (labelled SCK on the board). In SPI mode it is the SPI clock, which the libraries do not support.",
+    "tags": []
+   },
+   {
+    "id": "SDO",
+    "name": "SDO",
+    "kind": "sig_in",
+    "text": "Address pin: connect it to GND to change the I2C address to the other option (the default is 0x53).",
+    "tags": []
+   },
+   {
+    "id": "SDI",
+    "name": "SDI",
+    "kind": "io",
+    "text": "I2C data (labelled SDI on the board). In SPI mode it is the SPI data-in pin.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "SPI chip select. Not used for I2C, which is the mode the libraries support.",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output. It can be pulled low when a sensor reading crosses a threshold.",
+    "tags": [],
+    "drives_v": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "ENS160 gas sensor",
+    "text": "The ScioSense ENS160 metal-oxide gas sensor with its heater control and I2C interface."
+   },
+   {
+    "id": "regulator",
+    "name": "3.3 V regulator",
+    "text": "Lets the board run from 5 V as well as 3.3 V."
+   },
+   {
+    "id": "qt",
+    "name": "STEMMA QT connector",
+    "text": "A 4-pin JST SH socket carrying power and I2C: plug-and-play cables, no soldering."
+   }
+  ],
+  "gotchas": [
+   "The ENS160 replaces the CCS811 but needs new driver code, so CCS811 sketches will not run as they are.",
+   "The libraries do not support SPI; use I2C, where the pins are labelled SCK and SDI.",
+   "Give it time: it needs warm-up, and the product page says to calibrate it against known sources for precise values."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCK",
+    "to": "arduino-uno-r3:A5"
+   },
+   {
+    "pin": "SDI",
+    "to": "arduino-uno-r3:A4"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5606",
+    "url": "https://www.adafruit.com/product/5606",
+    "used_for": "specifications, I2C address and pin notes on the product page"
+   },
+   {
+    "label": "Adafruit learn guide: adafruit-ens160-mox-gas-sensor",
+    "url": "https://learn.adafruit.com/adafruit-ens160-mox-gas-sensor",
+    "used_for": "pin descriptions in the Adafruit guide"
+   },
+   {
+    "label": "Adafruit PCB files: Adafruit-ENS160-PCB",
+    "url": "https://github.com/adafruit/Adafruit-ENS160-PCB",
+    "used_for": "board outline, header positions and labels, component placement"
+   }
+  ],
+  "model_notes": "Board outline, holes, header pads and labels, and component positions come from Adafruit's Eagle file Adafruit ENS160.brd in Adafruit-ENS160-PCB. The header labels were checked against Adafruit's learn guide. Component bodies are simplified boxes; the exact package of the chip is not modelled.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ens160/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ens160/model.glb"
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-max3232-breakout",
+  "name": "MAX3232 RS-232 transceiver breakout (SparkFun)",
+  "category": "module",
+  "summary": "Converts TTL serial (0 to 3.3 V or 5 V) to RS-232 levels and back, so a microcontroller can talk to an old RS-232 device such as a serial terminal or a PLC.",
+  "interfaces": [
+   "UART"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Chip",
+    "MAX3232, RS-232 driver and receiver (schematic, SO-16 package)"
+   ],
+   [
+    "Supply",
+    "3.0 to 5.5 V (product page)"
+   ],
+   [
+    "Data rate",
+    "250 kbps under load (product page)"
+   ],
+   [
+    "Standard",
+    "meets EIA/TIA-232-F (product page)"
+   ],
+   [
+    "Charge pump",
+    "0.1 uF capacitors are on the board (product page)"
+   ],
+   [
+    "Board",
+    "25.4 x 14.0 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "T1OUT",
+    "name": "T1OUT",
+    "kind": "io",
+    "text": "RS-232 output of driver 1. It swings to RS-232 levels, not TTL: connect it only to an RS-232 device, never to a microcontroller pin.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "T2OUT",
+    "name": "T2OUT",
+    "kind": "io",
+    "text": "RS-232 output of driver 2. RS-232 levels, not TTL: connect it only to an RS-232 device.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "R1IN",
+    "name": "R1IN",
+    "kind": "io",
+    "text": "RS-232 input of receiver 1. Takes RS-232 levels from the other device, up to the standard's range. Do not connect TTL signals here.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "R2IN",
+    "name": "R2IN",
+    "kind": "io",
+    "text": "RS-232 input of receiver 2. Takes RS-232 levels from the other device. Do not connect TTL signals here.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "VCC",
+    "name": "3V-5.5V",
+    "kind": "power",
+    "text": "Supply input, 3.0 to 5.5 V (product page). Match it to your microcontroller's logic voltage: 5 V for a 5 V board, 3.3 V for a 3.3 V board.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your microcontroller and the RS-232 device.",
+    "tags": []
+   },
+   {
+    "id": "T1IN",
+    "name": "T1IN",
+    "kind": "sig_in",
+    "text": "TTL input of driver 1. Connect your microcontroller's TX pin here; the driver turns it into an RS-232 signal on T1OUT.",
+    "tags": []
+   },
+   {
+    "id": "T2IN",
+    "name": "T2IN",
+    "kind": "sig_in",
+    "text": "TTL input of driver 2. Connect a second TX pin here if you need a second RS-232 transmitter.",
+    "tags": []
+   },
+   {
+    "id": "R1OUT",
+    "name": "R1OUT",
+    "kind": "sig_out",
+    "text": "TTL output of receiver 1. Connect it to your microcontroller's RX pin. Its high level follows the supply on VCC.",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "R2OUT",
+    "name": "R2OUT",
+    "kind": "sig_out",
+    "text": "TTL output of receiver 2. Connect it to a second RX pin if you need one. Its high level follows the supply on VCC.",
+    "tags": [],
+    "drives_v": "vcc"
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "MAX3232",
+    "text": "The MAX3232 RS-232 driver and receiver, with its charge pump (schematic)."
+   }
+  ],
+  "gotchas": [
+   "RS-232 is not TTL. The T1OUT and T2OUT pins swing to RS-232 levels: never connect them to a microcontroller pin.",
+   "The VCC pin sets the TTL logic level. Power it from 5 V for a 5 V board, or 3.3 V for a 3.3 V board (product page: 3.0 to 5.5 V).",
+   "The header is a single row of 10 pins. Check the pin names on the board before wiring, since RS-232 and TTL pins sit next to each other."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "T1IN",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "R1OUT",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 11189: MAX3232 RS-232 transceiver breakout (SparkFun)",
+    "url": "https://www.sparkfun.com/products/11189",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun Eagle files (MAX3232_Breakout_v11.brd (in the MAX3232_Breakout_v11 Eagle zip))",
+    "url": "https://cdn.sparkfun.com/datasheets/BreakoutBoards/MAX3232_Breakout_v11.zip",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun MAX3232 breakout schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/datasheets/BreakoutBoards/MAX3232_Breakout_v11.pdf",
+    "used_for": "pin names and charge pump wiring"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file MAX3232_Breakout_v11.brd (in the MAX3232_Breakout_v11 Eagle zip) (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The header labels come from the Eagle file, and the chip pin names match the board schematic. The guide link is the product page, because the hookup guide was not used for this entry.",
+  "code": {
+   "title": "RS-232 loopback test (SoftwareSerial on D2/D3)",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/loopback_test/loopback_test.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-max3232-breakout/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-max3232-breakout/model.glb"
+ }
+}

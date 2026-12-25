@@ -1,0 +1,121 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-hat-env-ii",
+  "name": "M5Stack Hat ENV-II",
+  "category": "sensor",
+  "summary": "A Hat for the StickC series with an SHT30 (temperature, humidity), a BMP280 (pressure) and a BMM150 (compass).",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Sensors",
+    "SHT30 (0x44), BMP280 (0x76), BMM150 (0x10)"
+   ],
+   [
+    "Interface",
+    "I2C on the Hat-Bus"
+   ],
+   [
+    "Product size",
+    "15.0 x 24.0 x 14.0 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V on the Hat-Bus (docs). The HAT draws its supply from the host's 3V3, so this is an input here.",
+    "tags": [
+     "bus pin"
+    ],
+    "accepts": [
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "I2C_SDA",
+    "kind": "io",
+    "text": "I2C data on the Hat-Bus (docs name it I2C_SDA).",
+    "tags": [
+     "bus pin"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "I2C_SCL",
+    "kind": "sig_in",
+    "text": "I2C clock on the Hat-Bus (docs name it I2C_SCL).",
+    "tags": [
+     "bus pin"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground on the Hat-Bus.",
+    "tags": [
+     "bus pin"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "SHT30 and BMP280",
+    "text": "The temperature and humidity sensor, next to the pressure sensor."
+   },
+   {
+    "id": "mag",
+    "name": "BMM150 compass",
+    "text": "The 3-axis magnetometer."
+   }
+  ],
+  "gotchas": [
+   "The three sensors share one I2C bus. The docs list three different addresses, so they do not clash.",
+   "Keep magnets and speaker magnets away from the BMM150 compass, or its heading will be wrong.",
+   "The Hat uses the host's 3.3 V bus. Do not feed it 5 V."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "esp32-devkitc:J2_1"
+   },
+   {
+    "pin": "GND",
+    "to": "esp32-devkitc:J3_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "esp32-devkitc:J3_6"
+   },
+   {
+    "pin": "SCL",
+    "to": "esp32-devkitc:J3_3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Hat ENV-II",
+    "url": "https://docs.m5stack.com/en/hat/Hat_ENV-II",
+    "used_for": "Hat-Bus pin names (front-view row), I2C address, specifications and Product Size, read from this page"
+   }
+  ],
+  "model_notes": "Overall size 15.0 x 24.0 x 14.0 mm is exact, from the docs. The Hat-Bus pin row follows the docs' front-view order and is placed by eye (about 0.5 mm). The chips and the case are simple boxes, placed by eye.",
+  "code": {
+   "title": "Scan the Hat-Bus I2C addresses",
+   "fqbn": "esp32:esp32:esp32",
+   "libraries": [],
+   "file": "code/hat_env_ii_scan/hat_env_ii_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-hat-env-ii/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-hat-env-ii/model.glb"
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-7seg-backpack-1-2in",
+  "name": "1.2 in 7-segment LED backpack, HT16K33 (Adafruit)",
+  "category": "display",
+  "summary": "An HT16K33 I2C driver backpack for a 1.2 inch tall 7-segment LED display. The display is soldered on separately.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Driver",
+    "HT16K33 I2C LED driver (product page)"
+   ],
+   [
+    "Addresses",
+    "0x70 to 0x77 with the solder jumpers on the back, up to 8 backpacks (product page)"
+   ],
+   [
+    "Display",
+    "1.2 in digit height, sold separately (product page)"
+   ],
+   [
+    "Power",
+    "5 V boost converter in the 2023 revision, so 3.3 V power works for the display (product page)"
+   ],
+   [
+    "Dimensions",
+    "120 x 50 x 4 mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock. The guide calls this C (clock).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. The guide calls this D (data).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The guide calls this -.",
+    "tags": []
+   },
+   {
+    "id": "5V",
+    "name": "+5V",
+    "kind": "power",
+    "text": "Power for the display LEDs. The guide calls this + (5 V). The 2023 revision (product page) works with 3.3 V power through its boost converter.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "V_IO",
+    "name": "V_IO",
+    "kind": "power",
+    "text": "I2C bus voltage. The guide calls this IO: connect it to 3.3 V on 3.3 V processors, or 5 V or 3.3 V on 5 V processors (guide).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "driver",
+    "name": "HT16K33 LED driver (Eagle file U2, SOP-28)",
+    "text": "The HT16K33 I2C constant-current LED driver (Eagle file U2). The product page names the HT16K33."
+   }
+  ],
+  "gotchas": [
+   "The display is a separate part. Place it over the silkscreen side, not upside down, with the decimal point dots matching the silkscreen (guide, assembly).",
+   "The older guide says the display needs 5 V and will not run on 3.3 V. The 2023 revision (product page) has a boost converter for 3.3 V power. Check which board you have.",
+   "The V_IO pad sets the I2C logic level. Connect it to 3.3 V on 3.3 V boards (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "V_IO",
+    "to": "arduino-uno-r3:5V"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 1271: Adafruit 7-Segment Backpack - 1.2 Tall Digits",
+    "url": "https://www.adafruit.com/product/1271",
+    "used_for": "product name, HT16K33 driver, 2023 revision with 5 V boost converter and STEMMA QT ports, dimensions, 1.2 in digit height"
+   },
+   {
+    "label": "Adafruit LED Backpacks learn guide (all backpack types)",
+    "url": "https://learn.adafruit.com/adafruit-led-backpack",
+    "used_for": "the sections for each backpack: pin meanings (guide), the 0x70 default address and address jumpers, the library names and the Arduino API used in the sketch"
+   },
+   {
+    "label": "Adafruit LED Backpacks Eagle files (Adafruit-LED-Backpacks, Adafruit 1.2in 7-segment.brd)",
+    "url": "https://github.com/adafruit/Adafruit-LED-Backpacks",
+    "used_for": "board outline, holes, 5-pin header and its labels (SCL, SDA, GND, +5V, V_IO), the HT16K33 position"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads with silkscreen labels and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-LED-Backpacks (Adafruit 1.2in 7-segment.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The Eagle file is the board before the 2023 STEMMA QT ports were added. Its header is the same five pads the guide describes; the QT connectors are not modelled.",
+  "code": {
+   "title": "Show 1234 on the 1.2 in 7-segment backpack",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Adafruit LED Backpack Library",
+    "Adafruit GFX Library"
+   ],
+   "file": "code/show_1234/show_1234.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-7seg-backpack-1-2in/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-7seg-backpack-1-2in/model.glb"
+ }
+}

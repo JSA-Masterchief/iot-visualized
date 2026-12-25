@@ -1,0 +1,219 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-pico-can-b",
+  "name": "Waveshare Pico-CAN-B",
+  "category": "module",
+  "summary": "A CAN bus module for the Raspberry Pi Pico: an MCP2515 CAN controller on SPI0 and an SIT65HVD230DR transceiver, with a screw terminal.",
+  "interfaces": [
+   "SPI",
+   "CAN"
+  ],
+  "specs": [
+   [
+    "CAN controller",
+    "MCP2515, SPI interface (wiki)"
+   ],
+   [
+    "CAN transceiver",
+    "SIT65HVD230DR (wiki)"
+   ],
+   [
+    "Baud rate",
+    "5 kbit/s to 1000 kbit/s (wiki)"
+   ],
+   [
+    "Operating voltage",
+    "3.3 V to 5 V (wiki specification)"
+   ],
+   [
+    "Termination",
+    "120 ohm jumper (silkscreen: ON, 120R, OFF)"
+   ],
+   [
+    "Outline",
+    "52 x 21 mm (wiki specification)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VSYS",
+    "name": "VSYS",
+    "kind": "power",
+    "text": "Power input (pinout chart: VSYS 1.8 V to 5.5 V power supply). The module can also take VBUS.",
+    "tags": [],
+    "accepts": [
+     1.8,
+     5.5
+    ]
+   },
+   {
+    "id": "VBUS",
+    "name": "VBUS",
+    "kind": "power",
+    "text": "Power input (pinout chart: VBUS 3.3 V to 5.5 V power supply). Not wired in the example.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.5
+    ]
+   },
+   {
+    "id": "GND_38",
+    "name": "GND_38",
+    "kind": "gnd",
+    "text": "Ground (pinout chart: GND on pin 38).",
+    "tags": []
+   },
+   {
+    "id": "GP4",
+    "name": "GP4",
+    "kind": "sig_out",
+    "text": "SPI0_MISO: data from the MCP2515 to the Pico (pinout chart). Use the Pico's SPI0 pins as the chart shows.",
+    "tags": []
+   },
+   {
+    "id": "GP5",
+    "name": "GP5",
+    "kind": "sig_in",
+    "text": "SPI_CS0: chip select for the MCP2515, active low (pinout chart: 'default').",
+    "tags": []
+   },
+   {
+    "id": "GP6",
+    "name": "GP6",
+    "kind": "sig_in",
+    "text": "SPI_SCLK: SPI clock from the Pico (pinout chart).",
+    "tags": []
+   },
+   {
+    "id": "GP7",
+    "name": "GP7",
+    "kind": "sig_in",
+    "text": "SPI0_MOSI: data from the Pico to the MCP2515 (pinout chart).",
+    "tags": []
+   },
+   {
+    "id": "GP19",
+    "name": "GP19",
+    "kind": "sig_in",
+    "text": "SPI_CS1: second chip select, optional (pinout chart).",
+    "tags": []
+   },
+   {
+    "id": "GP21",
+    "name": "GP21",
+    "kind": "sig_out",
+    "text": "INT1: interrupt output from the MCP2515 (pinout chart: 'default').",
+    "tags": []
+   },
+   {
+    "id": "GP22",
+    "name": "GP22",
+    "kind": "sig_out",
+    "text": "INT2: second interrupt output, optional (pinout chart).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "mcp2515",
+    "name": "MCP2515 CAN controller",
+    "text": "The CAN controller. It talks to the Pico over SPI0 (GP4 to GP7) and raises INT1 on GP21."
+   },
+   {
+    "id": "transceiver",
+    "name": "SIT65HVD230DR transceiver",
+    "text": "Turns the controller's logic signals into CAN bus levels on the terminal."
+   },
+   {
+    "id": "terminal",
+    "name": "CAN screw terminal",
+    "text": "The bus connection, labelled H, L and G on the silkscreen."
+   },
+   {
+    "id": "term_jumper",
+    "name": "120 ohm termination jumper",
+    "text": "Switches the bus termination on or off. Set it on at the two ends of the bus."
+   },
+   {
+    "id": "socket",
+    "name": "2x20 socket",
+    "text": "A row of female sockets that the board plugs onto. Each pin sits on the Pico pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "The CAN lines are on the screw terminal (H, L, G), not on the Pico's pins. Connect the module's H and L to the other node's H and L.",
+   "Set the 120 ohm jumper only at the two ends of the bus. Leaving it on at a middle node, or off at both ends, changes the bus behaviour.",
+   "The module's SPI is on GP4 to GP7 (SPI0 in the pinout chart). Set those pins in the sketch, because a different core may use different default SPI pins.",
+   "INT1 (GP21) is the default interrupt. GP19 (CS1) and GP22 (INT2) are optional and not needed for one CAN controller."
+  ],
+  "wiring": [
+   {
+    "pin": "VSYS",
+    "to": "raspberry-pi-pico:VSYS"
+   },
+   {
+    "pin": "GND_38",
+    "to": "raspberry-pi-pico:GND_38"
+   },
+   {
+    "pin": "GP4",
+    "to": "raspberry-pi-pico:GP4"
+   },
+   {
+    "pin": "GP5",
+    "to": "raspberry-pi-pico:GP5"
+   },
+   {
+    "pin": "GP6",
+    "to": "raspberry-pi-pico:GP6"
+   },
+   {
+    "pin": "GP7",
+    "to": "raspberry-pi-pico:GP7"
+   },
+   {
+    "pin": "GP21",
+    "to": "raspberry-pi-pico:GP21"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: Pico-CAN-B",
+    "url": "https://www.waveshare.com/wiki/Pico-CAN-B",
+    "used_for": "features (MCP2515 over SPI, SIT65HVD230DR transceiver, Pico header), specification (3.3 V to 5 V, 5 kbit/s to 1000 kbit/s, 52 x 21 mm)"
+   },
+   {
+    "label": "Waveshare pinout chart (Pico-CAN-B)",
+    "url": "https://www.waveshare.com/w/upload/5/5f/Pico-can-b_Pinout.jpg",
+    "used_for": "pin names and order, SPI0_MISO GP4, SPI_CS0 GP5 (default), SPI_SCLK GP6, SPI0_MOSI GP7, SPI_CS1 GP19, INT1 GP21 (default), INT2 GP22, VBUS and VSYS power ranges"
+   },
+   {
+    "label": "Waveshare dimension picture (Pico-CAN-B)",
+    "url": "https://www.waveshare.com/w/upload/9/99/Pico-can-b_Pinout2.jpg",
+    "used_for": "52 x 21 mm outline and board layout"
+   },
+   {
+    "label": "MCP2515 datasheet (Microchip, DS20001801K)",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Family-Data-Sheet-DS20001801K.pdf",
+    "used_for": "SPI instruction set table 12-1 (RESET 1100 0000, READ 0000 0011) and the register map (CANSTAT at 0x0E)"
+   },
+   {
+    "label": "Raspberry Pi Pico datasheet (PDF)",
+    "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+    "used_for": "40-pin numbering: which Pico pin is GP8, GP20, VSYS, 3V3 and the GND pins (socket layout)"
+   }
+  ],
+  "model_notes": "Outline (52 x 21 mm) and the pin names and Pico pins come from the wiki's pinout chart and dimension picture. The MCP2515 controller, the transceiver, the screw terminal and the 120 ohm jumper are simplified and placed by eye. The board thickness and socket height are standard values.",
+  "code": {
+   "title": "Reset the MCP2515 and read CANSTAT",
+   "fqbn": "rp2040:rp2040:rpipico",
+   "libraries": [],
+   "file": "code/canstat_read/canstat_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-pico-can-b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-pico-can-b/model.glb"
+ }
+}

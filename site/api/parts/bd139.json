@@ -1,0 +1,104 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bd139",
+  "name": "BD139 NPN power transistor",
+  "category": "basic",
+  "summary": "A medium-power NPN in a plastic tab package: switches up to 1.5 A from a small base current, and is a classic audio driver.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN, plastic TO-225"
+   ],
+   [
+    "Collector-emitter voltage",
+    "80 V (BD139)"
+   ],
+   [
+    "Collector current",
+    "1.5 A"
+   ],
+   [
+    "Power",
+    "12.5 W (with heatsink)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "To ground in a low-side switch.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "To the low side of the load. The metal tab is also the collector.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Control input, through a resistor (1 kOhm from a 5 V pin is a common start).",
+    "tags": [
+     "pin 3"
+    ],
+    "warn": true
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (collector)",
+    "text": "The tab is electrically the collector: insulate it from a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "NPN die",
+    "text": "A medium-power NPN chip. It needs a few milliamps of base current to turn fully on."
+   }
+  ],
+  "gotchas": [
+   "Its pin order (E, C, B) is not the same as the BC547's (C, B, E). Check before you wire.",
+   "The BD140 is its PNP partner with the same pin order. Do not mix them up in a push-pull stage.",
+   "1.5 A is the limit; use a TIP120 or a MOSFET for more current."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ON Semiconductor BD135 / BD137 / BD139 datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/bd135-d.pdf",
+    "used_for": "pin order E-C-B (case drawing), 1.5 A, 12.5 W, complementary to BD140"
+   }
+  ],
+  "model_notes": "Outline approximate: the datasheet gives the TO-225 case drawing; this model uses a rounded-top plastic body and a rear tab.",
+  "code": {
+   "title": "Switch a small load",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_bd139/switch_bd139.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bd139/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bd139/model.glb"
+ }
+}

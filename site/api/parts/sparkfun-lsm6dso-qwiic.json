@@ -1,0 +1,196 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-lsm6dso-qwiic",
+  "name": "LSM6DSO 6DoF accelerometer and gyroscope, Qwiic (SparkFun)",
+  "category": "sensor",
+  "summary": "An accelerometer and gyroscope (six degrees of freedom) on I2C with Qwiic connectors, with a large FIFO buffer and interrupt outputs for motion events.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Sensors",
+    "accelerometer and gyroscope (6 axes)"
+   ],
+   [
+    "Supply",
+    "3.3 V (guide), never over 3.6 V"
+   ],
+   [
+    "I2C address",
+    "0x6B with SDO high (guide)"
+   ],
+   [
+    "Interrupts",
+    "INT1 and INT2, programmable"
+   ],
+   [
+    "Board",
+    "25.4 x 25.4 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select, used for SPI only. Leave it alone for I2C (guide: SPI needs the I2C jumper cut).",
+    "tags": []
+   },
+   {
+    "id": "SDO",
+    "name": "SDO",
+    "kind": "io",
+    "text": "SPI data out. Tied high by default, which sets the I2C address to 0x6B (guide). Cut the trace on the board for SPI.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C and SPI clock for the sensor (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDI",
+    "name": "SDI",
+    "kind": "io",
+    "text": "I2C data (SDA) and SPI data in (SDI). The guide says the SDA pin is the SDI pin, so one pin does both.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "VCC",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V in. The guide says 3.3 V; the chip is rated to about 3.6 V (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     3.6
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "INT2",
+    "name": "INT2",
+    "kind": "sig_out",
+    "text": "Interrupt 2 from the accelerometer and gyroscope. Programmable. Connect it to an input pin only (guide: it must not drive 5 V back into the chip).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "INT1",
+    "name": "INT1",
+    "kind": "sig_out",
+    "text": "Interrupt 1 from the accelerometer and gyroscope. Programmable. Connect it to an input pin only (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "OCS",
+    "name": "OCS",
+    "kind": "io",
+    "text": "Auxiliary chip select: for a second sensor on the aux bus. Leave it unconnected unless you use the aux bus (guide).",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCX",
+    "name": "SCX",
+    "kind": "io",
+    "text": "Auxiliary serial clock for the aux bus (guide).",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SDIX",
+    "name": "SDIX",
+    "kind": "io",
+    "text": "Auxiliary serial data in. The guide says it is tied to GND by default; cut that trace to use the aux bus.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SDOX",
+    "name": "SDOX",
+    "kind": "io",
+    "text": "Auxiliary serial data out for the aux bus (guide).",
+    "tags": [],
+    "drives_v": 0
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "LSM6DSO",
+    "text": "The LSM6DSO accelerometer and gyroscope from STMicroelectronics (guide). The Eagle file labels it LSM6DS0."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "Never give this board more than 3.6 V. The guide says voltages above about 3.6 V permanently damage the chip.",
+   "The chip is the LSM6DSO (letter O). The Eagle file's part value reads LSM6DS0, the older part that the guide says is end-of-life.",
+   "The SDA pin is printed as SDI on the board. It is the I2C data line; the guide says the pin is shared with SPI data in.",
+   "Default address 0x6B. SPI mode needs the I2C jumper and trace cut, as the guide explains."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDI",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 18020: LSM6DSO 6DoF accelerometer and gyroscope, Qwiic (SparkFun)",
+    "url": "https://www.sparkfun.com/products/18020",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/1664",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_Qwiic_6DoF_LSM6DSO.zip)",
+    "url": "https://cdn.sparkfun.com/assets/8/6/0/c/1/SparkFun_Qwiic_6DoF_LSM6DSO.zip",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Qwiic_6DoF_LSM6DSO.zip (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. Pin ids follow the silkscreen labels, except the 3V3 pad, which has the id VCC.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-lsm6dso-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-lsm6dso-qwiic/model.glb"
+ }
+}

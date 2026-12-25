@@ -1,0 +1,135 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tmp117",
+  "name": "TMP117 high-accuracy temperature sensor (Adafruit, STEMMA QT)",
+  "category": "sensor",
+  "summary": "A TMP117 I2C temperature sensor, accurate to 0.1 C in its best range, on a STEMMA QT breakout.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Sensor",
+    "TMP117 (not N or M variant), 16-bit resolution (product page)"
+   ],
+   [
+    "Accuracy",
+    "+-0.1 C maximum from -20 to 50 C; +-0.3 C maximum from -55 to 150 C (product page)"
+   ],
+   [
+    "Default I2C address",
+    "0x48; 0x49 with the ADDR jumper bridged (guide)"
+   ],
+   [
+    "Supply",
+    "power from VIN, same voltage as the microcontroller logic (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in. The guide names this pad VCC; the board file labels it VIN. Use the same voltage as your microcontroller logic: 5 V for an Arduino (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock, level shifted, with a 10K pull-up (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, level shifted, with a 10K pull-up (guide).",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Primary interrupt output. It pulls low when new data is ready or a temperature alert trips (guide).",
+    "tags": []
+   },
+   {
+    "id": "ADDR",
+    "name": "ADDR",
+    "kind": "strap",
+    "text": "I2C address pin. Pulling it high, or bridging the solder jumper on the back, changes the address from 0x48 to 0x49 (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "TMP117 sensor (Eagle file X1)",
+    "text": "The TMP117 temperature sensor chip (Eagle file X1, WSON-6 package)."
+   }
+  ],
+  "gotchas": [
+   "The product page says this is the TMP117 variant without the N or M suffix. The accuracy figures are for that variant only.",
+   "The default I2C address is 0x48. Bridge the solder jumper on the back, or pull ADDR high, for 0x49 (guide).",
+   "The INT pin is the primary interrupt output: it goes low for new data or a temperature alert (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 4821: Adafruit TMP117 High Accuracy I2C Temperature Sensor [STEMMA QT / Qwiic]",
+    "url": "https://www.adafruit.com/product/4821",
+    "used_for": "product name, TMP117 variant, +-0.1 C accuracy figures, STEMMA QT form factor"
+   },
+   {
+    "label": "Adafruit TMP117 High Accuracy I2C Temperature Monitor learn guide, pinouts",
+    "url": "https://learn.adafruit.com/adafruit-tmp117-high-accuracy-i2c-temperature-monitor/pinouts",
+    "used_for": "VCC (named VCC in the guide; VIN on the board), GND, SCL and SDA with 10K pull-ups, INT, and the ADDR jumper (0x48 to 0x49)"
+   },
+   {
+    "label": "Adafruit TMP117 Eagle file (Adafruit-TMP117-PCB, Adafruit_TMP117.brd)",
+    "url": "https://github.com/adafruit/Adafruit-TMP117-PCB",
+    "used_for": "board outline, holes, 6-pin header and its labels (VIN, GND, SCL, SDA, INT, ADDR) and the sensor position"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads with silkscreen labels and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-TMP117-PCB (Adafruit_TMP117.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The product page shows the QT board. The Eagle file is the same board family (STEMMA QT connectors on the outline).",
+  "code": {
+   "title": "Find the TMP117 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_tmp117/find_tmp117.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tmp117/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tmp117/model.glb"
+ }
+}

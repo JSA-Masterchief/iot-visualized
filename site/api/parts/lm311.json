@@ -1,0 +1,161 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm311",
+  "name": "LM311 comparator",
+  "category": "ic",
+  "summary": "A fast comparator whose output transistor can switch loads up to 50 V and 50 mA, with both ends of it available.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Output",
+    "switches up to 50 V at 50 mA"
+   ],
+   [
+    "Supply",
+    "5 V to +-15 V"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "EMIT",
+    "name": "EMIT OUT",
+    "kind": "lead",
+    "text": "Emitter of the output transistor: usually to ground.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "INP",
+    "name": "IN+",
+    "kind": "lead",
+    "text": "Non-inverting input.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "INM",
+    "name": "IN-",
+    "kind": "lead",
+    "text": "Inverting input.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VCCM",
+    "name": "VCC-",
+    "kind": "gnd",
+    "text": "Negative supply (ground in single-supply use).",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "BAL",
+    "name": "BALANCE",
+    "kind": "lead",
+    "text": "Offset balance; usually unconnected.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "STRB",
+    "name": "BAL/STRB",
+    "kind": "lead",
+    "text": "Balance / strobe: pulling it low turns the output off.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "COL",
+    "name": "COL OUT",
+    "kind": "sig_out",
+    "text": "Output collector: needs a pull-up, which sets the output voltage.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "VCCP",
+    "name": "VCC+",
+    "kind": "power",
+    "text": "Positive supply (5 V up to +-15 V).",
+    "tags": [
+     "pin 8"
+    ],
+    "accepts": [
+     3.5,
+     36.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A comparator with an output transistor whose collector and emitter are both brought out."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Its pinout is unusual (not the LM393's). Check pin 1 is the emitter.",
+   "Add a little hysteresis or the output oscillates on slow inputs."
+  ],
+  "wiring": [
+   {
+    "pin": "COL",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "EMIT",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCCP",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VCCM",
+    "to": "arduino-uno-r3:GND_2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI LM311 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm311.pdf",
+    "used_for": "pinout, output rating, supply"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "package outline, pin spacing"
+   }
+  ],
+  "model_notes": "Package outline and pin spacing follow KiCad's DIP-8 footprint; pin names follow the datasheet. Marking text is illustrative.",
+  "code": {
+   "title": "Read the comparator",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/lm311_read/lm311_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm311/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm311/model.glb"
+ }
+}

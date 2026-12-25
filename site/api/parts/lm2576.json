@@ -1,0 +1,121 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm2576",
+  "name": "LM2576-5.0 step-down switcher",
+  "category": "power",
+  "summary": "A 3 A buck (step-down) switching regulator in a TO-220 package. Makes 5 V from up to 40 V with much less heat than a linear regulator.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "5 V fixed (LM2576-5.0)"
+   ],
+   [
+    "Output current",
+    "3 A"
+   ],
+   [
+    "Input",
+    "6 V to 40 V (test range)"
+   ],
+   [
+    "Package",
+    "TO-220-5"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input supply. The datasheet's test range for the 5 V version is 6 V to 40 V.",
+    "tags": [
+     "pin 1",
+     "6-40 V"
+    ],
+    "accepts": [
+     6.0,
+     40.0
+    ]
+   },
+   {
+    "id": "OUTPUT",
+    "name": "OUTPUT",
+    "kind": "power",
+    "text": "Switch output, the regulated 5 V. It is a switching node: the inductor and catch diode connect here. Fixed 5.0 V version.",
+    "tags": [
+     "pin 2"
+    ],
+    "volts": 5.0
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The switching return current runs here: keep the input capacitor close to VIN and GND.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "FEEDBACK",
+    "name": "FEEDBACK",
+    "kind": "analog",
+    "text": "Feedback input. For the fixed 5.0 V version, connect it straight to the output (datasheet).",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "ON_OFF",
+    "name": "ON/OFF",
+    "kind": "ctl",
+    "text": "Enable, active low. Low turns the regulator on, high turns it off. Do not leave it floating.",
+    "tags": [
+     "pin 5",
+     "active low"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Metal tab",
+    "text": "Connected to GND (datasheet). Bolt it to a heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Regulator chip",
+    "text": "Switching regulator chip: a power switch, an error amplifier and a comparator. It switches the output on and off to hold the voltage."
+   }
+  ],
+  "gotchas": [
+   "The chip needs an inductor, a catch diode and capacitors around it, from the datasheet's table. Without them it does not regulate.",
+   "ON/OFF is active low. Leaving it floating can turn the output off unpredictably.",
+   "Keep the input capacitor close to VIN and GND, and the switching loop short. Long wires cause noise and ringing."
+  ],
+  "sources": [
+   {
+    "label": "TI LM2576 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm2576.pdf",
+    "used_for": "pinout (TO-220 5-lead table), 3 A output, 5.0 V fixed version, input test range, ON/OFF polarity, FEEDBACK wiring"
+   },
+   {
+    "label": "KiCad footprint TO-220-5_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-5_Vertical.kicad_mod",
+    "used_for": "5-lead spacing (1.7 mm pitch), body outline"
+   }
+  ],
+  "model_notes": "Lead spacing and body outline follow KiCad's TO-220-5 footprint; pin order follows the TI datasheet (front view, tab at the back). Tab height and the mounting hole are approximate. The five leads use the 1.7 mm pitch of KiCad's TO-220-5 footprint; the real part also staggers the leads, which is not modelled.",
+  "code": {
+   "title": "Check the 5 V rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/lm2576_rail/lm2576_rail.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm2576/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm2576/model.glb"
+ }
+}

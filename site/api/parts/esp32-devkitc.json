@@ -1,0 +1,723 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "esp32-devkitc",
+  "name": "ESP32-DevKitC V4",
+  "category": "board",
+  "summary": "Espressif's own ESP32 board: a dual-core 240 MHz chip with Wi-Fi and Bluetooth, 3.3 V logic, and a USB port for power and uploads.",
+  "interfaces": [
+   "Wi-Fi",
+   "Bluetooth",
+   "I2C",
+   "SPI",
+   "UART",
+   "ADC",
+   "DAC",
+   "PWM",
+   "Touch"
+  ],
+  "logic_v": 3.3,
+  "max_input_v": 3.6,
+  "specs": [
+   [
+    "Chip",
+    "ESP32-D0WD-V3 (in the WROOM-32 module)"
+   ],
+   [
+    "CPU",
+    "2 x Xtensa LX6, up to 240 MHz"
+   ],
+   [
+    "Flash",
+    "4 MB"
+   ],
+   [
+    "Logic level",
+    "3.3 V (not 5 V tolerant)"
+   ],
+   [
+    "Power in",
+    "5 V over micro-USB or the 5V pin"
+   ],
+   [
+    "Board size",
+    "27.94 x 48.26 mm"
+   ],
+   [
+    "Header pitch",
+    "2.54 mm, rows 25.40 mm apart"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "J2_1",
+    "name": "3V3",
+    "kind": "power",
+    "volts": 3.3,
+    "text": "3.3 V out from the onboard AMS1117 regulator. Power sensors from here, not 5 V, unless they are 5 V parts with level shifting.",
+    "tags": [
+     "regulated 3.3 V"
+    ]
+   },
+   {
+    "id": "J2_2",
+    "name": "EN",
+    "kind": "ctl",
+    "text": "Chip enable. Pulling it low resets the ESP32; the EN button does exactly that.",
+    "tags": [
+     "reset"
+    ]
+   },
+   {
+    "id": "J2_3",
+    "name": "VP",
+    "kind": "input",
+    "gpio": 36,
+    "text": "GPIO36 can only read. No output, and no internal pull-up or pull-down, so add your own resistor for buttons.",
+    "tags": [
+     "ADC1_CH0"
+    ],
+    "caps": [
+     "adc1",
+     "rtc",
+     "input_only"
+    ],
+    "capnote": "Input only: no output driver and no internal pull-up or pull-down, so add your own resistor for buttons."
+   },
+   {
+    "id": "J2_4",
+    "name": "VN",
+    "kind": "input",
+    "gpio": 39,
+    "text": "GPIO39 can only read. No output, and no internal pull-up or pull-down, so add your own resistor for buttons.",
+    "tags": [
+     "ADC1_CH3"
+    ],
+    "caps": [
+     "adc1",
+     "rtc",
+     "input_only"
+    ],
+    "capnote": "Input only: no output driver and no internal pull-up or pull-down, so add your own resistor for buttons."
+   },
+   {
+    "id": "J2_5",
+    "name": "IO34",
+    "kind": "input",
+    "gpio": 34,
+    "text": "GPIO34 can only read. No output, and no internal pull-up or pull-down, so add your own resistor for buttons.",
+    "tags": [
+     "ADC1_CH6"
+    ],
+    "caps": [
+     "adc1",
+     "rtc",
+     "input_only"
+    ],
+    "capnote": "Input only: no output driver and no internal pull-up or pull-down, so add your own resistor for buttons."
+   },
+   {
+    "id": "J2_6",
+    "name": "IO35",
+    "kind": "input",
+    "gpio": 35,
+    "text": "GPIO35 can only read. No output, and no internal pull-up or pull-down, so add your own resistor for buttons.",
+    "tags": [
+     "ADC1_CH7"
+    ],
+    "caps": [
+     "adc1",
+     "rtc",
+     "input_only"
+    ],
+    "capnote": "Input only: no output driver and no internal pull-up or pull-down, so add your own resistor for buttons."
+   },
+   {
+    "id": "J2_7",
+    "name": "IO32",
+    "kind": "gpio",
+    "gpio": 32,
+    "text": "GPIO32: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "ADC1_CH4",
+     "touch T9"
+    ],
+    "caps": [
+     "adc1",
+     "touch",
+     "rtc",
+     "pwm"
+    ]
+   },
+   {
+    "id": "J2_8",
+    "name": "IO33",
+    "kind": "gpio",
+    "gpio": 33,
+    "text": "GPIO33: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "ADC1_CH5",
+     "touch T8"
+    ],
+    "caps": [
+     "adc1",
+     "touch",
+     "rtc",
+     "pwm"
+    ]
+   },
+   {
+    "id": "J2_9",
+    "name": "IO25",
+    "kind": "gpio",
+    "gpio": 25,
+    "text": "GPIO25: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "ADC2_CH8: unusable while Wi-Fi is on",
+     "DAC1"
+    ],
+    "caps": [
+     "adc2",
+     "dac",
+     "rtc",
+     "pwm"
+    ],
+    "capnote": "ADC2 channel. ADC2 is shared with Wi-Fi, so prefer ADC1 pins when Wi-Fi is on."
+   },
+   {
+    "id": "J2_10",
+    "name": "IO26",
+    "kind": "gpio",
+    "gpio": 26,
+    "text": "GPIO26: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "ADC2_CH9: unusable while Wi-Fi is on",
+     "DAC2"
+    ],
+    "caps": [
+     "adc2",
+     "dac",
+     "rtc",
+     "pwm"
+    ],
+    "capnote": "ADC2 channel. ADC2 is shared with Wi-Fi, so prefer ADC1 pins when Wi-Fi is on."
+   },
+   {
+    "id": "J2_11",
+    "name": "IO27",
+    "kind": "gpio",
+    "gpio": 27,
+    "text": "GPIO27: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "ADC2_CH7: unusable while Wi-Fi is on",
+     "touch T7"
+    ],
+    "caps": [
+     "adc2",
+     "touch",
+     "rtc",
+     "pwm"
+    ],
+    "capnote": "ADC2 channel. ADC2 is shared with Wi-Fi, so prefer ADC1 pins when Wi-Fi is on."
+   },
+   {
+    "id": "J2_12",
+    "name": "IO14",
+    "kind": "gpio",
+    "gpio": 14,
+    "text": "GPIO14: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "ADC2_CH6: unusable while Wi-Fi is on",
+     "touch T6"
+    ],
+    "caps": [
+     "adc2",
+     "touch",
+     "rtc",
+     "jtag",
+     "pwm"
+    ],
+    "capnote": "ADC2 channel. ADC2 is shared with Wi-Fi, so prefer ADC1 pins when Wi-Fi is on."
+   },
+   {
+    "id": "J2_13",
+    "name": "IO12",
+    "kind": "strap",
+    "gpio": 12,
+    "warn": true,
+    "text": "Sets the flash voltage at boot. If something pulls it high at reset, the WROOM-32 picks 1.8 V and will not boot. The classic \"it worked until I wired the sensor\" bug.",
+    "tags": [
+     "ADC2_CH5: unusable while Wi-Fi is on",
+     "touch T5"
+    ],
+    "caps": [
+     "adc2",
+     "touch",
+     "rtc",
+     "strap",
+     "jtag",
+     "pwm"
+    ],
+    "capnote": "ADC2 channel. ADC2 is shared with Wi-Fi, so prefer ADC1 pins when Wi-Fi is on. Strapping pin: high at reset selects 1.8 V flash, which many modules cannot boot with."
+   },
+   {
+    "id": "J2_14",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. Every part in your circuit must share it.",
+    "tags": []
+   },
+   {
+    "id": "J2_15",
+    "name": "IO13",
+    "kind": "gpio",
+    "gpio": 13,
+    "text": "GPIO13: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "ADC2_CH4: unusable while Wi-Fi is on",
+     "touch T4"
+    ],
+    "caps": [
+     "adc2",
+     "touch",
+     "rtc",
+     "jtag",
+     "pwm"
+    ],
+    "capnote": "ADC2 channel. ADC2 is shared with Wi-Fi, so prefer ADC1 pins when Wi-Fi is on."
+   },
+   {
+    "id": "J2_16",
+    "name": "SD2",
+    "kind": "flash",
+    "text": "Wired to the module's internal SPI flash (GPIO6 to 11). Touching these crashes the board.",
+    "tags": [
+     "GPIO6-11"
+    ],
+    "caps": [
+     "flash"
+    ],
+    "capnote": "GPIO6 to 11 carry the chip's SPI flash bus, and most modules use them internally. Using them can crash the board."
+   },
+   {
+    "id": "J2_17",
+    "name": "SD3",
+    "kind": "flash",
+    "text": "Wired to the module's internal SPI flash (GPIO6 to 11). Touching these crashes the board.",
+    "tags": [
+     "GPIO6-11"
+    ],
+    "caps": [
+     "flash"
+    ],
+    "capnote": "GPIO6 to 11 carry the chip's SPI flash bus, and most modules use them internally. Using them can crash the board."
+   },
+   {
+    "id": "J2_18",
+    "name": "CMD",
+    "kind": "flash",
+    "text": "Wired to the module's internal SPI flash (GPIO6 to 11). Touching these crashes the board.",
+    "tags": [
+     "GPIO6-11"
+    ],
+    "caps": [
+     "flash"
+    ],
+    "capnote": "GPIO6 to 11 carry the chip's SPI flash bus, and most modules use them internally. Using them can crash the board."
+   },
+   {
+    "id": "J2_19",
+    "name": "5V",
+    "kind": "power",
+    "volts": 5.0,
+    "text": "Connected to USB 5 V (through a diode). You can also power the board from a 5 V supply here. Never put 5 V on a GPIO.",
+    "tags": [
+     "USB 5 V"
+    ]
+   },
+   {
+    "id": "J3_1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. Every part in your circuit must share it.",
+    "tags": []
+   },
+   {
+    "id": "J3_2",
+    "name": "IO23",
+    "kind": "gpio",
+    "gpio": 23,
+    "text": "GPIO23: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "VSPI MOSI"
+    ],
+    "caps": [
+     "pwm",
+     "spi_mosi"
+    ],
+    "capnote": "Arduino's default MOSI (SPI data out) on this board."
+   },
+   {
+    "id": "J3_3",
+    "name": "IO22",
+    "kind": "gpio",
+    "gpio": 22,
+    "text": "GPIO22: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "I2C SCL (Arduino default)"
+    ],
+    "caps": [
+     "pwm",
+     "i2c_scl"
+    ],
+    "capnote": "Arduino's default SCL on this board."
+   },
+   {
+    "id": "J3_4",
+    "name": "TX",
+    "kind": "uart",
+    "gpio": 1,
+    "text": "UART0 TX (GPIO1), wired to the USB chip. It carries uploads and Serial.print, so using it for anything else breaks both.",
+    "tags": [
+     "UART0"
+    ],
+    "caps": [
+     "pwm",
+     "uart_tx"
+    ],
+    "capnote": "Arduino's default TX (serial transmit) on this board."
+   },
+   {
+    "id": "J3_5",
+    "name": "RX",
+    "kind": "uart",
+    "gpio": 3,
+    "text": "UART0 RX (GPIO3), wired to the USB chip. It carries uploads and Serial.print, so using it for anything else breaks both.",
+    "tags": [
+     "UART0"
+    ],
+    "caps": [
+     "pwm",
+     "uart_rx"
+    ],
+    "capnote": "Arduino's default RX (serial receive) on this board."
+   },
+   {
+    "id": "J3_6",
+    "name": "IO21",
+    "kind": "gpio",
+    "gpio": 21,
+    "text": "GPIO21: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "I2C SDA (Arduino default)"
+    ],
+    "caps": [
+     "pwm",
+     "i2c_sda"
+    ],
+    "capnote": "Arduino's default SDA on this board."
+   },
+   {
+    "id": "J3_7",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. Every part in your circuit must share it.",
+    "tags": []
+   },
+   {
+    "id": "J3_8",
+    "name": "IO19",
+    "kind": "gpio",
+    "gpio": 19,
+    "text": "GPIO19: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "VSPI MISO"
+    ],
+    "caps": [
+     "pwm",
+     "spi_miso"
+    ],
+    "capnote": "Arduino's default MISO (SPI data in) on this board."
+   },
+   {
+    "id": "J3_9",
+    "name": "IO18",
+    "kind": "gpio",
+    "gpio": 18,
+    "text": "GPIO18: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "VSPI SCK"
+    ],
+    "caps": [
+     "pwm",
+     "spi_sck"
+    ],
+    "capnote": "Arduino's default SCK (SPI clock) on this board."
+   },
+   {
+    "id": "J3_10",
+    "name": "IO5",
+    "kind": "strap",
+    "gpio": 5,
+    "warn": true,
+    "text": "Sets SDIO timing at boot. Keep it high at reset; fine to use afterwards.",
+    "tags": [
+     "VSPI SS"
+    ],
+    "caps": [
+     "strap",
+     "pwm",
+     "spi_cs"
+    ],
+    "capnote": "Strapping pin: sets SDIO timing at boot. Arduino's default SS (SPI chip select) on this board."
+   },
+   {
+    "id": "J3_11",
+    "name": "IO17",
+    "kind": "gpio",
+    "gpio": 17,
+    "text": "GPIO17: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "UART2 TX"
+    ],
+    "caps": [
+     "pwm"
+    ]
+   },
+   {
+    "id": "J3_12",
+    "name": "IO16",
+    "kind": "gpio",
+    "gpio": 16,
+    "text": "GPIO16: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "UART2 RX"
+    ],
+    "caps": [
+     "pwm"
+    ]
+   },
+   {
+    "id": "J3_13",
+    "name": "IO4",
+    "kind": "gpio",
+    "gpio": 4,
+    "text": "GPIO4: general-purpose input or output, 3.3 V logic. Keep each pin to about 20 mA and use a resistor with LEDs.",
+    "tags": [
+     "ADC2_CH0: unusable while Wi-Fi is on",
+     "touch T0"
+    ],
+    "caps": [
+     "adc2",
+     "touch",
+     "rtc",
+     "pwm"
+    ],
+    "capnote": "ADC2 channel. ADC2 is shared with Wi-Fi, so prefer ADC1 pins when Wi-Fi is on."
+   },
+   {
+    "id": "J3_14",
+    "name": "IO0",
+    "kind": "strap",
+    "gpio": 0,
+    "warn": true,
+    "text": "Low at reset = download (flashing) mode. That is what the Boot button does. Do not let a sensor pull it low at power-up or the board will not start your code.",
+    "tags": [
+     "ADC2_CH1: unusable while Wi-Fi is on",
+     "touch T1"
+    ],
+    "caps": [
+     "adc2",
+     "touch",
+     "rtc",
+     "strap",
+     "pwm",
+     "button"
+    ],
+    "capnote": "ADC2 channel. ADC2 is shared with Wi-Fi, so prefer ADC1 pins when Wi-Fi is on. Strapping pin: low at reset starts download (flashing) mode. The Boot button is on this GPIO."
+   },
+   {
+    "id": "J3_15",
+    "name": "IO2",
+    "kind": "strap",
+    "gpio": 2,
+    "warn": true,
+    "text": "Must be low or floating at reset to flash. Free to use afterwards.",
+    "tags": [
+     "ADC2_CH2: unusable while Wi-Fi is on",
+     "touch T2"
+    ],
+    "caps": [
+     "adc2",
+     "touch",
+     "rtc",
+     "strap",
+     "pwm"
+    ],
+    "capnote": "ADC2 channel. ADC2 is shared with Wi-Fi, so prefer ADC1 pins when Wi-Fi is on. Strapping pin: read at reset to pick the boot mode. Keep it low or floating at reset."
+   },
+   {
+    "id": "J3_16",
+    "name": "IO15",
+    "kind": "strap",
+    "gpio": 15,
+    "warn": true,
+    "text": "Low at reset silences the boot log. Otherwise free to use.",
+    "tags": [
+     "ADC2_CH3: unusable while Wi-Fi is on",
+     "touch T3"
+    ],
+    "caps": [
+     "adc2",
+     "touch",
+     "rtc",
+     "strap",
+     "jtag",
+     "pwm"
+    ],
+    "capnote": "ADC2 channel. ADC2 is shared with Wi-Fi, so prefer ADC1 pins when Wi-Fi is on. Strapping pin: low at reset silences the boot log."
+   },
+   {
+    "id": "J3_17",
+    "name": "SD1",
+    "kind": "flash",
+    "text": "Wired to the module's internal SPI flash (GPIO6 to 11). Touching these crashes the board.",
+    "tags": [
+     "GPIO6-11"
+    ],
+    "caps": [
+     "flash"
+    ],
+    "capnote": "GPIO6 to 11 carry the chip's SPI flash bus, and most modules use them internally. Using them can crash the board."
+   },
+   {
+    "id": "J3_18",
+    "name": "SD0",
+    "kind": "flash",
+    "text": "Wired to the module's internal SPI flash (GPIO6 to 11). Touching these crashes the board.",
+    "tags": [
+     "GPIO6-11"
+    ],
+    "caps": [
+     "flash"
+    ],
+    "capnote": "GPIO6 to 11 carry the chip's SPI flash bus, and most modules use them internally. Using them can crash the board."
+   },
+   {
+    "id": "J3_19",
+    "name": "CLK",
+    "kind": "flash",
+    "text": "Wired to the module's internal SPI flash (GPIO6 to 11). Touching these crashes the board.",
+    "tags": [
+     "GPIO6-11"
+    ],
+    "caps": [
+     "flash"
+    ],
+    "capnote": "GPIO6 to 11 carry the chip's SPI flash bus, and most modules use them internally. Using them can crash the board."
+   }
+  ],
+  "parts": [
+   {
+    "id": "module",
+    "name": "ESP32-WROOM-32",
+    "text": "The actual computer: a dual-core ESP32 with Wi-Fi, Bluetooth and 4 MB of flash under the metal shield."
+   },
+   {
+    "id": "antenna",
+    "name": "PCB antenna",
+    "text": "The zig-zag copper is the Wi-Fi antenna. Keep metal and ground planes away from it or the range drops."
+   },
+   {
+    "id": "regulator",
+    "name": "AMS1117-3.3 regulator",
+    "text": "Turns 5 V from USB into the 3.3 V the ESP32 runs on. Gets warm under Wi-Fi load; that is normal."
+   },
+   {
+    "id": "usbuart",
+    "name": "CP2102N USB-to-serial",
+    "text": "Your PC talks to the ESP32 through this chip, for uploading code and the Serial Monitor."
+   },
+   {
+    "id": "buttonEN",
+    "name": "EN button",
+    "text": "Resets the board."
+   },
+   {
+    "id": "buttonBoot",
+    "name": "Boot button",
+    "text": "Holds GPIO0 low. Hold it, tap EN, release: the board waits for new firmware."
+   },
+   {
+    "id": "usb",
+    "name": "Micro-USB",
+    "text": "Power and programming in one cable. A charge-only cable lights the LED but never shows a COM port."
+   },
+   {
+    "id": "led",
+    "name": "Power LED",
+    "text": "On whenever the 3.3 V rail is up."
+   }
+  ],
+  "gotchas": [
+   "GPIO12 pulled high at boot makes the module pick 1.8 V flash and it will not start. Check what your sensor does to GPIO12 at power-up.",
+   "ADC2 pins stop working as analog inputs the moment Wi-Fi starts. Use ADC1 (GPIO32 to 39) for analog sensors in Wi-Fi projects.",
+   "GPIO34 to 39 are input only and have no internal pull-ups.",
+   "SD0 to SD3, CMD and CLK are the flash chip. Leave them alone.",
+   "It is a 3.3 V part. A 5 V signal into a GPIO, like an HC-SR04 echo, needs a voltage divider or level shifter.",
+   "No COM port? Try another cable (many are charge-only), then install the CP210x driver."
+  ],
+  "sources": [
+   {
+    "label": "Espressif ESP32-DevKitC V4 dimensions (PDF)",
+    "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf",
+    "used_for": "board outline, header rows, module overhang"
+   },
+   {
+    "label": "ESP32-DevKitC V4 user guide",
+    "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+    "used_for": "pin layout, parts, power"
+   },
+   {
+    "label": "ESP32 datasheet",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "used_for": "strapping pins, ADC1/ADC2, touch, DAC, input-only pins"
+   },
+   {
+    "label": "ESP32-WROOM-32 datasheet",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf",
+    "used_for": "module size, flash pins"
+   },
+   {
+    "label": "ESP32 Series Datasheet v5.3: Table 2-1 Pin Overview, Table 2-5 flash/PSRAM pins, Table 3-1 strapping pins, Table 4-5 capacitive-sensing GPIOs, Table 6-1 input-only note, LED PWM section (any GPIO via GPIO Matrix)",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "used_for": "pin capabilities: per-GPIO ADC1/ADC2 channel, touch, DAC, RTC, strapping, flash-bus, input-only, JTAG and LED PWM capabilities"
+   },
+   {
+    "label": "arduino-esp32 3.2.0 variants/esp32/pins_arduino.h (Arduino default SDA, SCL, SPI, UART and LED pins)",
+    "url": "https://github.com/espressif/arduino-esp32/blob/3.2.0/variants/esp32/pins_arduino.h",
+    "used_for": "pin capabilities: Arduino default SDA, SCL, SS/SPI, TX/RX, LED and RGB pins (GPIO numbers)"
+   },
+   {
+    "label": "ESP32-DevKitC V4 user guide",
+    "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+    "used_for": "pin capabilities: board-specific LED, RGB, BOOT button or TFT pin role"
+   },
+   {
+    "label": "ESP-IDF v5.4 ADC oneshot driver docs: 'ADC2 is also used by Wi-Fi'",
+    "url": "https://docs.espressif.com/projects/esp-idf/en/v5.4/esp32/api-reference/peripherals/adc_oneshot.html",
+    "used_for": "pin capabilities: ADC2 channel caution when Wi-Fi is on"
+   }
+  ],
+  "model_notes": "Board outline, header positions and the module position follow the Espressif drawing. Small parts on the lower half (regulator, USB chip, buttons, passives) are placed from photos and are approximate.",
+  "code": {
+   "title": "Read a pot on an ADC1 pin",
+   "file": "code/adc_read/adc_read.ino",
+   "fqbn": "esp32:esp32:esp32",
+   "libraries": []
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/esp32-devkitc/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/esp32-devkitc/model.glb"
+ }
+}

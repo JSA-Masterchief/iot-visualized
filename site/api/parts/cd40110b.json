@@ -1,0 +1,276 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd40110b",
+  "name": "CD40110B decade up-down counter with 7-segment driver",
+  "category": "ic",
+  "summary": "Decade (0 to 9) up/down counter with a latch and a built-in 7-segment decoder and driver. Separate clock-up and clock-down inputs, with BORROW and CARRY outputs for cascading.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply (VDD)",
+    "3 to 18 V (recommended range)"
+   ],
+   [
+    "Outputs",
+    "7 segment drives (a to g), CARRY and BORROW (active LOW)"
+   ],
+   [
+    "Clock inputs",
+    "CLOCK UP (pin 9), CLOCK DOWN (pin 7), positive-going"
+   ],
+   [
+    "Clock rate",
+    "Up to 3 MHz at VDD = 10 V (datasheet recommended conditions)"
+   ],
+   [
+    "Segment drive",
+    "7-segment outputs sink at least 1 mA at VDD = 5 V with VOL = 0.4 V (datasheet minimum, 25 C)"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SEG_A",
+    "name": "a",
+    "kind": "sig_out",
+    "text": "7-segment output a. Drives a common-cathode LED segment through a series resistor.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SEG_G",
+    "name": "g",
+    "kind": "sig_out",
+    "text": "7-segment output g.",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SEG_F",
+    "name": "f",
+    "kind": "sig_out",
+    "text": "7-segment output f.",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "TOGGLE_EN",
+    "name": "TOGGLE ENABLE (active LOW)",
+    "kind": "sig_in",
+    "text": "Toggle enable, active LOW (overbar in the datasheet drawing). The scan has no text that explains its action, so keep it at its active LOW level only when the sketch says so.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "RESET",
+    "name": "RESET",
+    "kind": "sig_in",
+    "text": "Reset, active HIGH. A HIGH clears the counter to 0.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "LATCH_EN",
+    "name": "LATCH ENABLE",
+    "kind": "sig_in",
+    "text": "Latch enable. Per the datasheet text, the decoder can be fed directly or strobed to hold a count while the counter keeps clocking. Tie LOW to show the live count.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "CLK_DN",
+    "name": "CLOCK DOWN",
+    "kind": "sig_in",
+    "text": "Clock input for counting down. Counts on a positive-going edge. The datasheet says it works regardless of the state of the other clock line.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground (0 V).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "CLK_UP",
+    "name": "CLOCK UP",
+    "kind": "sig_in",
+    "text": "Clock input for counting up. Counts on a positive-going edge. The datasheet says it works regardless of the state of the other clock line.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "CARRY",
+    "name": "CARRY (active LOW)",
+    "kind": "sig_out",
+    "text": "Active LOW. Pulses LOW for a short time when the count goes from 9 to 0 while counting up. Otherwise HIGH.",
+    "tags": [
+     "pin 10"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "BORROW",
+    "name": "BORROW (active LOW)",
+    "kind": "sig_out",
+    "text": "Active LOW. Pulses LOW for a short time when the count goes from 0 to 9 while counting down. Otherwise HIGH.",
+    "tags": [
+     "pin 11"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SEG_E",
+    "name": "e",
+    "kind": "sig_out",
+    "text": "7-segment output e.",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SEG_D",
+    "name": "d",
+    "kind": "sig_out",
+    "text": "7-segment output d.",
+    "tags": [
+     "pin 13"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SEG_C",
+    "name": "c",
+    "kind": "sig_out",
+    "text": "7-segment output c.",
+    "tags": [
+     "pin 14"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SEG_B",
+    "name": "b",
+    "kind": "sig_out",
+    "text": "7-segment output b.",
+    "tags": [
+     "pin 15"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Positive supply, 3 V to 18 V (datasheet recommended range). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     3.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Johnson counter with a clock preconditioner, a latch, a 7-segment decoder and bipolar segment drivers."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "RESET (pin 5) is active HIGH. Tie it LOW for normal counting. A HIGH clears the count to 0 at once.",
+   "CARRY and BORROW (pins 10 and 11) are active LOW. They are normally HIGH and pulse LOW for a short time. Use a falling-edge interrupt to catch them, not a level read.",
+   "The segment outputs drive common-cathode LEDs and need a series resistor per segment. Do not put a LED straight across them without one.",
+   "TOGGLE ENABLE is drawn active LOW, but this scan has no written explanation of its action. The sketch holds it LOW and does not rely on any other behaviour of it."
+  ],
+  "wiring": [
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "CLK_UP",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "CARRY",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "TOGGLE_EN",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "RESET",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "LATCH_EN",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "CLK_DN",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD40110B datasheet (PDF, Harris scan SCHS100)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd40110b.pdf",
+    "used_for": "terminal assignment (page 5), functional diagram and logic diagram (pages 1 and 4), recommended supply and clock limits (page 2)"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD40110B datasheet (terminal drawing).",
+  "code": {
+   "title": "Count pulses with the carry",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/count_cd40110b/count_cd40110b.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd40110b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd40110b/model.glb"
+ }
+}

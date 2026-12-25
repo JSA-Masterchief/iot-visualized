@@ -1,0 +1,175 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-pico-lcd-1-14",
+  "name": "Waveshare Pico-LCD-1.14 (V1, no joystick)",
+  "category": "display",
+  "summary": "A 1.14 inch 135 x 240 colour IPS LCD that plugs onto a Raspberry Pi Pico and talks SPI on GP8 to GP13.",
+  "interfaces": [
+   "SPI",
+   "GPIO"
+  ],
+  "specs": [
+   [
+    "Display",
+    "1.14 inch colour IPS, 135 x 240 pixels (wiki)"
+   ],
+   [
+    "Controller",
+    "ST7789V (wiki specification table)"
+   ],
+   [
+    "Interface",
+    "4-wire SPI (wiki)"
+   ],
+   [
+    "Supply voltage",
+    "2.6 V to 5.5 V (wiki specification table)"
+   ],
+   [
+    "Operating current",
+    "40 mA (wiki specification table)"
+   ],
+   [
+    "Outline",
+    "25.00 x 52.00 mm (wiki specification table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND_38",
+    "name": "GND_38",
+    "kind": "gnd",
+    "text": "Ground. The wiki table connects the module's GND to the Pico's GND.",
+    "tags": []
+   },
+   {
+    "id": "VSYS",
+    "name": "VSYS",
+    "kind": "power",
+    "text": "VCC on the module, fed from VSYS (wiki table). The wiki's specification gives 2.6 V to 5.5 V, so VSYS is in range.",
+    "tags": [],
+    "accepts": [
+     2.6,
+     5.5
+    ]
+   },
+   {
+    "id": "GP8",
+    "name": "GP8",
+    "kind": "sig_in",
+    "text": "DC: data or command select, high for data, low for command (wiki table: GP8).",
+    "tags": []
+   },
+   {
+    "id": "GP9",
+    "name": "GP9",
+    "kind": "sig_in",
+    "text": "CS: chip select, active low (wiki table: GP9).",
+    "tags": []
+   },
+   {
+    "id": "GP10",
+    "name": "GP10",
+    "kind": "sig_in",
+    "text": "CLK: SPI clock (wiki table: GP10).",
+    "tags": []
+   },
+   {
+    "id": "GP11",
+    "name": "GP11",
+    "kind": "sig_in",
+    "text": "DIN: SPI data from the Pico to the LCD (wiki table: GP11, MOSI).",
+    "tags": []
+   },
+   {
+    "id": "GP12",
+    "name": "GP12",
+    "kind": "sig_in",
+    "text": "RST: LCD reset, active low (wiki table: GP12).",
+    "tags": []
+   },
+   {
+    "id": "GP13",
+    "name": "GP13",
+    "kind": "sig_in",
+    "text": "BL: backlight control (wiki table: GP13). The wiki does not say whether it takes PWM.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "lcd",
+    "name": "1.14 inch LCD",
+    "text": "The 135 x 240 colour display on the front, driven over SPI from GP8 to GP12 and dimmed on GP13."
+   },
+   {
+    "id": "socket",
+    "name": "2x20 socket",
+    "text": "A row of female sockets that the board plugs onto. Each pin sits on the Pico pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "The wiki's pin table is for the V1 board, which has no joystick. The V2 joystick version has more pins that this model does not show.",
+   "Plug it in with the USB marking on the module matching the Pico's USB port. The wiki warns about the direction.",
+   "GP8 to GP13 are used by the LCD. A module on the same pins will fight the screen.",
+   "The wiki does not say the backlight takes PWM. Test the fade on a single pin before relying on it for brightness."
+  ],
+  "wiring": [
+   {
+    "pin": "GND_38",
+    "to": "raspberry-pi-pico:GND_38"
+   },
+   {
+    "pin": "VSYS",
+    "to": "raspberry-pi-pico:VSYS"
+   },
+   {
+    "pin": "GP8",
+    "to": "raspberry-pi-pico:GP8"
+   },
+   {
+    "pin": "GP9",
+    "to": "raspberry-pi-pico:GP9"
+   },
+   {
+    "pin": "GP10",
+    "to": "raspberry-pi-pico:GP10"
+   },
+   {
+    "pin": "GP11",
+    "to": "raspberry-pi-pico:GP11"
+   },
+   {
+    "pin": "GP12",
+    "to": "raspberry-pi-pico:GP12"
+   },
+   {
+    "pin": "GP13",
+    "to": "raspberry-pi-pico:GP13"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: Pico-LCD-1.14",
+    "url": "https://www.waveshare.com/wiki/Pico-LCD-1.14",
+    "used_for": "specification table (2.6 V to 5.5 V, 40 mA, ST7789V, 135 x 240 IPS, 25 x 52 mm), connection table (VSYS, GND, GP8 DC, GP9 CS, GP10 CLK, GP11 DIN, GP12 RST, GP13 BL), V1 and V2 note"
+   },
+   {
+    "label": "Raspberry Pi Pico datasheet (PDF)",
+    "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+    "used_for": "40-pin numbering: which Pico pin is GP8, GP20, VSYS, 3V3 and the GND pins (socket layout)"
+   }
+  ],
+  "model_notes": "Outline (25 x 52 mm), supply voltage, controller and pixel size come from the wiki specification table. Pin names and their Pico pins come from the wiki's connection table. The LCD glass (14.86 x 24.91 mm active size from the wiki) is placed by eye. The board thickness and socket height are standard values.",
+  "code": {
+   "title": "Fade the backlight on GP13",
+   "fqbn": "rp2040:rp2040:rpipico",
+   "libraries": [],
+   "file": "code/backlight_fade/backlight_fade.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-pico-lcd-1-14/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-pico-lcd-1-14/model.glb"
+ }
+}

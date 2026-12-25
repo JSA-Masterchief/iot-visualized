@@ -1,0 +1,164 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm358",
+  "name": "LM358 dual op-amp",
+  "category": "ic",
+  "summary": "Two general-purpose amplifiers in one chip that run from a single supply. Used to boost tiny sensor signals or to build comparators.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "3 to 32 V single (36 V for newer B grades)"
+   ],
+   [
+    "Amplifiers",
+    "2"
+   ],
+   [
+    "Inputs",
+    "include ground"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUT1",
+    "name": "OUT1",
+    "kind": "sig_out",
+    "text": "Output of amplifier 1. It swings from about 0 V to about 1.5 V below the supply.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "IN1M",
+    "name": "IN1-",
+    "kind": "lead",
+    "text": "Inverting input of amplifier 1.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "IN1P",
+    "name": "IN1+",
+    "kind": "lead",
+    "text": "Non-inverting input of amplifier 1.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (or the negative supply).",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "IN2P",
+    "name": "IN2+",
+    "kind": "lead",
+    "text": "Non-inverting input of amplifier 2.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "IN2M",
+    "name": "IN2-",
+    "kind": "lead",
+    "text": "Inverting input of amplifier 2.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "OUT2",
+    "name": "OUT2",
+    "kind": "sig_out",
+    "text": "Output of amplifier 2.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VCC",
+    "name": "V+",
+    "kind": "power",
+    "text": "Supply, 3 to 32 V (single supply).",
+    "tags": [
+     "pin 8",
+     "3-32 V"
+    ],
+    "accepts": [
+     3.0,
+     32.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two op-amps sharing one supply. Their inputs work all the way down to ground, which is what makes single-supply use easy."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The output cannot reach the supply rail: on 5 V it tops out around 3.5 V.",
+   "Unused amplifiers should be tied off (follower with input to ground), not left floating.",
+   "It is slow (about 1 MHz). Fine for sensors, not for audio-quality or fast signals."
+  ],
+  "wiring": [
+   {
+    "pin": "OUT1",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI LM358 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm358.pdf",
+    "used_for": "pinout, supply range, input range"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "package outline, pin spacing"
+   }
+  ],
+  "model_notes": "Package outline and pin spacing follow KiCad's DIP-8 footprint; pin names follow the datasheet. Marking text is illustrative.",
+  "code": {
+   "title": "Read an amplified sensor",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/amp/amp.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm358/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm358/model.glb"
+ }
+}

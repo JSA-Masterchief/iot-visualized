@@ -1,0 +1,82 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "solenoid-12v",
+  "name": "Push-pull solenoid (12 V)",
+  "category": "output",
+  "summary": "A coil that yanks a steel plunger in when powered: for door latches, kickers and mechanical buttons-pressers.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Voltage",
+    "12 V DC (weaker and slower at lower voltage)"
+   ],
+   [
+    "Current",
+    "about 300 mA"
+   ],
+   [
+    "Coil resistance",
+    "40 Ohm"
+   ],
+   [
+    "Throw",
+    "5.5 mm"
+   ],
+   [
+    "Weight",
+    "39 g"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "L1",
+    "name": "Coil lead",
+    "kind": "lead",
+    "text": "One coil wire (no polarity). To +12 V.",
+    "tags": []
+   },
+   {
+    "id": "L2",
+    "name": "Coil lead",
+    "kind": "lead",
+    "text": "Other coil wire, to the MOSFET's drain (low-side switch).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "plunger",
+    "name": "Plunger",
+    "text": "Pulled in when the coil is on; a spring pushes it back out when off. Push or pull, depending on which end you use."
+   },
+   {
+    "id": "coil",
+    "name": "Coil",
+    "text": "About 40 Ohm: 12 V / 40 Ohm = 300 mA."
+   }
+  ],
+  "gotchas": [
+   "300 mA at 12 V needs a transistor or MOSFET; an Arduino pin cannot drive it.",
+   "A flyback diode across the coil is mandatory: switching it off throws a big voltage spike.",
+   "Left on for a long time it gets hot. Pulse it, or drop the voltage once it has pulled in."
+  ],
+  "sources": [
+   {
+    "label": "Adafruit 412: lock-style solenoid product page",
+    "url": "https://www.adafruit.com/product/412",
+    "used_for": "voltage, current, coil resistance, throw, force, weight"
+   }
+  ],
+  "model_notes": "Frame, coil and plunger dimensions are approximate; electrical values follow Adafruit's product page.",
+  "code": {
+   "title": "Pulse the solenoid",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/solenoid/solenoid.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/solenoid-12v/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/solenoid-12v/model.glb"
+ }
+}

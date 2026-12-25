@@ -1,0 +1,276 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74ls125a",
+  "name": "74LS125A quad tri-state buffer",
+  "category": "ic",
+  "summary": "Four buffers, each with an enable that can disconnect its output. Lets several chips share one wire. Enables are active low.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "4.75 to 5.25 V (SN74LS)"
+   ],
+   [
+    "Buffers",
+    "4, separate enables"
+   ],
+   [
+    "Enable",
+    "active low (G low = on)"
+   ],
+   [
+    "Input high (VIH min)",
+    "2 V"
+   ],
+   [
+    "Input low (VIL max)",
+    "0.8 V"
+   ],
+   [
+    "Package",
+    "DIP-14"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "1G",
+    "name": "1G*",
+    "kind": "sig_in",
+    "text": "Enable of buffer 1, active low: low enables the output, high puts it in high impedance.",
+    "tags": [
+     "pin 1"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "1A",
+    "name": "1A",
+    "kind": "sig_in",
+    "text": "Data input of buffer 1.",
+    "tags": [
+     "pin 2"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "1Y",
+    "name": "1Y",
+    "kind": "sig_out",
+    "text": "Output of buffer 1. Floats (high impedance) when its enable is off.",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "2G",
+    "name": "2G*",
+    "kind": "sig_in",
+    "text": "Enable of buffer 2, active low: low enables the output, high puts it in high impedance.",
+    "tags": [
+     "pin 4"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "2A",
+    "name": "2A",
+    "kind": "sig_in",
+    "text": "Data input of buffer 2.",
+    "tags": [
+     "pin 5"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "2Y",
+    "name": "2Y",
+    "kind": "sig_out",
+    "text": "Output of buffer 2. Floats (high impedance) when its enable is off.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "3Y",
+    "name": "3Y",
+    "kind": "sig_out",
+    "text": "Output of buffer 3. Floats (high impedance) when its enable is off.",
+    "tags": [
+     "pin 8"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "3A",
+    "name": "3A",
+    "kind": "sig_in",
+    "text": "Data input of buffer 3.",
+    "tags": [
+     "pin 9"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "3G",
+    "name": "3G*",
+    "kind": "sig_in",
+    "text": "Enable of buffer 3, active low: low enables the output, high puts it in high impedance.",
+    "tags": [
+     "pin 10"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "4Y",
+    "name": "4Y",
+    "kind": "sig_out",
+    "text": "Output of buffer 4. Floats (high impedance) when its enable is off.",
+    "tags": [
+     "pin 11"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "4A",
+    "name": "4A",
+    "kind": "sig_in",
+    "text": "Data input of buffer 4.",
+    "tags": [
+     "pin 12"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "4G",
+    "name": "4G*",
+    "kind": "sig_in",
+    "text": "Enable of buffer 4, active low: low enables the output, high puts it in high impedance.",
+    "tags": [
+     "pin 13"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 4.75 to 5.25 V (5 V only: LS parts are not safe on 3.3 V). Put a 100 nF capacitor from here to GND, close to the chip.",
+    "tags": [
+     "pin 14",
+     "4.75-5.25 V"
+    ],
+    "accepts": [
+     4.75,
+     5.25
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Four bipolar TTL buffers with 3-state outputs and active-low enables."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The enables are active low: tie a G pin to GND to keep that buffer on, to 5V to switch it off.",
+   "A disabled output floats. Add a pull-up or pull-down if the line must have a known level when nothing drives it.",
+   "The 74LS126A has the same pinout but active-high enables. Check which part you have before wiring.",
+   "LS inputs float HIGH: an open input reads as 1. Tie unused inputs to GND or 5V on purpose."
+  ],
+  "wiring": [
+   {
+    "pin": "1A",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "1G",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "1Y",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "2G",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "3G",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "4G",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "2A",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "3A",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "4A",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI SN74LS125A datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ls125a.pdf",
+    "used_for": "pin numbers, recommended operating conditions, function"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet's pin drawing (top view, pin 1 at the notch).",
+  "code": {
+   "title": "Show the tri-state output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ls_tri125/ls_tri125.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74ls125a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74ls125a/model.glb"
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tl082",
+  "name": "TL082 dual JFET op-amp",
+  "category": "ic",
+  "summary": "Two JFET-input op amps in one 8-pin chip: a cheaper, dual sibling of the TL072 family.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "up to 36 V total (absolute maximum)"
+   ],
+   [
+    "Amplifiers",
+    "2"
+   ],
+   [
+    "Inputs",
+    "JFET"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUT1",
+    "name": "1OUT",
+    "kind": "sig_out",
+    "text": "Output of amplifier 1.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "IN1M",
+    "name": "1IN-",
+    "kind": "lead",
+    "text": "Inverting input of amplifier 1.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "IN1P",
+    "name": "1IN+",
+    "kind": "lead",
+    "text": "Non-inverting input of amplifier 1.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VCCM",
+    "name": "VCC-",
+    "kind": "gnd",
+    "text": "Negative supply. Ground it for a single-supply circuit.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "IN2P",
+    "name": "2IN+",
+    "kind": "lead",
+    "text": "Non-inverting input of amplifier 2.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "IN2M",
+    "name": "2IN-",
+    "kind": "lead",
+    "text": "Inverting input of amplifier 2.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "OUT2",
+    "name": "2OUT",
+    "kind": "sig_out",
+    "text": "Output of amplifier 2.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VCCP",
+    "name": "VCC+",
+    "kind": "power",
+    "text": "Positive supply. The datasheet's absolute maximum for the total supply is 36 V.",
+    "tags": [
+     "pin 8"
+    ],
+    "accepts": [
+     5.0,
+     36.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two JFET-input op amps in one DIP-8 package. Same pinout as the TL072."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Same 8-pin layout as the TL072, so a TL072 socket can take a TL082; the datasheet's specs for each part differ, so check them before swapping.",
+   "JFET inputs are not rail-to-rail: keep the input voltages a few volts away from the rails.",
+   "Check the minimum supply in the Recommended Operating Conditions before you run it from 5 V.",
+   "Its unused input must be tied to a defined voltage, not left floating."
+  ],
+  "wiring": [
+   {
+    "pin": "OUT1",
+    "to": "arduino-uno-r3:A0",
+    "via": "10 kOhm"
+   },
+   {
+    "pin": "VCCM",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI TL082 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/tl082.pdf",
+    "used_for": "pin table, absolute maximum supply"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-8_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet's Pin Functions table.",
+  "code": {
+   "title": "Read an amplifier output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/amp_tl082/amp_tl082.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tl082/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tl082/model.glb"
+ }
+}

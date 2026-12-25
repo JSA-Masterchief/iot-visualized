@@ -1,0 +1,117 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "led-bicolour-5mm",
+  "name": "Bi-colour LED (red + green, 5 mm)",
+  "category": "output",
+  "summary": "A 5 mm LED with a red and a green chip in one case and a shared cathode: three legs, two colours.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Red DC forward current",
+    "30 mA max"
+   ],
+   [
+    "Green DC forward current",
+    "25 mA max"
+   ],
+   [
+    "Peak forward current",
+    "160 mA red, 140 mA green (pulsed)"
+   ],
+   [
+    "Lens",
+    "T-1 3/4 (5 mm), water-clear"
+   ],
+   [
+    "Lead spacing",
+    "2.54 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "AR",
+    "name": "Anode (red)",
+    "kind": "anode",
+    "text": "Red chip anode. Pin 1 on the datasheet drawing.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "K",
+    "name": "Common cathode",
+    "kind": "cathode",
+    "text": "Shared cathode for both chips. Pin 2 on the datasheet drawing.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "AG",
+    "name": "Anode (green)",
+    "kind": "anode",
+    "text": "Green chip anode. Pin 3 on the datasheet drawing.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die_red",
+    "name": "Red chip",
+    "text": "The red chip sits on one side of the cup."
+   },
+   {
+    "id": "die_green",
+    "name": "Green chip",
+    "text": "The green chip sits beside it, in the same cup."
+   }
+  ],
+  "gotchas": [
+   "The middle lead is the common cathode and the outer two are the anodes. Do not assume a common anode.",
+   "Each colour needs its own series resistor: a shared one lets one colour rob the other.",
+   "The leads are the same length; bend them with the flat side in mind, and keep 3 mm clear of the lens.",
+   "Both chips on at once gives a mixed colour, which can look orange or yellow depending on the current."
+  ],
+  "wiring": [
+   {
+    "pin": "AR",
+    "to": "arduino-uno-r3:D9",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "AG",
+    "to": "arduino-uno-r3:D10",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "K",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Kingbright WP59EGW bi-colour LED datasheet (PDF)",
+    "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP59EGW.pdf",
+    "used_for": "pin assignment (1 anode red, 2 common cathode, 3 anode green), 2.54 mm spacing, 30/25 mA DC limits"
+   },
+   {
+    "label": "KiCad footprint LED_D5.0mm-3",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/LED_THT.pretty/LED_D5.0mm-3.kicad_mod",
+    "used_for": "lead spacing for a three-lead 5 mm LED"
+   }
+  ],
+  "model_notes": "Dome, flange and lead layout from the Kingbright package drawing. Chip positions are approximate; the lens height is from the drawing.",
+  "code": {
+   "title": "Red, then green, then both",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/bicolour_led/bicolour_led.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/led-bicolour-5mm/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/led-bicolour-5mm/model.glb"
+ }
+}

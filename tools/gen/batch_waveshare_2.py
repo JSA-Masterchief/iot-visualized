@@ -713,6 +713,16 @@ S3_ADC = {"GP10": "ADC1_CH9", "GP9": "ADC1_CH8", "GP8": "ADC1_CH7", "GP7": "ADC1
           "GP5": "ADC1_CH4", "GP4": "ADC1_CH3", "GP2": "ADC1_CH1", "GP1": "ADC1_CH0"}
 
 
+# The ESP32-S3-Pico shares the Pico header layout but not the RP2040: its power/control pins get their own text.
+S3_PIN_NOTES = {
+    "VBUS": ("power", dict(volts=5.0), "VBUS: the USB 5 V input (pinout drawing: power)."),
+    "VSYS": PICO_PIN_NOTES["VSYS"],
+    "3V3": PICO_PIN_NOTES["3V3"],
+    "3V3_EN": ("ctl", {}, "3V3_EN: the 3.3 V regulator enable (pinout drawing: system control). The wiki does not give its pull-up or level, so check the schematic before driving it."),
+    "RUN": ("ctl", {}, "RUN: labelled RUN on the pinout drawing, in the position the Pico uses for its reset pin. The wiki does not say which ESP32-S3 signal it connects to; check the schematic before using it."),
+}
+
+
 def s3_pins():
     pins = []
     seen = set()
@@ -722,6 +732,9 @@ def s3_pins():
         seen.add(pid)
         if pid.startswith("GND"):
             pins.append(pin(pid, "GND", "gnd", "Ground pin (pinout drawing). Several ground pins are on the board; any one will do."))
+        elif pid in S3_PIN_NOTES:
+            kind, kw, text = S3_PIN_NOTES[pid]
+            pins.append(pin(pid, pid, kind, text, **kw))
         elif pid in PICO_PIN_NOTES:
             kind, kw, text = PICO_PIN_NOTES[pid]
             pins.append(pin(pid, pid, kind, text, **kw))
@@ -774,7 +787,7 @@ S3_DATA = dict(
              "The board has 3.3 V logic. Do not feed 5 V into a GPIO.",
              "The test pads on the top edge (GND, D_N, D_P, GP3, GP21, GP0) are not modelled as header pins.",
              "The ADC channels are ADC1 only (pinout drawing); ADC2 is not labelled on this board."],
-    model_notes="Board outline (21.00 x 51.00 mm) and the 17.78 mm row spacing are from the wiki's dimension drawing. The 40 header pins are from the wiki's pinout drawing, which is the back view: they are mirrored here so pin 1 sits at the top left of the front view (the drawing's own size photo is the front view and agrees). ADC1 channel labels are from the drawing. The ESP32-S3 chip, USB-C shell and buttons are simplified boxes placed by eye. The board thickness (1.6 mm) is a standard PCB value. The 3.3 V logic and the 3.6 V power-pin limit are from the ESP32-S3 datasheet (table 5-1). The VSYS range is the Pico datasheet figure (1.8 V to 5.5 V), not one stated for this board: check its schematic before use.",
+    model_notes="Board outline (21.00 x 51.00 mm) and the 17.78 mm row spacing are from the wiki's dimension drawing. The 40 header pins are from the wiki's pinout drawing, which is the back view: they are mirrored here so pin 1 sits at the top left of the front view (the drawing's own size photo is the front view and agrees). ADC1 channel labels are from the drawing. The ESP32-S3 chip, USB-C shell and buttons are simplified boxes placed by eye. The board thickness (1.6 mm) is a standard PCB value. The 3.3 V logic and the 3.6 V power-pin limit are from the ESP32-S3 datasheet (table 5-1). Waveshare gives no VSYS input range for this board, so none is stated: check its schematic before powering it from VSYS.",
     sources=[S("Waveshare wiki: ESP32-S3-Pico", WS_S3PICO, "chip, memory (512 KB SRAM, 2 MB PSRAM, 16 MB flash), CH343 USB-UART, GPIO matrix note"),
              S("Waveshare pinout drawing (ESP32-S3-Pico, back view)", PIC_S3PICO, "pin names and order (mirrored to the front), ADC1 channel labels"),
              S("Waveshare dimension drawing (ESP32-S3-Pico, front view)", DIM_S3PICO, "21.00 x 51.00 mm board, 17.78 mm row spacing, 1.37 mm end offset, front pin order used to check the mirror")],

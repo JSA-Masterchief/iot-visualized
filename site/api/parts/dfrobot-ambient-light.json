@@ -1,0 +1,110 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-ambient-light",
+  "name": "DFRobot Gravity analog ambient light sensor (DFR0026)",
+  "category": "sensor",
+  "summary": "A small analog light sensor: the voltage on its S pin goes up and down with the light. It takes 3.3 V to 5 V.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply voltage",
+    "3.3 V to 5 V (wiki)"
+   ],
+   [
+    "Illumination range",
+    "1 lux to 6000 lux (wiki)"
+   ],
+   [
+    "Response time",
+    "15 us (wiki)"
+   ],
+   [
+    "Interface",
+    "Analog (wiki)"
+   ],
+   [
+    "Size",
+    "22 x 30 mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "S",
+    "name": "S",
+    "kind": "sig_out",
+    "text": "Analog signal output (wiki: green wire, 'S'). The output runs from 0 V to about 5 V over the light range (wiki FAQ). The wiki does not give a lux conversion, so the sketch prints volts only.",
+    "tags": [],
+    "drives_v": 5.0
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power input, 3.3 V to 5 V (wiki: red wire, 'VCC').",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (wiki: black wire, 'GND').",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "light_sensor",
+    "name": "Light sensor",
+    "text": "A light-dependent resistor (LDR). Its resistance falls as the light rises, and the module turns that into a voltage on S (wiki: a simple analog sensor)."
+   },
+   {
+    "id": "connector",
+    "name": "Three-pin connector",
+    "text": "The three pins (S, VCC, GND) in the order the wiki's colour table gives them: green S, red VCC, black GND."
+   }
+  ],
+  "gotchas": [
+   "The output is a voltage, not lux. The wiki says a lux figure needs a reference light meter to match the readings (wiki FAQ), so calibrate against one.",
+   "Pin colours from the wiki: green S, red VCC, black GND. Check them against the header before you power it.",
+   "The sensor reads over its range only. Outside 1 to 6000 lux (wiki) the reading stops changing."
+  ],
+  "wiring": [
+   {
+    "pin": "S",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR0026 ambient light sensor wiki",
+    "url": "https://wiki.dfrobot.com/dfr0026/",
+    "used_for": "specs (3.3 to 5 V, 1 to 6000 lux, 22 x 30 mm, analog), pinout colour table (green S, red VCC, black GND), FAQ (0 to 5 V output, no lux conversion)"
+   }
+  ],
+  "model_notes": "Board size (22 x 30 mm), supply range, illumination range and the pin names and colours are from the wiki. The light sensor is a simplified cylinder placed by eye; the wiki gives no size for it. The header position is placed by eye on the bottom edge.",
+  "code": {
+   "title": "Print the light voltage on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_volts/read_volts.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-ambient-light/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-ambient-light/model.glb"
+ }
+}

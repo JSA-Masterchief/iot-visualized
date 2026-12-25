@@ -1,0 +1,271 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74hc423",
+  "name": "74HC423 dual retriggerable monostable multivibrator with reset",
+  "category": "ic",
+  "summary": "Two one-shot timers with reset. Each output pulse width is set by an external resistor and capacitor, and a new trigger during the pulse extends it.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "2 V to 6 V (HC)"
+   ],
+   [
+    "Pulse width",
+    "tW = 0.45 x Rx x Cx (datasheet)"
+   ],
+   [
+    "Rx",
+    "Typically 5 kOhm minimum (datasheet)"
+   ],
+   [
+    "Retriggerable",
+    "Yes (the 423 has no reset-triggering, unlike the 123)"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A1N",
+    "name": "1A (active LOW, trailing edge)",
+    "kind": "sig_in",
+    "text": "Trigger input A for monostable 1, active LOW (overbar). A falling edge triggers while 1B is HIGH and reset is HIGH.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B1",
+    "name": "1B (leading edge)",
+    "kind": "sig_in",
+    "text": "Trigger input B for monostable 1. A rising edge triggers while 1A is LOW.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "R1N",
+    "name": "1R (active LOW reset)",
+    "kind": "sig_in",
+    "text": "Reset for monostable 1, active LOW. A LOW ends the output pulse.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "Q1N",
+    "name": "1Q-bar",
+    "kind": "sig_out",
+    "text": "Inverted output 1.",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q2",
+    "name": "2Q",
+    "kind": "sig_out",
+    "text": "Output 2 (true).",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "CX2",
+    "name": "2Cx",
+    "kind": "analog",
+    "text": "Timing capacitor 2, one end. The other end goes to 2RxCx.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "RXCX2",
+    "name": "2RxCx",
+    "kind": "analog",
+    "text": "Timing node 2. Rx from here to VCC, Cx2 from here to 2Cx.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "A2N",
+    "name": "2A (active LOW, trailing edge)",
+    "kind": "sig_in",
+    "text": "Trigger input A for monostable 2, active LOW.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "B2",
+    "name": "2B (leading edge)",
+    "kind": "sig_in",
+    "text": "Trigger input B for monostable 2.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "R2N",
+    "name": "2R (active LOW reset)",
+    "kind": "sig_in",
+    "text": "Reset for monostable 2, active LOW.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "Q2N",
+    "name": "2Q-bar",
+    "kind": "sig_out",
+    "text": "Inverted output 2.",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q1",
+    "name": "1Q",
+    "kind": "sig_out",
+    "text": "Output 1 (true).",
+    "tags": [
+     "pin 13"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "CX1",
+    "name": "1Cx",
+    "kind": "analog",
+    "text": "Timing capacitor 1, one end.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "RXCX1",
+    "name": "1RxCx",
+    "kind": "analog",
+    "text": "Timing node 1. Rx from here to VCC, Cx1 from here to 1Cx.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Positive supply, 2 V to 6 V. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     2.0,
+     6.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two monostable cores (MONO 1 and MONO 2), each with A and B trigger inputs, an active-LOW reset and Q and Q-bar outputs."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Unlike the 74HC123, the 74HC423 cannot be triggered by a reset pulse. Only the A and B inputs start a pulse.",
+   "Monostable 1 triggers on a rising edge of 1B only while 1A is LOW. Tie the unused inputs HIGH or LOW (the datasheet says unused inputs must be tied, not left open).",
+   "Timing parts are off-board: Rx from 1RxCx to VCC, Cx1 between 1Cx and 1RxCx. Use a non-polarised capacitor."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "B1",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "Q1",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "A1N",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "R1N",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "A2N",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "B2",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "R2N",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "CD74HC423 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd74hc423.pdf",
+    "used_for": "pinout drawing and functional diagram (page 2), truth table (page 2), pulse width formula and trigger notes (page 1 text)"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD74HC423 / CD74HC123 datasheet (pin drawing).",
+  "code": {
+   "title": "Time a one-shot pulse",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/oneshot_hc423/oneshot_hc423.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74hc423/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74hc423/model.glb"
+ }
+}

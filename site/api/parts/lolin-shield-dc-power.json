@@ -1,0 +1,127 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lolin-shield-dc-power",
+  "name": "LOLIN DC Power shield (D1 mini)",
+  "category": "module",
+  "summary": "A D1 mini shield that takes 7 V to 24 V DC and makes 5 V with an MP2359 buck converter for the D1 mini. It has no signal lines apart from power.",
+  "interfaces": [
+   "Power"
+  ],
+  "specs": [
+   [
+    "Input",
+    "7 V to 24 V DC, max 1 A (page)"
+   ],
+   [
+    "Output",
+    "+5V to the header (schematic, MP2359 buck converter)"
+   ],
+   [
+    "Connectors",
+    "J3 input terminal (VIN, GND); P2 2-pin KF350 (schematic)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN (terminal J3)",
+    "kind": "power",
+    "text": "VIN: DC input from the terminal J3 (schematic). The page gives 7 V to 24 V, 1 A max.",
+    "tags": [],
+    "accepts": [
+     7.0,
+     24.0
+    ]
+   },
+   {
+    "id": "GND_J3",
+    "name": "GND (terminal J3)",
+    "kind": "gnd",
+    "text": "Ground of the input terminal J3 (schematic). It is the same ground as the header GND.",
+    "tags": []
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "+5V output of the MP2359 (schematic: header pin 9). It is the D1 mini's 5 V pad. Not wired in this model, because the D1 mini's own 5 V pad is also a supply.",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (0 V). Share it with the D1 mini and every module you wire to this board.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "regulator",
+    "name": "MP2359 buck converter (U2)",
+    "text": "Steps the DC input down to 5 V (schematic)."
+   },
+   {
+    "id": "inductor",
+    "name": "Inductor L1 (4.7 uH)",
+    "text": "The buck converter's inductor (schematic)."
+   },
+   {
+    "id": "input_terminal",
+    "name": "Input terminal J3",
+    "text": "The DC input terminal: GND and VIN (schematic)."
+   },
+   {
+    "id": "diode",
+    "name": "Schottky diode D2 (SS24)",
+    "text": "The catch diode of the buck converter (schematic)."
+   }
+  ],
+  "gotchas": [
+   "Do not connect USB and this shield's 5 V at the same time. Both would feed the same 5 V pad on the header (schematic, header pin 9).",
+   "Keep the input within 7 V to 24 V (page). The page gives no behaviour outside that range.",
+   "The shield has no regulator for 3.3 V. The D1 mini's own regulator still makes 3.3 V from the 5 V pad.",
+   "The sketch blinks the D1 mini's own LED (GPIO2). It only proves the board is running."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "lolin-d1-mini:GND"
+   }
+  ],
+  "sources": [
+   {
+    "label": "LOLIN shield page",
+    "url": "https://www.wemos.cc/en/latest/d1_mini_shield/dc_power.html",
+    "used_for": "features (input 7 V to 24 V, max 1 A)"
+   },
+   {
+    "label": "LOLIN shield schematic (PDF)",
+    "url": "https://www.wemos.cc/en/latest/_static/files/sch_dc_v1.1.0.pdf",
+    "used_for": "the MP2359 buck converter, the input terminal J3, the diode and inductor, the 5V and GND header pins"
+   },
+   {
+    "label": "LOLIN D1 mini dimension drawing (PDF)",
+    "url": "https://www.wemos.cc/en/latest/_static/files/dim_d1_mini_v4.0.0.pdf",
+    "used_for": "header column (+-11.43 mm) and row (7.7 mm to the first row, 2.54 mm pitch) positions"
+   },
+   {
+    "label": "LOLIN D1 mini pinout drawing",
+    "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_5_16x9.png",
+    "used_for": "which GPIO sits on each D1 mini header pad (D0 = 16, D5 = 14, D6 = 12, D7 = 13, D8 = 15, D1 = 5, D2 = 4, D3 = 0, D4 = 2)"
+   }
+  ],
+  "model_notes": "Outline, holes and header pads use the D1 mini layout, which is approximate for this shield (no outline drawing in the sources). The header pins used (5V, GND) sit on the D1 mini pads; the input terminal pins sit at approximate positions. The regulator, inductor, terminal and diode are boxes placed by eye.",
+  "code": {
+   "title": "Blink the LED to show DC power",
+   "fqbn": "esp8266:esp8266:d1_mini",
+   "libraries": [],
+   "file": "code/dc_blink/dc_blink.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lolin-shield-dc-power/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lolin-shield-dc-power/model.glb"
+ }
+}

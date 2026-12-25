@@ -1,0 +1,294 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74ac153",
+  "name": "CD74AC153 dual 4-to-1 data selector/multiplexer",
+  "category": "ic",
+  "summary": "Two 4-to-1 multiplexers sharing select inputs A and B. Each passes one of four data inputs to its output.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "1.5 V to 5.5 V"
+   ],
+   [
+    "Logic family",
+    "74AC dual 4-to-1 data selector"
+   ],
+   [
+    "Input levels",
+    "CMOS levels, noise immunity balanced at 30% of VCC (datasheet features)"
+   ],
+   [
+    "Enables",
+    "Active LOW, one per channel"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "G1",
+    "name": "1G (active low)",
+    "kind": "sig_in",
+    "text": "Channel 1 enable, active LOW. Tied LOW (enabled).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "sig_in",
+    "text": "Select B, the most significant bit (shared by both channels).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "C13",
+    "name": "1C3",
+    "kind": "sig_in",
+    "text": "Channel 1 data 3.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "C12",
+    "name": "1C2",
+    "kind": "sig_in",
+    "text": "Channel 1 data 2.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "C11",
+    "name": "1C1",
+    "kind": "sig_in",
+    "text": "Channel 1 data 1.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "C10",
+    "name": "1C0",
+    "kind": "sig_in",
+    "text": "Channel 1 data 0.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "Y1",
+    "name": "1Y",
+    "kind": "sig_out",
+    "text": "Channel 1 output.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "Y2",
+    "name": "2Y",
+    "kind": "sig_out",
+    "text": "Channel 2 output. Not wired.",
+    "tags": [
+     "pin 9"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "C20",
+    "name": "2C0",
+    "kind": "sig_in",
+    "text": "Channel 2 data 0. Tied LOW.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "C21",
+    "name": "2C1",
+    "kind": "sig_in",
+    "text": "Channel 2 data 1. Tied LOW.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "C22",
+    "name": "2C2",
+    "kind": "sig_in",
+    "text": "Channel 2 data 2. Tied LOW.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "C23",
+    "name": "2C3",
+    "kind": "sig_in",
+    "text": "Channel 2 data 3. Tied LOW.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "Select A, the least significant bit (shared by both channels).",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "G2",
+    "name": "2G (active low)",
+    "kind": "sig_in",
+    "text": "Channel 2 enable, active LOW. Tied HIGH (disabled).",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Positive supply, 1.5 V to 5.5 V. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     1.5,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two 4-to-1 multiplexers with separate enables and data inputs and shared select lines A and B."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "AC types run from 1.5 V to 5.5 V (datasheet features). Noise immunity is balanced at 30% of VCC, so the input thresholds move with the supply. Run it from 5 V when it talks to a 5 V Uno.",
+   "The enable is active LOW. A HIGH enable forces that channel's output LOW and ignores its data.",
+   "A is the least significant select bit and B is the most significant. Both are shared by the two channels."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "C10",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "C11",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "C12",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "C13",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "Y1",
+    "to": "arduino-uno-r3:D8"
+   },
+   {
+    "pin": "G1",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "G2",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "C20",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "C21",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "C22",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "C23",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "CD74AC153 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd74ac153.pdf",
+    "used_for": "pin table (NO. / NAME rows), function table"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Pin numbers and names follow the TI CD74AC153 datasheet's pin table. The two datasheets use the same pin numbering for this part. Body length and width are derived from the pitch; body height, lead shape and the marking text are approximate.",
+  "code": {
+   "title": "CD74AC153 / SN74ACT153: dual 4-to-1 data selector, channel 1 used",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mux153_ac/mux153_ac.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74ac153/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74ac153/model.glb"
+ }
+}

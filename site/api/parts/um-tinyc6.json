@@ -1,0 +1,392 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "um-tinyc6",
+  "name": "Unexpected Maker TinyC6",
+  "category": "board",
+  "summary": "A tiny ESP32-C6 board in the TinyS3 footprint, with 8 MB flash, USB-C, LiPo charging and 17 GPIO on the edge pads. Wi-Fi 6, BLE and Zigbee/Thread.",
+  "interfaces": [
+   "GPIO",
+   "ADC",
+   "I2C",
+   "SPI",
+   "UART",
+   "PWM"
+  ],
+  "logic_v": 3.3,
+  "max_input_v": 3.3,
+  "specs": [
+   [
+    "Processor",
+    "ESP32-C6, 160 MHz RISC-V plus a 20 MHz low-power core (product page)"
+   ],
+   [
+    "Flash",
+    "8 MB QSPI (product page)"
+   ],
+   [
+    "PSRAM",
+    "None (product page)"
+   ],
+   [
+    "Wireless",
+    "Wi-Fi 6 2.4 GHz 802.11ax, BLE 5.3 with Mesh, Zigbee and Thread 802.15.4 (product page)"
+   ],
+   [
+    "GPIO",
+    "17 GPIO on the product page; the pinout card shows 23 edge pads with power, ground and reset among them"
+   ],
+   [
+    "Regulator",
+    "700 mA 3.3 V (product page)"
+   ],
+   [
+    "Battery",
+    "LiPo charging; card: VBAT 1S LiPo MAX 4.2 V"
+   ],
+   [
+    "Size",
+    "Product page: 36.3 x 17.8 mm including USB-C; card-measured board body 17.8 x 34.6 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VBAT",
+    "name": "VBAT",
+    "kind": "lead",
+    "text": "Battery pad, right edge, top pad, labelled BAT and VBAT (1S LiPo MAX 4.2 V) on the card. The card gives no minimum, so none is listed.",
+    "tags": [
+     "battery"
+    ]
+   },
+   {
+    "id": "GND_1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground pad, right edge, second from the top.",
+    "tags": []
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V pad, right edge, labelled MAX 5V IN / IN OUT on the card. Used as the 5 V rail. The card gives no minimum, so none is listed.",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V pad, right edge, labelled MAX 3V3 IN / IN OUT on the card. It is the board's 3.3 V rail; do not feed it more than 3.3 V.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "IO3",
+    "name": "IO3",
+    "kind": "gpio",
+    "text": "GPIO 3, labelled D3, A3 and ADC1 CH3 on the card.",
+    "tags": [],
+    "caps": [
+     "adc1",
+     "pwm"
+    ]
+   },
+   {
+    "id": "IO2",
+    "name": "IO2",
+    "kind": "gpio",
+    "text": "GPIO 2, labelled D2, A2 and ADC1 CH2 on the card.",
+    "tags": [],
+    "caps": [
+     "adc1",
+     "pwm"
+    ]
+   },
+   {
+    "id": "IO1",
+    "name": "IO1",
+    "kind": "gpio",
+    "text": "GPIO 1, labelled D1, A1 and ADC1 CH1 on the card. This is the pin the sketch blinks.",
+    "tags": [],
+    "caps": [
+     "adc1",
+     "pwm"
+    ],
+    "capnote": "Also the 32 kHz crystal output (XTAL_32K_N)."
+   },
+   {
+    "id": "IO0",
+    "name": "IO0",
+    "kind": "gpio",
+    "text": "GPIO 0, labelled D0, A0 and ADC1 CH0 on the card.",
+    "tags": [],
+    "caps": [
+     "adc1",
+     "pwm"
+    ],
+    "capnote": "Also the 32 kHz crystal input (XTAL_32K_P)."
+   },
+   {
+    "id": "IO11",
+    "name": "IO11",
+    "kind": "gpio",
+    "text": "GPIO 11, labelled D11 on the card. No other function is labelled for this pin.",
+    "tags": [],
+    "caps": [
+     "pwm"
+    ]
+   },
+   {
+    "id": "IO8",
+    "name": "IO8",
+    "kind": "strap",
+    "text": "GPIO 8, labelled D8 on the card. IO8 and IO9 are the strapping pins the card marks. Check the ESP32-C6 datasheet before using it during boot.",
+    "tags": [],
+    "caps": [
+     "strap",
+     "pwm"
+    ],
+    "capnote": "Strapping pin."
+   },
+   {
+    "id": "IO9",
+    "name": "IO9",
+    "kind": "strap",
+    "text": "GPIO 9, labelled D9 on the card. IO9 is a strapping pin (the card marks it). Check the ESP32-C6 datasheet before using it during boot.",
+    "tags": [],
+    "caps": [
+     "strap",
+     "pwm"
+    ],
+    "capnote": "Strapping pin."
+   },
+   {
+    "id": "IO21",
+    "name": "IO21",
+    "kind": "flash",
+    "text": "GPIO 21, labelled D21 and SPI MO (SPI data out) on the card. Left edge, top pad.",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "spi_mosi"
+    ],
+    "capnote": "Labelled SPI MO on the card, and the core's default MOSI (variant file)."
+   },
+   {
+    "id": "IO20",
+    "name": "IO20",
+    "kind": "flash",
+    "text": "GPIO 20, labelled D20 and SPI MI (SPI data in) on the card.",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "spi_miso"
+    ],
+    "capnote": "Labelled SPI MI on the card, and the core's default MISO (variant file)."
+   },
+   {
+    "id": "IO19",
+    "name": "IO19",
+    "kind": "flash",
+    "text": "GPIO 19, labelled D19 and SPI SCK (SPI clock) on the card.",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "spi_sck"
+    ],
+    "capnote": "Labelled SPI SCK on the card, and the core's default SCK (variant file)."
+   },
+   {
+    "id": "IO18",
+    "name": "IO18",
+    "kind": "gpio",
+    "text": "GPIO 18, labelled D18 on the card. No other function is labelled for this pin.",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "spi_cs"
+    ],
+    "capnote": "The core's default SPI chip select on this board (variant file)."
+   },
+   {
+    "id": "IO7",
+    "name": "IO7",
+    "kind": "gpio",
+    "text": "GPIO 7, labelled D7 and SCL (I2C clock) on the card.",
+    "tags": [],
+    "caps": [
+     "jtag",
+     "pwm",
+     "i2c_scl"
+    ],
+    "capnote": "JTAG data out pin (MTDO). Labelled SCL (I2C clock) on the card, and the core's default SCL (variant file)."
+   },
+   {
+    "id": "IO6",
+    "name": "IO6",
+    "kind": "gpio",
+    "text": "GPIO 6, labelled D6, A6, ADC1 CH6 and SDA (I2C data) on the card.",
+    "tags": [],
+    "caps": [
+     "adc1",
+     "jtag",
+     "pwm",
+     "i2c_sda"
+    ],
+    "capnote": "JTAG clock pin (MTCK). Labelled SDA (I2C data) on the card, and the core's default SDA (variant file)."
+   },
+   {
+    "id": "IO5",
+    "name": "IO5",
+    "kind": "gpio",
+    "text": "GPIO 5, labelled D5, A5 and ADC1 CH5 on the card.",
+    "tags": [],
+    "caps": [
+     "adc1",
+     "strap",
+     "jtag",
+     "pwm"
+    ],
+    "capnote": "Strapping pin. Also the JTAG data in pin (MTDI)."
+   },
+   {
+    "id": "IO15",
+    "name": "IO15",
+    "kind": "gpio",
+    "text": "GPIO 15, printed on the card with the label D6. IO6 is also labelled D6 on the card, so use the GPIO number (IO15) when you write code.",
+    "tags": [],
+    "caps": [
+     "strap",
+     "pwm"
+    ],
+    "capnote": "Strapping pin. The card prints D6 on this pad as well as on GPIO6, which is the core's I2C SDA (variant file). Check the card before using this pad."
+   },
+   {
+    "id": "RESET",
+    "name": "RESET",
+    "kind": "ctl",
+    "text": "Reset pad, labelled RESET on the card.",
+    "tags": []
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground pad, left edge, second from the bottom.",
+    "tags": []
+   },
+   {
+    "id": "IO16",
+    "name": "TX",
+    "kind": "uart",
+    "text": "GPIO 16, labelled D16 and TX on the card. Serial transmit. Wire it to the RX pin of the other device.",
+    "tags": [],
+    "caps": [
+     "uart_tx",
+     "pwm"
+    ],
+    "capnote": "UART0 transmit. Labelled TX on the card, and the core's default UART transmit (variant file)."
+   },
+   {
+    "id": "IO17",
+    "name": "RX",
+    "kind": "uart",
+    "text": "GPIO 17, labelled D17 and RX on the card. Serial receive. Wire it to the TX pin of the other device.",
+    "tags": [],
+    "caps": [
+     "uart_rx",
+     "pwm"
+    ],
+    "capnote": "UART0 receive. Labelled RX on the card, and the core's default UART receive (variant file)."
+   }
+  ],
+  "parts": [
+   {
+    "id": "mcu",
+    "name": "ESP32-C6 chip",
+    "text": "The processor, in the middle of the board (product page: ESP32-C6, 8 MB flash, no PSRAM)."
+   },
+   {
+    "id": "usb",
+    "name": "USB-C port",
+    "text": "The USB-C connector on the top edge. It powers the board and carries the program upload."
+   },
+   {
+    "id": "rst",
+    "name": "RST button",
+    "text": "Reset button, labelled RST on the card."
+   },
+   {
+    "id": "boot",
+    "name": "BOOT button",
+    "text": "Boot button, labelled BOOT on the card."
+   },
+   {
+    "id": "rgb",
+    "name": "RGB LED",
+    "text": "A low-power RGB LED near the bottom edge. The card lists its data line as IO23 and its power line as IO22; those pads are not on the edge, so they are not listed as pins."
+   }
+  ],
+  "gotchas": [
+   "IO8 and IO9 are strapping pins (pinout card). Check the ESP32-C6 datasheet before using them during boot.",
+   "The card prints the label D6 next to both IO6 and IO15. Use the GPIO number in code, and check the pad on the board before wiring.",
+   "The 3V3 and 5V pads are labelled MAX 3V3 IN and MAX 5V IN on the card. Do not feed the 3V3 pad more than 3.3 V.",
+   "The GPIO pads are 3.3 V logic. A 5 V sensor output needs a level shifter or a divider."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "UM product page: TinyC6",
+    "url": "https://tinyc6.io",
+    "used_for": "features, ESP32-C6, 8 MB flash, no PSRAM, 17 GPIO, LiPo charging, 3.3 V regulator, size 36.3 x 17.8 mm"
+   },
+   {
+    "label": "TinyC6 pinout card (JPG)",
+    "url": "https://raw.githubusercontent.com/UnexpectedMaker/esp32c6/main/TinyC6/TinyC6_P1_Pinout_Card.jpg",
+    "used_for": "pad names and order on both edges, ADC, I2C, SPI, strapping pins, VBAT and 5 V and 3 V3 ratings"
+   },
+   {
+    "label": "TinyC6 KiCad footprint",
+    "url": "https://raw.githubusercontent.com/UnexpectedMaker/esp32c6/main/TinyC6/KiCAD%207/TinyC6.kicad_mod",
+    "used_for": "exact positions of the 23 edge pads (2.54 mm pitch, rows 15.24 mm apart)"
+   },
+   {
+    "label": "TinyC6 KiCad symbol",
+    "url": "https://raw.githubusercontent.com/UnexpectedMaker/esp32c6/main/TinyC6/KiCAD%207/TinyC6.kicad_sym",
+    "used_for": "pin name and number check (VBAT, GND, 5V, 3V3, RX, TX, RST and the GPIO pads)"
+   },
+   {
+    "label": "UM GitHub repo esp32c6",
+    "url": "https://github.com/UnexpectedMaker/esp32c6",
+    "used_for": "source of the pinout card, footprint and symbol"
+   },
+   {
+    "label": "ESP32-C6 Series Datasheet v1.6, Table 2-9 (analog functions) and Section 2.3.4 (GPIO restrictions and priorities)",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf",
+    "used_for": "pin capabilities: ADC, strapping, JTAG, USB, UART0, off-package flash, VDD_SPI and LED PWM per GPIO"
+   },
+   {
+    "label": "arduino-esp32 3.2.0 variants/um_tinyc6/pins_arduino.h",
+    "url": "https://github.com/espressif/arduino-esp32/blob/3.2.0/variants/um_tinyc6/pins_arduino.h",
+    "used_for": "pin capabilities: Arduino default SDA, SCL, SPI, UART, DAC and LED pins for this board's core variant"
+   },
+   {
+    "label": "Unexpected Maker TinyC6 pinout card",
+    "url": "https://raw.githubusercontent.com/UnexpectedMaker/esp32c6/main/TinyC6/TinyC6_P1_Pinout_Card.jpg",
+    "used_for": "pin capabilities: Board pin labels (pinout drawing or page)"
+   }
+  ],
+  "model_notes": "The 23 pad positions are exact: they come from the KiCad footprint TinyC6.kicad_mod, and the names and order come from the pinout card. The board outline is measured from the card by scale and is approximate. The ESP32-C6 chip, USB-C shell, buttons and RGB LED are simplified boxes placed by eye from the card.",
+  "code": {
+   "title": "Blink GPIO 1 and print a counter",
+   "fqbn": "esp32:esp32:um_tinyc6",
+   "libraries": [],
+   "file": "code/blink_serial/blink_serial.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/um-tinyc6/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/um-tinyc6/model.glb"
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-powerboost-500-basic",
+  "name": "PowerBoost 500 Basic 5 V boost (Adafruit)",
+  "category": "power",
+  "summary": "A 5 V boost converter: it steps a single LiPo cell (1.8 V and up) up to a steady 5 V USB-style output of up to 500 mA.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Input",
+    "BAT, 1.8 to 5 V"
+   ],
+   [
+    "Output",
+    "5 V, about 5.2 V when running, 500 mA"
+   ],
+   [
+    "Low battery",
+    "LB goes low below 3.2 V (guide)"
+   ],
+   [
+    "Board",
+    "27.9 x 21.6 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "Bat",
+    "name": "Bat",
+    "kind": "power",
+    "text": "Battery input, 1.8 to 5 V. Higher voltage gives more current and better efficiency (guide). Keep the wires short: 3 inches or less.",
+    "tags": [],
+    "accepts": [
+     1.8,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (one of the two GND pads on this header).",
+    "tags": []
+   },
+   {
+    "id": "EN",
+    "name": "EN",
+    "kind": "ctl",
+    "text": "Enable. Pulled high to the battery voltage by default. Connect it to ground to turn the booster off; the output is then disconnected from the input (guide).",
+    "tags": []
+   },
+   {
+    "id": "LB",
+    "name": "LB",
+    "kind": "sig_out",
+    "text": "Low-battery output, labelled LB on the board (the guide calls it LBO). Pulled high to the battery voltage; it drops to 0 V when the battery is under 3.2 V (guide).",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (the second GND pad on this header).",
+    "tags": []
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "Boosted 5 V output. About 5.2 V while running, dipping toward 5 V above 500 mA (guide).",
+    "tags": [],
+    "volts": 5.2
+   }
+  ],
+  "parts": [
+   {
+    "id": "boost",
+    "name": "TPS61090 boost converter",
+    "text": "The TPS61090 chip (part number from Adafruit's Eagle file): it boosts the battery voltage to 5 V."
+   },
+   {
+    "id": "power_led",
+    "name": "Green power LED",
+    "text": "Lights when the 5 V output is on (guide)."
+   }
+  ],
+  "gotchas": [
+   "Keep the wires to BAT short, 3 inches or less: a bench supply or long wires can destroy the boost converter (guide).",
+   "EN is pulled high to the battery voltage. Tie it to ground to turn the output off.",
+   "The 5V pad is the boosted output: do not push power into it while the board is off."
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 1903: PowerBoost 500 Basic - 5V USB Boost @ 500mA from 1.8V+",
+    "url": "https://www.adafruit.com/product/1903",
+    "used_for": "product name, 500 mA, input from 1.8 V"
+   },
+   {
+    "label": "Adafruit PowerBoost guide pinouts",
+    "url": "https://learn.adafruit.com/adafruit-powerboost/pinouts",
+    "used_for": "BAT 1.8 to 5 V, 5V output about 5.2 V, EN and LBO behaviour and the 3.2 V threshold, wire length advice"
+   },
+   {
+    "label": "Adafruit PowerBoost 500 Basic Eagle file (Adafruit PowerBoost 500 Basic.brd)",
+    "url": "https://github.com/adafruit/Adafruit-PowerBoost-500-Basic-PCB",
+    "used_for": "board outline, holes, header pads and silkscreen labels (Bat, GND, EN, LB, GND, 5V)"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads with silkscreen labels and component positions are exact, from https://github.com/adafruit/Adafruit-PowerBoost-500-Basic-PCB (Adafruit PowerBoost 500 Basic.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed. The USB connector (CN1) and the battery connector are not part of the header and are drawn as simplified boxes.",
+  "code": {
+   "title": "Read the low-battery pin (LB)",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_lb/read_lb.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-powerboost-500-basic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-powerboost-500-basic/model.glb"
+ }
+}

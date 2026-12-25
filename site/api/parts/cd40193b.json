@@ -1,0 +1,304 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd40193b",
+  "name": "CD40193B presettable binary up/down counter",
+  "category": "ic",
+  "summary": "Four-bit binary up/down counter with asynchronous reset and preset. Same pinout as the CD40192B BCD counter.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply (VDD)",
+    "3 to 18 V (recommended range)"
+   ],
+   [
+    "Count",
+    "Binary (0 to 15)"
+   ],
+   [
+    "Clock inputs",
+    "CLOCK UP (pin 5), CLOCK DOWN (pin 4)"
+   ],
+   [
+    "Outputs",
+    "Q1 to Q4, CARRY and BORROW (active LOW)"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "J2",
+    "name": "J2",
+    "kind": "sig_in",
+    "text": "Preset data input 2. Loaded into Q2 when PRESET ENABLE is LOW.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "Q2",
+    "name": "Q2",
+    "kind": "sig_out",
+    "text": "Counter output bit 2 (weight 2).",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q1",
+    "name": "Q1",
+    "kind": "sig_out",
+    "text": "Counter output bit 1 (weight 1).",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "CDN",
+    "name": "CLOCK DOWN",
+    "kind": "sig_in",
+    "text": "Count-down clock. Counts on its rising edge while CLOCK UP is HIGH.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "CUP",
+    "name": "CLOCK UP",
+    "kind": "sig_in",
+    "text": "Count-up clock. Counts on its rising edge while CLOCK DOWN is HIGH.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "Q3",
+    "name": "Q3",
+    "kind": "sig_out",
+    "text": "Counter output bit 3 (weight 4).",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q4",
+    "name": "Q4",
+    "kind": "sig_out",
+    "text": "Counter output bit 4 (weight 8).",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground (0 V).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "J4",
+    "name": "J4",
+    "kind": "sig_in",
+    "text": "Preset data input 4.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "J3",
+    "name": "J3",
+    "kind": "sig_in",
+    "text": "Preset data input 3.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "PEN",
+    "name": "PRESET ENABLE",
+    "kind": "sig_in",
+    "text": "Active LOW. While LOW, the J inputs are loaded into the counter.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "CARRY",
+    "name": "CARRY",
+    "kind": "sig_out",
+    "text": "Active LOW. Pulses LOW for half a clock when the count goes from 15 to 0 while counting up.",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "BORROW",
+    "name": "BORROW",
+    "kind": "sig_out",
+    "text": "Active LOW. Pulses LOW for half a clock when the count goes from 0 to 15 while counting down.",
+    "tags": [
+     "pin 13"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RST",
+    "name": "RESET",
+    "kind": "sig_in",
+    "text": "Active HIGH. A HIGH clears the counter to 0000 asynchronously.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "J1",
+    "name": "J1",
+    "kind": "sig_in",
+    "text": "Preset data input 1.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 3 to 18 V (recommended range). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     3.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A presettable 4-bit binary up/down counter (0 to 15). Same pinout as the CD40192B BCD counter."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The pinout is identical to the CD40192B. Only the count changes: 0 to 15 here and 0 to 9 on the BCD part. Check which one you bought.",
+   "The counter counts on the rising edge of the selected clock. Tie the unused clock HIGH.",
+   "PRESET ENABLE (pin 11), CARRY (pin 12) and BORROW (pin 13) are active LOW. Tie PRESET ENABLE HIGH when not presetting.",
+   "RESET (pin 14) is active HIGH. Tie it LOW when not resetting."
+  ],
+  "wiring": [
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_2"
+   },
+   {
+    "pin": "CUP",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "CDN",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "RST",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "PEN",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "J1",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "J2",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "J3",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "J4",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "Q1",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "Q2",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "Q3",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "Q4",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "CARRY",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "BORROW",
+    "to": "arduino-uno-r3:D8"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD40192B / CD40193B datasheet (PDF, Harris scan, SCHS106B)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd40193b.pdf",
+    "used_for": "terminal assignment (page 1 of the PDF), truth table (page 2), binary/BCD type description (page 1)"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD40192B / CD40193B datasheet.",
+  "code": {
+   "title": "Count up in binary",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/binary_count_cd40193b/binary_count_cd40193b.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd40193b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd40193b/model.glb"
+ }
+}

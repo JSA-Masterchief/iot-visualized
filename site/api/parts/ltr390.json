@@ -1,0 +1,145 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ltr390",
+  "name": "LTR390 UV and ambient light sensor (Adafruit, STEMMA QT)",
+  "category": "sensor",
+  "summary": "An LTR390 UVA and ambient light sensor on a STEMMA QT breakout with a 3.3 V regulator and level-shifted I2C.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Sensor",
+    "LTR390 ambient light and UVA sensor (product page)"
+   ],
+   [
+    "Spectral peak",
+    "UVA, 300 to 350 nm (product page)"
+   ],
+   [
+    "Default I2C address",
+    "0x53 (guide)"
+   ],
+   [
+    "Supply",
+    "3 to 5 V on VIN, 3.3 V regulator output on 3Vo (guide)"
+   ],
+   [
+    "Interface",
+    "I2C with a 10K pull-up on each line (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3 to 5 V. Use the same voltage as your microcontroller logic (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "3Vo",
+    "name": "3Vo",
+    "kind": "power",
+    "text": "3.3 V output of the regulator, up to 100 mA (guide). Do not feed power into it.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock, level shifted, with a 10K pull-up (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, level shifted, with a 10K pull-up (guide).",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Primary interrupt pin. The sensor pulls it low when its conditions are met, such as new data (guide). The guide gives no logic level, so check the datasheet before using it on a 5 V board.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "LTR390 sensor (Eagle file X1)",
+    "text": "The LTR390 light sensor chip (Eagle file X1)."
+   },
+   {
+    "id": "regulator",
+    "name": "3.3 V regulator (Eagle file U2)",
+    "text": "The AP2112K-3.3 regulator (Eagle file U2) that makes 3Vo from VIN."
+   }
+  ],
+  "gotchas": [
+   "The LTR390 gives UVA and ambient light readings, not a UV index: the Si1145 is the part that gives an approximate UV index (product page).",
+   "The default I2C address is 0x53 (guide). A scan should show it.",
+   "The INT pin pulls low when new data or a threshold event is ready. The guide points to the datasheet for how to set it up (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 4831: Adafruit LTR390 UV Light Sensor - STEMMA QT / Qwiic",
+    "url": "https://www.adafruit.com/product/4831",
+    "used_for": "product name, UVA and ambient light sensing, 300 to 350 nm peak, STEMMA QT form factor, 5 V compatibility note"
+   },
+   {
+    "label": "Adafruit LTR390 UV Sensor learn guide, pinouts",
+    "url": "https://learn.adafruit.com/adafruit-ltr390-uv-sensor",
+    "used_for": "VIN (3 to 5 V), 3Vo output, GND, SCL and SDA (10K pull-ups), INT, and the default address 0x53"
+   },
+   {
+    "label": "Adafruit LTR390 Eagle file (Adafruit-LTR390-PCB, Adafruit_LTR390.brd)",
+    "url": "https://github.com/adafruit/Adafruit-LTR390-PCB",
+    "used_for": "board outline, holes, 6-pin header and its labels (VIN, 3Vo, GND, SCL, SDA, INT), the IC and regulator positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads with silkscreen labels and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-LTR390-PCB (Adafruit_LTR390.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The product page says the board uses the STEMMA QT form factor; the Eagle file is the QT board.",
+  "code": {
+   "title": "Find the LTR390 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_ltr390/find_ltr390.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ltr390/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ltr390/model.glb"
+ }
+}

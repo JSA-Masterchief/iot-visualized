@@ -1,0 +1,154 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tlc551",
+  "name": "TLC551 CMOS timer",
+  "category": "ic",
+  "summary": "A low-power CMOS version of the 555 timer. It runs from 1 V to 15 V and draws much less current, with the same pinout as the NE555.",
+  "interfaces": [
+   "Timing",
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "1 V to 15 V (datasheet)"
+   ],
+   [
+    "Power",
+    "about 1 mW at 5 V (datasheet)"
+   ],
+   [
+    "Output",
+    "CMOS, rail to rail; sinks about 100 mA typical"
+   ],
+   [
+    "Maximum frequency",
+    "about 2 MHz (datasheet)"
+   ],
+   [
+    "Package",
+    "DIP-8 (P)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (pin 1).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "TRIG",
+    "name": "TRIG",
+    "kind": "sig_in",
+    "text": "Trigger input (pin 2). A pulse below one third of the supply starts the output.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "sig_out",
+    "text": "Output (pin 3). CMOS output that swings rail to rail (datasheet).",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RESET",
+    "name": "RESET",
+    "kind": "ctl",
+    "text": "Reset (pin 4). A low pulse resets the timer. Tie it to VDD when unused (datasheet).",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "CONT",
+    "name": "CONT",
+    "kind": "analog",
+    "text": "Control voltage (pin 5). Sets the threshold and trigger levels.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "THRES",
+    "name": "THRES",
+    "kind": "sig_in",
+    "text": "Threshold input (pin 6). Compared with two-thirds of the supply.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "DISCH",
+    "name": "DISCH",
+    "kind": "analog",
+    "text": "Discharge (pin 7). Discharges the timing capacitor between pulses.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply (pin 8). 1 V to 15 V (datasheet). Draws about 1 mW at 5 V (datasheet).",
+    "tags": [
+     "pin 8"
+    ],
+    "accepts": [
+     1.0,
+     15.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "CMOS timing die: low-power comparators, a flip-flop, a discharge switch and a CMOS output stage, with the NE555 pinout."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The CMOS output is not a 555 output: it swings close to the rails and can sink more than the bipolar 555's output.",
+   "Smaller timing capacitors work than with the NE555 because the input impedance is high. A leaky or large capacitor changes the timing.",
+   "The pinout matches the NE555. The TLC555 from TI is a different CMOS timer, so check the part number."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "TI TLC551 LinCMOS timer datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/tlc551.pdf",
+    "used_for": "pin table (D, P, PW package drawing: GND 1, TRIG 2, OUT 3, RESET 4, CONT 5, THRES 6, DISCH 7, VDD 8), 1 V to 15 V supply, power and output notes"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. Body size and marking text are derived from that footprint; the lead shape is approximate. Pin numbers and names follow the TI datasheet, top view with pin 1 at the notch.",
+  "code": {
+   "title": "Count the output pulses",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tlc551_freq/tlc551_freq.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tlc551/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tlc551/model.glb"
+ }
+}

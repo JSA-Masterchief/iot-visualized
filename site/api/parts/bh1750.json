@@ -1,0 +1,152 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bh1750",
+  "name": "BH1750 light sensor (Adafruit)",
+  "category": "sensor",
+  "summary": "A digital ambient light sensor that reports light in lux over I2C: useful for dimming a screen or telling day from night.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Range",
+    "0 to 65,535 lux (65K+ per the product page)"
+   ],
+   [
+    "Resolution",
+    "16-bit"
+   ],
+   [
+    "Interface",
+    "I2C"
+   ],
+   [
+    "Supply",
+    "3 to 5 V into the regulator"
+   ],
+   [
+    "Connector",
+    "STEMMA QT"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3 to 5 V. The onboard regulator makes the 3.3 V the sensor needs, so you can power it from either a 3.3 V or a 5 V board.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.5
+    ]
+   },
+   {
+    "id": "3Vo",
+    "name": "3Vo",
+    "kind": "power",
+    "text": "3.3 V output from the onboard regulator. You can draw a little current (up to about 100 mA) for other parts.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock. Level-shifted and pulled up on the board, so it works with 3.3 V and 5 V boards.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. Level-shifted and pulled up on the board.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "ADDR",
+    "name": "ADDR",
+    "kind": "sig_in",
+    "text": "Address select. Pulling it high, or closing the solder jumper on the back, changes the I2C address. Leave it alone for the default.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "BH1750 light sensor",
+    "text": "The BH1750 light sensor chip from Rohm, which converts light to a 16-bit lux reading."
+   },
+   {
+    "id": "regulator",
+    "name": "3.3 V regulator",
+    "text": "Lets the board run from 5 V as well as 3.3 V."
+   },
+   {
+    "id": "qt",
+    "name": "STEMMA QT connector",
+    "text": "A 4-pin JST SH socket carrying power and I2C: plug-and-play cables, no soldering."
+   }
+  ],
+  "gotchas": [
+   "Reaching 100,000 lux needs calibration and a changed measurement time, according to the product page.",
+   "The ADDR pin selects the I2C address. Leave it alone unless a second BH1750 shares the bus.",
+   "The STEMMA QT cable carries power and I2C, so it needs no soldering."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:A5"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:A4"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 4681",
+    "url": "https://www.adafruit.com/product/4681",
+    "used_for": "specifications, I2C address and pin notes on the product page"
+   },
+   {
+    "label": "Adafruit learn guide: adafruit-bh1750-ambient-light-sensor",
+    "url": "https://learn.adafruit.com/adafruit-bh1750-ambient-light-sensor",
+    "used_for": "pin descriptions in the Adafruit guide"
+   },
+   {
+    "label": "Adafruit PCB files: Adafruit-BH1750-PCB",
+    "url": "https://github.com/adafruit/Adafruit-BH1750-PCB",
+    "used_for": "board outline, header positions and labels, component placement"
+   }
+  ],
+  "model_notes": "Board outline, holes, header pads and labels, and component positions come from Adafruit's Eagle file Adafruit BH1750.brd in Adafruit-BH1750-PCB. The header labels were checked against Adafruit's learn guide. Component bodies are simplified boxes; the exact package of the chip is not modelled.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bh1750/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bh1750/model.glb"
+ }
+}

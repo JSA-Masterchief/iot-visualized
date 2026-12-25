@@ -1,0 +1,236 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sn75189a",
+  "name": "SN75189A quadruple RS-232 line receiver",
+  "category": "ic",
+  "summary": "SN75189A quadruple RS-232 line receiver. Reads RS-232 levels up to +/-30 V and gives a 5 V logic output for each line.",
+  "interfaces": [
+   "RS-232"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply (VCC)",
+    "4.5 to 5.5 V"
+   ],
+   [
+    "Input range",
+    "+/-30 V"
+   ],
+   [
+    "Input resistance",
+    "3 kohm to 7 kohm"
+   ],
+   [
+    "Output (VOH)",
+    "2.6 V min at -0.5 mA"
+   ],
+   [
+    "Output sink",
+    "10 mA"
+   ],
+   [
+    "Hysteresis",
+    "built in (double thresholds)"
+   ],
+   [
+    "Temperature",
+    "0 to 70 C"
+   ],
+   [
+    "Package",
+    "DIP-14 (N)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "1A",
+    "name": "1A",
+    "kind": "lead",
+    "text": "RS-232 input 1 (pin 1). Up to +/-30 V. Never wire it to an Arduino pin.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "1CONT",
+    "name": "1 CONT",
+    "kind": "lead",
+    "text": "Response control for receiver 1 (pin 2). Open = default thresholds. A resistor to GND shifts the thresholds; a capacitor to GND filters noise.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "1Y",
+    "name": "1Y",
+    "kind": "sig_out",
+    "text": "Receiver 1 output (pin 3). 5 V logic. HIGH when the input is negative (mark, the RS-232 idle level).",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "2A",
+    "name": "2A",
+    "kind": "lead",
+    "text": "RS-232 input 2 (pin 4).",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "2CONT",
+    "name": "2 CONT",
+    "kind": "lead",
+    "text": "Response control for receiver 2 (pin 5).",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "2Y",
+    "name": "2Y",
+    "kind": "sig_out",
+    "text": "Receiver 2 output (pin 6). HIGH when input 2 is negative.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (pin 7).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "3Y",
+    "name": "3Y",
+    "kind": "sig_out",
+    "text": "Receiver 3 output (pin 8). HIGH when input 3 is negative.",
+    "tags": [
+     "pin 8"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "3CONT",
+    "name": "3 CONT",
+    "kind": "lead",
+    "text": "Response control for receiver 3 (pin 9).",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "3A",
+    "name": "3A",
+    "kind": "lead",
+    "text": "RS-232 input 3 (pin 10).",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "4Y",
+    "name": "4Y",
+    "kind": "sig_out",
+    "text": "Receiver 4 output (pin 11). HIGH when input 4 is negative.",
+    "tags": [
+     "pin 11"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "4CONT",
+    "name": "4 CONT",
+    "kind": "lead",
+    "text": "Response control for receiver 4 (pin 12).",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "4A",
+    "name": "4A",
+    "kind": "lead",
+    "text": "RS-232 input 4 (pin 13).",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 4.5 to 5.5 V (5 V). 100 nF from here to GND.",
+    "tags": [
+     "pin 14"
+    ],
+    "accepts": [
+     4.5,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Four RS-232 input stages with threshold (response) control, each driving a 5 V TTL output stage."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The output is inverted: a negative line (the RS-232 mark, idle level) gives a HIGH output. The datasheet's VOH test uses a low input to get a high output.",
+   "The inputs take +/-30 V. A line from a PC must go through this chip; it must never reach an Arduino pin.",
+   "CONT pins set the thresholds. Leave one open for the default; a resistor to GND moves the trip point (datasheet response-control terminal)."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "1Y",
+    "to": "arduino-uno-r3:D3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI SN75189A datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn75189a.pdf",
+    "used_for": "pin figure, logic diagram (inverting receiver), input and output ratings; ratings and recommended operating conditions"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and marking text are approximate. Pin numbers and names follow the TI datasheet (pin figure, logic diagram (inverting receiver), input and output ratings), top view with pin 1 at the notch.",
+  "code": {
+   "title": "SN75189A: report line 1",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/sn75189a_monitor/sn75189a_monitor.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sn75189a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sn75189a/model.glb"
+ }
+}

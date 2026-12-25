@@ -1,0 +1,149 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-qwiic-relay",
+  "name": "Qwiic single relay (SparkFun)",
+  "category": "sensor",
+  "summary": "A single SPDT relay on a Qwiic board, so an I2C command can switch a higher-power load on and off.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Contacts",
+    "SPDT: COM, NO, NC on a screw terminal"
+   ],
+   [
+    "I2C address",
+    "0x18 default, 0x19 with the jumper (guide)"
+   ],
+   [
+    "Supply",
+    "3.3 V (guide)"
+   ],
+   [
+    "Board",
+    "25.4 x 57.2 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (SCL).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (SDA).",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "3V3",
+    "name": "3.3V",
+    "kind": "power",
+    "text": "Power in, 3.3 V. Each relay coil takes just over 100 mA (guide), so several boards on one rail may need more current.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     3.6
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "lead",
+    "text": "Normally closed contact: connected to COM while the relay is off.",
+    "tags": []
+   },
+   {
+    "id": "COM",
+    "name": "COM",
+    "kind": "lead",
+    "text": "Common contact (the middle screw terminal). The guide connects the live wire here.",
+    "tags": []
+   },
+   {
+    "id": "NO",
+    "name": "NO",
+    "kind": "lead",
+    "text": "Normally open contact: connected to COM only while the relay is on.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "Relay",
+    "text": "The SPDT relay that does the switching. The on-board circuit answers I2C commands and drives its coil."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "The screw terminals switch mains voltage if you connect them that way. Work only with the power off and follow the guide: COM to the live wire, the load on NO or NC.",
+   "Each relay coil takes just over 100 mA (guide). Several boards on one 3.3 V rail can droop it.",
+   "The default address is 0x18. The address jumper changes it to 0x19, which matters when two relays share a bus."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 15093: Qwiic single relay (SparkFun)",
+    "url": "https://www.sparkfun.com/products/15093",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/qwiic-single-relay-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (Qwiic_Single_Relay.brd)",
+    "url": "https://cdn.sparkfun.com/assets/5/1/1/1/e/Qwiic_Single_Relay.zip",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic_Single_Relay.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-qwiic-relay/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-qwiic-relay/model.glb"
+ }
+}

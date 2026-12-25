@@ -1,0 +1,127 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "drv8871",
+  "name": "DRV8871 brushed DC motor driver breakout (Adafruit)",
+  "category": "output",
+  "summary": "A DRV8871 single brushed DC motor driver with PWM inputs, a resistor-set current limit and screw terminals for the motor and supply.",
+  "interfaces": [
+   "PWM",
+   "digital direction"
+  ],
+  "specs": [
+   [
+    "Motor supply",
+    "6.5 to 45 V on VM (product page, guide)"
+   ],
+   [
+    "Logic inputs",
+    "up to 5.5 V on IN1 and IN2 (product page)"
+   ],
+   [
+    "Peak current",
+    "3.6 A (product page)"
+   ],
+   [
+    "Current limit",
+    "about 2 A with the default 30 kOhm Rlim (product page)"
+   ],
+   [
+    "PWM",
+    "inputs take PWM up to 200 kHz (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VM",
+    "name": "VM",
+    "kind": "power",
+    "text": "Motor supply, 6.5 to 45 V (product page). It is not the logic supply: the guide says the chip does not need a separate logic supply.",
+    "tags": [],
+    "accepts": [
+     6.5,
+     45.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (guide).",
+    "tags": []
+   },
+   {
+    "id": "IN1",
+    "name": "IN1",
+    "kind": "sig_in",
+    "text": "Input for OUT1. Logic level up to 5.5 V; PWM it for speed (product page, guide).",
+    "tags": []
+   },
+   {
+    "id": "IN2",
+    "name": "IN2",
+    "kind": "sig_in",
+    "text": "Input for OUT2. Logic level up to 5.5 V; PWM it for speed (product page, guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "bulk_cap",
+    "name": "bulk capacitor (Eagle file C2, 22 uF)",
+    "text": "The 22 uF bulk capacitor on the motor supply (Eagle file C2)."
+   },
+   {
+    "id": "decoupling_cap",
+    "name": "decoupling capacitor (Eagle file C1, 0.1 uF)",
+    "text": "The 0.1 uF capacitor (Eagle file C1)."
+   }
+  ],
+  "gotchas": [
+   "Do not connect an external motor supply to the Arduino. The guide warns that doing so sends the supply voltage into the board (guide).",
+   "The default 30 kOhm Rlim sets a limit of about 2 A. Change the resistor to change the limit (product page).",
+   "The VM pad is the motor supply, not the logic supply. You do not need a separate logic supply (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "IN1",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "IN2",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 3190: Adafruit DRV8871 DC Motor Driver Breakout Board - 3.6A Max",
+    "url": "https://www.adafruit.com/product/3190",
+    "used_for": "product name, 6.5 to 45 V motor voltage, 5.5 V logic, 3.6 A peak, Rlim default 30 kOhm (about 2 A)"
+   },
+   {
+    "label": "Adafruit DRV8871 Brushed DC Motor Driver Breakout learn guide, pinouts",
+    "url": "https://learn.adafruit.com/adafruit-drv8871-brushed-dc-motor-driver-breakout",
+    "used_for": "motor power pins (VM, 6.5 to 45 V, the VIN danger note), IN1 and IN2 (5.5 V logic, PWM up to 200 kHz), OUT, and the basic sketch that drives IN1 and IN2"
+   },
+   {
+    "label": "Adafruit DRV8871 Eagle file (Adafruit-DRV8871-Breakout-PCB, Adafruit DRV8871.brd)",
+    "url": "https://github.com/adafruit/Adafruit-DRV8871-Breakout-PCB",
+    "used_for": "board outline, holes, 4-pin header and its labels (GND, VM, IN1, IN2), the R1 current-limit resistor and the bulk and decoupling capacitor positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads with silkscreen labels and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-DRV8871-Breakout-PCB (Adafruit DRV8871.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The DRV8871 chip itself is not a separate element in this Eagle file, so only the two capacitors are listed as parts. The screw terminals and the Rlim resistor are drawn as pads.",
+  "code": {
+   "title": "Motor forward and back with PWM",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/motor_pwm/motor_pwm.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/drv8871/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/drv8871/model.glb"
+ }
+}

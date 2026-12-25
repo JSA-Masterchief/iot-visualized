@@ -1,0 +1,218 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm359",
+  "name": "LM359 dual Norton amplifier",
+  "category": "ic",
+  "summary": "Two Norton (current-differencing) amplifiers in one chip. Their inputs take a current, not a voltage. Used for high-speed filters and waveform circuits.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "5 to 22 V single (datasheet features)"
+   ],
+   [
+    "Amplifiers",
+    "2 Norton (current-mode)"
+   ],
+   [
+    "Package",
+    "DIP-14 (PDIP)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "ISETOUT",
+    "name": "ISET(OUT)",
+    "kind": "lead",
+    "text": "Bias-current programming pin on the output side. Set with an external resistor (datasheet).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "VOUTA",
+    "name": "VOUT A",
+    "kind": "sig_out",
+    "text": "Output of amplifier A.",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "COMPA",
+    "name": "COMP A",
+    "kind": "lead",
+    "text": "Frequency compensation pin for amplifier A. Use it only with the compensation network from the datasheet.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "GNDA",
+    "name": "GND A",
+    "kind": "gnd",
+    "text": "Ground for amplifier A.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not connected.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "IINMA",
+    "name": "IIN(-) A",
+    "kind": "lead",
+    "text": "Inverting current input of amplifier A. It takes a current, not a voltage.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "IINPA",
+    "name": "IIN(+) A",
+    "kind": "lead",
+    "text": "Non-inverting current input of amplifier A.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "ISETIN",
+    "name": "ISET(IN)",
+    "kind": "lead",
+    "text": "Bias-current programming pin on the input side. Pairs with pin 1.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "IINPB",
+    "name": "IIN(+) B",
+    "kind": "lead",
+    "text": "Non-inverting current input of amplifier B.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "IINMB",
+    "name": "IIN(-) B",
+    "kind": "lead",
+    "text": "Inverting current input of amplifier B.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "GNDB",
+    "name": "GND B",
+    "kind": "gnd",
+    "text": "Ground for amplifier B.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "VP",
+    "name": "V+",
+    "kind": "power",
+    "text": "Positive supply. 5 to 22 V single supply (datasheet features).",
+    "tags": [
+     "pin 12",
+     "5-22 V"
+    ],
+    "accepts": [
+     5.0,
+     22.0
+    ]
+   },
+   {
+    "id": "COMPB",
+    "name": "COMP B",
+    "kind": "lead",
+    "text": "Frequency compensation pin for amplifier B.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "VOUTB",
+    "name": "VOUT B",
+    "kind": "sig_out",
+    "text": "Output of amplifier B.",
+    "tags": [
+     "pin 14"
+    ],
+    "drives_v": "vcc"
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two Norton (current-differencing) amplifiers."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The inputs are current inputs. Feeding them a voltage directly does nothing useful: the input network sets a current.",
+   "Pins 1 and 8 (ISET) and pins 3 and 13 (COMP) set bias and compensation. Leave them alone unless you follow the datasheet's network.",
+   "Pin 5 is not connected. Pins 4 and 11 are two separate ground pins, one for each amplifier."
+  ],
+  "wiring": [
+   {
+    "pin": "VOUTA",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "VP",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GNDA",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "GNDB",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI LM359 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm359.pdf",
+    "used_for": "pin numbers and names, supply range, function"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "package outline, pin spacing"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and marking are approximate. Pin names and numbering follow the TI datasheet's top-view figure (pin 1 at the notch). Pin 1 is ISET(OUT) and pin 8 is ISET(IN): both are programming pins for the bias current.",
+  "code": {
+   "title": "Read a Norton amplifier output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ti_lm359/ti_lm359.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm359/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm359/model.glb"
+ }
+}

@@ -1,0 +1,285 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74hc194",
+  "name": "74HC194 4-bit bidirectional universal shift register",
+  "category": "ic",
+  "summary": "A 4-bit register that can load in parallel, shift toward Q3, shift toward Q0, hold, or be cleared. S0 and S1 pick the mode.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "2 V to 6 V (HC)"
+   ],
+   [
+    "Function",
+    "4-bit universal shift register, synchronous, master reset"
+   ],
+   [
+    "Modes",
+    "hold, shift right, shift left, parallel load"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "MR",
+    "name": "MR (active LOW)",
+    "kind": "sig_in",
+    "text": "Master reset. LOW clears all four outputs at once.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "DSR",
+    "name": "DSR",
+    "kind": "sig_in",
+    "text": "Serial input for shift right: data enters Q0 and moves toward Q3.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "D0",
+    "name": "D0",
+    "kind": "sig_in",
+    "text": "Parallel input 0.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "D1",
+    "name": "D1",
+    "kind": "sig_in",
+    "text": "Parallel input 1.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "D2",
+    "name": "D2",
+    "kind": "sig_in",
+    "text": "Parallel input 2.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "D3",
+    "name": "D3",
+    "kind": "sig_in",
+    "text": "Parallel input 3.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "DSL",
+    "name": "DSL",
+    "kind": "sig_in",
+    "text": "Serial input for shift left: data enters Q3 and moves toward Q0.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "S0",
+    "name": "S0",
+    "kind": "sig_in",
+    "text": "Mode select 0.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "S1",
+    "name": "S1",
+    "kind": "sig_in",
+    "text": "Mode select 1.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "CP",
+    "name": "CP",
+    "kind": "sig_in",
+    "text": "Clock. The register changes on the rising edge.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "Q3",
+    "name": "Q3",
+    "kind": "sig_out",
+    "text": "Output 3, the most significant bit.",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q2",
+    "name": "Q2",
+    "kind": "sig_out",
+    "text": "Output 2.",
+    "tags": [
+     "pin 13"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q1",
+    "name": "Q1",
+    "kind": "sig_out",
+    "text": "Output 1.",
+    "tags": [
+     "pin 14"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q0",
+    "name": "Q0",
+    "kind": "sig_out",
+    "text": "Output 0, the least significant bit.",
+    "tags": [
+     "pin 15"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Positive supply, 2 V to 6 V. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     2.0,
+     6.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "The CMOS logic of this part: gates, flip-flops or switches, depending on the family, all on one silicon die."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Mode by S1 and S0 (truth table): S0 HIGH with S1 LOW shifts right (bits move toward Q3, serial in on DSR). S1 HIGH with S0 LOW shifts left (bits move toward Q0, serial in on DSL). Both HIGH loads D0 to D3.",
+   "MR is asynchronous and active LOW. Keep it HIGH unless you want to clear the register.",
+   "Serial data is read on the rising clock edge. Set DSR or DSL before the edge, not during it."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "CP",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "DSR",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "Q3",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "MR",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "S0",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "S1",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "DSL",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "D0",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "D1",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "D2",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "D3",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD74HC194 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd74hc194.pdf",
+    "used_for": "pin numbers (functional diagram), description (serial inputs DSL and DSR, S1/S0 modes), 2 V to 6 V supply"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet (pin table and top-view drawing).",
+  "code": {
+   "title": "Shift right, one bit",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/shift194/shift194.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74hc194/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74hc194/model.glb"
+ }
+}

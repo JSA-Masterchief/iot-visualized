@@ -1,0 +1,155 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tlc5615",
+  "name": "TLC5615 10-bit serial DAC",
+  "category": "ic",
+  "summary": "A 10-bit digital-to-analog converter you control over three wires. The output is buffered by an op amp inside the chip.",
+  "interfaces": [
+   "DAC",
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Resolution",
+    "10 bits"
+   ],
+   [
+    "Supply",
+    "4.5 V to 5.5 V"
+   ],
+   [
+    "Interface",
+    "3-wire serial, 12-bit frame"
+   ],
+   [
+    "Output",
+    "buffered, gain of 2 from REFIN"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "DIN",
+    "name": "DIN",
+    "kind": "sig_in",
+    "text": "Serial data in, MSB first. The frame is 12 bits: 10 data bits, then 2 extra sub-LSB bits (datasheet).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "SCLK",
+    "name": "SCLK",
+    "kind": "sig_in",
+    "text": "Serial clock input. Data is shifted in on the rising edge.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select, active low. The word is latched on the rising edge of CS.",
+    "tags": [
+     "pin 3",
+     "active low"
+    ]
+   },
+   {
+    "id": "DOUT",
+    "name": "DOUT",
+    "kind": "sig_out",
+    "text": "Serial data out, for daisy-chaining. The data comes out 16 clock cycles later (datasheet).",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "AGND",
+    "name": "AGND",
+    "kind": "gnd",
+    "text": "Analog ground for the DAC.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "REFIN",
+    "name": "REFIN",
+    "kind": "analog",
+    "text": "Reference input. The output is 2 x REFIN x code / 1024 (the output buffer has a gain of 2).",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "analog",
+    "text": "DAC analog output, buffered (op amp, fixed gain of 2).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 4.5 V to 5.5 V (datasheet). Absolute maximum is 7 V.",
+    "tags": [
+     "pin 8",
+     "4.5-5.5 V"
+    ],
+    "accepts": [
+     4.5,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A 10-bit voltage-output DAC with a three-wire serial interface. It works with SPI and Microwire ports."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Output = 2 x REFIN x code / 1024. REFIN = 2.5 V gives a 0 to 5 V output, the range this sketch uses.",
+   "Send 12 bits per frame: the 10 data bits go on top, with 2 extra bits at the bottom. Sending only 10 bits gives the wrong value.",
+   "Make CS transitions while SCLK is low (datasheet). Changing CS during a clock pulse can corrupt the word."
+  ],
+  "sources": [
+   {
+    "label": "TI TLC5615 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/tlc5615.pdf",
+    "used_for": "pinout, 12-bit frame, output gain of 2, supply range, serial timing"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet.",
+  "code": {
+   "title": "Sweep the DAC",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tlc5615_sweep/tlc5615_sweep.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tlc5615/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tlc5615/model.glb"
+ }
+}

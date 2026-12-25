@@ -1,0 +1,93 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bourns-mfr010",
+  "name": "PTC resettable fuse 0.10 A hold (Bourns MF-R010)",
+  "category": "basic",
+  "summary": "A radial polymer fuse that trips when the current goes too high, then resets itself after the fault is removed and it cools.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Max DC voltage (Vmax)",
+    "60 V"
+   ],
+   [
+    "Max interrupt current (Imax)",
+    "40 A"
+   ],
+   [
+    "Hold current (Ihold)",
+    "0.10 A"
+   ],
+   [
+    "Trip current (Itrip)",
+    "0.20 A"
+   ],
+   [
+    "Initial resistance",
+    "2.50 to 4.50 Ohm"
+   ],
+   [
+    "Max time to trip",
+    "0.38 s at 4.0 A (23 C, still air)"
+   ],
+   [
+    "Body",
+    "7.4 mm dia x 12.7 mm max"
+   ],
+   [
+    "Lead spacing",
+    "5.1 mm (+/- 0.7)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "P1",
+    "name": "Lead 1",
+    "kind": "lead",
+    "text": "One lead. A PTC fuse has no polarity: either lead can be the supply side.",
+    "tags": [
+     "lead 1"
+    ]
+   },
+   {
+    "id": "P2",
+    "name": "Lead 2",
+    "kind": "lead",
+    "text": "The other lead. It goes to the load.",
+    "tags": [
+     "lead 2"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "ptc",
+    "name": "PTC polymer disc",
+    "text": "A conductive polymer that heats up and turns resistive when the current is too high. It resets when it cools."
+   }
+  ],
+  "gotchas": [
+   "It is slow: a trip takes time (0.38 s at 4 A here). It protects against sustained overcurrent, not a short that you want to stop at once.",
+   "It can get very hot while tripped. Do not touch it, and do not put it in a fully enclosed spot with no airflow.",
+   "The hold current (0.10 A) is the current it keeps conducting. A load above that for long enough trips it: size it for the load, not for the supply."
+  ],
+  "sources": [
+   {
+    "label": "Bourns MF-R series PTC resettable fuse datasheet (PDF)",
+    "url": "https://www.bourns.com/docs/Product-Datasheets/mfr.pdf",
+    "used_for": "MF-R010 row: Vmax 60 V, Imax 40 A, Ihold 0.10 A, Itrip 0.20 A, initial resistance 2.5 to 4.5 Ohm, 0.38 s at 4.0 A, 7.4 x 12.7 mm, 5.1 mm lead spacing"
+   }
+  ],
+  "model_notes": "Body diameter, height, lead spacing and lead diameter are from the MF-R product dimension table. The disc thickness and the lead length are approximate: the table gives the body height and lead minimum only.",
+  "code": {
+   "title": "Fuse note",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mfr010_note/mfr010_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bourns-mfr010/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bourns-mfr010/model.glb"
+ }
+}

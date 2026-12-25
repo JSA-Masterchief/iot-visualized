@@ -1,0 +1,105 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "2n2907a-to18",
+  "name": "2N2907A PNP transistor (TO-18 metal can)",
+  "category": "basic",
+  "summary": "The PNP partner of the 2N2222A in a small metal can. It switches the high side: a low signal on the base turns the load on.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Collector-emitter voltage (VCEO)",
+    "-60 V max (PNP)"
+   ],
+   [
+    "Collector current, continuous",
+    "-600 mA max"
+   ],
+   [
+    "Package",
+    "TO-18 metal can, 3 leads (case 206AA)"
+   ],
+   [
+    "Lead length",
+    "12.7 mm min"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter (pin 1)",
+    "kind": "lead",
+    "text": "Pin 1 on the datasheet. Goes to the positive supply (5 V in the example). Current flows in here.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base (pin 2)",
+    "kind": "lead",
+    "text": "Pin 2. Pulled low to turn the transistor on. Always through a resistor (1 kOhm from a 5 V pin).",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector (pin 3)",
+    "kind": "lead",
+    "text": "Pin 3. Goes to the high side of the load; the load's other end goes to ground.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "The PNP chip inside the can. Base current pulls the emitter-to-collector current on."
+   },
+   {
+    "id": "can",
+    "name": "Metal can",
+    "text": "A steel can. It gets warm: the power limit is 500 mW total."
+   }
+  ],
+  "gotchas": [
+   "Pin order is by the datasheet: 1 emitter, 2 base, 3 collector. A PNP is the mirror image of the NPN: the emitter is the one on the supply.",
+   "A PNP on the high side turns on with a LOW base. Make sure the sketch's logic matches, or the load stays on.",
+   "Keep the base resistor. Without it a 5 V logic pin can overload the base junction."
+  ],
+  "wiring": [
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D9",
+    "via": "1 kOhm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi 2N2907A datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/2n2907a-d.pdf",
+    "used_for": "Pin 1 emitter, 2 base, 3 collector; VCEO -60 V; IC -600 mA; TO-18 package (case 206AA)"
+   }
+  ],
+  "model_notes": "Can diameter and height are from the TO-18 package drawing. The lead circle is approximate. The lead length is the datasheet minimum.",
+  "code": {
+   "title": "High-side switch",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/2n2907a_to18/2n2907a_to18.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/2n2907a-to18/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/2n2907a-to18/model.glb"
+ }
+}

@@ -1,0 +1,297 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd4048b",
+  "name": "CD4048B expandable 8-input gate",
+  "category": "ic",
+  "summary": "One 8-input multifunction gate. Four control inputs (Ka to Kd) choose NOR, OR, AND, NAND or a mix, with a 3-state output.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply (VDD)",
+    "3 to 18 V (recommended range)"
+   ],
+   [
+    "Inputs",
+    "8 (A to H) plus EXPAND"
+   ],
+   [
+    "Function select",
+    "Ka, Kb, Kc (function), Kd (output enable)"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "J",
+    "name": "J (output)",
+    "kind": "sig_out",
+    "text": "Output J. Function set by Ka, Kb, Kc. 3-state when Kd is LOW.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "KD",
+    "name": "Kd",
+    "kind": "sig_in",
+    "text": "Output control. HIGH: normal output. LOW: output is high impedance.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "H",
+    "name": "H",
+    "kind": "sig_in",
+    "text": "Gate input H.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "G",
+    "name": "G",
+    "kind": "sig_in",
+    "text": "Gate input G.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "F",
+    "name": "F",
+    "kind": "sig_in",
+    "text": "Gate input F.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "E",
+    "kind": "sig_in",
+    "text": "Gate input E.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "KB",
+    "name": "Kb",
+    "kind": "sig_in",
+    "text": "Function select bit b.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground (0 V).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "KC",
+    "name": "Kc",
+    "kind": "sig_in",
+    "text": "Function select bit c.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "KA",
+    "name": "Ka",
+    "kind": "sig_in",
+    "text": "Function select bit a.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "sig_in",
+    "text": "Gate input D.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "sig_in",
+    "text": "Gate input C.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "sig_in",
+    "text": "Gate input B.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "Gate input A.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "EXP",
+    "name": "EXPAND",
+    "kind": "sig_in",
+    "text": "Expand input. Tie LOW when not expanding to more inputs.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 3 to 18 V (recommended range). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     3.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "An 8-input gate that can act as NOR, OR, AND, NAND, AND/NOR or AND/OR, selected by three control bits, with a 3-state output."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Function table (datasheet, EXPAND = 0): Ka Kb Kc = 000 gives NOR, 001 OR, 010 OR/AND, 011 OR/NAND, 100 AND, 101 NAND, 110 AND/NOR, 111 AND/OR.",
+   "Unused inputs must go to a rail. The datasheet ties them to VSS for the NOR/OR functions (Ka = 0) and to VDD for the AND functions (Ka = 1).",
+   "Kd = 0 makes the output high impedance. Tie Kd HIGH for a normal output.",
+   "Pin 8 is VSS and pin 16 is VDD. Pin 15 is EXPAND, which must be LOW unless you are cascading."
+  ],
+  "wiring": [
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_2"
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "F",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "H",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "EXP",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "KA",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "KB",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "KC",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "KD",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "J",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD4048B datasheet (PDF, Harris scan, SCHS045C)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd4048b.pdf",
+    "used_for": "terminal assignment (page 1 of the PDF), function truth table with Ka/Kb/Kc and unused-input rule (page 4)"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4048B datasheet.",
+  "code": {
+   "title": "NOR of four inputs",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/nor8_cd4048b/nor8_cd4048b.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd4048b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd4048b/model.glb"
+ }
+}

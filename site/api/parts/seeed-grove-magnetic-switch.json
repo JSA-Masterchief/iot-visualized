@@ -1,0 +1,117 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-magnetic-switch",
+  "name": "Grove magnetic switch (reed)",
+  "category": "sensor",
+  "summary": "A reed switch on a Grove module. Its output goes HIGH when a magnet comes close, and LOW again when the magnet moves away.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Working voltage",
+    "3.3 to 5.25 V, 5.0 V typical (wiki table)"
+   ],
+   [
+    "Switched power",
+    "10 W (wiki table)"
+   ],
+   [
+    "Switched voltage",
+    "AC RMS up to 140 V (wiki table)"
+   ],
+   [
+    "Switched current",
+    "DC up to 500 mA (wiki table)"
+   ],
+   [
+    "Carry current",
+    "DC up to 0.5 A (wiki table)"
+   ],
+   [
+    "Contact resistance",
+    "under 200 mOhm (wiki table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "sig_out",
+    "text": "Digital output: LOW normally, HIGH when a magnet is near (wiki). The wiki wires it to D2.",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not used, per the wiki.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 3.3 to 5.25 V (wiki table). Use the Uno's 5V pin.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.25
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "reed",
+    "name": "Reed switch CT10",
+    "text": "A sealed glass reed switch, single pole single throw, normally open (wiki). A magnet closes its contacts."
+   }
+  ],
+  "gotchas": [
+   "The contacts are rated only for small loads (the wiki gives 500 mA DC). Do not switch a motor or a mains load with it.",
+   "The output goes HIGH with a magnet near (wiki). The wiki says a permanent magnet, an electromagnet or both can close the switch.",
+   "The reed switch is a mechanical contact. It can bounce when the magnet moves, so add a short delay if you count events.",
+   "Wire VCC to 3.3 V or 5 V as the wiki table allows; the wiki's demo uses 5 V on D2."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove Magnetic Switch",
+    "url": "https://wiki.seeedstudio.com/Grove-Magnetic_Switch/",
+    "used_for": "CT10 normally open reed switch, 3.3 to 5.25 V table, switched power, voltage and current table, LOW-normally / HIGH-with-magnet behaviour, D2 demo wiring"
+   }
+  ],
+  "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The reed capsule is a simplified cylinder placed by eye.",
+  "code": {
+   "title": "Show magnet on the built-in LED",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_magnet/read_magnet.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-magnetic-switch/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-magnetic-switch/model.glb"
+ }
+}

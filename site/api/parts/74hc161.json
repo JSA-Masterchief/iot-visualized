@@ -1,0 +1,281 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74hc161",
+  "name": "74HC161 4-bit synchronous counter",
+  "category": "ic",
+  "summary": "A presettable 4-bit binary counter (0-15) with carry out for chaining. All outputs change together on the clock edge.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "2 to 6 V"
+   ],
+   [
+    "Count",
+    "0-15 binary, synchronous"
+   ],
+   [
+    "Clear",
+    "asynchronous, active low"
+   ],
+   [
+    "Output drive",
+    "4 mA at 5 V"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CLR",
+    "name": "CLR (low)",
+    "kind": "sig_in",
+    "text": "Clear, active low and asynchronous: low forces all outputs to 0 at once. Tie to VCC normally.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "CLK",
+    "name": "CLK",
+    "kind": "sig_in",
+    "text": "Clock: the count advances on the rising edge.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "Preset data bit A (least significant), loaded when LOAD is low on a clock edge.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "sig_in",
+    "text": "Preset data bit B.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "sig_in",
+    "text": "Preset data bit C.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "sig_in",
+    "text": "Preset data bit D (most significant).",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "ENP",
+    "name": "ENP",
+    "kind": "sig_in",
+    "text": "Count enable P. Both ENP and ENT must be high to count.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "LOAD",
+    "name": "LOAD (low)",
+    "kind": "sig_in",
+    "text": "Load, active low and synchronous: low copies A-D into the counter on the next clock edge.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "ENT",
+    "name": "ENT",
+    "kind": "sig_in",
+    "text": "Count enable T. Also enables the ripple carry output; chain it from the previous counter's RCO.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "QD",
+    "name": "QD",
+    "kind": "sig_out",
+    "text": "Count bit D (most significant, worth 8).",
+    "tags": [
+     "pin 11"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "QC",
+    "name": "QC",
+    "kind": "sig_out",
+    "text": "Count bit C (worth 4).",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "QB",
+    "name": "QB",
+    "kind": "sig_out",
+    "text": "Count bit B (worth 2).",
+    "tags": [
+     "pin 13"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "QA",
+    "name": "QA",
+    "kind": "sig_out",
+    "text": "Count bit A (least significant, worth 1).",
+    "tags": [
+     "pin 14"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RCO",
+    "name": "RCO",
+    "kind": "sig_out",
+    "text": "Ripple carry out: high while the count is 15 and ENT is high. Feed it to the next counter's ENT.",
+    "tags": [
+     "pin 15"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 2 to 6 V. Put a 100 nF capacitor from here to GND, close to the chip.",
+    "tags": [
+     "pin 16",
+     "2-6 V"
+    ],
+    "accepts": [
+     2.0,
+     6.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Four flip-flops with look-ahead carry logic, clocked together (synchronous)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Both ENP and ENT must be high or it will not count.",
+   "CLR acts immediately; LOAD waits for the next clock edge. The 74HC163 is the same chip with a clear that also waits for the clock.",
+   "The outputs are in reverse order on the right side: QA is pin 14, QD is pin 11.",
+   "A noisy or bouncing clock (for example a push button) counts many times per press."
+  ],
+  "wiring": [
+   {
+    "pin": "CLK",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "QA",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "QB",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "QC",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "QD",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "CLR",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "LOAD",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "ENP",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "ENT",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI SN74HC161 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc161.pdf",
+    "used_for": "pinout, supply range, clear/load behaviour, output drive"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-16_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet (N/PDIP package).",
+  "code": {
+   "title": "Count clock pulses",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/count161/count161.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74hc161/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74hc161/model.glb"
+ }
+}

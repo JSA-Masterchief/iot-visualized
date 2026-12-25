@@ -1,0 +1,103 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tip125",
+  "name": "TIP125 PNP Darlington transistor",
+  "category": "basic",
+  "summary": "The PNP Darlington partner of the TIP120: switches a 5 A load on the high side from a small base current.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP Darlington, TO-220"
+   ],
+   [
+    "Collector current",
+    "5 A"
+   ],
+   [
+    "Collector-emitter voltage",
+    "60 V (TIP125)"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pulled low to turn on, through a resistor.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "To the load. The tab is also the collector.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (collector)",
+    "text": "Electrically the collector. Insulate it from a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "PNP Darlington pair",
+    "text": "Two PNP transistors in one package, with built-in base-emitter resistors."
+   }
+  ],
+  "gotchas": [
+   "It turns on when the base is pulled LOW.",
+   "Like the TIP120 family it is a Darlington: it runs hot at high current, so heatsink it for amps.",
+   "Motors and solenoids need a flyback diode."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:5V"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ON Semiconductor TIP120 / TIP121 / TIP122 datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/tip120-d.pdf",
+    "used_for": "same family sheet covers TIP125-127 (PNP): pin order, 60 V for TIP125"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet.",
+  "code": {
+   "title": "High-side switch",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_tip125/switch_tip125.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tip125/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tip125/model.glb"
+ }
+}

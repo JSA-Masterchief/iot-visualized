@@ -1,0 +1,239 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd74hc4016",
+  "name": "CD74HC4016 quad bilateral switch",
+  "category": "ic",
+  "summary": "Four digitally controlled analog switches. Each one connects its nY and nZ terminals when its enable (nE) is HIGH. Signals can go between 0 V and 10 V.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "2 V to 10 V (HC)"
+   ],
+   [
+    "Function",
+    "quad bilateral switch (analog), enable HIGH = on"
+   ],
+   [
+    "Analog range",
+    "0 V to 10 V (datasheet)"
+   ],
+   [
+    "Package",
+    "DIP-14"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "1Y",
+    "name": "1Y",
+    "kind": "analog",
+    "text": "Switch 1, terminal Y (analog).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "1Z",
+    "name": "1Z",
+    "kind": "analog",
+    "text": "Switch 1, terminal Z (analog).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "2Z",
+    "name": "2Z",
+    "kind": "analog",
+    "text": "Switch 2, terminal Z (analog).",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "2Y",
+    "name": "2Y",
+    "kind": "analog",
+    "text": "Switch 2, terminal Y (analog).",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "2E",
+    "name": "2E",
+    "kind": "sig_in",
+    "text": "Enable for switch 2. HIGH closes the switch.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "3E",
+    "name": "3E",
+    "kind": "sig_in",
+    "text": "Enable for switch 3. HIGH closes the switch.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "3Y",
+    "name": "3Y",
+    "kind": "analog",
+    "text": "Switch 3, terminal Y (analog).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "3Z",
+    "name": "3Z",
+    "kind": "analog",
+    "text": "Switch 3, terminal Z (analog).",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "4Z",
+    "name": "4Z",
+    "kind": "analog",
+    "text": "Switch 4, terminal Z (analog).",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "4Y",
+    "name": "4Y",
+    "kind": "analog",
+    "text": "Switch 4, terminal Y (analog).",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "4E",
+    "name": "4E",
+    "kind": "sig_in",
+    "text": "Enable for switch 4. HIGH closes the switch.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "1E",
+    "name": "1E",
+    "kind": "sig_in",
+    "text": "Enable for switch 1. HIGH closes the switch.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Positive supply, 2 V to 10 V. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+    "tags": [
+     "pin 14"
+    ],
+    "accepts": [
+     2.0,
+     10.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "The CMOS logic of this part: gates, flip-flops or switches, depending on the family, all on one silicon die."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The switches pass analog signals in both directions. Y and Z are interchangeable.",
+   "The enables are active HIGH: the switch is on when nE is HIGH. Other quad switches in this library (for example the 74HC4066) have their own pin numbers; check each part's pins.",
+   "Keep the analog voltage between GND and VCC on the switch terminals, and make sure VCC is at least as high as the signals you pass."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "1E",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "1Y",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "1Z",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "2E",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "3E",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "4E",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD74HC4016 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd74hc4016.pdf",
+    "used_for": "pin table (top view), description (switches nY-nZ, active-high enable nE), analog input 0 V to 10 V, 2 V to 10 V supply"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet (pin table and top-view drawing).",
+  "code": {
+   "title": "Switch one channel",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch4016/switch4016.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd74hc4016/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd74hc4016/model.glb"
+ }
+}

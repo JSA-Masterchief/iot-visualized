@@ -1,0 +1,162 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "hc-sr04",
+  "name": "HC-SR04",
+  "category": "sensor",
+  "summary": "Ultrasonic distance sensor. It chirps at 40 kHz, listens for the echo, and tells you how long the sound took: from 2 cm to about 4 m.",
+  "interfaces": [
+   "Digital pulse"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "5 V (classic board); newer clones accept 3 to 5.5 V"
+   ],
+   [
+    "Current",
+    "about 15 mA"
+   ],
+   [
+    "Range",
+    "2 cm to 4 m"
+   ],
+   [
+    "Measuring angle",
+    "15 degrees (datasheet); the Handson guide shows best results within 30"
+   ],
+   [
+    "Frequency",
+    "40 kHz"
+   ],
+   [
+    "Trigger",
+    "10 us high pulse on TRIG"
+   ],
+   [
+    "Echo",
+    "high for the round-trip time, at VCC level"
+   ],
+   [
+    "Size",
+    "45 x 20 x 15 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "accepts": [
+     4.5,
+     5.5
+    ],
+    "text": "Power. The original HC-SR04 needs 5 V and gives short or zero readings on 3.3 V. Some newer clones (marked RCWL-9610 or HC-SR04P) work from 3 V, so check yours.",
+    "tags": [
+     "5 V"
+    ]
+   },
+   {
+    "id": "TRIG",
+    "name": "TRIG",
+    "kind": "sig_in",
+    "min_high_v": 2.0,
+    "text": "Trigger input. A 10 microsecond high pulse starts one measurement: the module fires 8 cycles of 40 kHz sound.",
+    "tags": [
+     "input",
+     "10 us pulse"
+    ]
+   },
+   {
+    "id": "ECHO",
+    "name": "ECHO",
+    "kind": "sig_out",
+    "drives_v": 5.0,
+    "warn": true,
+    "text": "Echo output. It goes high when the sound leaves and low when the echo comes back. Distance in cm = high time in microseconds / 58. On a 5 V supply this pin outputs 5 V, which is too much for an ESP32 or Raspberry Pi without a voltage divider.",
+    "tags": [
+     "output",
+     "5 V high"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. Share it with your board.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "tx",
+    "name": "Transmitter (T)",
+    "text": "A piezo speaker tuned to 40 kHz, far above human hearing. It sends out a short burst of 8 cycles when triggered."
+   },
+   {
+    "id": "rx",
+    "name": "Receiver (R)",
+    "text": "A matching piezo microphone. It picks up the faint echo, which the amplifier on the back boosts before the timer stops."
+   },
+   {
+    "id": "crystal",
+    "name": "Crystal",
+    "text": "Clocks the small controller on the back that generates the 40 kHz burst and times the echo."
+   },
+   {
+    "id": "chips",
+    "name": "Driver and amplifier chips",
+    "text": "On the back: a driver that swings the transmitter harder than 5 V, an op-amp that amplifies the echo, and a small controller."
+   }
+  ],
+  "gotchas": [
+   "ECHO outputs 5 V. Into an ESP32 or Pi it needs a divider, for example 1 kOhm then 2 kOhm to ground, read from the middle.",
+   "Soft, angled or very small objects scatter the sound and read as nothing or as maximum range.",
+   "Two HC-SR04s firing at once hear each other. Trigger them one after another.",
+   "pulseIn() waits up to 1 second by default if no echo comes back. Pass a timeout, such as 30000 us, so your loop keeps running.",
+   "Readings closer than about 2 cm are unreliable: the echo arrives while the transmitter is still ringing.",
+   "Speed of sound changes with temperature (about 0.6 m/s per degree C). For precise work, correct with a temperature sensor."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "TRIG",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "ECHO",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Handson Technology HC-SR04 user guide (PDF)",
+    "url": "https://digsys.upc.edu/csd/units/TIMER/HC_SR04_Ultrasonic.pdf",
+    "used_for": "mechanical dimensions, pinout, timing"
+   },
+   {
+    "label": "HC-SR04 datasheet (Elec Freaks, PDF)",
+    "url": "https://cse.unl.edu/~jfalkinburg/cse_courses/2019/236/HC-SR04.pdf",
+    "used_for": "5 V supply, 15 mA, range, 10 us trigger, distance = us / 58"
+   }
+  ],
+  "model_notes": "Board size, transducer span, height and the 40 mm hole spacing follow the Handson drawing. The crystal, the chips on the back and the short-side hole spacing are approximate.",
+  "code": {
+   "title": "Distance in cm on an Uno",
+   "file": "code/distance/distance.ino",
+   "fqbn": "arduino:avr:uno",
+   "libraries": []
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/hc-sr04/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/hc-sr04/model.glb"
+ }
+}

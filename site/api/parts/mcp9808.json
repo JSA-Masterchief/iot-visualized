@@ -1,0 +1,150 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp9808",
+  "name": "MCP9808 temperature sensor (Adafruit)",
+  "category": "sensor",
+  "summary": "A precise digital thermometer, 0.25 C typical accuracy, with eight possible addresses so you can put many on one bus.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Range",
+    "-40 to 125 C"
+   ],
+   [
+    "Accuracy",
+    "0.25 C typical"
+   ],
+   [
+    "Supply",
+    "2.7 to 5.5 V"
+   ],
+   [
+    "I2C address",
+    "0x18 to 0x1F"
+   ],
+   [
+    "Board",
+    "21 x 13 x 2 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "Vdd",
+    "name": "Vdd",
+    "kind": "power",
+    "text": "Power, 2.7 to 5.5 V, straight to the chip (no regulator on this board).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.5
+    ]
+   },
+   {
+    "id": "Gnd",
+    "name": "Gnd",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock. Level-shifted on the board and pulled up, so it works with 3.3 V and 5 V boards.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. Level-shifted and pulled up on the board.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "Alert",
+    "name": "Alert",
+    "kind": "sig_out",
+    "text": "Alert output, open drain: active when the temperature passes a limit you set.",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "sig_in",
+    "text": "Address bit 0 (pulled low on the board).",
+    "tags": []
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "sig_in",
+    "text": "Address bit 1.",
+    "tags": []
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "sig_in",
+    "text": "Address bit 2.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "MCP9808",
+    "text": "The MCP9808 itself: the sensor and its converter, with everything else on the board supporting it."
+   }
+  ],
+  "gotchas": [
+   "There is no regulator: VDD powers the chip directly, 2.7 to 5.5 V.",
+   "Set A0-A2 differently on each sensor before putting several on one bus."
+  ],
+  "wiring": [
+   {
+    "pin": "Vdd",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "Gnd",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:A5"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:A4"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 1782: MCP9808 temperature sensor (Adafruit)",
+    "url": "https://www.adafruit.com/product/1782",
+    "used_for": "specifications, I2C address, supply, dimensions"
+   },
+   {
+    "label": "Adafruit PCB files: Adafruit-MCP9808-Breakout-PCB",
+    "url": "https://github.com/adafruit/Adafruit-MCP9808-Breakout-PCB",
+    "used_for": "board outline, header positions and labels, component placement"
+   }
+  ],
+  "model_notes": "Board outline, holes, header and component positions come from Adafruit's Eagle file in Adafruit-MCP9808-Breakout-PCB (the revision published there; newer boards may differ slightly). Component bodies are simplified boxes.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp9808/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp9808/model.glb"
+ }
+}

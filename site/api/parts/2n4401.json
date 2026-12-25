@@ -1,0 +1,111 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "2n4401",
+  "name": "2N4401 NPN transistor",
+  "category": "basic",
+  "summary": "A general-purpose NPN in a TO-92 case. It switches up to 600 mA from a logic pin and is the usual next step up from the BC547.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN, TO-92"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "40 V"
+   ],
+   [
+    "Collector-base voltage (VCBO)",
+    "60 V"
+   ],
+   [
+    "Emitter-base voltage",
+    "6 V"
+   ],
+   [
+    "Collector current",
+    "600 mA continuous"
+   ],
+   [
+    "Power",
+    "625 mW at ambient 25 C"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 1 (left, flat face toward you). To ground in a low-side switch.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 2. The control input, always through a resistor (4.7 kOhm from a 5 V pin is a starting value for small loads).",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 3. The load's low side goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 (E) is on the left."
+   }
+  ],
+  "gotchas": [
+   "Its pin order is E-B-C. The BC547 is C-B-E, so the two are wired differently even though both are NPN TO-92 parts.",
+   "600 mA and 40 V are the limits. A relay coil or small motor needs a flyback diode across it.",
+   "Always use a base resistor: a bare base pin from 5 V will overload the Uno pin."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "4.7 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ON Semiconductor 2N4401 datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/2n4401-d.pdf",
+    "used_for": "pin order from the package drawing (1 emitter, 2 base, 3 collector), 40 V, 60 V, 6 V, 600 mA, 625 mW"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; the pin order follows the datasheet's drawing. The body marking is illustrative.",
+  "code": {
+   "title": "Switch an LED or relay",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_2n4401/switch_2n4401.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/2n4401/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/2n4401/model.glb"
+ }
+}

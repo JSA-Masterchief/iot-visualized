@@ -1,0 +1,294 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74act157",
+  "name": "CD74ACT157 quad 2-to-1 data selector/multiplexer",
+  "category": "ic",
+  "summary": "Four 2-to-1 selectors sharing one select line, in TTL-compatible ACT logic. The select line picks the A or the B input for all four channels at once, and the strobe forces every output LOW.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "4.5 V to 5.5 V"
+   ],
+   [
+    "Logic family",
+    "74ACT quad 2-to-1 multiplexer"
+   ],
+   [
+    "Input levels",
+    "TTL-voltage compatible (datasheet features)"
+   ],
+   [
+    "Select",
+    "A/B: LOW = A inputs, HIGH = B inputs"
+   ],
+   [
+    "Strobe",
+    "G, active LOW"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "S",
+    "name": "A/B (select)",
+    "kind": "sig_in",
+    "text": "Select input. LOW chooses the A inputs (1A to 4A); HIGH chooses the B inputs (1B to 4B).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "1A",
+    "name": "1A",
+    "kind": "sig_in",
+    "text": "Channel 1, data input A.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "1B",
+    "name": "1B",
+    "kind": "sig_in",
+    "text": "Channel 1, data input B.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "1Y",
+    "name": "1Y",
+    "kind": "sig_out",
+    "text": "Channel 1, data output.",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "2A",
+    "name": "2A",
+    "kind": "sig_in",
+    "text": "Channel 2, data input A.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "2B",
+    "name": "2B",
+    "kind": "sig_in",
+    "text": "Channel 2, data input B.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "2Y",
+    "name": "2Y",
+    "kind": "sig_out",
+    "text": "Channel 2, data output.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "3Y",
+    "name": "3Y",
+    "kind": "sig_out",
+    "text": "Channel 3, data output.",
+    "tags": [
+     "pin 9"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "3B",
+    "name": "3B",
+    "kind": "sig_in",
+    "text": "Channel 3, data input B.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "3A",
+    "name": "3A",
+    "kind": "sig_in",
+    "text": "Channel 3, data input A.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "4Y",
+    "name": "4Y",
+    "kind": "sig_out",
+    "text": "Channel 4, data output.",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "4B",
+    "name": "4B",
+    "kind": "sig_in",
+    "text": "Channel 4, data input B.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "4A",
+    "name": "4A",
+    "kind": "sig_in",
+    "text": "Channel 4, data input A.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "G",
+    "name": "G (output strobe, active low)",
+    "kind": "sig_in",
+    "text": "Output strobe, active LOW. HIGH forces all four outputs LOW. Tied LOW here (enabled).",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Positive supply, 4.5 V to 5.5 V. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     4.5,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Four 2-input multiplexers sharing one select input (A/B) and one active-LOW strobe (G)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "ACT types are TTL-voltage compatible and need 4.5 V to 5.5 V (datasheet features). Do not run them from a 3.3 V supply.",
+   "The strobe is active LOW. G HIGH forces every output LOW (it is not high impedance); G LOW enables the mux.",
+   "The datasheet's TYPE column lists 1Y to 4Y as inputs (I). They are outputs, as the drawing and function table show.",
+   "The datasheet also draws a BQB (WQFN) package with different pin numbers. This DIP uses the D, N, PW numbering."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "S",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "1A",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "1B",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "1Y",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "2A",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "2B",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "3A",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "3B",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "4A",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "4B",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "CD74ACT157 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd74act157.pdf",
+    "used_for": "DIP drawing (Figure 4-2, D, N, PW package), pin table and function table (Table 7-1)"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Pin numbers and names follow the TI CD74ACT157 datasheet's drawing and pin table.  Body length and width are derived from the pitch; body height, lead shape and the marking text are approximate.",
+  "code": {
+   "title": "CD74ACT157: quad 2-to-1 mux, channel 1 used",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mux157_act/mux157_act.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74act157/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74act157/model.glb"
+ }
+}

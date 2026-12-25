@@ -1,0 +1,243 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd4046b",
+  "name": "CD4046B micropower phase-locked loop",
+  "category": "ic",
+  "summary": "A phase-locked loop: a low-power VCO, two phase comparators and a source-follower output. R1 and C1 (not on the chip) set the VCO frequency.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "parametric ratings at 5 V, 10 V and 15 V; absolute maximum VDD 20 V (datasheet)"
+   ],
+   [
+    "VCO",
+    "up to about 1.4 MHz at VDD = 10 V, RI = 5 kOhm (datasheet features)"
+   ],
+   [
+    "Power",
+    "70 uW typical at 10 kHz VCO and VDD = 5 V (datasheet)"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "PP",
+    "name": "PHASE PULSES",
+    "kind": "sig_out",
+    "text": "Phase pulses from phase comparator II. Pulses at this output show the loop is out of lock, used for lock indication.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "PC1",
+    "name": "PHASE COMP I OUT",
+    "kind": "sig_out",
+    "text": "Phase comparator I output (exclusive-OR). Average level is VDD/2 when there is no input signal.",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "CIN",
+    "name": "COMPARATOR IN",
+    "kind": "analog",
+    "text": "Comparator input. Feed it the signal to lock to, through a coupling capacitor for small signals.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VCOOUT",
+    "name": "VCO OUT",
+    "kind": "sig_out",
+    "text": "VCO output, a full CMOS-level square wave. Connect it to the frequency divider or back to COMPARATOR IN.",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "INH",
+    "name": "INHIBIT",
+    "kind": "sig_in",
+    "text": "Inhibit. LOW enables the VCO and the source follower. HIGH turns both off to save power.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "C1A",
+    "name": "C1 (1)",
+    "kind": "analog",
+    "text": "One side of the VCO timing capacitor C1.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "C1B",
+    "name": "C1 (2)",
+    "kind": "analog",
+    "text": "The other side of the VCO timing capacitor C1.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground (0 V).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "VCOIN",
+    "name": "VCO IN",
+    "kind": "analog",
+    "text": "VCO control input. It is high impedance: give it a defined voltage, or the VCO frequency wanders.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "DEMOD",
+    "name": "DEMODULATOR OUT",
+    "kind": "analog",
+    "text": "Source-follower output of the VCO control voltage. If used, put a load of 10 kOhm or more from here to VSS. Leave open if not used.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "R1",
+    "name": "R1 to VSS",
+    "kind": "analog",
+    "text": "Frequency-setting resistor R1 is connected from here to VSS.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "R2",
+    "name": "R2 to VSS",
+    "kind": "analog",
+    "text": "Offset resistor R2 is connected from here to VSS (for a frequency offset).",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "PC2",
+    "name": "PHASE COMP II OUT",
+    "kind": "sig_out",
+    "text": "Phase comparator II output (edge-controlled memory network).",
+    "tags": [
+     "pin 13"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SIG",
+    "name": "SIGNAL IN",
+    "kind": "analog",
+    "text": "Signal input to the phase comparator. Its swing must fit within CMOS logic levels, or be AC coupled.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "ZEN",
+    "name": "ZENER",
+    "kind": "analog",
+    "text": "5.2 V zener diode for supply regulation if needed. Leave open if the supply is already regulated.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Positive supply. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     5.0,
+     15.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A CMOS phase-locked loop: a micropower VCO and two phase comparators. Use R1 and C1 to set the VCO range, and feed the comparator a signal to track."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "R1, C1 and R2 are not on the chip. The VCO does not oscillate until you fit them, as the datasheet describes.",
+   "VCO IN (pin 9) must have a defined voltage. A floating VCO IN gives a random frequency.",
+   "The VCO OUT pin is a full logic swing: drive a divider or a counter from it, not a sensor input."
+  ],
+  "wiring": [
+   {
+    "pin": "VCOOUT",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "INH",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD4046B datasheet (PDF, SCHS043)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd4046b.pdf",
+    "used_for": "terminal assignment (16-lead, top view), VCO and comparator descriptions, 5.2 V zener, parametric ratings"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4046B datasheet.",
+  "code": {
+   "title": "Measure the VCO frequency",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/vco_cd4046b/vco_cd4046b.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd4046b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd4046b/model.glb"
+ }
+}

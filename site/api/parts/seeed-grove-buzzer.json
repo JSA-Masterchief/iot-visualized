@@ -1,0 +1,104 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-buzzer",
+  "name": "Grove buzzer (piezo, digital)",
+  "category": "output",
+  "summary": "A piezo buzzer on a Grove module. Drive its signal HIGH and it sounds; LOW and it stops.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.3 V or 5 V (wiki)"
+   ],
+   [
+    "Sound output",
+    "85 dB or more (wiki)"
+   ],
+   [
+    "Resonant frequency",
+    "2300 +/- 300 Hz (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "sig_in",
+    "text": "Signal: HIGH makes the piezo sound (wiki). The wiki wires it to D6. It needs a driven digital output.",
+    "tags": []
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not used, per the wiki's wiring table.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 3.3 V or 5 V (wiki).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "piezo",
+    "name": "Piezo element",
+    "text": "A metal disc on a ceramic element. It makes sound when driven at its resonance, which the wiki gives as 2300 +/- 300 Hz."
+   }
+  ],
+  "gotchas": [
+   "The wiki says a HIGH output sounds the piezo. A steady HIGH gives a steady tone only if the module's circuit oscillates; the sketch toggles it to make a beep.",
+   "Its 2300 Hz resonance is the loudest frequency. For other tones, use the tone() function on the same pin.",
+   "It is a piezo, not a magnetic coil: it draws little current and needs no transistor.",
+   "The wiki's example wires it to D6."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D6"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove - Buzzer",
+    "url": "https://wiki.seeedstudio.com/Grove-Buzzer/",
+    "used_for": "piezo description, 3.3 V / 5 V operating voltage, 85 dB sound output, 2300 Hz resonance, D6 wiring"
+   }
+  ],
+  "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The piezo disc is simplified and placed by eye.",
+  "code": {
+   "title": "Beep on D6",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/beep/beep.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-buzzer/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-buzzer/model.glb"
+ }
+}

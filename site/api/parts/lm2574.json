@@ -1,0 +1,148 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm2574",
+  "name": "LM2574 buck switching regulator",
+  "category": "ic",
+  "summary": "A step-down (buck) switching regulator with an internal switch, rated for 0.5 A output. Fixed and adjustable versions.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Output current",
+    "0.5 A (datasheet)"
+   ],
+   [
+    "Input",
+    "up to 40 V (60 V for the LM2574HV)"
+   ],
+   [
+    "Switching frequency",
+    "52 kHz typical"
+   ],
+   [
+    "Output versions",
+    "fixed and adjustable"
+   ],
+   [
+    "Package",
+    "PDIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "FB",
+    "name": "FB",
+    "kind": "sig_in",
+    "text": "Feedback input (pin 1). For the adjustable version, connect the midpoint of the divider here. For a fixed version, connect the output directly (datasheet).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "SIG_GND",
+    "name": "SIG GND",
+    "kind": "gnd",
+    "text": "Signal ground (pin 2), the reference for the internal circuits. Connect to the system ground.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "ON_OFF",
+    "name": "ON/OFF",
+    "kind": "ctl",
+    "text": "Enable (pin 3). Low turns the regulator on, high turns it off. Do not leave it floating (datasheet).",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "PWR_GND",
+    "name": "PWR GND",
+    "kind": "gnd",
+    "text": "Power ground (pin 4). The return path for the input capacitor and the output switch; keep it short.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "lead",
+    "text": "Input supply (pin 5), up to 40 V (datasheet recommended maximum; 60 V on the LM2574HV). The datasheet gives no minimum in its operating table; the input must sit above the output by the regulator's dropout. Bypass it with CIN close to the pin.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "NC6",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No internal connection (pin 6). Solder it to the PCB for heat transfer (datasheet).",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "OUTPUT",
+    "name": "OUTPUT",
+    "kind": "analog",
+    "text": "Switch output (pin 7), a switching node. Connect the inductor and the cathode of the catch diode here.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "NC8",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No internal connection (pin 8). Solder it to the PCB for heat transfer (datasheet).",
+    "tags": [
+     "pin 8"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Buck regulator die: an internal high-side switch, an oscillator, a comparator and a feedback amplifier with a soft-start."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "It switches the input through an inductor, so it needs a catch diode (a Schottky) from the switch node to ground and an inductor, not just a resistor.",
+   "The output is limited to 0.5 A. A larger load needs a different regulator.",
+   "The switch node swings from below ground to the input voltage. Keep the catch diode and the input capacitor loop short."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "TI LM2574 / LM2574HV simple switcher datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm2574.pdf",
+    "used_for": "pin table (PDIP numbering), 0.5 A output, 40 V and 60 V input limits, 52 kHz oscillator, catch-diode and layout notes"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. Body size and marking text are derived from that footprint; the lead shape is approximate. Pin numbers and names follow the TI datasheet, top view with pin 1 at the notch. The divider on the A0 input is an example; the ratio depends on the resistors you choose.",
+  "code": {
+   "title": "Read the regulator output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/lm2574_read/lm2574_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm2574/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm2574/model.glb"
+ }
+}

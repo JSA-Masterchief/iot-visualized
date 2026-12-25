@@ -1,0 +1,96 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bc327",
+  "name": "BC327 PNP transistor (800 mA)",
+  "category": "basic",
+  "summary": "A PNP with eight times the current of the BC557, for relays and small motors on the high side of a supply.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP, TO-92"
+   ],
+   [
+    "Collector-emitter voltage",
+    "-45 V"
+   ],
+   [
+    "Collector current",
+    "-800 mA"
+   ],
+   [
+    "Power",
+    "625 mW (at 25 C ambient)"
+   ],
+   [
+    "Package",
+    "TO-92"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Connects to the low side of the load.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Control input through a resistor. LOW on the base turns it on.",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Connects to the supply: the high side of the switch.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 (collector) is on the left."
+   }
+  ],
+  "gotchas": [
+   "It looks like the BC557. Check the marking: at 800 mA a BC557 would be overloaded in seconds.",
+   "The 625 mW rating is the limit for heat, so a load near 800 mA needs a MOSFET or a heatsink-rated part, not this one.",
+   "Use a base resistor sized for the current you need: a small base current leaves the transistor only partly on, and it then gets hot."
+  ],
+  "sources": [
+   {
+    "label": "onsemi BC327 datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/bc327-d.pdf",
+    "used_for": "pin order (collector, base, emitter), VCEO -45 V, IC -800 mA, 625 mW"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order follows the datasheet. Body marking is illustrative.",
+  "code": {
+   "title": "Switch a load on the high side",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_bc327/highside_bc327.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bc327/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bc327/model.glb"
+ }
+}

@@ -1,0 +1,293 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd4063b",
+  "name": "CD4063B 4-bit magnitude comparator",
+  "category": "ic",
+  "summary": "Compares two 4-bit words, A3..A0 and B3..B0, and shows A>B, A=B or A<B. Cascade inputs let several chips compare longer words.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "3 to 18 V (recommended range)"
+   ],
+   [
+    "Inputs",
+    "8 data (A0 to A3, B0 to B3) and 3 cascade"
+   ],
+   [
+    "Outputs",
+    "3: A>B, A=B, A<B (buffered)"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B3",
+    "name": "B3",
+    "kind": "sig_in",
+    "text": "Word B, bit 3 (most significant).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "LTIN",
+    "name": "(A<B) IN",
+    "kind": "sig_in",
+    "text": "Cascade input from the lower-order chip: A less than B.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "EQIN",
+    "name": "(A=B) IN",
+    "kind": "sig_in",
+    "text": "Cascade input: A equal to B.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "GTIN",
+    "name": "(A>B) IN",
+    "kind": "sig_in",
+    "text": "Cascade input: A greater than B.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "GTOUT",
+    "name": "(A>B) OUT",
+    "kind": "sig_out",
+    "text": "Output HIGH when A is greater than B.",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "EQOUT",
+    "name": "(A=B) OUT",
+    "kind": "sig_out",
+    "text": "Output HIGH when A equals B.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "LTOUT",
+    "name": "(A<B) OUT",
+    "kind": "sig_out",
+    "text": "Output HIGH when A is less than B.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground (0 V).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "B0",
+    "name": "B0",
+    "kind": "sig_in",
+    "text": "Word B, bit 0 (least significant).",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "sig_in",
+    "text": "Word A, bit 0 (least significant).",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "B1",
+    "name": "B1",
+    "kind": "sig_in",
+    "text": "Word B, bit 1.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "sig_in",
+    "text": "Word A, bit 1.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "sig_in",
+    "text": "Word A, bit 2.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "B2",
+    "name": "B2",
+    "kind": "sig_in",
+    "text": "Word B, bit 2.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "A3",
+    "name": "A3",
+    "kind": "sig_in",
+    "text": "Word A, bit 3 (most significant).",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 3 to 18 V. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     3.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A 4-bit magnitude comparator. The datasheet says it is pin-compatible with the 7485 TTL comparator. It can be cascaded for 8, 12, 16 bits or more."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "For a single chip, tie the cascade inputs as the datasheet says: (A<B) IN low, (A=B) IN high, (A>B) IN low. Leaving them open gives wrong results.",
+   "Word bits are not in order around the chip. A0 is pin 10, A3 is pin 15, B0 is pin 9, B3 is pin 1.",
+   "For longer words, feed the outputs of the lower-order chip into the cascade inputs of the higher-order chip.",
+   "Pin 8 is VSS and pin 16 is VDD."
+  ],
+  "wiring": [
+   {
+    "pin": "A0",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "A1",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "A2",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "A3",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "B0",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "B1",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "B2",
+    "to": "arduino-uno-r3:D8"
+   },
+   {
+    "pin": "B3",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "GTOUT",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "EQOUT",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "LTOUT",
+    "to": "arduino-uno-r3:D12"
+   },
+   {
+    "pin": "LTIN",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "EQIN",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "GTIN",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD4063B datasheet (PDF, SCHS050C)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd4063b.pdf",
+    "used_for": "TERMINAL ASSIGNMENT drawing (16-lead, top view, read at 6x), single-chip cascade connections from the text"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4063B datasheet.",
+  "code": {
+   "title": "Compare two 4-bit numbers",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/cmp4_cd4063b/cmp4_cd4063b.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd4063b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd4063b/model.glb"
+ }
+}

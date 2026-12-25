@@ -1,0 +1,108 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bc557",
+  "name": "BC557 PNP transistor",
+  "category": "basic",
+  "summary": "The small PNP partner of the BC547: switches a load on the high side, from a logic pin through a resistor.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP, TO-92"
+   ],
+   [
+    "Collector-emitter voltage",
+    "-45 V"
+   ],
+   [
+    "Collector current",
+    "-100 mA"
+   ],
+   [
+    "Power",
+    "625 mW"
+   ],
+   [
+    "Package",
+    "TO-92"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Connects to the low side of the load. The other end of the load goes to GND.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Control input, always through a resistor (about 4.7 kOhm to the Arduino pin). LOW on the base turns it on.",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Connects to the supply (+5 V or +12 V). This is the high side of the switch.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 (collector) is on the left."
+   }
+  ],
+  "gotchas": [
+   "A PNP turns on when its base is pulled below its emitter. Its emitter goes to +V, not GND, which is the opposite of the BC547.",
+   "BC557 and BC327 look almost the same. The number on the body is the only difference, and the BC327 carries eight times the current.",
+   "100 mA and 625 mW are the limits: fine for an LED or a small relay coil, not a motor.",
+   "Always keep a base resistor. Without one the Arduino pin can be overloaded."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "4.7 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:5V"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi BC556B / BC557 datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/bc556b-d.pdf",
+    "used_for": "pin order (style 17: collector, base, emitter), VCEO -45 V, IC -100 mA, 625 mW"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order follows the datasheet. Body marking is illustrative.",
+  "code": {
+   "title": "Switch a load on the high side",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_bc557/highside_bc557.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bc557/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bc557/model.glb"
+ }
+}

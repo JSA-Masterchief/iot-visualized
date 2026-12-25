@@ -1,0 +1,148 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-neokey-1x4-qt",
+  "name": "NeoKey 1x4 QT I2C (Adafruit)",
+  "category": "module",
+  "summary": "Four mechanical key switches with NeoPixel backlights, on a seesaw I2C chip with STEMMA QT connectors.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Keys",
+    "4 mechanical key switches, each with a NeoPixel"
+   ],
+   [
+    "I2C address",
+    "0x30 by default (guide), up to 0x3F with the jumpers"
+   ],
+   [
+    "Supply",
+    "3 to 5 VDC in, 3.3 V out (up to 100 mA, guide)"
+   ],
+   [
+    "Connectors",
+    "STEMMA QT / Qwiic, plus a header"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3 to 5 VDC. Give it the same voltage as your microcontroller logic (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "3",
+    "name": "3",
+    "kind": "power",
+    "text": "3.3 V output from the onboard regulator, up to 100 mA (guide).",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "M",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground (labelled - on the board): the common ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "sig_in",
+    "text": "I2C clock, level shifted so 3 to 5 V logic is fine, with a 10K pull-up (guide).",
+    "tags": []
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "io",
+    "text": "I2C data, level shifted, with a 10K pull-up (guide). The level follows the logic side (VIN).",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt. The seesaw chip pulls it low when a key is pressed (guide).",
+    "tags": [],
+    "drives_v": "vcc"
+   }
+  ],
+  "parts": [
+   {
+    "id": "seesaw",
+    "name": "seesaw chip ATSAMD09 (Eagle file)",
+    "text": "The seesaw chip (ATSAMD09 per the Eagle file) that reads the keys, drives the NeoPixels and talks I2C."
+   },
+   {
+    "id": "regulator",
+    "name": "3.3 V regulator (Eagle file)",
+    "text": "The AP2112K-3.3 regulator (part number from the Eagle file) that makes the 3.3 V output."
+   },
+   {
+    "id": "level",
+    "name": "74AHCT1G125 level shifter (Eagle file)",
+    "text": "The level shifter (part number from the Eagle file) on the I2C side."
+   }
+  ],
+  "gotchas": [
+   "The default I2C address is 0x30. Four address jumpers on the back change it (guide).",
+   "INT goes low when a key is pressed (guide).",
+   "The NeoPixels are driven over I2C through the seesaw library, not by a separate data line (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "M",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 4980: NeoKey 1x4 QT I2C - Four Mechanical Key Switches with NeoPixels [STEMMA QT / Qwiic]",
+    "url": "https://www.adafruit.com/product/4980",
+    "used_for": "product name and features"
+   },
+   {
+    "label": "Adafruit NeoKey 1x4 QT I2C guide, pinouts",
+    "url": "https://learn.adafruit.com/neokey-1x4-qt-i2c/pinouts",
+    "used_for": "VIN 3-5 VDC, 3.3 V output up to 100 mA, I2C C and D with level shifting and 10K pull-ups, INT, default address 0x30 and the address jumpers"
+   },
+   {
+    "label": "Adafruit NeoKey 1x4 QT I2C Eagle file (Adafruit NeoKey 1x4 QT I2C.brd)",
+    "url": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB",
+    "used_for": "board outline, holes, header pads and silkscreen labels (VIN, 3, -, C, D, INT)"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads with silkscreen labels and component positions are exact, from https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB (Adafruit NeoKey 1x4 QT I2C.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed. The header pins for the STEMMA QT connectors and the through-hole header are drawn; only the labelled header pads are listed.",
+  "code": {
+   "title": "Scan the I2C bus for the NeoKey",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_neokey/find_neokey.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-neokey-1x4-qt/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-neokey-1x4-qt/model.glb"
+ }
+}

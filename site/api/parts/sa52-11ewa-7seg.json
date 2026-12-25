@@ -1,0 +1,210 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sa52-11ewa-7seg",
+  "name": "0.52 inch 7-segment display, common anode (SA52-11EWA)",
+  "category": "display",
+  "summary": "A single digit made of seven red bars plus a dot. The common pins go to +5 V and each segment is lit by pulling it to ground.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Luminous intensity",
+    "3000 mcd min, 6400 mcd typ at 10 mA (datasheet unit: ucd)"
+   ],
+   [
+    "Digit height",
+    "13.2 mm (0.52 in)"
+   ],
+   [
+    "Peak wavelength",
+    "627 nm typ"
+   ],
+   [
+    "DC forward current",
+    "30 mA max per segment"
+   ],
+   [
+    "Peak forward current",
+    "160 mA (1/10 duty, 0.1 ms)"
+   ],
+   [
+    "Reverse voltage",
+    "5 V max"
+   ],
+   [
+    "Common",
+    "Common anode (pins 3 and 8)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A",
+    "name": "Segment a",
+    "kind": "cathode",
+    "text": "Top bar. Lit when this pin is pulled to ground through a resistor and the commons are at +5 V.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Segment b",
+    "kind": "cathode",
+    "text": "Upper right bar.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Segment c",
+    "kind": "cathode",
+    "text": "Lower right bar.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "Segment d",
+    "kind": "cathode",
+    "text": "Bottom bar.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Segment e",
+    "kind": "cathode",
+    "text": "Lower left bar.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "F",
+    "name": "Segment f",
+    "kind": "cathode",
+    "text": "Upper left bar.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "G",
+    "name": "Segment g",
+    "kind": "cathode",
+    "text": "Middle bar.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "DP",
+    "name": "Decimal point",
+    "kind": "cathode",
+    "text": "The dot, bottom right.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "COM_3",
+    "name": "Common anode (pin 3)",
+    "kind": "anode",
+    "text": "One of two common anodes, tied together inside. Connect to +5 V. Pins 3 and 8 are the same net.",
+    "tags": [
+     "common"
+    ]
+   },
+   {
+    "id": "COM_8",
+    "name": "Common anode (pin 8)",
+    "kind": "anode",
+    "text": "The other common anode, tied to pin 3 inside. Connect to +5 V.",
+    "tags": [
+     "common"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "segments",
+    "name": "Seven LED bars",
+    "text": "Each bar is its own red LED. The common anode ties the bars on one side together."
+   },
+   {
+    "id": "dp",
+    "name": "Decimal point LED",
+    "text": "A small red dot LED at the bottom right."
+   }
+  ],
+  "gotchas": [
+   "Common anode means the commons go to +5 V and the segments go to the pins: the opposite of the 5161AS, which is a common-cathode part.",
+   "Each segment needs its own resistor: 220 Ohm is a safe starting value on 5 V. Check the forward voltage on the datasheet table.",
+   "The pin numbers are not in order: 'a' is pin 7, 'g' is pin 10. Use the table in the datasheet or the pin map on this page, not a guess."
+  ],
+  "wiring": [
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D2",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D3",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:D4",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:D5",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:D6",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "F",
+    "to": "arduino-uno-r3:D7",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:D8",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "DP",
+    "to": "arduino-uno-r3:D9",
+    "via": "220 Ohm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Kingbright SA52-11EWA datasheet (PDF)",
+    "url": "https://www.kingbrightusa.com/images/catalog/SPEC/SA52-11EWA.pdf",
+    "used_for": "Pin map (a=7, b=6, c=4, d=2, e=1, f=9, g=10, DP=5, commons 3 and 8), 13.2 mm digit, 30 mA DC, 5 V reverse"
+   }
+  ],
+  "model_notes": "Body, digit size and the two pin rows are from the Kingbright drawing. The bar shapes, the lit pattern and the decimal point position are approximate.",
+  "code": {
+   "title": "Count 0 to 9",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/count_sa52/count_sa52.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sa52-11ewa-7seg/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sa52-11ewa-7seg/model.glb"
+ }
+}

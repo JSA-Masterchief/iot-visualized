@@ -49,7 +49,102 @@ def load_all():
         f = d / "component.json"
         if f.exists():
             comps[d.name] = json.loads(f.read_text(encoding="utf-8"))
+            caps = d / "pincaps.json"
+            if caps.exists():
+                comps[d.name]["_caps"] = json.loads(caps.read_text(encoding="utf-8"))
     return comps
+
+
+# Pin capabilities live in an optional components/<id>/pincaps.json next to component.json:
+#   {"sources": [{label, url, used_for}], "pins": {"<pin id>": {"caps": [...], "note": "...", "src": [0]}}}
+CAPS = {
+    "adc", "adc1", "adc2", "dac", "pwm", "touch", "interrupt", "wake", "rtc",
+    "i2c_sda", "i2c_scl", "spi_sck", "spi_mosi", "spi_miso", "spi_cs",
+    "uart_tx", "uart_rx", "i2s", "can_tx", "can_rx", "usb_dp", "usb_dm",
+    "jtag", "swd", "led", "rgb_led", "button", "strap", "flash", "psram", "input_only", "output_only",
+}
+
+
+PROJ = ROOT / "projects"
+
+
+def load_projects():
+    """projects/<id>/project.json: a guided build that wires several parts to one board."""
+    out = {}
+    if PROJ.exists():
+        for d in sorted(PROJ.iterdir()):
+            f = d / "project.json"
+            if f.exists():
+                out[d.name] = json.loads(f.read_text(encoding="utf-8"))
+    return out
+
+
+def check_project(pid, pj, comps, errs):
+    E = lambda m: errs.append(f"project {pid}: {m}")
+    for k in ("id", "title", "summary", "level", "board", "parts", "wiring", "steps", "code"):
+        if k not in pj:
+            E(f"missing '{k}'")
+    if pj.get("id") != pid:
+        E("id does not match folder name")
+    board = comps.get(pj.get("board"))
+    if not board or board["category"] != "board":
+        E(f"board '{pj.get('board')}' is not a board on the site"); return
+    refs = {}
+    for p in pj.get("parts", []):
+        if p.get("id") not in comps:
+            E(f"part '{p.get('id')}' does not exist"); continue
+        refs[p["ref"]] = comps[p["id"]]
+    bpins = {q["id"]: q for q in board["pins"]}
+    supply = {}
+    for w in pj.get("wiring", []):
+        ref, _, pin = w.get("from", "").partition(":")
+        if ref in refs and w.get("to") in bpins:
+            sp = next((q for q in refs[ref]["pins"] if q["id"] == pin), None)
+            if sp and sp["kind"] == "power":
+                supply[ref] = bpins[w["to"]].get("volts")
+    for w in pj.get("wiring", []):
+        ref, _, pin = w.get("from", "").partition(":")
+        if ref not in refs:
+            E(f"wire from unknown part ref '{ref}'"); continue
+        sp = next((q for q in refs[ref]["pins"] if q["id"] == pin), None)
+        bp = bpins.get(w.get("to"))
+        if not sp:
+            E(f"{ref} has no pin '{pin}'"); continue
+        if not bp:
+            E(f"{board['id']} has no pin '{w.get('to')}'"); continue
+        for m in check_wire(refs[ref], sp, board, bp, dict(w, supply_v=supply.get(ref))):
+            E(f"{w['from']} -> {w['to']}: {m}")
+    if not (PROJ / pid / pj.get("code", {}).get("file", "_")).exists():
+        E("code file missing")
+    if len(pj.get("steps", [])) < 3:
+        E("needs at least 3 steps")
+
+
+def check_caps(cid, c, errs):
+    pc = c.get("_caps")
+    if not pc:
+        return
+    E = lambda m: errs.append(f"{cid}: pincaps: {m}")
+    srcs = pc.get("sources", [])
+    if not srcs:
+        E("needs at least one source")
+    for s in srcs:
+        if not (s.get("label") and s.get("url", "").startswith(("http://", "https://")) and s.get("used_for")):
+            E(f"source needs label, url and used_for: {s}")
+    pins = {p["id"] for p in c.get("pins", [])}
+    for pid, info in pc.get("pins", {}).items():
+        if pid not in pins:
+            E(f"unknown pin '{pid}'")
+        for cap in info.get("caps", []):
+            if cap not in CAPS:
+                E(f"pin {pid}: unknown capability '{cap}' (allowed: {', '.join(sorted(CAPS))})")
+        if not info.get("caps") and not info.get("note"):
+            E(f"pin {pid}: needs caps or a note")
+        for i in info.get("src", []):
+            if not (isinstance(i, int) and 0 <= i < len(srcs)):
+                E(f"pin {pid}: src index {i} is not a source")
+        if not info.get("src"):
+            E(f"pin {pid}: say which source (src) backs it")
 
 
 def check_component(cid, c, errs):
@@ -220,7 +315,7 @@ def check_wiring(cid, c, comps, errs):
 
 def check_links(comps, errs):
     for cid, c in comps.items():
-        for s in c.get("sources", []):
+        for s in c.get("sources", []) + (c.get("_caps") or {}).get("sources", []):
             req = urllib.request.Request(s["url"], headers={"User-Agent": "Mozilla/5.0 (iot-visualized link check)"})
             try:
                 with urllib.request.urlopen(req, timeout=30) as r:
@@ -274,6 +369,16 @@ def compile_all(comps, errs):
         print(f"  {'ok ' if r.returncode == 0 else 'BAD'} {cid:<18} {c['code']['fqbn']:<20} {size.group(1) + ' bytes' if size else ''}")
         if r.returncode != 0:
             errs.append(f"{cid}: sketch does not compile:\n{r.stderr[-1500:]}")
+    for pid, pj in load_projects().items():
+        if only and pid not in only:
+            continue
+        plibs = [l for l in pj["code"].get("libraries", []) if l not in libs]
+        if plibs and run("lib", "install", *plibs).returncode != 0:
+            errs.append(f"project {pid}: could not install libraries {plibs}")
+        r = run("compile", "--fqbn", pj["code"]["fqbn"], str((PROJ / pid / pj["code"]["file"]).parent))
+        print(f"  {'ok ' if r.returncode == 0 else 'BAD'} project {pid:<22} {pj['code']['fqbn']}")
+        if r.returncode != 0:
+            errs.append(f"project {pid}: sketch does not compile:\n{r.stderr[-1500:]}")
 
 
 def main():
@@ -281,8 +386,12 @@ def main():
     errs = []
     for cid, c in comps.items():
         check_component(cid, c, errs)
+        check_caps(cid, c, errs)
     for cid, c in comps.items():
         check_wiring(cid, c, comps, errs)
+    projects = load_projects()
+    for pid, pj in projects.items():
+        check_project(pid, pj, comps, errs)
     if "--online" in sys.argv:
         print("checking source links")
         check_links(comps, errs)

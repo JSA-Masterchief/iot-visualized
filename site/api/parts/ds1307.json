@@ -1,0 +1,137 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ds1307",
+  "name": "DS1307 real time clock breakout (Adafruit)",
+  "category": "module",
+  "summary": "A DS1307 battery-backed real time clock on a small breakout with a CR1220 coin cell holder, on I2C.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Chip",
+    "DS1307 real time clock (product page)"
+   ],
+   [
+    "Supply",
+    "5 V to the RTC chip; runs on the coin cell when there is no 5 V (guide)"
+   ],
+   [
+    "Default I2C address",
+    "0x68 (product page)"
+   ],
+   [
+    "Battery",
+    "CR1220 coin cell, not included (product page)"
+   ],
+   [
+    "Accuracy",
+    "may lose or gain up to 2 seconds a day (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply to the RTC chip. Without it the chip sleeps on the coin cell (guide).",
+    "tags": [],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (guide). The guide gives A5 on an Uno.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (guide). The guide gives A4 on an Uno.",
+    "tags": []
+   },
+   {
+    "id": "SQW",
+    "name": "SQW",
+    "kind": "sig_out",
+    "text": "Optional square-wave output. It only works if you configure it (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "DS1307 real time clock (Eagle file U1)",
+    "text": "The DS1307 real time clock chip (Eagle file U1, SOIC-8)."
+   },
+   {
+    "id": "coin_cell",
+    "name": "CR1220 coin cell holder (Eagle file B1)",
+    "text": "The CR1220 coin cell position (Eagle file B1). The cell is not included (product page)."
+   }
+  ],
+  "gotchas": [
+   "The DS1307 needs 5 V to work, although it works with 3.3 V logic (product page).",
+   "The coin cell is not included. Buy a CR1220 (product page).",
+   "It is a simple RTC, not a precise one: the product page says it can gain or lose up to 2 seconds a day, and suggests the DS3231 for better accuracy."
+  ],
+  "wiring": [
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 3296: Adafruit DS1307 Real Time Clock Assembled Breakout Board",
+    "url": "https://www.adafruit.com/product/3296",
+    "used_for": "product name, 5 V power, 0x68 address, CR1220 battery not included, accuracy note, dimensions"
+   },
+   {
+    "label": "DS1307 Real Time Clock Breakout Board Kit learn guide, wiring",
+    "url": "https://learn.adafruit.com/ds1307-real-time-clock-breakout-board-kit",
+    "used_for": "the five pins 5V, GND, SCL, SDA, SQW and what each does; SQW is optional"
+   },
+   {
+    "label": "DS1307 breakout Eagle file (DS1307-breakout-board, DS1307 Rev B.brd)",
+    "url": "https://github.com/adafruit/DS1307-breakout-board",
+    "used_for": "board outline, holes, 5-pin header and its labels (5V, GND, SDA, SCL, SQW), the RTC chip and coin cell holder positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads with silkscreen labels and surface-mount positions are exact, from https://github.com/adafruit/DS1307-breakout-board (DS1307 Rev B.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The Eagle file is the board the product page describes (the pinout is the same).",
+  "code": {
+   "title": "Find the DS1307 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_ds1307/find_ds1307.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ds1307/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ds1307/model.glb"
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp4822",
+  "name": "MCP4822 dual 12-bit DAC",
+  "category": "ic",
+  "summary": "Two 12-bit analog outputs set over SPI, with an internal 2.048 V reference.",
+  "interfaces": [
+   "DAC",
+   "SPI"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Resolution",
+    "12 bits, 2 channels"
+   ],
+   [
+    "Output range",
+    "0 to 2.048 V (1x) or 0 to 4.096 V (2x)"
+   ],
+   [
+    "Reference",
+    "internal 2.048 V"
+   ],
+   [
+    "Supply",
+    "2.7 to 5.5 V"
+   ],
+   [
+    "Interface",
+    "SPI up to 20 MHz"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 2.7 to 5.5 V. Put a 100 nF capacitor from here to VSS, close to the chip.",
+    "tags": [
+     "pin 1"
+    ],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   },
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select, active LOW. Hold it LOW while the 16-bit word is clocked in.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "SCK",
+    "name": "SCK",
+    "kind": "sig_in",
+    "text": "SPI clock, up to 20 MHz.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "SDI",
+    "name": "SDI",
+    "kind": "sig_in",
+    "text": "SPI data in (MOSI).",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "LDAC",
+    "name": "LDAC",
+    "kind": "sig_in",
+    "text": "Load DAC, active LOW. LOW moves the new value to the output at once; tie it LOW for immediate updates.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "VOUTB",
+    "name": "VOUTB",
+    "kind": "sig_out",
+    "text": "Output of DAC B.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": 2.048
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VOUTA",
+    "name": "VOUTA",
+    "kind": "sig_out",
+    "text": "Output of DAC A. With gain 1x it runs from 0 V to 2.048 V.",
+    "tags": [
+     "pin 8"
+    ],
+    "drives_v": 2.048
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two 12-bit resistor-string DACs with input latches and a 2.048 V internal reference."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "With the gain bit at 1x the full scale is 2.048 V, not 5 V. Use 2x for 4.096 V, which is the most a 5 V supply can give.",
+   "The outputs stay high-impedance after power-up until a write sets the SHDN bit (bit 12) to 1.",
+   "Each write is one 16-bit word with CS held LOW for the whole word. Channel A is selected with bit 15 = 0, channel B with bit 15 = 1."
+  ],
+  "wiring": [
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "CS",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "SCK",
+    "to": "arduino-uno-r3:D13"
+   },
+   {
+    "pin": "SDI",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "LDAC",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "VOUTA",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Microchip MCP4802/4812/4822 datasheet DS20002249B (PDF)",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20002249B.pdf",
+    "used_for": "pin drawing (page 1), write register bits (page 22), LDAC (page 21), output range and supply"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-8_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the MCP datasheet's pin table or pin drawing.",
+  "code": {
+   "title": "Ramp the output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ramp_mcp4822/ramp_mcp4822.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp4822/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp4822/model.glb"
+ }
+}

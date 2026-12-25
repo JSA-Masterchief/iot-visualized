@@ -1,0 +1,148 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lolin-shield-battery",
+  "name": "LOLIN Battery shield (D1 mini)",
+  "category": "module",
+  "summary": "A D1 mini shield that charges one LiPo cell over micro-USB (TP5400) and boosts it to 5 V for the board. The cell voltage can be read on A0 through a divider.",
+  "interfaces": [
+   "USB",
+   "Power",
+   "ADC"
+  ],
+  "specs": [
+   [
+    "Battery",
+    "Lithium cell, 3.3 V to 4.2 V (page); PH-2.0 mm connector"
+   ],
+   [
+    "Charging",
+    "Charger input max 10 V, recommended 5 V; charge current max 1 A, set by J1 to 0.5 A or 1 A (page)"
+   ],
+   [
+    "Boost output",
+    "5 V, max 1 A (page)"
+   ],
+   [
+    "Battery to A0",
+    "Through 130 kOhm (schematic R6) when J2 is closed; page says J2 connects the battery to A0"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "BAT",
+    "name": "BAT (PH-2.0 connector)",
+    "kind": "power",
+    "text": "BAT: the lithium cell on the PH-2.0 mm connector (page: Port 1). The page gives 3.3 V to 4.2 V for the cell. The cell feeds the TP5400 charger and boost.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     4.2
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "+5V output of the boost converter (page: max 1 A). It reaches the D1 mini's 5 V pad on the header (schematic, header pin 9). Not wired in this model, because the D1 mini's own 5 V pad is also a supply.",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (0 V). Share it with the D1 mini and every module you wire to this board.",
+    "tags": []
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "analog",
+    "text": "A0: the battery voltage through a 130 kOhm resistor when jumper J2 is closed (schematic R6, J2). The divider ratio with the D1 mini's own A0 circuit is not in the sources.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "charger",
+    "name": "TP5400 charger and boost (U1)",
+    "text": "Charges the cell from micro-USB and boosts it to 5 V (schematic)."
+   },
+   {
+    "id": "inductor",
+    "name": "Inductor L1 (10 uH)",
+    "text": "The boost converter's inductor (schematic)."
+   },
+   {
+    "id": "battery_port",
+    "name": "Battery connector (PH-2.0)",
+    "text": "Two-pin connector for the LiPo cell (schematic P2, page: Port 1)."
+   },
+   {
+    "id": "usb",
+    "name": "Micro-USB port (P3)",
+    "text": "Charging input, normally 5 V (page, schematic USB-MICRO_5P)."
+   },
+   {
+    "id": "leds",
+    "name": "Charge LEDs",
+    "text": "Red lights while charging; green lights when charging is complete (page)."
+   },
+   {
+    "id": "a0_jumper",
+    "name": "A0 jumper J2",
+    "text": "Closed: the battery voltage reaches A0 through R6 (schematic)."
+   }
+  ],
+  "gotchas": [
+   "Charging needs the micro-USB input. The page recommends 5 V and gives 10 V as the maximum.",
+   "The charge current is 0.5 A or 1 A, set by J1 (page). Check the cell's rating before you choose 1 A.",
+   "Close J2 to read the battery on A0. With J2 open, A0 sees no battery voltage.",
+   "The D1 mini's A0 takes at most 3.2 V (product page, see lolin-d1-mini), and the battery can reach 4.2 V on this path. The ratio with the D1 mini's own A0 circuit is not in the sources, so check it before you read volts."
+  ],
+  "wiring": [
+   {
+    "pin": "A0",
+    "to": "lolin-d1-mini:A0",
+    "via": "130 kOhm"
+   },
+   {
+    "pin": "GND",
+    "to": "lolin-d1-mini:GND"
+   }
+  ],
+  "sources": [
+   {
+    "label": "LOLIN shield page",
+    "url": "https://www.wemos.cc/en/latest/d1_mini_shield/battery.html",
+    "used_for": "features (charge voltage and current, cell voltage 3.3 to 4.2 V, 5 V boost at 1 A), pin table, port list"
+   },
+   {
+    "label": "LOLIN shield schematic (PDF)",
+    "url": "https://www.wemos.cc/en/latest/_static/files/sch_battery_v1.3.0.pdf",
+    "used_for": "the TP5400 charger and boost, the inductor and diode, the 130 kOhm A0 path and the J2 jumper, the 5V header pin"
+   },
+   {
+    "label": "LOLIN D1 mini dimension drawing (PDF)",
+    "url": "https://www.wemos.cc/en/latest/_static/files/dim_d1_mini_v4.0.0.pdf",
+    "used_for": "header column (+-11.43 mm) and row (7.7 mm to the first row, 2.54 mm pitch) positions"
+   },
+   {
+    "label": "LOLIN D1 mini pinout drawing",
+    "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_5_16x9.png",
+    "used_for": "which GPIO sits on each D1 mini header pad (D0 = 16, D5 = 14, D6 = 12, D7 = 13, D8 = 15, D1 = 5, D2 = 4, D3 = 0, D4 = 2)"
+   }
+  ],
+  "model_notes": "Outline, holes and header pads use the D1 mini layout, which is approximate for this shield (no outline drawing in the sources). The header pins used (A0, 5V, GND) sit on the D1 mini pads. The charger, inductor, connectors, LEDs and jumper are boxes placed by eye. The battery connector pad and the micro-USB connector are at approximate positions.",
+  "code": {
+   "title": "Print the battery voltage on A0 (raw)",
+   "fqbn": "esp8266:esp8266:d1_mini",
+   "libraries": [],
+   "file": "code/battery_adc/battery_adc.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lolin-shield-battery/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lolin-shield-battery/model.glb"
+ }
+}

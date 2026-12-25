@@ -1,0 +1,103 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pololu-d24v5f5",
+  "name": "D24V5F5 5 V step-down regulator, 500 mA (Pololu)",
+  "category": "power",
+  "summary": "A small switching regulator that turns 5.1 to 36 V into a steady 5 V at up to 500 mA. It is more efficient than a linear regulator, so it runs cooler.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "5 V, 500 mA typical maximum (product page)"
+   ],
+   [
+    "Input",
+    "5.1 to 36 V (product page)"
+   ],
+   [
+    "Efficiency",
+    "80 to 95 percent (product page)"
+   ],
+   [
+    "Board",
+    "0.5 x 0.4 in (13 x 10 x 3 mm), four 0.1 in pins"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Regulated 5 V output, up to about 500 mA typical (product page).",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input, 5.1 to 36 V (product page table). The input must stay above 5 V plus the dropout voltage. There is no reverse-voltage protection.",
+    "tags": [],
+    "accepts": [
+     5.1,
+     36
+    ]
+   },
+   {
+    "id": "SHDN",
+    "name": "SHDN",
+    "kind": "sig_in",
+    "text": "Shutdown. Drive it below 0.4 V to turn the output off. A 100k pull-up to VIN keeps the board on when the pin is open (page).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "buck",
+    "name": "Buck regulator IC",
+    "text": "The switching controller and power switch. It switches the input on and off so the output is 5 V on average."
+   },
+   {
+    "id": "coil",
+    "name": "Inductor",
+    "text": "Stores energy each switching cycle, smoothing the switched pulses into a steady output."
+   }
+  ],
+  "gotchas": [
+   "Keep VIN above the 5.1 V minimum in the page's table. The page says the real floor is 5 V plus the dropout voltage, which its dropout graph shows against current.",
+   "Long leads can make VIN spike above 36 V when you connect power, and the regulator is destroyed above that. Add a bulk electrolytic capacitor near the board (the page's LC spike notes).",
+   "No reverse-voltage protection: a reversed supply destroys it (product page).",
+   "500 mA is the typical maximum. The output limit falls with temperature and input voltage (page note 1)."
+  ],
+  "sources": [
+   {
+    "label": "Pololu product 2843: 5V, 500mA Step-Down Voltage Regulator D24V5F5",
+    "url": "https://www.pololu.com/product/2843",
+    "used_for": "specs, input range table, SHDN and LC-spike notes"
+   },
+   {
+    "label": "Pololu D24V5Fx dimensions photo (picture 0J5237)",
+    "url": "https://a.pololu-files.com/picture/0J5237.1200.jpg",
+    "used_for": "board size 0.4 x 0.5 in and the pin order VOUT, GND, VIN, SHDN"
+   }
+  ],
+  "model_notes": "Outline and the four-pin row follow Pololu's dimensioned bottom-view photo (0.4 x 0.5 in, 0.1 in pins). The page says the pin labels are on the back, so the pin order is mirrored to the top view. The IC, coil and capacitor are placed by eye and are approximate.",
+  "code": {
+   "title": "Check the 5 V output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_5v_out/check_5v_out.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-d24v5f5/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-d24v5f5/model.glb"
+ }
+}

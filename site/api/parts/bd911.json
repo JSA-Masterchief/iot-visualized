@@ -1,0 +1,106 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bd911",
+  "name": "BD911 NPN power transistor",
+  "category": "basic",
+  "summary": "A 15 A, 100 V NPN in a TO-220 case: a non-Darlington power transistor for linear and switching work. Its PNP partner is the BD912.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN, TO-220"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "100 V (BD911)"
+   ],
+   [
+    "Collector current",
+    "15 A"
+   ],
+   [
+    "Base current",
+    "5 A"
+   ],
+   [
+    "Power",
+    "90 W at case 25 C"
+   ],
+   [
+    "Transition frequency (fT)",
+    "3 MHz (sheet value at 0.5 A, 4 V)"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 1. The control input. A single transistor needs much more base current than a Darlington: check the gain at the load current before wiring it.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 2, and also the metal tab. The load's low side goes here.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 3. To GND.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (collector)",
+    "text": "Electrically the collector. Insulate it if it touches a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "A single NPN silicon die, collector on the back."
+   }
+  ],
+  "gotchas": [
+   "The complementary PNP is the BD912. Pin order B-C-E is the same for both.",
+   "The 15 A rating needs a heatsink; the 90 W figure is at a case temperature of 25 C.",
+   "The fT of 3 MHz is low: this is a power device for linear and switching duty, not a fast amplifier."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "STMicroelectronics BD909/911 and BD910/912 datasheet (PDF)",
+    "url": "https://www.st.com/resource/en/datasheet/bd911.pdf",
+    "used_for": "pin order from the schematic (B 1, C 2, E 3), VCEO 100 V (BD911), IC 15 A, 90 W, fT 3 MHz"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+  "code": {
+   "title": "Switch a heavy load",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_bd911/switch_bd911.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bd911/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bd911/model.glb"
+ }
+}

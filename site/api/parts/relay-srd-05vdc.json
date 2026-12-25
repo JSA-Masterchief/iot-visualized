@@ -1,0 +1,117 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "relay-srd-05vdc",
+  "name": "Relay, 5 V (SRD-05VDC-SL-C)",
+  "category": "output",
+  "summary": "An electrically operated switch: a coil pulls a contact over, so a small 5 V circuit can switch a lamp or a pump on a completely separate circuit.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Coil",
+    "5 V, 71.4 mA, 70 Ohm"
+   ],
+   [
+    "Contacts",
+    "10 A at 250 V AC, 10 A at 28 V DC (UL)"
+   ],
+   [
+    "Form",
+    "C: one changeover contact (COM, NO, NC)"
+   ],
+   [
+    "Size",
+    "19.1 x 15.5 x 15.3 mm max"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "COIL_1",
+    "name": "Coil",
+    "kind": "lead",
+    "text": "One end of the coil. Polarity does not matter to the coil itself, but your flyback diode must point the right way.",
+    "tags": [
+     "coil"
+    ]
+   },
+   {
+    "id": "COIL_2",
+    "name": "Coil",
+    "kind": "lead",
+    "text": "Other end of the coil. Switch this side to ground with a transistor.",
+    "tags": [
+     "coil"
+    ]
+   },
+   {
+    "id": "COM",
+    "name": "COM",
+    "kind": "lead",
+    "text": "The common contact: the moving blade.",
+    "tags": [
+     "common"
+    ]
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "lead",
+    "text": "Normally closed: connected to COM while the coil is off. Confirm with a continuity tester before wiring anything serious.",
+    "tags": [
+     "closed at rest"
+    ],
+    "warn": true
+   },
+   {
+    "id": "NO",
+    "name": "NO",
+    "kind": "lead",
+    "text": "Normally open: connected to COM only while the coil is on. Confirm with a continuity tester.",
+    "tags": [
+     "open at rest"
+    ],
+    "warn": true
+   }
+  ],
+  "parts": [
+   {
+    "id": "coil",
+    "name": "Coil and armature",
+    "text": "Current through the coil makes a magnet that pulls the armature, flipping the blade from NC to NO with an audible click."
+   },
+   {
+    "id": "contacts",
+    "name": "Contacts",
+    "text": "Rated for 10 A, but the PCB traces, wires and screw terminals around it usually are not."
+   }
+  ],
+  "gotchas": [
+   "71 mA is far beyond a GPIO pin. Drive the coil with a transistor.",
+   "The coil kicks back a high-voltage spike when switched off. A 1N4007 across it (band to +) is mandatory.",
+   "Ready-made relay modules include the transistor and diode; a bare relay does not.",
+   "Mains voltage is dangerous. Learn on low-voltage loads; keep mains wiring enclosed and away from your board."
+  ],
+  "sources": [
+   {
+    "label": "Songle SRD relay datasheet (PDF)",
+    "url": "https://www.circuitbasics.com/wp-content/uploads/2015/11/SRD-05VDC-SL-C-Datasheet.pdf",
+    "used_for": "coil current and resistance, contact ratings, dimensions, pin pattern, wiring diagram"
+   },
+   {
+    "label": "KiCad footprint Relay_SPDT_SANYOU_SRD_Series_Form_C",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Relay_THT.pretty/Relay_SPDT_SANYOU_SRD_Series_Form_C.kicad_mod",
+    "used_for": "pad layout cross-check"
+   }
+  ],
+  "model_notes": "Body size and pin pattern follow the Songle drawing. The NO/NC sides follow its wiring diagram, which does not say whether it is a top or bottom view, so confirm with a meter.",
+  "code": {
+   "title": "Click it on and off safely",
+   "file": "code/relay/relay.ino",
+   "fqbn": "arduino:avr:uno",
+   "libraries": []
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/relay-srd-05vdc/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/relay-srd-05vdc/model.glb"
+ }
+}

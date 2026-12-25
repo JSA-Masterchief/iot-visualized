@@ -1,0 +1,137 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "servo-sg90",
+  "name": "SG90 micro servo",
+  "category": "output",
+  "summary": "A small motor with gears and a position sensor inside. Send it a pulse every 20 ms and it turns to an angle set by the pulse width.",
+  "interfaces": [
+   "PWM (servo pulse)"
+  ],
+  "specs": [
+   [
+    "Rotation",
+    "about 180 degrees"
+   ],
+   [
+    "Supply",
+    "4.8 V (about 5 V)"
+   ],
+   [
+    "Torque",
+    "1.8 kgf.cm at 4.8 V"
+   ],
+   [
+    "Speed",
+    "0.1 s per 60 degrees"
+   ],
+   [
+    "Pulse",
+    "1.5 ms = middle, about 1 ms and 2 ms = the ends, every 20 ms"
+   ],
+   [
+    "Size",
+    "22.2 x 11.8 x 31 mm, 9 g"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "Brown (GND)",
+    "kind": "gnd",
+    "text": "Ground. Must be shared with the board sending the signal.",
+    "tags": [
+     "brown wire"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "Red (+)",
+    "kind": "power",
+    "accepts": [
+     4.8,
+     6.0
+    ],
+    "text": "About 5 V. Under load or at a stall the servo can draw several hundred mA, so a separate 5 V supply is safer than the board's pin.",
+    "tags": [
+     "red wire"
+    ]
+   },
+   {
+    "id": "SIG",
+    "name": "Orange (signal)",
+    "kind": "sig_in",
+    "text": "The control pulse. 3.3 V pulses usually work too.",
+    "tags": [
+     "orange wire"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "shaft",
+    "name": "Output shaft and horn",
+    "text": "The splined shaft takes the plastic horn that you attach your linkage to."
+   },
+   {
+    "id": "motor",
+    "name": "DC motor and gears",
+    "text": "A small DC motor drives a plastic gear train that trades speed for torque."
+   },
+   {
+    "id": "pot",
+    "name": "Feedback potentiometer",
+    "text": "Turns with the output shaft. The control board compares its position with your pulse and drives the motor until they match."
+   },
+   {
+    "id": "plug",
+    "name": "Connector",
+    "text": "Standard 0.1 inch servo plug: brown, red, orange."
+   }
+  ],
+  "gotchas": [
+   "Powering it from the Arduino's 5 V pin can brown out and reset the board when it moves. Use a separate 5 V supply and join the grounds.",
+   "Forcing it past its end stops (or a stalled arm) strips the plastic gears.",
+   "The exact end-to-end pulse range varies by servo. Find yours with small steps instead of trusting 0 and 180.",
+   "A 100 uF capacitor across its supply smooths the current spikes."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TowerPro SG90 datasheet (PDF)",
+    "url": "https://www.friendlywire.com/projects/ne555-servo-safe/SG90-datasheet.pdf",
+    "used_for": "size, weight, torque, speed, voltage, pulse widths, wire colours"
+   },
+   {
+    "label": "Arduino: Servo motor basics",
+    "url": "https://docs.arduino.cc/learn/electronics/servo-motors/",
+    "used_for": "wiring, separate supply, Servo library"
+   }
+  ],
+  "model_notes": "Body size and overall height follow the SG90 datasheet. Tab width, the gear tower, the horn and the cable are approximate.",
+  "code": {
+   "title": "Sweep",
+   "file": "code/sweep/sweep.ino",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Servo"
+   ]
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/servo-sg90/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/servo-sg90/model.glb"
+ }
+}

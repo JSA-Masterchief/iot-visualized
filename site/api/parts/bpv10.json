@@ -1,0 +1,107 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bpv10",
+  "name": "BPV10 PIN photodiode (5 mm)",
+  "category": "sensor",
+  "summary": "A clear 5 mm photodiode that turns light into a small current. It is faster and more linear than a phototransistor, and it needs a reverse bias.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Reverse voltage",
+    "60 V max"
+   ],
+   [
+    "Reverse light current (product summary)",
+    "70 uA"
+   ],
+   [
+    "Spectral range",
+    "380 to 1100 nm"
+   ],
+   [
+    "Half-sensitivity angle",
+    "+/- 20 degrees"
+   ],
+   [
+    "Package",
+    "T-1 3/4, 5 mm, clear, leaded"
+   ],
+   [
+    "Thermal resistance, junction to ambient",
+    "350 K/W"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "C",
+    "name": "Cathode (C)",
+    "kind": "lead",
+    "text": "Cathode, the lead on the left in the top view. Connect it to the higher voltage (5 V) for reverse bias.",
+    "tags": [
+     "cathode"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "Anode (A)",
+    "kind": "lead",
+    "text": "Anode, the lead on the right in the top view. Light makes current flow from the cathode to here. Read the voltage here.",
+    "tags": [
+     "anode"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Photodiode chip",
+    "text": "A PIN silicon chip under the clear lens. Light creates a small reverse current through it."
+   },
+   {
+    "id": "lens",
+    "name": "Clear epoxy lens",
+    "text": "A clear dome that passes visible and near-infrared light (380 to 1100 nm)."
+   }
+  ],
+  "gotchas": [
+   "The cathode (C) goes to 5 V and the anode (A) to the reading pin. Backwards, it still conducts but the reading is wrong and the part can be damaged.",
+   "Without a pull-down resistor from the anode to ground the reading floats. 10 kOhm is a start; a bigger value gives more swing but is slower.",
+   "The clear lens lets in room light and infrared from lamps and remotes too. Shield it if you want only one source."
+  ],
+  "wiring": [
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:GND_1",
+    "via": "10 kOhm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Vishay BPV10 datasheet (PDF)",
+    "url": "https://www.vishay.com/docs/81502/bpv10.pdf",
+    "used_for": "C and A lead positions from the top-view drawing, 60 V reverse voltage, 380 to 1100 nm, +/-20 degrees, 5 mm T-1 3/4 package"
+   }
+  ],
+  "model_notes": "Body, flange and lens height are from the Vishay drawing. The C and A lead positions are from the top view. The lead length is shortened and the die position is approximate.",
+  "code": {
+   "title": "Light meter",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/bpv10_meter/bpv10_meter.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bpv10/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bpv10/model.glb"
+ }
+}

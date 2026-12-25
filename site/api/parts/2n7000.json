@@ -1,0 +1,105 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "2n7000",
+  "name": "2N7000 N-channel MOSFET",
+  "category": "basic",
+  "summary": "A small MOSFET switch: the gate draws almost no current, so a logic pin can switch a 200 mA load. Also the standard trick for I2C level shifting.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Drain-source voltage",
+    "60 V"
+   ],
+   [
+    "Drain current",
+    "200 mA continuous, 500 mA pulsed"
+   ],
+   [
+    "Gate threshold",
+    "0.8 to 3 V"
+   ],
+   [
+    "On resistance",
+    "about 5 Ohm"
+   ],
+   [
+    "Package",
+    "TO-92"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "S",
+    "name": "Source",
+    "kind": "lead",
+    "text": "To ground in a low-side switch.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "lead",
+    "text": "Control input. It needs voltage, not current; 5 V turns it fully on. A 10 kOhm pull-down keeps it off while the pin is floating.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "Drain",
+    "kind": "lead",
+    "text": "Connects to the low side of the load.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 is on the left."
+   }
+  ],
+  "gotchas": [
+   "At 3.3 V on the gate it may only be partly on; check the threshold of your part.",
+   "5 Ohm on-resistance means it gets warm above about 100 mA.",
+   "The gate is static-sensitive. Touch ground before handling it."
+  ],
+  "wiring": [
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "S",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi 2N7000 datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/2n7000-d.pdf",
+    "used_for": "pin order S-G-D, ratings, threshold, on resistance"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order follows the datasheet. Body marking is illustrative.",
+  "code": {
+   "title": "Switch a small load",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_2n7000/switch_2n7000.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/2n7000/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/2n7000/model.glb"
+ }
+}

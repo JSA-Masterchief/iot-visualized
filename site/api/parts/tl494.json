@@ -1,0 +1,227 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tl494",
+  "name": "TL494 PWM controller",
+  "category": "ic",
+  "summary": "A complete pulse-width modulator: two error amplifiers, a 5 V reference, a timer and two output transistors. Found in many older ATX and DC-DC power supplies.",
+  "interfaces": [
+   "PWM"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "7 V to 40 V"
+   ],
+   [
+    "Outputs",
+    "2 x 200 mA, parallel or push-pull"
+   ],
+   [
+    "Reference",
+    "5 V, 5 % tolerance"
+   ],
+   [
+    "Output frequency",
+    "one-half the oscillator in push-pull (datasheet)"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "IN1P",
+    "name": "1IN+",
+    "kind": "sig_in",
+    "text": "Non-inverting input of error amplifier 1.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "IN1N",
+    "name": "1IN-",
+    "kind": "sig_in",
+    "text": "Inverting input of error amplifier 1.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "FEEDBACK",
+    "name": "FEEDBACK",
+    "kind": "sig_in",
+    "text": "Feedback input to the PWM comparator (datasheet).",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "DTC",
+    "name": "DTC",
+    "kind": "sig_in",
+    "text": "Dead-time control comparator input. It sets the minimum off time between output pulses.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "CT",
+    "name": "CT",
+    "kind": "analog",
+    "text": "Timing capacitor. With RT it sets the oscillator frequency.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "RT",
+    "name": "RT",
+    "kind": "analog",
+    "text": "Timing resistor. With CT it sets the oscillator frequency.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "C1",
+    "name": "C1",
+    "kind": "analog",
+    "text": "Collector of output transistor 1. Each output sinks or sources up to 200 mA (datasheet).",
+    "tags": [
+     "pin 8",
+     "200 mA"
+    ]
+   },
+   {
+    "id": "E1",
+    "name": "E1",
+    "kind": "analog",
+    "text": "Emitter of output transistor 1.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "E2",
+    "name": "E2",
+    "kind": "analog",
+    "text": "Emitter of output transistor 2.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "C2",
+    "name": "C2",
+    "kind": "analog",
+    "text": "Collector of output transistor 2.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 7 V to 40 V (datasheet).",
+    "tags": [
+     "pin 12",
+     "7-40 V"
+    ],
+    "accepts": [
+     7.0,
+     40.0
+    ]
+   },
+   {
+    "id": "OUT_CTRL",
+    "name": "OUTPUT CTRL",
+    "kind": "ctl",
+    "text": "Output control. Ground it for parallel (single-ended) output. Tie it to REF for push-pull output (datasheet).",
+    "tags": [
+     "pin 13",
+     "GND = parallel"
+    ]
+   },
+   {
+    "id": "REF",
+    "name": "REF",
+    "kind": "analog",
+    "text": "Internal 5 V reference, 5 % tolerance (datasheet). Use it for the feedback divider and the timing network.",
+    "tags": [
+     "pin 14",
+     "5 V"
+    ]
+   },
+   {
+    "id": "IN2N",
+    "name": "2IN-",
+    "kind": "sig_in",
+    "text": "Inverting input of error amplifier 2.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "IN2P",
+    "name": "2IN+",
+    "kind": "sig_in",
+    "text": "Non-inverting input of error amplifier 2.",
+    "tags": [
+     "pin 16"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A full PWM power controller: two error amplifiers, a 5 V reference, an oscillator and two 200 mA outputs."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "OUTPUT CTRL sets the mode: ground it for parallel output, tie it to REF for push-pull. Do not leave it floating; that is not a defined mode.",
+   "In push-pull mode each output runs at half the oscillator frequency, so count it that way when you check a supply.",
+   "Dead-time control (DTC) sets the minimum off time. Do not leave it floating."
+  ],
+  "sources": [
+   {
+    "label": "TI TL494 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+    "used_for": "pinout (16-pin top view and table), supply range, output current, reference, output control, push-pull frequency"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet.",
+  "code": {
+   "title": "Count the output pulses",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tl494_count/tl494_count.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tl494/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tl494/model.glb"
+ }
+}

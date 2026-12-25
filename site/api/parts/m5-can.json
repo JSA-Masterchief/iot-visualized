@@ -1,0 +1,125 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-can",
+  "name": "M5Stack Unit CAN",
+  "category": "module",
+  "summary": "A standalone CAN bus transceiver (CA-IS3050G) with a built-in isolated DC-DC supply. It needs a CAN controller on the host.",
+  "interfaces": [
+   "CAN"
+  ],
+  "specs": [
+   [
+    "Transceiver",
+    "CA-IS3050G, isolated"
+   ],
+   [
+    "Standard",
+    "ISO 11898-2"
+   ],
+   [
+    "Bus rate",
+    "up to 1 Mbps"
+   ],
+   [
+    "Bus nodes",
+    "up to 110"
+   ],
+   [
+    "Ground-loss protection",
+    "-40 V to 40 V"
+   ],
+   [
+    "Connector",
+    "HY2.0-4P (Grove), PORT.C"
+   ],
+   [
+    "Product size",
+    "56.0 x 24.0 x 10.2 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give 5 V, so supply 5 V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "CAN_TX",
+    "name": "CAN_TX",
+    "kind": "sig_in",
+    "text": "Transmit data from the host (yellow wire). Connect it to the host's CAN controller TX pin.",
+    "tags": [
+     "yellow wire"
+    ]
+   },
+   {
+    "id": "CAN_RX",
+    "name": "CAN_RX",
+    "kind": "sig_out",
+    "text": "Receive data to the host (white wire). Connect it to the host's CAN controller RX pin.",
+    "tags": [
+     "white wire"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "iso",
+    "name": "CA-IS3050G transceiver",
+    "text": "The isolated CAN transceiver. It sits between the host and the bus."
+   },
+   {
+    "id": "led",
+    "name": "Power LED",
+    "text": "The power indicator."
+   },
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket. On the PORT.C port."
+   }
+  ],
+  "gotchas": [
+   "This unit is only the transceiver. It does not decode frames. The host needs a CAN controller, such as the ESP32's built-in TWAI.",
+   "Every node on the bus must run at the same speed. The sketch uses 500 kbit/s.",
+   "The bus needs a termination resistor at each end. ISO 11898-2, the standard the docs cite, specifies 120 ohm.",
+   "The docs do not give the logic level of CAN_TX and CAN_RX. Check it before you connect a 3.3 V board."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit CAN",
+    "url": "https://docs.m5stack.com/en/unit/Unit_CAN",
+    "used_for": "PinMap table, specifications and Product Size, all read from this page"
+   }
+  ],
+  "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate.",
+  "code": {
+   "title": "Print CAN frames (ESP32 TWAI)",
+   "fqbn": "esp32:esp32:esp32",
+   "libraries": [],
+   "file": "code/can_receive/can_receive.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-can/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-can/model.glb"
+ }
+}

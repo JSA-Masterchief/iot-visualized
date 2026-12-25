@@ -1,0 +1,223 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sn75188",
+  "name": "SN75188 quadruple RS-232 line driver",
+  "category": "ic",
+  "summary": "SN75188 quadruple RS-232 line driver. Turns 5 V TTL inputs into RS-232 outputs whose levels come from its +/-7.5 to +/-15 V supply.",
+  "interfaces": [
+   "RS-232"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supplies",
+    "VCC+ 7.5 to 15 V and VCC- -7.5 to -15 V (recommended, 9 V typical)"
+   ],
+   [
+    "Inputs",
+    "TTL: high needs 1.9 V or more, low 0.8 V or less"
+   ],
+   [
+    "Output current",
+    "10 mA typical (current-limited)"
+   ],
+   [
+    "Power-off output impedance",
+    "300 ohm min"
+   ],
+   [
+    "Temperature",
+    "0 to 70 C"
+   ],
+   [
+    "Package",
+    "DIP-14 (N)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCCN",
+    "name": "VCC-",
+    "kind": "power",
+    "text": "Negative supply, -7.5 to -15 V (-9 V typical), external. The Uno cannot supply it.",
+    "tags": [
+     "pin 1"
+    ],
+    "accepts": [
+     -15,
+     -7.5
+    ]
+   },
+   {
+    "id": "1A",
+    "name": "1A",
+    "kind": "sig_in",
+    "text": "Driver 1 input (pin 2). Driver 1 is an inverter: 1Y = NOT 1A. TTL input.",
+    "tags": [
+     "pin 2"
+    ],
+    "min_high_v": 1.9
+   },
+   {
+    "id": "1Y",
+    "name": "1Y",
+    "kind": "lead",
+    "text": "Driver 1 output (pin 3). RS-232 level from the external rails. Never wire this to an Arduino pin.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "2A",
+    "name": "2A",
+    "kind": "sig_in",
+    "text": "Driver 2 input A (pin 4). Drivers 2 to 4 are NAND gates. TTL input.",
+    "tags": [
+     "pin 4"
+    ],
+    "min_high_v": 1.9
+   },
+   {
+    "id": "2B",
+    "name": "2B",
+    "kind": "sig_in",
+    "text": "Driver 2 input B (pin 5). TTL input.",
+    "tags": [
+     "pin 5"
+    ],
+    "min_high_v": 1.9
+   },
+   {
+    "id": "2Y",
+    "name": "2Y",
+    "kind": "lead",
+    "text": "Driver 2 output (pin 6). NOT (2A AND 2B). RS-232 level.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (pin 7). Network and logic ground.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "3Y",
+    "name": "3Y",
+    "kind": "lead",
+    "text": "Driver 3 output (pin 8). NOT (3A AND 3B). RS-232 level.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "3A",
+    "name": "3A",
+    "kind": "sig_in",
+    "text": "Driver 3 input A (pin 9). TTL input.",
+    "tags": [
+     "pin 9"
+    ],
+    "min_high_v": 1.9
+   },
+   {
+    "id": "3B",
+    "name": "3B",
+    "kind": "sig_in",
+    "text": "Driver 3 input B (pin 10). TTL input.",
+    "tags": [
+     "pin 10"
+    ],
+    "min_high_v": 1.9
+   },
+   {
+    "id": "4Y",
+    "name": "4Y",
+    "kind": "lead",
+    "text": "Driver 4 output (pin 11). NOT (4A AND 4B). RS-232 level.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "4A",
+    "name": "4A",
+    "kind": "sig_in",
+    "text": "Driver 4 input A (pin 12). TTL input.",
+    "tags": [
+     "pin 12"
+    ],
+    "min_high_v": 1.9
+   },
+   {
+    "id": "4B",
+    "name": "4B",
+    "kind": "sig_in",
+    "text": "Driver 4 input B (pin 13). TTL input.",
+    "tags": [
+     "pin 13"
+    ],
+    "min_high_v": 1.9
+   },
+   {
+    "id": "VCCP",
+    "name": "VCC+",
+    "kind": "power",
+    "text": "Positive supply, 7.5 to 15 V (9 V typical), external. The Uno cannot supply it.",
+    "tags": [
+     "pin 14"
+    ],
+    "accepts": [
+     7.5,
+     15
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Four TTL-input drivers (one inverter, three NAND gates) feeding RS-232 output stages on the external rails."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Needs a +/-7.5 to +/-15 V supply. The Uno's 5 V cannot run it, so this model has no wiring: wire the inputs from the Uno yourself.",
+   "Driver 1 inverts; drivers 2 to 4 are NAND gates. Tie the unused NAND input HIGH (to 5 V) to make that driver an inverter.",
+   "The outputs swing to RS-232 levels, well above 5 V. Never connect them to an Arduino pin; read a line with an RS-232 receiver (SN75189A, MC1489) or a MAX232-type level shifter.",
+   "Slew rate is set by the load capacitance on each output (datasheet feature), so a long or capacitive cable changes the edge speed."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "TI MC1488 / SN75188 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn75188.pdf",
+    "used_for": "pin figure, driver functions (function table and logic diagram), recommended supplies; ratings and recommended operating conditions"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and marking text are approximate. Pin numbers and names follow the TI datasheet (pin figure, driver functions (function table and logic diagram), recommended supplies), top view with pin 1 at the notch. Wiring is empty on purpose: the chip needs external +/-7.5 to +/-15 V rails, which an Uno cannot provide.",
+  "code": {
+   "title": "SN75188: send a text line",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/sn75188_bitbang/sn75188_bitbang.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sn75188/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sn75188/model.glb"
+ }
+}

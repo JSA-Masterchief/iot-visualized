@@ -1,0 +1,79 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ldr-gl5528",
+  "name": "Photoresistor (LDR, GL5528)",
+  "category": "sensor",
+  "summary": "A resistor whose value falls as light rises: about 10 to 20 kOhm in room light, around 1 MOhm in the dark. Pair it with a fixed resistor and read the middle.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Resistance at 10 lux",
+    "10 to 20 kOhm"
+   ],
+   [
+    "Dark resistance",
+    "1 MOhm min (10 s after light off)"
+   ],
+   [
+    "Response",
+    "20 ms rise, 30 ms decay"
+   ],
+   [
+    "Peak sensitivity",
+    "540 nm (green)"
+   ],
+   [
+    "Max voltage / power",
+    "150 V / 100 mW"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "L1",
+    "name": "Lead 1",
+    "kind": "lead",
+    "text": "No polarity. Usually to 5 V.",
+    "tags": []
+   },
+   {
+    "id": "L2",
+    "name": "Lead 2",
+    "kind": "lead",
+    "text": "No polarity. Goes to the analog pin, with a 10 kOhm resistor from there to ground.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "track",
+    "name": "CdS track",
+    "text": "A zig-zag of cadmium sulphide between two electrodes. Light frees electrons in it, so its resistance drops."
+   }
+  ],
+  "gotchas": [
+   "On its own it does nothing an Arduino can read. It needs a fixed resistor to make a voltage divider.",
+   "It is slow (tens of milliseconds) and not calibrated. Good for 'dark or light', not for measuring lux.",
+   "It contains cadmium, which is restricted under RoHS; phototransistors are the modern replacement."
+  ],
+  "sources": [
+   {
+    "label": "GL55 series photoresistor datasheet (Electrokit, PDF)",
+    "url": "https://www.electrokit.com/upload/quick/5b/ec/0d3b_41036350-tds.pdf",
+    "used_for": "light and dark resistance, response time, spectral peak, ratings"
+   }
+  ],
+  "model_notes": "The 5 mm-series size follows the GL55 datasheet; lead spacing and head thickness are approximate.",
+  "code": {
+   "title": "Dark or light",
+   "file": "code/light/light.ino",
+   "fqbn": "arduino:avr:uno",
+   "libraries": []
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ldr-gl5528/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ldr-gl5528/model.glb"
+ }
+}

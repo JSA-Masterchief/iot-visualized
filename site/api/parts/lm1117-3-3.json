@@ -1,0 +1,119 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm1117-3-3",
+  "name": "LM1117-3.3 3.3 V regulator",
+  "category": "power",
+  "summary": "A 3.3 V regulator in a TO-220 package. It drops about 1.2 V at 800 mA, so the input needs to be at least 4.5 V.",
+  "interfaces": [
+   "Power"
+  ],
+  "specs": [
+   [
+    "Output",
+    "3.3 V fixed"
+   ],
+   [
+    "Current",
+    "800 mA"
+   ],
+   [
+    "Dropout",
+    "1.2 V at 800 mA"
+   ],
+   [
+    "Input",
+    "up to 15 V"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "ADJ/GND",
+    "kind": "gnd",
+    "text": "Ground. On the fixed 3.3 V version this pin is GND.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "VOUT",
+    "name": "Output",
+    "kind": "power",
+    "text": "Regulated 3.3 V output. The tab is connected to it.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ],
+    "volts": 3.3
+   },
+   {
+    "id": "VIN",
+    "name": "Input",
+    "kind": "power",
+    "text": "Raw input, 4.5 to 15 V. It must stay at least 1.2 V above the output at full load.",
+    "tags": [
+     "pin 3"
+    ],
+    "accepts": [
+     4.5,
+     15.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (output)",
+    "text": "The tab is connected to the output. Insulate it from a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Holds the output at 3.3 V relative to GND; a bandgap reference sets the voltage."
+   }
+  ],
+  "gotchas": [
+   "Its pinout (GND, VOUT, VIN) differs from the 7805 and the LM317. Check the pin order before you wire it.",
+   "The dropout is about 1.2 V at full load, so a 5 V input gives a little less than 3.3 V at high current.",
+   "A load step needs output capacitance: the datasheet asks for a tantalum or a low-ESR capacitor on the output.",
+   "It wastes (Vin - Vout) x current as heat. At 5 V in and 0.5 A out, that is about 0.85 W."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI LM1117 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm1117.pdf",
+    "used_for": "pin table, 3.3 V fixed version, dropout, input range"
+   },
+   {
+    "label": "KiCad footprint TO-220-3_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+    "used_for": "lead spacing, body outline"
+   }
+  ],
+  "model_notes": "LM1117-3.3 model: TO-220 outline from KiCad. Pin order and the 3.3 V option are from the TI datasheet. Marking text is illustrative.",
+  "code": {
+   "title": "Read the 3.3 V rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/rail_lm1117_3v3/rail_lm1117_3v3.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm1117-3-3/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm1117-3-3/model.glb"
+ }
+}

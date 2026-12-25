@@ -1,0 +1,99 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "2n3906",
+  "name": "2N3906 PNP transistor",
+  "category": "basic",
+  "summary": "The PNP partner of the 2N3904: it switches the high side, connecting a load to the positive supply when its base is pulled low.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP"
+   ],
+   [
+    "Collector current",
+    "-200 mA continuous"
+   ],
+   [
+    "Collector-emitter voltage",
+    "-40 V"
+   ],
+   [
+    "Package",
+    "TO-92"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Control input through a resistor. Pulling it low (below the emitter) turns the transistor on.",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "To the high side of the load.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: E, B, C."
+   }
+  ],
+  "gotchas": [
+   "A PNP turns on with a LOW base, the opposite of an NPN.",
+   "To switch a supply higher than the logic voltage, you need an NPN to pull its base down; a logic pin alone cannot turn it off.",
+   "Same E-B-C pinout as the 2N3904: easy to mix up."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi 2N3906 datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/2n3906-d.pdf",
+    "used_for": "pin order E-B-C, current and voltage ratings"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order follows the datasheet.",
+  "code": {
+   "title": "High-side switch",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_3906/switch_3906.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/2n3906/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/2n3906/model.glb"
+ }
+}

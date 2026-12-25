@@ -1,0 +1,161 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "opa2227",
+  "name": "OPA2227 dual precision op-amp",
+  "category": "ic",
+  "summary": "Two precision op-amps in one 8-pin package. Very low offset and drift, so a small signal read through it stays accurate.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "4.5 to 36 V single, +-2.25 to +-18 V dual (datasheet)"
+   ],
+   [
+    "Amplifiers",
+    "2"
+   ],
+   [
+    "Package",
+    "DIP-8 (PDIP, P)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUTA",
+    "name": "OUT A",
+    "kind": "sig_out",
+    "text": "Output of amplifier A.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "INAM",
+    "name": "-IN A",
+    "kind": "sig_in",
+    "text": "Inverting input of amplifier A.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "INAP",
+    "name": "+IN A",
+    "kind": "sig_in",
+    "text": "Non-inverting input of amplifier A.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VM",
+    "name": "V-",
+    "kind": "gnd",
+    "text": "Negative supply. Ground for single-supply use.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "INBP",
+    "name": "+IN B",
+    "kind": "sig_in",
+    "text": "Non-inverting input of amplifier B.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "INBM",
+    "name": "-IN B",
+    "kind": "sig_in",
+    "text": "Inverting input of amplifier B.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "OUTB",
+    "name": "OUT B",
+    "kind": "sig_out",
+    "text": "Output of amplifier B.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VP",
+    "name": "V+",
+    "kind": "power",
+    "text": "Positive supply. 4.5 to 36 V single supply (datasheet).",
+    "tags": [
+     "pin 8",
+     "4.5-36 V"
+    ],
+    "accepts": [
+     4.5,
+     36.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two precision op-amps in the same package as the OPA227 single."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Pin order: OUT A is pin 1, V- is pin 4 and V+ is pin 8. Count from the notch: it is easy to swap the two outputs.",
+   "Pin 4 is V-. On a single supply it goes to GND, not to the 5 V pin.",
+   "Output and input ranges are not rail-to-rail at 5 V: check the datasheet's output voltage limits before you rely on the output near 0 V or 5 V.",
+   "Tie the input of an unused amplifier to a fixed voltage. Do not leave it floating."
+  ],
+  "wiring": [
+   {
+    "pin": "OUTA",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "VP",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VM",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI OPA2227P datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/opa2227.pdf",
+    "used_for": "pin numbers and names, supply range, function"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "package outline, pin spacing"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-8_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and marking are approximate. Pin names and numbering follow the TI datasheet's top-view figure (pin 1 at the notch).",
+  "code": {
+   "title": "Read an op-amp output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ti_opa2227/ti_opa2227.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/opa2227/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/opa2227/model.glb"
+ }
+}

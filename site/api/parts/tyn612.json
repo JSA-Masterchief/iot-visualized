@@ -1,0 +1,98 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tyn612",
+  "name": "TYN612 SCR (12 A thyristor)",
+  "category": "basic",
+  "summary": "A 600 V, 12 A silicon-controlled rectifier in a TO-220AB case. A short gate pulse turns it on and it stays on until the current falls to zero, as in an AC motor or heater switch.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "Standard SCR, TO-220AB"
+   ],
+   [
+    "Repetitive peak off-state voltage (VDRM)",
+    "600 V (TYN612RG)"
+   ],
+   [
+    "RMS on-state current (IT(RMS))",
+    "12 A"
+   ],
+   [
+    "Gate trigger current (IGT)",
+    "15 mA (RG) or 5 mA (TRG)"
+   ],
+   [
+    "Package",
+    "TO-220AB"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "K",
+    "name": "Cathode",
+    "kind": "cathode",
+    "text": "Pin 1 (left). The return side of the load and the gate's reference.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "Anode",
+    "kind": "anode",
+    "text": "Pin 2, and also the metal tab. The supply side of the load. The tab is the anode.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "lead",
+    "text": "Pin 3 (right). The trigger: a short pulse through a resistor turns the SCR on.",
+    "tags": [
+     "pin 3"
+    ],
+    "warn": true
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (anode)",
+    "text": "Electrically the anode. Insulate it if it touches a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "A four-layer thyristor die: it latches on once triggered."
+   }
+  ],
+  "gotchas": [
+   "Once triggered it stays on, even with the gate off, until the anode current falls to zero. A DC load cannot turn it off by itself: use an AC supply or a commutation circuit.",
+   "The pin order is K-A-G, not G-A-K or G-K-A: check the drawing before wiring. Swapping the gate and cathode can damage the gate.",
+   "It switches mains-level voltage in real designs. Do not connect mains to any Uno pin, and do not build one without isolation and the datasheet's protection."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "STMicroelectronics TN1215 / TYN612 / TYN812 / TYN1012 datasheet (PDF)",
+    "url": "https://www.st.com/resource/en/datasheet/tyn612.pdf",
+    "used_for": "pin order from the TO-220AB drawing (K, A, G), VDRM 600 V for TYN612, IT(RMS) 12 A, IGT 15 mA / 5 mA"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+  "code": {
+   "title": "Trigger the SCR gate",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scr_tyn612/scr_tyn612.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tyn612/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tyn612/model.glb"
+ }
+}

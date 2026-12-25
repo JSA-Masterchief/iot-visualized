@@ -1,0 +1,124 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-2-coil-latching-relay",
+  "name": "Grove 2-coil latching relay",
+  "category": "output",
+  "summary": "A latching relay on a Grove module. A short pulse on SIG flips it to the other state, and it holds that state with no power.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Working voltage",
+    "4.7 to 5.3 V, 5.0 V typical (wiki table)"
+   ],
+   [
+    "Set and reset voltage",
+    "4.0 V max (wiki table)"
+   ],
+   [
+    "Coil resistance",
+    "151 to 183 ohm (wiki table)"
+   ],
+   [
+    "Switching voltage",
+    "35 VAC or 35 VDC max (wiki table)"
+   ],
+   [
+    "Switching current",
+    "3 A max (wiki table)"
+   ],
+   [
+    "Set time",
+    "4.5 ms max (wiki table)"
+   ],
+   [
+    "Reset time",
+    "3.5 ms max (wiki table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "sig_in",
+    "text": "Pulse input. A rising edge sets the relay to its reset state (COM to NC), and a falling edge sets it back (COM to NO), per the wiki.",
+    "tags": []
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not connected (white lead, per the wiki's socket order).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 4.7 to 5.3 V (wiki table). Use the Uno's 5 V pin.",
+    "tags": [],
+    "accepts": [
+     4.7,
+     5.3
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (black lead).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "relay",
+    "name": "Latching relay",
+    "text": "A two-coil relay: one coil sets it and the other resets it, so it needs only a pulse to change state."
+   },
+   {
+    "id": "contacts",
+    "name": "Dual switch",
+    "text": "Two switch contacts that change over together when the relay flips."
+   }
+  ],
+  "gotchas": [
+   "The state changes on an edge, not on a level. Holding SIG HIGH does not keep the relay switching.",
+   "The wiki says the relay keeps its state with no power. Your sketch must know the state after a reset, because the Uno cannot read it back.",
+   "Switching is limited to 35 V and 3 A (wiki table). Check your load against these."
+  ],
+  "wiring": [
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove 2 Coil Latching Relay",
+    "url": "https://wiki.seeedstudio.com/Grove-2-Coil_Latching_Relay/",
+    "used_for": "working voltage 4.7 to 5.3 V, set and reset voltage, coil 151 to 183 ohm, 35 V and 3 A switching limits, set and reset times, edge behaviour on SIG, SIG,NC,VCC,GND comment"
+   }
+  ],
+  "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The latching relay body is a simplified box placed by eye.",
+  "code": {
+   "title": "Pulse the latching relay on D2",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/pulse_d2/pulse_d2.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-2-coil-latching-relay/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-2-coil-latching-relay/model.glb"
+ }
+}

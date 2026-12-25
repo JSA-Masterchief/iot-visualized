@@ -1,0 +1,115 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-hat-pir",
+  "name": "M5Stack Hat PIR",
+  "category": "sensor",
+  "summary": "A passive infrared motion Hat with a single digital OUT line on the Hat-Bus, detecting out to 5 m.",
+  "interfaces": [
+   "GPIO"
+  ],
+  "specs": [
+   [
+    "Sensor",
+    "passive pyroelectric infrared detector"
+   ],
+   [
+    "Detection distance",
+    "500 cm"
+   ],
+   [
+    "Static current",
+    "below 60 uA"
+   ],
+   [
+    "Output",
+    "OUT on the Hat-Bus, digital"
+   ],
+   [
+    "Product size",
+    "24.0 x 25.0 x 20.0 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V on the Hat-Bus (docs). The HAT draws its supply from the host's 3V3, so this is an input here.",
+    "tags": [
+     "bus pin"
+    ],
+    "accepts": [
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "sig_out",
+    "text": "Digital output of the PIR sensor on the Hat-Bus (docs name it OUT). The host reads it.",
+    "tags": [
+     "bus pin"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground on the Hat-Bus.",
+    "tags": [
+     "bus pin"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "dome",
+    "name": "Fresnel lens dome",
+    "text": "The plastic dome that splits the view into zones."
+   },
+   {
+    "id": "pyro",
+    "name": "Pyroelectric sensor",
+    "text": "The infrared sensor under the dome."
+   }
+  ],
+  "gotchas": [
+   "The docs give a 2 second delay after each detection. Do not expect a fast response.",
+   "The docs do not state which level means motion. Compare the reading with a known movement before you rely on it.",
+   "Warm air moving over the sensor can trigger it. Keep it away from heaters and fans."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "esp32-devkitc:J2_1"
+   },
+   {
+    "pin": "GND",
+    "to": "esp32-devkitc:J3_1"
+   },
+   {
+    "pin": "OUT",
+    "to": "esp32-devkitc:J2_15"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Hat PIR",
+    "url": "https://docs.m5stack.com/en/hat/Hat_PIR",
+    "used_for": "Hat-Bus pin names (front-view row), I2C address, specifications and Product Size, read from this page"
+   }
+  ],
+  "model_notes": "Overall size 24.0 x 25.0 x 20.0 mm is exact, from the docs. The Hat-Bus pin row follows the docs' front-view order and is placed by eye (about 0.5 mm). The chips and the case are simple boxes, placed by eye. Pin positions are placed by the docs' front-view order. The lens shape is placed by eye.",
+  "code": {
+   "title": "Print the OUT line changes",
+   "fqbn": "esp32:esp32:esp32",
+   "libraries": [],
+   "file": "code/hat_pir_out/hat_pir_out.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-hat-pir/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-hat-pir/model.glb"
+ }
+}

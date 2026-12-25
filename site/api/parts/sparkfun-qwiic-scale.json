@@ -1,0 +1,163 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-qwiic-scale",
+  "name": "Qwiic scale amplifier, NAU7802 (SparkFun)",
+  "category": "sensor",
+  "summary": "Reads a load cell with a 24-bit ADC over I2C: a weighing scale on the Qwiic bus, with no bit-banged clock.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Converter",
+    "24-bit ADC for load cells (guide)"
+   ],
+   [
+    "Supply",
+    "3.3 V on the Qwiic bus"
+   ],
+   [
+    "Interface",
+    "I2C, Qwiic"
+   ],
+   [
+    "Board",
+    "25.4 x 35.6 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "3V3",
+    "kind": "power",
+    "text": "Power in, 3.3 V (the Qwiic bus). The NAU7802 can bias the load cell from its own regulator, set in software.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (SDA).",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (SCL).",
+    "tags": []
+   },
+   {
+    "id": "YLW",
+    "name": "YLW",
+    "kind": "lead",
+    "text": "Yellow: the load cell's shield wire (silkscreen SD). Optional; not part of the bridge.",
+    "tags": []
+   },
+   {
+    "id": "GRN",
+    "name": "GRN",
+    "kind": "lead",
+    "text": "Green: load cell signal + (silkscreen A+).",
+    "tags": []
+   },
+   {
+    "id": "WHT",
+    "name": "WHT",
+    "kind": "lead",
+    "text": "White: load cell signal - (silkscreen A-).",
+    "tags": []
+   },
+   {
+    "id": "BLK",
+    "name": "BLK",
+    "kind": "lead",
+    "text": "Black: excitation - (silkscreen E-), the bridge's ground.",
+    "tags": []
+   },
+   {
+    "id": "RED",
+    "name": "RED",
+    "kind": "lead",
+    "text": "Red: excitation + (silkscreen E+), the bridge's supply.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "NAU7802",
+    "text": "The NAU7802: a 24-bit ADC for load cell bridges, with a built-in regulator (guide)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "This board uses I2C. The HX711 board (a separate SparkFun part) uses its own two-wire protocol, so the wiring and code are not the same.",
+   "Load cell wire colours are a convention. If the reading goes the wrong way when you press, swap the two signal wires.",
+   "Raw counts mean nothing until you calibrate: put a known weight on the cell and set the factor."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 15242: Qwiic scale amplifier, NAU7802 (SparkFun)",
+    "url": "https://www.sparkfun.com/products/15242",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/qwiic-scale-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (Qwiic_Scale.brd)",
+    "url": "https://cdn.sparkfun.com/assets/9/4/d/f/c/QwiicScale.zip",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic_Scale.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The five load cell pads are labelled on the silkscreen with combined text (for example YLW#SD4); the pin names here are the short forms, taken from the guide's wiring table.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-qwiic-scale/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-qwiic-scale/model.glb"
+ }
+}

@@ -1,0 +1,253 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd4017b",
+  "name": "CD4017B decade counter",
+  "category": "ic",
+  "summary": "Counts clock pulses and lights one of ten outputs in turn. Paired with a 555 it makes the classic LED chaser.",
+  "interfaces": [
+   "Counter"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "3 to 18 V"
+   ],
+   [
+    "Clock",
+    "2.5 MHz at 5 V"
+   ],
+   [
+    "Outputs",
+    "10 decoded + carry"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "Q5",
+    "name": "Q5",
+    "kind": "sig_out",
+    "text": "Decoded output 5: high during count 5, low otherwise.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q1",
+    "name": "Q1",
+    "kind": "sig_out",
+    "text": "Decoded output 1: high during count 1, low otherwise.",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q0",
+    "name": "Q0",
+    "kind": "sig_out",
+    "text": "Decoded output 0: high during count 0, low otherwise.",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q2",
+    "name": "Q2",
+    "kind": "sig_out",
+    "text": "Decoded output 2: high during count 2, low otherwise.",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q6",
+    "name": "Q6",
+    "kind": "sig_out",
+    "text": "Decoded output 6: high during count 6, low otherwise.",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q7",
+    "name": "Q7",
+    "kind": "sig_out",
+    "text": "Decoded output 7: high during count 7, low otherwise.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q3",
+    "name": "Q3",
+    "kind": "sig_out",
+    "text": "Decoded output 3: high during count 3, low otherwise.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "Q8",
+    "name": "Q8",
+    "kind": "sig_out",
+    "text": "Decoded output 8: high during count 8, low otherwise.",
+    "tags": [
+     "pin 9"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q4",
+    "name": "Q4",
+    "kind": "sig_out",
+    "text": "Decoded output 4: high during count 4, low otherwise.",
+    "tags": [
+     "pin 10"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q9",
+    "name": "Q9",
+    "kind": "sig_out",
+    "text": "Decoded output 9: high during count 9, low otherwise.",
+    "tags": [
+     "pin 11"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "CARRY",
+    "name": "CARRY OUT",
+    "kind": "sig_out",
+    "text": "Goes high for counts 0-4 and low for 5-9: one pulse per ten clocks, to drive the next counter.",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "INH",
+    "name": "CLOCK INHIBIT",
+    "kind": "sig_in",
+    "text": "High stops counting. Tie it to VSS normally.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "CLK",
+    "name": "CLOCK",
+    "kind": "sig_in",
+    "text": "Each rising edge advances the count.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "RST",
+    "name": "RESET",
+    "kind": "sig_in",
+    "text": "High resets the count to 0. Connect an output here to count to less than 10.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 3 to 18 V.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     3.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A 5-stage Johnson counter with decoding logic, so exactly one of ten outputs is high at a time."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The outputs are weak CMOS outputs. LEDs need resistors and stay fairly dim; use a transistor for more.",
+   "Pin numbers do not run in count order. Follow the pin map.",
+   "Never leave RESET or CLOCK INHIBIT floating."
+  ],
+  "wiring": [
+   {
+    "pin": "CLK",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "RST",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "INH",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_2"
+   },
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD4017B datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+    "used_for": "pinout (terminal diagram), supply range, clock speed"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "package outline, pin spacing"
+   }
+  ],
+  "model_notes": "Package outline and pin spacing follow KiCad's DIP-16 footprint; pin names follow the datasheet. Marking text is illustrative.",
+  "code": {
+   "title": "Clock it from the Arduino",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/chaser/chaser.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd4017b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd4017b/model.glb"
+ }
+}

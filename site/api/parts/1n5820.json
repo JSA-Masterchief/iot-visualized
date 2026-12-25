@@ -1,0 +1,103 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "1n5820",
+  "name": "1N5820 Schottky rectifier (3 A, 20 V)",
+  "category": "basic",
+  "summary": "A big 3 A Schottky diode in the DO-201 case. It drops less voltage than a 1N400x, which matters on battery supplies.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Reverse voltage",
+    "20 V (1N5820)"
+   ],
+   [
+    "Forward current",
+    "3.0 A"
+   ],
+   [
+    "Forward drop",
+    "0.475 V max (20 V part)"
+   ],
+   [
+    "Surge",
+    "80 A (8.3 ms half sine)"
+   ],
+   [
+    "Package",
+    "DO-201AD"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A",
+    "name": "Anode",
+    "kind": "lead",
+    "text": "Current flows in here. The end with no band.",
+    "tags": [
+     "no band"
+    ]
+   },
+   {
+    "id": "K",
+    "name": "Cathode",
+    "kind": "lead",
+    "text": "Current flows out. The end with the band.",
+    "tags": [
+     "band"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "band",
+    "name": "Cathode band",
+    "text": "The silver band marks the cathode."
+   },
+   {
+    "id": "junction",
+    "name": "Metal-semiconductor junction",
+    "text": "A Schottky junction: lower forward drop than a silicon diode, with more leakage when hot."
+   }
+  ],
+  "gotchas": [
+   "Forward drop is lower than a 1N400x, which saves power, but the reverse leakage is higher and rises with heat.",
+   "20 V is the limit: do not use it on a 12 V or 24 V supply without checking the reverse voltage margin.",
+   "Keep the leads a few millimetres from the body when bending them."
+  ],
+  "wiring": [
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "K",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "K",
+    "to": "arduino-uno-r3:GND_1",
+    "via": "10 kOhm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Vishay 1N5820 - 1N5822 datasheet (PDF)",
+    "url": "https://www.vishay.com/docs/88526/1n5820.pdf",
+    "used_for": "20 V, 3 A, 0.475 V forward drop (20 V part), 80 A surge, DO-201AD outline (9.5 mm long, 5.3 mm across)"
+   }
+  ],
+  "model_notes": "Body size and lead diameter are from the DO-201AD outline in the Vishay datasheet. Lead spacing and the bend are approximate.",
+  "code": {
+   "title": "Measure the drop",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/drop_1n5820/drop_1n5820.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/1n5820/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/1n5820/model.glb"
+ }
+}

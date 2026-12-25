@@ -1,0 +1,289 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74ac151",
+  "name": "CD74AC151 8-to-1 data selector/multiplexer",
+  "category": "ic",
+  "summary": "Selects one of eight data inputs with a 3-bit address and passes it to Y. The W output is the inverse.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "1.5 V to 5.5 V"
+   ],
+   [
+    "Logic family",
+    "74AC 8-to-1 data selector"
+   ],
+   [
+    "Input levels",
+    "CMOS levels, noise immunity balanced at 30% of VCC (datasheet features)"
+   ],
+   [
+    "Strobe",
+    "Active LOW"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "D3",
+    "name": "D3",
+    "kind": "sig_in",
+    "text": "Data input 3.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "D2",
+    "name": "D2",
+    "kind": "sig_in",
+    "text": "Data input 2.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "D1",
+    "name": "D1",
+    "kind": "sig_in",
+    "text": "Data input 1.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "D0",
+    "name": "D0",
+    "kind": "sig_in",
+    "text": "Data input 0.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "Y",
+    "name": "Y",
+    "kind": "sig_out",
+    "text": "Data output (true). Equal to the selected data input while G is LOW.",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "W",
+    "name": "W",
+    "kind": "sig_out",
+    "text": "Data output, inverted. Not wired.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "G",
+    "name": "G (strobe, active low)",
+    "kind": "sig_in",
+    "text": "Output strobe, active LOW. Tied LOW (enabled).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "sig_in",
+    "text": "Select C, the most significant bit.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "sig_in",
+    "text": "Select B.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "Select A, the least significant bit.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "D7",
+    "name": "D7",
+    "kind": "sig_in",
+    "text": "Data input 7.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "D6",
+    "name": "D6",
+    "kind": "sig_in",
+    "text": "Data input 6.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "D5",
+    "name": "D5",
+    "kind": "sig_in",
+    "text": "Data input 5.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "D4",
+    "name": "D4",
+    "kind": "sig_in",
+    "text": "Data input 4.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Positive supply, 1.5 V to 5.5 V. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     1.5,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "An 8-to-1 multiplexer with a strobe input, three select inputs, true and inverted outputs."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "AC types run from 1.5 V to 5.5 V (datasheet features). Noise immunity is balanced at 30% of VCC, so the input thresholds move with the supply. Run it from 5 V when it talks to a 5 V Uno.",
+   "The strobe G is active LOW. Tie it HIGH and Y goes LOW no matter what the data is, so a floating G gives a false reading.",
+   "The function table lists the selects as C, B, A. A is the least significant bit."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "D0",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "D1",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "D2",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "D3",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "D4",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "D5",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "D6",
+    "to": "arduino-uno-r3:D8"
+   },
+   {
+    "pin": "D7",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:D12"
+   },
+   {
+    "pin": "Y",
+    "to": "arduino-uno-r3:D13"
+   },
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "CD74AC151 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd74ac151.pdf",
+    "used_for": "pin table (NO. / NAME rows), function table"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Pin numbers and names follow the TI CD74AC151 datasheet's pin table.  Body length and width are derived from the pitch; body height, lead shape and the marking text are approximate.",
+  "code": {
+   "title": "CD74AC151 / CD74ACT151: 8-to-1 data selector",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mux151_ac/mux151_ac.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74ac151/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74ac151/model.glb"
+ }
+}

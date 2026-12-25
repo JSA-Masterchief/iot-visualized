@@ -1,0 +1,106 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm317",
+  "name": "LM317 adjustable regulator",
+  "category": "power",
+  "summary": "A regulator you set with two resistors: any output from 1.25 V to 37 V, up to 1.5 A.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "1.25 to 37 V"
+   ],
+   [
+    "Current",
+    "1.5 A"
+   ],
+   [
+    "Reference",
+    "1.25 V"
+   ],
+   [
+    "Input - output",
+    "3 to 40 V"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "ADJ",
+    "name": "Adjust",
+    "kind": "lead",
+    "text": "Connects to the junction of the two setting resistors. Vout = 1.25 V x (1 + R2 / R1).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "Output",
+    "kind": "power",
+    "text": "Regulated output. The tab is connected to it.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ],
+    "volts": 5.0
+   },
+   {
+    "id": "IN",
+    "name": "Input",
+    "kind": "power",
+    "text": "Raw input, at least 3 V above the output, at most 40 V above it.",
+    "tags": [
+     "pin 3"
+    ],
+    "accepts": [
+     4.25,
+     40.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (output)",
+    "text": "The tab is the output. Insulate it from a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Keeps exactly 1.25 V between OUT and ADJ; the resistors turn that into the output voltage."
+   }
+  ],
+  "gotchas": [
+   "Its pinout (ADJ, OUT, IN) differs from the 7805 (IN, GND, OUT). Swapping one for the other destroys things.",
+   "Use R1 = 240 Ohm next to the output; the datasheet's minimum-load current depends on it.",
+   "It wastes (Vin - Vout) x current as heat, like any linear regulator."
+  ],
+  "sources": [
+   {
+    "label": "TI LM317 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+    "used_for": "pinout, output range, current, reference, dropout"
+   },
+   {
+    "label": "KiCad footprint TO-220-3_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+    "used_for": "lead spacing, body outline"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+  "code": {
+   "title": "Check the output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/rail_lm317/rail_lm317.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm317/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm317/model.glb"
+ }
+}

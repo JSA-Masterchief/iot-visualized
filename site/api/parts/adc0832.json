@@ -1,0 +1,155 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adc0832",
+  "name": "ADC0832 2-channel 8-bit ADC",
+  "category": "ic",
+  "summary": "A two-channel 8-bit ADC with a three-wire serial interface. It runs from a 5 V supply, and the supply is also its reference.",
+  "interfaces": [
+   "ADC",
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Resolution",
+    "8 bits"
+   ],
+   [
+    "Inputs",
+    "2 single-ended channels (MUX)"
+   ],
+   [
+    "Supply",
+    "5 V (4.75 to 5.25 V)"
+   ],
+   [
+    "Conversion",
+    "about 32 us"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select, active low. A falling edge starts a conversion.",
+    "tags": [
+     "pin 1",
+     "active low"
+    ]
+   },
+   {
+    "id": "CH0",
+    "name": "CH0",
+    "kind": "analog",
+    "text": "Analog input channel 0.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "CH1",
+    "name": "CH1",
+    "kind": "analog",
+    "text": "Analog input channel 1.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. COM is internally connected to GND on this package.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "DI",
+    "name": "DI",
+    "kind": "sig_in",
+    "text": "Data in. The start bit and the MUX address (SGL/DIF, ODD/SIGN) are clocked in here on rising edges.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "DO",
+    "name": "DO",
+    "kind": "sig_out",
+    "text": "Data out, MSB first. Valid on the falling clock edges.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "CLK",
+    "name": "CLK",
+    "kind": "sig_in",
+    "text": "Clock input for the serial interface.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC / VREF",
+    "kind": "power",
+    "text": "Supply, 4.75 V to 5.25 V. VREF is internally connected to VCC on the PDIP package (datasheet figure note).",
+    "tags": [
+     "pin 8",
+     "5 V"
+    ],
+    "accepts": [
+     4.75,
+     5.25
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "An 8-bit ADC with two inputs, a multiplexer and a serial output. Uses the supply as its reference."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The reference is the supply. A noisy 5 V rail gives a noisy reading.",
+   "The MUX address is sent first: start bit, then SGL/DIF and ODD/SIGN bits. Leaving those out gives the wrong channel.",
+   "DO shows a leading zero during the settling clock. Read the 8 data bits after that clock, not before."
+  ],
+  "sources": [
+   {
+    "label": "TI ADC0831-N / ADC0832-N / ADC0834-N / ADC0838-N datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/adc0832-n.pdf",
+    "used_for": "pinout (8-pin PDIP figure), VREF tied to VCC, MUX and clock sequence, conversion time"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet.",
+  "code": {
+   "title": "Read channel 0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/adc0832_read/adc0832_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adc0832/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adc0832/model.glb"
+ }
+}

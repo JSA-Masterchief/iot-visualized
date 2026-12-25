@@ -1,0 +1,102 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tip41c",
+  "name": "TIP41C NPN power transistor",
+  "category": "basic",
+  "summary": "A 6 A, 100 V NPN in a TO-220 case: a common choice for a small motor or an amplifier output stage.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN, TO-220"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "100 V"
+   ],
+   [
+    "Collector current",
+    "6 A continuous, 10 A peak"
+   ],
+   [
+    "Base current",
+    "3 A"
+   ],
+   [
+    "Power",
+    "65 W at case 25 C"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 1. The control input, through a resistor. A few milliamps of base current is not enough for 6 A.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 2, and also the metal tab. The load's low side goes here.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 3. To GND.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (collector)",
+    "text": "Electrically the collector. Insulate it if it touches a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "A single NPN silicon die, collector on the back."
+   }
+  ],
+  "gotchas": [
+   "The power rating needs a heatsink: at case 25 C the sheet gives 65 W, but the thermal resistance junction to ambient is 62.5 C/W in free air.",
+   "Use a base drive designed for the load current. The 6 A rating is not reached from a single resistor on a logic pin.",
+   "Pin order is B-C-E with the collector on the tab, the same as the TIP29C family."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "STMicroelectronics TIP41C / TIP42C datasheet (PDF)",
+    "url": "https://www.st.com/resource/en/datasheet/tip41c.pdf",
+    "used_for": "pin order from the schematic (B 1, C 2 with TAB, E 3), VCEO 100 V, IC 6 A, ICM 10 A, PTOT 65 W, thermal data"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+  "code": {
+   "title": "Switch a load",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_tip41c/switch_tip41c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tip41c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tip41c/model.glb"
+ }
+}

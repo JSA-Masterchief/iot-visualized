@@ -1,0 +1,287 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lolin-d1-mini",
+  "name": "LOLIN D1 mini (ESP8266)",
+  "category": "board",
+  "summary": "The classic Wemos D1 mini: an ESP8266 Wi-Fi board with USB-C, 4 MB flash and 11 digital pins in the 25.4 x 34.3 mm D1 mini size, the format most D1 mini shields use.",
+  "interfaces": [
+   "Wi-Fi",
+   "USB",
+   "GPIO",
+   "ADC",
+   "I2C",
+   "SPI",
+   "UART"
+  ],
+  "logic_v": 3.3,
+  "max_input_v": 3.3,
+  "specs": [
+   [
+    "Chip",
+    "ESP-8266EX (product page)"
+   ],
+   [
+    "Flash",
+    "4 MB (product page)"
+   ],
+   [
+    "Logic",
+    "3.3 V; all I/O pins at 3.3 V (product page)"
+   ],
+   [
+    "Analog input",
+    "1 (A0), 3.2 V maximum (product page)"
+   ],
+   [
+    "Digital I/O",
+    "11 (product page)"
+   ],
+   [
+    "Clock",
+    "80 / 160 MHz (product page)"
+   ],
+   [
+    "Size",
+    "34.2 x 25.6 mm (product page; drawing 25.4 x 34.3 mm)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "RST",
+    "name": "RST",
+    "kind": "ctl",
+    "text": "Reset pin of the ESP8266 (labelled RST on the pinout drawing). Use it as a reset input only; check the ESP8266 datasheet before you add anything else to it.",
+    "tags": []
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "analog",
+    "text": "A0: the board's only analog input (pinout drawing). The product page gives 3.2 V as the maximum input, so never feed it 3.3 V or 5 V.",
+    "tags": [],
+    "caps": [
+     "adc"
+    ],
+    "capnote": "The only analog input (TOUT). The chip's ADC input range is 0 to 1.0 V, so do not feed it more than that."
+   },
+   {
+    "id": "16",
+    "name": "16",
+    "kind": "gpio",
+    "text": "GPIO16: general I/O at 3.3 V logic (pinout drawing). The drawing does not print the Arduino D-names; the product page says interrupt, PWM and one-wire work on the digital pins except D0.",
+    "tags": [],
+    "caps": [
+     "wake"
+    ],
+    "capnote": "Deep-sleep wake-up pin. The datasheet says it must be connected to the RST (EXT_RSTB) pin for deep-sleep wake-up."
+   },
+   {
+    "id": "14",
+    "name": "14",
+    "kind": "gpio",
+    "text": "GPIO14: labelled SCK on the pinout drawing (SPI clock).",
+    "tags": [],
+    "caps": [
+     "spi_sck"
+    ],
+    "capnote": "Hardware SPI clock (HSPI_CLK)."
+   },
+   {
+    "id": "12",
+    "name": "12",
+    "kind": "gpio",
+    "text": "GPIO12: labelled MISO on the pinout drawing (SPI data in).",
+    "tags": [],
+    "caps": [
+     "spi_miso"
+    ],
+    "capnote": "Hardware SPI data in (HSPI_MISO)."
+   },
+   {
+    "id": "13",
+    "name": "13",
+    "kind": "gpio",
+    "text": "GPIO13: labelled MOSI on the pinout drawing (SPI data out).",
+    "tags": [],
+    "caps": [
+     "spi_mosi"
+    ],
+    "capnote": "Hardware SPI data out (HSPI_MOSI)."
+   },
+   {
+    "id": "15",
+    "name": "15",
+    "kind": "gpio",
+    "text": "GPIO15: a general I/O pin at 3.3 V logic (pinout drawing).",
+    "tags": [],
+    "caps": [
+     "spi_cs"
+    ],
+    "capnote": "Hardware SPI chip select (HSPI_CS)."
+   },
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V pad from the board's regulator (pinout drawing). All I/O runs at 3.3 V (product page).",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "TX",
+    "name": "TX",
+    "kind": "uart",
+    "text": "UART transmit (labelled TX on the pinout drawing). Connect it to the RX of a serial module.",
+    "tags": [],
+    "caps": [
+     "uart_tx"
+    ],
+    "capnote": "UART0 transmit (U0TXD). It is also used when the chip is programmed over serial."
+   },
+   {
+    "id": "RX",
+    "name": "RX",
+    "kind": "uart",
+    "text": "UART receive (labelled RX on the pinout drawing). Connect it to the TX of a serial module.",
+    "tags": [],
+    "caps": [
+     "uart_rx"
+    ],
+    "capnote": "UART0 receive (U0RXD). It is also used when the chip is programmed over serial."
+   },
+   {
+    "id": "5",
+    "name": "5",
+    "kind": "gpio",
+    "text": "GPIO5: labelled SCL on the pinout drawing (I2C clock).",
+    "tags": [],
+    "caps": [
+     "i2c_scl"
+    ],
+    "capnote": "Arduino's default I2C clock pin (SCL, Wire)."
+   },
+   {
+    "id": "4",
+    "name": "4",
+    "kind": "gpio",
+    "text": "GPIO4: labelled SDA on the pinout drawing (I2C data).",
+    "tags": [],
+    "caps": [
+     "i2c_sda"
+    ],
+    "capnote": "Arduino's default I2C data pin (SDA, Wire)."
+   },
+   {
+    "id": "0",
+    "name": "0",
+    "kind": "gpio",
+    "text": "GPIO0: a general I/O pin at 3.3 V logic (pinout drawing).",
+    "tags": [],
+    "caps": [],
+    "capnote": "General I/O pin. The datasheet also lists it as SPI_CS2."
+   },
+   {
+    "id": "2",
+    "name": "2",
+    "kind": "gpio",
+    "text": "GPIO2: labelled LED on the pinout drawing. The on-board LED is on this pin.",
+    "tags": [],
+    "caps": [
+     "led"
+    ],
+    "capnote": "The on-board LED (LED_BUILTIN) is on this pin."
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (0 V). Share it with the Uno and any module you wire to this board.",
+    "tags": []
+   },
+   {
+    "id": "VBUS",
+    "name": "VBUS",
+    "kind": "power",
+    "text": "5 V from the USB Type-C port (VBUS on the pinout drawing). Do not feed 5 V into a GPIO.",
+    "tags": [],
+    "volts": 5.0
+   }
+  ],
+  "parts": [
+   {
+    "id": "mcu",
+    "name": "ESP8266EX chip",
+    "text": "The Wi-Fi processor on the top half of the board (product page: ESP-8266EX)."
+   },
+   {
+    "id": "flash",
+    "name": "SPI flash",
+    "text": "The program memory chip next to the processor. The product page says 4 MB flash."
+   },
+   {
+    "id": "usb",
+    "name": "USB Type-C port",
+    "text": "Power and program upload through the board's USB port (product page: Type-C USB Port, CH340 driver)."
+   },
+   {
+    "id": "reset",
+    "name": "RST switch",
+    "text": "Resets the chip when pressed. It is labelled RST on the drawing."
+   },
+   {
+    "id": "i2c",
+    "name": "LOLIN I2C port",
+    "text": "A small connector for LOLIN I2C modules (product page). Its four pads (GND, 4, 5, 3.3 V) are a separate connector, not the header."
+   }
+  ],
+  "gotchas": [
+   "A0 is the only analog input and takes at most 3.2 V (product page). Feeding it 3.3 V or 5 V can damage the chip.",
+   "All I/O pins are 3.3 V logic (product page). VBUS is 5 V: never connect a 5 V signal to a GPIO.",
+   "The pinout drawing prints GPIO numbers and a few functions (SCK, MISO, MOSI, SCL, SDA, LED). It does not print the Arduino D-names, so use the GPIO numbers in your sketch.",
+   "The product page says interrupt, PWM and one-wire are not supported on D0; check that pin before you use it for any of these."
+  ],
+  "sources": [
+   {
+    "label": "LOLIN D1 mini product page",
+    "url": "https://www.wemos.cc/en/latest/d1/d1_mini.html",
+    "used_for": "features (ESP-8266EX, 4 MB flash, 11 digital IO, 1 analog input at 3.2 V max, Type-C USB, LOLIN I2C port), 3.3 V operating voltage, size 34.2 x 25.6 mm"
+   },
+   {
+    "label": "LOLIN D1 mini pinout drawing",
+    "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_5_16x9.png",
+    "used_for": "header pin names and order, SCK, MISO, MOSI, SCL, SDA and LED labels, RST, A0, TX, RX, 3V3, VBUS, GND"
+   },
+   {
+    "label": "LOLIN D1 mini dimension drawing (PDF)",
+    "url": "https://www.wemos.cc/en/latest/_static/files/dim_d1_mini_v4.0.0.pdf",
+    "used_for": "25.4 x 34.3 mm outline, holes 2.5 mm from the sides, 20.4 mm between hole centres, 7.7 mm to the first row and 8.8 mm to the last"
+   },
+   {
+    "label": "ESP8266EX datasheet (Espressif), pin definitions (PDF page 10) and TOUT ADC range (PDF page 22)",
+    "url": "https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf",
+    "used_for": "pin capabilities: per-GPIO functions: HSPI, UART0, wake-up on GPIO16, ADC input range"
+   },
+   {
+    "label": "arduino-esp8266 3.1.2 variants/d1_mini/pins_arduino.h",
+    "url": "https://github.com/esp8266/Arduino/blob/3.1.2/variants/d1_mini/pins_arduino.h",
+    "used_for": "pin capabilities: Arduino default I2C pins (GPIO4 SDA, GPIO5 SCL) and LED_BUILTIN (GPIO2)"
+   },
+   {
+    "label": "LOLIN D1 mini pinout drawing",
+    "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_5_16x9.png",
+    "used_for": "pin capabilities: header pin names and their GPIO numbers on this board"
+   }
+  ],
+  "model_notes": "Outline and holes (25.4 x 34.3 mm, holes about 2.0 mm, 2.5 mm from the sides and 3.3 mm from the top) and the 16 header pads (one column per side at +-11.43 mm, 2.54 mm pitch, first row 7.7 mm from the top edge) come from the LOLIN dimension drawing and the pinout drawing. The product page gives the size as 34.2 x 25.6 mm; the drawing is used here and the difference is under 0.5 mm. The chip, flash, USB-C, switch and I2C port are simplified boxes placed by eye. The ESP8266 is not in the sources as a datasheet, so no register or electrical limits are stated beyond the product page's.",
+  "code": {
+   "title": "Blink the LED and read A0",
+   "fqbn": "esp8266:esp8266:d1_mini",
+   "libraries": [],
+   "file": "code/blink_and_a0/blink_and_a0.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lolin-d1-mini/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lolin-d1-mini/model.glb"
+ }
+}

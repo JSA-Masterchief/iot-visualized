@@ -1,0 +1,126 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-urm09-ultrasonic",
+  "name": "DFRobot Gravity URM09 analog ultrasonic sensor (SEN0307)",
+  "category": "sensor",
+  "summary": "A 47 x 22 mm ultrasonic distance sensor with a three-pin analog output: the voltage on the A pin tells the distance.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Power supply",
+    "3.3 V to 5.5 V DC (wiki)"
+   ],
+   [
+    "Operating current",
+    "20 mA (wiki)"
+   ],
+   [
+    "Measuring range",
+    "2 cm to 500 cm (wiki)"
+   ],
+   [
+    "Resolution and accuracy",
+    "1 cm, 1 % (wiki)"
+   ],
+   [
+    "Acoustic frequency",
+    "38 to 42 kHz (wiki)"
+   ],
+   [
+    "Maximum rate",
+    "30 Hz (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "-10 C to +70 C (wiki)"
+   ],
+   [
+    "Distance formula",
+    "Distance = Vout (mV) x 520 / Vin (mV) (wiki)"
+   ],
+   [
+    "Board",
+    "47 x 22 mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground (wiki pinout table: 'Ground').",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power input, 3.3 V to 5.5 V DC (wiki). The analog output is proportional to this supply, so the sketch must use the same supply value.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.5
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_out",
+    "text": "Analog output (wiki: 'Analog Output'). The voltage is proportional to the distance and never exceeds the supply. The wiki's tutorial connects it to A1 on an Uno. The output can reach 5 V here, so it is marked for 5 V.",
+    "tags": [],
+    "drives_v": 5.0
+   }
+  ],
+  "parts": [
+   {
+    "id": "transducers",
+    "name": "Ultrasonic transducers",
+    "text": "The transmitter and receiver pair. A pulse goes out and the echo comes back, and the module turns the echo time into a voltage (wiki)."
+   },
+   {
+    "id": "connector",
+    "name": "Gravity 3-pin connector",
+    "text": "The three-pin connector (- , +, A) that goes to the controller."
+   }
+  ],
+  "gotchas": [
+   "The output is a ratio of the supply. Vout / Vin times 520 gives the distance in cm (wiki formula), so read the ADC against the same 5 V the sensor runs on.",
+   "The useful range is 2 cm to 500 cm (wiki). Readings outside it are not valid.",
+   "The module is rated for 30 readings a second at most (wiki). The sketch waits 200 ms between readings."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:A1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0307 URM09 wiki",
+    "url": "https://wiki.dfrobot.com/sen0307/",
+    "used_for": "pinout table (-, +, A), specs (3.3 to 5.5 V, 2 to 500 cm, 520 formula, 47 x 22 mm), analog output wired to A1 in the wiki tutorial"
+   }
+  ],
+  "model_notes": "Board size (47 x 22 mm) and the 3.3 to 5.5 V supply, 2 to 500 cm range and distance formula are from the wiki. The header position, the transducer cylinders and their size are placed by eye (the wiki gives no transducer size or drawing). Pin names and order are from the wiki's pinout table.",
+  "code": {
+   "title": "Print the distance on A1",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_distance/read_distance.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-urm09-ultrasonic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-urm09-ultrasonic/model.glb"
+ }
+}

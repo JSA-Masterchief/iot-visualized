@@ -1,0 +1,117 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tmp36",
+  "name": "TMP36 analog temperature sensor",
+  "category": "sensor",
+  "summary": "The simplest temperature sensor: its output voltage is the temperature. 750 mV at 25 C, plus 10 mV for every degree.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "2.7 to 5.5 V"
+   ],
+   [
+    "Range",
+    "-40 to +125 C"
+   ],
+   [
+    "Scale",
+    "10 mV per C"
+   ],
+   [
+    "Output at 25 C",
+    "750 mV"
+   ],
+   [
+    "Accuracy",
+    "+-2 C typical"
+   ],
+   [
+    "Supply current",
+    "under 50 uA"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VS",
+    "name": "+Vs",
+    "kind": "power",
+    "accepts": [
+     2.7,
+     5.5
+    ],
+    "text": "Power, 2.7 to 5.5 V. Left pin with the flat face toward you.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "VOUT",
+    "name": "Vout",
+    "kind": "sig_out",
+    "drives_v": 2.0,
+    "text": "Temperature as a voltage: C = (V - 0.5) x 100. Read it with an analog pin.",
+    "tags": [
+     "pin 2",
+     "0.1 to 2.0 V"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Sensor chip",
+    "text": "Uses the way a transistor's voltage changes with temperature, already calibrated in degrees C."
+   }
+  ],
+  "gotchas": [
+   "Swapping +Vs and GND makes it hot within seconds. Check the flat face.",
+   "It looks exactly like a transistor. Read the label.",
+   "The Uno's 5 V reference is not exact, which shifts readings by a degree or two. Average several reads.",
+   "Long wires pick up noise; a 0.1 uF capacitor from Vout to GND helps."
+  ],
+  "wiring": [
+   {
+    "pin": "VS",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VOUT",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Analog Devices TMP35/36/37 datasheet (SparkFun copy, PDF)",
+    "url": "https://cdn.sparkfun.com/datasheets/Sensors/Temp/TMP35_36_37.pdf",
+    "used_for": "pinout, supply, scale factor, 750 mV at 25 C, range, current"
+   }
+  ],
+  "model_notes": "Lead spacing follows the KiCad TO-92 footprint; pin order follows the Analog Devices datasheet.",
+  "code": {
+   "title": "Volts to degrees",
+   "file": "code/tmp36/tmp36.ino",
+   "fqbn": "arduino:avr:uno",
+   "libraries": []
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tmp36/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tmp36/model.glb"
+ }
+}

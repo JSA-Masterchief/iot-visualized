@@ -1,0 +1,203 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-bss138-4ch-level-shifter",
+  "name": "4-channel I2C-safe bi-directional level shifter, BSS138 (Adafruit)",
+  "category": "module",
+  "summary": "Four bi-directional logic channels with BSS138 MOSFETs and 10K pull-ups, for I2C, serial or slow SPI between a 3.3 V and a 5 V side.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Channels",
+    "4 bi-directional channels (product page)"
+   ],
+   [
+    "Low side",
+    "works down to 1.8 V (product page)"
+   ],
+   [
+    "High side",
+    "works up to 10 V (product page)"
+   ],
+   [
+    "Pull-ups",
+    "10K on each channel (product page)"
+   ],
+   [
+    "Speed",
+    "slow: the 10K pull-ups limit the speed; the product page suggests a TXB0108 or 74LVC245 for high speed"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground: the common ground for both sides.",
+    "tags": []
+   },
+   {
+    "id": "A4",
+    "name": "A4",
+    "kind": "io",
+    "text": "Low-side channel 4. It is the 3.3 V or 1.8 V side of the converter.",
+    "tags": []
+   },
+   {
+    "id": "A3",
+    "name": "A3",
+    "kind": "io",
+    "text": "Low-side channel 3.",
+    "tags": []
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "io",
+    "text": "Low-side channel 2.",
+    "tags": []
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "io",
+    "text": "Low-side channel 1.",
+    "tags": []
+   },
+   {
+    "id": "LV",
+    "name": "LV",
+    "kind": "power",
+    "text": "Low-side reference: connect the lower logic voltage (for example 3.3 V). The product page says the board works down to 1.8 V on the low side and up to 10 V on the high side; LV must be the lower of the two.",
+    "tags": [],
+    "accepts": [
+     1.8,
+     10.0
+    ]
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground: the common ground for both sides.",
+    "tags": []
+   },
+   {
+    "id": "B4",
+    "name": "B4",
+    "kind": "io",
+    "text": "High-side channel 4. Pulled up to HV by 10K (product page).",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "B3",
+    "name": "B3",
+    "kind": "io",
+    "text": "High-side channel 3. Pulled up to HV by 10K (product page).",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "B2",
+    "name": "B2",
+    "kind": "io",
+    "text": "High-side channel 2. Pulled up to HV by 10K (product page).",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "B1",
+    "name": "B1",
+    "kind": "io",
+    "text": "High-side channel 1. Pulled up to HV by 10K (product page).",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "HV",
+    "name": "HV",
+    "kind": "power",
+    "text": "High-side reference: connect the higher logic voltage (for example 5 V). The product page gives up to 10 V on the high side; HV must be higher than LV.",
+    "tags": [],
+    "accepts": [
+     1.8,
+     10.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "fet_1",
+    "name": "BSS138 FET, channel 1 (Eagle file Q1)",
+    "text": "One of the four BSS138 MOSFETs. Each one is a bi-directional switch for one signal line (product page: four BSS138 FETs with 10K pull-ups)."
+   },
+   {
+    "id": "fet_2",
+    "name": "BSS138 FET, channel 2 (Eagle file Q2)",
+    "text": "One of the four BSS138 MOSFETs (product page)."
+   },
+   {
+    "id": "fet_3",
+    "name": "BSS138 FET, channel 3 (Eagle file Q3)",
+    "text": "One of the four BSS138 MOSFETs (product page)."
+   },
+   {
+    "id": "fet_4",
+    "name": "BSS138 FET, channel 4 (Eagle file Q4)",
+    "text": "One of the four BSS138 MOSFETs (product page)."
+   }
+  ],
+  "gotchas": [
+   "The 10K pull-ups make the bus slower than a TXB0108 or 74LVC245 level shifter, so use those for fast SPI (product page).",
+   "The product page says the board is not good for driving heavy loads, so it is for signal lines only.",
+   "The board works for I2C, TTL serial and slow SPI (under 2 MHz) as well as other digital interfaces (product page)."
+  ],
+  "wiring": [
+   {
+    "pin": "LV",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "HV",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "B1",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "B2",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 757: 4-channel I2C-safe Bi-directional Logic Level Converter [BSS138]",
+    "url": "https://www.adafruit.com/product/757",
+    "used_for": "product name, 4 BSS138 channels, 10K pull-ups, 1.8 V low side and 10 V high side, the TXB0108 comparison, the 2 x 6-pin header note"
+   },
+   {
+    "label": "Adafruit 4-Channel Level Shifter Eagle file (4-Channel-Level-Shifter-PCB)",
+    "url": "https://github.com/adafruit/4-Channel-Level-Shifter-PCB",
+    "used_for": "board outline, holes, the two 6-pin headers and their silkscreen labels (GND, A1 to A4, LV on one side; GND, B1 to B4, HV on the other), and the four BSS138 FET positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads with silkscreen labels and component positions are exact, from https://github.com/adafruit/4-Channel-Level-Shifter-PCB (Adafruit FET 4-Channel Shifter.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed. Both 6-pin headers are labelled and fully listed. The 10K pull-up resistors and the four BSS138 FETs are drawn from the Eagle file.",
+  "code": {
+   "title": "Scan the I2C bus through the level shifter",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_5v_side/scan_5v_side.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-bss138-4ch-level-shifter/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-bss138-4ch-level-shifter/model.glb"
+ }
+}

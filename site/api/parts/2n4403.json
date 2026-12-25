@@ -1,0 +1,101 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "2n4403",
+  "name": "2N4403 PNP transistor",
+  "category": "basic",
+  "summary": "The PNP partner of the 2N4401 in a TO-92 case, with the same E-B-C pin order. Used on the supply side of a load.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP, TO-92"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "40 V (negative on a PNP)"
+   ],
+   [
+    "Collector-base voltage (VCBO)",
+    "40 V"
+   ],
+   [
+    "Emitter-base voltage",
+    "5 V"
+   ],
+   [
+    "Collector current",
+    "600 mA continuous"
+   ],
+   [
+    "Power",
+    "625 mW at ambient 25 C"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 1 (left). To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 2. Pull it below the emitter to switch on, through a resistor.",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 3. The load's high side goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 (E) is on the left."
+   }
+  ],
+  "gotchas": [
+   "A PNP is a high-side switch: the emitter goes to the supply and the base is pulled toward ground to turn it on.",
+   "It is not a drop-in for the 2N4401: the PNP needs the supply and ground swapped in the circuit, even though the pin order (E-B-C) is the same.",
+   "A base at the emitter's voltage keeps it off; a floating base can leave it partly on."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "ON Semiconductor 2N4403 datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/2n4403-d.pdf",
+    "used_for": "pin order from the package drawing (1 emitter, 2 base, 3 collector), 40 V, 40 V, 5 V, 600 mA, 625 mW"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; the pin order follows the datasheet's drawing.",
+  "code": {
+   "title": "Switch a load from the supply side",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_2n4403/highside_2n4403.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/2n4403/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/2n4403/model.glb"
+ }
+}

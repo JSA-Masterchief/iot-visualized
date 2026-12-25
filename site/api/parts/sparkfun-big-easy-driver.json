@@ -1,0 +1,200 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-big-easy-driver",
+  "name": "SparkFun Big Easy Driver stepper motor driver (SparkFun)",
+  "category": "output",
+  "summary": "A larger stepper motor driver for up to 2 A per phase. It takes STEP and DIR pulses from a microcontroller and drives a bipolar stepper motor with microstepping.",
+  "interfaces": [
+   "GPIO"
+  ],
+  "logic_v": 5.0,
+  "max_input_v": 5.0,
+  "specs": [
+   [
+    "Chip",
+    "Allegro A4988 (guide)"
+   ],
+   [
+    "Motor supply",
+    "8 to 35 V, up to 2 A per phase (guide)"
+   ],
+   [
+    "Logic supply",
+    "3.3 V or 5 V, set by the 5V/3.3V jumper (guide)"
+   ],
+   [
+    "Current",
+    "0 to 2 A, set by the trimmer (guide)"
+   ],
+   [
+    "Microsteps",
+    "full step to 16-step microstepping (guide)"
+   ],
+   [
+    "Board",
+    "36.83 x 30.48 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. Connect it to the controller's ground and to the motor supply's ground.",
+    "tags": []
+   },
+   {
+    "id": "MP",
+    "name": "M+",
+    "kind": "power",
+    "text": "Motor supply, 8 to 35 V (guide). Disconnect this supply before you connect or disconnect the motor.",
+    "tags": [],
+    "accepts": [
+     8.0,
+     35.0
+    ]
+   },
+   {
+    "id": "ENABLE",
+    "name": "ENABLE",
+    "kind": "sig_in",
+    "text": "Enable input, active LOW. The FETs are on only while ENABLE is LOW (guide). HIGH turns the outputs off.",
+    "tags": []
+   },
+   {
+    "id": "MS1",
+    "name": "MS1",
+    "kind": "sig_in",
+    "text": "Microstep select 1. With MS1, MS2 and MS3 all LOW the driver takes full steps (the guide's truth table). The guide says the board defaults to 16-step microstepping.",
+    "tags": []
+   },
+   {
+    "id": "MS2",
+    "name": "MS2",
+    "kind": "sig_in",
+    "text": "Microstep select 2. Part of the MS1/MS2/MS3 table (guide): all three LOW is full step.",
+    "tags": []
+   },
+   {
+    "id": "MS3",
+    "name": "MS3",
+    "kind": "sig_in",
+    "text": "Microstep select 3, with a 20 kOhm pull-up (guide). All three LOW is full step.",
+    "tags": []
+   },
+   {
+    "id": "RESET",
+    "name": "RESET",
+    "kind": "sig_in",
+    "text": "Reset input. When LOW, STEP is ignored and the FETs are off. It must be HIGH for STEP to work (guide). The guide's example does not connect it.",
+    "tags": []
+   },
+   {
+    "id": "SLEEP",
+    "name": "SLEEP",
+    "kind": "sig_in",
+    "text": "Sleep input. When LOW the driver sleeps and the FETs and charge pump are disabled (guide). The guide's example does not connect it.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "lead",
+    "text": "Logic supply (VCC). The 5V/3.3V jumper sets it to 5 V when open and 3.3 V when closed (guide). The guide says the regulator that makes VCC supplies only 100 mA. No single range is given.",
+    "tags": []
+   },
+   {
+    "id": "GND2",
+    "name": "GND2",
+    "kind": "gnd",
+    "text": "Ground, on the 4-pin screw terminal row.",
+    "tags": []
+   },
+   {
+    "id": "STEP",
+    "name": "STEP",
+    "kind": "sig_in",
+    "text": "Step input. Each LOW-to-HIGH edge moves the motor one step (guide).",
+    "tags": []
+   },
+   {
+    "id": "DIR",
+    "name": "DIR",
+    "kind": "sig_in",
+    "text": "Direction input. Direction changes take effect on the next STEP edge (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "A4988",
+    "text": "The Allegro A4988 stepper driver IC (guide), which switches the motor coils."
+   }
+  ],
+  "gotchas": [
+   "Disconnect the motor supply before you connect or disconnect the motor (guide).",
+   "The driver defaults to 16-step microstepping (guide). MS1, MS2 and MS3 all LOW give full steps.",
+   "ENABLE is active LOW (guide): the outputs stay off while it is HIGH.",
+   "The four-pad coil header is not modelled: its silkscreen letters (A, B) disagree with the schematic net names, so the coil pin order could not be confirmed."
+  ],
+  "wiring": [
+   {
+    "pin": "STEP",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "DIR",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "MS1",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "MS2",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "MS3",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "ENABLE",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 12859: SparkFun Big Easy Driver stepper motor driver (SparkFun)",
+    "url": "https://www.sparkfun.com/products/12859",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/big-easy-driver-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (BigEasyDriver_v16a.brd (in BigEasyDriver_v16a.zip))",
+    "url": "https://cdn.sparkfun.com/datasheets/Robotics/BigEasyDriver_v16a.zip",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file BigEasyDriver_v16a.brd (in BigEasyDriver_v16a.zip) (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. Pad names for the modelled headers are from the Eagle schematic (BigEasyDriver_v16a.sch). The duplicate screw-terminal rows (the coil, power and logic screw terminals that copy the headers) are drawn but not modelled as separate pins. The coil header was left out because its silkscreen letters and schematic net names disagree, and the guide does not give the pin order.",
+  "code": {
+   "title": "Step the motor 200 steps each way",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/step_motor/step_motor.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-big-easy-driver/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-big-easy-driver/model.glb"
+ }
+}

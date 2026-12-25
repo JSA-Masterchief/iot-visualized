@@ -1,0 +1,137 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-lcd1602-i2c",
+  "name": "DFRobot Gravity I2C LCD1602 with RGB backlight (DFR0464)",
+  "category": "display",
+  "summary": "A 16 by 2 character LCD with an RGB backlight on a four-wire I2C backpack: it takes power, ground, clock and data, and nothing else.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.3 V to 5.0 V (wiki)"
+   ],
+   [
+    "Operating current",
+    "60 mA or less (wiki)"
+   ],
+   [
+    "Display",
+    "16 x 2 characters (wiki)"
+   ],
+   [
+    "Communication",
+    "I2C (wiki)"
+   ],
+   [
+    "Backlight",
+    "RGB, adjustable (wiki: 16 million colours)"
+   ],
+   [
+    "Operating temperature",
+    "-20 C to 70 C (wiki)"
+   ],
+   [
+    "Storage temperature",
+    "-30 C to 80 C (wiki)"
+   ],
+   [
+    "Dimension",
+    "87.0 x 32.0 x 13.0 mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power input, 3.3 V to 5.0 V (wiki). Works from either of those supplies.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (wiki pinout table: GND).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (wiki: 'I2C-SCl'). On an Uno, wire it to SCL.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (wiki: 'I2C- SDA'). On an Uno, wire it to SDA.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "display",
+    "name": "16 x 2 character LCD",
+    "text": "The character display. It shows two rows of 16 characters, and its backlight is RGB (wiki)."
+   },
+   {
+    "id": "i2c_board",
+    "name": "I2C backpack chip",
+    "text": "The chip that turns the two I2C wires into the display's control signals. The wiki does not name it, so the model shows only its place."
+   },
+   {
+    "id": "connector",
+    "name": "Four-pin connector",
+    "text": "The four pins (VCC, GND, SCL, SDA) in the order the wiki's pinout table lists them."
+   }
+  ],
+  "gotchas": [
+   "Pin order is VCC, GND, SCL, SDA (wiki). SCL and SDA are easy to swap, so check the pin names against the table.",
+   "The wiki gives no I2C address. Run an I2C scan before writing display code, and use the address it prints.",
+   "The module draws up to 60 mA (wiki) with the backlight on. Power it from a supply that can give that much."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR0464 I2C LCD1602 wiki",
+    "url": "https://wiki.dfrobot.com/dfr0464/",
+    "used_for": "specs (3.3 to 5.0 V, 60 mA, 16 x 2, I2C, RGB backlight, 87 x 32 x 13 mm), pinout table (VCC, GND, SCL, SDA)"
+   }
+  ],
+  "model_notes": "Overall size (87 x 32 x 13 mm), supply range, I2C interface and RGB backlight are from the wiki's specification table. The pin names and order are from the wiki's pinout table. The display window, the body, the backpack chip and the four-pin header are placed by eye: the wiki has no drawing with those positions.",
+  "code": {
+   "title": "Scan the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/i2c_scan/i2c_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-lcd1602-i2c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-lcd1602-i2c/model.glb"
+ }
+}

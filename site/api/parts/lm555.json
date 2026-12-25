@@ -1,0 +1,150 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm555",
+  "name": "LM555 timer",
+  "category": "ic",
+  "summary": "The classic 555 timer from Texas Instruments: one resistor and one capacitor set the time for a one-shot or a blinking output.",
+  "interfaces": [
+   "Timing",
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "4.5 V to 16 V (datasheet)"
+   ],
+   [
+    "Timing accuracy",
+    "1 % initial accuracy in monostable mode (datasheet)"
+   ],
+   [
+    "Modes",
+    "astable (free running) and monostable (one shot)"
+   ],
+   [
+    "Package",
+    "DIP-8 (P)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (pin 1).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "TRIG",
+    "name": "TRIG",
+    "kind": "sig_in",
+    "text": "Trigger input (pin 2). A negative pulse below 1/3 of VCC starts the output (datasheet).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "sig_out",
+    "text": "Output waveform (pin 3). Its high and low levels follow VCC (datasheet).",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RESET",
+    "name": "RESET",
+    "kind": "ctl",
+    "text": "Reset (pin 4). A low pulse resets the timer. Tie it to VCC when unused, to avoid false triggering (datasheet).",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "CONTROL",
+    "name": "CONTROL",
+    "kind": "analog",
+    "text": "Control voltage (pin 5). Sets the threshold and trigger levels; a voltage here changes the pulse width (datasheet).",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "THRES",
+    "name": "THRES",
+    "kind": "sig_in",
+    "text": "Threshold input (pin 6). The flip-flop resets when this reaches 2/3 of VCC (datasheet).",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "DISCH",
+    "name": "DISCH",
+    "kind": "analog",
+    "text": "Discharge (pin 7). Open-collector output that discharges the timing capacitor in phase with the output (datasheet).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply (pin 8). 4.5 V to 16 V (datasheet recommended operating range).",
+    "tags": [
+     "pin 8"
+    ],
+    "accepts": [
+     4.5,
+     16.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Timing die: two comparators at 1/3 and 2/3 of VCC, a set-reset flip-flop, a discharge transistor and an output stage."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The TRIG pin must be pulled below 1/3 VCC, and it has to stay low long enough to start the pulse. A floating trigger pin can make the timer restart.",
+   "Leave RESET tied to VCC when you do not use it, or the timer can reset at random.",
+   "The output and DISCH can sink current, but not both at full power. Use a driver for a relay or a motor."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "TI LM555 timer datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm555.pdf",
+    "used_for": "pin table (GND 1, TRIG 2, OUT 3, RESET 4, CONTROL 5, THRES 6, DISCH 7, VCC 8), supply range, trigger and threshold levels"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. Body size and marking text are derived from that footprint; the lead shape is approximate. Pin numbers and names follow the TI datasheet, top view with pin 1 at the notch.",
+  "code": {
+   "title": "Count the output pulses",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/lm555_freq/lm555_freq.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm555/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm555/model.glb"
+ }
+}

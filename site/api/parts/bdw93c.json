@@ -1,0 +1,102 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bdw93c",
+  "name": "BDW93C NPN Darlington transistor",
+  "category": "basic",
+  "summary": "A 12 A, 100 V NPN Darlington in a TO-220 case. Its PNP partner is the BDW94C. Built for linear and switching industrial loads.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN Darlington, TO-220"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "100 V"
+   ],
+   [
+    "Collector current",
+    "12 A continuous, 15 A peak"
+   ],
+   [
+    "Base current",
+    "0.2 A"
+   ],
+   [
+    "Power",
+    "80 W at case 25 C"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 1. The control input, through a resistor. It has an internal base resistor (about 10 kOhm) on the first stage.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 2, and also the metal tab. The load's low side goes here.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 3. To GND.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (collector)",
+    "text": "Electrically the collector. Insulate it if it touches a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Two NPN transistors in a Darlington pair, with a built-in antiparallel collector-emitter diode and base resistors (R1 about 10 kOhm, R2 about 150 Ohm)."
+   }
+  ],
+  "gotchas": [
+   "It has internal base resistors (R1, R2 on the sheet's schematic), so the drive it needs depends on the saturation curves in the datasheet. Read those before choosing a base resistor.",
+   "The built-in diode protects against inductive spikes from the load.",
+   "Heatsink needed for any current near the rating: the 80 W figure is at a case temperature of 25 C."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "STMicroelectronics BDW93C / BDW94B / BDW94C datasheet (PDF)",
+    "url": "https://www.st.com/resource/en/datasheet/bdw93c.pdf",
+    "used_for": "pin order from the schematic (B 1, C 2, E 3), VCEO 100 V, IC 12 A, ICM 15 A, 80 W, R1 10 kOhm, R2 150 Ohm, antiparallel diode"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+  "code": {
+   "title": "Switch a heavy load",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_bdw93c/switch_bdw93c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bdw93c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bdw93c/model.glb"
+ }
+}

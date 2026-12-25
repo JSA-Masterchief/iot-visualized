@@ -1,0 +1,126 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-sound-sensor",
+  "name": "DFRobot Gravity analog sound level sensor (SEN0232)",
+  "category": "sensor",
+  "summary": "A 60 x 43 mm sound level module with an analog output that moves between about 0.6 V and 2.6 V with the loudness.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Measuring range",
+    "30 dBA to 130 dBA (wiki)"
+   ],
+   [
+    "Measurement error",
+    "plus or minus 1.5 dB (wiki)"
+   ],
+   [
+    "Frequency weighting",
+    "A-weighted (wiki)"
+   ],
+   [
+    "Frequency response",
+    "31.5 Hz to 8.5 kHz (wiki)"
+   ],
+   [
+    "Time characteristic",
+    "125 ms (wiki)"
+   ],
+   [
+    "Input voltage",
+    "3.3 V to 5.0 V (wiki)"
+   ],
+   [
+    "Input current",
+    "22 mA at 3.3 V, 14 mA at 5.0 V (wiki)"
+   ],
+   [
+    "Output voltage",
+    "0.6 V to 2.6 V (wiki)"
+   ],
+   [
+    "Module size",
+    "60 x 43 mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_out",
+    "text": "Analog signal output, 0.6 V to 2.6 V (wiki). The level tells how loud the sound is; the wiki gives no dB conversion for the output.",
+    "tags": [],
+    "drives_v": 2.6
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power input, 3.3 V to 5.0 V (wiki). The wiki lists 22 mA at 3.3 V and 14 mA at 5.0 V.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground (wiki: Power GND, 0 V).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "microphone",
+    "name": "Microphone",
+    "text": "The sound pickup. The module's amplifier and filters turn it into the 0.6 to 2.6 V output (wiki)."
+   },
+   {
+    "id": "connector",
+    "name": "Three-pin connector",
+    "text": "The three pins (A, +, -) in the order the wiki's pinout table lists them."
+   }
+  ],
+  "gotchas": [
+   "The output sits between about 0.6 V and 2.6 V (wiki). A 10-bit ADC on a 5 V Uno reads that range as roughly 120 to 530 counts, so the usable range is narrow.",
+   "The wiki says the reading does not go below about 30 dBA, even in a quiet room (FAQ). The lower end of the scale is not silence.",
+   "The output is A-weighted (wiki). It is not a calibrated dB meter until you compare it with a reference meter."
+  ],
+  "wiring": [
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0232 sound level sensor wiki",
+    "url": "https://wiki.dfrobot.com/sen0232/",
+    "used_for": "specs (30 to 130 dBA, A-weighted, 0.6 to 2.6 V output, 3.3 to 5.0 V, 22 mA at 3.3 V and 14 mA at 5.0 V, 60 x 43 mm), pinout table (A, +, -), FAQ (about 30 dBA floor)"
+   }
+  ],
+  "model_notes": "Board size (60 x 43 mm), supply range, currents, output range (0.6 to 2.6 V), measuring range and the pin names and order are from the wiki. The microphone, the amplifier chip and the header are placed by eye: the wiki gives no drawing with their positions.",
+  "code": {
+   "title": "Print the sound voltage on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_volts/read_volts.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-sound-sensor/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-sound-sensor/model.glb"
+ }
+}

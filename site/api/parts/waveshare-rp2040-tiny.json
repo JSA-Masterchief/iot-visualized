@@ -1,0 +1,410 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-rp2040-tiny",
+  "name": "Waveshare RP2040-Tiny",
+  "category": "board",
+  "summary": "A small RP2040 board with 20 GPIO on castellated pads and a WS2812 RGB LED. Its USB-C port is on a separate adapter that plugs into an 8-pin FPC connector.",
+  "interfaces": [
+   "GPIO",
+   "I2C",
+   "SPI",
+   "UART",
+   "ADC",
+   "PWM",
+   "PIO"
+  ],
+  "logic_v": 3.3,
+  "max_input_v": 3.3,
+  "specs": [
+   [
+    "Processor",
+    "RP2040, dual Arm Cortex-M0+ (wiki)"
+   ],
+   [
+    "Memory",
+    "264 KB SRAM, 2 MB onboard flash (wiki)"
+   ],
+   [
+    "GPIO",
+    "20 multi-function pins on the pads (wiki)"
+   ],
+   [
+    "USB",
+    "Onboard 8-pin FPC connector; USB Type-C is on the adapter board (wiki)"
+   ],
+   [
+    "Logic level",
+    "3.3 V (the RP2040 IO supply; Pico datasheet: IOVDD 3.3 V)"
+   ],
+   [
+    "RGB LED",
+    "WS2812B on GP16 (pinout drawing and schematic)"
+   ],
+   [
+    "Board",
+    "18.00 x 23.50 mm (wiki dimension drawing)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V pad, top left (red power key on the pinout drawing). The board takes 5 V from its USB adapter; check the RP2040-Tiny schematic before feeding it from anything else.",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground pad under the 5V pad.",
+    "tags": []
+   },
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3V3 pad: the board's 3.3 V rail (pinout drawing, red power key; the RP2040 runs from 3.3 V on the schematic). Do not feed 5 V into it.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "GP29",
+    "name": "GP29",
+    "kind": "analog",
+    "text": "GP29, ADC3 (pinout drawing). On the Raspberry Pi Pico this pin reads VSYS/3 (Pico datasheet); check the RP2040-Tiny schematic before using it for that.",
+    "tags": [],
+    "caps": [
+     "adc",
+     "i2c_scl",
+     "pwm",
+     "spi_cs",
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "GP28",
+    "name": "GP28",
+    "kind": "analog",
+    "text": "GP28, ADC2 (pinout drawing). A 12-bit analog input on the RP2040.",
+    "tags": [],
+    "caps": [
+     "adc",
+     "i2c_sda",
+     "pwm",
+     "spi_miso",
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "GP27",
+    "name": "GP27",
+    "kind": "analog",
+    "text": "GP27, ADC1, I2C1 SCL (pinout drawing). A 12-bit analog input and I2C1 clock.",
+    "tags": [],
+    "caps": [
+     "adc",
+     "i2c_scl",
+     "pwm",
+     "spi_mosi"
+    ]
+   },
+   {
+    "id": "GP26",
+    "name": "GP26",
+    "kind": "analog",
+    "text": "GP26, ADC0, I2C1 SDA (pinout drawing). A 12-bit analog input and I2C1 data.",
+    "tags": [],
+    "caps": [
+     "adc",
+     "i2c_sda",
+     "pwm",
+     "spi_sck"
+    ]
+   },
+   {
+    "id": "GP15",
+    "name": "GP15",
+    "kind": "gpio",
+    "text": "GP15: SPI1 TX, I2C1 SCL. GPIO, PWM and PIO capable (pinout drawing). The drawing lists SPI1 TX and I2C1 SCL.",
+    "tags": [],
+    "caps": [
+     "i2c_scl",
+     "pwm",
+     "spi_mosi"
+    ]
+   },
+   {
+    "id": "GP14",
+    "name": "GP14",
+    "kind": "gpio",
+    "text": "GP14: SPI1 SCK, I2C1 SDA. GPIO, PWM and PIO capable (pinout drawing). The drawing lists SPI1 SCK and I2C1 SDA.",
+    "tags": [],
+    "caps": [
+     "i2c_sda",
+     "pwm",
+     "spi_sck"
+    ]
+   },
+   {
+    "id": "GP0",
+    "name": "GP0",
+    "kind": "gpio",
+    "text": "GP0: SPI0 RX, I2C0 SDA, UART0 TX. GPIO, PWM and PIO capable (pinout drawing). Default UART0 TX.",
+    "tags": [],
+    "caps": [
+     "i2c_sda",
+     "pwm",
+     "spi_miso",
+     "uart_tx"
+    ],
+    "capnote": "Arduino's default Serial1 TX pin on this board."
+   },
+   {
+    "id": "GP1",
+    "name": "GP1",
+    "kind": "gpio",
+    "text": "GP1: SPI0 CSn, I2C0 SCL, UART0 RX. GPIO, PWM and PIO capable (pinout drawing). Default UART0 RX.",
+    "tags": [],
+    "caps": [
+     "i2c_scl",
+     "pwm",
+     "spi_cs",
+     "uart_rx"
+    ],
+    "capnote": "Arduino's default Serial1 RX pin on this board."
+   },
+   {
+    "id": "GP2",
+    "name": "GP2",
+    "kind": "gpio",
+    "text": "GP2: SPI0 SCK, I2C1 SDA. GPIO, PWM and PIO capable (pinout drawing). ",
+    "tags": [],
+    "caps": [
+     "i2c_sda",
+     "pwm",
+     "spi_sck"
+    ]
+   },
+   {
+    "id": "GP3",
+    "name": "GP3",
+    "kind": "gpio",
+    "text": "GP3: SPI0 TX, I2C1 SCL. GPIO, PWM and PIO capable (pinout drawing). ",
+    "tags": [],
+    "caps": [
+     "i2c_scl",
+     "pwm",
+     "spi_mosi"
+    ]
+   },
+   {
+    "id": "GP4",
+    "name": "GP4",
+    "kind": "gpio",
+    "text": "GP4: SPI0 RX, I2C0 SDA, UART1 TX. GPIO, PWM and PIO capable (pinout drawing). ",
+    "tags": [],
+    "caps": [
+     "i2c_sda",
+     "pwm",
+     "spi_miso",
+     "uart_tx"
+    ],
+    "capnote": "Arduino's default I2C data pin (SDA) for Wire on this board."
+   },
+   {
+    "id": "GP5",
+    "name": "GP5",
+    "kind": "gpio",
+    "text": "GP5: SPI0 CSn, I2C0 SCL, UART1 RX. GPIO, PWM and PIO capable (pinout drawing). ",
+    "tags": [],
+    "caps": [
+     "i2c_scl",
+     "pwm",
+     "spi_cs",
+     "uart_rx"
+    ],
+    "capnote": "Arduino's default I2C clock pin (SCL) for Wire on this board."
+   },
+   {
+    "id": "GP6",
+    "name": "GP6",
+    "kind": "gpio",
+    "text": "GP6: SPI0 SCK, I2C1 SDA. GPIO, PWM and PIO capable (pinout drawing). ",
+    "tags": [],
+    "caps": [
+     "i2c_sda",
+     "pwm",
+     "spi_sck"
+    ]
+   },
+   {
+    "id": "GP7",
+    "name": "GP7",
+    "kind": "gpio",
+    "text": "GP7: SPI0 TX, I2C1 SCL. GPIO, PWM and PIO capable (pinout drawing). ",
+    "tags": [],
+    "caps": [
+     "i2c_scl",
+     "pwm",
+     "spi_mosi"
+    ]
+   },
+   {
+    "id": "GP8",
+    "name": "GP8",
+    "kind": "gpio",
+    "text": "GP8: SPI1 RX, I2C0 SDA, UART1 TX. GPIO, PWM and PIO capable (pinout drawing). ",
+    "tags": [],
+    "caps": [
+     "i2c_sda",
+     "pwm",
+     "spi_miso",
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "GP13",
+    "name": "GP13",
+    "kind": "gpio",
+    "text": "GP13: SPI1 CSn, I2C0 SCL, UART0 RX. GPIO, PWM and PIO capable (pinout drawing). On the bottom edge.",
+    "tags": [],
+    "caps": [
+     "i2c_scl",
+     "pwm",
+     "spi_cs",
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "GP12",
+    "name": "GP12",
+    "kind": "gpio",
+    "text": "GP12: SPI1 RX, I2C0 SDA, UART0 TX. GPIO, PWM and PIO capable (pinout drawing). On the bottom edge.",
+    "tags": [],
+    "caps": [
+     "i2c_sda",
+     "pwm",
+     "spi_miso",
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "GP11",
+    "name": "GP11",
+    "kind": "gpio",
+    "text": "GP11: SPI1 TX, I2C1 SCL. GPIO, PWM and PIO capable (pinout drawing). On the bottom edge.",
+    "tags": [],
+    "caps": [
+     "i2c_scl",
+     "pwm",
+     "spi_mosi"
+    ]
+   },
+   {
+    "id": "GP10",
+    "name": "GP10",
+    "kind": "gpio",
+    "text": "GP10: SPI1 SCK, I2C1 SDA. GPIO, PWM and PIO capable (pinout drawing). On the bottom edge.",
+    "tags": [],
+    "caps": [
+     "i2c_sda",
+     "pwm",
+     "spi_sck"
+    ]
+   },
+   {
+    "id": "GP9",
+    "name": "GP9",
+    "kind": "gpio",
+    "text": "GP9: SPI1 CSn, I2C0 SCL, UART1 RX. GPIO, PWM and PIO capable (pinout drawing). On the bottom edge.",
+    "tags": [],
+    "caps": [
+     "i2c_scl",
+     "pwm",
+     "spi_cs",
+     "uart_rx"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "mcu",
+    "name": "RP2040 chip",
+    "text": "The processor, on the front of the board, under the FPC connector."
+   },
+   {
+    "id": "fpc",
+    "name": "FPC connector",
+    "text": "An 8-pin ribbon connector. The USB-C adapter board cable plugs in here."
+   },
+   {
+    "id": "rgb",
+    "name": "RGB LED",
+    "text": "A WS2812B addressable LED on GP16. It is driven by its data line."
+   }
+  ],
+  "gotchas": [
+   "The pads are 3.3 V logic. A 5 V sensor output on a GPIO needs a level shifter or a divider.",
+   "There is no USB-C port on the board. Power and programming need the separate adapter board on the FPC connector.",
+   "GP16 (the RGB LED data line) is not on a pad. Do not plan a module on it.",
+   "GP24 and GP25 are user-mode selection pads on the top edge (pinout drawing); they are not modelled here."
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: RP2040-Tiny",
+    "url": "https://www.waveshare.com/wiki/RP2040-Tiny",
+    "used_for": "features, 264 KB SRAM and 2 MB flash, 20 GPIO, FPC connector with the USB adapter"
+   },
+   {
+    "label": "Waveshare pinout drawing (RP2040-Tiny)",
+    "url": "https://www.waveshare.com/w/upload/thumb/f/f2/RP2040-Tiny-Kit-details-11.png/800px-RP2040-Tiny-Kit-details-11.png",
+    "used_for": "pad names and order, ADC and I2C/SPI/UART alternates, WS2812 on GP16"
+   },
+   {
+    "label": "Waveshare dimension drawing (RP2040-Tiny)",
+    "url": "https://www.waveshare.com/w/upload/f/fa/RP2040-Tiny-Kit-details-size.jpg",
+    "used_for": "18.00 x 23.50 mm, 1.38 mm edge offset, 2.54 mm pitch, bottom pad row"
+   },
+   {
+    "label": "RP2040-Tiny schematic (PDF)",
+    "url": "https://files.waveshare.com/upload/7/7f/RP2040-Tiny_V1.1_SCH.pdf",
+    "used_for": "GPIO16 to the WS2812B DIN net, 3V3 and VSYS nets, the FPC connector"
+   },
+   {
+    "label": "Raspberry Pi Pico datasheet",
+    "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+    "used_for": "RP2040 IOVDD 3.3 V and the GPIO voltage rule (ADC pins must not exceed IOVDD + 0.3 V)"
+   },
+   {
+    "label": "Raspberry Pi RP2040 datasheet, GPIO function table (Table 2, PDF pages 14-15); ADC on GPIO26-29 (PDF page 536)",
+    "url": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",
+    "used_for": "pin capabilities: UART, SPI, I2C and PWM functions per GPIO; ADC inputs on GPIO26-29"
+   },
+   {
+    "label": "arduino-pico 6.5.0 variants/generic/pins_arduino.h",
+    "url": "https://github.com/earlephilhower/arduino-pico/blob/6.5.0/variants/generic/pins_arduino.h",
+    "used_for": "pin capabilities: Arduino default Wire (I2C), SPI and Serial1 pins, and the on-board LED and NeoPixel pins"
+   },
+   {
+    "label": "Waveshare pinout drawing (RP2040-Tiny)",
+    "url": "https://www.waveshare.com/w/upload/thumb/f/f2/RP2040-Tiny-Kit-details-11.png/800px-RP2040-Tiny-Kit-details-11.png",
+    "used_for": "pin capabilities: header pin names and their GPIO numbers on this board"
+   }
+  ],
+  "model_notes": "The board outline (18.00 x 23.50 mm), the 2.54 mm pad pitch and the left and right pad rows are from the wiki's dimension drawing. The pad names and order come from the pinout drawing. The bottom-row pad positions are measured on the dimension drawing and are approximate (within about 0.5 mm). The RP2040 chip, FPC connector and RGB LED are simplified boxes placed by eye. The board thickness (1.6 mm) is a standard PCB value, not from the wiki; the wiki's 2.10 mm height includes parts on top. The USB adapter is not modelled.",
+  "code": {
+   "title": "Cycle the RGB LED on GP16",
+   "fqbn": "rp2040:rp2040:generic",
+   "libraries": [
+    "Adafruit NeoPixel"
+   ],
+   "file": "code/rgb_cycle/rgb_cycle.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-rp2040-tiny/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-rp2040-tiny/model.glb"
+ }
+}

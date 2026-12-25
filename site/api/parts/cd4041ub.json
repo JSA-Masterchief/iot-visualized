@@ -1,0 +1,243 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd4041ub",
+  "name": "CD4041UB quad true/complement buffer",
+  "category": "ic",
+  "summary": "Four buffers. Each one gives a true output and a complement output from the same input: one pin follows the input, the other is its opposite.",
+  "interfaces": [
+   "Logic"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "3 to 18 V (datasheet recommended range)"
+   ],
+   [
+    "Buffers",
+    "4 (true + complement each)"
+   ],
+   [
+    "Package",
+    "DIP-14"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "E",
+    "kind": "sig_out",
+    "text": "True output of buffer A. Follows input A.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "F",
+    "name": "F",
+    "kind": "sig_out",
+    "text": "Complement output of buffer A. The opposite of input A.",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "Input of buffer A.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "G",
+    "name": "G",
+    "kind": "sig_out",
+    "text": "True output of buffer B. Follows input B.",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "H",
+    "name": "H",
+    "kind": "sig_out",
+    "text": "Complement output of buffer B. The opposite of input B.",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "sig_in",
+    "text": "Input of buffer B.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "K",
+    "name": "K",
+    "kind": "sig_out",
+    "text": "True output of buffer C. Follows input C.",
+    "tags": [
+     "pin 8"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "L",
+    "name": "L",
+    "kind": "sig_out",
+    "text": "Complement output of buffer C. The opposite of input C.",
+    "tags": [
+     "pin 9"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "sig_in",
+    "text": "Input of buffer C.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "M",
+    "name": "M",
+    "kind": "sig_out",
+    "text": "True output of buffer D. Follows input D.",
+    "tags": [
+     "pin 11"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "N",
+    "name": "N",
+    "kind": "sig_out",
+    "text": "Complement output of buffer D. The opposite of input D.",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "sig_in",
+    "text": "Input of buffer D.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 3 to 18 V (datasheet recommended range).",
+    "tags": [
+     "pin 14",
+     "3-18 V"
+    ],
+    "accepts": [
+     3.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Quad true/complement CMOS buffer, 3 to 18 V."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The true and complement outputs are separate pins: E follows A and F is its opposite. Do not wire two outputs together.",
+   "CMOS inputs float high or low at random when left open. Tie every unused input (B, C, D here) to VSS or VDD.",
+   "Pin 7 is VSS (GND) and pin 14 is VDD. The recommended range is 3 to 18 V, so a 5 V supply is inside it."
+  ],
+  "wiring": [
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "F",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD4041UB datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd4041ub.pdf",
+    "used_for": "pin numbers and names, supply range, function"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "package outline, pin spacing"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and marking are approximate. Pin names and numbering follow the TI datasheet's top-view figure (pin 1 at the notch).",
+  "code": {
+   "title": "Read true and complement outputs",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ti_cd4041ub/ti_cd4041ub.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd4041ub/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd4041ub/model.glb"
+ }
+}

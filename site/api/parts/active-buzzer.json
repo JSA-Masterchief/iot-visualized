@@ -1,0 +1,99 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "active-buzzer",
+  "name": "Active buzzer (12 mm)",
+  "category": "output",
+  "summary": "A buzzer with its own oscillator inside: give it DC and it beeps at one pitch. (A passive buzzer, which looks the same, needs you to generate the tone.)",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Rated voltage",
+    "6 V DC"
+   ],
+   [
+    "Operating voltage",
+    "4 to 8 V DC"
+   ],
+   [
+    "Current",
+    "30 mA max at rated voltage"
+   ],
+   [
+    "Tone",
+    "2300 +- 300 Hz, continuous"
+   ],
+   [
+    "Loudness",
+    "85 dB or more at 10 cm"
+   ],
+   [
+    "Size",
+    "12 mm diameter, 9.5 mm tall"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "PLUS",
+    "name": "+",
+    "kind": "power",
+    "accepts": [
+     4.0,
+     8.0
+    ],
+    "text": "The longer leg, marked + on the top. Polarity matters: the internal driver only works one way round.",
+    "tags": [
+     "long leg"
+    ]
+   },
+   {
+    "id": "MINUS",
+    "name": "-",
+    "kind": "gnd",
+    "text": "The shorter leg.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "hole",
+    "name": "Sound hole",
+    "text": "The sound comes out here. Covering it (or the seal sticker it ships with) mutes it."
+   },
+   {
+    "id": "driver",
+    "name": "Internal driver",
+    "text": "An oscillator and transistor inside make the tone. That is what makes it 'active'."
+   }
+  ],
+  "gotchas": [
+   "Up to 30 mA is more than an Arduino pin should supply. Switch it with a transistor (see the PN2222A page).",
+   "Feeding it PWM or tone() does not change the pitch much; that needs a passive buzzer.",
+   "Active and passive buzzers look alike. An active one beeps on plain DC; a passive one only clicks."
+  ],
+  "sources": [
+   {
+    "label": "Multicomp active buzzer datasheet (Farnell 2171929, PDF)",
+    "url": "https://www.farnell.com/datasheets/2171929.pdf",
+    "used_for": "voltage, current, frequency, loudness"
+   },
+   {
+    "label": "KiCad footprint Buzzer_12x9.5RM7.6",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Buzzer_Beeper.pretty/Buzzer_12x9.5RM7.6.kicad_mod",
+    "used_for": "diameter, height, pin spacing"
+   }
+  ],
+  "model_notes": "Diameter, height and pin spacing follow the KiCad footprint.",
+  "code": {
+   "title": "Beep through a transistor",
+   "file": "code/beep/beep.ino",
+   "fqbn": "arduino:avr:uno",
+   "libraries": []
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/active-buzzer/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/active-buzzer/model.glb"
+ }
+}

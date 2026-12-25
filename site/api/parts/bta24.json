@@ -1,0 +1,97 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bta24",
+  "name": "BTA24 triac (25 A)",
+  "category": "basic",
+  "summary": "A 25 A triac in a TO-220AB case for AC switching: a gate pulse switches it on for either half of the AC cycle. Used in relays, heater controllers and motor starters.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "Triac, TO-220AB"
+   ],
+   [
+    "RMS on-state current",
+    "25 A"
+   ],
+   [
+    "Repetitive peak off-state voltage",
+    "600 V and 800 V"
+   ],
+   [
+    "Gate current (IGT)",
+    "35 mA to 50 mA depending on the grade"
+   ],
+   [
+    "Package",
+    "TO-220AB"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A1",
+    "name": "Main terminal 1 (MT1)",
+    "kind": "lead",
+    "text": "Pin 1. The reference terminal for the gate. Connect one side of the AC load here.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "A2",
+    "name": "Main terminal 2 (MT2)",
+    "kind": "lead",
+    "text": "Pin 2. The other side of the AC load. On the BTA24 the metal tab is insulated, not A2.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "lead",
+    "text": "Pin 3. The trigger. Pulse it through a resistor relative to A1.",
+    "tags": [
+     "pin 3"
+    ],
+    "warn": true
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (insulated)",
+    "text": "Insulated from all three pins: the datasheet lists the BTA24 as the TO-220AB insulated package. The look-alike BTB24 is the uninsulated version, with its tab at A2."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "A bidirectional thyristor die: it can conduct in either direction once triggered."
+   }
+  ],
+  "gotchas": [
+   "The gate trigger current is 35 to 50 mA: far more than a logic pin gives. Use an optotriac or a driver stage, not a bare GPIO pin.",
+   "Mains voltage is lethal. Nothing in this part is wired to mains; any mains use needs isolation and the datasheet's snubber and fusing.",
+   "The pin order is A1, A2, G across the front of the TO-220AB package. Read the prefix: the BTA24 tab is insulated, but the BTB24 looks identical and its tab is A2 at mains voltage."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "STMicroelectronics BTA24 / BTB24 / T25 datasheet (PDF)",
+    "url": "https://www.st.com/resource/en/datasheet/bta24.pdf",
+    "used_for": "pin order from the TO-220AB drawing (A1, A2, G), 25 A RMS, 600 V and 800 V, IGT 35 mA to 50 mA"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+  "code": {
+   "title": "Trigger the triac gate",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/triac_bta24/triac_bta24.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bta24/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bta24/model.glb"
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm741",
+  "name": "LM741 op-amp",
+  "category": "ic",
+  "summary": "The classic single op amp. Slow and noisy by today's standards, but the part most schematics and textbooks use.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "+-10 V to +-22 V (LM741); the C version is +-10 to +-18 V"
+   ],
+   [
+    "Amplifiers",
+    "1"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "NULL1",
+    "name": "OFFSET NULL",
+    "kind": "lead",
+    "text": "Offset null: used with a 10 kOhm trim pot to zero the output offset. Leave open if not needed.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "IN_N",
+    "name": "IN-",
+    "kind": "lead",
+    "text": "Inverting input.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "IN_P",
+    "name": "IN+",
+    "kind": "lead",
+    "text": "Non-inverting input.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VNEG",
+    "name": "V-",
+    "kind": "gnd",
+    "text": "Negative supply, -10 to -22 V. It is not ground: it needs a negative rail.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "NULL2",
+    "name": "OFFSET NULL 2",
+    "kind": "lead",
+    "text": "Second offset null pin. Used with NULL1 for the trim pot.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "sig_out",
+    "text": "Amplifier output.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VPOS",
+    "name": "V+",
+    "kind": "power",
+    "text": "Positive supply, +10 to +22 V.",
+    "tags": [
+     "pin 7"
+    ],
+    "accepts": [
+     10.0,
+     22.0
+    ]
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No connection. Leave floating.",
+    "tags": [
+     "pin 8"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "One op-amp core with a differential input and a class-AB output stage."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "It needs a split supply (about +-15 V is typical). A single 5 V supply cannot run it.",
+   "Its slew rate and bandwidth are low: it is fine for DC and slow signals, not for audio or fast pulses.",
+   "Input offset means the output sits away from zero with both inputs at 0 V. Use the offset null pins with a 10 kOhm trim pot if needed.",
+   "For new projects, a rail-to-rail op amp on a single supply is usually the better choice."
+  ],
+  "sources": [
+   {
+    "label": "TI LM741 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm741.pdf",
+    "used_for": "pin table, supply range"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-8_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet's Pin Functions table.",
+  "code": {
+   "title": "Read a slow amplifier",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_lm741/read_lm741.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm741/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm741/model.glb"
+ }
+}

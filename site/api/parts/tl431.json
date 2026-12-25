@@ -1,0 +1,89 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tl431",
+  "name": "TL431 adjustable shunt reference",
+  "category": "power",
+  "summary": "A programmable voltage reference: it holds about 2.5 V across itself, the standard chip for stable voltage references and simple shunt regulators.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Reference",
+    "2.495 V typical, 2.44 to 2.55 V at 10 mA"
+   ],
+   [
+    "Package",
+    "TO-92 (LP)"
+   ],
+   [
+    "Use",
+    "shunt reference or adjustable regulator"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CATHODE",
+    "name": "CATHODE",
+    "kind": "cathode",
+    "text": "Cathode: the voltage that is regulated sits between the cathode and the anode. Current flows in here and out through the anode.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "ANODE",
+    "name": "ANODE",
+    "kind": "anode",
+    "text": "Anode: the common pin. Tie it to GND in the simple reference circuit.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "REF",
+    "name": "REF",
+    "kind": "analog",
+    "text": "Reference input. Tie it to the cathode for a fixed 2.5 V reference, or to a divider to set another voltage.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Reference chip",
+    "text": "An internal 2.495 V reference and an error amplifier that shunts current to hold the voltage at REF."
+   }
+  ],
+  "gotchas": [
+   "It needs a series resistor from the supply: it shunts current, so with no resistor it can draw too much and burn out.",
+   "The TO-92 pin order in the datasheet is CATHODE 1, ANODE 2, REF 3 (its table). Mind the flat side of the part when soldering.",
+   "The reference is only accurate at the test current (10 mA in the datasheet). At much lower current it drifts."
+  ],
+  "sources": [
+   {
+    "label": "TI TL431 / TL432 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/tl431.pdf",
+    "used_for": "TO-92 pin numbers (Table 5-1), reference voltage 2440/2495/2550 mV at 10 mA"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing (1.27 mm) and body outline follow KiCad's TO-92_Inline footprint; the rounded body and flat face are approximate. Pin order is the datasheet's, read left to right with the flat face toward the viewer. Pin numbers come from the datasheet table (CATHODE 1, ANODE 2, REF 3).",
+  "code": {
+   "title": "Check the 2.5 V reference",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ref_tl431/ref_tl431.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tl431/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tl431/model.glb"
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "uc3842",
+  "name": "UC3842 current-mode PWM controller",
+  "category": "ic",
+  "summary": "The classic off-line and DC-DC switcher controller: it sets the MOSFET on-time from the output voltage and the current in the switch.",
+  "interfaces": [
+   "PWM"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "VCC on at 16 V, off at 10 V (UVLO)"
+   ],
+   [
+    "Max duty cycle",
+    "up to 100 %"
+   ],
+   [
+    "Output",
+    "1 A peak totem pole"
+   ],
+   [
+    "Frequency",
+    "up to 500 kHz"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "COMP",
+    "name": "COMP",
+    "kind": "analog",
+    "text": "Error amplifier output and compensation. Connect the compensation network here. Forcing it to ground gives zero duty cycle (datasheet).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "VFB",
+    "name": "VFB",
+    "kind": "sig_in",
+    "text": "Feedback input to the error amplifier. Connect the output-voltage divider here.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "ISENSE",
+    "name": "ISENSE",
+    "kind": "sig_in",
+    "text": "Current sense. Connect to the sense resistor in the MOSFET source. The output pulse ends when this voltage reaches the limit.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "RT_CT",
+    "name": "RT/CT",
+    "kind": "analog",
+    "text": "Oscillator. RT goes to VREF and CT to GND. The frequency is about 1.72 / (RT x CT) (datasheet).",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. Power and analog ground share this pin on the 8-pin package.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUTPUT",
+    "kind": "sig_out",
+    "text": "Gate drive for the power MOSFET. It sources and sinks up to 1 A peak (datasheet).",
+    "tags": [
+     "pin 6",
+     "1 A peak"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply. Start-up needs VCC above the 16 V turn-on threshold; the chip shuts off near 10 V. The datasheet's recommended VCC is 30 V or less from a low-impedance source; the clamp is 34 V typical.",
+    "tags": [
+     "pin 7"
+    ],
+    "accepts": [
+     10.0,
+     30.0
+    ]
+   },
+   {
+    "id": "VREF",
+    "name": "VREF",
+    "kind": "analog",
+    "text": "Internal reference output (datasheet). Use it for the RT resistor and the feedback divider.",
+    "tags": [
+     "pin 8",
+     "reference"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Current-mode PWM controller for off-line and DC-DC switching supplies, up to 500 kHz."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "It has 16 V turn-on and 10 V turn-off, so a 12 V supply will not start it. The UC3843 is the 8.4 V version for DC-DC work.",
+   "The timing resistor must not be less than 5 kOhm (datasheet). Lower values break the oscillator.",
+   "The UC3842 and UC3843 pinouts are the same. Only the UVLO thresholds differ."
+  ],
+  "sources": [
+   {
+    "label": "TI UC1842 / UC2842 / UC3842 / UC1843 / UC3843 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/uc3842.pdf",
+    "used_for": "pinout (SOIC/PDIP figure), UVLO thresholds, timing formula, output drive, maximum duty cycle"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet.",
+  "code": {
+   "title": "Count the switching frequency",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/uc3842_freq/uc3842_freq.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/uc3842/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/uc3842/model.glb"
+ }
+}

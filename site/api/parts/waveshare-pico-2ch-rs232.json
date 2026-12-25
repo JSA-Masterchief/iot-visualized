@@ -1,0 +1,145 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-pico-2ch-rs232",
+  "name": "Waveshare Pico-2CH-RS232",
+  "category": "module",
+  "summary": "A two-channel RS232 module for the Raspberry Pi Pico: two UART channels (GP0/GP1 and GP4/GP5) converted to RS232 by an SP3232EEN.",
+  "interfaces": [
+   "UART",
+   "RS232"
+  ],
+  "specs": [
+   [
+    "Transceiver",
+    "SP3232EEN (wiki title)"
+   ],
+   [
+    "Channels",
+    "2 (wiki title)"
+   ],
+   [
+    "Pico pins",
+    "GP0, GP1 (channel 0) and GP4, GP5 (channel 1) (wiki table)"
+   ],
+   [
+    "Outline",
+    "21.00 x 52.00 mm (wiki specification)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VSYS",
+    "name": "VSYS",
+    "kind": "lead",
+    "text": "VCC on the module, fed from VSYS (wiki table: 'Power input'). The wiki gives no supply voltage range for this module, so none is stated here.",
+    "tags": []
+   },
+   {
+    "id": "GND_38",
+    "name": "GND_38",
+    "kind": "gnd",
+    "text": "Ground (wiki table: the module's GND is on the Pico's GND pins).",
+    "tags": []
+   },
+   {
+    "id": "GP0",
+    "name": "GP0",
+    "kind": "uart",
+    "text": "Channel 0 transmit line on GP0 (wiki table: TXD0, listed against the Pico's UART transmit pin). GP0 is UART0 on the Pico.",
+    "tags": []
+   },
+   {
+    "id": "GP1",
+    "name": "GP1",
+    "kind": "uart",
+    "text": "Channel 0 receive line on GP1 (wiki table: RXD0, listed against the Pico's UART receive pin). GP1 is UART0 on the Pico.",
+    "tags": []
+   },
+   {
+    "id": "GP4",
+    "name": "GP4",
+    "kind": "uart",
+    "text": "Channel 1 transmit line on GP4 (wiki table: TXD1, the UART transmit pin).",
+    "tags": []
+   },
+   {
+    "id": "GP5",
+    "name": "GP5",
+    "kind": "uart",
+    "text": "Channel 1 receive line on GP5 (wiki table: RXD1, the UART receive pin).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "transceiver",
+    "name": "RS232 transceiver",
+    "text": "Converts the Pico's UART lines to RS232 levels for the two channels."
+   },
+   {
+    "id": "connector",
+    "name": "Two-channel connector",
+    "text": "The external connector for both channels, placed by eye."
+   },
+   {
+    "id": "socket",
+    "name": "2x20 socket",
+    "text": "A row of female sockets that the board plugs onto. Each pin sits on the Pico pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "GP0 and GP1 are UART0 on the Pico. Anything else on those pins (including a USB serial bridge) will fight the module.",
+   "The wiki gives no supply voltage range for this module, so none is stated here. Do not assume the Pico's VSYS figure.",
+   "The Pico pins are 3.3 V logic. The RS232 side has its own levels, set by the transceiver, so do not connect an RS232 line directly to a GPIO."
+  ],
+  "wiring": [
+   {
+    "pin": "VSYS",
+    "to": "raspberry-pi-pico:VSYS"
+   },
+   {
+    "pin": "GND_38",
+    "to": "raspberry-pi-pico:GND_38"
+   },
+   {
+    "pin": "GP0",
+    "to": "raspberry-pi-pico:GP0"
+   },
+   {
+    "pin": "GP1",
+    "to": "raspberry-pi-pico:GP1"
+   },
+   {
+    "pin": "GP4",
+    "to": "raspberry-pi-pico:GP4"
+   },
+   {
+    "pin": "GP5",
+    "to": "raspberry-pi-pico:GP5"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: Pico-2CH-RS232",
+    "url": "https://www.waveshare.com/wiki/Pico-2CH-RS232",
+    "used_for": "title (2-channel RS232, SP3232EEN transceiver), specification (21.00 x 52.00 mm), connection table (VSYS, GND, GP0 TXD0, GP1 RXD0, GP4 TXD1, GP5 RXD1)"
+   },
+   {
+    "label": "Raspberry Pi Pico datasheet (PDF)",
+    "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+    "used_for": "40-pin numbering: which Pico pin is GP8, GP20, VSYS, 3V3 and the GND pins (socket layout)"
+   }
+  ],
+  "model_notes": "Outline (21 x 52 mm) and the transceiver name come from the wiki. Pin names and Pico pins come from the wiki's connection table. The transceiver, the connector and the other parts are simplified and placed by eye. The board thickness and socket height are standard values.",
+  "code": {
+   "title": "Bridge the two UART channels",
+   "fqbn": "rp2040:rp2040:rpipico",
+   "libraries": [],
+   "file": "code/uart_bridge/uart_bridge.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-pico-2ch-rs232/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-pico-2ch-rs232/model.glb"
+ }
+}

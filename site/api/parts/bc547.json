@@ -1,0 +1,103 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bc547",
+  "name": "BC547 NPN transistor",
+  "category": "basic",
+  "summary": "The small-signal NPN most European kits use: switches up to 100 mA from a logic pin, or amplifies.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN, TO-92"
+   ],
+   [
+    "Collector current",
+    "100 mA continuous"
+   ],
+   [
+    "Collector-emitter voltage",
+    "45 V"
+   ],
+   [
+    "Package",
+    "TO-92"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Connects to the low side of the load.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Control input, always through a resistor (about 4.7 kOhm from 5 V for 10-20 mA loads).",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "To ground in a low-side switch.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 is on the left."
+   }
+  ],
+  "gotchas": [
+   "Its pin order is C-B-E, the reverse of the PN2222A's E-B-C. Swapping them is the classic mistake.",
+   "100 mA is the limit: fine for an LED or a small relay, not a motor.",
+   "Always use a base resistor."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "4.7 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi BC546/BC547/BC548 datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/bc546-d.pdf",
+    "used_for": "pin order C-B-E, voltage and current ratings"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order follows the datasheet. Body marking is illustrative.",
+  "code": {
+   "title": "Switch an LED or relay",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_bc547/switch_bc547.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bc547/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bc547/model.glb"
+ }
+}

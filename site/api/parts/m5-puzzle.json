@@ -1,0 +1,139 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-puzzle",
+  "name": "M5Stack Unit Puzzle",
+  "category": "output",
+  "summary": "An 8 x 8 grid of 64 WS2812E RGB LEDs on a Grove cable, with a second port to chain more units or pass a sensor signal through.",
+  "interfaces": [
+   "digital"
+  ],
+  "specs": [
+   [
+    "LEDs",
+    "64 x WS2812E-1313 in an 8 x 8 grid"
+   ],
+   [
+    "Supply",
+    "5 V"
+   ],
+   [
+    "Standby",
+    "5 V at 14.27 mA"
+   ],
+   [
+    "Operating",
+    "5 V at 93.99 mA (8% brightness, white)"
+   ],
+   [
+    "Recommended brightness",
+    "about 10%"
+   ],
+   [
+    "Connector",
+    "two HY2.0-4P (Grove), GROVE_IN and GROVE_OUT"
+   ],
+   [
+    "Product size",
+    "24 x 24 x 15 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give 5 V, so supply 5 V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "SIG_IN",
+    "name": "SIG_IN",
+    "kind": "sig_in",
+    "text": "LED data in (yellow wire). A logic level from the board.",
+    "tags": [
+     "yellow wire"
+    ]
+   },
+   {
+    "id": "IO2",
+    "name": "IO2",
+    "kind": "io",
+    "text": "IO2 (white wire). Connected straight through to GROVE_OUT, so the host can read an external sensor here.",
+    "tags": [
+     "white wire"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "grid",
+    "name": "LED board",
+    "text": "The board that carries the 64 LEDs."
+   },
+   {
+    "id": "leds",
+    "name": "Diffuser grid",
+    "text": "The grid walls that stop each LED lighting its neighbours."
+   },
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket. On the GROVE_IN port."
+   }
+  ],
+  "gotchas": [
+   "Long-term full brightness can damage the unit (docs). Use about 10% brightness.",
+   "IO2 is connected through between the two Grove ports, so a sensor on IO2 is not wired in this sketch.",
+   "The docs give the operating current at 8% brightness only. A full white grid draws much more."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "SIG_IN",
+    "to": "arduino-uno-r3:D6"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit Puzzle",
+    "url": "https://docs.m5stack.com/en/unit/Unit_Puzzle",
+    "used_for": "PinMap table, specifications and Product Size, all read from this page"
+   }
+  ],
+  "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate. Only the input port is modelled; the output port repeats the same power and LED data pins.",
+  "code": {
+   "title": "Sweep colour over the Puzzle grid",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Adafruit NeoPixel"
+   ],
+   "file": "code/puzzle_sweep/puzzle_sweep.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-puzzle/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-puzzle/model.glb"
+ }
+}

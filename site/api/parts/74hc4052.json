@@ -1,0 +1,267 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74hc4052",
+  "name": "74HC4052 dual 4-channel analog multiplexer",
+  "category": "ic",
+  "summary": "Two 4-to-1 analog switches sharing the same select lines: one channel from each group is connected to its common pin.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "HC family, 2 V to 6 V; absolute maximum VCC 7 V"
+   ],
+   [
+    "Channels",
+    "two sets of 4 (A0-A3, B0-B3)"
+   ],
+   [
+    "Enable",
+    "active LOW"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B0",
+    "name": "B0",
+    "kind": "analog",
+    "text": "Channel B0 input/output.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B2",
+    "name": "B2",
+    "kind": "analog",
+    "text": "Channel B2 input/output.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "COMB",
+    "name": "COM B",
+    "kind": "analog",
+    "text": "Common pin for the B group. Connects to one of B0 to B3.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "B3",
+    "name": "B3",
+    "kind": "analog",
+    "text": "Channel B3 input/output.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "B1",
+    "name": "B1",
+    "kind": "analog",
+    "text": "Channel B1 input/output.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "ENB",
+    "name": "E (bar)",
+    "kind": "sig_in",
+    "text": "Enable, active LOW. HIGH disconnects every channel. Tie LOW to enable.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "VEE",
+    "name": "VEE",
+    "kind": "gnd",
+    "text": "Negative power input for the switches. For a single-supply design, tie it to GND (the datasheet lists VEE as a power input; the absolute maximum is -7 V to +0.5 V).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "S1",
+    "name": "S1",
+    "kind": "sig_in",
+    "text": "Channel select, high bit.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "S0",
+    "name": "S0",
+    "kind": "sig_in",
+    "text": "Channel select, low bit.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "A3",
+    "name": "A3",
+    "kind": "analog",
+    "text": "Channel A3 input/output.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "analog",
+    "text": "Channel A0 input/output.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "COMA",
+    "name": "COM A",
+    "kind": "analog",
+    "text": "Common pin for the A group. Connects to one of A0 to A3.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "analog",
+    "text": "Channel A1 input/output.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "analog",
+    "text": "Channel A2 input/output.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply. Put a 100 nF capacitor from here to GND, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     2.0,
+     6.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two analog 4-to-1 switches (A and B) with shared select pins. It passes analog or digital signals in either direction."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Signals on a channel must stay between VEE and VCC. With VEE tied to GND, that means 0 V to VCC only.",
+   "Leave the enable pin tied (LOW for on). A floating enable pin makes the switch state unpredictable.",
+   "The channel pins are bidirectional: a common pin can drive a channel as well as receive from it."
+  ],
+  "wiring": [
+   {
+    "pin": "S0",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "S1",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "COMA",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "A0",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "A1",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "A2",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "A3",
+    "to": "arduino-uno-r3:D8"
+   },
+   {
+    "pin": "ENB",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "VEE",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD74HC4052 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd74hc4052.pdf",
+    "used_for": "pin table (Table 4-2), VCC absolute maximum, VEE range"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet.",
+  "code": {
+   "title": "Read four switch channels",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mux_74hc4052/mux_74hc4052.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74hc4052/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74hc4052/model.glb"
+ }
+}

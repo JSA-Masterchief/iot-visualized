@@ -1,0 +1,121 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-hat-ncir",
+  "name": "M5Stack Hat NCIR",
+  "category": "sensor",
+  "summary": "A non-contact infrared temperature Hat built around an MLX90614, read over I2C at 0x5A.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Sensor",
+    "MLX90614 infrared thermometer"
+   ],
+   [
+    "Address",
+    "I2C 0x5A"
+   ],
+   [
+    "Product size",
+    "24.9 x 24.0 x 13.7 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V on the Hat-Bus (docs). The HAT draws its supply from the host's 3V3, so this is an input here.",
+    "tags": [
+     "bus pin"
+    ],
+    "accepts": [
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "I2C_SDA",
+    "kind": "io",
+    "text": "I2C data on the Hat-Bus (docs name it I2C_SDA).",
+    "tags": [
+     "bus pin"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "I2C_SCL",
+    "kind": "sig_in",
+    "text": "I2C clock on the Hat-Bus (docs name it I2C_SCL).",
+    "tags": [
+     "bus pin"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground on the Hat-Bus.",
+    "tags": [
+     "bus pin"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "MLX90614 sensor",
+    "text": "The infrared thermometer chip."
+   },
+   {
+    "id": "lens",
+    "name": "Infrared lens",
+    "text": "The lens that gathers the infrared from the target."
+   }
+  ],
+  "gotchas": [
+   "It measures the surface in front of the lens, not the air. Point it at the target and wait a few seconds for it to settle.",
+   "Shiny or reflective surfaces read low. Use a dark surface for a check.",
+   "The Hat uses the 3.3 V bus. Do not feed 5 V."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "esp32-devkitc:J2_1"
+   },
+   {
+    "pin": "GND",
+    "to": "esp32-devkitc:J3_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "esp32-devkitc:J3_6"
+   },
+   {
+    "pin": "SCL",
+    "to": "esp32-devkitc:J3_3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Hat NCIR",
+    "url": "https://docs.m5stack.com/en/hat/Hat_NCIR",
+    "used_for": "Hat-Bus pin names (front-view row), I2C address, specifications and Product Size, read from this page"
+   }
+  ],
+  "model_notes": "Overall size 24.9 x 24.0 x 13.7 mm is exact, from the docs. The Hat-Bus pin row follows the docs' front-view order and is placed by eye (about 0.5 mm). The chips and the case are simple boxes, placed by eye.",
+  "code": {
+   "title": "Scan the Hat-Bus I2C addresses",
+   "fqbn": "esp32:esp32:esp32",
+   "libraries": [],
+   "file": "code/hat_ncir_scan/hat_ncir_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-hat-ncir/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-hat-ncir/model.glb"
+ }
+}

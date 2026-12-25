@@ -1,0 +1,121 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-gas-mq2",
+  "name": "Grove gas sensor MQ2 (analog)",
+  "category": "sensor",
+  "summary": "An MQ-2 semiconductor gas sensor on a Grove module. Its analog output rises as the concentration of combustible gas rises.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "VCC working voltage",
+    "4.9 to 5.1 V, 5 V typical (wiki table)"
+   ],
+   [
+    "Heater power",
+    "0.5 to 800 mW (wiki table)"
+   ],
+   [
+    "Heater resistance",
+    "33 ohm (wiki table)"
+   ],
+   [
+    "Sensing resistance Rs",
+    "3 to 30 kohm (wiki table)"
+   ],
+   [
+    "Preheat",
+    "above 24 hours for best results (wiki)"
+   ],
+   [
+    "Output",
+    "analog, rises with gas concentration (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SIG",
+    "name": "A0",
+    "kind": "sig_out",
+    "text": "Analog output (yellow lead, wired to A0 in the wiki's table). Rises with gas concentration.",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not connected (white lead, per the wiki's table).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Heater and supply, 4.9 to 5.1 V (wiki table). Use the Uno's 5 V pin.",
+    "tags": [],
+    "accepts": [
+     4.9,
+     5.1
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (black lead).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "MQ-2 sensing element",
+    "text": "A tin-oxide sensing element on a ceramic tube with a heater. Its resistance drops when gas is present."
+   },
+   {
+    "id": "pot",
+    "name": "Sensitivity potentiometer",
+    "text": "The on-board pot sets the load resistance and so the sensitivity (wiki: the sensitivity is adjustable by the pot)."
+   }
+  ],
+  "gotchas": [
+   "The wiki says the best preheat time is above 24 hours. Readings taken right after power-up drift.",
+   "The sensor is not calibrated in ppm by this module. The wiki's demo reads a voltage, and that voltage is a relative indicator.",
+   "The heater runs from the same 5 V. Keep the supply steady, because the heater power changes the readings."
+  ],
+  "wiring": [
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove Gas Sensor MQ2",
+    "url": "https://wiki.seeedstudio.com/Grove-Gas_Sensor-MQ2/",
+    "used_for": "VCC 4.9 to 5.1 V, heater 33 ohm, heater power 0.5 to 800 mW, Rs 3 to 30 kohm, preheat above 24 hours, A0 wiring from the Seeeduino table (5V red, GND black, NC white, A0 yellow), voltage formula in the demo"
+   }
+  ],
+  "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The MQ-2 can and its heater are simplified shapes placed by eye.",
+  "code": {
+   "title": "Print the MQ2 voltage on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_a0/read_a0.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-gas-mq2/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-gas-mq2/model.glb"
+ }
+}

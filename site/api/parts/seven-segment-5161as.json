@@ -1,0 +1,212 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seven-segment-5161as",
+  "name": "7-segment display (5161AS)",
+  "category": "display",
+  "summary": "Eight LEDs shaped into a digit and a decimal point, sharing one cathode. Light the right segments and you get 0 to 9.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Digit height",
+    "0.56 inch"
+   ],
+   [
+    "Type",
+    "common cathode"
+   ],
+   [
+    "Segment current",
+    "20 mA max continuous"
+   ],
+   [
+    "Reverse voltage",
+    "5 V max"
+   ],
+   [
+    "Body",
+    "12.6 x 19.0 x 8.0 mm, rows 15.24 mm apart"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "anode",
+    "text": "Segment A. Needs its own resistor (220 to 330 Ohm).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "anode",
+    "text": "Segment B. Needs its own resistor (220 to 330 Ohm).",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "anode",
+    "text": "Segment C. Needs its own resistor (220 to 330 Ohm).",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "anode",
+    "text": "Segment D. Needs its own resistor (220 to 330 Ohm).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "E",
+    "kind": "anode",
+    "text": "Segment E. Needs its own resistor (220 to 330 Ohm).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "F",
+    "name": "F",
+    "kind": "anode",
+    "text": "Segment F. Needs its own resistor (220 to 330 Ohm).",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "G",
+    "name": "G",
+    "kind": "anode",
+    "text": "Segment G. Needs its own resistor (220 to 330 Ohm).",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "DP",
+    "name": "DP",
+    "kind": "anode",
+    "text": "The decimal point. Needs its own resistor (220 to 330 Ohm).",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "COM_3",
+    "name": "COM",
+    "kind": "cathode",
+    "text": "Common cathode, to ground. Pins 3 and 8 are the same; using one is enough.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "COM_8",
+    "name": "COM",
+    "kind": "cathode",
+    "text": "Common cathode (same as pin 3).",
+    "tags": [
+     "pin 8"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "segments",
+    "name": "Segments a to g",
+    "text": "Each segment is one LED behind a light pipe. a is the top, then b, c clockwise, d the bottom, e, f up the left, and g the middle."
+   },
+   {
+    "id": "dp",
+    "name": "Decimal point",
+    "text": "An eighth LED."
+   }
+  ],
+  "gotchas": [
+   "One resistor per segment. A single resistor on the common pin makes '8' much dimmer than '1'.",
+   "Common-anode versions (5161BS) look identical and need the logic inverted.",
+   "Pin numbers do not follow the segments in order; use the pin map, not your intuition.",
+   "Driving several digits takes many pins; a MAX7219 or 74HC595 does it with three."
+  ],
+  "wiring": [
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D2",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D3",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:D4",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:D5",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:D6",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "F",
+    "to": "arduino-uno-r3:D7",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:D8",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "DP",
+    "to": "arduino-uno-r3:D9",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "COM_3",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "5161AS seven-segment display datasheet (Mantech, PDF)",
+    "url": "https://www.mantech.co.za/Datasheets/Products/5161as-200910a.pdf",
+    "used_for": "dimensions, pin map, common cathode, current limits"
+   },
+   {
+    "label": "KiCad footprint 7SegmentLED_LTS6760_LTS6780",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Display_7Segment.pretty/7SegmentLED_LTS6760_LTS6780.kicad_mod",
+    "used_for": "pin rows and spacing (same layout)"
+   }
+  ],
+  "model_notes": "Body size, pin rows and the pin map follow the 5161AS datasheet. Segment shapes are approximate.",
+  "code": {
+   "title": "Count 0 to 9",
+   "file": "code/count/count.ino",
+   "fqbn": "arduino:avr:uno",
+   "libraries": []
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seven-segment-5161as/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seven-segment-5161as/model.glb"
+ }
+}

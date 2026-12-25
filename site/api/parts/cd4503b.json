@@ -1,0 +1,293 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd4503b",
+  "name": "CD4503B hex buffer with 3-state outputs",
+  "category": "ic",
+  "summary": "Six non-inverting buffers with 3-state outputs. DIS A switches off buffers 1 to 4 and DIS B switches off buffers 5 and 6. DIS HIGH puts the outputs in high impedance.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "5 V, 10 V and 15 V parametric ratings; absolute maximum 20 V"
+   ],
+   [
+    "Buffers",
+    "6, non-inverting, 3-state"
+   ],
+   [
+    "Enables",
+    "DIS A (buffers 1-4), DIS B (buffers 5-6); HIGH disables"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "DISA",
+    "name": "DIS A",
+    "kind": "sig_in",
+    "text": "Disable for buffers 1 to 4. HIGH puts their outputs in high impedance.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "D1",
+    "name": "D1",
+    "kind": "sig_in",
+    "text": "Data input 1.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "Q1",
+    "name": "Q1",
+    "kind": "sig_out",
+    "text": "Output 1, same logic as its input when enabled.",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "D2",
+    "name": "D2",
+    "kind": "sig_in",
+    "text": "Data input 2.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "Q2",
+    "name": "Q2",
+    "kind": "sig_out",
+    "text": "Output 2.",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "D3",
+    "name": "D3",
+    "kind": "sig_in",
+    "text": "Data input 3.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "Q3",
+    "name": "Q3",
+    "kind": "sig_out",
+    "text": "Output 3.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground (0 V).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "Q4",
+    "name": "Q4",
+    "kind": "sig_out",
+    "text": "Output 4.",
+    "tags": [
+     "pin 9"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "D4",
+    "name": "D4",
+    "kind": "sig_in",
+    "text": "Data input 4.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "Q5",
+    "name": "Q5",
+    "kind": "sig_out",
+    "text": "Output 5.",
+    "tags": [
+     "pin 11"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "D5",
+    "name": "D5",
+    "kind": "sig_in",
+    "text": "Data input 5.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "Q6",
+    "name": "Q6",
+    "kind": "sig_out",
+    "text": "Output 6.",
+    "tags": [
+     "pin 13"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "D6",
+    "name": "D6",
+    "kind": "sig_in",
+    "text": "Data input 6.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "DISB",
+    "name": "DIS B",
+    "kind": "sig_in",
+    "text": "Disable for buffers 5 and 6. HIGH puts their outputs in high impedance.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, rated for 5 V, 10 V and 15 V (parametric ratings). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     5.0,
+     15.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Six non-inverting buffers with 3-state outputs, for putting several chips on one data bus. The outputs can be disabled so they do not fight."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "DIS HIGH does not drive the output LOW: it disconnects it (high impedance). Keep the DIS pins LOW for a normal output.",
+   "The two disable inputs are not per-buffer: DIS A controls four buffers, DIS B controls two.",
+   "Never leave DIS pins floating: a floating disable makes the outputs unpredictable.",
+   "Datasheet rates one TTL-load drive. Use a transistor for LEDs or relays."
+  ],
+  "wiring": [
+   {
+    "pin": "DISA",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "D1",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "Q1",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "D2",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "Q2",
+    "to": "arduino-uno-r3:A1"
+   },
+   {
+    "pin": "D3",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "Q3",
+    "to": "arduino-uno-r3:A2"
+   },
+   {
+    "pin": "D4",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "Q4",
+    "to": "arduino-uno-r3:A3"
+   },
+   {
+    "pin": "D5",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "Q5",
+    "to": "arduino-uno-r3:A4"
+   },
+   {
+    "pin": "D6",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "Q6",
+    "to": "arduino-uno-r3:A5"
+   },
+   {
+    "pin": "DISB",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD4503B datasheet (PDF, SCHS068C)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd4503b.pdf",
+    "used_for": "FUNCTIONAL DIAGRAM and TERMINAL ASSIGNMENT drawing (read at 2x), TRUTH TABLE (DIS A / D to Q, HIGH-Z when disabled)"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4503B datasheet.",
+  "code": {
+   "title": "Pass 6 bits through",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/buf6_cd4503b/buf6_cd4503b.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd4503b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd4503b/model.glb"
+ }
+}

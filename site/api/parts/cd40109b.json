@@ -1,0 +1,295 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd40109b",
+  "name": "CD40109B quad low-to-high level shifter",
+  "category": "ic",
+  "summary": "Four level-shifting buffers with a separate 3-state enable for each output. Inputs are on the VCC side and outputs swing to VDD.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Output-side supply (VDD)",
+    "3 to 18 V (recommended range)"
+   ],
+   [
+    "Input-side supply (VCC)",
+    "Examples in the datasheet: 5 V and 10 V"
+   ],
+   [
+    "Channels",
+    "4 (A to D in, E to H out), each with its own enable"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Input-side (low-voltage) supply. The datasheet gives no separate VCC range; its examples use VCC = 5 V with VDD = 10 V, and VCC = 10 V with VDD = 15 V.",
+    "tags": [
+     "pin 1"
+    ],
+    "accepts": [
+     5.0,
+     10.0
+    ]
+   },
+   {
+    "id": "ENA",
+    "name": "ENABLE A",
+    "kind": "sig_in",
+    "text": "Enable for output E. HIGH: E follows A. LOW: E is high impedance.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "Input A (VCC logic level).",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "E",
+    "kind": "sig_out",
+    "text": "Output E = A when ENABLE A is HIGH. Swings between VSS and VDD.",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "F",
+    "name": "F",
+    "kind": "sig_out",
+    "text": "Output F = B when ENABLE B is HIGH. High impedance when ENABLE B is LOW.",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "sig_in",
+    "text": "Input B (VCC logic level).",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "ENB",
+    "name": "ENABLE B",
+    "kind": "sig_in",
+    "text": "Enable for output F.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground (0 V).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "ENC",
+    "name": "ENABLE C",
+    "kind": "sig_in",
+    "text": "Enable for output G.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "sig_in",
+    "text": "Input C (VCC logic level).",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "G",
+    "name": "G",
+    "kind": "sig_out",
+    "text": "Output G = C when ENABLE C is HIGH. High impedance when ENABLE C is LOW.",
+    "tags": [
+     "pin 11"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "NC_12",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No connection in the datasheet drawing. Leave it open.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "H",
+    "name": "H",
+    "kind": "sig_out",
+    "text": "Output H = D when ENABLE D is HIGH. High impedance when ENABLE D is LOW.",
+    "tags": [
+     "pin 13"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "sig_in",
+    "text": "Input D (VCC logic level).",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "END",
+    "name": "ENABLE D",
+    "kind": "sig_in",
+    "text": "Enable for output H.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 3 to 18 V (recommended range). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     3.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Four level shifters with 3-state outputs. Each output follows its input when its enable is HIGH, and floats when the enable is LOW."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Input-to-output pairs: A goes to E (enable pin 2), B goes to F (enable pin 7), C goes to G (enable pin 9), D goes to H (enable pin 15). Each enable only controls its own output.",
+   "A LOW enable makes the output high impedance, so the pin floats. Tie the enable HIGH if you want the output always driven.",
+   "Pin 12 is no-connect. Pin 8 is VSS and pin 16 is VDD.",
+   "Do not leave an ENABLE input open. Tie it to VCC (HIGH) when that output should always be driven."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_2"
+   },
+   {
+    "pin": "ENA",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "ENB",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "ENC",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "END",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "F",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:D8"
+   },
+   {
+    "pin": "H",
+    "to": "arduino-uno-r3:D9"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD40109B datasheet (PDF, Harris scan, SCHS099B)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd40109b.pdf",
+    "used_for": "terminal assignment (page 4 of the PDF), truth table and logic diagram (page 1), recommended supply range (page 2)"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD40109B datasheet. Pin 1 (VCC) and pin 16 (VDD) are both wired to 5 V here, so this is the buffer case of the level shifter.",
+  "code": {
+   "title": "Test the level shifter",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/level_cd40109b/level_cd40109b.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd40109b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd40109b/model.glb"
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "temt6000",
+  "name": "TEMT6000 ambient light sensor (SMD)",
+  "category": "sensor",
+  "summary": "A surface-mount ambient light sensor, about 4 x 2 mm. Same idea as the TEPT5600 but for a board that gets SMD parts.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Package",
+    "SMD, 4.0 x 2.0 x 1.05 mm"
+   ],
+   [
+    "Collector-emitter voltage",
+    "6 V max"
+   ],
+   [
+    "Collector current",
+    "20 mA max"
+   ],
+   [
+    "Power dissipation",
+    "100 mW"
+   ],
+   [
+    "Measurement",
+    "Light current at 20 lx, VCE = 5 V (datasheet test)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "The end on the left side of the body. Goes to the reading pin, and through a resistor to ground.",
+    "tags": [
+     "left pad"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "The end on the right side. Goes to the positive supply.",
+    "tags": [
+     "right pad"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Phototransistor chip",
+    "text": "A silicon NPN chip under the clear window: light turns it on."
+   },
+   {
+    "id": "lens",
+    "name": "Window",
+    "text": "The top window of the package, which lets visible light reach the chip."
+   }
+  ],
+  "gotchas": [
+   "It has a polarity: the emitter pad is on the left in the drawing. Reversing the pads makes the reading meaningless.",
+   "Solder with a hot-air or reflow process or a fine tip: the pads are about 1 mm wide.",
+   "Without a pull-down resistor on the reading pin, the voltage floats in the dark."
+  ],
+  "wiring": [
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1",
+    "via": "10 kOhm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Vishay TEMT6000X01 datasheet (PDF)",
+    "url": "https://www.vishay.com/docs/81579/temt6000.pdf",
+    "used_for": "SMD package drawing 4.0 x 2.0 x 1.05 mm, Emitter and Collector pad labels, recommended pad footprint, 6 V, 20 mA, 100 mW"
+   }
+  ],
+  "model_notes": "Body size, pad positions and pad size are from the Vishay drawing and footprint. The internal chip and window positions are approximate.",
+  "code": {
+   "title": "Read the light",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/temt6000_light/temt6000_light.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/temt6000/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/temt6000/model.glb"
+ }
+}

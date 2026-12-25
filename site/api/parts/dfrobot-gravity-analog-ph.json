@@ -1,0 +1,137 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-gravity-analog-ph",
+  "name": "DFRobot Gravity analog pH sensor (SEN0161)",
+  "category": "sensor",
+  "summary": "The signal board of a lab-grade analog pH sensor: a BNC probe goes in one end and a three-pin analog output comes out the other.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "5.00 V module power (wiki)"
+   ],
+   [
+    "Measuring range",
+    "0 to 14 pH (wiki)"
+   ],
+   [
+    "Accuracy",
+    "plus or minus 0.1 pH at 25 C (wiki)"
+   ],
+   [
+    "Temperature",
+    "0 to 60 C (wiki)"
+   ],
+   [
+    "Response time",
+    "1 minute or less (wiki)"
+   ],
+   [
+    "Probe",
+    "BNC connector, 660 mm cable (wiki)"
+   ],
+   [
+    "Connector",
+    "Gravity PH2.0-3P (wiki)"
+   ],
+   [
+    "Board",
+    "42 x 32 mm (layout drawing; the wiki says 43 x 32 mm)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground (wiki: 1 '-' power GND). The first pad of the three-pin connector.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power, 5 V (wiki: module power 5.00 V). Do not feed it 3.3 V.",
+    "tags": [],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_out",
+    "text": "Analog signal output (wiki: analog signal output, no range given). The output cannot exceed the 5 V supply, so the limit used here is 5 V.",
+    "tags": [],
+    "drives_v": 5.0
+   }
+  ],
+  "parts": [
+   {
+    "id": "bnc",
+    "name": "BNC probe connector",
+    "text": "Where the glass pH probe plugs in. The probe has a 660 mm cable (wiki)."
+   },
+   {
+    "id": "gain_pot",
+    "name": "Gain potentiometer (ADJ)",
+    "text": "Sets the gain of the signal (wiki spec: gain potentiometer)."
+   },
+   {
+    "id": "power_led",
+    "name": "Power LED",
+    "text": "Lights when the board has power (wiki: power LED, drawing: PWR)."
+   },
+   {
+    "id": "gravity_connector",
+    "name": "Gravity 3-pin connector",
+    "text": "Three pins: - (GND), + (VCC) and A (analog output), read from the layout drawing."
+   }
+  ],
+  "gotchas": [
+   "The probe plugs into the BNC connector. The probe cable is 660 mm (wiki), so plan where the board goes.",
+   "Calibrate before you trust the numbers. The wiki has calibration procedures (its summary lists them). The gain potentiometer changes the reading.",
+   "The sensor reads 0 to 14 pH with plus or minus 0.1 pH at 25 C (wiki). It is slow: the wiki gives a response time of up to one minute."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot Gravity lab-grade analog pH sensor (SEN0161) wiki",
+    "url": "https://wiki.dfrobot.com/sen0161/",
+    "used_for": "specs (5.00 V, 0 to 14 pH, plus or minus 0.1 pH, BNC probe, 660 mm cable, PH2.0-3P, gain pot, power LED), pinout table (GND, VCC, A)"
+   },
+   {
+    "label": "DFRobot SEN0161 layout drawing (PDF)",
+    "url": "https://dfimg.dfrobot.com/wiki/19340/SEN0161_analog-ph-sensor_layout_V1.0.pdf",
+    "used_for": "board outline 42 x 32 mm, connector labels - + A, BNC position, ADJ and PWR marks"
+   }
+  ],
+  "model_notes": "Board size (42 x 32 mm) and the three-pin connector pad positions (2.0 mm pitch, labelled - + A) are from DFRobot's layout drawing. The wiki gives 43 x 32 mm; the drawing is used because it is the layout itself, and the 1 mm difference is noted. The BNC connector, gain potentiometer and power LED are simplified boxes placed by eye from the same drawing. The glass probe is not modelled.",
+  "code": {
+   "title": "Read the pH voltage on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_volts/read_volts.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-gravity-analog-ph/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-gravity-analog-ph/model.glb"
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bd680",
+  "name": "BD680 PNP Darlington",
+  "category": "basic",
+  "summary": "The PNP partner of the BD679 Darlington, in the same SOT-32 case. Used on the supply side of a load.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP Darlington, with antiparallel diode"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "-80 V"
+   ],
+   [
+    "Collector current",
+    "-4 A continuous, -6 A peak"
+   ],
+   [
+    "Power",
+    "40 W at case 25 C"
+   ],
+   [
+    "Package",
+    "SOT-32"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 1. Pull it below the emitter to switch on. Use a resistor from the control pin.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 2, and also the metal tab. The load's high side goes here.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 3. To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Darlington die",
+    "text": "Two PNP transistors in one chip with the built-in base resistors."
+   },
+   {
+    "id": "tab",
+    "name": "Metal tab (collector)",
+    "text": "Carries the collector current and is the heatsink mounting point."
+   }
+  ],
+  "gotchas": [
+   "On the PNP the voltage and current ratings are negative, as the sheet notes. The 80 V is a magnitude.",
+   "The built-in diode runs from collector to emitter in the reverse direction; add a flyback diode across inductive loads.",
+   "A Darlington's saturation voltage is higher than a single transistor's, so it runs warmer at a few amps."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "STMicroelectronics BD6xxx datasheet, Rev 5 (PDF)",
+    "url": "https://www.st.com/resource/en/datasheet/bd680.pdf",
+    "used_for": "PNP pin order (B 1, C 2, E 3), -80 V, -4 A, -6 A, 40 W; the sheet's note that PNP voltages and currents are negative"
+   }
+  ],
+  "model_notes": "Approximate SOT-32 outline, the same custom model as BD139. The NPN BD679 shares this datasheet.",
+  "code": {
+   "title": "Switch a load from the supply side",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_bd680/highside_bd680.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bd680/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bd680/model.glb"
+ }
+}

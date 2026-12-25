@@ -1,0 +1,114 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "servo-mg996r",
+  "name": "MG996R servo",
+  "category": "output",
+  "summary": "The SG90's big metal-geared sibling: about 10 kg.cm of torque for robot arms and steering, at the cost of drawing amps when it works hard.",
+  "interfaces": [
+   "PWM (servo pulse)"
+  ],
+  "specs": [
+   [
+    "Torque",
+    "9.4 kgf.cm at 4.8 V, 11 kgf.cm at 6 V"
+   ],
+   [
+    "Speed",
+    "0.17 s/60 deg at 4.8 V"
+   ],
+   [
+    "Current",
+    "500 mA running, up to 2.5 A stalled (6 V)"
+   ],
+   [
+    "Size / weight",
+    "40.7 x 19.7 x 42.9 mm, 55 g"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "Brown (GND)",
+    "kind": "gnd",
+    "text": "Ground, shared with the controlling board.",
+    "tags": [
+     "brown wire"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "Red (+)",
+    "kind": "power",
+    "text": "4.8 to 6 V (about 7.2 V maximum). From a separate supply that can give 2.5 A.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     4.8,
+     7.2
+    ]
+   },
+   {
+    "id": "SIG",
+    "name": "Orange (signal)",
+    "kind": "sig_in",
+    "text": "Control pulse, every 20 ms.",
+    "tags": [
+     "orange wire"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "shaft",
+    "name": "Output shaft",
+    "text": "Metal-geared, taking a 25-tooth horn."
+   },
+   {
+    "id": "gears",
+    "name": "Metal gear train",
+    "text": "Brass and steel gears survive loads that strip an SG90."
+   },
+   {
+    "id": "plug",
+    "name": "Connector",
+    "text": "Brown, red, orange, 0.1 inch spacing."
+   }
+  ],
+  "gotchas": [
+   "At a stall it draws up to 2.5 A. An Arduino's 5 V pin cannot supply that; use a separate supply and join the grounds.",
+   "Several servos starting at once can brown out a supply. Add a large capacitor (470 uF+) across it.",
+   "It is a 180 degree servo; driving it past its stops grinds the gears."
+  ],
+  "wiring": [
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TowerPro MG996R datasheet (PDF)",
+    "url": "https://www.electronicoscaldas.com/datasheet/MG996R_Tower-Pro.pdf",
+    "used_for": "torque, speed, voltage, currents, size, weight"
+   }
+  ],
+  "model_notes": "Case size follows the datasheet; tabs, horn, tower and cable are approximate.",
+  "code": {
+   "title": "Sweep under load",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Servo"
+   ],
+   "file": "code/sweep_mg996r/sweep_mg996r.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/servo-mg996r/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/servo-mg996r/model.glb"
+ }
+}

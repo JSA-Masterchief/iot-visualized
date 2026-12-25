@@ -1,0 +1,290 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd4512b",
+  "name": "CD4512B 8-channel data selector",
+  "category": "ic",
+  "summary": "Selects one of eight data inputs (D0 to D7) with a 3-bit address (A, B, C) and sends it to one 3-state output. INHIBIT forces the output LOW. 3-STATE DISABLE puts it in high impedance.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "3 to 18 V (recommended range)"
+   ],
+   [
+    "Inputs",
+    "8 data, 3 address (A, B, C), INHIBIT, 3-STATE DISABLE"
+   ],
+   [
+    "Output",
+    "1, 3-state"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "D0",
+    "name": "D0",
+    "kind": "sig_in",
+    "text": "Data input 0.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "D1",
+    "name": "D1",
+    "kind": "sig_in",
+    "text": "Data input 1.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "D2",
+    "name": "D2",
+    "kind": "sig_in",
+    "text": "Data input 2.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "D3",
+    "name": "D3",
+    "kind": "sig_in",
+    "text": "Data input 3.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "D4",
+    "name": "D4",
+    "kind": "sig_in",
+    "text": "Data input 4.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "D5",
+    "name": "D5",
+    "kind": "sig_in",
+    "text": "Data input 5.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "D6",
+    "name": "D6",
+    "kind": "sig_in",
+    "text": "Data input 6.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground (0 V).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "D7",
+    "name": "D7",
+    "kind": "sig_in",
+    "text": "Data input 7.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "INH",
+    "name": "INHIBIT",
+    "kind": "sig_in",
+    "text": "HIGH forces the output LOW, whatever the address and data.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "Address bit A (least significant, value 1).",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "sig_in",
+    "text": "Address bit B (value 2).",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "sig_in",
+    "text": "Address bit C (most significant, value 4).",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "SEL",
+    "name": "SELECT OUTPUT",
+    "kind": "sig_out",
+    "text": "Output: the selected data input (3-state).",
+    "tags": [
+     "pin 14"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "DIS",
+    "name": "3-STATE DISABLE",
+    "kind": "sig_in",
+    "text": "HIGH puts the output in high impedance.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 3 to 18 V. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     3.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "8-channel data selector with a 3-state output, for putting data onto a shared bus or picking one of eight signals."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Address is binary with A as the least significant bit: the channel is A + 2B + 4C. A=1, B=0, C=0 selects D1.",
+   "INHIBIT HIGH makes the output LOW. 3-STATE DISABLE HIGH makes it high impedance. Both should be LOW for a normal output.",
+   "The data pins are not in order: D7 is pin 9, after D6 at pin 7, and the address pins are 11, 12 and 13.",
+   "Pin 8 is VSS and pin 16 is VDD."
+  ],
+  "wiring": [
+   {
+    "pin": "D0",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "D1",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "D2",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "D3",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "D4",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "D5",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "D6",
+    "to": "arduino-uno-r3:D8"
+   },
+   {
+    "pin": "D7",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "INH",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:A1"
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:A2"
+   },
+   {
+    "pin": "SEL",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "DIS",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD4512B datasheet (PDF, SCHS073C)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd4512b.pdf",
+    "used_for": "TERMINAL ASSIGNMENT drawing (16-lead, top view, read at 2x), truth table (A, B, C address, INHIBIT, 3-STATE DISABLE)"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4512B datasheet.",
+  "code": {
+   "title": "Read 8 channels",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/sel8_cd4512b/sel8_cd4512b.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd4512b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd4512b/model.glb"
+ }
+}

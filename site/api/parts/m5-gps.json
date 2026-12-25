@@ -1,0 +1,138 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-gps",
+  "name": "M5Stack Unit GPS",
+  "category": "module",
+  "summary": "A GPS and BeiDou receiver (AT6558) that sends NMEA text over a UART on the Grove cable.",
+  "interfaces": [
+   "UART"
+  ],
+  "specs": [
+   [
+    "Receiver",
+    "AT6558 (BeiDou and GPS)"
+   ],
+   [
+    "Positioning accuracy",
+    "2.5 m"
+   ],
+   [
+    "UART baud",
+    "9600 (default)"
+   ],
+   [
+    "Connector",
+    "HY2.0-4P (Grove), PORT.C"
+   ],
+   [
+    "Product size",
+    "48 x 24 x 8 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give 5 V, so supply 5 V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "UART_RX",
+    "name": "UART_RX",
+    "kind": "uart",
+    "text": "Yellow wire, labelled UART_RX in the docs. The Unit GPS schematic shows this socket pin (RX) wired to the GPS module's TXD1, so the NMEA data comes OUT here: connect it to the board's receive pin (D2 in the sketch). The label names the host's pin, not the module's.",
+    "tags": [
+     "yellow wire"
+    ]
+   },
+   {
+    "id": "UART_TX",
+    "name": "UART_TX",
+    "kind": "uart",
+    "text": "White wire, labelled UART_TX in the docs. The schematic wires it to the GPS module's RXD1 (data into the module): connect it to the board's transmit pin (D3 in the sketch).",
+    "tags": [
+     "white wire"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "module",
+    "name": "AT6558 receiver",
+    "text": "The GNSS chip and its amplifier."
+   },
+   {
+    "id": "antenna",
+    "name": "Patch antenna",
+    "text": "The receiving antenna."
+   },
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket. On the PORT.C port."
+   }
+  ],
+  "gotchas": [
+   "The default rate is 9600 baud (docs). The module sends text sentences; without a view of the sky it may report no position.",
+   "A cold start takes time to get a fix. The first sentences can show no position.",
+   "On this unit the docs' UART_RX and UART_TX name the HOST's pins (the schematic wires the socket's RX pin to the module's TXD1), so connect UART_RX to the board's RX and UART_TX to the board's TX. Other M5Stack units label the other way round: check each unit's schematic."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "UART_RX",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "UART_TX",
+    "to": "arduino-uno-r3:D3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit GPS",
+    "url": "https://docs.m5stack.com/en/unit/Unit_GPS",
+    "used_for": "pin map (PinMap table), specifications and Product Size, all read from this page"
+   },
+   {
+    "label": "M5Stack Unit GPS schematic",
+    "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/gps/gps_sch_01.webp",
+    "used_for": "the socket RX pin is wired to the module TXD1 (data out), TX to RXD1"
+   }
+  ],
+  "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate.",
+  "code": {
+   "title": "Print the GPS sentences",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/gps_nmea/gps_nmea.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-gps/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-gps/model.glb"
+ }
+}

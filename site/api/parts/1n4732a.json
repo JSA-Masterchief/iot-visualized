@@ -1,0 +1,92 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "1n4732a",
+  "name": "1N4732A 4.7 V zener diode",
+  "category": "basic",
+  "summary": "A 4.7 V zener in a DO-41 glass case: a simple voltage reference for a low-current circuit. It is the only zener here that a 9 V battery can hold in breakdown while the Uno reads it.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Nominal zener voltage (VZ)",
+    "4.7 V (standard tolerance 5 %)"
+   ],
+   [
+    "Test current (IZT)",
+    "53 mA"
+   ],
+   [
+    "Power dissipation",
+    "1.3 W (leads 4 mm from the case, 25 C)"
+   ],
+   [
+    "Maximum current",
+    "about 276 mA (1.3 W / 4.7 V)"
+   ],
+   [
+    "Package",
+    "DO-41"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A",
+    "name": "Anode",
+    "kind": "anode",
+    "text": "The end without the band. Connect it to the lower voltage (ground side).",
+    "tags": [
+     "no band"
+    ]
+   },
+   {
+    "id": "K",
+    "name": "Cathode",
+    "kind": "cathode",
+    "text": "The end with the band. Connect it to the higher voltage. It conducts in reverse at 4.7 V.",
+    "tags": [
+     "band"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "band",
+    "name": "Cathode band",
+    "text": "Marks the cathode end."
+   },
+   {
+    "id": "junction",
+    "name": "Zener junction",
+    "text": "A reverse-breakdown junction: it holds the voltage near 4.7 V over a range of currents."
+   }
+  ],
+  "gotchas": [
+   "Always use a series resistor. Without it the zener draws whatever current the supply can give and overheats.",
+   "The tolerance is 5 %, so the real voltage varies: measure it in your circuit.",
+   "The Uno's 5 V rail cannot hold it in breakdown: its test current is 53 mA. Power the circuit from a 9 V battery through a resistor, and keep the Uno's A0 input below 5 V."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "Vishay 1N4728A-1N4761A zener datasheet (PDF)",
+    "url": "https://www.vishay.com/docs/85816/1n4728a.pdf",
+    "used_for": "nominal VZ and IZT rows, Ptot 1300 mW, +-5 % tolerance, band = cathode"
+   },
+   {
+    "label": "KiCad footprint D_DO-41_SOD81_P10.16mm_Horizontal",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Diode_THT.pretty/D_DO-41_SOD81_P10.16mm_Horizontal.kicad_mod",
+    "used_for": "body size, bend spacing"
+   }
+  ],
+  "model_notes": "Body size and bend spacing follow KiCad's DO-41 footprint. The 1.3 W dissipation is the sheet's absolute maximum; the 4.7 V value and test current are from the 1N4732A row. The divider wiring is not listed because the Uno's 5 V pin cannot bias it.",
+  "code": {
+   "title": "Read the zener voltage on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/zener_1n4732a/zener_1n4732a.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/1n4732a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/1n4732a/model.glb"
+ }
+}

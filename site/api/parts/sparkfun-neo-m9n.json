@@ -1,0 +1,158 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-neo-m9n",
+  "name": "NEO-M9N GNSS module (SparkFun)",
+  "category": "sensor",
+  "summary": "A satellite navigation receiver (GPS and other constellations) on I2C, with a uFL connector for an external antenna.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Receiver",
+    "u-blox NEO-M9N, multi-constellation GNSS (product page)"
+   ],
+   [
+    "Antenna",
+    "uFL connector"
+   ],
+   [
+    "I2C address",
+    "0x42 (guide)"
+   ],
+   [
+    "Board",
+    "40.6 x 33.0 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "3V3",
+    "kind": "power",
+    "text": "Power in, 3.3 V.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (SDA) for the GNSS module.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (SCL) for the GNSS module.",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output from the GNSS module. Optional.",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "SAFE",
+    "name": "SAFE",
+    "kind": "sig_in",
+    "text": "Safeboot: used to recover the module's firmware. Leave it unconnected for normal use.",
+    "tags": []
+   },
+   {
+    "id": "RST",
+    "name": "RST",
+    "kind": "sig_in",
+    "text": "Reset input. Leave unconnected for normal use.",
+    "tags": []
+   },
+   {
+    "id": "PPS",
+    "name": "PPS",
+    "kind": "sig_out",
+    "text": "Pulse-per-second output: one pulse a second once the module is timing accurately.",
+    "tags": [],
+    "drives_v": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "NEO-M9N",
+    "text": "A u-blox NEO-M9N GNSS module, with a 92-channel M9 engine (product page)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "Connect an antenna to the uFL connector. Without one, the module will not get a fix.",
+   "A fix takes time, and needs a view of the sky. Put the antenna by a window or outdoors.",
+   "The module's I2C address, 0x42, can be changed in software (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 15712: NEO-M9N GNSS module (SparkFun)",
+    "url": "https://www.sparkfun.com/products/15712",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/sparkfun-gps-neo-m9n-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_GPS_NEO_M9N_uFL.brd)",
+    "url": "https://cdn.sparkfun.com/assets/5/1/3/1/9/SparkFun_GPS_NEO_M9N_uFL.zip",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_GPS_NEO_M9N_uFL.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-neo-m9n/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-neo-m9n/model.glb"
+ }
+}

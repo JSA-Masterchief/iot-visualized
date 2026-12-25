@@ -1,0 +1,178 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pololu-drv8838",
+  "name": "DRV8838 single brushed motor driver carrier (Pololu)",
+  "category": "output",
+  "summary": "Drives one small brushed DC motor both ways, with PWM speed, from a 0.4 by 0.5 inch board with 10 pins.",
+  "interfaces": [
+   "PWM",
+   "digital direction"
+  ],
+  "specs": [
+   [
+    "Motor supply (VIN)",
+    "0 to 11 V, reverse protected (product page)"
+   ],
+   [
+    "Output current",
+    "1.7 A continuous (1.8 A peak) (product page)"
+   ],
+   [
+    "Logic supply (VCC)",
+    "1.8 to 7 V"
+   ],
+   [
+    "Board",
+    "0.4 x 0.5 in (10.2 x 12.7 mm), 10 pins on two rows of 5"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND_1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for the motor and the logic supplies.",
+    "tags": []
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Reverse-protected motor supply, 0 to 11 V. The protection starts to cost performance below a few volts, and 1.5 V is the lowest usable input (page).",
+    "tags": [],
+    "accepts": [
+     1.5,
+     11
+    ]
+   },
+   {
+    "id": "OUT2",
+    "name": "OUT2",
+    "kind": "lead",
+    "text": "H-bridge output 2. The motor goes between OUT1 and OUT2.",
+    "tags": []
+   },
+   {
+    "id": "OUT1",
+    "name": "OUT1",
+    "kind": "lead",
+    "text": "H-bridge output 1.",
+    "tags": []
+   },
+   {
+    "id": "VM",
+    "name": "VM",
+    "kind": "power",
+    "text": "The motor supply after the reverse-protection MOSFET (page). Intended as an output; it can power other parts, not a second source.",
+    "tags": [],
+    "accepts": [
+     1.5,
+     11
+    ]
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (second GND pin).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Logic supply, 1.8 to 7 V (page). Typically a few mA, so a microcontroller pin can also power it dynamically.",
+    "tags": [],
+    "accepts": [
+     1.8,
+     7
+    ]
+   },
+   {
+    "id": "ENABLE",
+    "name": "ENABLE",
+    "kind": "sig_in",
+    "text": "Speed input (labelled EN on the board). A high level drives the motor. PWM here sets the speed; the page says logic low is the default.",
+    "tags": []
+   },
+   {
+    "id": "PHASE",
+    "name": "PHASE",
+    "kind": "sig_in",
+    "text": "Direction input (labelled PH). Low is the default. Flip it to reverse the motor.",
+    "tags": []
+   },
+   {
+    "id": "SLEEP",
+    "name": "SLEEP",
+    "kind": "sig_in",
+    "text": "Sleep and coast input (labelled SLP). High is normal operation. The board pulls it high through 10k, so it is awake by default.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "DRV8838 driver IC",
+    "text": "TI's single H-bridge motor driver with PHASE/ENABLE control, under-voltage, over-current and over-temperature protection."
+   }
+  ],
+  "gotchas": [
+   "The page's tests show the chip overheats at lower currents than the rating: 1.8 A runs for 30 seconds to a few minutes before shutdown.",
+   "When both VIN and VCC are at a few volts, the chip overheats sooner and the maximum output current drops (page).",
+   "VIN has reverse-voltage protection, which hurts performance below a few volts. Feed VM directly to bypass it (page).",
+   "It drives one motor only. For two motors, use the DRV8833 or DRV8835 carriers."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND_1",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "ENABLE",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "PHASE",
+    "to": "arduino-uno-r3:D8"
+   },
+   {
+    "pin": "SLEEP",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pololu product 2990: DRV8838 Single Brushed DC Motor Driver Carrier",
+    "url": "https://www.pololu.com/product/2990",
+    "used_for": "specs, pinout table, supply ranges, thermal notes"
+   },
+   {
+    "label": "Pololu DRV8838 carrier labelled top view (picture 0J5752)",
+    "url": "https://a.pololu-files.com/picture/0J5752.1200.jpg",
+    "used_for": "pin label order, left and right columns as printed on the top"
+   },
+   {
+    "label": "Pololu DRV8838 carrier bottom view with dimensions (picture 0J5751)",
+    "url": "https://a.pololu-files.com/picture/0J5751.1200.jpg",
+    "used_for": "board size 0.4 x 0.5 in"
+   }
+  ],
+  "model_notes": "Board outline (0.4 x 0.5 in) and the two 1x5 header rows (0.3 in apart, 0.1 in pitch) follow Pololu's dimensioned bottom-view photo; the pin columns are taken from Pololu's labelled top view, so the left and right columns match the silkscreen. The IC is placed by eye.",
+  "code": {
+   "title": "Ramp a motor forward and back",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ramp_both_ways/ramp_both_ways.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-drv8838/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-drv8838/model.glb"
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tip32c",
+  "name": "TIP32C PNP power transistor",
+  "category": "basic",
+  "summary": "A 3 A PNP power transistor in a TO-220 case: the high-side partner of the TIP31C for small motors and solenoids.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP, TO-220"
+   ],
+   [
+    "Collector current",
+    "3 A"
+   ],
+   [
+    "Collector-emitter voltage",
+    "100 V (TIP32C)"
+   ],
+   [
+    "Power",
+    "40 W (with heatsink)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pulled low to turn on, through a resistor.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "To the load. The tab is also the collector.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (collector)",
+    "text": "Electrically the collector: insulate it from a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "PNP die",
+    "text": "A power PNP chip. Its base must go below the emitter to conduct."
+   }
+  ],
+  "gotchas": [
+   "A PNP needs its base pulled LOW to turn on: the opposite of the TIP31C.",
+   "3 A continuous is the limit: without a heatsink it runs out of power well before that.",
+   "Motors and relays need a flyback diode across them."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:5V"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ON Semiconductor TIP31 / TIP32 datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/tip31a-d.pdf",
+    "used_for": "pin order (TO-220), 3 A, 40 W, 100 V suffix C"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet.",
+  "code": {
+   "title": "High-side switch",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_tip32c/switch_tip32c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tip32c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tip32c/model.glb"
+ }
+}

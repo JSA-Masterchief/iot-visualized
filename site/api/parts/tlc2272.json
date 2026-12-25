@@ -1,0 +1,160 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tlc2272",
+  "name": "TLC2272 dual low-power CMOS op-amp",
+  "category": "ic",
+  "summary": "Two low-power op-amps that run from a single supply. Good for battery sensors and small signal conditioning.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "4.4 to 16 V single, +-2.2 to +-8 V dual (datasheet)"
+   ],
+   [
+    "Amplifiers",
+    "2"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUTA",
+    "name": "1OUT",
+    "kind": "sig_out",
+    "text": "Output of amplifier 1.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "INAM",
+    "name": "1IN-",
+    "kind": "sig_in",
+    "text": "Inverting input of amplifier 1.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "INAP",
+    "name": "1IN+",
+    "kind": "sig_in",
+    "text": "Non-inverting input of amplifier 1.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VM",
+    "name": "VDD-/GND",
+    "kind": "gnd",
+    "text": "Negative supply. Ground for single-supply use.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "INBP",
+    "name": "2IN+",
+    "kind": "sig_in",
+    "text": "Non-inverting input of amplifier 2.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "INBM",
+    "name": "2IN-",
+    "kind": "sig_in",
+    "text": "Inverting input of amplifier 2.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "OUTB",
+    "name": "2OUT",
+    "kind": "sig_out",
+    "text": "Output of amplifier 2.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VP",
+    "name": "VDD+",
+    "kind": "power",
+    "text": "Positive supply. 4.4 to 16 V single supply (datasheet).",
+    "tags": [
+     "pin 8",
+     "4.4-16 V"
+    ],
+    "accepts": [
+     4.4,
+     16.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two CMOS op-amps with low quiescent current."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Minimum supply is 4.4 V: fine on a 5 V Uno, out of range on a 3.3 V board.",
+   "Pin 4 is VDD- (GND on a single supply). Pin 8 is VDD+. Do not swap them.",
+   "Tie the inputs of an unused amplifier to a fixed voltage instead of leaving them open."
+  ],
+  "wiring": [
+   {
+    "pin": "OUTA",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "VP",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VM",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI TLC2272 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/tlc2272.pdf",
+    "used_for": "pin numbers and names, supply range, function"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "package outline, pin spacing"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-8_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and marking are approximate. Pin names and numbering follow the TI datasheet's top-view figure (pin 1 at the notch).",
+  "code": {
+   "title": "Read an op-amp output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ti_tlc2272/ti_tlc2272.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tlc2272/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tlc2272/model.glb"
+ }
+}

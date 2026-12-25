@@ -1,0 +1,256 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74ls14",
+  "name": "74LS14 hex Schmitt inverter",
+  "category": "ic",
+  "summary": "Six inverters with Schmitt-trigger inputs: they switch cleanly on slow or noisy signals. Used to square up a sensor edge or to clean a switch.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "4.75 to 5.25 V (SN74LS)"
+   ],
+   [
+    "Gates",
+    "6 x Schmitt inverter"
+   ],
+   [
+    "Output low (IOL max)",
+    "8 mA"
+   ],
+   [
+    "Output high (IOH max)",
+    "-0.4 mA"
+   ],
+   [
+    "Package",
+    "DIP-14"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "1A",
+    "name": "1A",
+    "kind": "sig_in",
+    "text": "Input of inverter 1.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "1Y",
+    "name": "1Y",
+    "kind": "sig_out",
+    "text": "Output of inverter 1: the opposite of 1A.",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "2A",
+    "name": "2A",
+    "kind": "sig_in",
+    "text": "Input of inverter 2.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "2Y",
+    "name": "2Y",
+    "kind": "sig_out",
+    "text": "Output of inverter 2.",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "3A",
+    "name": "3A",
+    "kind": "sig_in",
+    "text": "Input of inverter 3.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "3Y",
+    "name": "3Y",
+    "kind": "sig_out",
+    "text": "Output of inverter 3.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "4Y",
+    "name": "4Y",
+    "kind": "sig_out",
+    "text": "Output of inverter 4.",
+    "tags": [
+     "pin 8"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "4A",
+    "name": "4A",
+    "kind": "sig_in",
+    "text": "Input of inverter 4.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "5Y",
+    "name": "5Y",
+    "kind": "sig_out",
+    "text": "Output of inverter 5.",
+    "tags": [
+     "pin 10"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "5A",
+    "name": "5A",
+    "kind": "sig_in",
+    "text": "Input of inverter 5.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "6Y",
+    "name": "6Y",
+    "kind": "sig_out",
+    "text": "Output of inverter 6.",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "6A",
+    "name": "6A",
+    "kind": "sig_in",
+    "text": "Input of inverter 6.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 4.75 to 5.25 V (5 V only: LS parts are not safe on 3.3 V). Put a 100 nF capacitor from here to GND, close to the chip.",
+    "tags": [
+     "pin 14",
+     "4.75-5.25 V"
+    ],
+    "accepts": [
+     4.75,
+     5.25
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Six bipolar TTL Schmitt-trigger inverters."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "A Schmitt input has two switching levels. The output changes only after the input crosses the upper or lower level, not at a single point.",
+   "Schmitt inputs do not remove switch bounce by themselves: a bouncing button can still toggle the output more than once. Add an RC filter or debounce in code.",
+   "LS inputs float HIGH: an open input reads as 1. Tie unused inputs to GND or 5V on purpose."
+  ],
+  "wiring": [
+   {
+    "pin": "1A",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "1Y",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "2A",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "3A",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "4A",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "5A",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "6A",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI SN74LS14 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ls14.pdf",
+    "used_for": "pin numbers, recommended operating conditions, function"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet's pin drawing (top view, pin 1 at the notch).",
+  "code": {
+   "title": "Invert with hysteresis",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ls_schmitt14/ls_schmitt14.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74ls14/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74ls14/model.glb"
+ }
+}

@@ -293,6 +293,9 @@ feather_board(
 
 S3_SPEC = dict(FEATHER_SPEC)
 S3_SPEC.update(S3_OVERRIDE)
+# The ESP32-S3 has no DAC (the S2 does), so A0/A1 are plain analog inputs here.
+S3_SPEC["A0"] = ("analog", "Analog input. Unlike the Feather ESP32-S2, the ESP32-S3 has no DAC, so this pin cannot output an analog voltage.", {})
+S3_SPEC["A1"] = ("analog", "Analog input. The ESP32-S3 has no DAC, so there is no true analog output on this board.", {})
 feather_board(
     "adafruit-feather-esp32-s3", "Adafruit-Feather-ESP32-S3-PCB", "Adafruit ESP32-S3 8MB No PSRAM.brd",
     "Feather ESP32-S3 (Adafruit, 8 MB flash, no PSRAM)",

@@ -1,0 +1,124 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-lcd-16x2",
+  "name": "Grove 16 x 2 LCD (I2C)",
+  "category": "display",
+  "summary": "A 16 by 2 character LCD on a Grove module with an I2C backpack, so it needs only two signal wires from the board.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.3 V or 5 V (wiki table)"
+   ],
+   [
+    "Operating temperature",
+    "0 to 50 C (wiki table)"
+   ],
+   [
+    "Storage temperature",
+    "-10 to 60 C (wiki table)"
+   ],
+   [
+    "Driving method",
+    "1/16 duty, 1/5 bias (wiki table)"
+   ],
+   [
+    "I2C address",
+    "0x3E (wiki table)"
+   ],
+   [
+    "Character sets",
+    "English and Japanese fonts (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 3.3 V or 5 V (red lead in the wiki's table, wired to 5V in the example).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (white lead in the wiki's wiring table). Connect to the board's SDA pin.",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock (yellow lead in the wiki's wiring table). Connect to the board's SCL pin.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "panel",
+    "name": "LCD panel",
+    "text": "A 16 by 2 character panel with a backlight."
+   },
+   {
+    "id": "backpack",
+    "name": "I2C backpack",
+    "text": "The chip on the back of the module that turns I2C into the LCD's parallel signals."
+   }
+  ],
+  "gotchas": [
+   "The first version of this module has no pull-up resistors. The wiki says to add them on the bus if your board lacks them, and the newer version has them built in.",
+   "The I2C address is 0x3E (wiki table). An LCD that does not answer there may be an old version.",
+   "The backlight and the characters both need the 5 V or 3.3 V supply. Check the contrast before you blame the code."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove 16x2 LCD Series",
+    "url": "https://wiki.seeedstudio.com/Grove-16x2_LCD_Series/",
+    "used_for": "3.3 V or 5 V operating voltage, I2C address 0x3E, 1/16 duty and 1/5 bias, English and Japanese fonts, pull-up resistor note for the first version, Seeeduino wiring table (GND black, VCC red, SDA white, SCL yellow)"
+   }
+  ],
+  "model_notes": "The wiki gives no board size for this module in the text, so the 60 x 40 mm outline is approximate. The panel and backpack are simplified shapes placed by eye.",
+  "code": {
+   "title": "I2C scan for the 16x2 LCD",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_lcd16x2/scan_lcd16x2.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-lcd-16x2/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-lcd-16x2/model.glb"
+ }
+}

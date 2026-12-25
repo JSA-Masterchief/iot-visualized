@@ -1,0 +1,252 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd4541b",
+  "name": "CD4541B programmable timer (RC oscillator, 2^N divider)",
+  "category": "ic",
+  "summary": "A 16-stage binary counter with a built-in RC oscillator. Time-select inputs A and B pick the output stage, so the output is the oscillator frequency divided by 2 to the power of 8, 10, 13 or 16.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply (VDD)",
+    "3 to 18 V (recommended range)"
+   ],
+   [
+    "Oscillator",
+    "f = 1 / (2.3 x RTC x CTC), f between 1 kHz and 100 kHz, RS of at least 10 kOhm and about 2 x RTC (datasheet)"
+   ],
+   [
+    "Output stage",
+    "Stage 8, 10, 13 or 16 (2^8, 2^10, 2^13, 2^16)"
+   ],
+   [
+    "Output drive",
+    "Symmetrical, about 100 Ohm at VDD = 15 V (datasheet feature)"
+   ],
+   [
+    "Package",
+    "DIP-14"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "RTC",
+    "name": "RTC (timing resistor node)",
+    "kind": "analog",
+    "text": "Oscillator timing node. RTC, CTC and RS join in the Figure 2 RC network (off-board).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "CTC",
+    "name": "CTC (timing capacitor node)",
+    "kind": "analog",
+    "text": "Oscillator timing node. Figure 2 network (off-board).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "RS",
+    "name": "RS (series resistor node)",
+    "kind": "analog",
+    "text": "Oscillator series resistor node, Rs of at least 10 kOhm (datasheet). Figure 2 network (off-board).",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "NC_4",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No connection in the datasheet drawing. Leave it open.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "AUTO_RESET",
+    "name": "AUTO RESET",
+    "kind": "sig_in",
+    "text": "0 = automatic power-on reset on. 1 = disabled (then a positive MASTER RESET pulse is needed to start counting). Automatic reset draws extra power.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "MASTER_RESET",
+    "name": "MASTER RESET",
+    "kind": "sig_in",
+    "text": "Positive pulse resets the counter. Tie LOW for normal running.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground (0 V).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "OUTPUT",
+    "name": "OUTPUT",
+    "kind": "sig_out",
+    "text": "Output from the Q or Q-bar of the selected stage (see Q/Q SELECT).",
+    "tags": [
+     "pin 8"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "QSEL",
+    "name": "Q/Q SELECT",
+    "kind": "sig_in",
+    "text": "0 = output starts LOW after reset (Q). 1 = output starts HIGH after reset (Q-bar).",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "MODE",
+    "name": "MODE",
+    "kind": "sig_in",
+    "text": "1 = continuous square wave at f / 2^N. 0 = single-transition mode (output changes once after 2^N - 1 counts).",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "NC_11",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No connection in the datasheet drawing. Leave it open.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A (time select)",
+    "kind": "sig_in",
+    "text": "Time-select input A. With B, selects the stage: AB = 00 gives 2^13, 01 gives 2^10, 10 gives 2^8, 11 gives 2^16.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "B (time select)",
+    "kind": "sig_in",
+    "text": "Time-select input B. See A.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Positive supply, 3 V to 18 V (datasheet recommended range). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+    "tags": [
+     "pin 14"
+    ],
+    "accepts": [
+     3.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "RC oscillator with an automatic power-on reset, a 16-stage binary counter, a stage multiplexer and output control logic."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The features list says an external clock goes on pin 3, but the pin table and Figure 2 put RS on pin 3. This part uses the internal RC oscillator, so the conflict does not matter here. Do not rely on the external clock option without checking the datasheet again.",
+   "The oscillator frequency must stay between 1 kHz and 100 kHz. Pick RTC and CTC to land inside that range, then the output is that frequency divided by the stage count.",
+   "RTC, CTC and RS are off-board. Build the Figure 2 network: RS from pin 3, RTC from pin 1, CTC from pin 2, with the far ends of the three parts joined at one node.",
+   "Auto reset (pin 5) LOW keeps the timer running from power-on. Use it with VDD above 5 V, as the datasheet says, for reliable power-on reset."
+  ],
+  "wiring": [
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "OUTPUT",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "AUTO_RESET",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "MASTER_RESET",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "QSEL",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "MODE",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD4541B datasheet (PDF, Harris scan SCHS085E)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd4541b.pdf",
+    "used_for": "pinout drawing (page 1), frequency select and truth table (page 2 text), RC oscillator formula and Figure 2 network (page 1 and page 2)"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4541B datasheet (terminal drawing).",
+  "code": {
+   "title": "Measure the timer output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/timer_cd4541b/timer_cd4541b.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd4541b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd4541b/model.glb"
+ }
+}

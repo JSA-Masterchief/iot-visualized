@@ -1,0 +1,254 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd4001b",
+  "name": "CD4001B quad NOR gate",
+  "category": "ic",
+  "summary": "Four 2-input NOR gates. The output is HIGH only when both inputs of that gate are LOW.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "3 to 18 V"
+   ],
+   [
+    "Gates",
+    "4 x 2-input"
+   ],
+   [
+    "Package",
+    "DIP-14"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "Input A of gate J.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "sig_in",
+    "text": "Input B of gate J.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "J",
+    "name": "J",
+    "kind": "sig_out",
+    "text": "Output J = NOT(A OR B).",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "K",
+    "name": "K",
+    "kind": "sig_out",
+    "text": "Output K = NOT(C OR D).",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "sig_in",
+    "text": "Input C of gate K.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "sig_in",
+    "text": "Input D of gate K.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground (negative supply).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "E",
+    "kind": "sig_in",
+    "text": "Input E of gate L.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "F",
+    "name": "F",
+    "kind": "sig_in",
+    "text": "Input F of gate L.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "L",
+    "name": "L",
+    "kind": "sig_out",
+    "text": "Output L = NOT(E OR F).",
+    "tags": [
+     "pin 10"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "M",
+    "name": "M",
+    "kind": "sig_out",
+    "text": "Output M = NOT(G OR H).",
+    "tags": [
+     "pin 11"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "G",
+    "name": "G",
+    "kind": "sig_in",
+    "text": "Input G of gate M.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "H",
+    "name": "H",
+    "kind": "sig_in",
+    "text": "Input H of gate M.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 3 to 18 V. Put a 100 nF capacitor from here to VSS, close to the chip.",
+    "tags": [
+     "pin 14"
+    ],
+    "accepts": [
+     3.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Four NOR gates. Each gate's output is HIGH only when both of its inputs are LOW."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "A NOR gate with one input HIGH is LOW. Tie a NOR input LOW (GND) to use it as an inverter.",
+   "Unused gate inputs must be tied to VDD or VSS, never left open: a floating input makes the output unpredictable.",
+   "The CD4001B is a 3 to 18 V part, not the 74HC02 (which is a different quad NOR with a 2 to 6 V supply)."
+  ],
+  "wiring": [
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "J",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "F",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "H",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD4001B datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd4001b.pdf",
+    "used_for": "functional diagram (pin numbers), supply range (3 to 18 V)"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet.",
+  "code": {
+   "title": "Test the NOR gate",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/nor_cd4001b/nor_cd4001b.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd4001b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd4001b/model.glb"
+ }
+}

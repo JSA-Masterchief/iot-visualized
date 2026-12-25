@@ -1,0 +1,101 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mpsa92",
+  "name": "MPSA92 high-voltage PNP",
+  "category": "basic",
+  "summary": "The 300 V PNP partner of the MPSA42, in TO-92. Used on the supply side of a high-voltage load.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP high voltage, TO-92"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "-300 V"
+   ],
+   [
+    "Collector-base voltage (VCBO)",
+    "-300 V"
+   ],
+   [
+    "Emitter-base voltage",
+    "-5 V"
+   ],
+   [
+    "Collector current",
+    "-500 mA continuous"
+   ],
+   [
+    "Power",
+    "625 mW at ambient 25 C"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 1 (left). The supply side.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 2. The control input, through a resistor. Pull it below the emitter to switch on.",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 3. The load's high side.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 (E) is on the left."
+   }
+  ],
+  "gotchas": [
+   "The sheet's negative signs are for the PNP. The MPSA93 in the same sheet is the 200 V version.",
+   "500 mA and 625 mW are the real limits.",
+   "Its pin order is E-B-C, like the MPSA42 and the 2N4403, not the C-B-E of the BC557."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "ON Semiconductor MPSA92/MPSA93 datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/mpsa92-d.pdf",
+    "used_for": "pin order from the symbol (1 emitter, 2 base, 3 collector), VCEO -300 V, VCBO -300 V, VEBO -5 V, -500 mA, 625 mW"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; the pin order follows the datasheet's symbol drawing.",
+  "code": {
+   "title": "Drive a high-voltage load from the supply",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_mpsa92/highside_mpsa92.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mpsa92/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mpsa92/model.glb"
+ }
+}

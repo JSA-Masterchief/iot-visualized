@@ -1,0 +1,109 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tip31c",
+  "name": "TIP31C NPN power transistor",
+  "category": "basic",
+  "summary": "A 3 A, 100 V NPN in a TO-220 case: an older way to switch a motor or a solenoid from a small base current.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN, TO-220"
+   ],
+   [
+    "Collector-emitter voltage",
+    "100 V"
+   ],
+   [
+    "Collector current",
+    "3 A continuous, 5 A peak"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Control input through a resistor (about 1 kOhm from a 5 V pin). Too little base current leaves it partly on and hot.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "To the low side of the load. The metal tab is also the collector.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "To GND.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (collector)",
+    "text": "Electrically the collector. Insulate it if it touches a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "A single NPN silicon die, with the collector on the back."
+   }
+  ],
+  "gotchas": [
+   "Pin order is B-C-E, with the collector on the tab. The TIP32C (PNP) uses the same order.",
+   "A logic-level MOSFET such as the IRLZ44N is usually the better choice for switching from 5 V.",
+   "Motors and relays need a flyback diode across them.",
+   "Full saturation needs more base current than a single resistor from a logic pin gives; check the datasheet's saturation curves."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D9",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi TIP31A datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/tip31a-d.pdf",
+    "used_for": "pin order (style 1: base, collector, emitter), VCEO 100 V for the C version, IC 3 A"
+   },
+   {
+    "label": "KiCad footprint TO-220-3_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+    "used_for": "lead spacing, body outline"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and marking are approximate.",
+  "code": {
+   "title": "PWM a motor",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/pwm_tip31c/pwm_tip31c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tip31c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tip31c/model.glb"
+ }
+}

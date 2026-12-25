@@ -1,0 +1,117 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "push-button",
+  "name": "Push button (6 x 6 mm)",
+  "category": "basic",
+  "summary": "A momentary switch: pressed it connects, released it doesn't. The four legs are two pairs that are always joined, which trips up nearly everyone once.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Size",
+    "6 x 6 mm, 4.3 mm tall"
+   ],
+   [
+    "Leg spacing",
+    "6.5 x 4.5 mm"
+   ],
+   [
+    "Operating force",
+    "0.98 N (B3F-1000)"
+   ],
+   [
+    "Example part",
+    "Omron B3F-1000"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "1a",
+    "name": "1",
+    "kind": "lead",
+    "text": "Always connected to the other '1' leg across the 6.5 mm side.",
+    "tags": [
+     "pair 1"
+    ]
+   },
+   {
+    "id": "1b",
+    "name": "1",
+    "kind": "lead",
+    "text": "Same contact as the other '1' leg.",
+    "tags": [
+     "pair 1"
+    ]
+   },
+   {
+    "id": "2a",
+    "name": "2",
+    "kind": "lead",
+    "text": "Connected to pair 1 only while pressed.",
+    "tags": [
+     "pair 2"
+    ]
+   },
+   {
+    "id": "2b",
+    "name": "2",
+    "kind": "lead",
+    "text": "Same contact as the other '2' leg.",
+    "tags": [
+     "pair 2"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "plunger",
+    "name": "Plunger",
+    "text": "Pressing it snaps a metal dome down onto the contacts, which gives the click."
+   },
+   {
+    "id": "contacts",
+    "name": "Contacts",
+    "text": "Two contacts inside. Each is brought out to two legs, which is why there are four legs but only one switch."
+   }
+  ],
+  "gotchas": [
+   "Use legs from different pairs (diagonally opposite always works). Two legs of the same pair are always connected.",
+   "A pin connected to nothing reads random values. Use INPUT_PULLUP and wire the button to ground; pressed then reads LOW.",
+   "Contacts bounce for a few milliseconds, so one press can count as several. Debounce in code."
+  ],
+  "wiring": [
+   {
+    "pin": "1a",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "2b",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Omron B3F datasheet (PDF)",
+    "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf",
+    "used_for": "height, operating force, internal connection"
+   },
+   {
+    "label": "KiCad footprint SW_PUSH_6mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Button_Switch_THT.pretty/SW_PUSH_6mm.kicad_mod",
+    "used_for": "leg spacing"
+   }
+  ],
+  "model_notes": "Leg spacing follows the KiCad footprint; the 4.3 mm height and actuation force follow the Omron B3F datasheet.",
+  "code": {
+   "title": "Count presses, with debounce",
+   "file": "code/debounce/debounce.ino",
+   "fqbn": "arduino:avr:uno",
+   "libraries": []
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/push-button/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/push-button/model.glb"
+ }
+}

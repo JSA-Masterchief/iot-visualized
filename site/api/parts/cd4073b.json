@@ -1,0 +1,261 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd4073b",
+  "name": "CD4073B triple 3-input AND gate",
+  "category": "ic",
+  "summary": "Three independent 3-input AND gates. Each output is HIGH only when all three of its inputs are HIGH.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply (VDD)",
+    "3 to 18 V (recommended range)"
+   ],
+   [
+    "Gates",
+    "3 x AND3: J = A.B.C, K = D.E.F, L = G.H.I"
+   ],
+   [
+    "Package",
+    "DIP-14"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "Input A of gate J (A, B, C).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "sig_in",
+    "text": "Input B of gate J.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "sig_in",
+    "text": "Input D of gate K (D, E, F).",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "E",
+    "kind": "sig_in",
+    "text": "Input E of gate K.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "F",
+    "name": "F",
+    "kind": "sig_in",
+    "text": "Input F of gate K.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "K",
+    "name": "K",
+    "kind": "sig_out",
+    "text": "Output K = D.E.F (AND, not inverted).",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground (0 V).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "sig_in",
+    "text": "Input C of gate J.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "J",
+    "name": "J",
+    "kind": "sig_out",
+    "text": "Output J = A.B.C (AND, not inverted).",
+    "tags": [
+     "pin 9"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "L",
+    "name": "L",
+    "kind": "sig_out",
+    "text": "Output L = G.H.I (AND, not inverted).",
+    "tags": [
+     "pin 10"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "I",
+    "name": "I",
+    "kind": "sig_in",
+    "text": "Input I of gate L (G, H, I).",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "H",
+    "name": "H",
+    "kind": "sig_in",
+    "text": "Input H of gate L.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "G",
+    "name": "G",
+    "kind": "sig_in",
+    "text": "Input G of gate L.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 3 to 18 V (recommended range). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+    "tags": [
+     "pin 14"
+    ],
+    "accepts": [
+     3.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Three 3-input AND gates in the 4000B family (3 to 18 V). Outputs are buffered and not inverted."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The three gates are A-B-C to J, D-E-F to K, and G-H-I to L. Pin order is not in gate order: pin 6 is K, pin 9 is J, pin 10 is L.",
+   "Every unused input must go to a rail. A floating input on this family can oscillate and draw extra current.",
+   "AND outputs are HIGH only when all three inputs are HIGH. One LOW input is enough to make the output LOW.",
+   "Pin 7 is VSS and pin 14 is VDD."
+  ],
+  "wiring": [
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "F",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "H",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "I",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "J",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "K",
+    "to": "arduino-uno-r3:A1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD4073B datasheet (PDF, Harris scan, SCHS057C)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd4073b.pdf",
+    "used_for": "terminal assignments (page 4 of the PDF, CD4073B drawing), recommended supply range (page 2)"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4073B datasheet.",
+  "code": {
+   "title": "Test the AND gates",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/and3_cd4073b/and3_cd4073b.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd4073b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd4073b/model.glb"
+ }
+}

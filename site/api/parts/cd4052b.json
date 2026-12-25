@@ -1,0 +1,268 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd4052b",
+  "name": "CD4052B dual 4-channel analog multiplexer",
+  "category": "ic",
+  "summary": "Two 4-channel analog multiplexers sharing select A, B and INHIBIT. The X side is used here as a digital 4-to-1 selector.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Digital supply (VDD)",
+    "3 to 20 V"
+   ],
+   [
+    "Select",
+    "A (weight 1), B (weight 2), INH (inhibit)"
+   ],
+   [
+    "Channels",
+    "X: CH0 to CH3 to COM. Y: CH0 to CH3 to COM"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "YCH0",
+    "name": "Y CH0 IN/OUT",
+    "kind": "analog",
+    "text": "Y side channel 0. Not used in this example.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "YCH2",
+    "name": "Y CH2 IN/OUT",
+    "kind": "analog",
+    "text": "Y side channel 2. Not used in this example.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "YCOM",
+    "name": "Y COMMON OUT/IN",
+    "kind": "analog",
+    "text": "Y side common terminal. Not used in this example.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "YCH3",
+    "name": "Y CH3 IN/OUT",
+    "kind": "analog",
+    "text": "Y side channel 3. Not used in this example.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "YCH1",
+    "name": "Y CH1 IN/OUT",
+    "kind": "analog",
+    "text": "Y side channel 1. Not used in this example.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "INH",
+    "name": "INH",
+    "kind": "sig_in",
+    "text": "Inhibit. HIGH turns all channels off. LOW enables the channel selected by A and B.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "VEE",
+    "name": "VEE",
+    "kind": "gnd",
+    "text": "Negative power input. Tied to VSS (0 V) for single-supply use. The datasheet's electrical tests use VEE = 0 V.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground (0 V).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "sig_in",
+    "text": "Select input B (weight 2).",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "Select input A (weight 1).",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "XCH3",
+    "name": "X CH3 IN/OUT",
+    "kind": "analog",
+    "text": "X side channel 3 (selected when A = 1 and B = 1).",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "XCH0",
+    "name": "X CH0 IN/OUT",
+    "kind": "analog",
+    "text": "X side channel 0 (selected when A = 0 and B = 0).",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "XCOM",
+    "name": "X COMMON OUT/IN",
+    "kind": "analog",
+    "text": "X side common terminal (follows the selected channel).",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "XCH1",
+    "name": "X CH1 IN/OUT",
+    "kind": "analog",
+    "text": "X side channel 1 (selected when A = 1 and B = 0).",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "XCH2",
+    "name": "X CH2 IN/OUT",
+    "kind": "analog",
+    "text": "X side channel 2 (selected when A = 0 and B = 1).",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Digital supply, 3 to 20 V (datasheet features list, digital range). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     3.0,
+     20.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two 4-channel analog multiplexers (X and Y) with a shared A/B select and INHIBIT. Used here as a digital 4-to-1 selector on the X side."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Truth table (datasheet Table 7-1): INH LOW, B = 0, A = 0 selects channel 0; B = 0, A = 1 selects 1; B = 1, A = 0 selects 2; B = 1, A = 1 selects 3. INH HIGH turns every channel off.",
+   "The switches are bidirectional. Driving a channel from the Uno while the common pin is read is fine in this example, but do not drive two channels at once.",
+   "VEE is a separate pin from VSS. For a single supply, tie VEE to ground.",
+   "Pin 8 is VSS and pin 16 is VDD. Digital inputs are rated 3 to 20 V on this part."
+  ],
+  "wiring": [
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_2"
+   },
+   {
+    "pin": "VEE",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "INH",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "XCH0",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "XCH1",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "XCH2",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "XCH3",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "XCOM",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD4051B / CD4052B / CD4053B datasheet (PDF, SCHS470, revised 2026)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd4052b.pdf",
+    "used_for": "pin functions (Table 4-2, page 4 of the PDF), truth table (Table 7-1, page 17), digital supply range (features, page 1)"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4051B / CD4052B / CD4053B datasheet.",
+  "code": {
+   "title": "Select one of four channels",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mux4_cd4052b/mux4_cd4052b.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd4052b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd4052b/model.glb"
+ }
+}

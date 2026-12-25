@@ -1,0 +1,108 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "wp7113qwc-white-5mm",
+  "name": "5 mm white LED (WP7113QWC)",
+  "category": "output",
+  "summary": "A bright white 5 mm LED with a clear lens. It needs a resistor like any LED, and its forward voltage is much higher than a red one.",
+  "interfaces": [
+   "Digital",
+   "PWM"
+  ],
+  "specs": [
+   [
+    "Forward voltage",
+    "3.3 V typ, 4.0 V max at 20 mA"
+   ],
+   [
+    "Luminous intensity",
+    "2000 mcd min, 3600 mcd typ at 20 mA"
+   ],
+   [
+    "Viewing angle",
+    "20 degrees"
+   ],
+   [
+    "DC forward current",
+    "30 mA max"
+   ],
+   [
+    "Peak forward current",
+    "150 mA (1/10 duty, 0.1 ms)"
+   ],
+   [
+    "Reverse voltage",
+    "5 V max"
+   ],
+   [
+    "Power dissipation",
+    "120 mW"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A",
+    "name": "Anode (+)",
+    "kind": "anode",
+    "text": "The longer leg, away from the Cathode label. Current flows in here, through a resistor.",
+    "tags": [
+     "anode leg"
+    ]
+   },
+   {
+    "id": "K",
+    "name": "Cathode (-)",
+    "kind": "cathode",
+    "text": "The leg labelled Cathode on the Kingbright drawing. Connect it to ground.",
+    "tags": [
+     "cathode leg"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "InGaN chip",
+    "text": "A white-emitting chip: a blue InGaN die with a phosphor on top (the datasheet calls it white InGaN)."
+   },
+   {
+    "id": "lens",
+    "name": "Water-clear lens",
+    "text": "A clear dome: the light is focused tighter (20 degree half angle) than a diffused LED."
+   }
+  ],
+  "gotchas": [
+   "A 220 Ohm resistor on 5 V gives only about 8 mA here: the LED is dim. 100 Ohm gives about 17 mA.",
+   "5 V reverse is the limit, so do not put it straight on an AC supply.",
+   "Static (ESD) damage is possible: the datasheet rates the part at 250 V HBM."
+  ],
+  "wiring": [
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D9",
+    "via": "100 Ohm"
+   },
+   {
+    "pin": "K",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Kingbright WP7113QWC/D white LED datasheet (PDF)",
+    "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113QWC-D.pdf",
+    "used_for": "Package dimensions, 3.3 V typ / 4.0 V max, 2000/3600 mcd, 30 mA DC, 20 degree angle"
+   }
+  ],
+  "model_notes": "Flange, body and overall height are from the Kingbright drawing. The lens dome and the anvil inside are approximate.",
+  "code": {
+   "title": "Dim a white LED",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/dim_white5mm/dim_white5mm.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/wp7113qwc-white-5mm/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/wp7113qwc-white-5mm/model.glb"
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-7seg-backpack-0-56-qt",
+  "name": "0.56 in 4-digit 7-segment LED backpack, STEMMA QT (Adafruit)",
+  "category": "display",
+  "summary": "A 4-digit 0.56 inch 7-segment LED display on an HT16K33 I2C backpack with two STEMMA QT connectors.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Driver",
+    "HT16K33 I2C LED driver (product page)"
+   ],
+   [
+    "Display",
+    "4 digits, 0.56 in tall, red (product page)"
+   ],
+   [
+    "Addresses",
+    "0x70 to 0x77 with the solder jumpers (product page)"
+   ],
+   [
+    "Connectors",
+    "two STEMMA QT connectors, plus a 4-pin header (product page)"
+   ],
+   [
+    "Dimensions",
+    "50 x 26.7 x 6 mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (the guide calls this C on the 0.56 in backpack).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (the guide calls this D on the 0.56 in backpack).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground (the board labels this -).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power for the LEDs (the board labels this +). The guide says to use 5 V on a 5 V board, or 3 V on a 3 V board (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "driver",
+    "name": "HT16K33 LED driver (Eagle file U2, SOP-28)",
+    "text": "The HT16K33 I2C constant-current LED driver (Eagle file U2). The product page names the HT16K33."
+   }
+  ],
+  "gotchas": [
+   "The display is soldered on and must go the right way round: the decimal points line up with the silkscreen (guide, assembly).",
+   "The address jumpers on the back set the I2C address from 0x70 to 0x77 (product page). Two backpacks on one bus need different addresses.",
+   "For a breadboard, solder a 4-pin header with the long pins down into the breadboard (guide, assembly)."
+  ],
+  "wiring": [
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 878: Adafruit 0.56 4-Digit 7-Segment Display with I2C Backpack - Red [STEMMA QT / qwiic]",
+    "url": "https://www.adafruit.com/product/878",
+    "used_for": "product name, HT16K33, 4-digit 0.56 in red display, STEMMA QT connectors, address range 0x70 to 0x77, dimensions"
+   },
+   {
+    "label": "Adafruit LED Backpacks learn guide (all backpack types)",
+    "url": "https://learn.adafruit.com/adafruit-led-backpack",
+    "used_for": "the sections for each backpack: pin meanings (guide), the 0x70 default address and address jumpers, the library names and the Arduino API used in the sketch"
+   },
+   {
+    "label": "Adafruit LED Backpacks Eagle files (Adafruit-LED-Backpacks, Adafruit 0.56 7-Segment QT.brd)",
+    "url": "https://github.com/adafruit/Adafruit-LED-Backpacks",
+    "used_for": "board outline, holes, 4-pin header (SCL, SDA, -, +), two JST SH4 connectors and the HT16K33 position"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads with silkscreen labels and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-LED-Backpacks (Adafruit 0.56 7-Segment QT.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The Eagle file is this product's board with its two STEMMA QT connectors, so the outline and connectors are exact for this revision.",
+  "code": {
+   "title": "Show 1234 on the 0.56 in 7-segment backpack",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Adafruit LED Backpack Library",
+    "Adafruit GFX Library"
+   ],
+   "file": "code/show_1234/show_1234.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-7seg-backpack-0-56-qt/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-7seg-backpack-0-56-qt/model.glb"
+ }
+}

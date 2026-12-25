@@ -1,0 +1,109 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-uv-sensor",
+  "name": "Grove UV sensor (analog)",
+  "category": "sensor",
+  "summary": "A UV photodetector on a Grove module. The analog output rises with UV light, and the wiki gives a formula to turn it into an intensity.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.0 to 5.1 V, 5.0 V typical (wiki table)"
+   ],
+   [
+    "Current",
+    "0.31 mA (wiki table)"
+   ],
+   [
+    "Response wavelength",
+    "240 to 370 nm (wiki table)"
+   ],
+   [
+    "Output",
+    "analog voltage on SIG, read on A0 (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "sig_out",
+    "text": "Analog output: a voltage that rises with UV intensity (wiki). The wiki reads it on A0.",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not used, per the wiki's direct-wiring table.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 3.0 to 5.1 V (wiki table). Use the Uno's 5V pin.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.1
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "uv_window",
+    "name": "UV window",
+    "text": "The optical window over the UV photodetector. It passes 240 to 370 nm (wiki table)."
+   }
+  ],
+  "gotchas": [
+   "The wiki's formula is 307 times Vsig, and the page does not state its unit. Quote the number as the wiki's value, not as a calibrated SI reading.",
+   "The sketch assumes a 5 V ADC reference. On a 3.3 V board the same formula needs a different reference voltage.",
+   "The response covers 240 to 370 nm only (wiki table). Light outside that band is outside the sensor's stated range.",
+   "The wiki gives 3.0 to 5.1 V as the operating range, so wire VCC to the Uno's 5V pin."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove UV Sensor",
+    "url": "https://wiki.seeedstudio.com/Grove-UV_Sensor/",
+    "used_for": "3.0 to 5.1 V operating voltage, 0.31 mA current, 240 to 370 nm response, analog SIG output, the 307 * Vsig formula, A0 wiring"
+   }
+  ],
+  "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The UV window is a simplified box placed by eye.",
+  "code": {
+   "title": "Print UV intensity from A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_uv/read_uv.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-uv-sensor/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-uv-sensor/model.glb"
+ }
+}

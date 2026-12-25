@@ -1,0 +1,146 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm833",
+  "name": "LM833 dual audio op-amp",
+  "category": "ic",
+  "summary": "Two low-noise audio op amps in one DIP-8: built for preamps and tone controls, and it needs a split supply.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "+-5 V to +-18 V (split supply; VCC+ 5 to 18 V, VCC- -5 to -18 V)"
+   ],
+   [
+    "Amplifiers",
+    "2"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUT1",
+    "name": "OUT1",
+    "kind": "sig_out",
+    "text": "Output of amplifier 1.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "IN1M",
+    "name": "IN1-",
+    "kind": "lead",
+    "text": "Inverting input of amplifier 1.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "IN1P",
+    "name": "IN1+",
+    "kind": "lead",
+    "text": "Non-inverting input of amplifier 1.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VCCM",
+    "name": "VCC-",
+    "kind": "gnd",
+    "text": "Negative supply, -5 to -18 V. It is not ground: a single 5 V supply cannot power this part.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "IN2P",
+    "name": "IN2+",
+    "kind": "lead",
+    "text": "Non-inverting input of amplifier 2.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "IN2M",
+    "name": "IN2-",
+    "kind": "lead",
+    "text": "Inverting input of amplifier 2.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "OUT2",
+    "name": "OUT2",
+    "kind": "sig_out",
+    "text": "Output of amplifier 2.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VCCP",
+    "name": "VCC+",
+    "kind": "power",
+    "text": "Positive supply, 5 to 18 V.",
+    "tags": [
+     "pin 8"
+    ],
+    "accepts": [
+     5.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two op-amp cores with a common bias. Each core is a differential input stage feeding an output stage."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "It needs a split supply: VCC- must be below ground (-5 V or more). A single 5 V supply does not work.",
+   "Inputs must stay within a couple of volts of the rails. Do not feed it the 0 to 5 V logic signal of a microcontroller without a bias network.",
+   "Unused amplifier: tie its inputs to a defined voltage and leave its output open.",
+   "It is for audio. For a single-supply sensor circuit, choose a rail-to-rail or single-supply op amp instead."
+  ],
+  "sources": [
+   {
+    "label": "TI LM833 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm833.pdf",
+    "used_for": "pin table, split-supply range (+-5 to +-18 V)"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-8_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet's Pin Functions table.",
+  "code": {
+   "title": "Buffer an audio signal",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/buffer_lm833/buffer_lm833.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm833/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm833/model.glb"
+ }
+}

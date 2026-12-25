@@ -1,0 +1,145 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-i2c-mux-dfr0576",
+  "name": "DFRobot Gravity digital 1-to-8 I2C multiplexer (DFR0576)",
+  "category": "module",
+  "summary": "A 32 x 32 mm board that splits one I2C bus into eight. It has three dial switches for the address and one control byte picks the channel.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.3 V to 5.0 V (wiki)"
+   ],
+   [
+    "Interface level",
+    "3.3 V high, 0 V low (wiki)"
+   ],
+   [
+    "Protocol",
+    "I2C, 100 kHz or 400 kHz (wiki)"
+   ],
+   [
+    "I2C ports",
+    "8 (wiki)"
+   ],
+   [
+    "Default address",
+    "0x70, with all dials at 0 (wiki)"
+   ],
+   [
+    "Address range",
+    "0x70 to 0x77, set by the dial switches (wiki)"
+   ],
+   [
+    "Dimension",
+    "32 x 32 mm (wiki)"
+   ],
+   [
+    "Connector",
+    "PH2.0-4P (wiki); the pinout table lists five pins, see gotchas"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power input, 3.3 V to 5.0 V (wiki pin '+', label VCC).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground (wiki pin '-', label GND).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "C",
+    "kind": "io",
+    "text": "I2C clock on the controller side (wiki pin 'C', label SCL). Wire it to the controller's SCL.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "D",
+    "kind": "io",
+    "text": "I2C data on the controller side (wiki pin 'D', label SDA). Wire it to the controller's SDA.",
+    "tags": []
+   },
+   {
+    "id": "RESET",
+    "name": "R",
+    "kind": "ctl",
+    "text": "Reset, active low (wiki pin 'R', label RESET). The wiki does not say whether the board holds it high, so the example leaves it unwired.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "switch",
+    "name": "I2C switch chip",
+    "text": "The TCA9548A chip named in the module's datasheet file. It has one control register: each bit turns one channel on or off."
+   },
+   {
+    "id": "dials",
+    "name": "Address dial switches",
+    "text": "Three dial switches (A0, A1, A2). All at 0 gives 0x70; all at 1 gives 0x77 (wiki)."
+   }
+  ],
+  "gotchas": [
+   "The wiki's connector line says PH2.0-4P, but its pinout table lists five pins: +, -, C, D and R. This model follows the pinout table. Check the pins on your board before you crimp a cable.",
+   "The channels are picked by one control byte sent to the module's address. Bit n high turns on channel n (TCA9548A datasheet). Turn on one channel at a time or devices with the same address will clash.",
+   "Two devices with the same address can sit on different channels; that is the reason to use the chip.",
+   "RESET is active low (wiki). The wiki does not say whether it is pulled high on the board, so leave it unwired unless you need a reset."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR0576 wiki",
+    "url": "https://wiki.dfrobot.com/dfr0576/",
+    "used_for": "specs (3.3 to 5.0 V, 3.3 V logic, 100/400 kHz, 8 ports, 0x70 default and 0x70 to 0x77 range, 32 x 32 mm), pinout table (+, -, C, D, R), dial switch text"
+   },
+   {
+    "label": "DFRobot DFR0576 TCA9548A datasheet",
+    "url": "https://dfimg.dfrobot.com/wiki/19287/DFR0576_gravity-tca9548a-i2c-multiplexer-module_datasheet_V1.0.pdf",
+    "used_for": "chip identity (TCA9548A), control register (one bit per channel, bit n high enables channel n), eight channels"
+   }
+  ],
+  "model_notes": "Board size (32 x 32 mm), the supply (3.3 to 5.0 V), I2C speeds, the 8 ports, the 0x70 to 0x77 address range and the five pin names are from the wiki. The pin order follows the wiki's pinout table, which disagrees with its connector line (see gotchas). The chip identity (TCA9548A) and the control-byte behaviour come from the TI TCA9548A datasheet linked from the wiki's download list, because the wiki itself does not name the chip. Chip, dial switches and header are simple shapes placed by eye.",
+  "code": {
+   "title": "Scan each multiplexer channel",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_channels/scan_channels.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-i2c-mux-dfr0576/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-i2c-mux-dfr0576/model.glb"
+ }
+}

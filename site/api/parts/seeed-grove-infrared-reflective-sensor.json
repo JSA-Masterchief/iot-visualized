@@ -1,0 +1,122 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-infrared-reflective-sensor",
+  "name": "Grove infrared reflective sensor",
+  "category": "sensor",
+  "summary": "An IR emitter and a phototransistor side by side. The output goes LOW when a surface a few millimetres away reflects the light back.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.3 to 5 V (wiki table)"
+   ],
+   [
+    "Operating current",
+    "14.69 to 15.35 mA (wiki table)"
+   ],
+   [
+    "Effective detectable distance",
+    "4 to 15 mm (wiki table)"
+   ],
+   [
+    "Response time",
+    "10 us (wiki table)"
+   ],
+   [
+    "IR LED peak wavelength",
+    "940 nm (wiki table)"
+   ],
+   [
+    "Phototransistor peak sensitivity",
+    "800 nm (wiki table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "sig_out",
+    "text": "Digital output: LOW when reflected light is seen, HIGH otherwise (wiki). The wiki's demo wires it to D2.",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not used, per the wiki's direct-wiring table.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 3.3 to 5 V (wiki table).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "emitter",
+    "name": "IR LED",
+    "text": "An infrared LED with a 940 nm peak (wiki table)."
+   },
+   {
+    "id": "receiver",
+    "name": "Phototransistor",
+    "text": "A phototransistor with its peak sensitivity at 800 nm (wiki table). It turns on when it sees the reflected IR."
+   }
+  ],
+  "gotchas": [
+   "The output goes LOW with an object close, the reverse of what many people expect. Test with your own surface.",
+   "The wiki table gives 4 to 15 mm as the effective distance, while its text says 4 to 16 mm. Use the table figure and test your own setup.",
+   "The on-board LED lights when reflected light is detected (wiki). It is a useful visual check.",
+   "The wiki's placement advice uses white or other bright paper, about 12 mm below the sensor."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove Infrared Reflective Sensor",
+    "url": "https://wiki.seeedstudio.com/Grove-Infrared_Reflective_Sensor/",
+    "used_for": "LOW on reflection and HIGH otherwise, 3.3 to 5 V and 14.69 to 15.35 mA table, 4 to 15 mm distance table, 940 nm / 800 nm wavelengths, D2 demo wiring, 12 mm placement advice"
+   }
+  ],
+  "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The IR emitter and phototransistor are simplified cylinders placed by eye.",
+  "code": {
+   "title": "Report object close on D2",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_reflective/read_reflective.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-infrared-reflective-sensor/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-infrared-reflective-sensor/model.glb"
+ }
+}

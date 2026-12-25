@@ -1,0 +1,107 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm1086",
+  "name": "LM1086 1.5 A low-dropout regulator (TO-220)",
+  "category": "power",
+  "summary": "A 1.5 A low-dropout regulator with the LM317 pinout, available as an adjustable or a fixed 1.8, 2.5, 3.3 or 5 V part.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Output current",
+    "1.5 A (datasheet)"
+   ],
+   [
+    "Dropout",
+    "1.5 V at 1.5 A (datasheet)"
+   ],
+   [
+    "Max input-to-output",
+    "29 V (adjustable)"
+   ],
+   [
+    "Output versions",
+    "adjustable, 1.8, 2.5, 3.3, 5 V"
+   ],
+   [
+    "Package",
+    "TO-220 (NDE)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "ADJ_GND",
+    "name": "ADJ/GND",
+    "kind": "lead",
+    "text": "Adjust pin on the adjustable version (pin 1). Ground pin on the fixed versions (datasheet).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "lead",
+    "text": "Regulated output (pin 2). The metal tab is also the output (datasheet pin table lists VOUT pin 2 and TAB).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input (pin 3). Maximum input-to-output differential is 29 V for the adjustable version (datasheet). Needs about 1.5 V over the output at full current (dropout).",
+    "tags": [
+     "pin 3"
+    ],
+    "accepts": [
+     6.5,
+     29.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Metal tab",
+    "text": "Metal tab, connected to the output (VOUT). Bolt to a heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Regulator chip",
+    "text": "Low-dropout regulator die with a 1.25 V reference, a pass transistor and current, thermal and safe-area protection."
+   }
+  ],
+  "gotchas": [
+   "It has the LM317 pinout (datasheet), and its tab is connected to VOUT (datasheet pin table). Check the pin before you swap it in.",
+   "Dropout is 1.5 V at 1.5 A: a 5 V fixed part needs at least 6.5 V in at full load.",
+   "The fixed versions connect pin 1 to ground, not to the adjust network."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "TI LM1086 1.5 A low-dropout positive regulator datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm1086.pdf",
+    "used_for": "pin table (ADJ/GND 1, VOUT 2 and tab, VIN 3), 1.5 A output, 1.5 V dropout, 29 V maximum differential"
+   },
+   {
+    "label": "KiCad footprint TO-220-3_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+    "used_for": "lead spacing, body outline"
+   }
+  ],
+  "model_notes": "Lead spacing and body outline follow KiCad's TO-220-3 footprint; pin order follows the TI datasheet (front view, tab at the back). Tab height and the mounting hole are approximate.",
+  "code": {
+   "title": "Read the regulator output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/lm1086_read/lm1086_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm1086/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm1086/model.glb"
+ }
+}

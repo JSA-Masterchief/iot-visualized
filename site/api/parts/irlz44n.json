@@ -1,0 +1,113 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "irlz44n",
+  "name": "IRLZ44N logic-level MOSFET",
+  "category": "basic",
+  "summary": "A power MOSFET that turns fully on from a 5 V logic pin: the go-to for LED strips, motors and solenoids up to many amps.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Drain-source voltage",
+    "55 V"
+   ],
+   [
+    "Drain current",
+    "47 A (with heatsink)"
+   ],
+   [
+    "On resistance",
+    "0.022 Ohm max at 10 V gate"
+   ],
+   [
+    "Gate voltage",
+    "+-16 V max"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "lead",
+    "text": "Control input. 5 V turns it fully on. Add a 100-220 Ohm series resistor and a 10 kOhm pull-down to ground.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "Drain",
+    "kind": "lead",
+    "text": "To the low side of the load. The metal tab is also the drain.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "S",
+    "name": "Source",
+    "kind": "lead",
+    "text": "To ground.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (drain)",
+    "text": "Bolts to a heatsink, but it is the drain, so insulate it from a grounded chassis."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: G, D, S from left to right."
+   }
+  ],
+  "gotchas": [
+   "The IRFZ44N (no L) looks the same but needs 10 V on the gate. From a 5 V pin it only half-switches and overheats.",
+   "47 A needs a serious heatsink; without one, a few amps is the practical limit.",
+   "Inductive loads need a flyback diode across them.",
+   "Do not drive it from 3.3 V without checking the on-resistance at that gate voltage."
+  ],
+  "wiring": [
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:D9",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "S",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Infineon IRLZ44NPbF datasheet (PDF)",
+    "url": "https://www.infineon.com/dgdl/irlz44npbf.pdf?fileId=5546d462533600a40153567217c32725",
+    "used_for": "pin order G-D-S, 55 V, 47 A, on resistance, gate limits"
+   },
+   {
+    "label": "KiCad footprint TO-220-3_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+    "used_for": "lead spacing, body outline"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+  "code": {
+   "title": "PWM an LED strip or motor",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/pwm_irlz44n/pwm_irlz44n.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/irlz44n/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/irlz44n/model.glb"
+ }
+}

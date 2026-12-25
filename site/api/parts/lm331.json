@@ -1,0 +1,151 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm331",
+  "name": "LM331 voltage-to-frequency converter",
+  "category": "ic",
+  "summary": "Turns a voltage into a train of pulses whose rate is proportional to it. Used for analog-to-digital conversion over long wires and low-cost measurement.",
+  "interfaces": [
+   "Analog",
+   "Digital pulse"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "4.0 V to 40 V"
+   ],
+   [
+    "Linearity",
+    "0.01 % maximum (datasheet)"
+   ],
+   [
+    "FOUT",
+    "open collector, up to 40 V"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "IOUT",
+    "name": "IOUT",
+    "kind": "analog",
+    "text": "Current output. Used in the converter's current-output mode (datasheet).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "IREF",
+    "name": "IREF",
+    "kind": "analog",
+    "text": "Reference current input. A resistor sets the full-scale current (datasheet circuit).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "FOUT",
+    "name": "FOUT",
+    "kind": "sig_out",
+    "text": "Frequency output. This output is open collector, so it needs a pull-up resistor to the logic supply.",
+    "tags": [
+     "pin 3",
+     "open collector"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "RC",
+    "name": "RC",
+    "kind": "analog",
+    "text": "R-C filter input. The RC network on this pin averages the input.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "THRESH",
+    "name": "THRESH",
+    "kind": "analog",
+    "text": "Threshold input. Part of the one-shot timing network.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "COMPIN",
+    "name": "COMP IN",
+    "kind": "sig_in",
+    "text": "Comparator input.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VS",
+    "name": "VS",
+    "kind": "power",
+    "text": "Supply, 4.0 V to 40 V (datasheet).",
+    "tags": [
+     "pin 8",
+     "4-40 V"
+    ],
+    "accepts": [
+     4.0,
+     40.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A single-chip voltage-to-frequency converter: the output frequency follows the input voltage."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "FOUT is open collector. Without a pull-up resistor the output never goes high, so nothing counts.",
+   "The output is a frequency. Count the pulses over a fixed time (the sketch does one second) to read the value.",
+   "The chip works well with a stable reference and a few resistors and capacitors. Follow the datasheet's circuit values."
+  ],
+  "sources": [
+   {
+    "label": "TI LM331 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm331.pdf",
+    "used_for": "pinout, supply range, FOUT output type, linearity"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet.",
+  "code": {
+   "title": "Count the output pulses",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/lm331_count/lm331_count.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm331/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm331/model.glb"
+ }
+}

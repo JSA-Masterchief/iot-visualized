@@ -1,0 +1,272 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd4028b",
+  "name": "CD4028B BCD-to-decimal decoder",
+  "category": "ic",
+  "summary": "Takes a 4-bit BCD code (A to D) and turns on one of ten outputs, 0 to 9. Codes 10 to 15 turn all outputs off.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "parametric ratings at 5 V, 10 V and 15 V; absolute maximum VDD 20 V (datasheet)"
+   ],
+   [
+    "Inputs",
+    "4 BCD bits (A = 1, B = 2, C = 4, D = 8)"
+   ],
+   [
+    "Outputs",
+    "10 buffered, active HIGH"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "Q4",
+    "name": "Output 4",
+    "kind": "sig_out",
+    "text": "Decoded output 4. HIGH when the BCD code is 4.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q2",
+    "name": "Output 2",
+    "kind": "sig_out",
+    "text": "Decoded output 2. HIGH when the BCD code is 2.",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q0",
+    "name": "Output 0",
+    "kind": "sig_out",
+    "text": "Decoded output 0. HIGH when the BCD code is 0.",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q7",
+    "name": "Output 7",
+    "kind": "sig_out",
+    "text": "Decoded output 7. HIGH when the BCD code is 7.",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q9",
+    "name": "Output 9",
+    "kind": "sig_out",
+    "text": "Decoded output 9. HIGH when the BCD code is 9.",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q5",
+    "name": "Output 5",
+    "kind": "sig_out",
+    "text": "Decoded output 5. HIGH when the BCD code is 5.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q6",
+    "name": "Output 6",
+    "kind": "sig_out",
+    "text": "Decoded output 6. HIGH when the BCD code is 6.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground (0 V).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "Q8",
+    "name": "Output 8",
+    "kind": "sig_out",
+    "text": "Decoded output 8. HIGH when the BCD code is 8.",
+    "tags": [
+     "pin 9"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "BCD input, weight 1 (bit 0).",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "sig_in",
+    "text": "BCD input, weight 8 (bit 3).",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "sig_in",
+    "text": "BCD input, weight 4 (bit 2).",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "sig_in",
+    "text": "BCD input, weight 2 (bit 1).",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "Q1",
+    "name": "Output 1",
+    "kind": "sig_out",
+    "text": "Decoded output 1. HIGH when the BCD code is 1.",
+    "tags": [
+     "pin 14"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q3",
+    "name": "Output 3",
+    "kind": "sig_out",
+    "text": "Decoded output 3. HIGH when the BCD code is 3.",
+    "tags": [
+     "pin 15"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Positive supply. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     5.0,
+     15.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A BCD-to-decimal decoder. Put a BCD code on A to D and the matching one of outputs 0 to 9 goes HIGH."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Outputs go HIGH when selected. A common LED wired from an output to GND lights when that digit is selected.",
+   "Codes 10 to 15 are not decoded: all ten outputs are LOW. A count above 9 looks like a blank display.",
+   "The inputs are CMOS: leave none of A to D floating. Tie unused inputs to a known level."
+  ],
+  "wiring": [
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "Q0",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "Q1",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "Q2",
+    "to": "arduino-uno-r3:D8"
+   },
+   {
+    "pin": "Q3",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD4028B datasheet (PDF, SCHS033)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd4028b.pdf",
+    "used_for": "terminal diagram (16-lead, top view), output-to-pin mapping from the logic diagram, truth table, parametric ratings"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4028B datasheet.",
+  "code": {
+   "title": "Show BCD codes 0 to 9",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/bcd_cd4028b/bcd_cd4028b.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd4028b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd4028b/model.glb"
+ }
+}

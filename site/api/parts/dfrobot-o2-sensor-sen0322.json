@@ -1,0 +1,162 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-o2-sensor-sen0322",
+  "name": "DFRobot Gravity electrochemical oxygen sensor (SEN0322)",
+  "category": "sensor",
+  "summary": "A 37 x 27 x 24.5 mm oxygen sensor with an I2C output. It measures oxygen from 0 to 25 % by volume.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.3 V to 5.5 V DC (wiki)"
+   ],
+   [
+    "Output",
+    "I2C (wiki)"
+   ],
+   [
+    "Measurement range",
+    "0 to 25 % vol (wiki)"
+   ],
+   [
+    "Maximum measurement limit",
+    "30 % vol (wiki)"
+   ],
+   [
+    "Resolution",
+    "0.15 % vol (wiki)"
+   ],
+   [
+    "Sensitivity",
+    "(0.10 +/- 0.05) mA in air (wiki)"
+   ],
+   [
+    "Stability",
+    "under 2 % each month (wiki)"
+   ],
+   [
+    "Repeatability",
+    "under 2 % (wiki)"
+   ],
+   [
+    "Response time",
+    "15 s or less (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "-20 C to 50 C (wiki)"
+   ],
+   [
+    "Operating humidity",
+    "0 to 99 % RH, no condensation (wiki)"
+   ],
+   [
+    "Lifetime",
+    "over 2 years in air (wiki)"
+   ],
+   [
+    "Dimension",
+    "37 x 27 x 24.5 mm (wiki)"
+   ],
+   [
+    "Weight",
+    "0.037 kg (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data line (wiki pin 1, I2C System Data Line).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock line (wiki pin 2, I2C System Clock Line).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (wiki pin 3, -).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power input, 3.3 V to 5.5 V DC (wiki pin 4, +).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "cell",
+    "name": "Electrochemical sensing cell",
+    "text": "The oxygen cell. The wiki names the sensor type as electrochemical."
+   },
+   {
+    "id": "board",
+    "name": "Interface board",
+    "text": "The board that turns the cell signal into I2C. The wiki does not describe its circuit."
+   },
+   {
+    "id": "connector",
+    "name": "Four-pin row",
+    "text": "The four wires or pins: SDA, SCL, GND and VCC (wiki pinout table)."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives no I2C address. Run the scan in the sketch first and use the address it prints.",
+   "The measurement range is 0 to 25 % by volume and the wiki's maximum limit is 30 %. Readings above 25 % are outside the stated range.",
+   "The wiki gives a lifetime of over 2 years in air. Plan to replace the cell on that schedule.",
+   "The wiki gives no calibration steps, so this example only reads the bus."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0322 oxygen sensor wiki",
+    "url": "https://wiki.dfrobot.com/sen0322/",
+    "used_for": "specs (3.3 to 5.5 V, I2C output, 0 to 25 % vol, 30 % limit, 0.15 % resolution, 15 s response, -20 to 50 C, 2 years, 37 x 27 x 24.5 mm), pinout table (SDA, SCL, GND, VCC)"
+   }
+  ],
+  "model_notes": "Housing (37 x 27 x 24.5 mm), supply (3.3 to 5.5 V), I2C output, range, resolution, sensitivity, stability, response time and the four pin names and order are from the wiki's specification and pinout tables. The sensor type is from the wiki's product name. The cell, interface board and front strip are simple shapes placed by eye. The wiki gives no I2C address.",
+  "code": {
+   "title": "Scan the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_i2c/scan_i2c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-o2-sensor-sen0322/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-o2-sensor-sen0322/model.glb"
+ }
+}

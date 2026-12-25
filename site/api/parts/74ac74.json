@@ -1,0 +1,274 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74ac74",
+  "name": "SN74AC74 dual D flip-flop with clear and preset",
+  "category": "ic",
+  "summary": "Two D flip-flops with active-LOW clear and preset. Q follows D on each rising clock edge.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "2 V to 6 V"
+   ],
+   [
+    "Logic family",
+    "74AC dual D-type flip-flop"
+   ],
+   [
+    "Input levels",
+    "VIH min 3.15 V and VIL max 1.35 V at VCC 4.5 V (datasheet recommended conditions)"
+   ],
+   [
+    "Clock",
+    "Positive edge"
+   ],
+   [
+    "Clear and preset",
+    "Active LOW, asynchronous"
+   ],
+   [
+    "Package",
+    "DIP-14"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CLR1",
+    "name": "1 CLR (clear, active low)",
+    "kind": "sig_in",
+    "text": "Channel 1 clear, active LOW. Tied HIGH (inactive) in this wiring.",
+    "tags": [
+     "pin 1"
+    ],
+    "min_high_v": 3.15
+   },
+   {
+    "id": "D1",
+    "name": "1D",
+    "kind": "sig_in",
+    "text": "Channel 1 data input. Captured on the rising edge of 1CLK.",
+    "tags": [
+     "pin 2"
+    ],
+    "min_high_v": 3.15
+   },
+   {
+    "id": "CLK1",
+    "name": "1CLK",
+    "kind": "sig_in",
+    "text": "Channel 1 clock. Positive-edge triggered.",
+    "tags": [
+     "pin 3"
+    ],
+    "min_high_v": 3.15
+   },
+   {
+    "id": "PRE1",
+    "name": "1 PRE (preset, active low)",
+    "kind": "sig_in",
+    "text": "Channel 1 preset, active LOW. Tied HIGH (inactive) in this wiring.",
+    "tags": [
+     "pin 4"
+    ],
+    "min_high_v": 3.15
+   },
+   {
+    "id": "Q1",
+    "name": "1Q",
+    "kind": "sig_out",
+    "text": "Channel 1 output.",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "QN1",
+    "name": "1 Q-bar",
+    "kind": "sig_out",
+    "text": "Channel 1 inverted output. Not wired.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "QN2",
+    "name": "2 Q-bar",
+    "kind": "sig_out",
+    "text": "Channel 2 inverted output. Not wired.",
+    "tags": [
+     "pin 8"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "Q2",
+    "name": "2Q",
+    "kind": "sig_out",
+    "text": "Channel 2 output. Not wired.",
+    "tags": [
+     "pin 9"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "PRE2",
+    "name": "2 PRE (preset, active low)",
+    "kind": "sig_in",
+    "text": "Channel 2 preset. Tied HIGH.",
+    "tags": [
+     "pin 10"
+    ],
+    "min_high_v": 3.15
+   },
+   {
+    "id": "CLK2",
+    "name": "2CLK",
+    "kind": "sig_in",
+    "text": "Channel 2 clock. Tied LOW.",
+    "tags": [
+     "pin 11"
+    ],
+    "min_high_v": 3.15
+   },
+   {
+    "id": "D2",
+    "name": "2D",
+    "kind": "sig_in",
+    "text": "Channel 2 data. Tied LOW.",
+    "tags": [
+     "pin 12"
+    ],
+    "min_high_v": 3.15
+   },
+   {
+    "id": "CLR2",
+    "name": "2 CLR (clear, active low)",
+    "kind": "sig_in",
+    "text": "Channel 2 clear. Tied HIGH.",
+    "tags": [
+     "pin 13"
+    ],
+    "min_high_v": 3.15
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Positive supply, 2 V to 6 V. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+    "tags": [
+     "pin 14"
+    ],
+    "accepts": [
+     2.0,
+     6.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two D-type flip-flops, each with an active-LOW clear, an active-LOW preset and complementary Q outputs."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "AC family: CMOS-level inputs on a 2 V to 6 V supply. At VCC 4.5 V the input high threshold is 3.15 V minimum (datasheet 4.2), so a 3.3 V output is not a reliable high. The 5 V Uno is fine.",
+   "Clear and preset are active LOW. Tie them HIGH when unused; a floating input can hold the flip-flop in reset or preset.",
+   "Q changes only on the rising edge of CLK. A change on D between edges does not reach Q."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "D1",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "CLK1",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "Q1",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "CLR1",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "PRE1",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "CLR2",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "PRE2",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "CLK2",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "D2",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "SN74AC74 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ac74.pdf",
+    "used_for": "pin table (NO. / NAME rows), function table"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. Pin numbers and names follow the TI SN74AC74 datasheet's pin table. The SN74AC74 and SN74ACT74 datasheets use the same pin table. Body length and width are derived from the pitch; body height, lead shape and the marking text are approximate.",
+  "code": {
+   "title": "Clock one bit into a D flip-flop",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ff_ac/ff_ac.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74ac74/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74ac74/model.glb"
+ }
+}

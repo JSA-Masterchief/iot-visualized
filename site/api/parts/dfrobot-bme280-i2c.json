@@ -1,0 +1,132 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-bme280-i2c",
+  "name": "DFRobot Gravity BME280 temperature, humidity and pressure sensor (SEN0236)",
+  "category": "sensor",
+  "summary": "A 22 x 25 mm BME280 breakout with a four-pin I2C connector. It measures temperature, humidity and air pressure.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Working voltage",
+    "3.3 V to 5.0 V (wiki)"
+   ],
+   [
+    "Working current",
+    "2 mA (wiki)"
+   ],
+   [
+    "Temperature range",
+    "-40 C to 85 C; resolution 0.1 C, deviation plus or minus 0.5 C (wiki)"
+   ],
+   [
+    "Humidity range",
+    "0 to 100 % RH; resolution 0.1 % RH, deviation plus or minus 2 % RH (wiki)"
+   ],
+   [
+    "Pressure range",
+    "300 to 1100 hPa (wiki)"
+   ],
+   [
+    "Humidity sampling time",
+    "1 s (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "-40 C to 85 C (wiki)"
+   ],
+   [
+    "Dimension",
+    "22 x 25 mm, 12 g (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power input, 3.3 V to 5.0 V (wiki pinout table: '3.3~5V'). Works from either supply.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground (wiki: GND).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "C",
+    "kind": "sig_in",
+    "text": "I2C clock (wiki pinout table: 'C', label SCL). On an Uno, wire it to SCL.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "D",
+    "kind": "io",
+    "text": "I2C data (wiki pinout table: 'D', label SDA). On an Uno, wire it to SDA.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "BME280 sensor chip",
+    "text": "The Bosch BME280 chip that measures temperature, humidity and pressure. The wiki does not give its maker's name on the page, so the model shows only the sensor's place."
+   },
+   {
+    "id": "connector",
+    "name": "Four-pin I2C connector",
+    "text": "The four pins (+, -, C, D) in the order the wiki's pinout table lists them."
+   }
+  ],
+  "gotchas": [
+   "The pins are labelled + - C D on the board (wiki). C is the I2C clock and D is the I2C data, not SCL and SDA on the silk.",
+   "The wiki gives no I2C address. Run an I2C scan before reading values, and use the address it prints.",
+   "Keep the sensor away from heat sources such as the regulator on the board you power it from. The sensor's temperature reading will be high if it sits in warm air."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0236 BME280 wiki",
+    "url": "https://wiki.dfrobot.com/sen0236/",
+    "used_for": "specs (3.3 to 5.0 V, 2 mA, temperature, humidity and pressure ranges, 22 x 25 mm), pinout table (+, -, C, D)"
+   }
+  ],
+  "model_notes": "Board size (22 x 25 mm), the 3.3 to 5.0 V range, the measurement specs and the pin names and order (+, -, C, D) are from the wiki's specification and pinout tables. The four-pin header, the sensor chip and its lid, and the small resistor are placed by eye: the wiki gives no drawing with their positions.",
+  "code": {
+   "title": "Scan the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/i2c_scan/i2c_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-bme280-i2c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-bme280-i2c/model.glb"
+ }
+}

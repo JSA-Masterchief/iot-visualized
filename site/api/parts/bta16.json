@@ -1,0 +1,102 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bta16",
+  "name": "BTA16 triac (16 A)",
+  "category": "power",
+  "summary": "A 16 A bidirectional switch for AC loads: it conducts both halves of the mains cycle once its gate is triggered.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "Triac, TO-220AB"
+   ],
+   [
+    "RMS on-state current",
+    "16 A"
+   ],
+   [
+    "Repetitive peak off-state voltage",
+    "600 V or 800 V"
+   ],
+   [
+    "Tab insulation (BTA series)",
+    "2500 V RMS"
+   ],
+   [
+    "Package",
+    "TO-220AB"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A1",
+    "name": "Main terminal 1",
+    "kind": "lead",
+    "text": "One side of the AC load. Mains live or neutral, depending on the circuit: treat it as mains.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "A2",
+    "name": "Main terminal 2",
+    "kind": "lead",
+    "text": "The other side of the AC load. On the BTA16 the metal tab is NOT A2: it is insulated.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "ctl",
+    "text": "Trigger input. Drive it through an opto-isolator, never straight from the Arduino pins.",
+    "tags": [
+     "pin 3"
+    ],
+    "warn": true
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (insulated)",
+    "text": "Isolated from all three pins by an internal ceramic pad, rated 2500 V RMS, so a BTA16 can bolt straight onto a grounded heatsink. The look-alike BTB16 has a live tab (A2)."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "A bidirectional silicon switch; it conducts in either direction once triggered."
+   }
+  ],
+  "gotchas": [
+   "Mains is lethal. Keep the whole circuit in an enclosure with the mains side isolated from the Arduino side by an opto-isolator, and test with the mains unplugged first.",
+   "A triac stays on until the current falls to zero, so it switches on mains zero-crossings. Phase control needs a zero-crossing detector.",
+   "Read the prefix: the BTA16 tab is insulated, but the BTB16 looks identical and its tab is A2, at mains voltage. Never assume a triac tab is safe without checking the part number.",
+   "Inductive loads (motors, transformers) can make a triac fail to turn off: check the commutation rating for your load."
+  ],
+  "sources": [
+   {
+    "label": "STMicroelectronics BTA16 datasheet (PDF)",
+    "url": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+    "used_for": "pin order (A1, A2, G) from the TO-220AB drawing, 16 A, 600/800 V, insulated-tab note"
+   },
+   {
+    "label": "KiCad footprint TO-220-3_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+    "used_for": "lead spacing, body outline"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and marking are approximate.",
+  "code": {
+   "title": "Hold the gate on (no mains connected)",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/gate_bta16/gate_bta16.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bta16/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bta16/model.glb"
+ }
+}

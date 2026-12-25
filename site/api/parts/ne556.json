@@ -1,0 +1,233 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ne556",
+  "name": "NE556 dual timer",
+  "category": "ic",
+  "summary": "Two 555 timers in one 14-pin chip. Each one can make one pulse or a steady square wave.",
+  "interfaces": [
+   "Timer"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "4.5 to 16 V (NE556)"
+   ],
+   [
+    "Timers",
+    "2, separate pins"
+   ],
+   [
+    "Output",
+    "about 200 mA sourced or sunk"
+   ],
+   [
+    "Package",
+    "DIP-14"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "DISCH1",
+    "name": "DISCH (A)",
+    "kind": "io",
+    "text": "Discharge output of timer A: open collector, pulls the timing capacitor to GND.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "THRES1",
+    "name": "THRES (A)",
+    "kind": "sig_in",
+    "text": "Threshold input of timer A. Above 2/3 VCC it ends the timing pulse.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "CONT1",
+    "name": "CONT (A)",
+    "kind": "sig_in",
+    "text": "Control voltage of timer A. Leave open or put a 10 nF capacitor to GND.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "RST1",
+    "name": "RESET (A)",
+    "kind": "sig_in",
+    "text": "Reset of timer A. LOW forces its output LOW. Tie to VCC when not used.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "OUT1",
+    "name": "OUT (A)",
+    "kind": "sig_out",
+    "text": "Output of timer A. Can source or sink about 200 mA (datasheet current limit).",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "TRIG1",
+    "name": "TRIG (A)",
+    "kind": "sig_in",
+    "text": "Trigger of timer A. Pulling it below 1/3 VCC starts the pulse.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "TRIG2",
+    "name": "TRIG (B)",
+    "kind": "sig_in",
+    "text": "Trigger of timer B.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "OUT2",
+    "name": "OUT (B)",
+    "kind": "sig_out",
+    "text": "Output of timer B.",
+    "tags": [
+     "pin 9"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RST2",
+    "name": "RESET (B)",
+    "kind": "sig_in",
+    "text": "Reset of timer B. LOW forces its output LOW.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "CONT2",
+    "name": "CONT (B)",
+    "kind": "sig_in",
+    "text": "Control voltage of timer B.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "THRES2",
+    "name": "THRES (B)",
+    "kind": "sig_in",
+    "text": "Threshold input of timer B.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "DISCH2",
+    "name": "DISCH (B)",
+    "kind": "io",
+    "text": "Discharge output of timer B: open collector.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 4.5 to 16 V. Put a 100 nF capacitor from here to GND, close to the chip.",
+    "tags": [
+     "pin 14"
+    ],
+    "accepts": [
+     4.5,
+     16.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two 555 timers sharing one supply. Each timer has its own threshold, trigger, discharge and output pins."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Pin 1 and pin 13 are the discharge pins of the two timers; the 556 is two 555s with the pins numbered 1 to 7 and 8 to 14.",
+   "Monostable pulse width is tw = 1.1 x R x C (datasheet formula). With 10 kOhm and 10 uF it is about 0.11 s.",
+   "Tie unused RESET pins to VCC so the timer does not stop by accident.",
+   "The NE556 is not the NE555: it has two timers and a different pinout, so do not swap one for the other."
+  ],
+  "wiring": [
+   {
+    "pin": "TRIG1",
+    "to": "arduino-uno-r3:D2",
+    "via": "10 kOhm"
+   },
+   {
+    "pin": "OUT1",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "RST1",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "RST2",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI NE556 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/ne556.pdf",
+    "used_for": "pin table, supply range, pulse width formula"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet's Pin Functions table.",
+  "code": {
+   "title": "Make a one-shot pulse",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/oneshot_ne556/oneshot_ne556.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ne556/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ne556/model.glb"
+ }
+}

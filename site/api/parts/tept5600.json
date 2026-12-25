@@ -1,0 +1,107 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tept5600",
+  "name": "TEPT5600 ambient light sensor",
+  "category": "sensor",
+  "summary": "A 5 mm phototransistor that is most sensitive to visible light, like the human eye. More light, more current through it.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Peak sensitivity",
+    "570 nm (about 440 to 800 nm)"
+   ],
+   [
+    "Collector-emitter voltage",
+    "6 V max"
+   ],
+   [
+    "Collector current",
+    "20 mA max"
+   ],
+   [
+    "Power dissipation",
+    "100 mW at 55 C"
+   ],
+   [
+    "Half-sensitivity angle",
+    "+/- 20 degrees"
+   ],
+   [
+    "Package",
+    "T-1 3/4, 5 mm, leaded"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "The leg to the positive supply. Light makes current flow from it to the emitter.",
+    "tags": [
+     "collector"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "The leg that goes to the reading pin and, through a resistor, to ground. The voltage here rises with light.",
+    "tags": [
+     "emitter"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Phototransistor chip",
+    "text": "A silicon NPN chip under the lens: light on its base area turns it on."
+   },
+   {
+    "id": "lens",
+    "name": "Epoxy lens",
+    "text": "A dark epoxy dome that passes visible light (peak sensitivity near 570 nm) and blocks most infrared."
+   }
+  ],
+  "gotchas": [
+   "It is a phototransistor, not a photoresistor: it has a C and an E leg, and the current direction matters. Do not put it in backwards.",
+   "The reading pin needs a pull-down resistor to ground (10 kOhm is a good start), or the voltage floats when the room is dark.",
+   "Bright sunlight can saturate it: it reads its top value and does not tell brighter from very bright."
+  ],
+  "wiring": [
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1",
+    "via": "10 kOhm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Vishay TEPT5600 ambient light sensor datasheet (PDF)",
+    "url": "https://www.vishay.com/docs/84768/tept5600.pdf",
+    "used_for": "C and E lead positions from the package drawing, 6 V, 20 mA, 100 mW, 570 nm peak, 5 mm T-1 3/4 package"
+   }
+  ],
+  "model_notes": "Body, flange and lead spacing are from the Vishay drawing. The C and E lead positions are the drawing's lead-end labels. The lens height and the lead length are approximate.",
+  "code": {
+   "title": "Read the light",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tept5600_light/tept5600_light.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tept5600/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tept5600/model.glb"
+ }
+}

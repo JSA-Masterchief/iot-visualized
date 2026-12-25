@@ -1,0 +1,260 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-atom-matrix",
+  "name": "M5Stack ATOM Matrix",
+  "category": "board",
+  "summary": "An ATOM with a 5 x 5 RGB LED matrix on top, a built-in MPU6886 motion sensor and an IR transmitter.",
+  "interfaces": [
+   "GPIO",
+   "I2C",
+   "UART",
+   "ADC",
+   "DAC",
+   "Wi-Fi",
+   "Bluetooth LE",
+   "USB"
+  ],
+  "logic_v": 3.3,
+  "max_input_v": 3.3,
+  "specs": [
+   [
+    "SoC",
+    "ESP32-PICO-D4, dual-core Xtensa LX6, up to 240 MHz"
+   ],
+   [
+    "Flash",
+    "4 MB"
+   ],
+   [
+    "Wi-Fi",
+    "2.4 GHz"
+   ],
+   [
+    "Input voltage",
+    "5 V at 500 mA"
+   ],
+   [
+    "Host interface",
+    "USB Type-C, GROVE (I2C, GPIO, UART)"
+   ],
+   [
+    "LED matrix",
+    "WS2812C 2020 x 25 (on G27)"
+   ],
+   [
+    "IMU",
+    "MPU6886 (I2C on G25 and G21)"
+   ],
+   [
+    "Button",
+    "1, on G39"
+   ],
+   [
+    "IR",
+    "IR transmitter (on G12)"
+   ],
+   [
+    "Product size",
+    "24.0 x 24.0 x 13.8 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "P3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V from the board's regulator. Top of the left column.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "G22",
+    "name": "G22",
+    "kind": "gpio",
+    "text": "GPIO 22 on the left column.",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "spi_sck"
+    ],
+    "capnote": "The core's default SPI clock on this board (variant file)."
+   },
+   {
+    "id": "G19",
+    "name": "G19",
+    "kind": "gpio",
+    "text": "GPIO 19 on the left column. The docs' top-view picture labels it MOSI.",
+    "tags": [],
+    "caps": [
+     "pwm"
+    ],
+    "capnote": "The M5 docs picture labels this MOSI, but the core's variant file uses GPIO33 for MOSI and GPIO19 for SPI chip select. Check before wiring SPI."
+   },
+   {
+    "id": "G23",
+    "name": "G23",
+    "kind": "gpio",
+    "text": "GPIO 23 on the left column. The docs' top-view picture labels it CLK.",
+    "tags": [],
+    "caps": [
+     "pwm"
+    ],
+    "capnote": "The M5 docs picture labels this CLK, but the core's variant file uses GPIO22 for SCK and GPIO23 for MISO. Check before wiring SPI."
+   },
+   {
+    "id": "G33",
+    "name": "G33",
+    "kind": "gpio",
+    "text": "GPIO 33 on the left column. The docs' top-view picture labels it ADC.",
+    "tags": [],
+    "caps": [
+     "touch",
+     "adc1",
+     "rtc",
+     "pwm"
+    ],
+    "capnote": "The core's variant file uses GPIO33 as MOSI, while the M5 docs label it ADC. Check before wiring SPI."
+   },
+   {
+    "id": "G21",
+    "name": "G21",
+    "kind": "gpio",
+    "text": "GPIO 21 on the right column.",
+    "tags": [],
+    "caps": [
+     "pwm"
+    ]
+   },
+   {
+    "id": "G25",
+    "name": "G25",
+    "kind": "gpio",
+    "text": "GPIO 25 on the right column. The docs' top-view picture labels it DAC.",
+    "tags": [],
+    "caps": [
+     "dac",
+     "adc2",
+     "rtc",
+     "pwm"
+    ],
+    "capnote": "DAC channel 1 (analog output)."
+   },
+   {
+    "id": "P5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V on the right column, from the USB supply. Do not feed it from another 5 V source at the same time as USB.",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "GND_R",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. Connect it to the ground of your circuit.",
+    "tags": []
+   },
+   {
+    "id": "GND_G",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground on the HY2.0-4P Grove socket (black wire).",
+    "tags": []
+   },
+   {
+    "id": "P5V_G",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V on the HY2.0-4P Grove socket (red wire).",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "G26",
+    "name": "G26",
+    "kind": "gpio",
+    "text": "GPIO 26 on the Grove socket (yellow wire). The docs' picture labels it DAC.",
+    "tags": [],
+    "caps": [
+     "dac",
+     "adc2",
+     "rtc",
+     "pwm",
+     "i2c_sda"
+    ],
+    "capnote": "DAC channel 2 (analog output). Grove yellow wire. The core's default SDA on this board (variant file)."
+   },
+   {
+    "id": "G32",
+    "name": "G32",
+    "kind": "gpio",
+    "text": "GPIO 32 on the Grove socket (white wire). The docs' picture labels it ADC.",
+    "tags": [],
+    "caps": [
+     "touch",
+     "adc1",
+     "rtc",
+     "pwm",
+     "i2c_scl"
+    ],
+    "capnote": "Grove white wire. The core's default SCL on this board (variant file)."
+   }
+  ],
+  "parts": [
+   {
+    "id": "shell",
+    "name": "Plastic shell",
+    "text": "The plastic case that covers the board. Its top is the side with the button and the LED."
+   },
+   {
+    "id": "grove",
+    "name": "Grove socket (HY2.0-4P)",
+    "text": "The 4-pin socket for Grove units. It sits on the bottom edge of the board."
+   }
+  ],
+  "gotchas": [
+   "The LED matrix is on G27. The docs warn that high brightness heats the acrylic panel: their library maps brightness to 0 to 100, and FastLED's recommended value is 20.",
+   "The IMU's I2C pins are G25 (SDA) and G21 (SCL). The Grove socket uses G26 and G32 on its own, so the IMU and the Grove bus are separate.",
+   "G39 is the button. It sits under the LED panel, so it is not a separate pad.",
+   "The board is 3.3 V logic. The 5 V pins come from USB."
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack ATOM Matrix",
+    "url": "https://docs.m5stack.com/en/core/Atom-Matrix",
+    "used_for": "specifications, Product Size and the pin-function text, read from this page"
+   },
+   {
+    "label": "M5Stack docs: ATOM Matrix PinMap picture",
+    "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/674/C008-B_PinMap_01.jpg",
+    "used_for": "pad order and labels from the top-view PinMap picture on this page"
+   },
+   {
+    "label": "ESP32 Series Datasheet v5.3, Section 2 (pin definitions: ADC, touch, DAC, RTC, input-only GPIO34-39) and Section 3 (strapping pins)",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "used_for": "pin capabilities: ADC, touch, DAC, RTC, strapping, input-only, JTAG and UART0 per GPIO"
+   },
+   {
+    "label": "arduino-esp32 3.2.0 variants/m5stack_atom/pins_arduino.h",
+    "url": "https://github.com/espressif/arduino-esp32/blob/3.2.0/variants/m5stack_atom/pins_arduino.h",
+    "used_for": "pin capabilities: Arduino default SDA, SCL, SPI, UART, DAC and LED pins for this board's core variant"
+   },
+   {
+    "label": "M5Stack ATOM Matrix PinMap picture",
+    "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/674/C008-B_PinMap_01.jpg",
+    "used_for": "pin capabilities: Board pin labels (pinout drawing or page)"
+   }
+  ],
+  "model_notes": "Overall size 24 x 24 x 13.8 mm is exact, from the docs. Pad rows are placed by eye from the docs' top-view PinMap at 2.54 mm pitch. The shell and the matrix are simple shapes placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus on the IMU pins",
+   "fqbn": "esp32:esp32:m5stack_atom",
+   "libraries": [],
+   "file": "code/atom_matrix_imu_scan/atom_matrix_imu_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-atom-matrix/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-atom-matrix/model.glb"
+ }
+}

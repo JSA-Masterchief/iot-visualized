@@ -1,0 +1,129 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-scroll",
+  "name": "M5Stack Unit Scroll",
+  "category": "module",
+  "summary": "A scroll wheel with a 12-pulse encoder, a button and a WS2812C RGB LED, on one I2C port.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Encoder",
+    "12 pulses per rotation (docs list a 15 and a 30 pulse variant)"
+   ],
+   [
+    "I2C address",
+    "0x40"
+   ],
+   [
+    "LED",
+    "WS2812C RGB"
+   ],
+   [
+    "Connector",
+    "HY2.0-4P (Grove), PORT.A"
+   ],
+   [
+    "Product size",
+    "32 x 24 x 18.9 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give 5 V, so supply 5 V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (yellow wire). Connect it to your board's SDA.",
+    "tags": [
+     "yellow wire"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (white wire). Connect it to your board's SCL.",
+    "tags": [
+     "white wire"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "wheel",
+    "name": "Scroll wheel and encoder",
+    "text": "The wheel turns a 12-pulse encoder read by the unit's STM32."
+   },
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket. On the PORT.A port."
+   }
+  ],
+  "gotchas": [
+   "The docs list three models: 12, 15 and 30 pulses per rotation, at addresses 0x40, 0x40 and 0x41. Check which one you have.",
+   "The STM32 on the unit counts the pulses, so the host only reads the result over I2C.",
+   "The LED is WS2812C, not plain RGB. It needs a one-wire driver such as FastLED."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit Scroll",
+    "url": "https://docs.m5stack.com/en/unit/Unit_Scroll",
+    "used_for": "pin map (PinMap table), specifications and Product Size, all read from this page"
+   }
+  ],
+  "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate.",
+  "code": {
+   "title": "Unit Scroll: I2C address check",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scroll_scan/scroll_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-scroll/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-scroll/model.glb"
+ }
+}

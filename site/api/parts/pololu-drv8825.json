@@ -1,0 +1,231 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pololu-drv8825",
+  "name": "DRV8825 stepper motor driver carrier (Pololu)",
+  "category": "output",
+  "summary": "A high-current stepper driver with down to 1/32 microstepping, on the same 0.6 by 0.8 inch layout as the A4988, with no separate logic supply.",
+  "interfaces": [
+   "step and direction"
+  ],
+  "specs": [
+   [
+    "Motor supply (VMOT)",
+    "8.2 to 45 V (product page)"
+   ],
+   [
+    "Logic",
+    "built-in regulator, logic high 2.2 to 5.25 V"
+   ],
+   [
+    "Output current",
+    "about 1.5 A per coil without a heat sink (2.2 A rated with cooling)"
+   ],
+   [
+    "Microsteps",
+    "six modes, down to 1/32 step"
+   ],
+   [
+    "Current limit",
+    "I = 2 x VREF (page): VREF of 0.5 V for 1 A"
+   ],
+   [
+    "Board",
+    "0.6 x 0.8 in (15.2 x 20.3 mm), 16 pins"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VMOT",
+    "name": "VMOT",
+    "kind": "power",
+    "text": "Motor supply, 8.2 to 45 V (product page). The board has a built-in logic regulator, so VMOT is the only supply it needs. Add a 47 uF or larger electrolytic across VMOT and GND (page).",
+    "tags": [],
+    "accepts": [
+     8.2,
+     45
+    ]
+   },
+   {
+    "id": "GND_1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "B2",
+    "name": "B2",
+    "kind": "lead",
+    "text": "Motor coil B, end 2. Coil B runs between B1 and B2.",
+    "tags": []
+   },
+   {
+    "id": "B1",
+    "name": "B1",
+    "kind": "lead",
+    "text": "Motor coil B, end 1.",
+    "tags": []
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "lead",
+    "text": "Motor coil A, end 1. Coil A runs between A1 and A2.",
+    "tags": []
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "lead",
+    "text": "Motor coil A, end 2.",
+    "tags": []
+   },
+   {
+    "id": "FLT",
+    "name": "FLT",
+    "kind": "sig_out",
+    "text": "Fault output, active low (overbar). It goes low on over-current or over-temperature. A 1.5 kOhm series resistor protects it, so it is safe on a logic supply (page). The board's 10k pull-up to SLP means no external pull-up is needed while SLP is high.",
+    "tags": [],
+    "drives_v": 5.0
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (second GND pin).",
+    "tags": []
+   },
+   {
+    "id": "EN",
+    "name": "EN",
+    "kind": "sig_in",
+    "text": "Enable, active low (overbar). Low enables the driver, and it is enabled by default if left open (page).",
+    "tags": []
+   },
+   {
+    "id": "M0",
+    "name": "M0",
+    "kind": "sig_in",
+    "text": "Microstep select 0. Internal 100k pull-down: open means full steps. Six modes down to 1/32 step, with the table on the product page.",
+    "tags": []
+   },
+   {
+    "id": "M1",
+    "name": "M1",
+    "kind": "sig_in",
+    "text": "Microstep select 1. Internal 100k pull-down.",
+    "tags": []
+   },
+   {
+    "id": "M2",
+    "name": "M2",
+    "kind": "sig_in",
+    "text": "Microstep select 2. Internal 100k pull-down.",
+    "tags": []
+   },
+   {
+    "id": "RST",
+    "name": "RST",
+    "kind": "sig_in",
+    "text": "Reset, active low. Both RST and SLP must be high (2.2 to 5.25 V, page) for the driver to run. Tie them together.",
+    "tags": []
+   },
+   {
+    "id": "SLP",
+    "name": "SLP",
+    "kind": "sig_in",
+    "text": "Sleep, active low. The board pulls it low through 1M by default, so the driver stays off until SLP is high.",
+    "tags": []
+   },
+   {
+    "id": "STEP",
+    "name": "STEP",
+    "kind": "sig_in",
+    "text": "Each rising edge moves the motor one microstep (at least 1.9 us high and 1.9 us low, page).",
+    "tags": []
+   },
+   {
+    "id": "DIR",
+    "name": "DIR",
+    "kind": "sig_in",
+    "text": "Direction. Pulled low internally. Leave it open if you only turn one way.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "DRV8825 driver IC",
+    "text": "TI's microstepping driver. It has 1/32 microstepping, adjustable current limiting and over-current and over-temperature shutdown."
+   },
+   {
+    "id": "pot",
+    "name": "Current trimmer",
+    "text": "Sets the current limit. The page says the current limit is twice VREF; VREF is on a via next to the trimmer's test point."
+   }
+  ],
+  "gotchas": [
+   "The page warns that the board's low-ESR capacitors can make LC spikes above the 45 V limit, even at 12 V supply, on long leads. Add a 47 uF or larger electrolytic across VMOT and GND.",
+   "Measure the coil current, not the supply current, to set the limit (page). The supply current reads much lower.",
+   "Its pinout matches the A4988, but there is no VDD: the pin in that spot is FLT, the fault output, and the board does not need a logic supply.",
+   "Microstepping only works when the current limit is set low enough that current limiting is active (page)."
+  ],
+  "wiring": [
+   {
+    "pin": "GND_1",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "EN",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "RST",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "SLP",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "STEP",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "DIR",
+    "to": "arduino-uno-r3:D4"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pololu product 2133: DRV8825 Stepper Motor Driver Carrier, High Current",
+    "url": "https://www.pololu.com/product/2133",
+    "used_for": "specs, supply range, pins, microstep and current-limit facts, A4988 differences"
+   },
+   {
+    "label": "Pololu DRV8825 carrier photo with pin labels (picture 0J4231)",
+    "url": "https://a.pololu-files.com/picture/0J4231.1200.jpg",
+    "used_for": "board size 0.6 x 0.8 in and the pin labels in order"
+   },
+   {
+    "label": "TI DRV8825 datasheet",
+    "url": "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+    "used_for": "driver IC reference for the pin names"
+   }
+  ],
+  "model_notes": "Board size and the two 1x8 header rows (0.6 x 0.8 in, 0.5 in apart, 0.1 in pitch) follow Pololu's dimensioned photo, which is the back of the board. Pin names come from that photo and the columns are mirrored to the top view, where the chip and trimmer are. The driver IC and trimmer are placed by eye.",
+  "code": {
+   "title": "Full-step test: one turn, then reverse",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/step_one_turn/step_one_turn.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-drv8825/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-drv8825/model.glb"
+ }
+}

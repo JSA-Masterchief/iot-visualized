@@ -1,0 +1,142 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pct2075",
+  "name": "PCT2075 temperature sensor (Adafruit)",
+  "category": "sensor",
+  "summary": "A digital temperature sensor on I2C with an interrupt output and three address pins: it can replace the LM75 in a design.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "2.7 V to 5.5 V"
+   ],
+   [
+    "Interface",
+    "I2C with an INT pin"
+   ],
+   [
+    "Default address",
+    "0x37 (address pins floating)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power in, 2.7 V to 5.5 V. Give it the same voltage as your microcontroller's logic.",
+    "tags": [],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your microcontroller.",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock. The breakout has its own pull-up on this line.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. The breakout has its own pull-up on this line.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt pin. It becomes active when a temperature threshold is reached or exceeded.",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "ctl",
+    "text": "I2C address select, bit 0. The three address pins float by default, which gives 0x37.",
+    "tags": []
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "ctl",
+    "text": "I2C address select, bit 1. Solder jumpers on the back can tie it to VCC or GND.",
+    "tags": []
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "ctl",
+    "text": "I2C address select, bit 2. Solder jumpers on the back can tie it to VCC or GND.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "temp",
+    "name": "PCT2075 temperature sensor",
+    "text": "The PCT2075 chip: a digital temperature sensor with a threshold interrupt output."
+   }
+  ],
+  "gotchas": [
+   "The three address pins float on this board by default, which gives 0x37. Solder jumpers change them.",
+   "The sensor is a plain temperature sensor: it does not measure humidity or pressure.",
+   "INT is only an alarm line. The sketch here reads nothing from it."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit guide: PCT2075 temperature sensor pinouts",
+    "url": "https://learn.adafruit.com/adafruit-pct2075-temperature-sensor/pinouts",
+    "used_for": "pin names (Vcc, GND, SCL, SDA, INT, A0-A2), the 2.7-5.5 V range, default address 0x37, address jumpers"
+   },
+   {
+    "label": "Adafruit PCB files: Adafruit-PCT2075-PCB",
+    "url": "https://github.com/adafruit/Adafruit-PCT2075-PCB",
+    "used_for": "board outline, holes, header pads and their labels from Adafruit_PCT2075.brd"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads and their silkscreen labels are exact, from Adafruit_PCT2075.brd in https://github.com/adafruit/Adafruit-PCT2075-PCB. The labels were read pad by pad from that file and match the pin names in the Adafruit guide. Chips and connectors are simplified boxes sized to their pads. Pads without a listed pin are drawn only. The A1 label sits beside its pad, with the chip name printed above the header; the chip name is not a pin label.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pct2075/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pct2075/model.glb"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp1700",
+  "name": "MCP1700 3.3 V LDO regulator",
+  "category": "power",
+  "summary": "A tiny 3.3 V regulator that uses only 1.6 uA itself, so battery projects last for months.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Input",
+    "2.3 to 6 V"
+   ],
+   [
+    "Output current",
+    "250 mA"
+   ],
+   [
+    "Quiescent current",
+    "1.6 uA typical"
+   ],
+   [
+    "Dropout",
+    "178 mV typical at 250 mA"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input, 2.3 to 6 V.",
+    "tags": [
+     "pin 2"
+    ],
+    "accepts": [
+     2.3,
+     6.0
+    ]
+   },
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Regulated output (3.3 V for the MCP1700-3302).",
+    "tags": [
+     "pin 3"
+    ],
+    "volts": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you: GND, VIN, VOUT, a different order from most regulators."
+   }
+  ],
+  "gotchas": [
+   "250 mA is not enough for an ESP32's Wi-Fi bursts. It suits low-power sensors and microcontrollers.",
+   "It needs a 1 uF capacitor on both input and output.",
+   "6 V maximum in: never feed it from 9 V or 12 V."
+  ],
+  "sources": [
+   {
+    "label": "Microchip MCP1700 datasheet (PDF)",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1700-Low-Quiescent-Current-LDO-20001826E.pdf",
+    "used_for": "TO-92 pinout, input range, current, quiescent current, dropout"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order follows the datasheet. Body marking is illustrative.",
+  "code": {
+   "title": "Check the 3.3 V rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/rail_mcp1700/rail_mcp1700.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp1700/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp1700/model.glb"
+ }
+}

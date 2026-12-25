@@ -1,0 +1,116 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "max9814",
+  "name": "MAX9814 microphone amplifier (Adafruit)",
+  "category": "sensor",
+  "summary": "A microphone with automatic gain control: quiet sounds get boosted, loud ones get turned down, so the output stays in range.",
+  "interfaces": [
+   "Analog audio"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Output",
+    "about 2 Vpp on a 1.25 V bias"
+   ],
+   [
+    "Gain",
+    "40, 50 or 60 dB (G pin)"
+   ],
+   [
+    "Board",
+    "26 x 14 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "VP",
+    "name": "V+",
+    "kind": "power",
+    "text": "Supply, 2.7 to 5.5 V.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.5
+    ]
+   },
+   {
+    "id": "G",
+    "name": "G",
+    "kind": "sig_in",
+    "text": "Gain: unconnected = 60 dB, to GND = 50 dB, to V+ = 40 dB.",
+    "tags": []
+   },
+   {
+    "id": "Out",
+    "name": "Out",
+    "kind": "sig_out",
+    "text": "Audio out, about 2 Vpp centred on 1.25 V. Connect to an analog input.",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "AR",
+    "name": "AR",
+    "kind": "sig_in",
+    "text": "Attack/release ratio: unconnected 1:4000, to GND 1:2000, to V+ 1:500.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "MAX9814",
+    "text": "The MAX9814 amplifier with automatic gain control, next to the electret microphone capsule."
+   }
+  ],
+  "gotchas": [
+   "The output sits at 1.25 V with no sound; subtract that before measuring volume.",
+   "Automatic gain means you cannot use it to measure absolute loudness."
+  ],
+  "wiring": [
+   {
+    "pin": "VP",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "Out",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 1713: MAX9814 microphone amplifier (Adafruit)",
+    "url": "https://www.adafruit.com/product/1713",
+    "used_for": "specifications, I2C address, supply, dimensions"
+   },
+   {
+    "label": "Adafruit PCB files: Adafruit-MAX9814-AGC-Microphone-PCB",
+    "url": "https://github.com/adafruit/Adafruit-MAX9814-AGC-Microphone-PCB",
+    "used_for": "board outline, header positions and labels, component placement"
+   }
+  ],
+  "model_notes": "Board outline, holes, header and component positions come from Adafruit's Eagle file in Adafruit-MAX9814-AGC-Microphone-PCB (the revision published there; newer boards may differ slightly). Component bodies are simplified boxes.",
+  "code": {
+   "title": "Sound level",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/loudness/loudness.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/max9814/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/max9814/model.glb"
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-pir-motion-sen0018",
+  "name": "DFRobot Gravity digital infrared motion sensor (SEN0018)",
+  "category": "sensor",
+  "summary": "A 28 x 36 mm infrared motion sensor with one digital output. The output goes LOW when it sees movement after a short warm-up.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Supply voltage",
+    "3 V to 5 V (wiki)"
+   ],
+   [
+    "Current",
+    "50 uA (wiki)"
+   ],
+   [
+    "Output HIGH",
+    "4 V (wiki)"
+   ],
+   [
+    "Output LOW",
+    "0.4 V (wiki)"
+   ],
+   [
+    "Detect angle",
+    "110 degrees (wiki)"
+   ],
+   [
+    "Detect distance",
+    "7 m (wiki)"
+   ],
+   [
+    "Trigger latency",
+    "0.5 s to 50 s, set by the potentiometer (wiki)"
+   ],
+   [
+    "Trigger mode",
+    "Jumper H = repeatable, L = not repeatable (wiki)"
+   ],
+   [
+    "Working temperature",
+    "0 C to +70 C (wiki)"
+   ],
+   [
+    "Size",
+    "28 x 36 mm (wiki)"
+   ],
+   [
+    "Weight",
+    "25 g (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "sig_out",
+    "text": "Digital signal output (wiki pin 1: Digital Signal Out). The wiki says the output goes LOW when movement is seen after the warm-up. HIGH is about 4 V and LOW about 0.4 V.",
+    "tags": [],
+    "drives_v": 4.0
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power input, 3 V to 5 V (wiki pin 2: VCC).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (wiki pin 3: GND).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "lens",
+    "name": "Lens dome",
+    "text": "The plastic lens over the sensor. The wiki gives no drawing, so the model shows a simple dome."
+   },
+   {
+    "id": "sensor",
+    "name": "Infrared sensing element",
+    "text": "The element and its amplifier behind the lens. The wiki does not name the part."
+   },
+   {
+    "id": "jumper",
+    "name": "Trigger jumper",
+    "text": "Sets repeatable (H) or not repeatable (L) triggering (wiki pin 4)."
+   },
+   {
+    "id": "pot",
+    "name": "Latency potentiometer",
+    "text": "Sets the trigger latency from 0.5 s to 50 s (wiki pin 5)."
+   }
+  ],
+  "gotchas": [
+   "The output is LOW when movement is seen. The wiki says the alarm pin goes LOW after movement, so count LOW as motion and HIGH as still.",
+   "After power-up, wait 1 to 2 seconds before you trust the output. The wiki says the sensor first takes a snapshot of the still room.",
+   "The jumper chooses repeatable (H) or not repeatable (L) triggering, and the potentiometer sets the latency from 0.5 s to 50 s (wiki). Set both before you test the wiring.",
+   "The detect angle is 110 degrees and the distance is 7 m (wiki). The wiki gives no test conditions for those figures."
+  ],
+  "wiring": [
+   {
+    "pin": "OUT",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0018 wiki",
+    "url": "https://wiki.dfrobot.com/sen0018/",
+    "used_for": "specs (3 to 5 V, 50 uA, 4 V and 0.4 V levels, 110 degrees, 7 m, 28 x 36 mm, 25 g, 0 to 70 C), pinout (1 Digital Signal Out, 2 VCC, 3 GND, 4 jumper, 5 potentiometer), LOW on motion and 1 to 2 s snapshot in the description"
+   }
+  ],
+  "model_notes": "Board size (28 x 36 mm), supply (3 to 5 V), output levels (about 4 V HIGH, 0.4 V LOW), current, angle, distance, the LOW-on-motion behaviour, the 1 to 2 s warm-up and the pin order are from the wiki's specification and pinout tables. The lens, sensing element, jumper and potentiometer are simple shapes placed by eye; the wiki has no drawing with their positions.",
+  "code": {
+   "title": "Print motion on D2",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_motion/read_motion.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-pir-motion-sen0018/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-pir-motion-sen0018/model.glb"
+ }
+}

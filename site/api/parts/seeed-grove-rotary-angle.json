@@ -1,0 +1,118 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-rotary-angle",
+  "name": "Grove rotary angle sensor (300 degrees)",
+  "category": "sensor",
+  "summary": "A 10 kOhm potentiometer on a Grove module. The knob turns 300 degrees and the output is an analog voltage that follows the angle.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Resistance",
+    "10 kOhm (wiki)"
+   ],
+   [
+    "Rotation",
+    "0 to 300 degrees, linear (wiki)"
+   ],
+   [
+    "Supply",
+    "4.75 to 5.25 V, typically 5 V (wiki table)"
+   ],
+   [
+    "Output",
+    "analog, 0 to VCC (wiki)"
+   ],
+   [
+    "Size",
+    "19 x 19 x 30.1 mm (wiki table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 4.75 to 5.25 V (wiki table). Use the Uno's 5V pin.",
+    "tags": [],
+    "accepts": [
+     4.75,
+     5.25
+    ]
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not used: the wiki says the second connector (D2) is not used.",
+    "tags": []
+   },
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "sig_out",
+    "text": "Analog output: the wiper voltage, from 0 to VCC across 300 degrees (wiki). Read it on an analog pin.",
+    "tags": [],
+    "drives_v": "vcc"
+   }
+  ],
+  "parts": [
+   {
+    "id": "potentiometer",
+    "name": "10 kOhm track",
+    "text": "A resistive track with a wiper: the wiper's position sets the output voltage."
+   },
+   {
+    "id": "shaft",
+    "name": "Knob shaft",
+    "text": "The turning shaft that moves the wiper over 300 degrees."
+   }
+  ],
+  "gotchas": [
+   "It is a 5 V part: the wiki's table gives 4.75 to 5.25 V for VCC.",
+   "The output reads 0 to VCC over 300 degrees, not a full turn, so the sketch maps 0 to 1023 onto 300 degrees.",
+   "The wiki says the D2 connector is not used. Wire only the Grove port that carries the signal to A0.",
+   "There is a panel-mount version ('P') that the wiki describes as identical apart from its connector."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove - Rotary Angle Sensor",
+    "url": "https://wiki.seeedstudio.com/Grove-Rotary_Angle_Sensor/",
+    "used_for": "10 kOhm, 300 degrees linear, analog output 0 to VCC, 4.75-5.25 V table, 19 x 19 x 30.1 mm size, A0 wiring, D2 not used"
+   }
+  ],
+  "model_notes": "Overall size 19 x 19 x 30.1 mm is from the wiki table. The track body and shaft are simplified cylinders scaled to that height, and their proportions are approximate.",
+  "code": {
+   "title": "Read the knob angle on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_angle/read_angle.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-rotary-angle/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-rotary-angle/model.glb"
+ }
+}

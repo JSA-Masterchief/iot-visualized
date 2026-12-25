@@ -1,0 +1,109 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "2n2222a-to18",
+  "name": "2N2222A NPN transistor (TO-18 metal can)",
+  "category": "basic",
+  "summary": "The same NPN transistor as the plastic PN2222A, in a small metal can. Used where the case needs to be metal, for example to bolt it to something.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Collector-emitter voltage (VCEO)",
+    "50 V max"
+   ],
+   [
+    "Collector current, continuous",
+    "800 mA max"
+   ],
+   [
+    "Total device dissipation at 25 C",
+    "500 mW"
+   ],
+   [
+    "Package",
+    "TO-18 metal can, 3 leads (case 206AA)"
+   ],
+   [
+    "Lead length",
+    "12.7 mm min"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter (pin 1)",
+    "kind": "lead",
+    "text": "Pin 1 on the datasheet. The current leaves here. Goes to ground in a low-side switch.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base (pin 2)",
+    "kind": "lead",
+    "text": "Pin 2. The control input. Always through a resistor (1 kOhm is typical from a 5 V pin).",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector (pin 3)",
+    "kind": "lead",
+    "text": "Pin 3. Goes to the low side of the load (relay coil, lamp, motor). The load's other end goes to the supply.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "The NPN chip inside the can. Base current controls the collector-to-emitter current."
+   },
+   {
+    "id": "can",
+    "name": "Metal can",
+    "text": "A steel can, connected to the case. It gets warm: the power limit is 500 mW total."
+   }
+  ],
+  "gotchas": [
+   "Pin order is by the datasheet: 1 emitter, 2 base, 3 collector. Check the pin order against the can, not against a TO-92 PN2222A: the layout is different.",
+   "Leave the base resistor in. Without it the base pin is driven straight from the Uno pin and the part is at risk.",
+   "The metal can is hot after a few hundred milliamps. Keep the load current below the 500 mW dissipation limit."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D9",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi 2N2222A datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/2n2222a-d.pdf",
+    "used_for": "Pin 1 emitter, 2 base, 3 collector; VCEO 50 V; IC 800 mA; PT 500 mW; TO-18 package dimensions (case 206AA)"
+   }
+  ],
+  "model_notes": "Can diameter and height are from the TO-18 package drawing. The lead circle is approximate. The lead length is the datasheet minimum.",
+  "code": {
+   "title": "Switch a load",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/2n2222a_to18/2n2222a_to18.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/2n2222a-to18/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/2n2222a-to18/model.glb"
+ }
+}

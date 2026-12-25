@@ -1,0 +1,102 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "stp60nf06",
+  "name": "STP60NF06 N-channel MOSFET",
+  "category": "basic",
+  "summary": "A 60 V, 60 A N-channel power MOSFET in a TO-220 case with a very low on-resistance (0.016 Ohm max at 10 V). For a motor, a heater or a DC-DC converter switch.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "N-channel MOSFET, TO-220"
+   ],
+   [
+    "Drain-source voltage (VDSS)",
+    "60 V"
+   ],
+   [
+    "Drain current",
+    "60 A"
+   ],
+   [
+    "On-resistance (RDS(on))",
+    "0.014 Ohm typ, 0.016 Ohm max at VGS 10 V, ID 30 A"
+   ],
+   [
+    "Gate threshold (VGS(th))",
+    "2 to 4 V"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "lead",
+    "text": "Pin 1. The control input. The sheet specifies on-resistance at 10 V gate drive, so drive it with 10 V for full performance.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "D",
+    "name": "Drain",
+    "kind": "lead",
+    "text": "Pin 2, and also the metal tab. Connect the load's low side here. The tab is the drain.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "S",
+    "name": "Source",
+    "kind": "lead",
+    "text": "Pin 3. To GND.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (drain)",
+    "text": "Electrically the drain. Insulate it if it touches a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "An N-channel MOSFET die; the drain is on the back."
+   }
+  ],
+  "gotchas": [
+   "The gate threshold is 2 to 4 V, and the sheet gives on-resistance only at 10 V. A 5 V logic pin does not fully turn it on: use a logic-level part for direct drive.",
+   "Put a gate resistor (about 100 Ohm) near the gate and a pull-down (about 10 kOhm) from gate to source so it stays off when the controller is reset.",
+   "A motor or solenoid needs a flyback diode across it, even with a MOSFET."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "STMicroelectronics STP60NF06 datasheet (PDF)",
+    "url": "https://www.st.com/resource/en/datasheet/stp60nf06.pdf",
+    "used_for": "pin order from the schematic (G 1, D 2, S 3), VDSS 60 V, ID 60 A, RDS(on) 0.014 / 0.016 Ohm at 10 V, VGS(th) 2 to 4 V"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+  "code": {
+   "title": "Not driven by the Uno",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mosfet_stp60nf06/mosfet_stp60nf06.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/stp60nf06/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/stp60nf06/model.glb"
+ }
+}

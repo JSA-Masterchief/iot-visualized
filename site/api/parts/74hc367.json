@@ -1,0 +1,279 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74hc367",
+  "name": "74HC367 hex buffer with 3-state outputs",
+  "category": "ic",
+  "summary": "Six buffers in one package with 3-state outputs. Two active-LOW enables: 1OE controls four buffers, 2OE controls two.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "2 V to 6 V (HC family, datasheet features)"
+   ],
+   [
+    "Buffers",
+    "6 non-inverting, 3-state"
+   ],
+   [
+    "Enables",
+    "1OE for buffers 1 to 4, 2OE for buffers 5 and 6, both active LOW"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "1OE",
+    "name": "1OE (bar)",
+    "kind": "sig_in",
+    "text": "Output enable for buffers 1 to 4, active LOW. HIGH puts their outputs in high impedance.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "1A1",
+    "name": "1A1",
+    "kind": "sig_in",
+    "text": "Input of buffer 1.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "1Y1",
+    "name": "1Y1",
+    "kind": "sig_out",
+    "text": "Output of buffer 1 (3-state).",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "1A2",
+    "name": "1A2",
+    "kind": "sig_in",
+    "text": "Input of buffer 2.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "1Y2",
+    "name": "1Y2",
+    "kind": "sig_out",
+    "text": "Output of buffer 2 (3-state).",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "1A3",
+    "name": "1A3",
+    "kind": "sig_in",
+    "text": "Input of buffer 3.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "1Y3",
+    "name": "1Y3",
+    "kind": "sig_out",
+    "text": "Output of buffer 3 (3-state).",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (0 V).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "1Y4",
+    "name": "1Y4",
+    "kind": "sig_out",
+    "text": "Output of buffer 4 (3-state).",
+    "tags": [
+     "pin 9"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "1A4",
+    "name": "1A4",
+    "kind": "sig_in",
+    "text": "Input of buffer 4.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "2Y1",
+    "name": "2Y1",
+    "kind": "sig_out",
+    "text": "Output of buffer 5 (3-state).",
+    "tags": [
+     "pin 11"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "2A1",
+    "name": "2A1",
+    "kind": "sig_in",
+    "text": "Input of buffer 5.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "2Y2",
+    "name": "2Y2",
+    "kind": "sig_out",
+    "text": "Output of buffer 6 (3-state).",
+    "tags": [
+     "pin 13"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "2A2",
+    "name": "2A2",
+    "kind": "sig_in",
+    "text": "Input of buffer 6.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "2OE",
+    "name": "2OE (bar)",
+    "kind": "sig_in",
+    "text": "Output enable for buffers 5 and 6, active LOW.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Positive supply. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     2.0,
+     6.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Six non-inverting buffers with 3-state outputs. Two active-LOW enables let several chips share one bus."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "A disabled 3-state output is high impedance, not HIGH or LOW. Tie the enable of an unused group HIGH so nothing drives the bus by accident.",
+   "Two chips driving one bus must never be enabled together, or the outputs fight each other.",
+   "This is a buffer, not an inverter: Y follows A. The 74HC04 is the inverting part."
+  ],
+  "wiring": [
+   {
+    "pin": "1OE",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "1A1",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "1Y1",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "1A2",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "1A3",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "1A4",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "2A1",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "2A2",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "2OE",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI SN74HC367 datasheet (PDF, SCLS309E)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc367.pdf",
+    "used_for": "pin configuration (16-pin top view, read from the drawing), buffer and enable grouping, 2 V to 6 V range"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI SN74HC367 datasheet.",
+  "code": {
+   "title": "Enable one buffer",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/buffer_74hc367/buffer_74hc367.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74hc367/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74hc367/model.glb"
+ }
+}

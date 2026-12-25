@@ -1,0 +1,150 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tl7705a",
+  "name": "TL7705A supply supervisor",
+  "category": "ic",
+  "summary": "Watches the 5 V supply and holds the microcontroller in reset while the supply is too low. It also gives a reset pulse after power-up.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Threshold",
+    "4.55 V (TL7705A)"
+   ],
+   [
+    "Outputs",
+    "RESET (active low) and RESET (inverted)"
+   ],
+   [
+    "Absolute max VCC",
+    "20 V"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "REF",
+    "name": "REF",
+    "kind": "analog",
+    "text": "Reference voltage output (datasheet).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "RESIN",
+    "name": "RESIN",
+    "kind": "sig_in",
+    "text": "Reset input (datasheet).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "CT",
+    "name": "CT",
+    "kind": "analog",
+    "text": "External timing capacitor. It sets the reset delay (datasheet).",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Device ground.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "RESET_N",
+    "name": "RESET (inverted)",
+    "kind": "sig_out",
+    "text": "Reset output, inverted. It is the opposite of pin 6 (datasheet).",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RESET",
+    "name": "RESET",
+    "kind": "sig_out",
+    "text": "Reset output. It is low while the supply is below the threshold, and goes high after the delay.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SENSE",
+    "name": "SENSE",
+    "kind": "sig_in",
+    "text": "Sense input. The supply voltage is monitored here (datasheet).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply. The TL7705A threshold is 4.55 V, so it fits 5 V systems. The absolute maximum is 20 V (datasheet).",
+    "tags": [
+     "pin 8",
+     "4.55 V threshold"
+    ],
+    "accepts": [
+     4.5,
+     20.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A supply supervisor: it resets a microcontroller when the 5 V rail sags below 4.55 V, and gives a clean reset when the rail returns."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Pin 6 is RESET and pin 5 is the inverted RESET. Do not wire both to the same reset line.",
+   "The 4.55 V threshold suits 5 V logic. A 3.3 V board needs a supervisor with a lower threshold.",
+   "The reset delay is set by the timing capacitor on CT. Changing it changes how long the reset lasts."
+  ],
+  "sources": [
+   {
+    "label": "TI TL7702A / TL7705A / TL7709A / TL77012A datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/tl7705a.pdf",
+    "used_for": "pinout, 4.55 V threshold (TL7705A), absolute maximum VCC"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet.",
+  "code": {
+   "title": "Watch the reset line",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tl7705a_watch/tl7705a_watch.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tl7705a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tl7705a/model.glb"
+ }
+}

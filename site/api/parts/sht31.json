@@ -1,0 +1,140 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sht31",
+  "name": "SHT31-D humidity sensor (Adafruit)",
+  "category": "sensor",
+  "summary": "A high-accuracy Sensirion temperature and humidity sensor with a simple I2C interface.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Humidity",
+    "+-2 % RH"
+   ],
+   [
+    "Temperature",
+    "+-0.3 C"
+   ],
+   [
+    "I2C address",
+    "0x44 or 0x45"
+   ],
+   [
+    "Board",
+    "12.7 x 18 x 2.6 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3 to 5 V. The onboard regulator makes the 3.3 V the sensor needs, so you can power it from either a 3.3 V or a 5 V board.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock. Level-shifted on the board and pulled up, so it works with 3.3 V and 5 V boards.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. Level-shifted and pulled up on the board.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "ADR",
+    "name": "ADR",
+    "kind": "sig_in",
+    "text": "Address select: low = 0x44 (default), high = 0x45.",
+    "tags": []
+   },
+   {
+    "id": "RST",
+    "name": "RST",
+    "kind": "sig_in",
+    "text": "Reset, active low. Leave unconnected.",
+    "tags": []
+   },
+   {
+    "id": "ALR",
+    "name": "ALR",
+    "kind": "sig_out",
+    "text": "Alert output: goes active when temperature or humidity crosses a limit you set.",
+    "tags": [],
+    "drives_v": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "SHT31",
+    "text": "The SHT31 itself: the sensor and its converter, with everything else on the board supporting it."
+   }
+  ],
+  "gotchas": [
+   "Keep it away from the warm regulator and microcontroller, or it measures their heat.",
+   "Two addresses only: two sensors per bus at most without a multiplexer.",
+   "The PTFE filter keeps dust out; do not poke it."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:A5"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:A4"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 2857: SHT31-D humidity sensor (Adafruit)",
+    "url": "https://www.adafruit.com/product/2857",
+    "used_for": "specifications, I2C address, supply, dimensions"
+   },
+   {
+    "label": "Adafruit PCB files: Adafruit-SHT31-Sensor-Breakout-PCB",
+    "url": "https://github.com/adafruit/Adafruit-SHT31-Sensor-Breakout-PCB",
+    "used_for": "board outline, header positions and labels, component placement"
+   }
+  ],
+  "model_notes": "Board outline, holes, header and component positions come from Adafruit's Eagle file in Adafruit-SHT31-Sensor-Breakout-PCB (the revision published there; newer boards may differ slightly). Component bodies are simplified boxes.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sht31/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sht31/model.glb"
+ }
+}

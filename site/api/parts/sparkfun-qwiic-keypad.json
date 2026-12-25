@@ -1,0 +1,143 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-qwiic-keypad",
+  "name": "Qwiic keypad (SparkFun)",
+  "category": "sensor",
+  "summary": "A matrix keypad with its own microcontroller: it scans the keys and keeps the last 15 presses for you to read over I2C.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Buffer",
+    "last 15 presses (FIFO), per the guide"
+   ],
+   [
+    "Interface",
+    "I2C, Qwiic"
+   ],
+   [
+    "Power",
+    "3.3 V"
+   ],
+   [
+    "Board",
+    "25.4 x 25.4 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "3V3",
+    "name": "3.3V",
+    "kind": "power",
+    "text": "Power in, 3.3 V. Power it through a Qwiic connector or this pad (the guide shows both).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (SDA) for the keypad's firmware.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (SCL) for the keypad's firmware.",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output. The guide's interrupt example wires it to a pin on the board, so your code is told about presses.",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "RST",
+    "name": "RST",
+    "kind": "sig_in",
+    "text": "Reset input for the keypad's microcontroller. Leave it unconnected unless you need a hardware reset.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "ATtiny84",
+    "text": "An ATtiny84 scans the key matrix, stores presses in a FIFO and answers I2C (guide)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "The keypad keeps a FIFO of the last 15 presses. Read them over I2C, or use the INT pin to know that something happened.",
+   "The INT pin is optional. The guide's interrupt example needs a wire from INT to a pin on your board.",
+   "It is a 3.3 V device, so power it from 3.3 V."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 15290: Qwiic keypad (SparkFun)",
+    "url": "https://www.sparkfun.com/products/15290",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/qwiic-keypad-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (Qwiic_Keypad_Eagle_Files.brd)",
+    "url": "https://cdn.sparkfun.com/assets/6/d/6/e/3/Qwiic_Keypad_Eagle_Files.zip",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic_Keypad_Eagle_Files.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-qwiic-keypad/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-qwiic-keypad/model.glb"
+ }
+}

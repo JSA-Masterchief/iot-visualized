@@ -1,0 +1,102 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tip30c",
+  "name": "TIP30C PNP power transistor",
+  "category": "basic",
+  "summary": "The PNP partner of the TIP29C in a TO-220 case: 100 V and 1 A, used on the supply side of a load. ST marks this sheet as obsolete.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP, TO-220"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "-100 V"
+   ],
+   [
+    "Collector current",
+    "-1 A continuous, -3 A peak"
+   ],
+   [
+    "Power",
+    "30 W at case 25 C"
+   ],
+   [
+    "Saturation voltage",
+    "-0.7 V max at -1 A with -125 mA of base current"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 1. Pull it below the emitter to switch on. Use a resistor between the base and the control pin.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 2, and also the metal tab. The load's high side goes here.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 3. To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (collector)",
+    "text": "Electrically the collector. Insulate it if it touches a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "A single PNP silicon die, collector on the back."
+   }
+  ],
+  "gotchas": [
+   "The ST copy of this datasheet carries an 'Obsolete Product(s)' watermark. Check that the part is still available before you design it in.",
+   "A PNP is a high-side switch: the base must be pulled toward ground, and a base at the emitter's voltage keeps it off.",
+   "Its partner is the TIP29C (NPN). Do not swap them: the two have opposite polarity."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "STMicroelectronics TIP30C datasheet (PDF, marked obsolete)",
+    "url": "https://www.st.com/resource/en/datasheet/tip30c.pdf",
+    "used_for": "pin order from Figure 1 (B 1, C 2, E 3), VCEO -100 V, IC -1 A, 30 W, saturation test point"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+  "code": {
+   "title": "Switch a load from the supply side",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_tip30c/highside_tip30c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tip30c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tip30c/model.glb"
+ }
+}

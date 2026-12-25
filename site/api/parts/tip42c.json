@@ -1,0 +1,98 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tip42c",
+  "name": "TIP42C PNP power transistor",
+  "category": "basic",
+  "summary": "The PNP partner of the TIP41C: 6 A, 100 V, in the same TO-220 case. Used on the supply side of a load.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP, TO-220"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "-100 V"
+   ],
+   [
+    "Collector current",
+    "-6 A continuous, -10 A peak"
+   ],
+   [
+    "Power",
+    "65 W at case 25 C"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 1. Pull it below the emitter to switch on. Use a resistor between the base and the control pin.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 2, and also the metal tab. The load's high side goes here.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 3. To the positive supply.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (collector)",
+    "text": "Electrically the collector. Insulate it if it touches a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "A single PNP silicon die, collector on the back."
+   }
+  ],
+  "gotchas": [
+   "It is the PNP half of the TIP41C pair on the same datasheet. Keep the two apart: a PNP and an NPN are not interchangeable.",
+   "The power rating needs a heatsink; free-air dissipation is far lower (62.5 C/W junction to ambient).",
+   "Its tab is the collector and sits on the supply side of a high-side switch: insulate it from a grounded chassis."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "STMicroelectronics TIP41C / TIP42C datasheet (PDF)",
+    "url": "https://www.st.com/resource/en/datasheet/tip41c.pdf",
+    "used_for": "PNP pin order from the schematic (B 1, C 2 with TAB, E 3), VCEO -100 V, IC -6 A, PTOT 65 W"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+  "code": {
+   "title": "Switch a load from the supply side",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_tip42c/highside_tip42c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tip42c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tip42c/model.glb"
+ }
+}

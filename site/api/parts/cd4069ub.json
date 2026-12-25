@@ -1,0 +1,248 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "cd4069ub",
+  "name": "CD4069UB hex inverter",
+  "category": "ic",
+  "summary": "Six NOT gates in one chip. A HIGH input gives a LOW output and the other way round.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "3 to 18 V"
+   ],
+   [
+    "Gates",
+    "6 inverters"
+   ],
+   [
+    "Package",
+    "DIP-14"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "Input of gate A.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "GN",
+    "name": "G (= NOT A)",
+    "kind": "sig_out",
+    "text": "Output of gate A: the inverse of A.",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "sig_in",
+    "text": "Input of gate B. Tie to VSS or VDD if the gate is unused.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "HN",
+    "name": "H (= NOT B)",
+    "kind": "sig_out",
+    "text": "Output of gate B: the inverse of B.",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "sig_in",
+    "text": "Input of gate C. Tie to VSS or VDD if the gate is unused.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "IN",
+    "name": "I (= NOT C)",
+    "kind": "sig_out",
+    "text": "Output of gate C: the inverse of C.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "JN",
+    "name": "J (= NOT D)",
+    "kind": "sig_out",
+    "text": "Output of gate D: the inverse of D.",
+    "tags": [
+     "pin 8"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "sig_in",
+    "text": "Input of gate D. Tie to VSS or VDD if the gate is unused.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "KN",
+    "name": "K (= NOT E)",
+    "kind": "sig_out",
+    "text": "Output of gate E: the inverse of E.",
+    "tags": [
+     "pin 10"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "E",
+    "name": "E",
+    "kind": "sig_in",
+    "text": "Input of gate E. Tie to VSS or VDD if the gate is unused.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "LN",
+    "name": "L (= NOT F)",
+    "kind": "sig_out",
+    "text": "Output of gate F: the inverse of F.",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "F",
+    "name": "F",
+    "kind": "sig_in",
+    "text": "Input of gate F. Tie to VSS or VDD if the gate is unused.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 3 to 18 V. Put a 100 nF capacitor from here to VSS, close to the chip.",
+    "tags": [
+     "pin 14"
+    ],
+    "accepts": [
+     3.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Six independent inverters. Each input and output is a single pin pair; there is no shared enable."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "It runs from 3 to 18 V, so it works from a 9 V or 12 V supply where a 74HC part would not.",
+   "Unused inputs must be tied to VSS or VDD. A floating CMOS input can oscillate and draw extra current.",
+   "Its output is a weak driver: switch LEDs, relays or motors through a transistor rather than straight from the pin.",
+   "The outputs are the even-numbered pins 2, 4, 6, 8, 10 and 12 (G to L), so the output pins are not beside their inputs."
+  ],
+  "wiring": [
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "GN",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "F",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI CD4069UB datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/cd4069ub.pdf",
+    "used_for": "pin table, supply range (3 to 18 V)"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet's Pin Functions table.",
+  "code": {
+   "title": "Invert a signal",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/invert_cd4069ub/invert_cd4069ub.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/cd4069ub/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/cd4069ub/model.glb"
+ }
+}

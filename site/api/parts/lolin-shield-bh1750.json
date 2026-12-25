@@ -1,0 +1,152 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lolin-shield-bh1750",
+  "name": "LOLIN BH1750 shield (D1 mini)",
+  "category": "module",
+  "summary": "A D1 mini shield with a BH1750FVI ambient light sensor on I2C (1 to 65535 lx). It has a 4-pin I2C connector for other LOLIN modules.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Sensor",
+    "BH1750FVI, 1 to 65535 lx, 16-bit output (page)"
+   ],
+   [
+    "I2C address",
+    "0x23 with ADR low (J2 open); 0x5C with ADR tied to 3V3 (J2 closed) (BH1750FVI datasheet)"
+   ],
+   [
+    "Supply",
+    "VCC 2.4 V to 3.6 V (BH1750FVI datasheet); the shield is fed +3V3"
+   ],
+   [
+    "Pins",
+    "SCL = D1 (GPIO5), SDA = D2 (GPIO4) (page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SCL",
+    "name": "SCL (D1, GPIO5)",
+    "kind": "io",
+    "text": "SCL: I2C clock. It reaches the D1 mini's D1 pad (GPIO5) and the sensor through the shield's pull-up resistors (4.7 kOhm to +3V3 on the schematic). The BH1750 uses the 0x23 address the sketch sets (ADR low, jumper J2 open).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA (D2, GPIO4)",
+    "kind": "io",
+    "text": "SDA: I2C data. It reaches the D1 mini's D2 pad (GPIO4) and the sensor through the shield's pull-up resistors (4.7 kOhm to +3V3 on the schematic).",
+    "tags": []
+   },
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "+3V3 from the D1 mini (header pin 8 on the schematic). The BH1750FVI datasheet gives VCC as 2.4 V to 3.6 V.",
+    "tags": [],
+    "accepts": [
+     2.4,
+     3.6
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (0 V). Share it with the D1 mini and every module you wire to this board.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "BH1750FVI sensor (U1)",
+    "text": "The ambient light sensor, on I2C (BH1750FVI datasheet)."
+   },
+   {
+    "id": "pullups",
+    "name": "Pull-up resistors R2 and R3",
+    "text": "4.7 kOhm pull-ups on SDA and SCL to +3V3 (schematic)."
+   },
+   {
+    "id": "adr_jumper",
+    "name": "ADR jumper J2",
+    "text": "Open: ADR pulled low through R4, address 0x23. Closed: ADR to +3V3, address 0x5C (schematic and datasheet)."
+   },
+   {
+    "id": "i2c_port",
+    "name": "I2C connector P2",
+    "text": "A 4-pin SH1.0 connector (GND, SDA, SCL, +3V3) for other I2C modules (schematic)."
+   }
+  ],
+  "gotchas": [
+   "Measurement time: the datasheet gives 120 ms typical for continuous high-resolution mode. The sketch waits 180 ms per reading.",
+   "The sketch divides the raw count by 1.2 to get lux, the datasheet's conversion for the default measurement time register.",
+   "Close J2 for the 0x5C address. Then change BH1750_ADDR in the sketch.",
+   "The datasheet lists an adjustment for an optical window (its feature 11). A cover over the sensor changes the reading."
+  ],
+  "wiring": [
+   {
+    "pin": "SCL",
+    "to": "lolin-d1-mini:5"
+   },
+   {
+    "pin": "SDA",
+    "to": "lolin-d1-mini:4"
+   },
+   {
+    "pin": "3V3",
+    "to": "lolin-d1-mini:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "lolin-d1-mini:GND"
+   }
+  ],
+  "sources": [
+   {
+    "label": "LOLIN shield page",
+    "url": "https://www.wemos.cc/en/latest/d1_mini_shield/ambient_light.html",
+    "used_for": "features (I2C, two addresses, 1 to 65535 lx), pin table (D1 = SCL, D2 = SDA), documents list (dimension JPG)"
+   },
+   {
+    "label": "LOLIN shield schematic (PDF)",
+    "url": "https://www.wemos.cc/en/latest/_static/files/sch_bh1750_v1.0.0.pdf",
+    "used_for": "header pins, the ADR jumper J2 to +3V3 and the 4.7 kOhm pull-up resistors, the 4-pin connector"
+   },
+   {
+    "label": "BH1750FVI datasheet (ROHM, PDF)",
+    "url": "https://www.wemos.cc/en/latest/_static/files/bh1750fvi-tr.pdf",
+    "used_for": "VCC 2.4 V to 3.6 V, opcodes 0x01 (power on) and 0x10 (continuous high resolution), addresses 0x23 and 0x5C, the 1/1.2 lx per count conversion, the 120 ms typical measurement time"
+   },
+   {
+    "label": "LOLIN BH1750 shield dimension drawing (JPG)",
+    "url": "https://www.wemos.cc/en/latest/_static/files/dim_bh1750_v1.0.0.jpg",
+    "used_for": "listed for the shield; not used for the outline in this model"
+   },
+   {
+    "label": "LOLIN D1 mini dimension drawing (PDF)",
+    "url": "https://www.wemos.cc/en/latest/_static/files/dim_d1_mini_v4.0.0.pdf",
+    "used_for": "header column (+-11.43 mm) and row (7.7 mm to the first row, 2.54 mm pitch) positions"
+   },
+   {
+    "label": "LOLIN D1 mini pinout drawing",
+    "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_5_16x9.png",
+    "used_for": "which GPIO sits on each D1 mini header pad (D0 = 16, D5 = 14, D6 = 12, D7 = 13, D8 = 15, D1 = 5, D2 = 4, D3 = 0, D4 = 2)"
+   }
+  ],
+  "model_notes": "Outline, holes and header pads use the D1 mini layout, which is approximate for this shield (the LOLIN outline drawing is a JPG and was not measured). The header pins used (SCL on D1, SDA on D2, 3V3, GND) sit on the D1 mini pads. The sensor, pull-ups, jumper and connector are boxes placed by eye.",
+  "code": {
+   "title": "Read the ambient light level",
+   "fqbn": "esp8266:esp8266:d1_mini",
+   "libraries": [],
+   "file": "code/bh1750_read/bh1750_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lolin-shield-bh1750/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lolin-shield-bh1750/model.glb"
+ }
+}

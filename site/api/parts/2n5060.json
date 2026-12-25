@@ -1,0 +1,97 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "2n5060",
+  "name": "2N5060 sensitive-gate SCR",
+  "category": "basic",
+  "summary": "A thyristor (silicon-controlled rectifier) in a TO-92 case. A short gate pulse switches it on, and it stays on until its anode current drops away.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "Sensitive-gate SCR, TO-92"
+   ],
+   [
+    "Repetitive off-state voltage (VDRM)",
+    "30 V for the 2N5060 (60, 100 and 200 V for the 2N5061, 2N5062 and 2N5064)"
+   ],
+   [
+    "On-state current (RMS)",
+    "0.8 A"
+   ],
+   [
+    "Surge current (60 Hz, one cycle)",
+    "10 A"
+   ],
+   [
+    "Gate trigger current",
+    "200 microamp max (sensitive gate)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "K",
+    "name": "Cathode",
+    "kind": "cathode",
+    "text": "Pin 1 (left). To ground for a low-side load.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "ctl",
+    "text": "Pin 2. The trigger input. A 200 microamp pulse is enough (sheet maximum). Use a series resistor from the Uno pin.",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "A",
+    "name": "Anode",
+    "kind": "anode",
+    "text": "Pin 3. The load's supply side. Current flows from here to the cathode when it is on.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Thyristor chip",
+    "text": "Four layers of silicon: a small pulse on the sensitive gate turns it on, but only the anode current falling away turns it off."
+   }
+  ],
+  "gotchas": [
+   "It latches: once fired, it stays on after the gate pulse ends. The only way to switch it off is to drop the anode current to almost zero.",
+   "The 2N5060 is rated 30 V. The 2N5061/62/64 in the same sheet are the higher-voltage versions.",
+   "Mains use needs isolation, a fuse and a proper design. Keep this part to low-voltage DC demonstrations."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "ON Semiconductor 2N5060 series datasheet (PDF)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/2n5060-d.pdf",
+    "used_for": "pin order from the table (1 cathode, 2 gate, 3 anode), VDRM 30 V for the 2N5060, 0.8 A RMS, 10 A surge, 200 uA gate trigger"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; the pin order follows the datasheet's pin assignment table.",
+  "code": {
+   "title": "Pulse the gate of a thyristor",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scr_2n5060/scr_2n5060.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/2n5060/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/2n5060/model.glb"
+ }
+}

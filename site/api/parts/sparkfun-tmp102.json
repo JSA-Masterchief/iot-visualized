@@ -1,0 +1,147 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-tmp102",
+  "name": "TMP102 temperature sensor (SparkFun)",
+  "category": "sensor",
+  "summary": "A tiny digital thermometer from Texas Instruments, good to 0.5 C, read over I2C; up to four on one bus.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Resolution",
+    "12-bit, 0.0625 C"
+   ],
+   [
+    "Accuracy",
+    "0.5 C typical"
+   ],
+   [
+    "Supply",
+    "1.4 to 3.6 V"
+   ],
+   [
+    "I2C address",
+    "0x48 (0x49, 0x4A, 0x4B with ADD0)"
+   ],
+   [
+    "Board",
+    "15.2 x 15.2 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "1.4-3.6V",
+    "kind": "power",
+    "text": "Power in (VCC), 1.4 to 3.6 V. Connect to 3.3 V, not 5 V.",
+    "tags": [],
+    "accepts": [
+     1.4,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, with a 4.7 kOhm pull-up on the board.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, with a 4.7 kOhm pull-up on the board.",
+    "tags": []
+   },
+   {
+    "id": "ALT",
+    "name": "ALT",
+    "kind": "sig_out",
+    "text": "Alert output: changes state when the temperature passes the limits you set in the chip.",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "ADD0",
+    "name": "ADD0",
+    "kind": "sig_in",
+    "text": "Address select (after cutting the jumper on the back): GND = 0x48, VCC = 0x49, SDA = 0x4A, SCL = 0x4B.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "TMP102",
+    "text": "The TMP102 from Texas Instruments: a temperature sensor and 12-bit converter in a chip smaller than a grain of rice."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V part: power it from 3.3 V, never 5 V. The I2C lines are open drain, so they still work with an Uno.",
+   "To change the address you must first cut the ADD0 jumper on the back, then wire ADD0 to VCC, SDA or SCL.",
+   "The 4.7 kOhm pull-ups are on by default; with several boards on one bus, cut the I2C PU jumper on all but one."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 13314: TMP102 temperature sensor (SparkFun)",
+    "url": "https://www.sparkfun.com/products/13314",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/tmp102-digital-temperature-sensor-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_Digital_Temperature_Sensor_Breakout_-_TMP102.brd)",
+    "url": "http://cdn.sparkfun.com/datasheets/Sensors/Temp/SparkFun_Digital_Temperature_Sensor_Breakout_-_TMP102.zip",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: Digital_Temperature_Sensor_Breakout_-_TMP102",
+    "url": "https://github.com/sparkfun/Digital_Temperature_Sensor_Breakout_-_TMP102",
+    "used_for": "design files and example code"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Digital_Temperature_Sensor_Breakout_-_TMP102.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-tmp102/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-tmp102/model.glb"
+ }
+}

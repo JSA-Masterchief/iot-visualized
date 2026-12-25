@@ -1,0 +1,99 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm317l",
+  "name": "LM317L adjustable regulator (100 mA, TO-92)",
+  "category": "power",
+  "summary": "A small adjustable regulator for up to 100 mA, from 1.25 V to 37 V set by two resistors, in a TO-92 package.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Output",
+    "1.25 V to 37 V, adjustable"
+   ],
+   [
+    "Current",
+    "up to 100 mA"
+   ],
+   [
+    "Input-output difference",
+    "2.5 V to 37 V (datasheet)"
+   ],
+   [
+    "Package",
+    "TO-92 (LP)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "INPUT",
+    "name": "INPUT",
+    "kind": "power",
+    "text": "Input (pin 1). Input-to-output difference must stay between 2.5 V and 37 V (datasheet).",
+    "tags": [
+     "pin 1"
+    ],
+    "accepts": [
+     2.5,
+     37.0
+    ]
+   },
+   {
+    "id": "OUTPUT",
+    "name": "OUTPUT",
+    "kind": "lead",
+    "text": "Regulated output (pin 2). Up to 100 mA (datasheet).",
+    "tags": [
+     "pin 2",
+     "100 mA"
+    ]
+   },
+   {
+    "id": "ADJ",
+    "name": "ADJUSTMENT",
+    "kind": "lead",
+    "text": "Adjustment pin (pin 3). A divider from OUTPUT sets the voltage above the 1.25 V reference (datasheet).",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Chip",
+    "text": "Adjustable regulator die with a 1.25 V reference, an error amplifier, a pass transistor and current and thermal limits."
+   }
+  ],
+  "gotchas": [
+   "The 1.25 V reference is across the top resistor R1 (from OUTPUT to ADJUSTMENT). Use a bleeder current of several milliamps for accuracy.",
+   "Input-to-output difference must stay under 37 V. A 12 V-to-5 V drop at 100 mA is 0.7 W in a TO-92.",
+   "Pin order is INPUT, OUTPUT, ADJUSTMENT, which is different from the LM317 TO-220 (ADJ, OUT, IN). Check the package."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "TI LM317L 100 mA adjustable regulator datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+    "used_for": "TO-92 pin table (INPUT 1, OUTPUT 2, ADJUSTMENT 3), 1.25 V to 37 V output range, 100 mA output, input-output limits"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing (1.27 mm) follows KiCad's TO-92 footprint. Pins are listed in the order of the datasheet's pin table, pin 1 first. The body shape is approximate.",
+  "code": {
+   "title": "Read the adjustable output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/lm317l_read/lm317l_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm317l/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm317l/model.glb"
+ }
+}

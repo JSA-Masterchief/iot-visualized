@@ -1,0 +1,148 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sn75176b",
+  "name": "SN75176B RS-485 transceiver",
+  "category": "ic",
+  "summary": "Sends serial data over long twisted-pair cables (hundreds of metres) as a difference between two wires, which shrugs off noise.",
+  "interfaces": [
+   "RS-485"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "5 V"
+   ],
+   [
+    "Bus",
+    "RS-485 / RS-422, half duplex"
+   ],
+   [
+    "Nodes",
+    "up to 32 on one bus"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "R",
+    "name": "R",
+    "kind": "sig_out",
+    "text": "Receiver output: the data seen on the A/B line, as logic.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RE",
+    "name": "RE",
+    "kind": "sig_in",
+    "text": "Receiver enable, active low.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "DE",
+    "name": "DE",
+    "kind": "sig_in",
+    "text": "Driver enable, active high. High = this node talks; low = it listens.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "sig_in",
+    "text": "Driver input: the logic data to send.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "lead",
+    "text": "Non-inverting bus line. All A pins on the bus connect together.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "lead",
+    "text": "Inverting bus line. All B pins connect together.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 5 V.",
+    "tags": [
+     "pin 8"
+    ],
+    "accepts": [
+     4.75,
+     5.25
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A differential line driver and receiver sharing the A/B pins."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Only one node may drive the bus at a time (half duplex). Control DE/RE from your code.",
+   "Terminate both ends of the cable with a resistor matching its impedance (often 120 Ohm).",
+   "A and B naming is not consistent between manufacturers; if nothing works, swap them."
+  ],
+  "sources": [
+   {
+    "label": "TI SN75176B datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn75176b.pdf",
+    "used_for": "pinout, supply, half duplex, 32 transceivers"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "package outline, pin spacing"
+   }
+  ],
+  "model_notes": "Package outline and pin spacing follow KiCad's DIP-8_W7.62mm footprint; pin names follow the datasheet. Marking text is illustrative.",
+  "code": {
+   "title": "Send and receive",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/rs485/rs485.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sn75176b/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sn75176b/model.glb"
+ }
+}

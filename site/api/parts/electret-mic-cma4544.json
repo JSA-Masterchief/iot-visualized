@@ -1,0 +1,88 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "electret-mic-cma4544",
+  "name": "Electret microphone (CMA-4544PF-W)",
+  "category": "sensor",
+  "summary": "A small electret microphone: two legs, an omnidirectional capsule, and a weak AC signal that needs a bias resistor and an amplifier.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Directivity",
+    "Omnidirectional"
+   ],
+   [
+    "Sensitivity",
+    "-44 dB (+-2 dB) at 1 V/Pa"
+   ],
+   [
+    "Operating voltage",
+    "3 to 10 V DC"
+   ],
+   [
+    "Load in the datasheet circuit",
+    "2.2 kOhm to the supply, 1 uF coupling capacitor"
+   ],
+   [
+    "Body",
+    "9.7 mm across, 4.5 mm high"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUT",
+    "name": "Output (Term.1)",
+    "kind": "analog",
+    "text": "Signal output and supply end. Through a 2.2 kOhm resistor to the supply, and through 1 uF to the signal input.",
+    "tags": [
+     "Term.1"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "Ground (Term.2)",
+    "kind": "gnd",
+    "text": "Ground. The metal case is also connected to this lead.",
+    "tags": [
+     "Term.2",
+     "case"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "diaphragm",
+    "name": "Diaphragm",
+    "text": "The thin electret foil that moves with sound."
+   },
+   {
+    "id": "fet",
+    "name": "FET impedance converter",
+    "text": "A small FET inside the can buffers the capacitor's output."
+   }
+  ],
+  "gotchas": [
+   "The output is an AC signal on top of the supply, through the bias resistor and the coupling capacitor shown in the datasheet circuit. Without that bias, nothing useful comes out.",
+   "-44 dB is a very weak signal: the Arduino ADC needs an amplifier in front of it, or the readings will be noise.",
+   "The case is ground. Do not treat it as a separate node in your layout.",
+   "The mic's own output is high impedance. Keep the leads short, or the signal picks up hum."
+  ],
+  "sources": [
+   {
+    "label": "Same Sky Devices CMA-4544PF-W datasheet (PDF)",
+    "url": "https://www.sameskydevices.com/product/resource/cma-4544pf-w.pdf",
+    "used_for": "Term.1/Term.2 and case connections from the measurement circuit, body 9.7 x 4.5 mm, 2.54 mm lead spacing, sensitivity, supply range"
+   }
+  ],
+  "model_notes": "Body size, lead spacing and case connection from the datasheet drawing. The microphone's internal capsule and FET are drawn schematically, not to scale.",
+  "code": {
+   "title": "Sound level on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mic_cma4544/mic_cma4544.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/electret-mic-cma4544/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/electret-mic-cma4544/model.glb"
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bdx53c",
+  "name": "BDX53C NPN Darlington transistor",
+  "category": "basic",
+  "summary": "An NPN Darlington in a TO-220 case: 8 A and 100 V, with a built-in diode across the collector and emitter for motor and relay loads.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN Darlington, TO-220"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "100 V (BDX53C)"
+   ],
+   [
+    "Collector current",
+    "8 A continuous, 12 A peak"
+   ],
+   [
+    "Power",
+    "60 W at case 25 C"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 1. The control input. A Darlington needs far less base current than a single transistor, but still needs a resistor.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 2, and also the metal tab. The load's low side goes here.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 3. To GND.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (collector)",
+    "text": "Electrically the collector. Insulate it if it touches a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Two NPN transistors in a Darlington pair, with a built-in antiparallel diode from collector to emitter."
+   }
+  ],
+  "gotchas": [
+   "The built-in diode conducts from emitter to collector, so it protects the transistor from a motor or relay spike without an extra diode.",
+   "The Darlington's saturation voltage is higher than a single transistor's: it dissipates more heat at the same current.",
+   "The 8 A rating needs a heatsink. The datasheet's 60 W is for a case at 25 C."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "STMicroelectronics BDX53B / BDX53C datasheet (PDF)",
+    "url": "https://www.st.com/resource/en/datasheet/bdx53c.pdf",
+    "used_for": "pin order from the schematic (B 1, C 2 with TAB, E 3), VCEO 100 V, IC 8 A, ICM 12 A, 60 W, built-in antiparallel diode"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+  "code": {
+   "title": "Switch a motor",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_bdx53c/switch_bdx53c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bdx53c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bdx53c/model.glb"
+ }
+}

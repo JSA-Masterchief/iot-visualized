@@ -1,0 +1,296 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74ls165a",
+  "name": "74LS165A 8-bit parallel-to-serial shift register",
+  "category": "ic",
+  "summary": "Loads eight parallel inputs at once, then shifts them out one bit at a time on QH. Turns eight switches into two wires.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "4.75 to 5.25 V (SN74LS)"
+   ],
+   [
+    "Function",
+    "8-bit parallel load, serial out"
+   ],
+   [
+    "Clock",
+    "active on rising edge"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SH_LD",
+    "name": "SH/LD*",
+    "kind": "sig_in",
+    "text": "Shift/load, active low: low copies the parallel inputs A..H into the register; high shifts.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "CLK",
+    "name": "CLK",
+    "kind": "sig_in",
+    "text": "Clock. Data shifts on the rising edge while CLK INH is low.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "E",
+    "kind": "sig_in",
+    "text": "Parallel data input E.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "F",
+    "name": "F",
+    "kind": "sig_in",
+    "text": "Parallel data input F.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "G",
+    "name": "G",
+    "kind": "sig_in",
+    "text": "Parallel data input G.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "H",
+    "name": "H",
+    "kind": "sig_in",
+    "text": "Parallel data input H.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "QH_N",
+    "name": "QH*",
+    "kind": "sig_out",
+    "text": "Complement of the last bit: the inverse of QH (pin 9).",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "QH",
+    "name": "QH",
+    "kind": "sig_out",
+    "text": "Serial data output: the last bit of the register. Read this one.",
+    "tags": [
+     "pin 9"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SER",
+    "name": "SER",
+    "kind": "sig_in",
+    "text": "Serial data input for shifting in. Tie to GND when unused.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "Parallel data input A (the first bit).",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "sig_in",
+    "text": "Parallel data input B.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "sig_in",
+    "text": "Parallel data input C.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "sig_in",
+    "text": "Parallel data input D.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "CLK_INH",
+    "name": "CLK INH",
+    "kind": "sig_in",
+    "text": "Clock inhibit, active high: when high the clock is ignored. Tie to GND to clock.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 4.75 to 5.25 V (5 V only: LS parts are not safe on 3.3 V). Put a 100 nF capacitor from here to GND, close to the chip.",
+    "tags": [
+     "pin 16",
+     "4.75-5.25 V"
+    ],
+    "accepts": [
+     4.75,
+     5.25
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Bipolar TTL 8-bit parallel-load shift register."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "SH/LD is active low: pull it low to load the inputs, then high to shift. Shifting while loading gives nonsense.",
+   "CLK INH (pin 15) must be low for the clock to work. A floating CLK INH blocks the clock.",
+   "The QH bar output (pin 7) is the inverse of QH (pin 9). Use one, not both, on the same bit.",
+   "LS inputs float HIGH: an open input reads as 1. Tie unused inputs to GND or 5V on purpose."
+  ],
+  "wiring": [
+   {
+    "pin": "SH_LD",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "CLK",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "QH",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "F",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "H",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "SER",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "CLK_INH",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI SN74LS165A datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ls165a.pdf",
+    "used_for": "pin numbers, recommended operating conditions, function"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-16_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet's pin drawing (top view, pin 1 at the notch).",
+  "code": {
+   "title": "Read eight switches over two wires",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ls_sr165/ls_sr165.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74ls165a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74ls165a/model.glb"
+ }
+}

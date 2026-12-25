@@ -1,0 +1,163 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-hat-proto",
+  "name": "M5Stack Hat Proto",
+  "category": "basic",
+  "summary": "A 35 x 24 mm perforated prototype Hat for StickC with 2.54 mm holes, with the Hat-Bus pins G26, G36 and G0 brought out to the board.",
+  "interfaces": [
+   "GPIO"
+  ],
+  "specs": [
+   [
+    "Holes",
+    "40 holes at 2.54 mm pitch, 1 mm hole size"
+   ],
+   [
+    "Bus GPIO",
+    "G0, G26, G36"
+   ],
+   [
+    "Product size",
+    "35.0 x 24.0 x 13.7 mm"
+   ],
+   [
+    "Package",
+    "Hat Proto, double-sided tape"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "5V_IN",
+    "name": "5V_IN",
+    "kind": "power",
+    "text": "5 V input on the Hat-Bus (docs name it 5V_IN). The docs do not say what it powers, so the example does not wire it.",
+    "tags": [
+     "bus pin"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V on the Hat-Bus (docs). The host supplies it; the example takes it from the board's 3V3 pin.",
+    "tags": [
+     "bus pin"
+    ],
+    "accepts": [
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "id": "BAT",
+    "name": "BAT",
+    "kind": "io",
+    "text": "Battery pin on the Hat-Bus (docs name it BAT). The docs do not say which way it flows for this Hat, so the example does not wire it.",
+    "tags": [
+     "bus pin"
+    ]
+   },
+   {
+    "id": "G0",
+    "name": "G0",
+    "kind": "strap",
+    "text": "GPIO 0 on the Hat-Bus (docs). It is a boot pin: a load that pulls it low at reset keeps the chip from starting normally.",
+    "tags": [
+     "bus pin"
+    ]
+   },
+   {
+    "id": "G36",
+    "name": "G36",
+    "kind": "input",
+    "text": "GPIO 36 on the Hat-Bus (docs). Input only: it cannot drive an output and has no internal pull-up or pull-down.",
+    "tags": [
+     "bus pin"
+    ]
+   },
+   {
+    "id": "G26",
+    "name": "G26",
+    "kind": "gpio",
+    "text": "GPIO 26 on the Hat-Bus (docs). A normal input or output pin on the host.",
+    "tags": [
+     "bus pin"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V on the Hat-Bus (docs). The docs name the pin but do not say what it powers for this Hat, so the example does not wire it.",
+    "tags": [
+     "bus pin"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground on the Hat-Bus.",
+    "tags": [
+     "bus pin"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "grid",
+    "name": "Perforated board",
+    "text": "The 2.54 mm hole grid you solder to. The holes are not modelled."
+   }
+  ],
+  "gotchas": [
+   "G0 is a boot pin. A load that pulls it low at reset keeps the chip from starting normally.",
+   "G36 is input only. It cannot drive an LED or a relay, and it has no internal pull-up or pull-down, so add your own resistor.",
+   "The docs do not say which holes are wired to which Hat-Bus pin. Test each pin with a meter before you rely on it."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "esp32-devkitc:J2_1"
+   },
+   {
+    "pin": "GND",
+    "to": "esp32-devkitc:J3_1"
+   },
+   {
+    "pin": "G26",
+    "to": "esp32-devkitc:J2_10"
+   },
+   {
+    "pin": "G36",
+    "to": "esp32-devkitc:J2_3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Hat Proto",
+    "url": "https://docs.m5stack.com/en/hat/Hat_Proto",
+    "used_for": "Hat-Bus pin names (front-view PinMap text), I2C address, specifications and Product Size, read from this page"
+   }
+  ],
+  "model_notes": "Overall size 35.0 x 24.0 x 13.7 mm is exact, from the docs Product Size. The Hat-Bus pin names and their front-view order are from the docs PinMap text. The bus pin positions along the bottom edge are placed by eye (about 0.5 mm). The chips, the case and the parts on top are simple boxes, placed by eye. The holes are not modelled, only the bus pins and the board.",
+  "code": {
+   "title": "Toggle G26 and read G36",
+   "fqbn": "esp32:esp32:esp32",
+   "libraries": [],
+   "file": "code/hat_proto_loop/hat_proto_loop.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-hat-proto/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-hat-proto/model.glb"
+ }
+}

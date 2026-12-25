@@ -1,0 +1,116 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tip29c",
+  "name": "TIP29C NPN power transistor",
+  "category": "basic",
+  "summary": "An NPN transistor in a TO-220 case for 100 V and 1 A. It switches a small load such as a buzzer, a fan or a 12 V lamp from a small base current.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN, TO-220"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "100 V (TIP29C)"
+   ],
+   [
+    "Collector current",
+    "1 A continuous, 3 A peak"
+   ],
+   [
+    "Power",
+    "30 W at case 25 C"
+   ],
+   [
+    "Saturation voltage",
+    "0.7 V max at 1 A with 125 mA of base current"
+   ],
+   [
+    "DC gain (hFE)",
+    "40 min at 0.2 A; 15 min at 1 A (sheet, VCE 4 V)"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 1. The control input, through a resistor (1 kOhm from a 5 V pin). Too little base current leaves it partly on and hot.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 2, and also the metal tab. The load's low side goes here. The tab is the collector.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 3. To GND.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (collector)",
+    "text": "Electrically the collector. Insulate it if it touches a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "A single NPN silicon die, collector on the back."
+   }
+  ],
+  "gotchas": [
+   "The sheet's saturation test point is 1 A with 125 mA of base current. A 1 kOhm resistor from a 5 V pin gives only about 4 mA, so keep the load to about 100 mA here.",
+   "The datasheet covers TIP29A, TIP29B and TIP29C. Only the TIP29C has the 100 V rating: check the suffix on your part.",
+   "The tab is the collector. Mount it on a heatsink only with an insulating washer, or keep it off the chassis."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "STMicroelectronics TIP29A / TIP29C datasheet (PDF)",
+    "url": "https://www.st.com/resource/en/datasheet/tip29c.pdf",
+    "used_for": "pin order from Figure 1 (B 1, C 2, E 3), VCEO 100 V, IC 1 A, 30 W, VCE(sat) and hFE table"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; pin order follows the datasheet. Tab height and the marking are approximate.",
+  "code": {
+   "title": "Switch a small load",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_tip29c/switch_tip29c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tip29c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tip29c/model.glb"
+ }
+}

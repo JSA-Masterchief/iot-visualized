@@ -1,0 +1,120 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "stepper-28byj48",
+  "name": "28BYJ-48 stepper motor",
+  "category": "output",
+  "summary": "A cheap 5 V geared stepper that moves in tiny exact steps: about 4,000 half-steps per turn of its output shaft. Usually sold with a ULN2003 board.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Rated voltage",
+    "5 V DC"
+   ],
+   [
+    "Phases",
+    "4 (unipolar, 5 wires)"
+   ],
+   [
+    "Stride angle",
+    "5.625 deg / 64"
+   ],
+   [
+    "Gear ratio",
+    "1/64 (nominal)"
+   ],
+   [
+    "Coil resistance",
+    "50 Ohm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "BLUE",
+    "name": "Blue (coil A)",
+    "kind": "lead",
+    "text": "Coil end, to ULN2003 OUT1 (IN1).",
+    "tags": [
+     "coil"
+    ]
+   },
+   {
+    "id": "PINK",
+    "name": "Pink (coil B)",
+    "kind": "lead",
+    "text": "Coil end, to OUT2.",
+    "tags": [
+     "coil"
+    ]
+   },
+   {
+    "id": "YELLOW",
+    "name": "Yellow (coil C)",
+    "kind": "lead",
+    "text": "Coil end, to OUT3.",
+    "tags": [
+     "coil"
+    ]
+   },
+   {
+    "id": "ORANGE",
+    "name": "Orange (coil D)",
+    "kind": "lead",
+    "text": "Coil end, to OUT4.",
+    "tags": [
+     "coil"
+    ]
+   },
+   {
+    "id": "RED",
+    "name": "Red (common)",
+    "kind": "power",
+    "text": "Centre tap of all coils: to +5 V.",
+    "tags": [
+     "common"
+    ],
+    "accepts": [
+     4.5,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "shaft",
+    "name": "Output shaft",
+    "text": "Two flats for a coupling; turns slowly but strongly thanks to the gearbox."
+   },
+   {
+    "id": "gears",
+    "name": "Gearbox (about 64:1)",
+    "text": "The motor itself takes 64 half-steps per turn; the gears multiply that to about 4,076 at the output. The exact ratio is not a round 64."
+   }
+  ],
+  "gotchas": [
+   "The red wire is the common supply, not a signal. The four coloured wires go to the driver.",
+   "It is slow: around 10-15 RPM at most before it starts skipping steps.",
+   "Each coil draws about 100 mA at 5 V, so drive it through a ULN2003, never straight from Arduino pins.",
+   "The gear ratio is close to, but not exactly, 64:1. Long moves drift slightly from the step count."
+  ],
+  "sources": [
+   {
+    "label": "Kiatronics 28BYJ-48 datasheet (PDF)",
+    "url": "https://microcontroller-course.web.cern.ch/Project_Material/resources/stepd-01-data-sheet-1143075.pdf",
+    "used_for": "voltage, phases, stride angle, gear ratio, coil resistance"
+   }
+  ],
+  "model_notes": "The 28 mm body follows the part name and datasheet; the rest of the geometry and the wire colours' positions are approximate.",
+  "code": {
+   "title": "One turn with the Stepper library",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Stepper"
+   ],
+   "file": "code/turn/turn.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/stepper-28byj48/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/stepper-28byj48/model.glb"
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "transistor-pn2222a",
+  "name": "PN2222A NPN transistor",
+  "category": "basic",
+  "summary": "A small current into the base lets a much bigger current flow from collector to emitter. It is how a 20 mA pin switches a relay, a motor or a strip of LEDs.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN, TO-92"
+   ],
+   [
+    "Collector current",
+    "1.0 A absolute max; rated for switching up to 500 mA"
+   ],
+   [
+    "Collector-emitter voltage",
+    "40 V max"
+   ],
+   [
+    "Gain (hFE)",
+    "100 to 300 at 150 mA"
+   ],
+   [
+    "Saturation",
+    "0.3 V at 150 mA (15 mA base)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Goes to ground in a low-side switch. All the current leaves here.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "The control input. Always through a resistor (1 kOhm is typical from a 5 V pin); it behaves like a diode to the emitter and would short the pin otherwise.",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Connects to the low side of the load (relay coil, motor). The load's other end goes to the supply.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "flat",
+    "name": "Flat face",
+    "text": "With the flat face toward you and the legs down, the pins read E, B, C from left to right for this part. Other transistors use different orders, so always check."
+   }
+  ],
+  "gotchas": [
+   "Base resistor, always. Without one the pin drives a diode straight to ground.",
+   "Pin orders differ between transistors in the same package. The PN2222A is E-B-C; the BC547 is C-B-E.",
+   "Put the load between the supply and the collector, not under the emitter.",
+   "Inductive loads (relays, motors) need a flyback diode across them."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi PN2222A datasheet (PDF)",
+    "url": "https://www.onsemi.com/pdf/datasheet/pn2222a-d.pdf",
+    "used_for": "pin order E-B-C, current, voltage, gain, saturation"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing follows the KiCad TO-92 footprint; pin order follows the onsemi datasheet.",
+  "code": {
+   "title": "Switch a relay through the transistor",
+   "file": "code/switch/switch.ino",
+   "fqbn": "arduino:avr:uno",
+   "libraries": []
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/transistor-pn2222a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/transistor-pn2222a/model.glb"
+ }
+}

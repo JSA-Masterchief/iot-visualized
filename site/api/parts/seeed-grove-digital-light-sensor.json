@@ -1,0 +1,120 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-digital-light-sensor",
+  "name": "Grove digital light sensor (TSL2561, I2C)",
+  "category": "sensor",
+  "summary": "A digital light sensor with a TSL2561 chip. It reports light level over I2C, so it needs no analog pin.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Supply voltage",
+    "3.3 to 5.1 V (wiki table)"
+   ],
+   [
+    "I2C address",
+    "0x29 (wiki)"
+   ],
+   [
+    "I2C speed",
+    "up to 400 kHz, Fast-Mode (wiki)"
+   ],
+   [
+    "Resolution",
+    "16-bit digital output (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "-30 to 70 C (wiki table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data line (wiki). Connect to the Uno's SDA pin (A4 on the classic Uno).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock line (wiki). Connect to the Uno's SCL pin (A5 on the classic Uno).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 3.3 to 5.1 V (wiki table). Use the Uno's 5V pin.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.1
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "tsl2561",
+    "name": "TSL2561 light-to-digital converter",
+    "text": "A light-to-digital converter with two light channels, controlled over I2C (wiki: sixteen registers and a command register)."
+   },
+   {
+    "id": "sensor_window",
+    "name": "Light window",
+    "text": "The window over the photodiodes. It passes the light the sensor reads."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives I2C address 0x29. If the bus scan finds nothing, check SDA and SCL before you check the chip.",
+   "The wiki's table gives a 3.3 V to 5.1 V supply, and the module has its own regulator (XC6206 per the wiki). Wire it to the Uno's 5V pin.",
+   "The sketch only scans the bus. Reading light levels needs the TSL2561 register map, which is not in this module's wiki page."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove Digital Light Sensor",
+    "url": "https://wiki.seeedstudio.com/Grove-Digital_Light_Sensor/",
+    "used_for": "TSL2561 chip, I2C address 0x29, Fast-Mode 400 kHz, 16-bit output, 3.3 to 5.1 V supply table, -30 to 70 C range, two I2C lines"
+   }
+  ],
+  "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The chip and light window are simplified boxes placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus for the sensor",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_i2c/scan_i2c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-digital-light-sensor/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-digital-light-sensor/model.glb"
+ }
+}

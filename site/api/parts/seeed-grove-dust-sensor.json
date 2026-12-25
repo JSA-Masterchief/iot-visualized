@@ -1,0 +1,126 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-dust-sensor",
+  "name": "Grove dust sensor (digital)",
+  "category": "sensor",
+  "summary": "A particle counter that measures how long its digital output stays LOW over 30 seconds. More dust means more LOW time.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "VCC",
+    "4.75 to 5.75 V (wiki table)"
+   ],
+   [
+    "Standby current supply",
+    "90 mA (wiki table)"
+   ],
+   [
+    "Detectable range",
+    "0 to 28,000 pcs/liter, or 0 to 8000 pcs/0.01 cf (wiki table)"
+   ],
+   [
+    "Output",
+    "negative logic digital: HIGH over 4.0 V (Rev.2) or 4.5 V in the later revision, LOW under 0.7 V (wiki)"
+   ],
+   [
+    "Particle size",
+    "detects particles larger than 1 um (wiki table)"
+   ],
+   [
+    "Dimensions",
+    "59 x 45 x 22 mm (wiki table)"
+   ],
+   [
+    "Operating temperature",
+    "0 to 45 C (wiki table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "sig_out",
+    "text": "Digital output: a negative-logic pulse train, with the LOW time showing dust density (wiki). The wiki wires it to D8.",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not used, per the wiki's direct-wiring table.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 4.75 to 5.75 V (wiki table). Use the Uno's 5V pin.",
+    "tags": [],
+    "accepts": [
+     4.75,
+     5.75
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chamber",
+    "name": "Sensing chamber",
+    "text": "A chamber where air is drawn through by a built-in heater (wiki: self-aspirated airflow). The output's LOW time reflects the particle count."
+   },
+   {
+    "id": "vent",
+    "name": "Air vent",
+    "text": "The inlet grille on the top of the chamber."
+   }
+  ],
+  "gotchas": [
+   "The output is not a concentration. It is a pulse train, and the wiki's demo turns the LOW time over 30 seconds into a ratio.",
+   "It is wired to D8 in the wiki's demo, and the sketch uses pulseIn on that pin. Use the same pin in the sketch.",
+   "The wiki's operating temperature is 0 to 45 C, and it uses a built-in heater. Do not expect good readings in very hot or cold rooms.",
+   "The wiki says the factory default configuration must not be changed. Leave the on-board settings alone."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D8"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove Dust Sensor",
+    "url": "https://wiki.seeedstudio.com/Grove-Dust_Sensor/",
+    "used_for": "VCC 4.75 to 5.75 V, 90 mA standby table, negative-logic output thresholds, 0 to 45 C, 59 x 45 x 22 mm dimensions, D8 wiring, LOW-time over 30 s method and the wiki's concentration curve"
+   }
+  ],
+  "model_notes": "The wiki gives 59 x 45 x 22 mm as the overall size. The board is the 59 x 45 mm footprint, and the chamber is a simplified box and vent placed by eye.",
+  "code": {
+   "title": "Read the dust ratio on D8",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_dust/read_dust.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-dust-sensor/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-dust-sensor/model.glb"
+ }
+}

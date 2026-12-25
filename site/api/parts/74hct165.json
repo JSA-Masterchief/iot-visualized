@@ -1,0 +1,309 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74hct165",
+  "name": "74HCT165 8-bit parallel-in serial-out shift register",
+  "category": "ic",
+  "summary": "Loads eight parallel inputs (A to H) and shifts them out one bit at a time on QH. Useful for reading many switches with few Arduino pins.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "4.5 V to 5.5 V (HCT)"
+   ],
+   [
+    "Function",
+    "8-bit parallel-in, serial-out shift register"
+   ],
+   [
+    "Outputs",
+    "QH (true) and QH (inverted)"
+   ],
+   [
+    "Input levels",
+    "TTL: VIH min 2 V, VIL max 0.8 V"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SHLD",
+    "name": "SH/LD (active LOW load)",
+    "kind": "sig_in",
+    "text": "LOW: load the parallel inputs A to H. HIGH: shifting is enabled.",
+    "tags": [
+     "pin 1"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "CLK",
+    "name": "CLK",
+    "kind": "sig_in",
+    "text": "Clock. Rising edge shifts when CLK INH is LOW.",
+    "tags": [
+     "pin 2"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "E",
+    "name": "E",
+    "kind": "sig_in",
+    "text": "Parallel input E.",
+    "tags": [
+     "pin 3"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "F",
+    "name": "F",
+    "kind": "sig_in",
+    "text": "Parallel input F.",
+    "tags": [
+     "pin 4"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "G",
+    "name": "G",
+    "kind": "sig_in",
+    "text": "Parallel input G.",
+    "tags": [
+     "pin 5"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "H",
+    "name": "H",
+    "kind": "sig_in",
+    "text": "Parallel input H.",
+    "tags": [
+     "pin 6"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "QHN",
+    "name": "QH (inverted)",
+    "kind": "sig_out",
+    "text": "Serial output, inverted.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "QH",
+    "name": "QH",
+    "kind": "sig_out",
+    "text": "Serial output: the last stage. After a load it shows H first, A last.",
+    "tags": [
+     "pin 9"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SER",
+    "name": "SER",
+    "kind": "sig_in",
+    "text": "Serial data input (for cascading).",
+    "tags": [
+     "pin 10"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "Parallel input A (the last bit out).",
+    "tags": [
+     "pin 11"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "sig_in",
+    "text": "Parallel input B.",
+    "tags": [
+     "pin 12"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "sig_in",
+    "text": "Parallel input C.",
+    "tags": [
+     "pin 13"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "sig_in",
+    "text": "Parallel input D.",
+    "tags": [
+     "pin 14"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "CLKINH",
+    "name": "CLK INH",
+    "kind": "sig_in",
+    "text": "Clock inhibit. HIGH stops the clock; LOW lets it shift.",
+    "tags": [
+     "pin 15"
+    ],
+    "min_high_v": 2.0
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Positive supply, 4.5 V to 5.5 V. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     4.5,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "The CMOS logic of this part: gates, flip-flops or switches, depending on the family, all on one silicon die."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "SH/LD LOW loads A to H; SH/LD HIGH shifts. Holding it LOW keeps the register loaded from the parallel inputs.",
+   "CLK INH HIGH stops the clock. Tie it LOW for normal shifting.",
+   "After a load the first bit out of QH is the one in stage H, and A comes out last. Count the bits in that order when you read them."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SHLD",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "CLK",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "QH",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "F",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "H",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "SER",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "CLKINH",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI SN74HCT165 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hct165.pdf",
+    "used_for": "pin drawing (top view), Table 8-1 (SH/LD, CLK INH active-HIGH inhibit), Table 5-1 pin functions, 4.5 V to 5.5 V supply"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet (pin table and top-view drawing).",
+  "code": {
+   "title": "Read one bit at a time",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_hct165/read_hct165.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74hct165/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74hct165/model.glb"
+ }
+}

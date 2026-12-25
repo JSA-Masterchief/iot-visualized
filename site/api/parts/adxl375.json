@@ -1,0 +1,146 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adxl375",
+  "name": "ADXL375 high-g accelerometer (Adafruit, STEMMA QT)",
+  "category": "sensor",
+  "summary": "An ADXL375 +-200 g three-axis accelerometer on a breakout with I2C and SPI, a 3.3 V regulator and STEMMA QT connectors.",
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Sensor",
+    "ADXL375 +-200 g three-axis accelerometer (product page)"
+   ],
+   [
+    "Range",
+    "+-200 g, fixed; cannot be changed (guide)"
+   ],
+   [
+    "Default I2C address",
+    "0x53 (default) or 0x1D (product page)"
+   ],
+   [
+    "Chip supply",
+    "2.0 to 3.6 V (guide)"
+   ],
+   [
+    "Survival",
+    "10,000 g shock (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in. Use the same voltage as your microcontroller logic: 5 V for an Arduino, 3 V for a Feather (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "3Vo",
+    "name": "3Vo",
+    "kind": "power",
+    "text": "3.3 V output of the regulator, up to 100 mA (guide). Do not feed power into it.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock, level shifted for 3 to 5 V logic, with a 10K pull-up (guide). It is SPI clock in SPI mode (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, level shifted for 3 to 5 V logic, with a 10K pull-up (guide). It is MOSI in SPI mode (guide).",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output. The guide describes two interrupt pins that can each be mapped to any interrupt; this header carries the one labelled INT.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "ADXL375 sensor (Eagle file U1)",
+    "text": "The accelerometer chip (Eagle file U1). The Eagle file labels this element ADXL343: the board is the same layout as the ADXL343 breakout, so the chip box is generic."
+   },
+   {
+    "id": "regulator",
+    "name": "3.3 V regulator (Eagle file U2)",
+    "text": "The AP2112K-3.3 regulator (Eagle file U2) that makes 3Vo from VIN."
+   }
+  ],
+  "gotchas": [
+   "The range is fixed at +-200 g and cannot be changed. The guide says code written for the ADXL345 or ADXL343 will mostly just work (guide).",
+   "CS is tied to 3V by default to select I2C mode (guide).",
+   "The guide describes two interrupt pins; this header carries the one labelled INT (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5374: ADXL375 - High G Accelerometer (+-200g) [STEMMA QT / Qwiic]",
+    "url": "https://www.adafruit.com/product/5374",
+    "used_for": "product name, +-200 g, I2C address 0x53 or 0x1D, 10,000 g shock survival, STEMMA QT connectors"
+   },
+   {
+    "label": "Adafruit ADXL375 learn guide, pinouts",
+    "url": "https://learn.adafruit.com/adafruit-adxl375",
+    "used_for": "VIN (5 V or 3 V by MCU), 3Vo output under 100 mA, GND, SCL, SDA, CS tied to 3V for I2C, INT pins, 2.0 to 3.6 V chip supply"
+   },
+   {
+    "label": "Adafruit ADXL375 Eagle file (Adafruit_ADXL375_PCB, Adafruit ADXL375.brd)",
+    "url": "https://github.com/adafruit/Adafruit_ADXL375_PCB",
+    "used_for": "board outline, holes, 6-pin header and its labels (VIN, 3Vo, GND, SCL, SDA, INT)"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads with silkscreen labels and surface-mount positions are exact, from https://github.com/adafruit/Adafruit_ADXL375_PCB (Adafruit ADXL375.brd). Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The Eagle file's chip element is named ADXL343 (the board is a copy of the ADXL343 layout). The header and outline are the ADXL375 board's own file.",
+  "code": {
+   "title": "Find the ADXL375 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_adxl375/find_adxl375.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adxl375/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adxl375/model.glb"
+ }
+}

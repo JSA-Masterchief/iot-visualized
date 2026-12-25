@@ -1,0 +1,124 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tsop38238",
+  "name": "IR receiver (TSOP38238)",
+  "category": "sensor",
+  "summary": "Reads TV remotes. It only responds to infrared flashing at 38 kHz and turns the bursts into clean digital pulses.",
+  "interfaces": [
+   "Digital pulse"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "2.0 to 5.5 V"
+   ],
+   [
+    "Carrier",
+    "38 kHz"
+   ],
+   [
+    "Output",
+    "active low (low while a burst is received)"
+   ],
+   [
+    "Supply current",
+    "3 mA max"
+   ],
+   [
+    "Size",
+    "5.0 x 6.95 x 4.8 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "sig_out",
+    "drives_v": "vcc",
+    "text": "Goes low while it sees 38 kHz infrared, high otherwise. The high level is the supply voltage, so power it from 3.3 V on 3.3 V boards.",
+    "tags": [
+     "pin 1",
+     "active low"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "VS",
+    "name": "VS",
+    "kind": "power",
+    "accepts": [
+     2.0,
+     5.5
+    ],
+    "text": "Power, 2.0 to 5.5 V.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "lens",
+    "name": "Lens and filter",
+    "text": "The dark dome is a filter that passes infrared and blocks most visible light."
+   },
+   {
+    "id": "chip",
+    "name": "Receiver chip",
+    "text": "A photodiode, amplifier, 38 kHz band-pass filter and demodulator, so you get pulses instead of raw light."
+   }
+  ],
+  "gotchas": [
+   "Pin orders differ between IR receivers (some are GND-VS-OUT). This one is OUT, GND, VS.",
+   "Remotes using other carriers (36 or 40 kHz) still work at short range, but weaker.",
+   "Point it away from sunlight and fluorescent lamps; they jam it."
+  ],
+  "wiring": [
+   {
+    "pin": "VS",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "OUT",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Vishay TSOP382 datasheet (PDF)",
+    "url": "https://www.vishay.com/docs/82491/tsop382.pdf",
+    "used_for": "pinout, supply range, carrier, dimensions, current"
+   },
+   {
+    "label": "KiCad footprint Vishay_MINICAST-3Pin",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/OptoDevice.pretty/Vishay_MINICAST-3Pin.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Body size and pin order follow the Vishay datasheet; lead spacing follows KiCad's MINICAST footprint. The dome size is approximate.",
+  "code": {
+   "title": "Print remote button codes",
+   "file": "code/ir_codes/ir_codes.ino",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "IRremote"
+   ]
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tsop38238/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tsop38238/model.glb"
+ }
+}
