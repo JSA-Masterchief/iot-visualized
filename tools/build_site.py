@@ -33,7 +33,7 @@ LOGO = ('<svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4
 SITE_URL = "https://jsa-masterchief.github.io/iot-visualized/"
 
 
-def head(title, desc, depth, path="", image=None, ld=None):
+def head(title, desc, depth, path="", image=None, ld=None, noindex=False):
     """path: the page's path under SITE_URL (for canonical and share tags); image: absolute share image URL."""
     up = "../" * depth
     url = SITE_URL + path
@@ -44,7 +44,8 @@ def head(title, desc, depth, path="", image=None, ld=None):
               f'<meta property="og:url" content="{url}"><meta property="og:image" content="{img}">'
               f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}">'
               f'<meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{img}">'
-              f'<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">')
+              f'<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">'
+              + ('<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'))
     if ld:
         social += '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>'
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -167,17 +168,20 @@ def gallery(comps):
             f'<h3>{E(c["name"])}</h3><p>{E(c["summary"])}</p><div class="foot">{v}{tags}</div></div></a>')
     chips = '<button class="chip" aria-pressed="true" data-cat="all">All</button>' + "".join(
         f'<button class="chip" aria-pressed="false" data-cat="{k}">{CAT[k]}</button>' for k in cats)
-    page = head("IoT Visualized: every pin, in 3D",
-                f"Interactive 3D models of {len(comps)} boards, sensors, chips and modules, with every pin explained from its datasheet, every wire checked and every sketch compiled.", 0,
-                path="", ld={"@context": "https://schema.org", "@type": "WebSite", "name": "IoT Visualized", "url": SITE_URL,
+    page = head(f"IoT Visualized: interactive 3D pinouts for Arduino, ESP32, Raspberry Pi and {len(comps)} parts",
+                f"IoT Visualized: free interactive 3D pinout diagrams for {len(comps)} Arduino, ESP32, Raspberry Pi Pico boards, sensors, chips and modules. Tap any pin to see what it does, sourced from the datasheet, with checked wiring and compiled sketches.", 0,
+                path="", ld={"@context": "https://schema.org", "@type": "WebSite", "name": "IoT Visualized", "alternateName": ["IoT Visualised", "iot-visualized"], "url": SITE_URL,
+                             "description": "Interactive 3D pinout diagrams for IoT boards, sensors and modules.",
+                             "sameAs": ["https://github.com/JSA-Masterchief/iot-visualized"],
+                             "author": {"@type": "Person", "name": "JSA-Masterchief", "url": "https://github.com/JSA-Masterchief"},
                              "license": "https://creativecommons.org/licenses/by-sa/4.0/",
                              "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "?q={query}",
                                                  "query-input": "required name=query"}})
     page += f"""<body>{bar(0)}<main>
 <section class="hero"><div class="wrap">
-<div class="eyebrow"><b>●</b> IoT Visualized</div>
+<div class="eyebrow"><b>●</b> IoT Visualized · 3D pinouts for Arduino, ESP32, Raspberry Pi and more</div>
 <h1>Every pin,<br><span>in 3D.</span></h1>
-<p class="lead">Rotate a board, tap a pin, and see what it can do and the mistake people make with it. Every fact links to the datasheet it came from, every wiring example is checked by a script, and every sketch compiles.</p>
+<p class="lead">Interactive 3D pinout diagrams for {len(comps)} boards, sensors, chips and modules. Rotate a board, tap a pin, and see what it can do and the mistake people make with it. Every fact links to the datasheet it came from, every wiring example is checked by a script, and every sketch compiles.</p>
 <div class="stats"><span class="stat"><b>{len(comps)}</b> parts</span><span class="stat"><b>{n_pins}</b> pins explained</span><span class="stat"><b>{n_wires}</b> wires checked</span><span class="stat"><b>{n_src}</b> sources cited</span></div>
 </div></section>
 <section class="wrap" id="parts">
@@ -285,7 +289,8 @@ def component_page(c, comps_by_id, boards):
         (SITE / "components" / cid / "wokwi-diagram.json").write_text(json.dumps(diagram, indent=1), encoding="utf-8")
         wokwi_link = (f'<a href="wokwi-diagram.json" download="diagram.json" title="In a new Wokwi Arduino Uno project, '
                       f'replace diagram.json with this file">simulate in Wokwi (diagram.json)</a>')
-    page = head(f"{c['name']} pinout in 3D · IoT Visualized", c["summary"], 2, path=f"components/{cid}/",
+    page = head(f"{c['name']} pinout: interactive 3D diagram · IoT Visualized",
+                f"{c['name']} pinout in 3D: what every one of its {len(c['pins'])} pins does, from the datasheet. " + c["summary"], 2, path=f"components/{cid}/",
                 image=SITE_URL + f"components/{cid}/thumb.webp", ld=part_ld(c))
     page += f"""<body>{bar(2)}<main class="wrap">
 <div class="crumbs"><a href="../../">Parts</a> / {E(CAT[c['category']])} / {E(c['name'])}</div>
@@ -455,7 +460,8 @@ def plan_page():
 def write_sitemap(comps):
     urls = [SITE_URL, SITE_URL + "compat/", SITE_URL + "plan/", SITE_URL + "projects/"]
     urls += [SITE_URL + f"projects/{p}/" for p in check.load_projects()] + [SITE_URL + f"components/{c['id']}/" for c in comps]
-    body = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
+    today = __import__("datetime").date.today().isoformat()
+    body = "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>'
                                       f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>', encoding="utf-8")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
@@ -491,7 +497,7 @@ def card_page(c):
         f'<td>{E(", ".join(cap_label(x) for x in p.get("caps", [])))}</td></tr>' for p in c["pins"])
     specs = "".join(f"<dt>{E(k)}</dt><dd>{E(v)}</dd>" for k, v in c["specs"][:8])
     gotchas = "".join(f"<li>{E(g)}</li>" for g in c["gotchas"][:3])
-    page = head(f"{c['name']} pinout card · IoT Visualized", f"Printable pinout card for the {c['name']}.", 2,
+    page = head(f"{c['name']} pinout card · IoT Visualized", f"Printable pinout card for the {c['name']}.", 2, noindex=True,
                 path=f"components/{cid}/card.html", image=SITE_URL + f"components/{cid}/thumb.webp")
     page += f"""<body class="card-page"><main class="pcard">
 <header><div><div class="eyebrow">IoT Visualized · {E(ONE[c['category']])}</div><h1>{E(c['name'])}</h1><p>{E(c['summary'])}</p></div>
