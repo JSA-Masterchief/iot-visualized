@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tilt meter with an MPU-6050 · IoT Visualized projects</title><meta name="description" content="An MPU-6050 on the Pico&#x27;s I2C0 bus (GP4 and GP5) reads the board&#x27;s roll and pitch from gravity and prints them."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="canonical" href="https://jsa-masterchief.github.io/iot-visualized/projects/pico-mpu6050-tilt/"><meta property="og:type" content="website"><meta property="og:site_name" content="IoT Visualized"><meta property="og:title" content="Tilt meter with an MPU-6050 · IoT Visualized projects"><meta property="og:description" content="An MPU-6050 on the Pico&#x27;s I2C0 bus (GP4 and GP5) reads the board&#x27;s roll and pitch from gravity and prints them."><meta property="og:url" content="https://jsa-masterchief.github.io/iot-visualized/projects/pico-mpu6050-tilt/"><meta property="og:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tilt meter with an MPU-6050 · IoT Visualized projects"><meta name="twitter:description" content="An MPU-6050 on the Pico&#x27;s I2C0 bus (GP4 and GP5) reads the board&#x27;s roll and pitch from gravity and prints them."><meta name="twitter:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../../sw.js"))</script></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../compat/">Will it work?</a><a href="../../plan/">Plan a build</a><a href="../../projects/">Projects</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap tool">
+<div class="crumbs"><a href="../">Projects</a> / Tilt meter with an MPU-6050</div>
+<div class="eyebrow"><b>●</b> intermediate project</div><h1>Tilt meter with an MPU-6050</h1><p class="lead">An MPU-6050 on the Pico&#x27;s I2C0 bus (GP4 and GP5) reads the board&#x27;s roll and pitch from gravity and prints them.</p>
+<div class="pchips"><a class="pchip" href="../../components/raspberry-pi-pico/"><img src="../../components/raspberry-pi-pico/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>Raspberry Pi Pico</span></a><a class="pchip" href="../../components/mpu6050/"><img src="../../components/mpu6050/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>MPU-6050 accelerometer and gyro (Adafruit)</span></a></div>
+<section class="sec"><h2>Wiring</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to (Raspberry Pi Pico pin or another part)</th></tr></thead><tbody><tr><td>MPU-6050 accelerometer and gyro (Adafruit)</td><td>VIN</td><td>3V3(OUT)</td></tr><tr><td>MPU-6050 accelerometer and gyro (Adafruit)</td><td>GND</td><td>GND</td></tr><tr><td>MPU-6050 accelerometer and gyro (Adafruit)</td><td>SCL</td><td>GP5</td></tr><tr><td>MPU-6050 accelerometer and gyro (Adafruit)</td><td>SDA</td><td>GP4</td></tr></tbody></table></div>
+<p class="note">Every wire is run through the same checker that guards the part pages. <a href="../../plan/?board=raspberry-pi-pico&parts=mpu6050">Open this build in the planner</a> to change pins.</p></section>
+<section class="sec"><h2>Steps</h2><ol class="steps"><li>Wire the MPU-6050: VIN to 3V3 (pin 36), GND to GND (pin 13), SCL to GP5 (pin 7), SDA to GP4 (pin 6). These are the Pico&#x27;s default I2C0 pins.</li><li>In the Arduino IDE Library Manager, install Adafruit MPU6050 and Adafruit Unified Sensor.</li><li>Select the board Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload the sketch.</li><li>Open the Serial Monitor at 115200 baud. Lay the board flat: roll and pitch read close to 0.</li><li>Tilt the board 30 degrees to one side. Roll changes to about 30 or -30, and the sign shows the direction.</li><li>Next: light an LED when the absolute value of roll is over 45 degrees. Note that moving the board adds acceleration, so the angle is only true when the board is still.</li></ol></section>
+<section class="sec"><h2>Code</h2><div class="code"><header>mpu6050_tilt.ino<span>Adafruit MPU6050, Adafruit Unified Sensor</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// MPU-6050 tilt on the Pico&#x27;s I2C0 bus (SDA GP4, SCL GP5). Roll and pitch come from gravity.</span>
+<span class="c">// Wiring: VIN to 3V3, GND to GND, SCL to GP5, SDA to GP4.</span>
+<span class="pp">#include &lt;Wire.h&gt;</span>
+<span class="pp">#include &lt;Adafruit_MPU6050.h&gt;</span>
+<span class="pp">#include &lt;Adafruit_Sensor.h&gt;</span>
+
+Adafruit_MPU6050 mpu;
+
+<span class="kw">void</span> setup() {
+  Serial.begin(<span class="n">115200</span>);
+  Wire.setSDA(<span class="n">4</span>);     <span class="c">// I2C0 SDA on GP4</span>
+  Wire.setSCL(<span class="n">5</span>);     <span class="c">// I2C0 SCL on GP5</span>
+  Wire.begin();
+
+  <span class="kw">if</span> (!mpu.begin()) {
+    Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;No MPU-6050 found. Check GP4 (SDA), GP5 (SCL), 3V3 and GND.&quot;</span>);
+    <span class="kw">while</span> (<span class="kw">true</span>) delay(<span class="n">1000</span>);
+  }
+  mpu.setAccelerometerRange(MPU6050_RANGE_2_G);
+}
+
+<span class="kw">void</span> loop() {
+  sensors_event_t accel, gyro, temp;
+  mpu.getEvent(&amp;accel, &amp;gyro, &amp;temp);
+
+  <span class="kw">float</span> ax = accel.acceleration.x;
+  <span class="kw">float</span> ay = accel.acceleration.y;
+  <span class="kw">float</span> az = accel.acceleration.z;
+
+  <span class="c">// Angles of the board relative to flat, found from the direction of gravity.</span>
+  <span class="kw">float</span> roll = atan2(ay, az) * <span class="n">180.0</span> / PI;
+  <span class="kw">float</span> pitch = atan2(-ax, sqrt(ay * ay + az * az)) * <span class="n">180.0</span> / PI;
+
+  Serial.pr<span class="kw">int</span>(<span class="s">&quot;roll &quot;</span>);
+  Serial.pr<span class="kw">int</span>(roll, <span class="n">1</span>);
+  Serial.pr<span class="kw">int</span>(<span class="s">&quot;  pitch &quot;</span>);
+  Serial.pr<span class="kw">int</span>(pitch, <span class="n">1</span>);
+  Serial.pr<span class="kw">int</span>(<span class="s">&quot;  gyro z &quot;</span>);
+  Serial.pr<span class="kw">int</span>ln(gyro.gyro.z, <span class="n">2</span>);
+
+  delay(<span class="n">100</span>);
+}
+</code></pre></div>
+<p class="note">Compiled for rp2040:rp2040:rpipico with arduino-cli on every build.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span>© JSA-Masterchief · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, code MIT: reuse with credit (<a href="https://github.com/JSA-Masterchief/iot-visualized#using-this-project">how to credit</a>) · <a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · <a href="https://github.com/JSA-Masterchief/iot-visualized/issues/new/choose">report a mistake</a></span></div></footer>
+<script>document.querySelector('.copy').onclick=e=>{navigator.clipboard.writeText(document.querySelector('.code pre').innerText);e.target.textContent='copied';setTimeout(()=>e.target.textContent='copy',1400)}</script></body></html>

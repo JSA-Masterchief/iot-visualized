@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PIR motion alarm · IoT Visualized projects</title><meta name="description" content="A PIR motion sensor sets off a piezo buzzer for one second each time it sees movement."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="canonical" href="https://jsa-masterchief.github.io/iot-visualized/projects/pir-motion-alarm/"><meta property="og:type" content="website"><meta property="og:site_name" content="IoT Visualized"><meta property="og:title" content="PIR motion alarm · IoT Visualized projects"><meta property="og:description" content="A PIR motion sensor sets off a piezo buzzer for one second each time it sees movement."><meta property="og:url" content="https://jsa-masterchief.github.io/iot-visualized/projects/pir-motion-alarm/"><meta property="og:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="PIR motion alarm · IoT Visualized projects"><meta name="twitter:description" content="A PIR motion sensor sets off a piezo buzzer for one second each time it sees movement."><meta name="twitter:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../../sw.js"))</script></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../compat/">Will it work?</a><a href="../../plan/">Plan a build</a><a href="../../projects/">Projects</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap tool">
+<div class="crumbs"><a href="../">Projects</a> / PIR motion alarm</div>
+<div class="eyebrow"><b>●</b> beginner project</div><h1>PIR motion alarm</h1><p class="lead">A PIR motion sensor sets off a piezo buzzer for one second each time it sees movement.</p>
+<div class="pchips"><a class="pchip" href="../../components/arduino-uno-r3/"><img src="../../components/arduino-uno-r3/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>Arduino UNO R3</span></a><a class="pchip" href="../../components/dfrobot-pir-motion-sen0018/"><img src="../../components/dfrobot-pir-motion-sen0018/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>DFRobot Gravity digital infrared motion sensor (SEN0018)</span></a><a class="pchip" href="../../components/seeed-grove-buzzer/"><img src="../../components/seeed-grove-buzzer/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>Grove buzzer (piezo, digital)</span></a></div>
+<section class="sec"><h2>Wiring</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to (Arduino UNO R3 pin or another part)</th></tr></thead><tbody><tr><td>DFRobot Gravity digital infrared motion sensor (SEN0018)</td><td>OUT</td><td>D2</td></tr><tr><td>DFRobot Gravity digital infrared motion sensor (SEN0018)</td><td>VCC</td><td>5V</td></tr><tr><td>DFRobot Gravity digital infrared motion sensor (SEN0018)</td><td>GND</td><td>GND</td></tr><tr><td>Grove buzzer (piezo, digital)</td><td>SIG</td><td>D6</td></tr><tr><td>Grove buzzer (piezo, digital)</td><td>VCC</td><td>5V</td></tr><tr><td>Grove buzzer (piezo, digital)</td><td>GND</td><td>GND</td></tr></tbody></table></div>
+<p class="note">Every wire is run through the same checker that guards the part pages. <a href="../../plan/?board=arduino-uno-r3&parts=dfrobot-pir-motion-sen0018,seeed-grove-buzzer">Open this build in the planner</a> to change pins.</p></section>
+<section class="sec"><h2>Steps</h2><ol class="steps"><li>Wire the PIR module: OUT to D2, VCC to 5V, GND to GND_1. Set its jumper to H (repeatable) and turn the latency potentiometer to its shortest setting.</li><li>Wire the Grove buzzer: SIG to D6, VCC to 5V, GND to GND_2. It is a piezo with its own circuit, so no transistor is needed.</li><li>Install no libraries. Upload pir_alarm.ino and open the Serial Monitor at 9600 baud.</li><li>Wait for the word &#x27;armed&#x27;. The PIR needs about 2 seconds to settle after power-up, and it reads motion wrongly before that.</li><li>Wave a hand in front of the PIR. The Serial Monitor prints &#x27;motion&#x27; and the buzzer sounds for about one second.</li><li>If the alarm sounds when the room is still, the module&#x27;s output polarity is the other way round. The component notes say LOW means motion, so check the PIR&#x27;s own datasheet and swap LOW and HIGH in the test if needed.</li><li>Try: change ALARM_MS from 1000 to 3000 for a longer alarm.</li></ol></section>
+<section class="sec"><h2>Code</h2><div class="code"><header>pir_motion_alarm.ino<span>arduino:avr:uno</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// PIR motion alarm: when the SEN0018 sees movement on D2, the Grove buzzer on D6 sounds.</span>
+<span class="c">// Wiring: PIR OUT -&gt; D2, VCC -&gt; 5V, GND -&gt; GND_1</span>
+<span class="c">//         buzzer SIG -&gt; D6, VCC -&gt; 5V, GND -&gt; GND_2</span>
+<span class="c">// The component notes say the output goes LOW on motion, so LOW counts as motion here.</span>
+
+<span class="kw">const</span> <span class="kw">int</span> PIR_PIN = <span class="n">2</span>;
+<span class="kw">const</span> <span class="kw">int</span> BUZZER_PIN = <span class="n">6</span>;
+<span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">long</span> ALARM_MS = <span class="n">1000</span>;     <span class="c">// sound for one second after each motion</span>
+<span class="kw">const</span> <span class="kw">int</span> BUZZER_HZ = <span class="n">2300</span>;              <span class="c">// the buzzer is loudest near 2300 Hz</span>
+
+<span class="kw">unsigned</span> <span class="kw">long</span> alarmUntil = <span class="n">0</span>;
+<span class="kw">int</span> last = <span class="kw">HIGH</span>;
+
+<span class="kw">void</span> setup() {
+  pinMode(PIR_PIN, <span class="kw">INPUT</span>);
+  pinMode(BUZZER_PIN, <span class="kw">OUTPUT</span>);
+  Serial.begin(<span class="n">9600</span>);
+  delay(<span class="n">2000</span>);                           <span class="c">// let the sensor settle after power-up</span>
+  Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;armed&quot;</span>);
+}
+
+<span class="kw">void</span> loop() {
+  <span class="kw">int</span> now = digitalRead(PIR_PIN);
+  <span class="kw">if</span> (now != last) {
+    last = now;
+    <span class="kw">if</span> (now == <span class="kw">LOW</span>) {                    <span class="c">// motion seen</span>
+      Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;motion&quot;</span>);
+      alarmUntil = millis() + ALARM_MS;
+    }
+  }
+
+  <span class="kw">if</span> (millis() &lt; alarmUntil) {
+    tone(BUZZER_PIN, BUZZER_HZ);
+  } <span class="kw">else</span> {
+    noTone(BUZZER_PIN);
+  }
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span>© JSA-Masterchief · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, code MIT: reuse with credit (<a href="https://github.com/JSA-Masterchief/iot-visualized#using-this-project">how to credit</a>) · <a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · <a href="https://github.com/JSA-Masterchief/iot-visualized/issues/new/choose">report a mistake</a></span></div></footer>
+<script>document.querySelector('.copy').onclick=e=>{navigator.clipboard.writeText(document.querySelector('.code pre').innerText);e.target.textContent='copied';setTimeout(()=>e.target.textContent='copy',1400)}</script></body></html>

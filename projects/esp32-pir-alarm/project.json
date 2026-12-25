@@ -1,0 +1,25 @@
+{
+  "id": "esp32-pir-alarm",
+  "title": "PIR alarm",
+  "summary": "An HC-SR501 motion sensor on the ESP32 lights an LED when it sees movement and keeps it on for five seconds after the last motion.",
+  "level": "beginner",
+  "board": "esp32-devkitc",
+  "parts": [{"ref": "pir", "id": "hc-sr501"}, {"ref": "alarm", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "pir:VCC", "to": "J2_19"},
+    {"from": "pir:OUT", "to": "J2_11"},
+    {"from": "pir:GND", "to": "J2_14"},
+    {"from": "alarm:A", "to": "J2_10", "via": "220 Ohm"},
+    {"from": "alarm:K", "to": "J3_1"}
+  ],
+  "steps": [
+    "Wire the HC-SR501: VCC to 5V (the sensor needs 5 V to run), GND to GND, OUT to GPIO27. Its OUT pin swings to 3.3 V, so it is safe on the ESP32. Do not put any 5 V signal on a GPIO.",
+    "Wire the alarm LED: anode to GPIO26 through 220 Ohm, cathode to GND.",
+    "Set the sensor's time pot to its shortest hold. The sketch does the holding, so the sensor's own hold can stay short.",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. The sketch waits about a minute while the sensor settles, then prints Armed.",
+    "Walk in front of the sensor. The LED lights and Motion! prints. Stand still: Clear prints and the LED goes off five seconds after the last motion.",
+    "Next: change HOLD_MS to 20000 and see the LED stay on for twenty seconds after you leave the sensor's view."
+  ],
+  "code": {"file": "code/pir_alarm/pir_alarm.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

@@ -1,0 +1,23 @@
+{
+  "id": "esp32-oled-clock",
+  "title": "OLED clock",
+  "summary": "A 128 x 32 OLED on the ESP32's I2C bus shows an hours:minutes:seconds clock that starts counting at reset.",
+  "level": "beginner",
+  "board": "esp32-devkitc",
+  "parts": [{"ref": "oled", "id": "adafruit-oled-128x32-i2c"}],
+  "wiring": [
+    {"from": "oled:VIN", "to": "J2_1"},
+    {"from": "oled:GND", "to": "J3_1"},
+    {"from": "oled:SCL", "to": "J3_3"},
+    {"from": "oled:SDA", "to": "J3_6"}
+  ],
+  "steps": [
+    "Wire the OLED: VIN to 3V3, GND to GND, SCL to GPIO22 (the default SCL), SDA to GPIO21 (the default SDA). Leave RST open.",
+    "In the Arduino IDE Library Manager, install Adafruit SSD1306 and Adafruit GFX Library.",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch.",
+    "The screen lights within a second and shows 00:00:00. If it stays dark, open the Serial Monitor at 115200 baud: a message names the problem. Check that SDA and SCL are not swapped.",
+    "Watch the seconds count up. Press EN on the board to reset it: the clock starts again from 00:00:00, because the board has no real-time clock.",
+    "Next: wire a BME280 to the same two I2C wires. The two parts use different addresses, so they share the bus."
+  ],
+  "code": {"file": "code/oled_clock/oled_clock.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

@@ -79,6 +79,38 @@ def load_projects():
     return out
 
 
+def check_link(a, b, w, va=None, vb=None):
+    """Problems with joining pin a of one part to pin b of another (va/vb: each part's supply voltage)."""
+    out = []
+    ka, kb = a["kind"], b["kind"]
+    if "nc" in (ka, kb):
+        out.append("a not-connected pin is wired")
+    if (ka == "gnd") != (kb == "gnd"):
+        out.append(f"{a['name']} and {b['name']}: ground may only join ground")
+    outs = ("sig_out",)
+    if ka in outs and kb in outs:
+        out.append(f"two outputs ({a['name']}, {b['name']}) are tied together")
+    for src, dst, vs in ((a, b, va), (b, a, vb)):
+        if src["kind"] == "anode" or dst["kind"] == "anode":
+            other = dst if src["kind"] == "anode" else src
+            if other["kind"] in ("sig_out", "power") and not w.get("via"):
+                out.append(f"an LED anode driven from {other['name']} needs a series resistor ('via')")
+            break
+    for src, dst, vs in ((a, b, va), (b, a, vb)):
+        if src["kind"] in ("sig_out", "io") and dst["kind"] in ("sig_in", "io"):
+            drives = src.get("drives_v", 0)
+            if drives == "vcc":
+                drives = vs or 0
+            need = dst.get("min_high_v", 0)
+            if need and drives and drives < need and not w.get("via"):
+                out.append(f"{src['name']} gives {drives} V for a high, but {dst['name']} needs {need} V")
+        if src["kind"] == "power" and "volts" in src and dst["kind"] == "power" and "accepts" in dst:
+            lo, hi = dst["accepts"]
+            if not (lo <= src["volts"] <= hi):
+                out.append(f"{src['name']} supplies {src['volts']} V but {dst['name']} accepts {lo}-{hi} V")
+    return out
+
+
 def check_project(pid, pj, comps, errs):
     E = lambda m: errs.append(f"project {pid}: {m}")
     for k in ("id", "title", "summary", "level", "board", "parts", "wiring", "steps", "code"):
@@ -95,18 +127,34 @@ def check_project(pid, pj, comps, errs):
             E(f"part '{p.get('id')}' does not exist"); continue
         refs[p["ref"]] = comps[p["id"]]
     bpins = {q["id"]: q for q in board["pins"]}
-    supply = {}
+    # A part's supply: the board rail its power pin is wired to, or (like supply_of) the highest rail one of its
+    # plain leads is wired to, e.g. a potentiometer's end on 5V.
+    supply, lead_v = {}, {}
     for w in pj.get("wiring", []):
         ref, _, pin = w.get("from", "").partition(":")
         if ref in refs and w.get("to") in bpins:
             sp = next((q for q in refs[ref]["pins"] if q["id"] == pin), None)
-            if sp and sp["kind"] == "power":
-                supply[ref] = bpins[w["to"]].get("volts")
+            bq = bpins[w["to"]]
+            if sp and bq["kind"] == "power":
+                if sp["kind"] == "power":
+                    supply[ref] = bq.get("volts")
+                else:
+                    lead_v[ref] = max(lead_v.get(ref, 0), bq.get("volts") or 0)
+    for ref, v in lead_v.items():
+        supply.setdefault(ref, v)
     for w in pj.get("wiring", []):
         ref, _, pin = w.get("from", "").partition(":")
         if ref not in refs:
             E(f"wire from unknown part ref '{ref}'"); continue
         sp = next((q for q in refs[ref]["pins"] if q["id"] == pin), None)
+        if ":" in w.get("to", ""):                       # part-to-part wire, e.g. a 74HC595 output to an LED
+            ref2, _, pin2 = w["to"].partition(":")
+            tp = next((q for q in refs.get(ref2, {}).get("pins", []) if q["id"] == pin2), None)
+            if not sp or not tp:
+                E(f"wire {w['from']} -> {w['to']}: unknown part or pin"); continue
+            for m in check_link(sp, tp, w, supply.get(ref), supply.get(ref2)):
+                E(f"{w['from']} -> {w['to']}: {m}")
+            continue
         bp = bpins.get(w.get("to"))
         if not sp:
             E(f"{ref} has no pin '{pin}'"); continue

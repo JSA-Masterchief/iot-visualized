@@ -1,0 +1,30 @@
+{
+  "id": "button-counter-7seg",
+  "title": "Button counter on a 7-segment display",
+  "summary": "Each press of a push button adds one, and the total shows on a 7-segment digit from 0 to 9.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [{"ref": "digit", "id": "seven-segment-5161as"}, {"ref": "button", "id": "push-button"}],
+  "wiring": [
+    {"from": "digit:A", "to": "D2", "via": "220 Ohm"},
+    {"from": "digit:B", "to": "D3", "via": "220 Ohm"},
+    {"from": "digit:C", "to": "D4", "via": "220 Ohm"},
+    {"from": "digit:D", "to": "D5", "via": "220 Ohm"},
+    {"from": "digit:E", "to": "D6", "via": "220 Ohm"},
+    {"from": "digit:F", "to": "D7", "via": "220 Ohm"},
+    {"from": "digit:G", "to": "D8", "via": "220 Ohm"},
+    {"from": "digit:DP", "to": "D9", "via": "220 Ohm"},
+    {"from": "digit:COM_3", "to": "GND_1"},
+    {"from": "button:1a", "to": "D10"},
+    {"from": "button:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the eight segments, each through its own 220 Ohm resistor: a to D2, b to D3, c to D4, d to D5, e to D6, f to D7, g to D8, dp to D9.",
+    "Wire the common pin (COM_3) to GND_1. This display has a common cathode, so the segments light when their pin goes HIGH.",
+    "Wire the push button: one leg to D10, and the leg across from it to GND_2. The button's legs come in joined pairs, so pick legs on opposite corners.",
+    "Upload button_counter.ino. No library is needed. The digit should show 0.",
+    "Press the button once: the digit shows 1. Keep pressing and it goes up to 9, then wraps back to 0.",
+    "If one press counts two or more times, the bounce is getting through. Raise the 25 ms in the sketch to 50."
+  ],
+  "code": {"file": "code/button_counter_7seg/button_counter_7seg.ino", "fqbn": "arduino:avr:uno", "libraries": []}
+}

@@ -1,0 +1,26 @@
+{
+  "id": "pir-motion-alarm",
+  "title": "PIR motion alarm",
+  "summary": "A PIR motion sensor sets off a piezo buzzer for one second each time it sees movement.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [{"ref": "pir", "id": "dfrobot-pir-motion-sen0018"}, {"ref": "buzzer", "id": "seeed-grove-buzzer"}],
+  "wiring": [
+    {"from": "pir:OUT", "to": "D2"},
+    {"from": "pir:VCC", "to": "5V"},
+    {"from": "pir:GND", "to": "GND_1"},
+    {"from": "buzzer:SIG", "to": "D6"},
+    {"from": "buzzer:VCC", "to": "5V"},
+    {"from": "buzzer:GND", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the PIR module: OUT to D2, VCC to 5V, GND to GND_1. Set its jumper to H (repeatable) and turn the latency potentiometer to its shortest setting.",
+    "Wire the Grove buzzer: SIG to D6, VCC to 5V, GND to GND_2. It is a piezo with its own circuit, so no transistor is needed.",
+    "Install no libraries. Upload pir_alarm.ino and open the Serial Monitor at 9600 baud.",
+    "Wait for the word 'armed'. The PIR needs about 2 seconds to settle after power-up, and it reads motion wrongly before that.",
+    "Wave a hand in front of the PIR. The Serial Monitor prints 'motion' and the buzzer sounds for about one second.",
+    "If the alarm sounds when the room is still, the module's output polarity is the other way round. The component notes say LOW means motion, so check the PIR's own datasheet and swap LOW and HIGH in the test if needed.",
+    "Try: change ALARM_MS from 1000 to 3000 for a longer alarm."
+  ],
+  "code": {"file": "code/pir_motion_alarm/pir_motion_alarm.ino", "fqbn": "arduino:avr:uno", "libraries": []}
+}

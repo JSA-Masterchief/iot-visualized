@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Button interrupt and LED · IoT Visualized projects</title><meta name="description" content="A button on GP14 raises an interrupt on each press, and the code toggles an LED on GP15 and counts the presses."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="canonical" href="https://jsa-masterchief.github.io/iot-visualized/projects/pico-button-interrupt/"><meta property="og:type" content="website"><meta property="og:site_name" content="IoT Visualized"><meta property="og:title" content="Button interrupt and LED · IoT Visualized projects"><meta property="og:description" content="A button on GP14 raises an interrupt on each press, and the code toggles an LED on GP15 and counts the presses."><meta property="og:url" content="https://jsa-masterchief.github.io/iot-visualized/projects/pico-button-interrupt/"><meta property="og:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Button interrupt and LED · IoT Visualized projects"><meta name="twitter:description" content="A button on GP14 raises an interrupt on each press, and the code toggles an LED on GP15 and counts the presses."><meta name="twitter:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../../sw.js"))</script></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../compat/">Will it work?</a><a href="../../plan/">Plan a build</a><a href="../../projects/">Projects</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap tool">
+<div class="crumbs"><a href="../">Projects</a> / Button interrupt and LED</div>
+<div class="eyebrow"><b>●</b> intermediate project</div><h1>Button interrupt and LED</h1><p class="lead">A button on GP14 raises an interrupt on each press, and the code toggles an LED on GP15 and counts the presses.</p>
+<div class="pchips"><a class="pchip" href="../../components/raspberry-pi-pico/"><img src="../../components/raspberry-pi-pico/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>Raspberry Pi Pico</span></a><a class="pchip" href="../../components/push-button/"><img src="../../components/push-button/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>Push button (6 x 6 mm)</span></a><a class="pchip" href="../../components/led-5mm/"><img src="../../components/led-5mm/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>LED, 5 mm red</span></a></div>
+<section class="sec"><h2>Wiring</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to (Raspberry Pi Pico pin or another part)</th></tr></thead><tbody><tr><td>Push button (6 x 6 mm)</td><td>1</td><td>GP14</td></tr><tr><td>Push button (6 x 6 mm)</td><td>2</td><td>GND</td></tr><tr><td>LED, 5 mm red</td><td>Anode (+)</td><td>GP15 <span class="via">via 220 Ohm</span></td></tr><tr><td>LED, 5 mm red</td><td>Cathode (-)</td><td>GND</td></tr></tbody></table></div>
+<p class="note">Every wire is run through the same checker that guards the part pages. <a href="../../plan/?board=raspberry-pi-pico&parts=push-button,led-5mm">Open this build in the planner</a> to change pins.</p></section>
+<section class="sec"><h2>Steps</h2><ol class="steps"><li>Wire the button: leg 1a to GP14 (pin 19), leg 2b to GND (pin 18). Legs 1a and 1b are one pair that is always joined, so the switch works across the two pairs.</li><li>Wire the LED: anode to GP15 (pin 20) through 220 Ohm, cathode to GND (pin 23).</li><li>Select the board Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload the sketch. No library is needed.</li><li>Open the Serial Monitor at 115200 baud. Press once: the count reads 1 and the LED lights. Press again: 2 and the LED goes off.</li><li>Hold the button down. The count stays the same, because the interrupt fires on the press, not while the button is held.</li><li>Next: set DEBOUNCE_MS to 0 and press quickly. Extra counts appear, because the switch bounces. The 30 ms setting filters them out.</li></ol></section>
+<section class="sec"><h2>Code</h2><div class="code"><header>button_interrupt.ino<span>rp2040:rp2040:rpipico</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// A button on GP14 counts presses with an interrupt. Each press toggles the LED on GP15.</span>
+<span class="c">// Wiring: button leg 1a to GP14, leg 2b to GND. LED anode to GP15 through 220 Ohm, cathode to GND.</span>
+<span class="c">// GP14 uses the internal pull-up, so the pin reads HIGH until the button pulls it LOW.</span>
+
+<span class="kw">const</span> <span class="kw">int</span> BUTTON_PIN = <span class="n">14</span>;
+<span class="kw">const</span> <span class="kw">int</span> LED_PIN = <span class="n">15</span>;
+<span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">long</span> DEBOUNCE_MS = <span class="n">30</span>;   <span class="c">// ignore contact bounce for this long after a press</span>
+
+volatile <span class="kw">unsigned</span> <span class="kw">long</span> presses = <span class="n">0</span>;
+volatile <span class="kw">unsigned</span> <span class="kw">long</span> lastPressMs = <span class="n">0</span>;
+
+<span class="kw">void</span> onPress() {                        <span class="c">// runs when GP14 falls from HIGH to LOW</span>
+  <span class="kw">unsigned</span> <span class="kw">long</span> now = millis();
+  <span class="kw">if</span> (now - lastPressMs &gt; DEBOUNCE_MS) {
+    presses++;
+    lastPressMs = now;
+  }
+}
+
+<span class="kw">void</span> setup() {
+  Serial.begin(<span class="n">115200</span>);
+  pinMode(BUTTON_PIN, <span class="kw">INPUT</span>_PULLUP);
+  pinMode(LED_PIN, <span class="kw">OUTPUT</span>);
+  attachInterrupt(BUTTON_PIN, onPress, FALLING);
+}
+
+<span class="kw">void</span> loop() {
+  static <span class="kw">unsigned</span> <span class="kw">long</span> shown = <span class="n">0</span>;
+  <span class="kw">unsigned</span> <span class="kw">long</span> n;
+
+  noInterrupts();
+  n = presses;
+  <span class="kw">int</span>errupts();
+
+  <span class="kw">if</span> (n != shown) {
+    shown = n;
+    <span class="kw">bool</span> on = (n % <span class="n">2</span>) == <span class="n">1</span>;
+    digitalWrite(LED_PIN, on ? <span class="kw">HIGH</span> : <span class="kw">LOW</span>);
+    Serial.pr<span class="kw">int</span>(<span class="s">&quot;press &quot;</span>);
+    Serial.pr<span class="kw">int</span>(n);
+    Serial.pr<span class="kw">int</span>ln(on ? <span class="s">&quot;  LED on&quot;</span> : <span class="s">&quot;  LED off&quot;</span>);
+  }
+}
+</code></pre></div>
+<p class="note">Compiled for rp2040:rp2040:rpipico with arduino-cli on every build.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span>© JSA-Masterchief · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, code MIT: reuse with credit (<a href="https://github.com/JSA-Masterchief/iot-visualized#using-this-project">how to credit</a>) · <a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · <a href="https://github.com/JSA-Masterchief/iot-visualized/issues/new/choose">report a mistake</a></span></div></footer>
+<script>document.querySelector('.copy').onclick=e=>{navigator.clipboard.writeText(document.querySelector('.code pre').innerText);e.target.textContent='copied';setTimeout(()=>e.target.textContent='copy',1400)}</script></body></html>

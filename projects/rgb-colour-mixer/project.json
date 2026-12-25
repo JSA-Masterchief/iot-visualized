@@ -1,0 +1,94 @@
+{
+  "id": "rgb-colour-mixer",
+  "title": "RGB colour mixer",
+  "summary": "Three knobs set the red, green and blue brightness of one RGB LED, so you can mix any colour.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "rgb",
+      "id": "rgb-led"
+    },
+    {
+      "ref": "red",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "green",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "blue",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "rgb:R",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "rgb:G",
+      "to": "D10",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "rgb:B",
+      "to": "D11",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "rgb:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "red:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "red:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "red:CW",
+      "to": "5V"
+    },
+    {
+      "from": "green:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "green:WIPER",
+      "to": "A1"
+    },
+    {
+      "from": "green:CW",
+      "to": "5V"
+    },
+    {
+      "from": "blue:CCW",
+      "to": "GND_3"
+    },
+    {
+      "from": "blue:WIPER",
+      "to": "A2"
+    },
+    {
+      "from": "blue:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the RGB LED. Its longest leg is the common cathode: that one goes to GND_1. The other three legs (R, G, B) each go through a 220 Ohm resistor to D9, D10 and D11.",
+    "Upload rgb_colour_mixer.ino. No library is needed. Open the Serial Monitor at 9600 baud to see the three values.",
+    "Turn the red knob to one end and the others to the opposite end. The LED should glow red. Then do the same with green and blue.",
+    "Turn all three knobs partway to mix a colour. Watch the Serial Monitor to see which values give which colour.",
+    "Try: change the map() output range from 0 to 255 to 0 to 127 to make the LED less bright at full turn."
+  ],
+  "code": {
+    "file": "code/rgb_colour_mixer/rgb_colour_mixer.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

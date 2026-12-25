@@ -1,0 +1,63 @@
+{
+  "id": "pot-oled-meter",
+  "title": "Knob meter on an OLED",
+  "summary": "A potentiometer sets a percentage and a bar on a 128x32 I2C OLED screen.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "screen",
+      "id": "adafruit-oled-128x32-i2c"
+    },
+    {
+      "ref": "knob",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "screen:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "screen:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "screen:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "screen:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "knob:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "knob:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "knob:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the OLED: VIN to 5V, GND to GND_1, SCL to the SCL pin and SDA to the SDA pin. Those two pins sit on the header next to AREF.",
+    "Install 'Adafruit SSD1306' and 'Adafruit GFX Library' from the Library Manager, then upload pot_oled_meter.ino.",
+    "The screen shows a percentage and a bar along the bottom. Turn the knob and both should follow.",
+    "Turn the knob to each end: the screen should read 0 % and 100 %, and the bar should empty and fill.",
+    "If the screen stays blank, check the wiring. The sketch uses address 0x3C, which is the usual address for these boards. Run the I2C scanner sketch to see yours.",
+    "Try: change the text size from 2 to 1 and show the raw value from 0 to 1023 instead of the percentage."
+  ],
+  "code": {
+    "file": "code/pot_oled_meter/pot_oled_meter.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit SSD1306",
+      "Adafruit GFX Library"
+    ]
+  }
+}

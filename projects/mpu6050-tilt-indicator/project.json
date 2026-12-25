@@ -1,0 +1,26 @@
+{
+  "id": "mpu6050-tilt-indicator",
+  "title": "MPU-6050 tilt indicator",
+  "summary": "An MPU-6050 reads the board's tilt over I2C, and an LED lights when it leans more than 30 degrees from flat.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [{"ref": "imu", "id": "mpu6050"}, {"ref": "lamp", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "imu:VIN", "to": "5V"},
+    {"from": "imu:GND", "to": "GND_1"},
+    {"from": "imu:SCL", "to": "A5"},
+    {"from": "imu:SDA", "to": "A4"},
+    {"from": "lamp:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the MPU-6050 breakout: VIN to 5V, GND to GND_1, SCL to A5, SDA to A4. It talks I2C, so the two data wires are shared with the bus.",
+    "Wire the LED: anode through a 220 Ohm resistor to D9, cathode to GND_2.",
+    "Install no libraries. Upload tilt_indicator.ino and open the Serial Monitor at 9600 baud.",
+    "Hold the board flat. The tilt should read close to 0 degrees and the LED stays off.",
+    "Tilt the board sideways past 30 degrees. The LED lights, whichever way you tilt it.",
+    "If the readings look like nonsense, check that SDA and SCL are not swapped. The sketch expects the sensor at address 0x68.",
+    "Try: change TILT_DEG to 45. Gyros drift over time, so this sketch uses only the accelerometer and is less accurate while the board is moving."
+  ],
+  "code": {"file": "code/mpu6050_tilt_indicator/mpu6050_tilt_indicator.ino", "fqbn": "arduino:avr:uno", "libraries": []}
+}

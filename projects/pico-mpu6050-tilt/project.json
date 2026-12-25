@@ -1,0 +1,23 @@
+{
+  "id": "pico-mpu6050-tilt",
+  "title": "Tilt meter with an MPU-6050",
+  "summary": "An MPU-6050 on the Pico's I2C0 bus (GP4 and GP5) reads the board's roll and pitch from gravity and prints them.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [{"ref": "imu", "id": "mpu6050"}],
+  "wiring": [
+    {"from": "imu:VIN", "to": "3V3"},
+    {"from": "imu:GND", "to": "GND_13"},
+    {"from": "imu:SCL", "to": "GP5"},
+    {"from": "imu:SDA", "to": "GP4"}
+  ],
+  "steps": [
+    "Wire the MPU-6050: VIN to 3V3 (pin 36), GND to GND (pin 13), SCL to GP5 (pin 7), SDA to GP4 (pin 6). These are the Pico's default I2C0 pins.",
+    "In the Arduino IDE Library Manager, install Adafruit MPU6050 and Adafruit Unified Sensor.",
+    "Select the board Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload the sketch.",
+    "Open the Serial Monitor at 115200 baud. Lay the board flat: roll and pitch read close to 0.",
+    "Tilt the board 30 degrees to one side. Roll changes to about 30 or -30, and the sign shows the direction.",
+    "Next: light an LED when the absolute value of roll is over 45 degrees. Note that moving the board adds acceleration, so the angle is only true when the board is still."
+  ],
+  "code": {"file": "code/mpu6050_tilt/mpu6050_tilt.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit MPU6050", "Adafruit Unified Sensor"]}
+}

@@ -397,7 +397,13 @@ def project_pages(projects, by_id):
             ref, _, pin = w["from"].partition(":")
             sp = next(q for q in refs[ref]["pins"] if q["id"] == pin)
             extra = f' <span class="via">via {E(w["via"])}</span>' if w.get("via") else ""
-            rows.append(f'<tr><td>{E(refs[ref]["name"])}</td><td>{E(sp["name"])}</td><td>{E(bp[w["to"]]["name"])}{extra}</td></tr>')
+            if ":" in w["to"]:                                   # part-to-part wire
+                r2, _, p2 = w["to"].partition(":")
+                tp = next(q for q in refs[r2]["pins"] if q["id"] == p2)
+                dest = f'{E(refs[r2]["name"])} {E(tp["name"])}'
+            else:
+                dest = E(bp[w["to"]]["name"])
+            rows.append(f'<tr><td>{E(refs[ref]["name"])}</td><td>{E(sp["name"])}</td><td>{dest}{extra}</td></tr>')
         steps = "".join(f"<li>{E(s)}</li>" for s in pj["steps"])
         code_src = (ROOT / "projects" / pid / pj["code"]["file"]).read_text(encoding="utf-8")
         libs = pj["code"].get("libraries") or []
@@ -407,7 +413,7 @@ def project_pages(projects, by_id):
 <div class="crumbs"><a href="../">Projects</a> / {E(pj['title'])}</div>
 <div class="eyebrow"><b>●</b> {E(pj['level'])} project</div><h1>{E(pj['title'])}</h1><p class="lead">{E(pj['summary'])}</p>
 <div class="pchips">{parts_html}</div>
-<section class="sec"><h2>Wiring</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>{E(board['name'])} pin</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<section class="sec"><h2>Wiring</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to ({E(board['name'])} pin or another part)</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="note">Every wire is run through the same checker that guards the part pages. <a href="{plan}">Open this build in the planner</a> to change pins.</p></section>
 <section class="sec"><h2>Steps</h2><ol class="steps">{steps}</ol></section>
 <section class="sec"><h2>Code</h2><div class="code"><header>{E(Path(pj['code']['file']).name)}<span>{E(', '.join(libs) if libs else pj['code']['fqbn'])}</span><button class="copy" type="button">copy</button></header><pre><code>{highlight(code_src)}</code></pre></div>

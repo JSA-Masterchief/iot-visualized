@@ -1,0 +1,166 @@
+{
+  "sources": [
+    {
+      "label": "ArduinoCore-renesas 1.6.0, variants/UNOWIFIR4/pinmux.inc (flags per RA4M1 port pin: PWM, ANALOG, INTERRUPT, SDA/SCL, MOSI/MISO/SCK, SCI RX/TX, CAN, DAC)",
+      "url": "https://github.com/arduino/ArduinoCore-renesas/blob/1.6.0/variants/UNOWIFIR4/pinmux.inc",
+      "used_for": "which peripheral functions each port pin can take"
+    },
+    {
+      "label": "ArduinoCore-renesas 1.6.0, variants/UNOWIFIR4/variant.cpp (g_pin_cfg table and initVariant)",
+      "url": "https://github.com/arduino/ArduinoCore-renesas/blob/1.6.0/variants/UNOWIFIR4/variant.cpp",
+      "used_for": "which RA4M1 port pin each Arduino pin number (D0-D13, A0-A5) uses, and the pins set up for PWM at startup (3, 5, 6, 9, 10, 11)"
+    },
+    {
+      "label": "ArduinoCore-renesas 1.6.0, variants/UNOWIFIR4/pins_arduino.h (PIN_CAN0_TX/RX = D10/D13, WIRE_SDA/SCL, SPI, UART2 defines)",
+      "url": "https://github.com/arduino/ArduinoCore-renesas/blob/1.6.0/variants/UNOWIFIR4/pins_arduino.h",
+      "used_for": "default SDA, SCL, SPI, UART, CAN and LED pins"
+    },
+    {
+      "label": "Arduino UNO R4 WiFi full pinout (ABX00087), pages 1 and 4",
+      "url": "https://docs.arduino.cc/resources/pinouts/ABX00087-full-pinout.pdf",
+      "used_for": "board labels: ~ PWM pins, SPI and I2C names, CAN (CTX0 on D10, CRX0 on D13), interrupt (IRQ) numbers, AN analog labels, DA0 on A0, ESP32-S3 header labels"
+    },
+    {
+      "label": "Arduino UNO R4 WiFi documentation",
+      "url": "https://docs.arduino.cc/hardware/uno-r4-wifi/",
+      "used_for": "board page that links the pinout and the header names"
+    },
+    {
+      "label": "ESP32-S3 datasheet (Espressif), Table 2-4 IO MUX Functions, Section 2.3.4 (GPIO restrictions), Section 3 Boot Configurations and Table 3-1, Table 2-8 analog functions",
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+      "used_for": "function of GPIO0, GPIO41, GPIO42, GPIO43 and GPIO44 (JTAG, UART0, strapping, RTC) on the ESP32-S3 header"
+    }
+  ],
+  "pins": {
+    "A0": {
+      "caps": ["adc", "dac"],
+      "src": [0, 1, 3],
+      "note": "The only DAC output on this board (DA0). It is also analog input AN009."
+    },
+    "A1": {
+      "caps": ["adc", "interrupt"],
+      "src": [0, 1, 3]
+    },
+    "A2": {
+      "caps": ["adc", "interrupt"],
+      "src": [0, 1, 3]
+    },
+    "A3": {
+      "caps": ["adc", "interrupt"],
+      "src": [0, 1, 3]
+    },
+    "A4": {
+      "caps": ["adc", "i2c_sda", "interrupt"],
+      "src": [0, 1, 2, 3],
+      "note": "Same pin as D18/SDA. Use one or the other, not both."
+    },
+    "A5": {
+      "caps": ["adc", "i2c_scl", "interrupt"],
+      "src": [0, 1, 2, 3],
+      "note": "Same pin as D19/SCL. See A4."
+    },
+    "D0": {
+      "caps": ["uart_rx", "interrupt"],
+      "src": [0, 1, 2, 3],
+      "note": "UART RX (SCI2). It goes to the RA4M1, not to the ESP32-S3."
+    },
+    "D1": {
+      "caps": ["uart_tx", "interrupt"],
+      "src": [0, 1, 2, 3],
+      "note": "UART TX (SCI2). It goes to the RA4M1, not to the ESP32-S3."
+    },
+    "D2": {
+      "caps": ["interrupt"],
+      "src": [0, 1, 2, 3]
+    },
+    "D3": {
+      "caps": ["pwm", "interrupt"],
+      "src": [0, 1, 2, 3]
+    },
+    "D4": {
+      "caps": [],
+      "src": [0, 3],
+      "note": "Plain digital pin. The docs show only a timer output (GTIOC0B) for it. CAN is not on this pin: CAN is on D10 (CTX0) and D13 (CRX0)."
+    },
+    "D5": {
+      "caps": ["pwm"],
+      "src": [0, 1, 2, 3]
+    },
+    "D6": {
+      "caps": ["pwm", "interrupt"],
+      "src": [0, 1, 2, 3]
+    },
+    "D7": {
+      "caps": [],
+      "src": [0, 3],
+      "note": "Plain digital pin. The docs show only a timer output (GTIOC3B) for it."
+    },
+    "D8": {
+      "caps": ["interrupt"],
+      "src": [0, 1, 2, 3]
+    },
+    "D9": {
+      "caps": ["pwm"],
+      "src": [0, 1, 2, 3]
+    },
+    "D10": {
+      "caps": ["pwm", "can_tx", "spi_cs", "adc"],
+      "src": [0, 1, 2, 3],
+      "note": "CAN transmit (CTX0). Also SPI slave select (SSLA0) and analog input AN019 in the docs."
+    },
+    "D11": {
+      "caps": ["pwm", "interrupt", "spi_mosi"],
+      "src": [0, 1, 2, 3],
+      "note": "SPI MOSI (COPIA in the docs)."
+    },
+    "D12": {
+      "caps": ["interrupt", "spi_miso"],
+      "src": [0, 1, 2, 3],
+      "note": "SPI MISO (CIPOA in the docs)."
+    },
+    "D13": {
+      "caps": ["led", "spi_sck", "can_rx", "adc"],
+      "src": [0, 1, 2, 3],
+      "note": "Also drives the onboard LED (LED_BUILTIN). CAN receive (CRX0). SPI clock (RSPCKA) and analog input AN020 in the docs."
+    },
+    "AREF": {
+      "note": "Analog reference input. It has no digital pin number, so it is not a digital I/O pin.",
+      "src": [3]
+    },
+    "SDA": {
+      "caps": ["i2c_sda"],
+      "src": [2, 3],
+      "note": "Same signal as A4 (WIRE_SDA_PIN 18 in the core)."
+    },
+    "SCL": {
+      "caps": ["i2c_scl"],
+      "src": [2, 3],
+      "note": "Same signal as A5 (WIRE_SCL_PIN 19 in the core)."
+    },
+    "ESP_IO42": {
+      "caps": ["jtag"],
+      "src": [5, 3],
+      "note": "GPIO42 of the ESP32-S3 (MTMS), a JTAG debug pin. 3.3 V logic only."
+    },
+    "ESP_IO41": {
+      "caps": ["jtag"],
+      "src": [5, 3],
+      "note": "GPIO41 of the ESP32-S3 (MTDI), a JTAG debug pin. 3.3 V logic only."
+    },
+    "ESP_TXD0": {
+      "caps": ["uart_tx"],
+      "src": [5, 3],
+      "note": "GPIO43, UART0 transmit of the ESP32-S3. The datasheet says UART0 is often used for debugging."
+    },
+    "ESP_DOWNLOAD": {
+      "caps": ["strap", "rtc"],
+      "src": [5, 3],
+      "note": "GPIO0, a boot-mode strapping pin. Held low during reset, the ESP32-S3 enters download mode. It has a weak pull-up, so it reads high when nothing pulls it down."
+    },
+    "ESP_RXD0": {
+      "caps": ["uart_rx"],
+      "src": [5, 3],
+      "note": "GPIO44, UART0 receive of the ESP32-S3."
+    }
+  }
+}

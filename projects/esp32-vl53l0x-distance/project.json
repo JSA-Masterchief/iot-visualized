@@ -1,0 +1,60 @@
+{
+  "id": "esp32-vl53l0x-distance",
+  "title": "Laser distance alarm",
+  "summary": "A VL53L0X laser distance sensor on the ESP32's I2C bus prints the distance in millimetres and lights an LED when something is closer than 200 mm.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [
+    {
+      "ref": "tof",
+      "id": "vl53l0x"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "tof:VIN",
+      "to": "J2_1"
+    },
+    {
+      "from": "tof:GND",
+      "to": "J2_14"
+    },
+    {
+      "from": "tof:SCL",
+      "to": "J3_3"
+    },
+    {
+      "from": "tof:SDA",
+      "to": "J3_6"
+    },
+    {
+      "from": "led:A",
+      "to": "J2_8",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "J3_7"
+    }
+  ],
+  "steps": [
+    "Wire the VL53L0X: VIN to 3V3, GND to GND, SCL to GPIO22, SDA to GPIO21. Leave XSHUT open, so the sensor starts on its own.",
+    "Wire the LED: anode to GPIO33 through 220 Ohm, cathode to GND.",
+    "In the Arduino IDE Library Manager, install Adafruit VL53L0X.",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. The Serial Monitor at 115200 baud should print VL53L0X ready.",
+    "Hold a book about 10 cm in front of the sensor. The distance drops and the LED lights, because it is under 200 mm.",
+    "Point the sensor at a far wall. Past about 1.2 m the sketch prints Out of range.",
+    "Next: change NEAR_MM to 500 and see the LED come on from farther away."
+  ],
+  "code": {
+    "file": "code/vl53l0x_distance/vl53l0x_distance.ino",
+    "fqbn": "esp32:esp32:esp32",
+    "libraries": [
+      "Adafruit_VL53L0X"
+    ]
+  }
+}

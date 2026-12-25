@@ -1,0 +1,25 @@
+{
+  "id": "pico-soil-moisture",
+  "title": "Soil moisture monitor",
+  "summary": "A capacitive soil probe on the Pico's ADC0 pin (GP26) prints a 0 to 100 percent moisture reading and lights an LED when the soil is dry.",
+  "level": "beginner",
+  "board": "raspberry-pi-pico",
+  "parts": [{"ref": "soil", "id": "dfrobot-capacitive-soil-sen0193"}, {"ref": "dry", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "soil:GND_1", "to": "GND_3"},
+    {"from": "soil:VCC", "to": "3V3"},
+    {"from": "soil:SIG", "to": "GP26"},
+    {"from": "dry:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "dry:K", "to": "GND_8"}
+  ],
+  "steps": [
+    "Wire the probe: GND to GND (pin 3), VCC to 3V3 (pin 36), SIG to GP26 (pin 31, ADC0). The probe's output stays under 3.0 V, so the 3.3 V board reads it safely.",
+    "Wire the LED: anode to GP15 (pin 20) through 220 Ohm, cathode to GND (pin 8).",
+    "Select the board Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Hold the probe in dry air and note the raw number. Stand it in a glass of water to the probe's line and note that number too.",
+    "Put the two numbers into AIR_RAW and WATER_RAW, then upload again. Only the sensing end of the probe goes in the water; keep the board and wires dry.",
+    "Push the probe into a pot of soil. Below 30 percent the LED lights and DRY prints.",
+    "Next: change DRY_PERCENT to 50 and water the soil until the LED goes off."
+  ],
+  "code": {"file": "code/soil_moisture/soil_moisture.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": []}
+}

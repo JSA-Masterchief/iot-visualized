@@ -1,0 +1,58 @@
+{
+  "id": "servo-sweep-pot",
+  "title": "Servo follows a knob",
+  "summary": "Turn a 10 kOhm potentiometer and an SG90 servo arm turns to the same angle.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "arm",
+      "id": "servo-sg90"
+    },
+    {
+      "ref": "knob",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "arm:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "arm:SIG",
+      "to": "D9"
+    },
+    {
+      "from": "arm:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "knob:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "knob:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "knob:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the SG90 servo: red to 5V, brown to GND_1, orange (signal) to D9.",
+    "Install the Servo library if your IDE does not already have it, then upload servo_pot.ino.",
+    "Turn the knob slowly. The servo arm turns to match. One end of the knob gives about 0 degrees, the other end about 180.",
+    "Open the Serial Monitor at 9600 baud. Each line shows the raw knob value (0 to 1023) and the angle it maps to.",
+    "If the servo buzzes or resets when it moves, the board's 5V pin cannot supply it. Power the servo from its own 5V supply and join that supply's GND to the board's GND.",
+    "Try: change the map() limits to 30 and 150 to stop the arm at a smaller range."
+  ],
+  "code": {
+    "file": "code/servo_sweep_pot/servo_sweep_pot.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Servo"
+    ]
+  }
+}

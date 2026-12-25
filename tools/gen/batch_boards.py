@@ -110,6 +110,9 @@ for p in ev["pins"]:
         p.update(kind="analog", warn=False, text=f"Analog input {p['id'][1]}.", tags=[f"ADC{p['id'][1]}"])
 setp(ev["pins"], "D0", text="RX of Serial1. USB goes through a separate chip (an ATSAMD11), so Serial is USB and D0/D1 are Serial1.", tags=["Serial1 RX"], kind="gpio")
 setp(ev["pins"], "D1", text="TX of Serial1.", tags=["Serial1 TX"], kind="gpio")
+# On the ATmega4809 the default SPI chip select is D8 (PIN_SPI_SS = 8 in the megaAVR core), not D10 as on the classic Nano.
+setp(ev["pins"], "D10", tags=["PWM"])
+setp(ev["pins"], "D8", tags=["SPI SS"])
 setp(ev["pins"], "VIN", text="Input to the onboard regulator (see the datasheet's power tree for the allowed range).", tags=["regulated to 5 V"])
 ev_build = head_of(src("arduino-nano"), "# mini-B USB") + '''
 # Nano Every: micro-USB, ATmega4809 and an ATSAMD11 USB bridge (approximate placement)

@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PIR alarm · IoT Visualized projects</title><meta name="description" content="An HC-SR501 motion sensor on the ESP32 lights an LED when it sees movement and keeps it on for five seconds after the last motion."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="canonical" href="https://jsa-masterchief.github.io/iot-visualized/projects/esp32-pir-alarm/"><meta property="og:type" content="website"><meta property="og:site_name" content="IoT Visualized"><meta property="og:title" content="PIR alarm · IoT Visualized projects"><meta property="og:description" content="An HC-SR501 motion sensor on the ESP32 lights an LED when it sees movement and keeps it on for five seconds after the last motion."><meta property="og:url" content="https://jsa-masterchief.github.io/iot-visualized/projects/esp32-pir-alarm/"><meta property="og:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="PIR alarm · IoT Visualized projects"><meta name="twitter:description" content="An HC-SR501 motion sensor on the ESP32 lights an LED when it sees movement and keeps it on for five seconds after the last motion."><meta name="twitter:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../../sw.js"))</script></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../compat/">Will it work?</a><a href="../../plan/">Plan a build</a><a href="../../projects/">Projects</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap tool">
+<div class="crumbs"><a href="../">Projects</a> / PIR alarm</div>
+<div class="eyebrow"><b>●</b> beginner project</div><h1>PIR alarm</h1><p class="lead">An HC-SR501 motion sensor on the ESP32 lights an LED when it sees movement and keeps it on for five seconds after the last motion.</p>
+<div class="pchips"><a class="pchip" href="../../components/esp32-devkitc/"><img src="../../components/esp32-devkitc/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>ESP32-DevKitC V4</span></a><a class="pchip" href="../../components/hc-sr501/"><img src="../../components/hc-sr501/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>HC-SR501 PIR motion sensor</span></a><a class="pchip" href="../../components/led-5mm/"><img src="../../components/led-5mm/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>LED, 5 mm red</span></a></div>
+<section class="sec"><h2>Wiring</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to (ESP32-DevKitC V4 pin or another part)</th></tr></thead><tbody><tr><td>HC-SR501 PIR motion sensor</td><td>VCC</td><td>5V</td></tr><tr><td>HC-SR501 PIR motion sensor</td><td>OUT</td><td>IO27</td></tr><tr><td>HC-SR501 PIR motion sensor</td><td>GND</td><td>GND</td></tr><tr><td>LED, 5 mm red</td><td>Anode (+)</td><td>IO26 <span class="via">via 220 Ohm</span></td></tr><tr><td>LED, 5 mm red</td><td>Cathode (-)</td><td>GND</td></tr></tbody></table></div>
+<p class="note">Every wire is run through the same checker that guards the part pages. <a href="../../plan/?board=esp32-devkitc&parts=hc-sr501,led-5mm">Open this build in the planner</a> to change pins.</p></section>
+<section class="sec"><h2>Steps</h2><ol class="steps"><li>Wire the HC-SR501: VCC to 5V (the sensor needs 5 V to run), GND to GND, OUT to GPIO27. Its OUT pin swings to 3.3 V, so it is safe on the ESP32. Do not put any 5 V signal on a GPIO.</li><li>Wire the alarm LED: anode to GPIO26 through 220 Ohm, cathode to GND.</li><li>Set the sensor&#x27;s time pot to its shortest hold. The sketch does the holding, so the sensor&#x27;s own hold can stay short.</li><li>Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. No library is needed.</li><li>Open the Serial Monitor at 115200 baud. The sketch waits about a minute while the sensor settles, then prints Armed.</li><li>Walk in front of the sensor. The LED lights and Motion! prints. Stand still: Clear prints and the LED goes off five seconds after the last motion.</li><li>Next: change HOLD_MS to 20000 and see the LED stay on for twenty seconds after you leave the sensor&#x27;s view.</li></ol></section>
+<section class="sec"><h2>Code</h2><div class="code"><header>pir_alarm.ino<span>esp32:esp32:esp32</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// PIR alarm: an HC-SR501 sees motion, and the LED stays on for 5 s after the last trigger.</span>
+<span class="c">// Wiring: PIR VCC to 5V, OUT to GPIO27 (the OUT pin is 3.3 V), GND to GND.</span>
+<span class="c">//         LED anode to GPIO26 through 220 Ohm, cathode to GND.</span>
+
+<span class="kw">const</span> <span class="kw">int</span> PIR_PIN = <span class="n">27</span>;
+<span class="kw">const</span> <span class="kw">int</span> LED_PIN = <span class="n">26</span>;
+<span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">long</span> HOLD_MS = <span class="n">5000</span>;       <span class="c">// keep the alarm on this long after motion stops</span>
+<span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">long</span> WARMUP_MS = <span class="n">60000</span>;    <span class="c">// the HC-SR501 needs about a minute to settle</span>
+
+<span class="kw">unsigned</span> <span class="kw">long</span> lastMotion = <span class="n">0</span>;
+<span class="kw">bool</span> alarmOn = <span class="kw">false</span>;
+
+<span class="kw">void</span> setup() {
+  Serial.begin(<span class="n">115200</span>);
+  pinMode(PIR_PIN, <span class="kw">INPUT</span>);
+  pinMode(LED_PIN, <span class="kw">OUTPUT</span>);
+
+  Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;Warming up for 60 s. Keep still.&quot;</span>);
+  delay(WARMUP_MS);
+  Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;Armed.&quot;</span>);
+}
+
+<span class="kw">void</span> loop() {
+  <span class="kw">if</span> (digitalRead(PIR_PIN) == <span class="kw">HIGH</span>) {
+    <span class="kw">if</span> (!alarmOn) {
+      Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;Motion!&quot;</span>);
+    }
+    lastMotion = millis();
+    alarmOn = <span class="kw">true</span>;
+  }
+
+  <span class="kw">if</span> (alarmOn &amp;&amp; millis() - lastMotion &gt; HOLD_MS) {
+    alarmOn = <span class="kw">false</span>;
+    Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;Clear.&quot;</span>);
+  }
+
+  digitalWrite(LED_PIN, alarmOn ? <span class="kw">HIGH</span> : <span class="kw">LOW</span>);
+  delay(<span class="n">20</span>);
+}
+</code></pre></div>
+<p class="note">Compiled for esp32:esp32:esp32 with arduino-cli on every build.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span>© JSA-Masterchief · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, code MIT: reuse with credit (<a href="https://github.com/JSA-Masterchief/iot-visualized#using-this-project">how to credit</a>) · <a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · <a href="https://github.com/JSA-Masterchief/iot-visualized/issues/new/choose">report a mistake</a></span></div></footer>
+<script>document.querySelector('.copy').onclick=e=>{navigator.clipboard.writeText(document.querySelector('.code pre').innerText);e.target.textContent='copied';setTimeout(()=>e.target.textContent='copy',1400)}</script></body></html>

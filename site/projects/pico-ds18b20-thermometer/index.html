@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS18B20 thermometer · IoT Visualized projects</title><meta name="description" content="A DS18B20 on the Pico&#x27;s GP2 pin prints the temperature in Celsius and Fahrenheit once a second."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="canonical" href="https://jsa-masterchief.github.io/iot-visualized/projects/pico-ds18b20-thermometer/"><meta property="og:type" content="website"><meta property="og:site_name" content="IoT Visualized"><meta property="og:title" content="DS18B20 thermometer · IoT Visualized projects"><meta property="og:description" content="A DS18B20 on the Pico&#x27;s GP2 pin prints the temperature in Celsius and Fahrenheit once a second."><meta property="og:url" content="https://jsa-masterchief.github.io/iot-visualized/projects/pico-ds18b20-thermometer/"><meta property="og:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DS18B20 thermometer · IoT Visualized projects"><meta name="twitter:description" content="A DS18B20 on the Pico&#x27;s GP2 pin prints the temperature in Celsius and Fahrenheit once a second."><meta name="twitter:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../../sw.js"))</script></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../compat/">Will it work?</a><a href="../../plan/">Plan a build</a><a href="../../projects/">Projects</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap tool">
+<div class="crumbs"><a href="../">Projects</a> / DS18B20 thermometer</div>
+<div class="eyebrow"><b>●</b> beginner project</div><h1>DS18B20 thermometer</h1><p class="lead">A DS18B20 on the Pico&#x27;s GP2 pin prints the temperature in Celsius and Fahrenheit once a second.</p>
+<div class="pchips"><a class="pchip" href="../../components/raspberry-pi-pico/"><img src="../../components/raspberry-pi-pico/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>Raspberry Pi Pico</span></a><a class="pchip" href="../../components/ds18b20/"><img src="../../components/ds18b20/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>DS18B20 temperature sensor</span></a></div>
+<section class="sec"><h2>Wiring</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to (Raspberry Pi Pico pin or another part)</th></tr></thead><tbody><tr><td>DS18B20 temperature sensor</td><td>VDD</td><td>3V3(OUT)</td></tr><tr><td>DS18B20 temperature sensor</td><td>DQ</td><td>GP2</td></tr><tr><td>DS18B20 temperature sensor</td><td>GND</td><td>GND</td></tr></tbody></table></div>
+<p class="note">Every wire is run through the same checker that guards the part pages. <a href="../../plan/?board=raspberry-pi-pico&parts=ds18b20">Open this build in the planner</a> to change pins.</p></section>
+<section class="sec"><h2>Steps</h2><ol class="steps"><li>Wire the DS18B20: VDD to 3V3 (pin 36), DQ to GP2 (pin 4), GND to GND (pin 8). Check the leg order on your sensor&#x27;s datasheet, because the three legs are easy to swap.</li><li>Add a 4.7 kOhm pull-up resistor between DQ and 3V3. Without it the one-wire line floats and reads fail. This resistor is not in the wiring list, because the site&#x27;s resistor part is 220 Ohm.</li><li>In the Arduino IDE Library Manager, install OneWire and DallasTemperature.</li><li>Select the board Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload the sketch.</li><li>Open the Serial Monitor at 115200 baud. It prints Sensors found: 1, then a temperature every second.</li><li>Hold the sensor between two fingers. The reading climbs over the next minute, then falls when you let go.</li><li>Next: wire a second DS18B20 to the same three wires. One-wire sensors share a pin, and index 1 reads the second one.</li></ol></section>
+<section class="sec"><h2>Code</h2><div class="code"><header>ds18b20_thermometer.ino<span>OneWire, DallasTemperature</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// DS18B20 thermometer on GP2. Prints Celsius and Fahrenheit once a second.</span>
+<span class="c">// Wiring: VDD to 3V3, DQ to GP2, GND to GND. Needs a 4.7 kOhm pull-up between DQ and 3V3.</span>
+<span class="pp">#include &lt;OneWire.h&gt;</span>
+<span class="pp">#include &lt;DallasTemperature.h&gt;</span>
+
+<span class="kw">const</span> <span class="kw">int</span> ONE_WIRE_PIN = <span class="n">2</span>;      <span class="c">// GP2</span>
+OneWire oneWire(ONE_WIRE_PIN);
+DallasTemperature sensors(&amp;oneWire);
+
+<span class="kw">void</span> setup() {
+  Serial.begin(<span class="n">115200</span>);
+  sensors.begin();
+  Serial.pr<span class="kw">int</span>(<span class="s">&quot;Sensors found: &quot;</span>);
+  Serial.pr<span class="kw">int</span>ln(sensors.getDeviceCount());
+}
+
+<span class="kw">void</span> loop() {
+  sensors.requestTemperatures();          <span class="c">// starts the conversion, up to 750 ms at 12 bit</span>
+  <span class="kw">float</span> c = sensors.getTempCByIndex(<span class="n">0</span>);
+
+  <span class="kw">if</span> (c == DEVICE_DISCONNECTED_C) {
+    Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;No reading: check DQ, the pull-up resistor and GND&quot;</span>);
+  } <span class="kw">else</span> {
+    Serial.pr<span class="kw">int</span>(<span class="s">&quot;Temp: &quot;</span>);
+    Serial.pr<span class="kw">int</span>(c, <span class="n">2</span>);
+    Serial.pr<span class="kw">int</span>(<span class="s">&quot; C  &quot;</span>);
+    Serial.pr<span class="kw">int</span>(c * <span class="n">9.0</span> / <span class="n">5.0</span> + <span class="n">32.0</span>, <span class="n">2</span>);
+    Serial.pr<span class="kw">int</span>ln(<span class="s">&quot; F&quot;</span>);
+  }
+
+  delay(<span class="n">1000</span>);
+}
+</code></pre></div>
+<p class="note">Compiled for rp2040:rp2040:rpipico with arduino-cli on every build.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span>© JSA-Masterchief · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, code MIT: reuse with credit (<a href="https://github.com/JSA-Masterchief/iot-visualized#using-this-project">how to credit</a>) · <a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · <a href="https://github.com/JSA-Masterchief/iot-visualized/issues/new/choose">report a mistake</a></span></div></footer>
+<script>document.querySelector('.copy').onclick=e=>{navigator.clipboard.writeText(document.querySelector('.code pre').innerText);e.target.textContent='copied';setTimeout(()=>e.target.textContent='copy',1400)}</script></body></html>

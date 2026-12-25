@@ -1,0 +1,25 @@
+{
+  "id": "temperature-alarm",
+  "title": "Temperature alarm",
+  "summary": "A DHT22 reads the room temperature and an LED lights when it passes 28 C.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [{"ref": "sensor", "id": "dht22"}, {"ref": "led", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "sensor:VDD", "to": "5V"},
+    {"from": "sensor:GND", "to": "GND_1"},
+    {"from": "sensor:DATA", "to": "D2"},
+    {"from": "led:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the DHT22: VDD to 5V, GND to GND, DATA to D2. Leave the NC pin empty.",
+    "Add a 10 kOhm resistor between DATA and 5V. A bare DHT22 needs it; most breakout boards already have one, so skip it then.",
+    "Wire the LED: its long leg (anode) through a 220 Ohm resistor to D9, its short leg (cathode) to GND.",
+    "Install 'DHT sensor library' and 'Adafruit Unified Sensor' from the Library Manager, then upload temperature_alarm.ino.",
+    "Open the Serial Monitor at 9600 baud. A temperature line should appear about every 2 seconds, and the LED stays off while the room is below 28 C.",
+    "To test the alarm without heating anything, change ALARM_C to a value a little below the room temperature and upload again. The LED should light.",
+    "Keep the sensor away from the board. The regulator and the USB chip heat the air around them, so the room reading goes high."
+  ],
+  "code": {"file": "code/temperature_alarm/temperature_alarm.ino", "fqbn": "arduino:avr:uno", "libraries": ["DHT sensor library", "Adafruit Unified Sensor"]}
+}

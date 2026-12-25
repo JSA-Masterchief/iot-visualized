@@ -678,9 +678,11 @@ rw["D1"].update(text="TX of the UART (pins D0 and D1).", tags=["UART TX"], kind=
 rw["VIN"].update(text="Barrel jack and VIN input, 6 to 24 V recommended.", tags=["6-24 V"])
 rw["IOREF"].update(text="Logic reference: 5 V on the UNO R4 WiFi. The ESP32-S3 side runs at 3.3 V.")
 rw["3V3"].update(text="3.3 V output from the board's SGM2205-3.3 regulator. Small loads only. The ESP32-S3 module runs at 3.3 V on its own supply.")
-rw["D10"].update(text="Part of the SPI bus (pins D10 to D13 and the ICSP header). 5 V logic.")
-rw["D4"].update(text="Digital pin 4. Also the CAN bus pin on the RA4M1 (CAN needs an external transceiver).")
-rw["D5"].update(text="Digital pin 5. Also the CAN bus pin on the RA4M1 (CAN needs an external transceiver).")
+rw["D10"].update(text="SPI chip select (SS), and the RA4M1's CAN transmit pin CTX0 (CAN needs an external transceiver). 5 V logic.")
+rw["D13"].update(text="SPI clock (SCK) and the onboard LED, and the RA4M1's CAN receive pin CRX0 (CAN needs an external transceiver). 5 V logic.")
+# The UNO R3's INT0/INT1 names belong to the ATmega328P; on the RA4M1 both pins are simply interrupt-capable.
+rw["D2"].update(tags=["interrupt"])
+rw["D3"].update(tags=["PWM (analogWrite)", "interrupt"])
 for pid, name, text in (("ESP_IO42", "ESP_IO42", "GPIO42 of the ESP32-S3 (MTMS debugging). Its 3.3 V logic must never touch a 5 V pin."),
                         ("ESP_IO41", "ESP_IO41", "GPIO41 of the ESP32-S3 (MTDI debugging). 3.3 V logic only."),
                         ("ESP_TXD0", "ESP_TXD0", "UART transmit of the ESP32-S3 (its own console). 3.3 V logic only."),

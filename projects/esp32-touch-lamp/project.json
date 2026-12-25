@@ -1,0 +1,21 @@
+{
+  "id": "esp32-touch-lamp",
+  "title": "Touch lamp",
+  "summary": "A bare wire on the ESP32's touch pin GPIO32 works as a touch pad: each touch switches the LED on GPIO25 on or off.",
+  "level": "beginner",
+  "board": "esp32-devkitc",
+  "parts": [{"ref": "lamp", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "lamp:A", "to": "J2_9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J3_1"}
+  ],
+  "steps": [
+    "Wire the lamp: the anode (long leg) to GPIO25 through a 220 Ohm resistor, the cathode (short leg) to GND.",
+    "Strip about 3 cm of insulation from one end of a jumper wire and connect the bare end to GPIO32 (the pad). The bare wire is the touch pad. It is not a part, so it is not in the wiring list.",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Keep your hands off the pad while it prints the baseline during start-up.",
+    "Touch the bare end with a fingertip. The lamp toggles on each new touch, and the Serial Monitor shows the touch value drop.",
+    "Next: if it toggles by itself, tape the wire down, because a loose wire picks up noise. Change 0.7 to 0.8 in the code to make it less sensitive."
+  ],
+  "code": {"file": "code/touch_lamp/touch_lamp.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

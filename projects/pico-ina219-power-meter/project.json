@@ -1,0 +1,25 @@
+{
+  "id": "pico-ina219-power-meter",
+  "title": "Power meter with an INA219",
+  "summary": "An INA219 on the Pico's I2C0 bus sits between 3V3 and a small LED load and prints the bus voltage, current and power.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [{"ref": "meter", "id": "ina219"}],
+  "wiring": [
+    {"from": "meter:VIN", "to": "3V3"},
+    {"from": "meter:VINP", "to": "3V3"},
+    {"from": "meter:GND", "to": "GND_28"},
+    {"from": "meter:SCL", "to": "GP5"},
+    {"from": "meter:SDA", "to": "GP4"}
+  ],
+  "steps": [
+    "Wire the INA219: VIN and VIN+ to 3V3 (pin 36), GND to GND (pin 28), SCL to GP5 (pin 7), SDA to GP4 (pin 6). VIN+ is the supply side of the measurement.",
+    "Build the load off the board: VIN- to the anode of a red LED through a 220 Ohm resistor, and the LED cathode to GND. The wiring list cannot show parts that are not on the board, so VIN- is wired by hand here. VIN- must go to the load, never straight to GND, or the meter reads nothing.",
+    "In the Arduino IDE Library Manager, install Adafruit INA219.",
+    "Select the board Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload the sketch.",
+    "Open the Serial Monitor at 115200 baud. The bus reads about 3.3 V and the current reads a few milliamps while the LED lights.",
+    "Pull the VIN- wire off the LED. The current drops to zero, because the circuit is open.",
+    "Next: the Pico's 3V3 pin is rated for under 300 mA, so try a bigger load such as a small motor, and keep it under that limit."
+  ],
+  "code": {"file": "code/ina219_power_meter/ina219_power_meter.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit INA219"]}
+}

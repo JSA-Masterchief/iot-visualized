@@ -1,0 +1,55 @@
+{
+  "id": "esp32-pot-servo",
+  "title": "Pot-steered servo",
+  "summary": "A potentiometer on the ESP32's ADC1 pin GPIO34 sets the angle of an SG90 servo.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [
+    {
+      "ref": "pot",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "servo",
+      "id": "servo-sg90"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pot:CCW",
+      "to": "J2_14"
+    },
+    {
+      "from": "pot:WIPER",
+      "to": "J2_5"
+    },
+    {
+      "from": "pot:CW",
+      "to": "J2_1"
+    },
+    {
+      "from": "servo:GND",
+      "to": "J3_1"
+    },
+    {
+      "from": "servo:VCC",
+      "to": "J2_19"
+    },
+    {
+      "from": "servo:SIG",
+      "to": "J2_10"
+    }
+  ],
+  "steps": [
+    "Wire the servo: red to 5V, brown to GND, orange to GPIO26. The servo needs 5 V to move, and its signal wire takes the 3.3 V pulse from GPIO26.",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Turn the pot slowly: the servo arm follows and the angle prints from 0 to 180.",
+    "Keep the servo arm free to move. A jammed arm keeps drawing current and can make the servo hot.",
+    "Next: change the 500 and 2400 microsecond limits. Some servos need 544 and 2400 to reach their full travel, so try them if one end stops short."
+  ],
+  "code": {
+    "file": "code/pot_servo/pot_servo.ino",
+    "fqbn": "esp32:esp32:esp32",
+    "libraries": []
+  }
+}

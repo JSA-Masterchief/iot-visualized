@@ -19,18 +19,33 @@ jobs:
       - name: Data, models and wiring
         run: python tools/check.py
 
+      # Cores and libraries are several GB; keep them between runs so CI stays fast.
+      - name: Cache Arduino cores and libraries
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.arduino15
+            .cache/arduino
+          key: arduino-${{ hashFiles('.github/workflows/check.yml') }}-${{ hashFiles('components/*/component.json', 'projects/*/project.json') }}
+          restore-keys: |
+            arduino-${{ hashFiles('.github/workflows/check.yml') }}-
+            arduino-
+
       - name: Install arduino-cli and cores
         run: |
           mkdir -p $HOME/bin
           curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=$HOME/bin sh
           echo "$HOME/bin" >> $GITHUB_PATH
-          $HOME/bin/arduino-cli config init
+          $HOME/bin/arduino-cli config init --overwrite
           $HOME/bin/arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
           $HOME/bin/arduino-cli config add board_manager.additional_urls https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
           $HOME/bin/arduino-cli config add board_manager.additional_urls http://drazzy.com/package_drazzy.com_index.json
           $HOME/bin/arduino-cli config add board_manager.additional_urls https://arduino.esp8266.com/stable/package_esp8266com_index.json
+          $HOME/bin/arduino-cli config add board_manager.additional_urls https://adafruit.github.io/arduino-board-index/package_adafruit_index.json
+          $HOME/bin/arduino-cli config add board_manager.additional_urls https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
           $HOME/bin/arduino-cli core update-index
           $HOME/bin/arduino-cli core install arduino:avr arduino:megaavr arduino:renesas_uno esp32:esp32 rp2040:rp2040 ATTinyCore:avr esp8266:esp8266
+          $HOME/bin/arduino-cli core install arduino:samd adafruit:samd adafruit:nrf52 arduino:mbed_nano STMicroelectronics:stm32
 
       - name: Every sketch compiles
         run: python tools/check.py --compile

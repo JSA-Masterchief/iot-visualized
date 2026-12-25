@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Button counter on a 7-segment display · IoT Visualized projects</title><meta name="description" content="Each press of a push button adds one, and the total shows on a 7-segment digit from 0 to 9."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="canonical" href="https://jsa-masterchief.github.io/iot-visualized/projects/button-counter-7seg/"><meta property="og:type" content="website"><meta property="og:site_name" content="IoT Visualized"><meta property="og:title" content="Button counter on a 7-segment display · IoT Visualized projects"><meta property="og:description" content="Each press of a push button adds one, and the total shows on a 7-segment digit from 0 to 9."><meta property="og:url" content="https://jsa-masterchief.github.io/iot-visualized/projects/button-counter-7seg/"><meta property="og:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Button counter on a 7-segment display · IoT Visualized projects"><meta name="twitter:description" content="Each press of a push button adds one, and the total shows on a 7-segment digit from 0 to 9."><meta name="twitter:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../../sw.js"))</script></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../compat/">Will it work?</a><a href="../../plan/">Plan a build</a><a href="../../projects/">Projects</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap tool">
+<div class="crumbs"><a href="../">Projects</a> / Button counter on a 7-segment display</div>
+<div class="eyebrow"><b>●</b> beginner project</div><h1>Button counter on a 7-segment display</h1><p class="lead">Each press of a push button adds one, and the total shows on a 7-segment digit from 0 to 9.</p>
+<div class="pchips"><a class="pchip" href="../../components/arduino-uno-r3/"><img src="../../components/arduino-uno-r3/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>Arduino UNO R3</span></a><a class="pchip" href="../../components/seven-segment-5161as/"><img src="../../components/seven-segment-5161as/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>7-segment display (5161AS)</span></a><a class="pchip" href="../../components/push-button/"><img src="../../components/push-button/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>Push button (6 x 6 mm)</span></a></div>
+<section class="sec"><h2>Wiring</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to (Arduino UNO R3 pin or another part)</th></tr></thead><tbody><tr><td>7-segment display (5161AS)</td><td>A</td><td>D2 <span class="via">via 220 Ohm</span></td></tr><tr><td>7-segment display (5161AS)</td><td>B</td><td>D3 <span class="via">via 220 Ohm</span></td></tr><tr><td>7-segment display (5161AS)</td><td>C</td><td>D4 <span class="via">via 220 Ohm</span></td></tr><tr><td>7-segment display (5161AS)</td><td>D</td><td>D5 <span class="via">via 220 Ohm</span></td></tr><tr><td>7-segment display (5161AS)</td><td>E</td><td>D6 <span class="via">via 220 Ohm</span></td></tr><tr><td>7-segment display (5161AS)</td><td>F</td><td>D7 <span class="via">via 220 Ohm</span></td></tr><tr><td>7-segment display (5161AS)</td><td>G</td><td>D8 <span class="via">via 220 Ohm</span></td></tr><tr><td>7-segment display (5161AS)</td><td>DP</td><td>D9 <span class="via">via 220 Ohm</span></td></tr><tr><td>7-segment display (5161AS)</td><td>COM</td><td>GND</td></tr><tr><td>Push button (6 x 6 mm)</td><td>1</td><td>D10</td></tr><tr><td>Push button (6 x 6 mm)</td><td>2</td><td>GND</td></tr></tbody></table></div>
+<p class="note">Every wire is run through the same checker that guards the part pages. <a href="../../plan/?board=arduino-uno-r3&parts=seven-segment-5161as,push-button">Open this build in the planner</a> to change pins.</p></section>
+<section class="sec"><h2>Steps</h2><ol class="steps"><li>Wire the eight segments, each through its own 220 Ohm resistor: a to D2, b to D3, c to D4, d to D5, e to D6, f to D7, g to D8, dp to D9.</li><li>Wire the common pin (COM_3) to GND_1. This display has a common cathode, so the segments light when their pin goes HIGH.</li><li>Wire the push button: one leg to D10, and the leg across from it to GND_2. The button&#x27;s legs come in joined pairs, so pick legs on opposite corners.</li><li>Upload button_counter.ino. No library is needed. The digit should show 0.</li><li>Press the button once: the digit shows 1. Keep pressing and it goes up to 9, then wraps back to 0.</li><li>If one press counts two or more times, the bounce is getting through. Raise the 25 ms in the sketch to 50.</li></ol></section>
+<section class="sec"><h2>Code</h2><div class="code"><header>button_counter_7seg.ino<span>arduino:avr:uno</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// Button counter: each press of the button on D10 adds one, shown on a common-cathode 7-segment digit.</span>
+<span class="c">// Wiring: segments a..g -&gt; D2..D8 and dp -&gt; D9, each through 220 Ohm; COM (pin 3) -&gt; GND_1</span>
+<span class="c">//         button one leg -&gt; D10, the diagonal leg -&gt; GND_2 (internal pull-up, no resistor)</span>
+
+<span class="kw">const</span> <span class="kw">int</span> SEG[<span class="n">8</span>] = {<span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>, <span class="n">7</span>, <span class="n">8</span>, <span class="n">9</span>};       <span class="c">// a b c d e f g dp</span>
+<span class="kw">const</span> <span class="kw">int</span> BUTTON = <span class="n">10</span>;
+<span class="kw">const</span> byte DIGITS[<span class="n">10</span>] = {                           <span class="c">// bit 0 = a ... bit 6 = g</span>
+  0b0111111, 0b0000110, 0b1011011, 0b1001111, 0b1100110,
+  0b1101101, 0b1111101, 0b0000111, 0b1111111, 0b1101111
+};
+
+<span class="kw">int</span> count = <span class="n">0</span>;
+<span class="kw">int</span> lastStable = <span class="kw">HIGH</span>, lastRead = <span class="kw">HIGH</span>;
+<span class="kw">unsigned</span> <span class="kw">long</span> changedAt = <span class="n">0</span>;
+
+<span class="kw">void</span> show(<span class="kw">int</span> d) {
+  <span class="kw">for</span> (<span class="kw">int</span> s = <span class="n">0</span>; s &lt; <span class="n">7</span>; s++) digitalWrite(SEG[s], (DIGITS[d] &gt;&gt; s) &amp; <span class="n">1</span>);
+  digitalWrite(SEG[<span class="n">7</span>], <span class="kw">LOW</span>);                        <span class="c">// decimal point off</span>
+}
+
+<span class="kw">void</span> setup() {
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="n">0</span>; i &lt; <span class="n">8</span>; i++) pinMode(SEG[i], <span class="kw">OUTPUT</span>);
+  pinMode(BUTTON, <span class="kw">INPUT</span>_PULLUP);                    <span class="c">// reads HIGH when released, LOW when pressed</span>
+  show(<span class="n">0</span>);
+}
+
+<span class="kw">void</span> loop() {
+  <span class="kw">int</span> r = digitalRead(BUTTON);
+  <span class="kw">if</span> (r != lastRead) {
+    changedAt = millis();
+    lastRead = r;
+  }
+  <span class="kw">if</span> (millis() - changedAt &gt; <span class="n">25</span> &amp;&amp; r != lastStable) {   <span class="c">// steady for 25 ms</span>
+    lastStable = r;
+    <span class="kw">if</span> (r == <span class="kw">LOW</span>) {                                     <span class="c">// pressed</span>
+      count++;
+      show(count % <span class="n">10</span>);
+    }
+  }
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span>© JSA-Masterchief · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, code MIT: reuse with credit (<a href="https://github.com/JSA-Masterchief/iot-visualized#using-this-project">how to credit</a>) · <a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · <a href="https://github.com/JSA-Masterchief/iot-visualized/issues/new/choose">report a mistake</a></span></div></footer>
+<script>document.querySelector('.copy').onclick=e=>{navigator.clipboard.writeText(document.querySelector('.code pre').innerText);e.target.textContent='copied';setTimeout(()=>e.target.textContent='copy',1400)}</script></body></html>

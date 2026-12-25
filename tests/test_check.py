@@ -90,6 +90,25 @@ class UnwiredSupply(unittest.TestCase):
         self.assertTrue(any("level is unknown" in e for e in errs), errs)
 
 
+class PartToPartLinks(unittest.TestCase):
+    """Project wires between two parts (for example a 74HC595 output driving an LED)."""
+    def pins(self, cid, *ids):
+        return [next(p for p in C[cid]["pins"] if p["id"] == i) for i in ids]
+
+    def test_led_on_595_needs_resistor(self):
+        qa, = self.pins("74hc595", "QA")
+        a, = self.pins("led-5mm", "A")
+        self.assertTrue(any("series resistor" in e for e in check.check_link(qa, a, {}, 5.0, None)))
+        self.assertEqual(check.check_link(qa, a, {"via": "220 Ohm"}, 5.0, None), [])
+
+    def test_ground_only_joins_ground(self):
+        qa, = self.pins("74hc595", "QA")
+        g, = self.pins("led-5mm", "K")
+        gnd, = self.pins("74hc595", "GND")
+        self.assertEqual(check.check_link(qa, g, {}, 5.0, None), [])
+        self.assertTrue(any("ground" in e for e in check.check_link(qa, gnd, {}, 5.0, None)))
+
+
 class LedRules(unittest.TestCase):
     def wire(self, mpin, bpin, via=None):
         m, b = C["led-5mm"], C["arduino-uno-r3"]

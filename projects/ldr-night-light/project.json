@@ -1,0 +1,25 @@
+{
+  "id": "ldr-night-light",
+  "title": "Light-sensitive night light",
+  "summary": "A photo-resistor module reads the room light, and an LED switches on when the room goes dark.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [{"ref": "light", "id": "seeed-grove-light-sensor"}, {"ref": "lamp", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "light:VCC", "to": "5V"},
+    {"from": "light:GND", "to": "GND_1"},
+    {"from": "light:SIG", "to": "A0"},
+    {"from": "lamp:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the Grove light sensor: VCC to 5V, GND to GND_1, SIG to A0. Leave NC empty.",
+    "Wire the LED: anode through a 220 Ohm resistor to D9, cathode to GND_2.",
+    "Upload night_light.ino and open the Serial Monitor at 9600 baud.",
+    "Note the reading in normal room light, then cover the sensor with your hand and note it again. The two numbers should differ clearly.",
+    "Set DARK_LEVEL in the sketch to a number between the two readings, then upload again.",
+    "Cover the sensor: the LED lights. Uncover it: the LED goes off. If it does the opposite, your module reads the other way round, so change < to > in the sketch.",
+    "Try: near the threshold the LED can flicker. Add a second, slightly different level so it only switches when the room is clearly dark or clearly bright."
+  ],
+  "code": {"file": "code/ldr_night_light/ldr_night_light.ino", "fqbn": "arduino:avr:uno", "libraries": []}
+}

@@ -1,0 +1,23 @@
+{
+  "id": "pico-button-interrupt",
+  "title": "Button interrupt and LED",
+  "summary": "A button on GP14 raises an interrupt on each press, and the code toggles an LED on GP15 and counts the presses.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [{"ref": "button", "id": "push-button"}, {"ref": "led", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "button:1a", "to": "GP14"},
+    {"from": "button:2b", "to": "GND_18"},
+    {"from": "led:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_23"}
+  ],
+  "steps": [
+    "Wire the button: leg 1a to GP14 (pin 19), leg 2b to GND (pin 18). Legs 1a and 1b are one pair that is always joined, so the switch works across the two pairs.",
+    "Wire the LED: anode to GP15 (pin 20) through 220 Ohm, cathode to GND (pin 23).",
+    "Select the board Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Press once: the count reads 1 and the LED lights. Press again: 2 and the LED goes off.",
+    "Hold the button down. The count stays the same, because the interrupt fires on the press, not while the button is held.",
+    "Next: set DEBOUNCE_MS to 0 and press quickly. Extra counts appear, because the switch bounces. The 30 ms setting filters them out."
+  ],
+  "code": {"file": "code/button_interrupt/button_interrupt.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": []}
+}

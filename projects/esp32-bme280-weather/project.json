@@ -1,0 +1,23 @@
+{
+  "id": "esp32-bme280-weather",
+  "title": "Weather readout with a BME280",
+  "summary": "A BME280 on the ESP32's I2C bus prints temperature, humidity, pressure and altitude every two seconds.",
+  "level": "beginner",
+  "board": "esp32-devkitc",
+  "parts": [{"ref": "sensor", "id": "bme280"}],
+  "wiring": [
+    {"from": "sensor:VIN", "to": "J2_1"},
+    {"from": "sensor:GND", "to": "J2_14"},
+    {"from": "sensor:SCK", "to": "J3_3"},
+    {"from": "sensor:SDI", "to": "J3_6"}
+  ],
+  "steps": [
+    "Wire the BME280: VIN to 3V3, GND to GND, SCK to GPIO22 (the default SCL), SDI to GPIO21 (the default SDA). Leave SDO open, which gives the address 0x77.",
+    "In the Arduino IDE Library Manager, install Adafruit BME280 Library and Adafruit Unified Sensor.",
+    "Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. If the upload stalls at Connecting, hold the BOOT button until it starts.",
+    "Open the Serial Monitor at 115200 baud. Every two seconds you should see temperature, humidity, pressure and altitude.",
+    "Breathe on the sensor for a few seconds. The humidity reading goes up and the temperature reading rises a little.",
+    "Next: look up the sea-level pressure for your town on a weather site, put it in SEA_LEVEL_HPA and watch the altitude reading correct itself."
+  ],
+  "code": {"file": "code/bme280_weather/bme280_weather.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit BME280 Library", "Adafruit Unified Sensor"]}
+}

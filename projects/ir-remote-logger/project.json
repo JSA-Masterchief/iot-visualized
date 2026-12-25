@@ -1,0 +1,23 @@
+{
+  "id": "ir-remote-logger",
+  "title": "IR remote logger",
+  "summary": "A TSOP38238 receiver reads the infrared code of each button on a TV remote and prints it to the Serial Monitor.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [{"ref": "receiver", "id": "tsop38238"}],
+  "wiring": [
+    {"from": "receiver:OUT", "to": "D2"},
+    {"from": "receiver:GND", "to": "GND_1"},
+    {"from": "receiver:VS", "to": "5V"}
+  ],
+  "steps": [
+    "Wire the TSOP38238 by its own pin names: OUT to D2, GND to GND_1, VS to 5V. Some IR receivers use a different pin order, so read the label on your part first.",
+    "Install 'IRremote' version 4 or newer from the Library Manager. Version 2 uses a different API and will not compile this sketch.",
+    "Upload ir_remote_logger.ino and open the Serial Monitor at 9600 baud.",
+    "Point a TV remote at the receiver and press one button. A line with the protocol, address and command prints for each press.",
+    "Press a second button. Its line should differ from the first. Write down the raw code of each button you want to keep.",
+    "If nothing prints, move away from sunlight and fluorescent lights, which jam the receiver. The remote needs to be within a few metres.",
+    "Try: press and hold a button to see how the remote repeats its code."
+  ],
+  "code": {"file": "code/ir_remote_logger/ir_remote_logger.ino", "fqbn": "arduino:avr:uno", "libraries": ["IRremote"]}
+}

@@ -1,0 +1,139 @@
+{
+  "sources": [
+    {
+      "label": "ArduinoCore-megaavr 1.8.8, variants/nona4809/pins_arduino.h (digital_pin_to_port, digital_pin_to_timer, analog_pin_to_channel, default SPI, SDA/SCL, Serial1 pins)",
+      "url": "https://github.com/arduino/ArduinoCore-megaavr/blob/1.8.8/variants/nona4809/pins_arduino.h",
+      "used_for": "which ATmega4809 port pin each Arduino number uses, PWM timer per pin, analog channels A0-A7, SPI (D8, D11-D13), I2C (PA2/PA3), Serial1 (D0/D1), LED"
+    },
+    {
+      "label": "ArduinoCore-megaavr 1.8.8, variants/nona4809/variant.c (TCA0/TCB0/TCB1 PWM setup and routing)",
+      "url": "https://github.com/arduino/ArduinoCore-megaavr/blob/1.8.8/variants/nona4809/variant.c",
+      "used_for": "which timer outputs are routed to which pins for analogWrite (PB0-PB2 from TCA0, PF4 from TCB0, PF5 from TCB1)"
+    },
+    {
+      "label": "Arduino Nano Every full pinout (ABX00028), pages 1 and 2",
+      "url": "https://docs.arduino.cc/resources/pinouts/ABX00028-full-pinout.pdf",
+      "used_for": "board labels: ~ PWM pins, A0-A7 and D-number aliases, AIN[n] analog channels, INT[n] interrupt numbers, SDA/SCL on the A4/A5 pads, SS, RX1/TX1, CIPO/COPI/SCK"
+    },
+    {
+      "label": "ATmega4808/4809 datasheet (Microchip DS40002173A), section 15.3.4 PORTMUX Control for TWI and SPI",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega4808-4809-Data-Sheet-DS40002173A.pdf",
+      "used_for": "TWI0 default pins SCL/SDA on PA3/PA2, SPI0 ALT2 pins on PE0-PE3"
+    },
+    {
+      "label": "Arduino Nano Every documentation",
+      "url": "https://docs.arduino.cc/hardware/nano-every/",
+      "used_for": "board page that links the pinout and the header names"
+    }
+  ],
+  "pins": {
+    "A0": {
+      "caps": ["adc", "interrupt"],
+      "src": [0, 2],
+      "note": "Analog input 0 (AIN3, on pin PD3)."
+    },
+    "A1": {
+      "caps": ["adc", "interrupt"],
+      "src": [0, 2],
+      "note": "Analog input 1 (AIN2, on pin PD2)."
+    },
+    "A2": {
+      "caps": ["adc", "interrupt"],
+      "src": [0, 2],
+      "note": "Analog input 2 (AIN1, on pin PD1)."
+    },
+    "A3": {
+      "caps": ["adc", "interrupt"],
+      "src": [0, 2],
+      "note": "Analog input 3 (AIN0, on pin PD0)."
+    },
+    "A4": {
+      "caps": ["adc", "i2c_sda", "interrupt"],
+      "src": [0, 2, 3],
+      "note": "Analog input 4 (AIN12, on pin PF2). It is also the SDA pad: the core's default I2C is on PA2 and PA3, which the docs print on this pad."
+    },
+    "A5": {
+      "caps": ["adc", "i2c_scl", "interrupt"],
+      "src": [0, 2, 3],
+      "note": "Analog input 5 (AIN13, on pin PF3). It is also the SCL pad. See A4."
+    },
+    "A6": {
+      "caps": ["adc", "interrupt"],
+      "src": [0, 2],
+      "note": "Analog input 6 (AIN4, on pin PD4)."
+    },
+    "A7": {
+      "caps": ["adc", "interrupt"],
+      "src": [0, 2],
+      "note": "Analog input 7 (AIN5, on pin PD5)."
+    },
+    "D0": {
+      "caps": ["uart_rx", "interrupt"],
+      "src": [0, 2],
+      "note": "RX of Serial1 (USART1, on pin PC5)."
+    },
+    "D1": {
+      "caps": ["uart_tx", "interrupt"],
+      "src": [0, 2],
+      "note": "TX of Serial1 (USART1, on pin PC4)."
+    },
+    "D2": {
+      "caps": ["interrupt"],
+      "src": [0, 2]
+    },
+    "D3": {
+      "caps": ["pwm", "interrupt", "adc"],
+      "src": [0, 1, 2],
+      "note": "PWM from timer B1. The docs also label analog channel AIN15 here, but the core only maps A0 to A7 for analogRead."
+    },
+    "D4": {
+      "caps": ["interrupt"],
+      "src": [0, 2]
+    },
+    "D5": {
+      "caps": ["pwm", "interrupt"],
+      "src": [0, 1, 2]
+    },
+    "D6": {
+      "caps": ["pwm", "interrupt", "adc"],
+      "src": [0, 1, 2],
+      "note": "PWM from timer B0. The docs also label analog channel AIN14 here. The core only maps A0 to A7 for analogRead."
+    },
+    "D7": {
+      "caps": ["interrupt"],
+      "src": [0, 2]
+    },
+    "D8": {
+      "caps": ["spi_cs", "interrupt", "adc"],
+      "src": [0, 2, 3],
+      "note": "SPI slave select (SS) in the core, on pin PE3. The docs also label analog channel AIN11 here."
+    },
+    "D9": {
+      "caps": ["pwm", "interrupt"],
+      "src": [0, 1, 2]
+    },
+    "D10": {
+      "caps": ["pwm", "interrupt"],
+      "src": [0, 1, 2]
+    },
+    "D11": {
+      "caps": ["spi_mosi", "interrupt", "adc"],
+      "src": [0, 2, 3],
+      "note": "SPI MOSI (COPI in the docs), on pin PE0. The docs also label analog channel AIN8 here."
+    },
+    "D12": {
+      "caps": ["spi_miso", "interrupt", "adc"],
+      "src": [0, 2, 3],
+      "note": "SPI MISO (CIPO in the docs), on pin PE1. The docs also label analog channel AIN9 here."
+    },
+    "D13": {
+      "caps": ["led", "spi_sck", "interrupt", "adc"],
+      "src": [0, 2, 3],
+      "note": "Also drives the onboard LED (LED_BUILTIN). SPI clock, on pin PE2. The docs also label analog channel AIN10 here."
+    },
+    "AREF": {
+      "note": "Analog reference input (VREFA, also AIN7 in the docs, on pin PD7). The core gives it no digital pin number, so it is not a digital I/O pin.",
+      "src": [0, 2]
+    }
+  }
+}

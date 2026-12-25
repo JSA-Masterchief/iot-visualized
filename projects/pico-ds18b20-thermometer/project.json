@@ -1,0 +1,23 @@
+{
+  "id": "pico-ds18b20-thermometer",
+  "title": "DS18B20 thermometer",
+  "summary": "A DS18B20 on the Pico's GP2 pin prints the temperature in Celsius and Fahrenheit once a second.",
+  "level": "beginner",
+  "board": "raspberry-pi-pico",
+  "parts": [{"ref": "temp", "id": "ds18b20"}],
+  "wiring": [
+    {"from": "temp:VDD", "to": "3V3"},
+    {"from": "temp:DQ", "to": "GP2"},
+    {"from": "temp:GND", "to": "GND_8"}
+  ],
+  "steps": [
+    "Wire the DS18B20: VDD to 3V3 (pin 36), DQ to GP2 (pin 4), GND to GND (pin 8). Check the leg order on your sensor's datasheet, because the three legs are easy to swap.",
+    "Add a 4.7 kOhm pull-up resistor between DQ and 3V3. Without it the one-wire line floats and reads fail. This resistor is not in the wiring list, because the site's resistor part is 220 Ohm.",
+    "In the Arduino IDE Library Manager, install OneWire and DallasTemperature.",
+    "Select the board Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload the sketch.",
+    "Open the Serial Monitor at 115200 baud. It prints Sensors found: 1, then a temperature every second.",
+    "Hold the sensor between two fingers. The reading climbs over the next minute, then falls when you let go.",
+    "Next: wire a second DS18B20 to the same three wires. One-wire sensors share a pin, and index 1 reads the second one."
+  ],
+  "code": {"file": "code/ds18b20_thermometer/ds18b20_thermometer.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["OneWire", "DallasTemperature"]}
+}

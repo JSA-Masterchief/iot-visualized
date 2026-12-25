@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ultrasonic distance meter · IoT Visualized projects</title><meta name="description" content="An HC-SR04 measures the distance to an object and shows it in centimetres on a 16x2 LCD."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="canonical" href="https://jsa-masterchief.github.io/iot-visualized/projects/ultrasonic-distance-lcd/"><meta property="og:type" content="website"><meta property="og:site_name" content="IoT Visualized"><meta property="og:title" content="Ultrasonic distance meter · IoT Visualized projects"><meta property="og:description" content="An HC-SR04 measures the distance to an object and shows it in centimetres on a 16x2 LCD."><meta property="og:url" content="https://jsa-masterchief.github.io/iot-visualized/projects/ultrasonic-distance-lcd/"><meta property="og:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ultrasonic distance meter · IoT Visualized projects"><meta name="twitter:description" content="An HC-SR04 measures the distance to an object and shows it in centimetres on a 16x2 LCD."><meta name="twitter:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../../sw.js"))</script></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../compat/">Will it work?</a><a href="../../plan/">Plan a build</a><a href="../../projects/">Projects</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap tool">
+<div class="crumbs"><a href="../">Projects</a> / Ultrasonic distance meter</div>
+<div class="eyebrow"><b>●</b> beginner project</div><h1>Ultrasonic distance meter</h1><p class="lead">An HC-SR04 measures the distance to an object and shows it in centimetres on a 16x2 LCD.</p>
+<div class="pchips"><a class="pchip" href="../../components/arduino-uno-r3/"><img src="../../components/arduino-uno-r3/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>Arduino UNO R3</span></a><a class="pchip" href="../../components/hc-sr04/"><img src="../../components/hc-sr04/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>HC-SR04</span></a><a class="pchip" href="../../components/lcd-1602/"><img src="../../components/lcd-1602/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>16x2 character LCD</span></a></div>
+<section class="sec"><h2>Wiring</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to (Arduino UNO R3 pin or another part)</th></tr></thead><tbody><tr><td>HC-SR04</td><td>VCC</td><td>5V</td></tr><tr><td>HC-SR04</td><td>TRIG</td><td>D9</td></tr><tr><td>HC-SR04</td><td>ECHO</td><td>D10</td></tr><tr><td>HC-SR04</td><td>GND</td><td>GND</td></tr><tr><td>16x2 character LCD</td><td>VSS</td><td>GND</td></tr><tr><td>16x2 character LCD</td><td>VDD</td><td>5V</td></tr><tr><td>16x2 character LCD</td><td>RS</td><td>D12</td></tr><tr><td>16x2 character LCD</td><td>RW</td><td>GND</td></tr><tr><td>16x2 character LCD</td><td>E</td><td>D11</td></tr><tr><td>16x2 character LCD</td><td>D4</td><td>D5</td></tr><tr><td>16x2 character LCD</td><td>D5</td><td>D4</td></tr><tr><td>16x2 character LCD</td><td>D6</td><td>D3</td></tr><tr><td>16x2 character LCD</td><td>D7</td><td>D2</td></tr><tr><td>16x2 character LCD</td><td>A (LED+)</td><td>5V <span class="via">via 220 Ohm</span></td></tr><tr><td>16x2 character LCD</td><td>K (LED-)</td><td>GND</td></tr></tbody></table></div>
+<p class="note">Every wire is run through the same checker that guards the part pages. <a href="../../plan/?board=arduino-uno-r3&parts=hc-sr04,lcd-1602">Open this build in the planner</a> to change pins.</p></section>
+<section class="sec"><h2>Steps</h2><ol class="steps"><li>Wire the HC-SR04: VCC to 5V, TRIG to D9, ECHO to D10, GND to GND_1.</li><li>Wire the LCD in 4-bit mode: RS to D12, E to D11, D4 to D5, D5 to D4, D6 to D3, D7 to D2, RW to GND, VSS to GND, VDD to 5V. Its backlight: A through 220 Ohm to 5V, K to GND_3.</li><li>Add a 10 kOhm potentiometer off the board for contrast: its two outer legs to 5V and GND, its middle leg to the LCD&#x27;s V0 pin. The wiring view does not draw this part. Without it the text may be blank or show solid blocks.</li><li>Install &#x27;LiquidCrystal&#x27; from the Library Manager if your IDE does not already have it, then upload ultrasonic_lcd.ino.</li><li>The top row reads Distance and the bottom row shows the reading in cm. Move a book slowly from 30 cm to 5 cm in front of the sensor and watch the number fall.</li><li>Point the sensor at a soft cloth or a small object. Soft and angled surfaces scatter the sound, so the reading can jump or show out of range.</li><li>Try: change the timeout in pulseIn from 30000 to 10000 to shorten the longest reading the sketch will wait for.</li></ol></section>
+<section class="sec"><h2>Code</h2><div class="code"><header>ultrasonic_distance_lcd.ino<span>LiquidCrystal</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// Ultrasonic distance meter: HC-SR04 on D9 (trigger) and D10 (echo), shown on a 16x2 LCD.</span>
+<span class="c">// Wiring: HC-SR04 VCC -&gt; 5V, TRIG -&gt; D9, ECHO -&gt; D10, GND -&gt; GND_1</span>
+<span class="c">//         LCD RS -&gt; D12, E -&gt; D11, D4 -&gt; D5, D5 -&gt; D4, D6 -&gt; D3, D7 -&gt; D2,</span>
+<span class="c">//         RW -&gt; GND_2, VSS -&gt; GND_1, VDD -&gt; 5V, A -&gt; 220 Ohm -&gt; 5V, K -&gt; GND_3</span>
+<span class="c">//         V0 -&gt; wiper of a 10 kOhm pot (ends to 5V and GND) for contrast</span>
+<span class="c">// Library: LiquidCrystal</span>
+<span class="pp">
+#include &lt;LiquidCrystal.h&gt;</span>
+
+<span class="kw">const</span> <span class="kw">int</span> TRIG = <span class="n">9</span>;
+<span class="kw">const</span> <span class="kw">int</span> ECHO = <span class="n">10</span>;
+
+LiquidCrystal lcd(<span class="n">12</span>, <span class="n">11</span>, <span class="n">5</span>, <span class="n">4</span>, <span class="n">3</span>, <span class="n">2</span>);   <span class="c">// RS, E, D4, D5, D6, D7</span>
+
+<span class="kw">void</span> setup() {
+  pinMode(TRIG, <span class="kw">OUTPUT</span>);
+  pinMode(ECHO, <span class="kw">INPUT</span>);
+  digitalWrite(TRIG, <span class="kw">LOW</span>);
+  lcd.begin(<span class="n">16</span>, <span class="n">2</span>);
+  lcd.pr<span class="kw">int</span>(<span class="s">&quot;Distance&quot;</span>);
+}
+
+<span class="kw">float</span> readCm() {
+  digitalWrite(TRIG, <span class="kw">LOW</span>);
+  delayMicroseconds(<span class="n">2</span>);
+  digitalWrite(TRIG, <span class="kw">HIGH</span>);          <span class="c">// a 10 microsecond pulse starts one measurement</span>
+  delayMicroseconds(<span class="n">10</span>);
+  digitalWrite(TRIG, <span class="kw">LOW</span>);
+
+  <span class="kw">unsigned</span> <span class="kw">long</span> us = pulseIn(ECHO, <span class="kw">HIGH</span>, <span class="n">30000UL</span>);   <span class="c">// give up after 30 ms</span>
+  <span class="kw">if</span> (us == <span class="n">0</span>) <span class="kw">return</span> -<span class="n">1</span>;            <span class="c">// no echo: out of range</span>
+  <span class="kw">return</span> us / <span class="n">58.0</span>;                  <span class="c">// there and back, in cm</span>
+}
+
+<span class="kw">void</span> loop() {
+  <span class="kw">float</span> cm = readCm();
+  lcd.setCursor(<span class="n">0</span>, <span class="n">1</span>);
+  lcd.pr<span class="kw">int</span>(<span class="s">&quot;                &quot;</span>);     <span class="c">// clear the bottom row</span>
+  lcd.setCursor(<span class="n">0</span>, <span class="n">1</span>);
+  <span class="kw">if</span> (cm &lt; <span class="n">0</span>) {
+    lcd.pr<span class="kw">int</span>(<span class="s">&quot;out of range&quot;</span>);
+  } <span class="kw">else</span> {
+    lcd.pr<span class="kw">int</span>(cm, <span class="n">1</span>);
+    lcd.pr<span class="kw">int</span>(<span class="s">&quot; cm&quot;</span>);
+  }
+  delay(<span class="n">200</span>);
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span>© JSA-Masterchief · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, code MIT: reuse with credit (<a href="https://github.com/JSA-Masterchief/iot-visualized#using-this-project">how to credit</a>) · <a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · <a href="https://github.com/JSA-Masterchief/iot-visualized/issues/new/choose">report a mistake</a></span></div></footer>
+<script>document.querySelector('.copy').onclick=e=>{navigator.clipboard.writeText(document.querySelector('.code pre').innerText);e.target.textContent='copied';setTimeout(()=>e.target.textContent='copy',1400)}</script></body></html>
