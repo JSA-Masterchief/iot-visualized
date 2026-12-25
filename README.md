@@ -64,4 +64,23 @@ python -m http.server -d site 8000
 3. Add a sketch under `code/`.
 4. Run the build. The checker tells you what doesn't match.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full rules. Every pull request is reviewed by the maintainer before it is merged.
+
+## Using this project
+
+You may reuse IoT Visualized, including commercially, **as long as you give credit**:
+
+- **Content** (part write-ups, data, 3D models, images, site text) is licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit the project, link to it and to the licence, say if you changed anything, and share what you build from it under the same licence.
+- **Code** (tools, site scripts, Arduino sketches) is [MIT](LICENSE). Keep the copyright notice.
+
+Credit line to paste:
+
+> 3D models and pin data from [IoT Visualized](https://jsa-masterchief.github.io/iot-visualized/) by JSA-Masterchief, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Citing it in a paper or report: see [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button). Facts are cited to their datasheets, which belong to their publishers.
+
+## Contributing and issues
+
+Found a wrong pin or a broken page? [Open an issue](https://github.com/JSA-Masterchief/iot-visualized/issues/new/choose). Want to add a part? Read [CONTRIBUTING.md](CONTRIBUTING.md), then send a pull request.
+
 Known issue: on phone screens, boards with many pins show dense labels; zoom in to read them.

@@ -46,7 +46,9 @@ def bar(depth):
 
 
 FOOT = (f'<footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span>'
-        f'<span><a href="{REPO}">source</a> · models built by script in Blender</span></div></footer>')
+        f'<span>© JSA-Masterchief · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, code MIT: '
+        f'reuse with credit (<a href="{REPO}#using-this-project">how to credit</a>) · <a href="{REPO}">source</a> · '
+        f'<a href="{REPO}/issues/new/choose">report a mistake</a></span></div></footer>')
 
 # ---------- small C++ highlighter for the sketches ----------
 KW = r"\b(void|int|long|unsigned|float|double|char|bool|const|if|else|for|while|return|true|false|HIGH|LOW|INPUT|OUTPUT|INPUT_PULLUP|LED_BUILTIN)\b"
@@ -97,6 +99,26 @@ def compat(c, boards):
     return rows
 
 
+
+UNIT = re.compile(r"(\d+(?:\.\d+)?)\s+(v|mv|ma|a|ua|mhz|khz|hz|ohm|kohm|mm|mw|w|bit|bits|uf|nf|pf)\b")
+
+
+def norm(text):
+    """Lower-case, keep letters/digits, and glue numbers to their units so '5 V' and '5V' match."""
+    t = re.sub(r"[^a-z0-9.]+", " ", text.lower())
+    return re.sub(r"\s+", " ", UNIT.sub(r"\1\2", t)).strip()
+
+
+def search_text(c):
+    bits = [c["id"], c["id"].replace("-", ""), c["name"], c["category"], ONE[c["category"]], c["summary"],
+            *c.get("interfaces", [])]
+    for p in c["pins"]:
+        bits += [p["id"], p.get("name", "")]
+    for k, v in c.get("specs", []):
+        bits += [k, v]
+    return norm(" ".join(bits))
+
+
 def gallery(comps):
     n_pins = sum(len(c["pins"]) for c in comps)
     n_wires = sum(len(c.get("wiring", [])) for c in comps)
@@ -106,10 +128,9 @@ def gallery(comps):
     for c in comps:
         tags = "".join(f'<span class="tag">{E(t)}</span>' for t in c.get("interfaces", [])[:3])
         v = f'<span class="tag v">{c["logic_v"]:g} V logic</span>' if c.get("logic_v") else ""
-        search = " ".join([c["name"], c["category"], c["summary"], *c.get("interfaces", [])]).lower()
         cards.append(
-            f'<a class="card" href="components/{c["id"]}/" data-cat="{c["category"]}" data-q="{E(search)}">'
-            f'<img class="thumb" src="components/{c["id"]}/thumb.webp" alt="3D model of the {E(c["name"])}" loading="lazy" width="800" height="600">'
+            f'<a class="card" href="components/{c["id"]}/" data-cat="{c["category"]}" data-id="{c["id"]}" data-name="{E(norm(c["name"] + " " + c["id"]))}">'
+            f'<img class="thumb" src="components/{c["id"]}/thumb.webp" alt="3D model of the {E(c["name"])}" loading="lazy" decoding="async" width="800" height="600">'
             f'<div class="body"><div class="cat">{E(ONE[c["category"]])} · {len(c["pins"])} pins</div>'
             f'<h3>{E(c["name"])}</h3><p>{E(c["summary"])}</p><div class="foot">{v}{tags}</div></div></a>')
     chips = '<button class="chip" aria-pressed="true" data-cat="all">All</button>' + "".join(
@@ -124,7 +145,8 @@ def gallery(comps):
 <div class="stats"><span class="stat"><b>{len(comps)}</b> parts</span><span class="stat"><b>{n_pins}</b> pins explained</span><span class="stat"><b>{n_wires}</b> wires checked</span><span class="stat"><b>{n_src}</b> sources cited</span></div>
 </div></section>
 <section class="wrap" id="parts">
-<div class="filters" role="toolbar" aria-label="Filter parts">{chips}<input class="search" type="search" placeholder="Search: i2c, 5 V, distance..." aria-label="Search parts"></div>
+<div class="filters" role="toolbar" aria-label="Filter parts">{chips}<input class="search" type="search" placeholder="Search parts, pins or specs: i2c 3.3v, 74hc595, servo...  ( / )" aria-label="Search parts" autocomplete="off" spellcheck="false"></div>
+<p class="count" aria-live="polite"></p>
 <div class="grid">{''.join(cards)}</div><p class="empty" hidden>Nothing matches yet.</p>
 </section>
 <section class="rules" id="rules"><div class="wrap">
@@ -136,14 +158,10 @@ def gallery(comps):
 <li><b>Code compiles</b>Every sketch is compiled for its board with arduino-cli before it ships.</li>
 </ol></div></section>
 </main>{FOOT}
-<script>
-const chips=[...document.querySelectorAll('.chip')],q=document.querySelector('.search'),cards=[...document.querySelectorAll('.card')],empty=document.querySelector('.empty');
-let cat='all';
-function apply(){{const s=q.value.trim().toLowerCase();let n=0;cards.forEach(c=>{{const ok=(cat==='all'||c.dataset.cat===cat)&&(!s||c.dataset.q.includes(s));c.hidden=!ok;n+=ok}});empty.hidden=n>0}}
-chips.forEach(b=>b.onclick=()=>{{cat=b.dataset.cat;chips.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply()}});
-q.oninput=apply;
-</script></body></html>"""
+<script src="assets/gallery.js" defer></script></body></html>"""
     (SITE / "index.html").write_text(page, encoding="utf-8")
+    idx = {c["id"]: search_text(c) for c in comps}
+    (SITE / "search.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def component_page(c, comps_by_id, boards):
