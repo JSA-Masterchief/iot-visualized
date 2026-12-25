@@ -1,0 +1,67 @@
+"""ItsyBitsy M4 Express (Adafruit). Units: mm. Outline, holes and header pads come from Adafruit's Eagle file Adafruit ItsyBitsy M4.brd in Adafruit-ItsyBitsy-M4-Express-PCB. Header pad names come from Adafruit's pinout drawing (see sources). The ATSAMD51 chip and the other parts are simplified boxes sized to their pads."""
+
+import math
+import kit, fam
+
+
+def eagle_multi(g, colour, parts_at, anchored, t=1.6):
+    """Breakout from Eagle geometry with one or more header rows.
+    Each header row gets its own outward direction; pin anchors only for the ids in `anchored`."""
+    p = fam._p()
+    fam.board(g["width"], g["height"], t, colour, [(h["x"], h["y"]) for h in g["holes"]],
+              hole_r=max(0.6, g["holes"][0]["drill"] / 2) if g["holes"] else 1.25)
+    cx = {}
+    for e in g["smd"]:
+        pads = e["pads"]
+        xs = [q["x"] for q in pads]
+        ys = [q["y"] for q in pads]
+        x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        cx[e["name"]] = (mx, my)
+        pk = (e.get("package") or "").upper()
+        for q in pads:
+            kit.box("pad", q["dx"], q["dy"], 0.04, q["x"], q["y"], t, p["tin"])
+        if "JST" in pk or "SH4" in pk or "STEMMA" in pk:
+            kit.box("qt_conn", max(x1 - x0, 4.25) + 0.4, max(y1 - y0, 3.0) + 1.2, 2.9, mx, my, t,
+                    kit.mat("qt_white", (0.9, 0.88, 0.82), 0, .5), 0.1)
+            continue
+        if "TERMBLOCK" in pk:
+            continue
+        if len(pads) == 2:
+            L = math.hypot(x1 - x0, y1 - y0)
+            w = min(min(q["dx"], q["dy"]) for q in pads)
+            horiz = (x1 - x0) >= (y1 - y0)
+            name = e["name"].upper()
+            m = p["ceramic"] if name.startswith("C") else (
+                kit.mat("diode_black", (0.03, 0.03, 0.03), 0, .4) if name.startswith(("D", "R")) else p["ic"])
+            if name.startswith("LED") or "LED" in pk:
+                m = kit.mat("led_smd", (0.9, 0.9, 0.85), 0, .3)
+            kit.box("passive", (L * 0.85 if horiz else w), (w if horiz else L * 0.85), 0.5, mx, my, t, m, 0.04)
+        else:
+            dpad = min(min(q["dx"], q["dy"]) for q in pads)
+            bw, bh = max(x1 - x0 - dpad * 0.6, 0.8), max(y1 - y0 - dpad * 0.6, 0.8)
+            kit.box("ic", bw, bh, 0.9 if bw * bh > 4 else 0.7, mx, my, t, p["ic"], 0.05)
+            if e["name"] == g["main"] and e.get("value"):
+                fam.chip_text(e["value"][:10], min(bw, bh) * 0.2 + 0.25, mx, my, t + 0.92)
+    for (x, y) in g["other_th"]:
+        kit.cyl("pad", 0.85, 0.04, x, y, t, p["gold"], 20)
+    for hi, row in enumerate(g["headers"]):
+        for i, h in enumerate(row["pins"]):
+            kit.cyl("pad", 0.85, 0.04, h["x"], h["y"], t, p["gold"], 20)
+            kit.male_pin(f"h{hi}_{i}", h["x"], h["y"], t, p["gold"], p["plastic"])
+            if h["id"] not in anchored:
+                continue
+            st = 3.0 if i % 2 == 0 else 6.2
+            if row["horiz"]:
+                kit.pin_anchor(h["id"], h["x"], h["y"] + row["out"] * st, t + 0.8)
+            else:
+                kit.pin_anchor(h["id"], h["x"] + row["out"] * st, h["y"], t + 0.8)
+    for pid, ename in parts_at.items():
+        x, y = cx.get(ename, (0.0, 0.0))
+        kit.part_anchor(pid, x, y, t + 2.2)
+
+
+kit.start()
+g = {'width': 35.56, 'height': 17.78, 'holes': [{'x': -13.335, 'y': 0.0, 'drill': 0.7}, {'x': -13.335, 'y': 0.0, 'drill': 0.7}], 'headers': [{'horiz': True, 'out': 1, 'pins': [{'x': -16.51, 'y': 7.62, 'id': 'RST', 'label': 'RST'}, {'x': -13.97, 'y': 7.62, 'id': '3V', 'label': '3V'}, {'x': -11.43, 'y': 7.62, 'id': 'AREF', 'label': 'AREF'}, {'x': -8.89, 'y': 7.62, 'id': 'VHI', 'label': 'VHI'}, {'x': -6.35, 'y': 7.62, 'id': 'A0', 'label': 'A0'}, {'x': -3.81, 'y': 7.62, 'id': 'A1', 'label': 'A1'}, {'x': -1.27, 'y': 7.62, 'id': 'A2', 'label': 'A2'}, {'x': 1.27, 'y': 7.62, 'id': 'A3', 'label': 'A3'}, {'x': 3.81, 'y': 7.62, 'id': 'A4', 'label': 'A4'}, {'x': 6.35, 'y': 7.62, 'id': 'A5', 'label': 'A5'}, {'x': 8.89, 'y': 7.62, 'id': 'SCK', 'label': 'SCK'}, {'x': 11.43, 'y': 7.62, 'id': 'MOSI', 'label': 'MOSI'}, {'x': 13.97, 'y': 7.62, 'id': 'MISO', 'label': 'MISO'}, {'x': 16.51, 'y': 7.62, 'id': 'D2', 'label': 'D2'}]}, {'horiz': True, 'out': -1, 'pins': [{'x': -16.51, 'y': -7.62, 'id': 'BAT', 'label': 'BAT'}, {'x': -13.97, 'y': -7.62, 'id': 'GND', 'label': 'GND'}, {'x': -11.43, 'y': -7.62, 'id': 'USB', 'label': 'USB'}, {'x': -8.89, 'y': -7.62, 'id': 'D13', 'label': 'D13'}, {'x': -6.35, 'y': -7.62, 'id': 'D12', 'label': 'D12'}, {'x': -3.81, 'y': -7.62, 'id': 'D11', 'label': 'D11'}, {'x': -1.27, 'y': -7.62, 'id': 'D10', 'label': 'D10'}, {'x': 1.27, 'y': -7.62, 'id': 'D9', 'label': 'D9'}, {'x': 3.81, 'y': -7.62, 'id': 'D7', 'label': 'D7'}, {'x': 6.35, 'y': -7.62, 'id': 'D5', 'label': 'D5'}, {'x': 8.89, 'y': -7.62, 'id': 'SCL', 'label': 'SCL'}, {'x': 11.43, 'y': -7.62, 'id': 'SDA', 'label': 'SDA'}, {'x': 13.97, 'y': -7.62, 'id': 'D1', 'label': 'D1'}, {'x': 16.51, 'y': -7.62, 'id': 'D0', 'label': 'D0'}]}, {'horiz': False, 'out': 1, 'pins': [{'x': 16.51, 'y': 5.08, 'id': 'EN', 'label': 'EN'}, {'x': 16.51, 'y': 2.54, 'id': 'SWDIO', 'label': 'SWDIO'}, {'x': 16.51, 'y': 0.0, 'id': 'SWCLK', 'label': 'SWCLK'}, {'x': 16.51, 'y': -2.54, 'id': 'D3', 'label': 'D3'}, {'x': 16.51, 'y': -5.08, 'id': 'D4', 'label': 'D4'}]}], 'other_th': [(-15.235, -3.6), (-15.235, 3.6), (-12.435, 3.3), (-12.435, -3.3)], 'smd': [{'name': 'C6', 'value': '10µF', 'package': '0805-NO', 'pads': [{'x': -6.152, 'y': 4.485, 'dx': 1.24, 'dy': 1.5}, {'x': -4.252, 'y': 4.485, 'dx': 1.24, 'dy': 1.5}]}, {'name': 'C7', 'value': '1uF', 'package': '0603-NO', 'pads': [{'x': -6.333, 'y': 1.042, 'dx': 1.0, 'dy': 1.075}, {'x': -6.333, 'y': 2.743, 'dx': 1.0, 'dy': 1.075}]}, {'name': 'C8', 'value': '10µF', 'package': '0805-NO', 'pads': [{'x': -8.381, 'y': -4.714, 'dx': 1.24, 'dy': 1.5}, {'x': -10.281, 'y': -4.714, 'dx': 1.24, 'dy': 1.5}]}, {'name': 'L', 'value': 'RED', 'package': 'CHIPLED_0603_NOOUTLINE', 'pads': [{'x': 13.756, 'y': 3.736, 'dx': 0.8, 'dy': 0.8}, {'x': 13.756, 'y': 5.236, 'dx': 0.8, 'dy': 0.8}]}, {'name': 'C14', 'value': '1uF', 'package': '0603-NO', 'pads': [{'x': -11.012, 'y': -2.577, 'dx': 1.0, 'dy': 1.075}, {'x': -11.012, 'y': -0.877, 'dx': 1.0, 'dy': 1.075}]}, {'name': 'R7', 'value': '2.2K', 'package': '0603-NO', 'pads': [{'x': 10.58, 'y': 4.889, 'dx': 1.075, 'dy': 1.0}, {'x': 12.28, 'y': 4.889, 'dx': 1.075, 'dy': 1.0}]}, {'name': 'U$34', 'value': 'FIDUCIAL_1MM', 'package': 'FIDUCIAL_1MM', 'pads': [{'x': 12.446, 'y': 0.508, 'dx': 1.0, 'dy': 1.0}]}, {'name': 'U$35', 'value': 'FIDUCIAL_1MM', 'package': 'FIDUCIAL_1MM', 'pads': [{'x': -15.574, 'y': -5.835, 'dx': 1.0, 'dy': 1.0}]}, {'name': 'SW1', 'value': 'SPST_TACT-KMR2', 'package': 'KMR2', 'pads': [{'x': 13.5, 'y': -1.873, 'dx': 1.0, 'dy': 1.0}, {'x': 11.9, 'y': -1.873, 'dx': 1.0, 'dy': 1.0}, {'x': 11.9, 'y': 2.127, 'dx': 1.0, 'dy': 1.0}, {'x': 13.5, 'y': 2.127, 'dx': 1.0, 'dy': 1.0}]}, {'name': 'X3', 'value': 'microUSB', 'package': '4UCONN_20329_V2', 'pads': [{'x': -12.56, 'y': 1.3, 'dx': 1.35, 'dy': 0.4}, {'x': -12.56, 'y': 0.65, 'dx': 1.35, 'dy': 0.4}, {'x': -12.56, 'y': -0.0, 'dx': 1.35, 'dy': 0.4}, {'x': -12.56, 'y': -0.65, 'dx': 1.35, 'dy': 0.4}, {'x': -12.56, 'y': -1.3, 'dx': 1.35, 'dy': 0.4}, {'x': -15.335, 'y': 0.75, 'dx': 2.0, 'dy': 1.0}, {'x': -15.335, 'y': -0.75, 'dx': 2.0, 'dy': 1.0}]}, {'name': 'U2', 'value': 'AP2112K-3.3', 'package': 'SOT23-5', 'pads': [{'x': -7.559, 'y': -0.351, 'dx': 0.55, 'dy': 1.2}, {'x': -8.509, 'y': -0.351, 'dx': 0.55, 'dy': 1.2}, {'x': -9.459, 'y': -0.351, 'dx': 0.55, 'dy': 1.2}, {'x': -9.459, 'y': -2.951, 'dx': 0.55, 'dy': 1.2}, {'x': -7.559, 'y': -2.951, 'dx': 0.55, 'dy': 1.2}]}, {'name': 'C5', 'value': '1uF', 'package': '0603-NO', 'pads': [{'x': 10.541, 'y': -1.422, 'dx': 1.0, 'dy': 1.075}, {'x': 10.541, 'y': 0.278, 'dx': 1.0, 'dy': 1.075}]}, {'name': 'R1', 'value': '100k', 'package': '0603-NO', 'pads': [{'x': -7.786, 'y': 1.143, 'dx': 1.075, 'dy': 1.0}, {'x': -9.486, 'y': 1.143, 'dx': 1.075, 'dy': 1.0}]}, {'name': 'IC1', 'value': '74HCT1G125DBV', 'package': 'SOT23-5', 'pads': [{'x': 7.577, 'y': 3.241, 'dx': 0.99, 'dy': 0.69}, {'x': 7.577, 'y': 4.191, 'dx': 0.99, 'dy': 0.69}, {'x': 7.577, 'y': 5.141, 'dx': 0.99, 'dy': 0.69}, {'x': 4.987, 'y': 5.141, 'dx': 0.99, 'dy': 0.69}, {'x': 4.987, 'y': 3.241, 'dx': 0.99, 'dy': 0.69}]}, {'name': 'D1', 'value': 'MBR120', 'package': 'SOD-123FL', 'pads': [{'x': -7.57, 'y': 4.572, 'dx': 0.91, 'dy': 1.22}, {'x': -10.845, 'y': 4.572, 'dx': 0.91, 'dy': 1.22}]}, {'name': 'D2', 'value': 'MBR120', 'package': 'SOD-123FL', 'pads': [{'x': -7.57, 'y': 2.794, 'dx': 0.91, 'dy': 1.22}, {'x': -10.845, 'y': 2.794, 'dx': 0.91, 'dy': 1.22}]}, {'name': 'L2', 'value': 'AP102-2020', 'package': 'APA102_2020', 'pads': [{'x': -4.765, 'y': -4.814, 'dx': 0.7, 'dy': 0.35}, {'x': -4.765, 'y': -4.064, 'dx': 0.7, 'dy': 0.35}, {'x': -4.765, 'y': -3.314, 'dx': 0.7, 'dy': 0.35}, {'x': -6.665, 'y': -3.314, 'dx': 0.7, 'dy': 0.35}, {'x': -6.665, 'y': -4.064, 'dx': 0.7, 'dy': 0.35}, {'x': -6.665, 'y': -4.814, 'dx': 0.7, 'dy': 0.35}]}, {'name': 'U1', 'value': 'GD25x16', 'package': 'USON8', 'pads': [{'x': 9.259, 'y': -2.547, 'dx': 0.25, 'dy': 0.35}, {'x': 8.759, 'y': -2.546, 'dx': 0.25, 'dy': 0.35}, {'x': 8.259, 'y': -2.546, 'dx': 0.25, 'dy': 0.35}, {'x': 7.759, 'y': -2.546, 'dx': 0.25, 'dy': 0.35}, {'x': 9.259, 'y': -4.947, 'dx': 0.25, 'dy': 0.35}, {'x': 8.759, 'y': -4.947, 'dx': 0.25, 'dy': 0.35}, {'x': 8.259, 'y': -4.947, 'dx': 0.25, 'dy': 0.35}, {'x': 7.759, 'y': -4.947, 'dx': 0.25, 'dy': 0.35}]}, {'name': 'R2', 'value': '100k', 'package': '0603-NO', 'pads': [{'x': 9.105, 'y': 0.317, 'dx': 1.075, 'dy': 1.0}, {'x': 7.405, 'y': 0.317, 'dx': 1.075, 'dy': 1.0}]}, {'name': 'IC2', 'value': 'ATSAMD51G', 'package': 'TQFN48_7MM', 'pads': [{'x': -1.353, 'y': -4.428, 'dx': 0.25, 'dy': 0.75}, {'x': -0.853, 'y': -4.428, 'dx': 0.25, 'dy': 0.75}, {'x': -0.353, 'y': -4.428, 'dx': 0.25, 'dy': 0.75}, {'x': 0.147, 'y': -4.428, 'dx': 0.25, 'dy': 0.75}, {'x': 0.647, 'y': -4.428, 'dx': 0.25, 'dy': 0.75}, {'x': 1.147, 'y': -4.428, 'dx': 0.25, 'dy': 0.75}, {'x': 1.647, 'y': -4.428, 'dx': 0.25, 'dy': 0.75}, {'x': 2.147, 'y': -4.428, 'dx': 0.25, 'dy': 0.75}, {'x': 2.647, 'y': -4.428, 'dx': 0.25, 'dy': 0.75}, {'x': 3.147, 'y': -4.428, 'dx': 0.25, 'dy': 0.75}, {'x': 3.647, 'y': -4.428, 'dx': 0.25, 'dy': 0.75}, {'x': 4.872, 'y': -3.703, 'dx': 0.75, 'dy': 0.25}, {'x': 4.872, 'y': -3.203, 'dx': 0.75, 'dy': 0.25}, {'x': 4.872, 'y': -2.703, 'dx': 0.75, 'dy': 0.25}, {'x': 4.872, 'y': -2.203, 'dx': 0.75, 'dy': 0.25}, {'x': 4.872, 'y': -1.703, 'dx': 0.75, 'dy': 0.25}, {'x': 4.872, 'y': -1.203, 'dx': 0.75, 'dy': 0.25}, {'x': 4.872, 'y': -0.703, 'dx': 0.75, 'dy': 0.25}, {'x': 4.872, 'y': -0.203, 'dx': 0.75, 'dy': 0.25}, {'x': 4.872, 'y': 0.297, 'dx': 0.75, 'dy': 0.25}, {'x': 4.872, 'y': 0.797, 'dx': 0.75, 'dy': 0.25}, {'x': 4.872, 'y': 1.297, 'dx': 0.75, 'dy': 0.25}, {'x': 4.147, 'y': 2.522, 'dx': 0.25, 'dy': 0.75}, {'x': 3.647, 'y': 2.522, 'dx': 0.25, 'dy': 0.75}, {'x': 3.147, 'y': 2.522, 'dx': 0.25, 'dy': 0.75}, {'x': 2.647, 'y': 2.522, 'dx': 0.25, 'dy': 0.75}, {'x': 2.147, 'y': 2.522, 'dx': 0.25, 'dy': 0.75}, {'x': 1.647, 'y': 2.522, 'dx': 0.25, 'dy': 0.75}, {'x': 1.147, 'y': 2.522, 'dx': 0.25, 'dy': 0.75}, {'x': 0.647, 'y': 2.522, 'dx': 0.25, 'dy': 0.75}, {'x': 0.147, 'y': 2.522, 'dx': 0.25, 'dy': 0.75}, {'x': -0.353, 'y': 2.522, 'dx': 0.25, 'dy': 0.75}, {'x': -0.853, 'y': 2.522, 'dx': 0.25, 'dy': 0.75}, {'x': -2.078, 'y': 1.797, 'dx': 0.75, 'dy': 0.25}, {'x': -2.078, 'y': 1.297, 'dx': 0.75, 'dy': 0.25}, {'x': -2.078, 'y': 0.797, 'dx': 0.75, 'dy': 0.25}, {'x': -2.078, 'y': 0.297, 'dx': 0.75, 'dy': 0.25}, {'x': -2.078, 'y': -0.203, 'dx': 0.75, 'dy': 0.25}, {'x': -2.078, 'y': -0.703, 'dx': 0.75, 'dy': 0.25}, {'x': -2.078, 'y': -1.203, 'dx': 0.75, 'dy': 0.25}, {'x': -2.078, 'y': -1.703, 'dx': 0.75, 'dy': 0.25}, {'x': -2.078, 'y': -2.203, 'dx': 0.75, 'dy': 0.25}, {'x': -2.078, 'y': -2.703, 'dx': 0.75, 'dy': 0.25}, {'x': -2.078, 'y': -3.203, 'dx': 0.75, 'dy': 0.25}, {'x': 1.397, 'y': -0.953, 'dx': 4.7, 'dy': 4.7}, {'x': 4.147, 'y': -4.428, 'dx': 0.25, 'dy': 0.75}, {'x': 4.872, 'y': 1.797, 'dx': 0.75, 'dy': 0.25}, {'x': -1.353, 'y': 2.522, 'dx': 0.25, 'dy': 0.75}, {'x': -2.078, 'y': -3.703, 'dx': 0.75, 'dy': 0.25}]}, {'name': 'C9', 'value': '10uF', 'package': '_0805MP', 'pads': [{'x': -4.509, 'y': 0.317, 'dx': 1.3, 'dy': 1.2}, {'x': -4.509, 'y': 2.349, 'dx': 1.3, 'dy': 1.2}]}, {'name': 'R4', 'value': '10K', 'package': '_0603MP', 'pads': [{'x': 10.477, 'y': -5.017, 'dx': 0.8, 'dy': 0.8}, {'x': 12.002, 'y': -5.017, 'dx': 0.8, 'dy': 0.8}]}, {'name': 'R3', 'value': '2.2K', 'package': '_0603MP', 'pads': [{'x': 13.462, 'y': -4.001, 'dx': 0.8, 'dy': 0.8}, {'x': 11.938, 'y': -4.001, 'dx': 0.8, 'dy': 0.8}]}, {'name': 'C1', 'value': '1uF', 'package': '_0603MP', 'pads': [{'x': 11.938, 'y': -2.985, 'dx': 0.8, 'dy': 0.8}, {'x': 13.462, 'y': -2.985, 'dx': 0.8, 'dy': 0.8}]}], 'main': 'IC2'}
+eagle_multi(g, colour=(0.02, 0.02, 0.025), parts_at={'chip': 'IC2'}, anchored=['3V', 'A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'AREF', 'BAT', 'D0', 'D1', 'D10', 'D11', 'D12', 'D13', 'D2', 'D3', 'D4', 'D5', 'D7', 'D9', 'EN', 'GND', 'MISO', 'MOSI', 'RST', 'SCK', 'SCL', 'SDA', 'SWCLK', 'SWDIO', 'USB', 'VHI'])
+kit.export()

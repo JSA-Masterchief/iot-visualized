@@ -1,0 +1,230 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-2ch-can-hat",
+  "name": "Waveshare 2-CH CAN HAT",
+  "category": "module",
+  "summary": "A Raspberry Pi HAT with two CAN 2.0 channels, each an MCP2515 controller on SPI0 with an interrupt line.",
+  "interfaces": [
+   "SPI",
+   "CAN"
+  ],
+  "specs": [
+   [
+    "Form factor",
+    "65.0 x 56.5 mm, 3.0 mm mounting holes (wiki)"
+   ],
+   [
+    "CAN controllers",
+    "MCP2515, one per channel (wiki)"
+   ],
+   [
+    "CAN transceiver",
+    "SN65HVD230 or SI65HVD230 (wiki)"
+   ],
+   [
+    "Operating voltage",
+    "5 V (wiki)"
+   ],
+   [
+    "Logic level",
+    "3.3 V or 5 V, set by a jumper (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "5V",
+    "name": "5 V in",
+    "kind": "power",
+    "text": "5 V supply in (the wiki's table lists 5V power input and gives 5 V as the operating voltage). The wiki gives no range, so the model accepts only 5 V.",
+    "tags": [
+     "pin 2"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND_6",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "GPIO9",
+    "name": "MISO",
+    "kind": "sig_out",
+    "text": "SPI data from the CAN controllers to the Pi (GPIO9, MISO). Output at the HAT's VIO level, set to 3.3 V by the wiki.",
+    "tags": [
+     "pin 21",
+     "SPI0 MISO"
+    ],
+    "drives_v": 3.3
+   },
+   {
+    "id": "GPIO10",
+    "name": "MOSI",
+    "kind": "sig_in",
+    "text": "SPI data from the Pi to the CAN controllers (GPIO10, MOSI).",
+    "tags": [
+     "pin 19",
+     "SPI0 MOSI"
+    ]
+   },
+   {
+    "id": "GPIO11",
+    "name": "SCK",
+    "kind": "sig_in",
+    "text": "SPI clock from the Pi (GPIO11, SCLK).",
+    "tags": [
+     "pin 23",
+     "SPI0 SCLK"
+    ]
+   },
+   {
+    "id": "GPIO8",
+    "name": "CS_0",
+    "kind": "sig_in",
+    "text": "Chip select for CAN_0 (GPIO8, CE0).",
+    "tags": [
+     "pin 24",
+     "SPI0 CE0"
+    ]
+   },
+   {
+    "id": "GPIO7",
+    "name": "CS_1",
+    "kind": "sig_in",
+    "text": "Chip select for CAN_1 (GPIO7, CE1).",
+    "tags": [
+     "pin 26",
+     "SPI0 CE1"
+    ]
+   },
+   {
+    "id": "GPIO23",
+    "name": "INT_0",
+    "kind": "sig_out",
+    "text": "Interrupt from CAN_0. The wiki says INT_0 is soldered to GPIO23 by default (GPIO22 is the alternative with a pad change).",
+    "tags": [
+     "pin 16",
+     "CAN_0 interrupt"
+    ],
+    "drives_v": 3.3
+   },
+   {
+    "id": "GPIO25",
+    "name": "INT_1",
+    "kind": "sig_out",
+    "text": "Interrupt from CAN_1. The wiki says INT_1 is soldered to GPIO25 by default (GPIO24 is the alternative).",
+    "tags": [
+     "pin 22",
+     "CAN_1 interrupt"
+    ],
+    "drives_v": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "mcp2515_0",
+    "name": "MCP2515 CAN controller (CAN_0)",
+    "text": "SPI CAN controller for the first CAN channel. It uses CS_0 (GPIO8) and INT_0 (GPIO23). Its transceiver is on the board."
+   },
+   {
+    "id": "mcp2515_1",
+    "name": "MCP2515 CAN controller (CAN_1)",
+    "text": "SPI CAN controller for the second channel. It uses CS_1 (GPIO7) and INT_1 (GPIO25)."
+   },
+   {
+    "id": "can_terminal_0",
+    "name": "CAN_0 screw terminal",
+    "text": "CAN_H, CAN_L and G for the first channel. The wiki's FAQ names pin G as the CAN ground."
+   },
+   {
+    "id": "can_terminal_1",
+    "name": "CAN_1 screw terminal",
+    "text": "CAN_H, CAN_L and G for the second channel."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "Set the logic-level jumper to 3.3 V for the Pi. The wiki says VIO must be 3.3 V for the Raspberry Pi.",
+   "INT_0 and INT_1 are on GPIO23 and GPIO25 by default. Moving one needs a solder change and a matching dtoverlay line (wiki).",
+   "The wiki's FAQ says several 2-CH CAN HATs cannot be stacked. A 2-CH RS485 HAT can be stacked with it if the drivers do not conflict.",
+   "The wiki's FAQ says CAN_H must join CAN_H and CAN_L must join CAN_L on linked boards. Reversing them stops communication."
+  ],
+  "wiring": [
+   {
+    "pin": "5V",
+    "to": "raspberry-pi-4-model-b:P2"
+   },
+   {
+    "pin": "GND_6",
+    "to": "raspberry-pi-4-model-b:P6"
+   },
+   {
+    "pin": "GPIO9",
+    "to": "raspberry-pi-4-model-b:P21"
+   },
+   {
+    "pin": "GPIO10",
+    "to": "raspberry-pi-4-model-b:P19"
+   },
+   {
+    "pin": "GPIO11",
+    "to": "raspberry-pi-4-model-b:P23"
+   },
+   {
+    "pin": "GPIO8",
+    "to": "raspberry-pi-4-model-b:P24"
+   },
+   {
+    "pin": "GPIO7",
+    "to": "raspberry-pi-4-model-b:P26"
+   },
+   {
+    "pin": "GPIO23",
+    "to": "raspberry-pi-4-model-b:P16"
+   },
+   {
+    "pin": "GPIO25",
+    "to": "raspberry-pi-4-model-b:P22"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: 2-CH CAN HAT",
+    "url": "https://www.waveshare.com/wiki/2-CH_CAN_HAT",
+    "used_for": "65.0 x 56.5 mm, 5 V operating voltage, 3.3/5 V logic jumper, pin table (5V, GND, MISO GPIO9, MOSI GPIO10, SCK GPIO11, CS_0 GPIO8, CS_1 GPIO7, INT_0 GPIO23, INT_1 GPIO25), dtoverlay lines"
+   },
+   {
+    "label": "Raspberry Pi HAT mechanical specification",
+    "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/hat-board-mechanical.pdf",
+    "used_for": "65 x 56.5 mm outline, mounting holes and header position"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers of the BCM GPIO pins used (pins 2, 6, 16, 19, 21, 22, 23, 24, 26)"
+   }
+  ],
+  "model_notes": "Outline and holes (65 x 56.5 mm) and the pin table come from the Waveshare wiki and the official HAT outline. The header positions are the Pi header's own (exact). The MCP2515 controllers and screw terminals are simplified boxes placed by eye. The transceivers are not modelled as separate parts because their placement is not in the sources read.",
+  "code": {
+   "title": "Check the two CAN interfaces",
+   "fqbn": "python",
+   "libraries": [],
+   "file": "code/can_state/can_state.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-2ch-can-hat/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-2ch-can-hat/model.glb"
+ }
+}

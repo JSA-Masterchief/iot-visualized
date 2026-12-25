@@ -361,18 +361,30 @@ def check_wiring(cid, c, comps, errs):
             errs.append(f"{cid}: wiring {w['pin']} -> {w['to']}: {m}")
 
 
+def fetch_ok(url):
+    """(ok, reason). Slow publisher servers get a long wait and one retry; a timeout is not a dead link."""
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (iot-visualized link check)"})
+    for attempt in (1, 2):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.status == 200, r.status
+        except urllib.error.HTTPError as e:
+            return False, e                      # a real answer (404, 403...): no retry
+        except Exception as e:
+            if attempt == 2:
+                return False, e
+
+
 def check_links(comps, errs):
+    seen = {}                                    # many parts cite the same datasheet: fetch each URL once
     for cid, c in comps.items():
         for s in c.get("sources", []) + (c.get("_caps") or {}).get("sources", []):
-            req = urllib.request.Request(s["url"], headers={"User-Agent": "Mozilla/5.0 (iot-visualized link check)"})
-            try:
-                with urllib.request.urlopen(req, timeout=30) as r:
-                    ok = r.status == 200
-            except Exception as e:
-                ok, r = False, e
-            print(f"  {'ok ' if ok else 'BAD'} {s['url']}")
+            if s["url"] not in seen:
+                seen[s["url"]] = fetch_ok(s["url"])
+                print(f"  {'ok ' if seen[s['url']][0] else 'BAD'} {s['url']}")
+            ok, why = seen[s["url"]]
             if not ok:
-                errs.append(f"{cid}: source link failed: {s['url']} ({r})")
+                errs.append(f"{cid}: source link failed: {s['url']} ({why})")
 
 
 def find_cli():

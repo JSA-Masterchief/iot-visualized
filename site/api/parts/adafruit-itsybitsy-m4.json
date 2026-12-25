@@ -1,0 +1,491 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-itsybitsy-m4",
+  "name": "ItsyBitsy M4 Express (Adafruit)",
+  "category": "board",
+  "summary": "A small ATSAMD51 board with a 120 MHz Cortex-M4F, a battery input with a Vhi output, 2 MB of QSPI flash and USB, for CircuitPython and Arduino projects.",
+  "interfaces": [
+   "USB",
+   "UART",
+   "I2C",
+   "SPI",
+   "ADC",
+   "DAC",
+   "PWM"
+  ],
+  "logic_v": 3.3,
+  "max_input_v": 3.3,
+  "specs": [
+   [
+    "Processor",
+    "ATSAMD51G in a 48-pin QFN package (Eagle file: ATSAMD51G_TQFN48; the guide says the 48-pin version lacks I2S)"
+   ],
+   [
+    "Logic level",
+    "3.3 V on all I/O pins ('All logic is 3.3V', Adafruit guide)"
+   ],
+   [
+    "Power in",
+    "micro-USB 5 V, or BAT at 3.5 to 6 V DC when used as the source instead of USB (guide)"
+   ],
+   [
+    "3.3 V output",
+    "500 mA from the regulator, on USB or battery (guide)"
+   ],
+   [
+    "Vhi output",
+    "the higher of BAT and USB through a diode pair: about 5 V on USB, 3.5 to 6 V on battery (guide)"
+   ],
+   [
+    "Flash",
+    "2 MB QSPI flash on the board (guide)"
+   ],
+   [
+    "Peripherals",
+    "23 GPIO, 18 PWM outputs, 6 SERCOM (I2C, SPI or UART), 7 analog inputs, 2 DAC outputs (product page)"
+   ],
+   [
+    "Board",
+    "35.56 x 17.78 mm (Eagle file outline)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "RST",
+    "name": "RST",
+    "kind": "sig_in",
+    "text": "Reset. Tie this pin to ground to reset the ATSAMD51 by hand and to start the bootloader (Adafruit guide).",
+    "tags": []
+   },
+   {
+    "id": "3V",
+    "name": "3V",
+    "kind": "power",
+    "text": "3.3 V output from the onboard regulator, 500 mA, whether the board runs from USB or battery (Adafruit guide).",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "AREF",
+    "name": "AREF",
+    "kind": "analog",
+    "text": "The analog reference pin (DAC/AREF in the pinout). Normally the chip's 3.3 V logic level; never give it more than 3.3 V.",
+    "tags": [],
+    "caps": [],
+    "capnote": "Analog reference input. Keep it at or below 3.3 V."
+   },
+   {
+    "id": "VHI",
+    "name": "VHI",
+    "kind": "power",
+    "text": "The Vhi pin: a diode-combined output from BAT and USB that always carries the higher of the two. The guide gives about 5 V on USB power and 3.5 to 6 V on battery power. It is not regulated and can supply high current, for NeoPixels and servos (Adafruit guide).",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "analog",
+    "text": "PA02, ADC input channel 0. Also the first DAC output, set from 0 to 3.3 V (variant.cpp and the guide).",
+    "tags": [],
+    "caps": [
+     "adc",
+     "dac",
+     "interrupt"
+    ],
+    "capnote": "Also the DAC output VOUT0 (variant.cpp)."
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "analog",
+    "text": "PA05, ADC input channel 5. Also the second DAC output (variant.cpp and the guide).",
+    "tags": [],
+    "caps": [
+     "adc",
+     "dac",
+     "interrupt"
+    ],
+    "capnote": "Also the DAC output VOUT1 (variant.cpp)."
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "analog",
+    "text": "PB08, ADC input channel 2 and a digital pin. The core lists no PWM channel for it (variant.cpp).",
+    "tags": [],
+    "caps": [
+     "adc",
+     "interrupt"
+    ],
+    "capnote": "The core lists no PWM channel for this pin (variant.cpp)."
+   },
+   {
+    "id": "A3",
+    "name": "A3",
+    "kind": "analog",
+    "text": "PB09, ADC input channel 3 and a digital pin. The core lists no PWM channel for it (variant.cpp).",
+    "tags": [],
+    "caps": [
+     "adc",
+     "interrupt"
+    ],
+    "capnote": "The core lists no PWM channel for this pin (variant.cpp)."
+   },
+   {
+    "id": "A4",
+    "name": "A4",
+    "kind": "analog",
+    "text": "PA04, ADC input channel 4 and a PWM output (TC0 channel 0 in variant.cpp).",
+    "tags": [],
+    "caps": [
+     "adc",
+     "pwm",
+     "interrupt"
+    ]
+   },
+   {
+    "id": "A5",
+    "name": "A5",
+    "kind": "analog",
+    "text": "PA06, ADC input channel 6 and a PWM output (TC1 channel 0 in variant.cpp).",
+    "tags": [],
+    "caps": [
+     "adc",
+     "pwm",
+     "interrupt"
+    ]
+   },
+   {
+    "id": "SCK",
+    "name": "SCK",
+    "kind": "sig_out",
+    "text": "PA01, the default SPI clock (SERCOM1 pad 1, PIN_SPI_SCK 24 in variant.h). Drives 3.3 V.",
+    "tags": [],
+    "drives_v": 3.3,
+    "caps": [
+     "spi_sck",
+     "pwm",
+     "interrupt"
+    ],
+    "capnote": "The default SPI clock."
+   },
+   {
+    "id": "MOSI",
+    "name": "MOSI",
+    "kind": "sig_out",
+    "text": "PA00, the default SPI data out (SERCOM1 pad 0, PIN_SPI_MOSI 25 in variant.h). Drives 3.3 V.",
+    "tags": [],
+    "drives_v": 3.3,
+    "caps": [
+     "spi_mosi",
+     "pwm",
+     "interrupt"
+    ],
+    "capnote": "The default SPI data out."
+   },
+   {
+    "id": "MISO",
+    "name": "MISO",
+    "kind": "sig_in",
+    "text": "PB23, the default SPI data in (SERCOM1 pad 3, PIN_SPI_MISO 23 in variant.h).",
+    "tags": [],
+    "caps": [
+     "spi_miso",
+     "interrupt"
+    ],
+    "capnote": "The default SPI data in."
+   },
+   {
+    "id": "D2",
+    "name": "D2",
+    "kind": "gpio",
+    "text": "PA07, ADC input channel 7 (also A6) and a PWM output (TC1 channel 1 in variant.cpp).",
+    "tags": [],
+    "caps": [
+     "adc",
+     "pwm",
+     "interrupt"
+    ],
+    "capnote": "Also analog input A6 (variant.cpp)."
+   },
+   {
+    "id": "BAT",
+    "name": "BAT",
+    "kind": "power",
+    "text": "Battery input. The guide says the voltage on this pin, when it is the power source instead of USB, must be 3.5 to 6 V DC. The circuitry switches between BAT and USB automatically.",
+    "tags": [],
+    "accepts": [
+     3.5,
+     6.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your circuit.",
+    "tags": []
+   },
+   {
+    "id": "USB",
+    "name": "USB",
+    "kind": "power",
+    "text": "The 5 V pin of the micro-USB connector. The guide says to use it as an output to take 5 V from the USB port.",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "D13",
+    "name": "D13",
+    "kind": "gpio",
+    "text": "PA22, the on-board LED pin (LED_BUILTIN is pin 13 in variant.h) and a PWM output (TCC0 channel 2 in variant.cpp).",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "interrupt",
+     "led"
+    ],
+    "capnote": "The on-board LED pin (LED_BUILTIN)."
+   },
+   {
+    "id": "D12",
+    "name": "D12",
+    "kind": "gpio",
+    "text": "PA23, a PWM output (TCC0 channel 3 in variant.cpp).",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "interrupt"
+    ]
+   },
+   {
+    "id": "D11",
+    "name": "D11",
+    "kind": "gpio",
+    "text": "PA21, a PWM output (TCC0 channel 1 in variant.cpp).",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "interrupt"
+    ]
+   },
+   {
+    "id": "D10",
+    "name": "D10",
+    "kind": "gpio",
+    "text": "PA20, a PWM output (TCC0 channel 0 in variant.cpp).",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "interrupt"
+    ]
+   },
+   {
+    "id": "D9",
+    "name": "D9",
+    "kind": "gpio",
+    "text": "PA19, a PWM output (TCC1 channel 3 in variant.cpp).",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "interrupt"
+    ]
+   },
+   {
+    "id": "D7",
+    "name": "D7",
+    "kind": "gpio",
+    "text": "PA18, a PWM output (TCC1 channel 2 in variant.cpp).",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "interrupt"
+    ]
+   },
+   {
+    "id": "D5",
+    "name": "D5",
+    "kind": "gpio",
+    "text": "PA15, a PWM output. The guide calls it a special output-only pin, level-shifted to Vhi, for NeoPixels that need about 5 V.",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "interrupt",
+     "output_only"
+    ],
+    "capnote": "Output-only and level-shifted to Vhi, per the guide."
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "PA13, the default I2C clock (SERCOM2 pad 1, the Wire SCL in variant.h). No pull-up on the board: add 2.2 K to 10 K to 3.3 V (guide).",
+    "tags": [],
+    "caps": [
+     "i2c_scl",
+     "interrupt"
+    ],
+    "capnote": "The default Wire SCL. No pull-up on the board."
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "PA12, the default I2C data (SERCOM2 pad 0, the Wire SDA in variant.h). No pull-up on the board: add 2.2 K to 10 K to 3.3 V (guide).",
+    "tags": [],
+    "drives_v": 3.3,
+    "caps": [
+     "i2c_sda",
+     "interrupt"
+    ],
+    "capnote": "The default Wire SDA. No pull-up on the board."
+   },
+   {
+    "id": "D1",
+    "name": "D1",
+    "kind": "gpio",
+    "text": "PA17, the Serial1 transmit pin (SERCOM3 pad 0, the TX of Serial1 in variant.h). The guide lists this pin as #1 / TX.",
+    "tags": [],
+    "caps": [
+     "uart_tx",
+     "pwm",
+     "interrupt"
+    ],
+    "capnote": "Serial1 TX on the default pin 1 (variant.h)."
+   },
+   {
+    "id": "D0",
+    "name": "D0",
+    "kind": "gpio",
+    "text": "PA16, the Serial1 receive pin (SERCOM3 pad 1, the RX of Serial1 in variant.h). The guide lists this pin as #0 / RX.",
+    "tags": [],
+    "caps": [
+     "uart_rx",
+     "pwm",
+     "interrupt"
+    ],
+    "capnote": "Serial1 RX on the default pin 0 (variant.h)."
+   },
+   {
+    "id": "EN",
+    "name": "EN",
+    "kind": "ctl",
+    "text": "Enable for the 3.3 V regulator. It switches the regulator off only when running on battery; it does not affect USB power (guide).",
+    "tags": []
+   },
+   {
+    "id": "SWDIO",
+    "name": "SWDIO",
+    "kind": "ctl",
+    "text": "Debug data line (SWD) for a debugger or for reprogramming the chip directly (guide).",
+    "tags": []
+   },
+   {
+    "id": "SWCLK",
+    "name": "SWCLK",
+    "kind": "ctl",
+    "text": "Debug clock line (SWD) for a debugger or for reprogramming the chip directly (guide).",
+    "tags": []
+   },
+   {
+    "id": "D3",
+    "name": "D3",
+    "kind": "gpio",
+    "text": "PB22, a digital pin with an external interrupt. The core lists no PWM channel for it (variant.cpp).",
+    "tags": [],
+    "caps": [
+     "interrupt"
+    ],
+    "capnote": "The core lists no PWM channel for this pin (variant.cpp)."
+   },
+   {
+    "id": "D4",
+    "name": "D4",
+    "kind": "gpio",
+    "text": "PA14, a PWM output (TCC2 channel 0 in variant.cpp).",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "interrupt"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "ATSAMD51 microcontroller",
+    "text": "The microcontroller: an ATSAMD51 with an ARM Cortex-M4F core running at up to 120 MHz. Every pin on the headers is wired to it."
+   }
+  ],
+  "gotchas": [
+   "The pins are 3.3 V logic. Vhi and USB carry about 5 V, so a pin wired to them is not a 3.3 V pin. Do not feed Vhi or USB into a 3.3 V input.",
+   "D5 is output-only, level-shifted to Vhi, so use it for NeoPixels or other 5 V-logic outputs, not as an input (guide).",
+   "SDA and SCL have no pull-up resistors on this board. Add 2.2 K to 10 K pull-ups to 3.3 V for I2C devices (guide).",
+   "EN switches the 3.3 V regulator off only when the board runs from battery. It does not stop USB power (guide)."
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 3800: ItsyBitsy M4 Express",
+    "url": "https://www.adafruit.com/product/3800",
+    "used_for": "product name (ATSAMD51), 3.3 V logic and power, 23 GPIO, 18 PWM outputs, 6 SERCOM, 7 analog inputs, the Vhigh pin, no I2S"
+   },
+   {
+    "label": "Adafruit ItsyBitsy M4 Express pinouts guide",
+    "url": "https://learn.adafruit.com/introducing-adafruit-itsybitsy-m4/pinouts",
+    "used_for": "BAT (3.5 to 6 V on battery), USB (5 V output), Vhi, 3V (500 mA), EN, 'All logic is 3.3V', D5 as an output-only pin on Vhi, no pull-ups on SDA and SCL, SWCLK and SWDIO, the RST pin"
+   },
+   {
+    "label": "Adafruit ItsyBitsy M4 Express pinout drawing (PDF)",
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-ItsyBitsy-M4-Express-PCB/master/Adafruit%20ItsyBitsy%20M4%20Pinout.pdf",
+    "used_for": "the pin names, the Dn to PA port numbers, and the order of the pads on each row"
+   },
+   {
+    "label": "Adafruit ItsyBitsy M4 Express Eagle file (Adafruit ItsyBitsy M4.brd)",
+    "url": "https://github.com/adafruit/Adafruit-ItsyBitsy-M4-Express-PCB",
+    "used_for": "board outline 35.56 x 17.78 mm, header pad positions (14, 14 and 5 pads), chip position"
+   },
+   {
+    "label": "ArduinoCore-samd 1.7.17 variants/itsybitsy_m4/variant.cpp",
+    "url": "https://github.com/adafruit/ArduinoCore-samd/blob/1.7.17/variants/itsybitsy_m4/variant.cpp",
+    "used_for": "per-pin port, PWM channel, ADC channel, DAC channel, SERCOM pad and external interrupt for every Dn and An"
+   },
+   {
+    "label": "ArduinoCore-samd 1.7.17 variants/itsybitsy_m4/variant.h",
+    "url": "https://github.com/adafruit/ArduinoCore-samd/blob/1.7.17/variants/itsybitsy_m4/variant.h",
+    "used_for": "LED_BUILTIN is pin 13; A0 is pin 14; Wire SDA 21 and SCL 22; SPI MISO 23, SCK 24, MOSI 25; Serial1 RX 0 and TX 1"
+   },
+   {
+    "label": "SAM D5x/E5x Family datasheet DS60001507N",
+    "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D5x-E5x-Family-Data-Sheet-DS60001507.pdf",
+    "used_for": "I/O multiplexing (Table 6-1: AIN, SERCOM, TC and TCC signals per PA/PB pin) and the VDDIO supply range 1.71 V to 3.63 V (section 7, power supply pins)"
+   },
+   {
+    "label": "ArduinoCore-samd 1.7.17 variants/itsybitsy_m4/variant.cpp",
+    "url": "https://github.com/adafruit/ArduinoCore-samd/blob/1.7.17/variants/itsybitsy_m4/variant.cpp",
+    "used_for": "pin capabilities: per-pin PWM channel, ADC channel, DAC output, SERCOM pad and external interrupt for every Dn and An"
+   },
+   {
+    "label": "SAM D5x/E5x Family datasheet DS60001507N",
+    "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D5x-E5x-Family-Data-Sheet-DS60001507.pdf",
+    "used_for": "pin capabilities: Table 6-1 multiplexed peripheral signals: the AIN, SERCOM, TC and TCC functions of each PA/PB pin"
+   },
+   {
+    "label": "Adafruit ItsyBitsy M4 Express pinouts guide",
+    "url": "https://learn.adafruit.com/introducing-adafruit-itsybitsy-m4/pinouts",
+    "used_for": "pin capabilities: 'All pins can be interrupt inputs'; 'Nearly all pins can do PWM output'; D5 is output-only"
+   }
+  ],
+  "model_notes": "Board outline (35.56 x 17.78 mm), the two 14-pad rows, the 5-pad debug and EN row, and the chip position come from Adafruit's Eagle file (exact). The Eagle file has no pad names, so each name is matched to a pad by its order along its row, with Adafruit's pinout drawing as the reference: the left row is RST to D2 from top to bottom, the right row is BAT to D0 from top to bottom, and the bottom row is EN, SWDIO, SWCLK, D3, D4 from left to right. The chip, the regulator and the micro-USB jack are simplified boxes placed from the Eagle file. The micro-USB jack is a through-hole part the geometry helper does not draw, so only the chip is listed as a part.",
+  "code": {
+   "title": "Blink the on-board LED on pin 13",
+   "fqbn": "adafruit:samd:adafruit_itsybitsy_m4",
+   "libraries": [],
+   "file": "code/blink_led/blink_led.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-itsybitsy-m4/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-itsybitsy-m4/model.glb"
+ }
+}

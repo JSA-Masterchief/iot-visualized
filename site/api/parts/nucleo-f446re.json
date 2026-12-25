@@ -1,0 +1,507 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "nucleo-f446re",
+  "name": "STM32 Nucleo-64 F446RE",
+  "category": "board",
+  "summary": "ST's Nucleo-64 board with an STM32F446RE: a 180 MHz Cortex-M4 with 512 KB of flash and 128 KB of RAM, an on-board ST-LINK programmer, and the Arduino Uno pin layout.",
+  "interfaces": [
+   "GPIO",
+   "PWM",
+   "ADC",
+   "I2C",
+   "SPI",
+   "UART"
+  ],
+  "logic_v": 3.3,
+  "max_input_v": 3.3,
+  "specs": [
+   [
+    "Microcontroller",
+    "STM32F446RET6, Arm Cortex-M4 with FPU, up to 180 MHz (datasheet features)"
+   ],
+   [
+    "Memory",
+    "512 KB flash, 128 KB SRAM (datasheet features)"
+   ],
+   [
+    "Logic level",
+    "3.3 V (IOREF, UM1724 Table 19)"
+   ],
+   [
+    "Power in",
+    "USB (ST-LINK), VIN 7 to 12 V, or E5V 5 V (UM1724)"
+   ],
+   [
+    "Debugger",
+    "On-board ST-LINK/V2-1 with a virtual COM port (UM1724)"
+   ],
+   [
+    "Board",
+    "70 x 82.5 mm (UM1724 Figure 5)"
+   ],
+   [
+    "Headers",
+    "Arduino Uno V3 pinout (CN5, CN6, CN8, CN9). ST morpho CN7 and CN10 are not listed as pins."
+   ]
+  ],
+  "pins": [
+   {
+    "id": "IOREF",
+    "name": "IOREF",
+    "kind": "power",
+    "text": "IOREF: the board's logic reference, 3.3 V (UM1724 Table 16, CN6 pin 2). Shields read it to match their logic level.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "RESET",
+    "name": "RESET",
+    "kind": "ctl",
+    "text": "Reset (CN6 pin 3, NRST). Pulling it LOW resets the chip. The board has its own reset button, so leave this alone unless a shield needs it.",
+    "tags": []
+   },
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V input/output (CN6 pin 4). The manual lists it as either: the board's 3.3 V rail can power a shield, and a 3.3 V supply can power the board. Never feed 5 V here.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V output (CN6 pin 5), from USB or E5V. Do not feed a second supply into it.",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "External power input, 7 V to 12 V (UM1724, the VIN and E5V power section). Power the board from one source at a time.",
+    "tags": [],
+    "accepts": [
+     7,
+     12
+    ]
+   },
+   {
+    "id": "GND_1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (CN6 pin 6).",
+    "tags": []
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (CN6 pin 7).",
+    "tags": []
+   },
+   {
+    "id": "GND_3",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (CN5 pin 7).",
+    "tags": []
+   },
+   {
+    "id": "AREF",
+    "name": "AREF",
+    "kind": "analog",
+    "text": "AREF is connected to AVDD on this board (UM1724 Table 16, CN5 pin 8). It is the analog reference supply, not a free input. Do not drive it.",
+    "tags": []
+   },
+   {
+    "id": "D0",
+    "name": "D0",
+    "kind": "uart",
+    "text": "Digital pin D0, STM32 pin PA3. USART2 RX, the ST-LINK virtual COM port. Anything wired here shares the USB serial link, so a module here can block uploads and Serial output.",
+    "tags": [
+     "UART"
+    ],
+    "caps": [
+     "adc",
+     "pwm",
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "D1",
+    "name": "D1",
+    "kind": "uart",
+    "text": "Digital pin D1, STM32 pin PA2. USART2 TX, the ST-LINK virtual COM port. Anything wired here shares the USB serial link, so a module here can block uploads and Serial output.",
+    "tags": [
+     "UART"
+    ],
+    "caps": [
+     "adc",
+     "pwm",
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "D2",
+    "name": "D2",
+    "kind": "gpio",
+    "text": "Digital pin D2, STM32 pin PA10. No alternate function listed. 3.3 V logic.",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "D3",
+    "name": "D3",
+    "kind": "gpio",
+    "text": "Digital pin D3, STM32 pin PB3. TIM2 channel 2 (PWM). 3.3 V logic.",
+    "tags": [
+     "PWM"
+    ],
+    "caps": [
+     "i2c_sda",
+     "pwm",
+     "spi_sck"
+    ]
+   },
+   {
+    "id": "D4",
+    "name": "D4",
+    "kind": "gpio",
+    "text": "Digital pin D4, STM32 pin PB5. No alternate function listed. 3.3 V logic.",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "spi_mosi"
+    ]
+   },
+   {
+    "id": "D5",
+    "name": "D5",
+    "kind": "gpio",
+    "text": "Digital pin D5, STM32 pin PB4. TIM3 channel 1 (PWM). 3.3 V logic.",
+    "tags": [
+     "PWM"
+    ],
+    "caps": [
+     "i2c_sda",
+     "pwm",
+     "spi_cs",
+     "spi_miso"
+    ]
+   },
+   {
+    "id": "D6",
+    "name": "D6",
+    "kind": "gpio",
+    "text": "Digital pin D6, STM32 pin PB10. TIM2 channel 3 (PWM). 3.3 V logic.",
+    "tags": [
+     "PWM"
+    ],
+    "caps": [
+     "i2c_scl",
+     "pwm",
+     "spi_sck",
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "D7",
+    "name": "D7",
+    "kind": "gpio",
+    "text": "Digital pin D7, STM32 pin PA8. No alternate function listed. 3.3 V logic.",
+    "tags": [],
+    "caps": [
+     "i2c_scl",
+     "pwm"
+    ]
+   },
+   {
+    "id": "D8",
+    "name": "D8",
+    "kind": "gpio",
+    "text": "Digital pin D8, STM32 pin PA9. No alternate function listed. 3.3 V logic.",
+    "tags": [],
+    "caps": [
+     "pwm",
+     "spi_sck",
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "D9",
+    "name": "D9",
+    "kind": "gpio",
+    "text": "Digital pin D9, STM32 pin PC7. TIM8 channel 2 (PWM). 3.3 V logic.",
+    "tags": [
+     "PWM"
+    ],
+    "caps": [
+     "pwm",
+     "spi_sck",
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "D10",
+    "name": "D10",
+    "kind": "gpio",
+    "text": "Digital pin D10, STM32 pin PB6. TIM4 channel 1 (PWM) or SPI1 chip select. 3.3 V logic.",
+    "tags": [
+     "PWM",
+     "SPI"
+    ],
+    "caps": [
+     "i2c_scl",
+     "pwm",
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "D11",
+    "name": "D11",
+    "kind": "gpio",
+    "text": "Digital pin D11, STM32 pin PA7. TIM14 channel 1 (PWM) or SPI1 MOSI. 3.3 V logic.",
+    "tags": [
+     "PWM",
+     "SPI"
+    ],
+    "caps": [
+     "adc",
+     "pwm",
+     "spi_mosi"
+    ]
+   },
+   {
+    "id": "D12",
+    "name": "D12",
+    "kind": "gpio",
+    "text": "Digital pin D12, STM32 pin PA6. SPI1 MISO. 3.3 V logic.",
+    "tags": [
+     "SPI"
+    ],
+    "caps": [
+     "adc",
+     "pwm",
+     "spi_miso"
+    ]
+   },
+   {
+    "id": "D13",
+    "name": "D13",
+    "kind": "gpio",
+    "text": "Digital pin D13, STM32 pin PA5. SPI1 clock; this pin also drives the green user LED LD2. 3.3 V logic.",
+    "tags": [
+     "SPI",
+     "LED"
+    ],
+    "caps": [
+     "adc",
+     "dac",
+     "pwm",
+     "spi_sck"
+    ]
+   },
+   {
+    "id": "D14",
+    "name": "D14",
+    "kind": "gpio",
+    "text": "Digital pin D14, STM32 pin PB9. I2C1 SDA. 3.3 V logic.",
+    "tags": [
+     "I2C"
+    ],
+    "caps": [
+     "i2c_sda",
+     "pwm",
+     "spi_cs"
+    ]
+   },
+   {
+    "id": "D15",
+    "name": "D15",
+    "kind": "gpio",
+    "text": "Digital pin D15, STM32 pin PB8. I2C1 SCL. 3.3 V logic.",
+    "tags": [
+     "I2C"
+    ],
+    "caps": [
+     "i2c_scl",
+     "pwm"
+    ]
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "analog",
+    "text": "Analog input A0, STM32 pin PA0. ADC123 channel 0. 3.3 V logic.",
+    "tags": [
+     "ADC"
+    ],
+    "caps": [
+     "adc",
+     "pwm",
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "analog",
+    "text": "Analog input A1, STM32 pin PA1. ADC123 channel 1. 3.3 V logic.",
+    "tags": [
+     "ADC"
+    ],
+    "caps": [
+     "adc",
+     "pwm",
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "analog",
+    "text": "Analog input A2, STM32 pin PA4. ADC12 channel 4. 3.3 V logic.",
+    "tags": [
+     "ADC"
+    ],
+    "caps": [
+     "adc",
+     "dac",
+     "spi_cs"
+    ]
+   },
+   {
+    "id": "A3",
+    "name": "A3",
+    "kind": "analog",
+    "text": "Analog input A3, STM32 pin PB0. ADC12 channel 8. 3.3 V logic.",
+    "tags": [
+     "ADC"
+    ],
+    "caps": [
+     "adc",
+     "pwm",
+     "spi_mosi"
+    ]
+   },
+   {
+    "id": "A4",
+    "name": "A4",
+    "kind": "analog",
+    "text": "Analog input A4, STM32 pin PC1. ADC123 channel 11 by default; PB9 (I2C1 SDA) with solder bridges. 3.3 V logic.",
+    "tags": [
+     "I2C",
+     "ADC"
+    ],
+    "caps": [
+     "adc",
+     "spi_mosi"
+    ]
+   },
+   {
+    "id": "A5",
+    "name": "A5",
+    "kind": "analog",
+    "text": "Analog input A5, STM32 pin PC0. ADC123 channel 10 by default; PB8 (I2C1 SCL) with solder bridges. 3.3 V logic.",
+    "tags": [
+     "I2C",
+     "ADC"
+    ],
+    "caps": [
+     "adc"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "mcu",
+    "name": "STM32 processor, LQFP64 (10 x 10 mm body)",
+    "text": "STM32 processor, LQFP64 (10 x 10 mm body)"
+   },
+   {
+    "id": "stlink",
+    "name": "ST-LINK/V2-1 programmer chip",
+    "text": "ST-LINK/V2-1 programmer chip"
+   },
+   {
+    "id": "usb",
+    "name": "USB connector (powers the board, carries the serial link)",
+    "text": "USB connector (powers the board, carries the serial link)"
+   },
+   {
+    "id": "user_button",
+    "name": "User button B1, on PC13",
+    "text": "User button B1, on PC13"
+   },
+   {
+    "id": "reset_button",
+    "name": "Reset button B2",
+    "text": "Reset button B2"
+   },
+   {
+    "id": "user_led",
+    "name": "Green user LED LD2, on D13 (PA5)",
+    "text": "Green user LED LD2, on D13 (PA5)"
+   }
+  ],
+  "gotchas": [
+   "Every I/O here is 3.3 V logic. Feed 3.3 V signals; this site uses 3.3 V as the limit.",
+   "D0 and D1 are USART2, which the ST-LINK chip carries to the PC as a virtual COM port. A module wired to them can block uploads.",
+   "A4 and A5 are the analog pins PC1 and PC0 by default. They become I2C (PB9, PB8) only after the solder bridges change (UM1724 footnote 1).",
+   "VIN takes 7 to 12 V. The 5V pin is an output from USB or E5V; do not feed a second supply into it."
+  ],
+  "sources": [
+   {
+    "label": "ST UM1724 Rev 17, Nucleo-64 user manual, Table 19",
+    "url": "https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf",
+    "used_for": "Arduino connector pin names and STM32 pins (Table 19), VIN range (7 to 12 V), board size (Figure 5), user button PC13, user LED on D13, USART2 virtual COM port (section 7.10)"
+   },
+   {
+    "label": "ST STM32F446xC/xE datasheet (STM32F446RE)",
+    "url": "https://www.st.com/resource/en/datasheet/stm32f446re.pdf",
+    "used_for": "core, clock, flash and SRAM"
+   },
+   {
+    "label": "STM32duino Arduino_Core_STM32 3.1.0, variant_NUCLEO_F446RE.cpp",
+    "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/3.1.0/variants/STM32F4xx/F446R%28C-E%29T/variant_NUCLEO_F446RE.cpp",
+    "used_for": "Dn to STM32 pin order (digitalPin list), LED_BUILTIN (PA5), USER_BTN (PC13), Serial on the ST-LINK VCP"
+   },
+   {
+    "label": "STM32duino Arduino_Core_STM32 3.1.0, PeripheralPins.c (from ST's CubeMX pin data)",
+    "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/3.1.0/variants/STM32F4xx/F446R%28C-E%29T/PeripheralPins.c",
+    "used_for": "ADC, PWM, I2C, SPI, UART and DAC capabilities of each pin"
+   },
+   {
+    "label": "ST UM1724 Rev 17, Nucleo-64 user manual, Table 19",
+    "url": "https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf",
+    "used_for": "pin capabilities: which STM32 pin each Arduino connector label is on, and the manual's notes on those pins"
+   },
+   {
+    "label": "STM32duino Arduino_Core_STM32 3.1.0 variant_NUCLEO_F446RE.cpp",
+    "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/3.1.0/variants/STM32F4xx/F446R%28C-E%29T/variant_NUCLEO_F446RE.cpp",
+    "used_for": "pin capabilities: digitalPin list (Dn to STM32 pin order), checked against the manual table"
+   },
+   {
+    "label": "STM32duino Arduino_Core_STM32 3.1.0 PeripheralPins.c (from ST's CubeMX pin data)",
+    "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/3.1.0/variants/STM32F4xx/F446R%28C-E%29T/PeripheralPins.c",
+    "used_for": "pin capabilities: which peripherals each STM32 pin can take: ADC, timer PWM, I2C, SPI, UART, DAC"
+   }
+  ],
+  "model_notes": "The outline (70 x 82.5 mm) and the connector columns come from UM1724 Figure 5: its dimension labels give 10.87 mm from the board edge to the power and analog column and 48.26 mm between the columns (19 x 2.54 mm), read to about 0.5 mm. Pin rows are 2.54 mm apart. The MCU, ST-LINK chip, USB connector, buttons and user LED are placed by eye and are not to scale. The ST morpho headers, solder bridges and mounting holes are not modelled. Every pin in component.json has one anchor, on the outside of its header.",
+  "code": {
+   "title": "Blink the user LED and print over Serial",
+   "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F446RE",
+   "libraries": [],
+   "file": "code/blink_led/blink_led.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/nucleo-f446re/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/nucleo-f446re/model.glb"
+ }
+}

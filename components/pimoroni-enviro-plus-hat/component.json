@@ -1,0 +1,393 @@
+{
+ "id": "pimoroni-enviro-plus-hat",
+ "name": "Pimoroni Enviro + Air Quality",
+ "summary": "A pHAT-size environment board with a BME280, a light and proximity sensor, a gas sensor, a microphone, a 0.96 inch LCD and a connector for a PMS5003 particulate sensor.",
+ "interfaces": [
+  "I2C",
+  "SPI",
+  "UART",
+  "I2S"
+ ],
+ "specs": [
+  [
+   "Form factor",
+   "65 x 30 x 8.5 mm (Pimoroni product page)"
+  ],
+  [
+   "Sensors",
+   "BME280, LTR-559, MICS-6814 gas sensor through ADS1015, I2S microphone (schematic)"
+  ],
+  [
+   "Display",
+   "0.96 inch colour LCD, 160 x 80 pixels (pinout.xyz, schematic)"
+  ],
+  [
+   "I2C addresses",
+   "0x76 BME280, 0x49 ADS1015 (schematic)"
+  ],
+  [
+   "Particulate connector",
+   "PMS5003 cable, UART on GPIO14 and GPIO15 (pinout.xyz, schematic)"
+  ]
+ ],
+ "gotchas": [
+  "The board has two supply rails. The sensors run from a 3.3 V regulator fed by the 5 V pin, so the sensor 3.3 V is not the Pi's own 3.3 V pin.",
+  "Each MICS-6814 heater target is 26 to 32 mA (the schematic's resistor notes). HEATERS_EN (GPIO24) switches them through a transistor; do not drive a heater from the pin.",
+  "The PMS5003 connector shares GPIO14 and GPIO15 with the Pi's UART. Nothing else should use those two pins.",
+  "The LCD reset line is not matched to a header pin in the schematic text we read, so the model does not wire it. Check the schematic before you rely on the LCD."
+ ],
+ "model_notes": "Outline 65 x 30 x 8.5 mm from the Pimoroni product page; the hole layout is the uHAT (pHAT) size, which is the standard pHAT layout. Pin names and BCM pins come from the Enviro + Air Quality schematic PIM458 (net labels on the Pi connector J4); pinout.xyz was used as a cross-check for GPIO14, GPIO15, GPIO22, GPIO27 and the LCD pins. The LCD reset pin is not identified and is left out. The sensor and display bodies are simplified boxes placed by eye. The heaters are not modelled as a part. Power and ground come from the schematic's PI_3V3, PI_5V and GND nets.",
+ "sources": [
+  {
+   "label": "Pimoroni product page: Enviro and Enviro + Air Quality",
+   "url": "https://shop.pimoroni.com/products/enviro-plus",
+   "used_for": "65 x 30 x 8.5 mm, Enviro + Air Quality features (MICS6814 gas sensor, PMS5003 connector)"
+  },
+  {
+   "label": "Pimoroni schematic: Enviro + Air Quality (PIM458)",
+   "url": "https://cdn.shopify.com/s/files/1/0174/1800/files/enviro_plus_schematic.pdf?v=1666695786",
+   "used_for": "Pi connector J4 net labels (PI_3V3, PI_5V, SDA, SCL, PMS_RESET, PMS_EN, MOSI, LCD_DC, SCLK, LCD_CS, LCD_BL_EN, ADC_ALERT, HEATERS_EN, MIC_BCLK, MIC_LRCLK, MIC_DATA, TX, RX), ADS1015 0x49, BME280 0x76, 0.96 inch LCD"
+  },
+  {
+   "label": "pinout.xyz: Enviro Plus (cross-check only, CC BY-SA)",
+   "url": "https://pinout.xyz/pinout/enviro_plus",
+   "used_for": "cross-check of GPIO14 and GPIO15 (PMS5003), GPIO22 and GPIO27 (PMS enable and reset), GPIO9 (LCD D/C), GPIO12 (backlight), GPIO8 (CE0)"
+  },
+  {
+   "label": "Raspberry Pi uHAT mechanical specification (pHAT size)",
+   "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/uhat-board-mechanical.pdf",
+   "used_for": "65 x 30 mm outline and hole layout"
+  },
+  {
+   "label": "Raspberry Pi 4 datasheet (40-pin header)",
+   "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+   "used_for": "physical pin numbers of the Pi GPIO pins used"
+  }
+ ],
+ "code": {
+  "title": "Scan for the BME280 and ADS1015",
+  "fqbn": "python",
+  "libraries": [
+   "smbus2"
+  ],
+  "file": "code/i2c_scan/i2c_scan.py"
+ },
+ "category": "module",
+ "pins": [
+  {
+   "id": "3V3",
+   "name": "PI_3V3",
+   "kind": "power",
+   "text": "3.3 V from the Pi (PI_3V3 on the schematic). It feeds the pull-up resistors on the LCD reset and the gas heater switch (schematic).",
+   "tags": [
+    "pin 1"
+   ],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "PI_5V",
+   "kind": "power",
+   "text": "5 V from the Pi (PI_5V). It feeds the 3.3 V regulator for the sensors, and the particulate sensor (the schematic says under 100 mA at 5 V).",
+   "tags": [
+    "pin 2"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND_6",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "GPIO2",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (GPIO2) for the BME280 (address 0x76), the LTR-559 and the ADS1015 (address 0x49), per the schematic.",
+   "tags": [
+    "pin 3",
+    "I2C1 SDA"
+   ]
+  },
+  {
+   "id": "GPIO3",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (GPIO3), the same bus as SDA.",
+   "tags": [
+    "pin 5",
+    "I2C1 SCL"
+   ]
+  },
+  {
+   "id": "GPIO27",
+   "name": "PMS_RESET",
+   "kind": "sig_in",
+   "text": "Reset for the PMS5003 particulate sensor (GPIO27), per the schematic and the pinout.xyz cross-check.",
+   "tags": [
+    "pin 13",
+    "PMS5003 reset"
+   ]
+  },
+  {
+   "id": "GPIO22",
+   "name": "PMS_EN",
+   "kind": "sig_in",
+   "text": "Enable for the PMS5003 particulate sensor (GPIO22).",
+   "tags": [
+    "pin 15",
+    "PMS5003 enable"
+   ]
+  },
+  {
+   "id": "GPIO14",
+   "name": "TX",
+   "kind": "sig_in",
+   "text": "UART transmit from the Pi (GPIO14, TX), passed to the PMS5003 sensor's receive pin.",
+   "tags": [
+    "pin 8",
+    "UART TX"
+   ]
+  },
+  {
+   "id": "GPIO15",
+   "name": "RX",
+   "kind": "sig_out",
+   "text": "UART receive to the Pi (GPIO15, RX), from the PMS5003 sensor's transmit pin.",
+   "tags": [
+    "pin 10",
+    "UART RX"
+   ]
+  },
+  {
+   "id": "GPIO10",
+   "name": "MOSI",
+   "kind": "sig_in",
+   "text": "SPI data from the Pi to the 0.96 inch LCD (GPIO10, MOSI).",
+   "tags": [
+    "pin 19",
+    "SPI0 MOSI"
+   ]
+  },
+  {
+   "id": "GPIO9",
+   "name": "LCD_DC",
+   "kind": "sig_in",
+   "text": "LCD data/command select (GPIO9). The schematic labels it LCD_DC and pinout.xyz as the LCD D/C pin.",
+   "tags": [
+    "pin 21",
+    "LCD D/C"
+   ]
+  },
+  {
+   "id": "GPIO11",
+   "name": "SCLK",
+   "kind": "sig_in",
+   "text": "SPI clock to the LCD (GPIO11, SCLK).",
+   "tags": [
+    "pin 23",
+    "SPI0 SCLK"
+   ]
+  },
+  {
+   "id": "GPIO8",
+   "name": "LCD_CS",
+   "kind": "sig_in",
+   "text": "Chip select for the LCD (GPIO8, CE0). The schematic labels it LCD_CS.",
+   "tags": [
+    "pin 24",
+    "SPI0 CE0"
+   ]
+  },
+  {
+   "id": "GPIO12",
+   "name": "LCD_BL_EN",
+   "kind": "sig_in",
+   "text": "LCD backlight enable (GPIO12). It switches the backlight transistor through a gate resistor.",
+   "tags": [
+    "pin 32",
+    "backlight"
+   ]
+  },
+  {
+   "id": "GPIO23",
+   "name": "ADC_ALERT",
+   "kind": "sig_out",
+   "text": "ADS1015 alert/ready line (GPIO23), per the schematic net name.",
+   "tags": [
+    "pin 16",
+    "ADC alert"
+   ]
+  },
+  {
+   "id": "GPIO24",
+   "name": "HEATERS_EN",
+   "kind": "sig_in",
+   "text": "Gas sensor heater enable (GPIO24). The MICS-6814 heaters turn on through a transistor.",
+   "tags": [
+    "pin 18",
+    "heater enable"
+   ]
+  },
+  {
+   "id": "GPIO18",
+   "name": "MIC_BCLK",
+   "kind": "sig_in",
+   "text": "I2S bit clock from the Pi to the microphone (GPIO18).",
+   "tags": [
+    "pin 12",
+    "I2S BCLK"
+   ]
+  },
+  {
+   "id": "GPIO19",
+   "name": "MIC_LRCLK",
+   "kind": "sig_in",
+   "text": "I2S word clock from the Pi to the microphone (GPIO19).",
+   "tags": [
+    "pin 35",
+    "I2S LRCLK"
+   ]
+  },
+  {
+   "id": "GPIO20",
+   "name": "MIC_DATA",
+   "kind": "sig_out",
+   "text": "I2S data from the microphone to the Pi (GPIO20).",
+   "tags": [
+    "pin 38",
+    "I2S DIN"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "bme280",
+   "name": "BME280 temperature, humidity and pressure",
+   "text": "Environment sensor on I2C at address 0x76 (schematic)."
+  },
+  {
+   "id": "ltr559",
+   "name": "LTR-559 light and proximity",
+   "text": "Ambient light and proximity sensor on the same I2C bus (schematic). Its address is not given in the schematic, so it is not stated."
+  },
+  {
+   "id": "ads1015",
+   "name": "ADS1015 analog to digital converter",
+   "text": "ADC on I2C at address 0x49 (schematic). It reads the gas sensor's analog outputs (AIN0 to AIN3)."
+  },
+  {
+   "id": "mics6814",
+   "name": "MICS-6814 gas sensor",
+   "text": "Analog NO2, CO and NH3 sensor. Its heaters are switched by HEATERS_EN (GPIO24). Placed by eye."
+  },
+  {
+   "id": "lcd",
+   "name": "0.96 inch colour LCD",
+   "text": "A 160 x 80 colour display on SPI (pinout.xyz, schematic). Its reset line is not matched to a header pin in the schematic text read, so no reset pin is wired."
+  },
+  {
+   "id": "mic",
+   "name": "I2S MEMS microphone",
+   "text": "A digital I2S microphone (schematic). It uses the clock and word select from the Pi and sends data back on GPIO20."
+  },
+  {
+   "id": "pms_connector",
+   "name": "PMS5003 connector",
+   "text": "Cable connector for the PMS5003 particulate matter sensor (schematic J3). The sensor itself is not modelled."
+  },
+  {
+   "id": "socket",
+   "name": "2 x 20 socket",
+   "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+  }
+ ],
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "raspberry-pi-4-model-b:P1"
+  },
+  {
+   "pin": "5V",
+   "to": "raspberry-pi-4-model-b:P2"
+  },
+  {
+   "pin": "GND_6",
+   "to": "raspberry-pi-4-model-b:P6"
+  },
+  {
+   "pin": "GPIO2",
+   "to": "raspberry-pi-4-model-b:P3"
+  },
+  {
+   "pin": "GPIO3",
+   "to": "raspberry-pi-4-model-b:P5"
+  },
+  {
+   "pin": "GPIO27",
+   "to": "raspberry-pi-4-model-b:P13"
+  },
+  {
+   "pin": "GPIO22",
+   "to": "raspberry-pi-4-model-b:P15"
+  },
+  {
+   "pin": "GPIO14",
+   "to": "raspberry-pi-4-model-b:P8"
+  },
+  {
+   "pin": "GPIO15",
+   "to": "raspberry-pi-4-model-b:P10"
+  },
+  {
+   "pin": "GPIO10",
+   "to": "raspberry-pi-4-model-b:P19"
+  },
+  {
+   "pin": "GPIO9",
+   "to": "raspberry-pi-4-model-b:P21"
+  },
+  {
+   "pin": "GPIO11",
+   "to": "raspberry-pi-4-model-b:P23"
+  },
+  {
+   "pin": "GPIO8",
+   "to": "raspberry-pi-4-model-b:P24"
+  },
+  {
+   "pin": "GPIO12",
+   "to": "raspberry-pi-4-model-b:P32"
+  },
+  {
+   "pin": "GPIO23",
+   "to": "raspberry-pi-4-model-b:P16"
+  },
+  {
+   "pin": "GPIO24",
+   "to": "raspberry-pi-4-model-b:P18"
+  },
+  {
+   "pin": "GPIO18",
+   "to": "raspberry-pi-4-model-b:P12"
+  },
+  {
+   "pin": "GPIO19",
+   "to": "raspberry-pi-4-model-b:P35"
+  },
+  {
+   "pin": "GPIO20",
+   "to": "raspberry-pi-4-model-b:P38"
+  }
+ ]
+}

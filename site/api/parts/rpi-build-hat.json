@@ -1,0 +1,178 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "rpi-build-hat",
+  "name": "Raspberry Pi Build HAT",
+  "category": "module",
+  "summary": "The official HAT for LEGO Technic motors and sensors: four device ports, driven by the Build HAT's own microcontroller over a serial link on GPIO14 and GPIO15.",
+  "interfaces": [
+   "UART",
+   "EEPROM (ID)"
+  ],
+  "specs": [
+   [
+    "Form factor",
+    "Raspberry Pi HAT, 65 x 56.5 mm (HAT specification and Build HAT drawing)"
+   ],
+   [
+    "Device ports",
+    "Four LEGO Technic ports (Build HAT docs)"
+   ],
+   [
+    "Power",
+    "8 V (plus or minus 10%) on a 5521 barrel connector, able to supply 48 W (Build HAT docs)"
+   ],
+   [
+    "HAT serial",
+    "GPIO14 (Tx) and GPIO15 (Rx) to the Build HAT's controller (Build HAT docs)"
+   ],
+   [
+    "Pi GPIO used",
+    "GPIO0 and GPIO1 (ID EEPROM), GPIO4 (reset), GPIO14, GPIO15 (Build HAT docs)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "ID_SD",
+    "name": "ID EEPROM SDA",
+    "kind": "io",
+    "text": "ID EEPROM data (GPIO0, the header's ID_SD). The Build HAT reserves it for its own EEPROM. Leave it alone.",
+    "tags": [
+     "pin 27",
+     "ID_SD"
+    ]
+   },
+   {
+    "id": "ID_SC",
+    "name": "ID EEPROM SCL",
+    "kind": "io",
+    "text": "ID EEPROM clock (GPIO1, the header's ID_SC). Reserved for the Build HAT's EEPROM.",
+    "tags": [
+     "pin 28",
+     "ID_SC"
+    ]
+   },
+   {
+    "id": "GPIO4",
+    "name": "Reset",
+    "kind": "sig_in",
+    "text": "GPIO4 is listed as Reset in the Build HAT docs table (the reset line the HAT uses; the docs give no timing).",
+    "tags": [
+     "pin 7",
+     "reset"
+    ]
+   },
+   {
+    "id": "GPIO14",
+    "name": "Pi TX to HAT",
+    "kind": "sig_in",
+    "text": "GPIO14 is the Pi's transmit pin. The Build HAT table lists it as Tx, so the data goes from the Pi to the HAT.",
+    "tags": [
+     "pin 8",
+     "UART TX"
+    ]
+   },
+   {
+    "id": "GPIO15",
+    "name": "HAT TX to Pi",
+    "kind": "sig_out",
+    "text": "GPIO15 is the Pi's receive pin. The Build HAT table lists it as Rx, so the HAT sends data back to the Pi on it. Logic level is not given in the sources, so no voltage is set.",
+    "tags": [
+     "pin 10",
+     "UART RX"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "port_a",
+    "name": "LEGO port A",
+    "text": "A LEGO Technic device port on the underside, on the left edge (position from the Build HAT drawing)."
+   },
+   {
+    "id": "port_b",
+    "name": "LEGO port B",
+    "text": "A LEGO Technic device port on the underside, on the left edge (position from the Build HAT drawing)."
+   },
+   {
+    "id": "port_c",
+    "name": "LEGO port C",
+    "text": "A LEGO Technic device port on the underside, on the bottom edge (position from the Build HAT drawing)."
+   },
+   {
+    "id": "port_d",
+    "name": "LEGO port D",
+    "text": "A LEGO Technic device port on the underside, on the bottom edge (position from the Build HAT drawing)."
+   },
+   {
+    "id": "barrel_jack",
+    "name": "8 V barrel jack",
+    "text": "The external 8 V supply that powers the HAT and the motors. Connect the official PSU or any 8 V supply able to give 48 W."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "Do not connect anything to GPIO0, GPIO1, GPIO4, GPIO14 or GPIO15. The Build HAT uses them, and the docs say so.",
+   "The motors need the external 8 V supply. A Pi power supply alone will not drive them, and the Build HAT cannot power Keyboard-series devices.",
+   "The Build HAT sits 9 mm above the Pi with its parts on the underside (docs). A breadboard fits on top. With a tall header the GPIO pins are still usable.",
+   "GPIO16 and GPIO17 (RTS and CTS) are listed as unused in the Build HAT table, so they are left out of this model."
+  ],
+  "wiring": [
+   {
+    "pin": "GPIO4",
+    "to": "raspberry-pi-4-model-b:P7"
+   },
+   {
+    "pin": "GPIO14",
+    "to": "raspberry-pi-4-model-b:P8"
+   },
+   {
+    "pin": "GPIO15",
+    "to": "raspberry-pi-4-model-b:P10"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Raspberry Pi docs: Build HAT, preparing the board",
+    "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/accessories/build-hat/preparing-build-hat.adoc",
+    "used_for": "GPIO0/1 ID EEPROM, GPIO4 reset, GPIO14 Tx, GPIO15 Rx, GPIO16/17 unused; 8 V barrel connector; components on the bottom"
+   },
+   {
+    "label": "Raspberry Pi docs: Build HAT mechanical drawing",
+    "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/accessories/build-hat/images/mech-build-hat.png",
+    "used_for": "65 x 56.5 mm outline, hole positions, port and barrel-jack positions used for the model"
+   },
+   {
+    "label": "Raspberry Pi docs: Build HAT Python motors",
+    "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/accessories/build-hat/py-motors.adoc",
+    "used_for": "buildhat Motor('A') and run_for_seconds(seconds, speed=...)"
+   },
+   {
+    "label": "Raspberry Pi HAT mechanical specification",
+    "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/hat-board-mechanical.pdf",
+    "used_for": "65 x 56.5 mm outline, mounting holes, header position"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers of GPIO0 (pin 27), GPIO1 (pin 28), GPIO4 (pin 7), GPIO14 (pin 8), GPIO15 (pin 10)"
+   }
+  ],
+  "model_notes": "Outline, holes and header position come from the Raspberry Pi HAT mechanical specification and the Build HAT drawing (both exact). The four device ports and the barrel jack are placed from the Build HAT drawing's outline, so their positions are from the drawing; the drawing does not say whether it shows the top or the bottom, and the mirror in x is not checked (the header and holes are symmetric in x). Their height below the board is an estimate. The GPIO use comes from the Build HAT docs' table. The docs do not name the power pins, so no power pin is modelled.",
+  "code": {
+   "title": "Run motor A on the Build HAT",
+   "fqbn": "python",
+   "libraries": [
+    "buildhat"
+   ],
+   "file": "code/run_motor/run_motor.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/rpi-build-hat/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/rpi-build-hat/model.glb"
+ }
+}

@@ -1,0 +1,244 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-rs485-can-hat",
+  "name": "Waveshare RS485/CAN HAT",
+  "category": "module",
+  "summary": "A pHAT-size board with a CAN channel (MCP2515 on SPI0) and an RS485 transceiver on the Pi's UART.",
+  "interfaces": [
+   "SPI",
+   "UART",
+   "CAN",
+   "RS485"
+  ],
+  "specs": [
+   [
+    "Form factor",
+    "65 x 30 mm (wiki)"
+   ],
+   [
+    "Operating voltage",
+    "3.3 V (wiki)"
+   ],
+   [
+    "CAN controller",
+    "MCP2515 (wiki)"
+   ],
+   [
+    "CAN transceiver",
+    "SN65HVD230 (wiki; SIT65HVD230DR in the feature list)"
+   ],
+   [
+    "RS485 transceiver",
+    "SP3485 (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "3V3",
+    "name": "3.3 V in",
+    "kind": "power",
+    "text": "3.3 V power input (wiki table: 3V3). The board runs at 3.3 V.",
+    "tags": [
+     "pin 1"
+    ],
+    "accepts": [
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "id": "GND_6",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "GPIO11",
+    "name": "SCK",
+    "kind": "sig_in",
+    "text": "SPI clock from the Pi to the MCP2515 (GPIO11, SCK).",
+    "tags": [
+     "pin 23",
+     "SPI0 SCLK"
+    ]
+   },
+   {
+    "id": "GPIO10",
+    "name": "MOSI",
+    "kind": "sig_in",
+    "text": "SPI data from the Pi to the MCP2515 (GPIO10, MOSI).",
+    "tags": [
+     "pin 19",
+     "SPI0 MOSI"
+    ]
+   },
+   {
+    "id": "GPIO9",
+    "name": "MISO",
+    "kind": "sig_out",
+    "text": "SPI data from the MCP2515 to the Pi (GPIO9, MISO). The board runs at 3.3 V, so the output is 3.3 V.",
+    "tags": [
+     "pin 21",
+     "SPI0 MISO"
+    ],
+    "drives_v": 3.3
+   },
+   {
+    "id": "GPIO8",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select for the MCP2515 (GPIO8, CE0). The wiki labels it Data/Command selection.",
+    "tags": [
+     "pin 24",
+     "SPI0 CE0"
+    ]
+   },
+   {
+    "id": "GPIO25",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt from the CAN controller (GPIO25). The wiki's table says Interrupt Output.",
+    "tags": [
+     "pin 22",
+     "CAN interrupt"
+    ],
+    "drives_v": 3.3
+   },
+   {
+    "id": "GPIO14",
+    "name": "TXD",
+    "kind": "io",
+    "text": "The wiki's table lists TXD on the Pi side, which is GPIO14 (the Pi's UART TX). The text does not say which way each RS485 pin points, so no wire is drawn.",
+    "tags": [
+     "pin 8",
+     "UART TX"
+    ]
+   },
+   {
+    "id": "GPIO15",
+    "name": "RXD",
+    "kind": "io",
+    "text": "The wiki's table lists RXD on the Pi side, which is GPIO15 (the Pi's UART RX). The direction is not stated, so no wire is drawn.",
+    "tags": [
+     "pin 10",
+     "UART RX"
+    ]
+   },
+   {
+    "id": "GPIO4",
+    "name": "RSE",
+    "kind": "sig_in",
+    "text": "RS485 transmit/receive control from the Pi (GPIO4). The wiki's table says Tx/Rx Control; the polarity is not given, so do not rely on a level without testing.",
+    "tags": [
+     "pin 7",
+     "RS485 control"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "mcp2515",
+    "name": "MCP2515 CAN controller",
+    "text": "SPI CAN controller on SPI0 with CE0 (GPIO8) and INT on GPIO25."
+   },
+   {
+    "id": "sn65hvd230",
+    "name": "CAN transceiver",
+    "text": "Turns the controller's signal into the CAN differential pair. The wiki names SN65HVD230 and also lists SIT65HVD230DR."
+   },
+   {
+    "id": "sp3485",
+    "name": "SP3485 RS485 transceiver",
+    "text": "Turns the UART signal into an RS485 differential pair, with the TX/RX control on GPIO4."
+   },
+   {
+    "id": "can_terminal",
+    "name": "CAN terminal",
+    "text": "CAN_H and CAN_L terminals."
+   },
+   {
+    "id": "rs485_terminal",
+    "name": "RS485 terminal",
+    "text": "A and B terminals for RS485."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "The board is 3.3 V. Do not feed it 5 V on the header.",
+   "The CAN interrupt is on GPIO25 and the chip select on CE0 (GPIO8). The MCP2515 driver needs both.",
+   "The RS485 side uses the Pi's UART (GPIO14 and GPIO15) and GPIO4 for transmit/receive control. Use the wiki's software steps before you connect the bus.",
+   "The wiki's table names the UART pins as the Pi's TXD and RXD without saying which way each pin points. No wire is drawn for them; check the schematic first."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "raspberry-pi-4-model-b:P1"
+   },
+   {
+    "pin": "GND_6",
+    "to": "raspberry-pi-4-model-b:P6"
+   },
+   {
+    "pin": "GPIO11",
+    "to": "raspberry-pi-4-model-b:P23"
+   },
+   {
+    "pin": "GPIO10",
+    "to": "raspberry-pi-4-model-b:P19"
+   },
+   {
+    "pin": "GPIO9",
+    "to": "raspberry-pi-4-model-b:P21"
+   },
+   {
+    "pin": "GPIO8",
+    "to": "raspberry-pi-4-model-b:P24"
+   },
+   {
+    "pin": "GPIO25",
+    "to": "raspberry-pi-4-model-b:P22"
+   },
+   {
+    "pin": "GPIO4",
+    "to": "raspberry-pi-4-model-b:P7"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: RS485 CAN HAT",
+    "url": "https://www.waveshare.com/wiki/RS485_CAN_HAT",
+    "used_for": "65 x 30 mm, 3.3 V operating, MCP2515 and SN65HVD230, SP3485, pin table (3V3, GND, SCK GPIO11, MOSI GPIO10, MISO GPIO9, CS CE0, INT GPIO25, TXD, RXD, RSE GPIO4)"
+   },
+   {
+    "label": "Raspberry Pi uHAT mechanical specification (pHAT size)",
+    "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/uhat-board-mechanical.pdf",
+    "used_for": "65 x 30 mm outline, 58 x 23 mm hole spacing, 2.75 mm holes, header position"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers for GPIO4, GPIO8 to GPIO11, GPIO14, GPIO15, GPIO25"
+   }
+  ],
+  "model_notes": "The 65 x 30 mm outline and the hole layout are the pHAT size from the Raspberry Pi uHAT mechanical specification (the pHAT size); the outline size is from the wiki. The pin table is the wiki's. The UART pins are shown but not wired, because the table does not say which way each pin points. The chips and terminals are simplified boxes placed by eye.",
+  "code": {
+   "title": "Check the CAN SPI bus and interrupt line",
+   "fqbn": "python",
+   "libraries": [
+    "gpiozero"
+   ],
+   "file": "code/can_spi_check/can_spi_check.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-rs485-can-hat/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-rs485-can-hat/model.glb"
+ }
+}

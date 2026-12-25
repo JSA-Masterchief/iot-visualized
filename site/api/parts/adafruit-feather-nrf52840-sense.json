@@ -1,0 +1,448 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-feather-nrf52840-sense",
+  "name": "Feather nRF52840 Sense (Adafruit)",
+  "category": "board",
+  "summary": "A Feather-format board with the nRF52840 chip (Bluetooth Low Energy), a LiPo charger and a set of onboard sensors: proximity, light, humidity, temperature, pressure, plus a microphone.",
+  "interfaces": [
+   "USB",
+   "BLE",
+   "UART",
+   "I2C",
+   "SPI"
+  ],
+  "logic_v": 3.3,
+  "max_input_v": 3.3,
+  "specs": [
+   [
+    "Board",
+    "50.8 x 22.86 mm, Feather format (Eagle file)"
+   ],
+   [
+    "Chip",
+    "nRF52840: ARM Cortex-M4 at 64 MHz, 256 kB RAM and 1 MB flash (pinout drawing and PS page 20)"
+   ],
+   [
+    "Logic",
+    "3.3 V on every GPIO (pinout drawing)"
+   ],
+   [
+    "Sensors",
+    "APDS-9960 proximity, light and gesture; SHT30 humidity and temperature; BMP280 pressure (part values in the Eagle file)"
+   ],
+   [
+    "Other",
+    "Microphone data and clock lines, accelerometer/gyro interrupt and a NeoPixel on P0.16 (D8), all on the pinout drawing"
+   ],
+   [
+    "Charger",
+    "MCP73831 single-cell LiPo charger on the board (Eagle file); JST PH 2-pin battery connector"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "RST",
+    "name": "Rst",
+    "kind": "sig_in",
+    "text": "Reset. The pinout drawing labels this RESET. Leave it alone for normal use.",
+    "tags": []
+   },
+   {
+    "id": "3V",
+    "name": "3.3V",
+    "kind": "power",
+    "text": "3.3 V output from the on-board regulator. The pinout drawing gives no current limit.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "AREF",
+    "name": "AREF",
+    "kind": "analog",
+    "text": "P0.31, the A7 pin (AIN7, low speed). The core's AREF pin is this same pin (variant.h: PIN_AREF = PIN_A7).",
+    "tags": [],
+    "caps": [
+     "adc",
+     "interrupt",
+     "pwm"
+    ],
+    "capnote": "P0.31 (A7, AIN7). The AREF pad is this same pin."
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your circuit.",
+    "tags": []
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "analog",
+    "text": "P0.04, Arduino pin 14 (D14). Analog input AIN2, high speed. Also a normal digital pin.",
+    "tags": [],
+    "caps": [
+     "adc",
+     "interrupt",
+     "pwm"
+    ],
+    "capnote": "AIN2 (SAADC input). Also the default analog pin A0."
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "analog",
+    "text": "P0.05, Arduino pin 15 (D15). Analog input AIN3, high speed.",
+    "tags": [],
+    "caps": [
+     "adc",
+     "interrupt",
+     "pwm"
+    ],
+    "capnote": "AIN3 (SAADC input)."
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "analog",
+    "text": "P0.30, Arduino pin 16 (D16). Analog input AIN6, low speed (interference warning on the drawing).",
+    "tags": [],
+    "caps": [
+     "adc",
+     "interrupt",
+     "pwm"
+    ],
+    "capnote": "AIN6 (SAADC input). Low speed pin."
+   },
+   {
+    "id": "A3",
+    "name": "A3",
+    "kind": "analog",
+    "text": "P0.28, Arduino pin 17 (D17). Analog input AIN4, low speed.",
+    "tags": [],
+    "caps": [
+     "adc",
+     "interrupt",
+     "pwm"
+    ],
+    "capnote": "AIN4 (SAADC input). Low speed pin."
+   },
+   {
+    "id": "A4",
+    "name": "A4",
+    "kind": "analog",
+    "text": "P0.02, Arduino pin 18 (D18). Analog input AIN0, low speed.",
+    "tags": [],
+    "caps": [
+     "adc",
+     "interrupt",
+     "pwm"
+    ],
+    "capnote": "AIN0 (SAADC input). Low speed pin."
+   },
+   {
+    "id": "A5",
+    "name": "A5",
+    "kind": "analog",
+    "text": "P0.03, Arduino pin 19 (D19). Analog input AIN1, low speed.",
+    "tags": [],
+    "caps": [
+     "adc",
+     "interrupt",
+     "pwm"
+    ],
+    "capnote": "AIN1 (SAADC input). Low speed pin."
+   },
+   {
+    "id": "SCK",
+    "name": "SCK",
+    "kind": "sig_out",
+    "text": "P0.14, Arduino pin 26 (D26), the default SPI clock.",
+    "tags": [],
+    "drives_v": 3.3,
+    "caps": [
+     "interrupt",
+     "pwm",
+     "spi_sck"
+    ],
+    "capnote": "Default SPI clock (core: PIN_SPI_SCK = 26)."
+   },
+   {
+    "id": "MOSI",
+    "name": "MO",
+    "kind": "sig_out",
+    "text": "P0.13, Arduino pin 25 (D25), the default SPI MOSI (data from the board to the device).",
+    "tags": [],
+    "drives_v": 3.3,
+    "caps": [
+     "interrupt",
+     "pwm",
+     "spi_mosi"
+    ],
+    "capnote": "Default SPI MOSI (core: PIN_SPI_MOSI = 25)."
+   },
+   {
+    "id": "MISO",
+    "name": "MI",
+    "kind": "sig_in",
+    "text": "P0.15, Arduino pin 24 (D24), the default SPI MISO (data from the device into the board).",
+    "tags": [],
+    "caps": [
+     "interrupt",
+     "pwm",
+     "spi_miso"
+    ],
+    "capnote": "Default SPI MISO (core: PIN_SPI_MISO = 24)."
+   },
+   {
+    "id": "RX",
+    "name": "RX",
+    "kind": "uart",
+    "text": "P0.24, Arduino pin 1 (D1): the Serial1 receive pin in the core (variant.h: PIN_SERIAL1_RX = 1). Connect to the TX of a module.",
+    "tags": [],
+    "caps": [
+     "interrupt",
+     "pwm",
+     "uart_rx"
+    ],
+    "capnote": "Serial1 receive (core: PIN_SERIAL1_RX = 1)."
+   },
+   {
+    "id": "TX",
+    "name": "TX",
+    "kind": "uart",
+    "text": "P0.25, Arduino pin 0 (D0): the Serial1 transmit pin in the core (variant.h: PIN_SERIAL1_TX = 0). Connect to the RX of a module.",
+    "tags": [],
+    "drives_v": 3.3,
+    "caps": [
+     "interrupt",
+     "pwm",
+     "uart_tx"
+    ],
+    "capnote": "Serial1 transmit (core: PIN_SERIAL1_TX = 0)."
+   },
+   {
+    "id": "D2",
+    "name": "D2",
+    "kind": "gpio",
+    "text": "P0.10, Arduino pin 2 (D2). This is the NFC2 pin, low speed. See the NFC note in the gotchas before using it.",
+    "tags": [],
+    "caps": [
+     "interrupt",
+     "pwm"
+    ],
+    "capnote": "NFC2 pin. The GPIO function is disabled while NFC protection is on (PS NFCPINS)."
+   },
+   {
+    "id": "VBAT",
+    "name": "VBAT",
+    "kind": "lead",
+    "text": "Battery pad (VBAT on the pinout drawing). The drawing gives no voltage range for it: check the board documentation before you connect a cell.",
+    "tags": []
+   },
+   {
+    "id": "EN",
+    "name": "EN",
+    "kind": "ctl",
+    "text": "Enable pin for the on-board 3.3 V regulator (EN on the pinout drawing). The drawing gives no voltage or pull-up details for it.",
+    "tags": []
+   },
+   {
+    "id": "VBUS",
+    "name": "USB",
+    "kind": "lead",
+    "text": "USB 5 V pad (VBUS on the pinout drawing), present while USB is connected. The drawing gives no voltage range for it here.",
+    "tags": []
+   },
+   {
+    "id": "D13",
+    "name": "13",
+    "kind": "gpio",
+    "text": "P1.09, Arduino pin 13 (D13). This is the red LED: LED_BUILTIN in the core (variant.h: PIN_LED1 = 13). High speed.",
+    "tags": [],
+    "caps": [
+     "interrupt",
+     "led",
+     "pwm"
+    ],
+    "capnote": "The red LED (LED_BUILTIN). Active high in the core (LED_STATE_ON = 1)."
+   },
+   {
+    "id": "D12",
+    "name": "12",
+    "kind": "gpio",
+    "text": "P0.08, Arduino pin 12 (D12). High speed.",
+    "tags": [],
+    "caps": [
+     "interrupt",
+     "pwm"
+    ]
+   },
+   {
+    "id": "D11",
+    "name": "11",
+    "kind": "gpio",
+    "text": "P0.06, Arduino pin 11 (D11). High speed.",
+    "tags": [],
+    "caps": [
+     "interrupt",
+     "pwm"
+    ]
+   },
+   {
+    "id": "D10",
+    "name": "10",
+    "kind": "gpio",
+    "text": "P0.27, Arduino pin 10 (D10). High speed.",
+    "tags": [],
+    "caps": [
+     "interrupt",
+     "pwm"
+    ]
+   },
+   {
+    "id": "D9",
+    "name": "9",
+    "kind": "gpio",
+    "text": "P0.26, Arduino pin 9 (D9). High speed.",
+    "tags": [],
+    "caps": [
+     "interrupt",
+     "pwm"
+    ]
+   },
+   {
+    "id": "D6",
+    "name": "6",
+    "kind": "gpio",
+    "text": "P0.07, Arduino pin 6 (D6). High speed.",
+    "tags": [],
+    "caps": [
+     "interrupt",
+     "pwm"
+    ]
+   },
+   {
+    "id": "D5",
+    "name": "5",
+    "kind": "gpio",
+    "text": "P1.08, Arduino pin 5 (D5). High speed.",
+    "tags": [],
+    "caps": [
+     "interrupt",
+     "pwm"
+    ]
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "P0.11, Arduino pin 23 (D23): the default I2C clock (variant.h: PIN_WIRE_SCL = 23). High speed.",
+    "tags": [],
+    "caps": [
+     "i2c_scl",
+     "interrupt",
+     "pwm"
+    ],
+    "capnote": "Default I2C clock (core: PIN_WIRE_SCL = 23). The board has no I2C pull-up note in the pinout: add pull-ups if the bus needs them."
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "P0.12, Arduino pin 22 (D22): the default I2C data line (variant.h: PIN_WIRE_SDA = 22). High speed.",
+    "tags": [],
+    "drives_v": 3.3,
+    "caps": [
+     "i2c_sda",
+     "interrupt",
+     "pwm"
+    ],
+    "capnote": "Default I2C data (core: PIN_WIRE_SDA = 22)."
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "nRF52840 chip",
+    "text": "The microcontroller: an ARM Cortex-M4 with Bluetooth Low Energy. Everything on the header pins is driven by it."
+   },
+   {
+    "id": "usb",
+    "name": "USB connector",
+    "text": "The USB port: power, programming and the USB serial port (Serial in the sketch)."
+   }
+  ],
+  "gotchas": [
+   "All GPIO is 3.3 V in and out, as the pinout drawing states. The nRF52840 datasheet's absolute maximum for an I/O pin is VDD + 0.3 V when VDD is 3.6 V or less (PS page 612), so a 5 V signal can damage the pin. Use a level shifter.",
+   "D2 is the NFC2 pin (P0.10), and P0.09 (NFC1) is only on a test point. With NFC protection on, the chip disables the GPIO function on the NFC pins (PS section 4.5.1.6). Do not count on D2 as a plain digital pin until you have checked that.",
+   "The AREF pad is the same pin as A7 (P0.31, AIN7), not a separate reference pin. The core defines AREF as A7.",
+   "D2 and A2 to A5 are low speed pins. The pinout drawing warns that they can interfere with radio reception above about 10 kHz.",
+   "D13 is the red LED. It is also the Arduino LED_BUILTIN, so blinking it is a quick first test.",
+   "RX and TX are the Serial1 pins. The USB serial port (Serial) is separate and does not use them."
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 4516: Feather nRF52840 Sense",
+    "url": "https://www.adafruit.com/product/4516",
+    "used_for": "product name, Feather format and the nRF52840 chip"
+   },
+   {
+    "label": "Adafruit Feather nRF52840 Sense pinout (PDF in the Eagle repo)",
+    "url": "https://github.com/adafruit/Adafruit-Feather-nRF52840-Sense-PCB/blob/master/Adafruit%20Feather%20nRF52840%20Sense%20pinout.pdf",
+    "used_for": "every header pad name, its Arduino number, P0.xx GPIO, AIN channel and high/low speed; 'All GPIO is 3.3V in/out max unless otherwise stated'"
+   },
+   {
+    "label": "Adafruit Feather nRF52840 Sense Eagle board",
+    "url": "https://github.com/adafruit/Adafruit-Feather-nRF52840-Sense-PCB/blob/master/Adafruit%20Feather%20nRF52840%20Sense.brd",
+    "used_for": "board outline, mounting holes, header pad positions (pads named by position, see the pinout drawing), SMD parts and their values"
+   },
+   {
+    "label": "nRF52840 Product Specification v1.1 (SparkFun CDN copy of Nordic's document)",
+    "url": "https://cdn.sparkfun.com/assets/d/2/6/2/6/nRF52840_PS_v1.1.pdf",
+    "used_for": "GPIO: any pin can be mapped to interface blocks (PS page 149); absolute maximum I/O pin voltage (PS page 612); 1 MB flash, 256 kB RAM (PS page 20); NFC pin protection (PS section 4.5.1.6)"
+   },
+   {
+    "label": "Adafruit nRF52 core 1.7.0 variants/feather_nrf52840_sense/variant.cpp",
+    "url": "https://github.com/adafruit/Adafruit_nRF52_Arduino/blob/1.7.0/variants/feather_nrf52840_sense/variant.cpp",
+    "used_for": "Arduino digital number to P0.xx map (D0 to D36), used for the Arduino pin numbers in the pin text"
+   },
+   {
+    "label": "Adafruit nRF52 core 1.7.0 variants/feather_nrf52840_sense/variant.h",
+    "url": "https://github.com/adafruit/Adafruit_nRF52_Arduino/blob/1.7.0/variants/feather_nrf52840_sense/variant.h",
+    "used_for": "PIN_LED1 = 13 (LED_BUILTIN), Serial1 RX 1 and TX 0, SPI 24/25/26, Wire SDA 22 and SCL 23, PIN_AREF = PIN_A7"
+   },
+   {
+    "label": "Adafruit Feather nRF52840 Sense pinout (PDF)",
+    "url": "https://github.com/adafruit/Adafruit-Feather-nRF52840-Sense-PCB/blob/master/Adafruit%20Feather%20nRF52840%20Sense%20pinout.pdf",
+    "used_for": "pin capabilities: header pad names, GPIO numbers, AIN channel, high/low speed, NFC pins"
+   },
+   {
+    "label": "nRF52840 PS v1.1 (SparkFun CDN copy), GPIO page 149",
+    "url": "https://cdn.sparkfun.com/assets/d/2/6/2/6/nRF52840_PS_v1.1.pdf",
+    "used_for": "pin capabilities: any pin can be mapped to interface blocks; interrupt on any pin; PWM is a PSEL interface"
+   },
+   {
+    "label": "Adafruit nRF52 core 1.7.0 feather_nrf52840_sense variant.cpp",
+    "url": "https://github.com/adafruit/Adafruit_nRF52_Arduino/blob/1.7.0/variants/feather_nrf52840_sense/variant.cpp",
+    "used_for": "pin capabilities: Arduino digital number to P0.xx map"
+   },
+   {
+    "label": "Adafruit nRF52 core 1.7.0 feather_nrf52840_sense variant.h",
+    "url": "https://github.com/adafruit/Adafruit_nRF52_Arduino/blob/1.7.0/variants/feather_nrf52840_sense/variant.h",
+    "used_for": "pin capabilities: default SPI, Wire, Serial1 and LED pins"
+   }
+  ],
+  "model_notes": "Board outline (50.8 x 22.86 mm), mounting holes, header pad positions and SMD parts come from Adafruit's Eagle file (exact). The header pads are named by position, matched to the pinout drawing: the drawing is turned 90 degrees on the Eagle board, with the 16-pin row along the bottom edge and the 12-pin row along the top. The nRF52840 chip is a simplified box placed by eye. The USB connector is a simplified box at the X1 connector.",
+  "code": {
+   "title": "Blink the red LED on D13",
+   "fqbn": "adafruit:nrf52:feather52840sense",
+   "libraries": [],
+   "file": "code/blink/blink.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-feather-nrf52840-sense/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-feather-nrf52840-sense/model.glb"
+ }
+}

@@ -1,0 +1,311 @@
+{
+ "id": "adafruit-feather-m4-express",
+ "name": "Feather M4 Express (Adafruit)",
+ "category": "board",
+ "summary": "A Feather-format board with the ATSAMD51 Cortex-M4F at 120 MHz, 2 MB of SPI flash, a LiPo charger and USB, for CircuitPython and Arduino projects.",
+ "interfaces": [
+  "USB",
+  "UART",
+  "I2C",
+  "SPI",
+  "ADC",
+  "DAC",
+  "PWM"
+ ],
+ "logic_v": 3.3,
+ "max_input_v": 3.3,
+ "camera": [
+  30,
+  60,
+  50
+ ],
+ "specs": [
+  [
+   "Processor",
+   "ATSAMD51 (product page), Cortex-M4F core at 120 MHz; the Eagle file names it ATSAMD51J"
+  ],
+  [
+   "Memory",
+   "512 KB flash and 192 KB RAM on the chip, plus a 2 MB SPI flash on the board (product page)"
+  ],
+  [
+   "Logic level",
+   "3.3 V on all I/O pins (product page and Adafruit guide: 'All logic is 3.3V')"
+  ],
+  [
+   "Power in",
+   "micro-USB, or a LiPo cell on the JST PH connector with a 100 mA charger (product page)"
+  ],
+  [
+   "3.3 V output",
+   "500 mA peak from the regulator (product page and guide)"
+  ],
+  [
+   "Peripherals",
+   "21 GPIO, 16 PWM outputs, 6 SERCOM (I2C, SPI or UART), 2 DAC outputs, 6 analog inputs (product page)"
+  ],
+  [
+   "Board",
+   "50.8 x 22.86 mm, Feather format (Eagle file outline)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "BAT",
+   "name": "BAT",
+   "kind": "lead",
+   "text": "Battery positive: the JST PH connector for an optional LiPo cell (Adafruit guide). The product page gives a 100 mA LiPo charger. The guide gives no voltage range here, so check the board documentation before you connect a cell.",
+   "tags": []
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "ctl",
+   "text": "Enable for the 3.3 V regulator. It is pulled up on the board. Tie it to ground to switch the 3.3 V regulator off (Adafruit guide).",
+   "tags": []
+  },
+  {
+   "id": "USB",
+   "name": "USB",
+   "kind": "lead",
+   "text": "The positive voltage to and from the micro-USB jack when USB is connected (Adafruit guide). The guide gives no voltage range for this pin.",
+   "tags": []
+  },
+  {
+   "id": "D13",
+   "name": "D13",
+   "kind": "gpio",
+   "text": "PA23, the red LED next to the USB jack (Adafruit guide and product page). It is also a PWM output (TCC0 channel 3 in variant.cpp).",
+   "tags": []
+  },
+  {
+   "id": "D12",
+   "name": "D12",
+   "kind": "gpio",
+   "text": "PA22, a PWM output (TCC0 channel 2 in variant.cpp).",
+   "tags": []
+  },
+  {
+   "id": "D11",
+   "name": "D11",
+   "kind": "gpio",
+   "text": "PA21, a PWM output (TCC0 channel 1 in variant.cpp).",
+   "tags": []
+  },
+  {
+   "id": "D10",
+   "name": "D10",
+   "kind": "gpio",
+   "text": "PA20, a PWM output (TCC0 channel 0 in variant.cpp).",
+   "tags": []
+  },
+  {
+   "id": "D9",
+   "name": "D9",
+   "kind": "gpio",
+   "text": "PA19, a PWM output (TCC1 channel 3 in variant.cpp).",
+   "tags": []
+  },
+  {
+   "id": "D6",
+   "name": "D6",
+   "kind": "gpio",
+   "text": "PA18, a PWM output (TCC1 channel 2 in variant.cpp).",
+   "tags": []
+  },
+  {
+   "id": "D5",
+   "name": "D5",
+   "kind": "gpio",
+   "text": "PA16, a PWM output (TCC1 channel 0 in variant.cpp).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "PA13, the default I2C clock (SERCOM2 pad 1, the Wire SCL in variant.cpp). The board has no pull-up on this pin. Add a 2.2 K to 10 K pull-up to 3.3 V for I2C (Adafruit guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "PA12, the default I2C data (SERCOM2 pad 0, the Wire SDA in variant.cpp). The board has no pull-up on this pin. Add a 2.2 K to 10 K pull-up to 3.3 V for I2C (Adafruit guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "3V",
+   "name": "3V",
+   "kind": "power",
+   "text": "3.3 V output from the on-board regulator, 500 mA peak (Adafruit product page and guide).",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your circuit.",
+   "tags": []
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "Reset. Tie this pin to ground to reset the ATSAMD51 by hand and to start the bootloader (Adafruit guide). Leave it open for normal use.",
+   "tags": []
+  },
+  {
+   "id": "AREF",
+   "name": "AREF",
+   "kind": "analog",
+   "text": "The analog reference pin (DAC/VREFP in variant.cpp). Adafruit's guide says it is tied to 3.3 V on this board, because a silicon bug stops the DACs working otherwise. Never give it more than 3.3 V.",
+   "tags": []
+  },
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "analog",
+   "text": "PA02, ADC input channel 0. It is also the DAC output VOUT0, and the guide says it can be set from 0 to 3.3 V (Adafruit guide, variant.cpp).",
+   "tags": []
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "analog",
+   "text": "PA05, ADC input channel 5. It is also the second DAC output, VOUT1 (Adafruit guide, variant.cpp).",
+   "tags": []
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "analog",
+   "text": "PB08, ADC input channel 2 and a PWM output (TC4 channel 0 in variant.cpp). The guide says A2, A4 and A5 cannot do PWM in CircuitPython, but the Arduino core does map a PWM channel to them.",
+   "tags": []
+  },
+  {
+   "id": "A3",
+   "name": "A3",
+   "kind": "analog",
+   "text": "PB09, ADC input channel 3 and a PWM output (TC4 channel 1 in variant.cpp).",
+   "tags": []
+  },
+  {
+   "id": "A4",
+   "name": "A4",
+   "kind": "analog",
+   "text": "PA04, ADC input channel 4 and a PWM output (TC0 channel 0 in variant.cpp). See the CircuitPython note under A2.",
+   "tags": []
+  },
+  {
+   "id": "A5",
+   "name": "A5",
+   "kind": "analog",
+   "text": "PA06, ADC input channel 6 and a PWM output (TC1 channel 0 in variant.cpp). See the CircuitPython note under A2.",
+   "tags": []
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "sig_out",
+   "text": "PA17, the default SPI clock (SERCOM1 pad 1, PIN_SPI_SCK 25 in variant.h). Drives 3.3 V.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "MOSI",
+   "name": "MOSI",
+   "kind": "sig_out",
+   "text": "PB23, the default SPI data out (SERCOM1 pad 3, PIN_SPI_MOSI 24 in variant.h). Drives 3.3 V.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "MISO",
+   "name": "MISO",
+   "kind": "sig_in",
+   "text": "PB22, the default SPI data in (SERCOM1 pad 2, PIN_SPI_MISO 23 in variant.h).",
+   "tags": []
+  },
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "gpio",
+   "text": "PB17, Serial1 receive (SERCOM5 pad 1, the RX of Serial1 in variant.h), and a PWM output. The guide lists this pin as #0 / RX.",
+   "tags": []
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "gpio",
+   "text": "PB16, Serial1 transmit (SERCOM5 pad 0, the TX of Serial1 in variant.h), and a PWM output. The guide lists this pin as #1 / TX.",
+   "tags": []
+  },
+  {
+   "id": "D4",
+   "name": "D4",
+   "kind": "gpio",
+   "text": "PA14, a PWM output (TC3 channel 0 in variant.cpp).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "ATSAMD51 microcontroller",
+   "text": "The microcontroller: an ATSAMD51 with an ARM Cortex-M4F core running at up to 120 MHz. Every pin on the headers is wired to it."
+  }
+ ],
+ "gotchas": [
+  "The pins are 3.3 V logic. Do not connect a 5 V signal to a pin. Use a level shifter for 5 V sensors.",
+  "Pin 13 is the red LED next to the USB jack, so a sensor on D13 also switches that LED.",
+  "SDA and SCL have no pull-up resistors on this board. Add 2.2 K to 10 K pull-ups to 3.3 V for I2C devices.",
+  "Pulling EN to ground switches off the 3.3 V regulator, so the board and anything it powers lose 3.3 V."
+ ],
+ "model_notes": "Board outline (50.8 x 22.86 mm), both header rows (16 and 12 pads) and the chip's pad row come from Adafruit's Eagle file (exact). The Eagle file has no pad names, so each name is matched to a pad by its order along its row, with Adafruit's pinout drawing as the reference (the 16-pin row is the right-hand row in that drawing and the 12-pin row is the left). Pin names are the drawing's and the guide's. The ATSAMD51 chip, the regulator, the charger and the micro-USB jack are simplified boxes placed from the Eagle file. The micro-USB jack is a through-hole part the geometry helper does not draw, so only the chip is listed as a part.",
+ "sources": [
+  {
+   "label": "Adafruit product 3857: Feather M4 Express",
+   "url": "https://www.adafruit.com/product/3857",
+   "used_for": "product name, ATSAMD51 with a 120 MHz Cortex-M4 core, 512 KB flash and 192 KB RAM, 3.3 V logic and power, 3.3 V regulator with 500 mA peak output, 100 mA LiPo charger, 21 GPIO, 16 PWM outputs, 6 SERCOM, 2 DAC outputs, 2 MB SPI flash, red LED on pin 13"
+  },
+  {
+   "label": "Adafruit Feather M4 Express pinouts guide",
+   "url": "https://learn.adafruit.com/adafruit-feather-m4-express-atsamd51/pinouts",
+   "used_for": "the meaning of BAT, USB, EN, 3V (500 mA), RST and ARef; 'All logic is 3.3V'; A0 and A1 as DAC outputs; no pull-ups on SDA and SCL; RST and AREF notes"
+  },
+  {
+   "label": "Adafruit Feather M4 Express pinout drawing (PDF)",
+   "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M4-Express-PCB/master/Adafruit%20Feather%20M4%20Express%20Pinout.pdf",
+   "used_for": "pin names along the two header rows, their order from top to bottom, and the PA port of each pin"
+  },
+  {
+   "label": "Adafruit Feather M4 Express Eagle file (Adafruit Feather M4 Express.brd)",
+   "url": "https://github.com/adafruit/Adafruit-Feather-M4-Express-PCB",
+   "used_for": "board outline 50.8 x 22.86 mm, header pad positions and counts (16 and 12 pads), chip position"
+  },
+  {
+   "label": "ArduinoCore-samd 1.7.17 variants/feather_m4/variant.cpp",
+   "url": "https://github.com/adafruit/ArduinoCore-samd/blob/1.7.17/variants/feather_m4/variant.cpp",
+   "used_for": "per-pin port, PWM channel, ADC channel, DAC channel, SERCOM pad and external interrupt for every Dn and An"
+  },
+  {
+   "label": "ArduinoCore-samd 1.7.17 variants/feather_m4/variant.h",
+   "url": "https://github.com/adafruit/ArduinoCore-samd/blob/1.7.17/variants/feather_m4/variant.h",
+   "used_for": "LED_BUILTIN is pin 13 (PIN_LED_13); A0 is pin 14; Wire SDA 21 and SCL 22; SPI MISO 23, MOSI 24, SCK 25; Serial1 RX 0 and TX 1"
+  },
+  {
+   "label": "SAM D5x/E5x Family datasheet DS60001507N",
+   "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D5x-E5x-Family-Data-Sheet-DS60001507.pdf",
+   "used_for": "I/O multiplexing (Table 6-1: AIN, SERCOM, TC and TCC signals per PA/PB pin) and the VDDIO supply range 1.71 V to 3.63 V (section 7, power supply pins)"
+  }
+ ],
+ "code": {
+  "title": "Blink the on-board LED on pin 13",
+  "fqbn": "adafruit:samd:adafruit_feather_m4",
+  "libraries": [],
+  "file": "code/blink_led/blink_led.ino"
+ }
+}

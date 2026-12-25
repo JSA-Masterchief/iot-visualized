@@ -1,0 +1,152 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "rpi-sense-hat",
+  "name": "Raspberry Pi Sense HAT",
+  "category": "module",
+  "summary": "The official HAT with an 8 x 8 RGB LED matrix, a five-button joystick and motion, pressure and humidity sensors on I2C.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Form factor",
+    "Raspberry Pi HAT, 65 x 56.5 mm (HAT specification)"
+   ],
+   [
+    "Display",
+    "8 x 8 RGB LED matrix (Raspberry Pi docs)"
+   ],
+   [
+    "Input",
+    "Five-button joystick, interrupt on GPIO23 (kernel overlay)"
+   ],
+   [
+    "Sensors",
+    "Gyroscope, accelerometer, magnetometer, temperature, pressure, humidity, colour and brightness (Raspberry Pi docs)"
+   ],
+   [
+    "I2C addresses",
+    "0x46 controller, 0x1C and 0x6A LSM9DS1, 0x5C LPS25H (kernel overlay)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GPIO2",
+    "name": "I2C1 SDA",
+    "kind": "io",
+    "text": "I2C1 data (GPIO2, the header's SDA1). Shared by the Sense HAT controller at 0x46 and the four sensor chips.",
+    "tags": [
+     "pin 3",
+     "I2C1 SDA"
+    ]
+   },
+   {
+    "id": "GPIO3",
+    "name": "I2C1 SCL",
+    "kind": "io",
+    "text": "I2C1 clock (GPIO3, the header's SCL1), the same bus as SDA.",
+    "tags": [
+     "pin 5",
+     "I2C1 SCL"
+    ]
+   },
+   {
+    "id": "GPIO23",
+    "name": "Joystick interrupt",
+    "kind": "sig_out",
+    "text": "Joystick interrupt line (GPIO23). The kernel overlay uses this pin as the joystick's interrupt.",
+    "tags": [
+     "pin 16",
+     "joystick INT"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "led_matrix",
+    "name": "8 x 8 RGB LED matrix",
+    "text": "The 8 x 8 RGB LED display in the middle of the board. The kernel overlay makes it a framebuffer behind the Sense HAT controller at 0x46."
+   },
+   {
+    "id": "joystick",
+    "name": "Five-button joystick",
+    "text": "Up, down, left, right and the centre press. It reports as an input device behind the controller at 0x46; the interrupt line is GPIO23."
+   },
+   {
+    "id": "imu",
+    "name": "LSM9DS1 motion sensor",
+    "text": "Accelerometer, gyroscope and magnetometer. The overlay lists the magnetometer at 0x1C and the accelerometer/gyro at 0x6A."
+   },
+   {
+    "id": "pressure",
+    "name": "LPS25H pressure sensor",
+    "text": "Barometric pressure sensor at 0x5C (kernel overlay)."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "The Sense HAT is an I2C device on GPIO2 and GPIO3 (bus 1). Anything else on those pins shares its bus.",
+   "The joystick uses GPIO23 as its interrupt. Another HAT on the same pin will fight it.",
+   "The Raspberry Pi docs ask you to enable I2C first (raspi-config or dtparam=i2c_arm=on). Without it the HAT does not answer.",
+   "The power pins are not named in the sources we read, so the model shows no power connection. The board still needs the header's 5 V or 3.3 V."
+  ],
+  "wiring": [
+   {
+    "pin": "GPIO2",
+    "to": "raspberry-pi-4-model-b:P3"
+   },
+   {
+    "pin": "GPIO3",
+    "to": "raspberry-pi-4-model-b:P5"
+   },
+   {
+    "pin": "GPIO23",
+    "to": "raspberry-pi-4-model-b:P16"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Raspberry Pi docs: Sense HAT hardware",
+    "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/accessories/sense-hat/hardware.adoc",
+    "used_for": "8 x 8 RGB LED matrix, five-button joystick, sensor list"
+   },
+   {
+    "label": "Raspberry Pi docs: Sense HAT software",
+    "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/accessories/sense-hat/software.adoc",
+    "used_for": "I2C enabled; the i2cset -y -f 1 0x46 example shows the controller on bus 1"
+   },
+   {
+    "label": "Sense HAT device tree overlay (rpi-sense-overlay.dts)",
+    "url": "https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.6.y/arch/arm/boot/dts/overlays/rpi-sense-overlay.dts",
+    "used_for": "I2C1 device addresses 0x46, 0x1C, 0x6A, 0x5C, 0x5F (disabled); joystick interrupt on GPIO23"
+   },
+   {
+    "label": "Raspberry Pi HAT mechanical specification",
+    "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/hat-board-mechanical.pdf",
+    "used_for": "65 x 56.5 mm outline and mounting holes and header position"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers of GPIO2 (pin 3), GPIO3 (pin 5) and GPIO23 (pin 16)"
+   }
+  ],
+  "model_notes": "Outline, holes and header position come from the Raspberry Pi HAT mechanical specification (exact); the Sense HAT's own drawing (on the Product Information Portal) was not read, so its board size is the HAT size. The I2C pins, the joystick interrupt on GPIO23 and the sensor addresses come from the kernel overlay rpi-sense-overlay.dts. The overlay lists the HTS221 humidity sensor but has it disabled; the docs list humidity, so it is not modelled as a part. The LED matrix, joystick, LSM9DS1 and LPS25H bodies are simplified boxes placed by eye. The power pins are not named in the sources read, so they are left out.",
+  "code": {
+   "title": "Scan the Sense HAT devices on I2C bus 1",
+   "fqbn": "python",
+   "libraries": [
+    "smbus2"
+   ],
+   "file": "code/i2c_scan/i2c_scan.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/rpi-sense-hat/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/rpi-sense-hat/model.glb"
+ }
+}

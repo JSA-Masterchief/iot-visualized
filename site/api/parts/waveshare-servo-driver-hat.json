@@ -1,0 +1,118 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-servo-driver-hat",
+  "name": "Waveshare Servo Driver HAT",
+  "category": "module",
+  "summary": "A pHAT-size PCA9685 driver that gives 16 servo or PWM channels from two I2C pins.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Form factor",
+    "65 x 30 mm (wiki)"
+   ],
+   [
+    "Driver",
+    "PCA9685, 16 channels, 12-bit (wiki)"
+   ],
+   [
+    "Control",
+    "I2C (wiki)"
+   ],
+   [
+    "I2C addresses",
+    "0x40 default, 0x70 ALLCALL (wiki)"
+   ],
+   [
+    "Servo power",
+    "5 V regulator, up to 3 A (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GPIO2",
+    "name": "I2C1 SDA",
+    "kind": "io",
+    "text": "I2C1 data (GPIO2) to the PCA9685. The wiki says the board needs no other pins for control.",
+    "tags": [
+     "pin 3",
+     "I2C1 SDA"
+    ]
+   },
+   {
+    "id": "GPIO3",
+    "name": "I2C1 SCL",
+    "kind": "io",
+    "text": "I2C1 clock (GPIO3) to the PCA9685.",
+    "tags": [
+     "pin 5",
+     "I2C1 SCL"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "pca9685",
+    "name": "PCA9685 PWM driver",
+    "text": "A 16-channel, 12-bit PWM controller on I2C. Its address is 0x40 by default, and a second address 0x70 answers as ALLCALL (wiki)."
+   },
+   {
+    "id": "servo_headers",
+    "name": "Servo header (16 channels)",
+    "text": "Sixteen channel headers, each with GND, 5 V and PWM pins for one servo. Power for the servos comes from the 5 V regulator (wiki)."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "Power the servos from the board's 5 V regulator, which the wiki says can take a battery and gives up to 3 A.",
+   "Enable I2C in raspi-config before the PCA9685 appears.",
+   "Stacking several boards needs different addresses: solder the A0 to A4 resistors (wiki).",
+   "The wiki says the board needs no other pins for control. Ground between the Pi and the servo supply still has to be shared."
+  ],
+  "wiring": [
+   {
+    "pin": "GPIO2",
+    "to": "raspberry-pi-4-model-b:P3"
+   },
+   {
+    "pin": "GPIO3",
+    "to": "raspberry-pi-4-model-b:P5"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: Servo Driver HAT",
+    "url": "https://www.waveshare.com/wiki/Servo_Driver_HAT",
+    "used_for": "65 x 30 mm, PCA9685, 16 channels, I2C only, default address 0x40 and 0x70 ALLCALL, 5 V regulator up to 3 A"
+   },
+   {
+    "label": "Raspberry Pi uHAT mechanical specification (pHAT size)",
+    "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/uhat-board-mechanical.pdf",
+    "used_for": "65 x 30 mm outline and hole layout"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers for GPIO2 (pin 3) and GPIO3 (pin 5)"
+   }
+  ],
+  "model_notes": "The 65 x 30 mm pHAT outline is the uHAT size (exact); the wiki gives 65 x 30 mm. The two I2C pins (GPIO2 and GPIO3) are the only header pins the wiki says the board uses; the wiki does not name a ground or power pin on the header, so none is wired. The PCA9685 and servo header are placed by eye.",
+  "code": {
+   "title": "Scan for the PCA9685 on I2C",
+   "fqbn": "python",
+   "libraries": [
+    "smbus2"
+   ],
+   "file": "code/pca9685_scan/pca9685_scan.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-servo-driver-hat/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-servo-driver-hat/model.glb"
+ }
+}

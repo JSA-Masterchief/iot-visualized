@@ -1,0 +1,180 @@
+{
+ "id": "waveshare-2ch-rs232-hat",
+ "name": "Waveshare 2-CH RS232 HAT",
+ "summary": "A Raspberry Pi HAT with two RS232 channels, bridged from SPI1 by an SC16IS752 dual UART.",
+ "interfaces": [
+  "SPI",
+  "RS232"
+ ],
+ "specs": [
+  [
+   "Form factor",
+   "65 x 56.5 mm (wiki)"
+  ],
+  [
+   "UART bridge",
+   "SC16IS752, SPI interface (wiki)"
+  ],
+  [
+   "Power",
+   "3.3 V to 5 V (wiki table)"
+  ],
+  [
+   "Overlay",
+   "dtoverlay=sc16is752-spi1,int_pin=24 (wiki)"
+  ]
+ ],
+ "gotchas": [
+  "The bridge sits on SPI1. Add the overlay line from the wiki to config.txt, then reboot.",
+  "RS232 levels are not TTL levels. Do not connect the RS232 port to the Pi's GPIO pins directly; use the HAT's own connector.",
+  "The IRQ line is on GPIO24. Another HAT on that pin will conflict with it."
+ ],
+ "model_notes": "Outline 65 x 56.5 mm and the pin table come from the Waveshare wiki; the header positions are the Pi's own. The RS232 connector type is not named in the wiki text read, so its box is a placeholder placed by eye. The bridge is drawn by eye.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: 2-CH RS232 HAT",
+   "url": "https://www.waveshare.com/wiki/2-CH_RS232_HAT",
+   "used_for": "65 x 56.5 mm, SC16IS752 SPI bridge, pin table (VCC, GND, SCLK P21, MOSI P20, MISO P19, CS P18, IRQ P24), dtoverlay line"
+  },
+  {
+   "label": "Raspberry Pi HAT mechanical specification",
+   "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/hat-board-mechanical.pdf",
+   "used_for": "65 x 56.5 mm outline, mounting holes and header position"
+  },
+  {
+   "label": "Raspberry Pi 4 datasheet (40-pin header)",
+   "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+   "used_for": "physical pin numbers for GPIO18 to GPIO21 and GPIO24"
+  }
+ ],
+ "code": {
+  "title": "Check the SC16IS752 overlay and the IRQ line",
+  "fqbn": "python",
+  "libraries": [
+   "gpiozero"
+  ],
+  "file": "code/spi_irq_rs232/spi_irq_rs232.py"
+ },
+ "category": "module",
+ "pins": [
+  {
+   "id": "5V",
+   "name": "VCC in",
+   "kind": "power",
+   "text": "Power input. The wiki's table lists 3.3 V/5 V; the model accepts 3.3 V to 5 V and takes the header's 5 V pin.",
+   "tags": [
+    "pin 2"
+   ],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND_6",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "GPIO21",
+   "name": "SCLK",
+   "kind": "sig_in",
+   "text": "SPI1 clock from the Pi (GPIO21, the wiki's P21 SPI1 SCLK).",
+   "tags": [
+    "pin 40",
+    "SPI1 SCLK"
+   ]
+  },
+  {
+   "id": "GPIO20",
+   "name": "MOSI",
+   "kind": "sig_in",
+   "text": "SPI1 data from the Pi (GPIO20, the wiki's P20 SPI1 MOSI).",
+   "tags": [
+    "pin 38",
+    "SPI1 MOSI"
+   ]
+  },
+  {
+   "id": "GPIO19",
+   "name": "MISO",
+   "kind": "sig_out",
+   "text": "SPI1 data from the bridge to the Pi (GPIO19, the wiki's P19 SPI1 MISO). Logic level is not given, so no voltage is set.",
+   "tags": [
+    "pin 35",
+    "SPI1 MISO"
+   ]
+  },
+  {
+   "id": "GPIO18",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "SPI1 chip select for the bridge (GPIO18, the wiki's P18 SPI1 CS).",
+   "tags": [
+    "pin 12",
+    "SPI1 CE0"
+   ]
+  },
+  {
+   "id": "GPIO24",
+   "name": "IRQ",
+   "kind": "sig_out",
+   "text": "Interrupt output from the bridge (GPIO24). The wiki's overlay line is sc16is752-spi1,int_pin=24.",
+   "tags": [
+    "pin 18",
+    "IRQ"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "sc16is752",
+   "name": "SC16IS752 dual UART",
+   "text": "A dual UART chip on SPI1. It makes two serial channels for the RS232 interface."
+  },
+  {
+   "id": "rs232_port",
+   "name": "RS232 port",
+   "text": "The RS232 connector on the board. The wiki's text does not name the connector type, so the box is a placeholder."
+  },
+  {
+   "id": "socket",
+   "name": "2 x 20 socket",
+   "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+  }
+ ],
+ "wiring": [
+  {
+   "pin": "5V",
+   "to": "raspberry-pi-4-model-b:P2"
+  },
+  {
+   "pin": "GND_6",
+   "to": "raspberry-pi-4-model-b:P6"
+  },
+  {
+   "pin": "GPIO21",
+   "to": "raspberry-pi-4-model-b:P40"
+  },
+  {
+   "pin": "GPIO20",
+   "to": "raspberry-pi-4-model-b:P38"
+  },
+  {
+   "pin": "GPIO19",
+   "to": "raspberry-pi-4-model-b:P35"
+  },
+  {
+   "pin": "GPIO18",
+   "to": "raspberry-pi-4-model-b:P12"
+  },
+  {
+   "pin": "GPIO24",
+   "to": "raspberry-pi-4-model-b:P18"
+  }
+ ]
+}

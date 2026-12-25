@@ -1,0 +1,282 @@
+{
+ "id": "waveshare-1-44-lcd-hat",
+ "name": "Waveshare 1.44 inch LCD HAT",
+ "category": "module",
+ "summary": "A pHAT-size board with a 1.44 inch 128 x 128 colour LCD on SPI0, three keys and a five-way joystick.",
+ "interfaces": [
+  "SPI",
+  "GPIO buttons"
+ ],
+ "specs": [
+  [
+   "Form factor",
+   "65 x 30.2 mm (wiki)"
+  ],
+  [
+   "Display",
+   "1.44 inch, 128 x 128 pixels, ST7735S controller (wiki)"
+  ],
+  [
+   "Inputs",
+   "KEY1 to KEY3 and a five-way joystick (wiki)"
+  ],
+  [
+   "Interface",
+   "4-wire SPI, DC, RST and BL (wiki)"
+  ]
+ ],
+ "gotchas": [
+  "The display is SPI, so the header's SPI0 pins (GPIO10, GPIO11, GPIO8) must not be used for anything else.",
+  "The keys and joystick use GPIO5, GPIO6, GPIO13, GPIO16, GPIO19, GPIO20, GPIO21 and GPIO26. Do not use those pins for other parts.",
+  "The wiki's table has no power pin. Use the header's 3.3 V or 5 V as the board requires, and check the schematic first.",
+  "The wiki's table has no ground pin either. Connect the Pi's ground to the board's ground before you power it."
+ ],
+ "model_notes": "The 65 x 30.2 mm outline (wiki) uses the pHAT size and the uHAT hole layout. The pin table (keys, joystick, SPI0, DC, RST, BL) is the wiki's, with its BCM numbers converted to header pins. The power and ground pins are not in the wiki table, so none are modelled. The display, joystick and key bodies are placed by eye.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: 1.44 inch LCD HAT",
+   "url": "https://www.waveshare.com/wiki/1.44inch_LCD_HAT",
+   "used_for": "65 x 30.2 mm, ST7735S 128 x 128, pin table (KEY1 P21, KEY2 P20, KEY3 P16, joystick UP P6, DOWN P19, LEFT P5, RIGHT P26, PRESS P13, SCLK P11, MOSI P10, CS P8, DC P25, RST P27, BL P24)"
+  },
+  {
+   "label": "Raspberry Pi uHAT mechanical specification (pHAT size)",
+   "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/uhat-board-mechanical.pdf",
+   "used_for": "65 x 30 mm outline and hole layout"
+  },
+  {
+   "label": "Raspberry Pi 4 datasheet (40-pin header)",
+   "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+   "used_for": "physical pin numbers for GPIO5, 6, 8, 10, 11, 13, 16, 19, 20, 21, 24, 25, 26, 27"
+  }
+ ],
+ "code": {
+  "title": "Print key and joystick presses",
+  "fqbn": "python",
+  "libraries": [
+   "gpiozero"
+  ],
+  "file": "code/keys_joystick/keys_joystick.py"
+ },
+ "pins": [
+  {
+   "id": "GPIO21",
+   "name": "KEY1",
+   "kind": "sig_out",
+   "text": "Push button KEY1 (GPIO21). The button pulls the pin to ground when pressed (the wiki's table lists it as KEY1; the wiring is a switch).",
+   "tags": [
+    "pin 40",
+    "KEY1"
+   ]
+  },
+  {
+   "id": "GPIO20",
+   "name": "KEY2",
+   "kind": "sig_out",
+   "text": "Push button KEY2 (GPIO20).",
+   "tags": [
+    "pin 38",
+    "KEY2"
+   ]
+  },
+  {
+   "id": "GPIO16",
+   "name": "KEY3",
+   "kind": "sig_out",
+   "text": "Push button KEY3 (GPIO16).",
+   "tags": [
+    "pin 36",
+    "KEY3"
+   ]
+  },
+  {
+   "id": "GPIO6",
+   "name": "Joystick UP",
+   "kind": "sig_out",
+   "text": "Joystick up (GPIO6).",
+   "tags": [
+    "pin 31",
+    "joystick UP"
+   ]
+  },
+  {
+   "id": "GPIO19",
+   "name": "Joystick DOWN",
+   "kind": "sig_out",
+   "text": "Joystick down (GPIO19).",
+   "tags": [
+    "pin 35",
+    "joystick DOWN"
+   ]
+  },
+  {
+   "id": "GPIO5",
+   "name": "Joystick LEFT",
+   "kind": "sig_out",
+   "text": "Joystick left (GPIO5).",
+   "tags": [
+    "pin 29",
+    "joystick LEFT"
+   ]
+  },
+  {
+   "id": "GPIO26",
+   "name": "Joystick RIGHT",
+   "kind": "sig_out",
+   "text": "Joystick right (GPIO26).",
+   "tags": [
+    "pin 37",
+    "joystick RIGHT"
+   ]
+  },
+  {
+   "id": "GPIO13",
+   "name": "Joystick PRESS",
+   "kind": "sig_out",
+   "text": "Joystick press (GPIO13).",
+   "tags": [
+    "pin 33",
+    "joystick PRESS"
+   ]
+  },
+  {
+   "id": "GPIO11",
+   "name": "SCLK",
+   "kind": "sig_in",
+   "text": "SPI clock from the Pi (GPIO11).",
+   "tags": [
+    "pin 23",
+    "SPI0 SCLK"
+   ]
+  },
+  {
+   "id": "GPIO10",
+   "name": "MOSI",
+   "kind": "sig_in",
+   "text": "SPI data from the Pi (GPIO10, MOSI).",
+   "tags": [
+    "pin 19",
+    "SPI0 MOSI"
+   ]
+  },
+  {
+   "id": "GPIO8",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "Chip select (GPIO8, CE0). Low selects the display.",
+   "tags": [
+    "pin 24",
+    "SPI0 CE0"
+   ]
+  },
+  {
+   "id": "GPIO25",
+   "name": "DC",
+   "kind": "sig_in",
+   "text": "Data/command select (GPIO25). Low for a command, high for data.",
+   "tags": [
+    "pin 22",
+    "D/C"
+   ]
+  },
+  {
+   "id": "GPIO27",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "Reset (GPIO27).",
+   "tags": [
+    "pin 13",
+    "reset"
+   ]
+  },
+  {
+   "id": "GPIO24",
+   "name": "BL",
+   "kind": "sig_in",
+   "text": "Backlight control (GPIO24). The wiki's table says BL; the model does not assume PWM.",
+   "tags": [
+    "pin 18",
+    "backlight"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "lcd",
+   "name": "1.44 inch LCD panel",
+   "text": "A 128 x 128 colour display on an ST7735S controller (wiki). Its size and place on the board are placed by eye."
+  },
+  {
+   "id": "joystick",
+   "name": "Joystick",
+   "text": "Five switches: up, down, left, right and press."
+  },
+  {
+   "id": "keys",
+   "name": "KEY1 to KEY3 buttons",
+   "text": "Three push buttons on the board."
+  },
+  {
+   "id": "socket",
+   "name": "2 x 20 socket",
+   "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+  }
+ ],
+ "wiring": [
+  {
+   "pin": "GPIO21",
+   "to": "raspberry-pi-4-model-b:P40"
+  },
+  {
+   "pin": "GPIO20",
+   "to": "raspberry-pi-4-model-b:P38"
+  },
+  {
+   "pin": "GPIO16",
+   "to": "raspberry-pi-4-model-b:P36"
+  },
+  {
+   "pin": "GPIO6",
+   "to": "raspberry-pi-4-model-b:P31"
+  },
+  {
+   "pin": "GPIO19",
+   "to": "raspberry-pi-4-model-b:P35"
+  },
+  {
+   "pin": "GPIO5",
+   "to": "raspberry-pi-4-model-b:P29"
+  },
+  {
+   "pin": "GPIO26",
+   "to": "raspberry-pi-4-model-b:P37"
+  },
+  {
+   "pin": "GPIO13",
+   "to": "raspberry-pi-4-model-b:P33"
+  },
+  {
+   "pin": "GPIO11",
+   "to": "raspberry-pi-4-model-b:P23"
+  },
+  {
+   "pin": "GPIO10",
+   "to": "raspberry-pi-4-model-b:P19"
+  },
+  {
+   "pin": "GPIO8",
+   "to": "raspberry-pi-4-model-b:P24"
+  },
+  {
+   "pin": "GPIO25",
+   "to": "raspberry-pi-4-model-b:P22"
+  },
+  {
+   "pin": "GPIO27",
+   "to": "raspberry-pi-4-model-b:P13"
+  },
+  {
+   "pin": "GPIO24",
+   "to": "raspberry-pi-4-model-b:P18"
+  }
+ ]
+}
