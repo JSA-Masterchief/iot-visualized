@@ -72,16 +72,39 @@ def part_ld(c):
             {"@type": "ListItem", "position": 3, "name": c["name"], "item": url}]}]}
 
 
+N_PARTS = 0              # set in main(); shown in the header search box
+PROJ_USES = {}           # part id -> [(project id, title)], set in main()
+
+
 def bar(depth):
+    """Site header: brand, a search box that works without JavaScript (it submits to the catalogue), and the main menu."""
     up = "../" * depth
     return (f'<header class="bar"><div class="wrap"><a class="brand" href="{up}">{LOGO}IoT Visualized</a>'
-            f'<nav><a href="{up}#parts">Parts</a><a href="{up}compat/">Will it work?</a><a href="{up}plan/">Plan a build</a><a href="{up}projects/">Projects</a><a href="{up}#rules">How it stays right</a><a href="{REPO}">GitHub</a></nav></div></header>')
+            f'<form class="hsearch" action="{up}parts/" role="search"><input type="search" name="q" '
+            f'placeholder="Search {N_PARTS:,} parts" aria-label="Search parts" autocomplete="off"></form>'
+            f'<nav aria-label="Main"><a href="{up}parts/">Parts</a><a href="{up}projects/">Projects</a>'
+            f'<details class="menu"><summary>Tools</summary><div class="menu-pop">'
+            f'<a href="{up}compat/"><b>Will it work?</b><span>Check one part against your board</span></a>'
+            f'<a href="{up}plan/"><b>Plan a build</b><span>Pick parts, get pins and a starter sketch</span></a></div></details>'
+            f'<a href="{up}#how">How it works</a><a class="gh" href="{REPO}">GitHub</a></nav></div></header>')
 
 
-FOOT = (f'<footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span>'
-        f'<span>© JSA-Masterchief · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, code MIT: '
-        f'reuse with credit (<a href="{REPO}#using-this-project">how to credit</a>) · <a href="{REPO}">source</a> · '
-        f'<a href="{REPO}/issues/new/choose">report a mistake</a></span></div></footer>')
+def foot(depth):
+    up = "../" * depth
+    cats = "".join(f'<li><a href="{up}parts/?cat={k}">{v}</a></li>' for k, v in list(CAT.items())[:6])
+    return (f'<footer class="site-foot"><div class="wrap fcols">'
+            f'<div class="fbrand"><a class="brand" href="{up}">{LOGO}IoT Visualized</a>'
+            f'<p>Interactive 3D pinouts. Every pin from a datasheet, every wire checked, every sketch compiled.</p></div>'
+            f'<div><h4>Explore</h4><ul><li><a href="{up}parts/">All parts</a></li>{cats}</ul></div>'
+            f'<div><h4>Build</h4><ul><li><a href="{up}projects/">Projects</a></li><li><a href="{up}compat/">Will it work?</a></li>'
+            f'<li><a href="{up}plan/">Plan a build</a></li><li><a href="{up}api/parts.json">Open data (JSON)</a></li></ul></div>'
+            f'<div><h4>About</h4><ul><li><a href="{up}#how">How it stays right</a></li><li><a href="{REPO}#using-this-project">How to credit</a></li>'
+            f'<li><a href="{REPO}/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="{REPO}/issues/new/choose">Report a mistake</a></li></ul></div>'
+            f'</div><div class="wrap flegal"><span>© JSA-Masterchief · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, '
+            f'code MIT</span><a href="{REPO}">Source on GitHub</a></div></footer>')
+
+
+FOOT = "<!--FOOT-->"     # pages write this marker; write_page() swaps in foot(depth)
 
 # ---------- small C++ highlighter for the sketches ----------
 KW = r"\b(void|int|long|unsigned|float|double|char|bool|const|if|else|for|while|return|true|false|HIGH|LOW|INPUT|OUTPUT|INPUT_PULLUP|LED_BUILTIN)\b"
@@ -152,22 +175,77 @@ def search_text(c):
     return norm(" ".join(bits))
 
 
-def gallery(comps):
+POPULAR_BOARDS = ["arduino-uno-r3", "esp32-devkitc", "raspberry-pi-pico", "arduino-nano", "esp32-s3-devkitc-1",
+                  "raspberry-pi-pico-w", "arduino-uno-r4-wifi", "nucleo-f401re"]
+POPULAR_PARTS = ["hc-sr04", "dht22", "bme280", "mpu6050", "ds18b20", "servo-sg90", "ws2812b", "74hc595"]
+FEATURED_PROJECTS = ["rgb-colour-mixer", "knight-rider-595", "esp32-bme280-web-dashboard", "ultrasonic-distance-lcd",
+                     "esp32-wifi-web-led", "pico-pwm-led-fade", "temperature-alarm", "simon-says"]
+CAT_BLURB = {"board": "Arduino, ESP32, Pico, STM32 and more", "sensor": "Temperature, motion, light, distance",
+             "module": "Breakouts, HATs and add-ons", "output": "Motors, relays, buzzers, LEDs",
+             "display": "OLED, LCD and e-paper", "wireless": "Radios and transceivers", "power": "Regulators and supplies",
+             "ic": "Logic, memory, drivers, op-amps", "basic": "Resistors, diodes, transistors, buttons"}
+
+
+def card(c, up):
+    tags = "".join(f'<span class="tag">{E(t)}</span>' for t in c.get("interfaces", [])[:3])
+    v = f'<span class="tag v">{c["logic_v"]:g} V logic</span>' if c.get("logic_v") else ""
+    ifs = " ".join(norm(t).replace(" ", "") for t in c.get("interfaces", []))
+    return (f'<a class="card" href="{up}components/{c["id"]}/" data-cat="{c["category"]}" data-id="{c["id"]}" '
+            f'data-if="{E(ifs)}" data-v="{c.get("logic_v") or ""}" data-name="{E(norm(c["name"] + " " + c["id"]))}">'
+            f'<img class="thumb" src="{up}components/{c["id"]}/thumb.webp" alt="3D model of the {E(c["name"])}" loading="lazy" decoding="async" width="800" height="600">'
+            f'<div class="body"><div class="cat">{E(ONE[c["category"]])} · {len(c["pins"])} pins</div>'
+            f'<h3>{E(c["name"])}</h3><p>{E(c["summary"])}</p><div class="foot">{v}{tags}</div></div></a>')
+
+
+def mini(c, up):
+    return (f'<a class="mini" href="{up}components/{c["id"]}/"><img src="{up}components/{c["id"]}/thumb.webp" alt="" loading="lazy" width="160" height="120">'
+            f'<span><b>{E(c["name"])}</b><small>{E(ONE[c["category"]])} · {len(c["pins"])} pins</small></span></a>')
+
+
+def pcard(pid, pj, by_id, up):
+    board = by_id[pj["board"]]
+    thumb = next((p["id"] for p in pj["parts"]), board["id"])
+    fam = board_family(board)
+    return (f'<a class="card projcard" href="{up}projects/{pid}/" data-fam="{fam}" data-level="{E(pj["level"])}">'
+            f'<img class="thumb" src="{up}components/{thumb}/thumb.webp" alt="" loading="lazy" width="800" height="600">'
+            f'<div class="body"><div class="cat">{E(pj["level"])} · {E(board["name"])}</div><h3>{E(pj["title"])}</h3><p>{E(pj["summary"])}</p></div></a>')
+
+
+def board_family(b):
+    i = b["id"]
+    if i.startswith(("esp32", "lolin", "um-", "m5-", "seeed-xiao-esp", "dfrobot-", "adafruit-feather-esp", "adafruit-qt-py-esp",
+                     "sparkfun-thing", "waveshare-esp", "arduino-nano-esp32")) or "esp32" in i or "esp8266" in i:
+        return "ESP32 / ESP8266"
+    if "pico" in i or "rp2040" in i or "rp2350" in i:
+        return "Raspberry Pi Pico / RP2040"
+    if i.startswith("raspberry-pi"):
+        return "Raspberry Pi"
+    if i.startswith("nucleo") or "stm32" in i:
+        return "STM32"
+    if i.startswith("arduino") or i.startswith("sparkfun-pro"):
+        return "Arduino"
+    return "Adafruit, SparkFun and others"
+
+
+def home(comps, projects, by_id):
     n_pins = sum(len(c["pins"]) for c in comps)
     n_wires = sum(len(c.get("wiring", [])) for c in comps)
     n_src = sum(len(c["sources"]) for c in comps)
-    cats = [k for k in CAT if any(c["category"] == k for c in comps)]
-    cards = []
+    counts = {k: sum(1 for c in comps if c["category"] == k) for k in CAT}
+    rep = {}
     for c in comps:
-        tags = "".join(f'<span class="tag">{E(t)}</span>' for t in c.get("interfaces", [])[:3])
-        v = f'<span class="tag v">{c["logic_v"]:g} V logic</span>' if c.get("logic_v") else ""
-        cards.append(
-            f'<a class="card" href="components/{c["id"]}/" data-cat="{c["category"]}" data-id="{c["id"]}" data-name="{E(norm(c["name"] + " " + c["id"]))}">'
-            f'<img class="thumb" src="components/{c["id"]}/thumb.webp" alt="3D model of the {E(c["name"])}" loading="lazy" decoding="async" width="800" height="600">'
-            f'<div class="body"><div class="cat">{E(ONE[c["category"]])} · {len(c["pins"])} pins</div>'
-            f'<h3>{E(c["name"])}</h3><p>{E(c["summary"])}</p><div class="foot">{v}{tags}</div></div></a>')
-    chips = '<button class="chip" aria-pressed="true" data-cat="all">All</button>' + "".join(
-        f'<button class="chip" aria-pressed="false" data-cat="{k}">{CAT[k]}</button>' for k in cats)
+        rep.setdefault(c["category"], c["id"])
+    for i in POPULAR_BOARDS[:1] + POPULAR_PARTS:
+        if i in by_id:
+            rep[by_id[i]["category"]] = i
+    tiles = "".join(
+        f'<a class="tile" href="parts/?cat={k}"><img src="components/{rep[k]}/thumb.webp" alt="" loading="lazy" width="160" height="120">'
+        f'<span><b>{CAT[k]}</b><small>{counts[k]} · {E(CAT_BLURB[k])}</small></span></a>'
+        for k in CAT if counts.get(k))
+    boards = "".join(mini(by_id[i], "") for i in POPULAR_BOARDS if i in by_id)
+    parts = "".join(mini(by_id[i], "") for i in POPULAR_PARTS if i in by_id)
+    feat = [p for p in FEATURED_PROJECTS if p in projects][:6]
+    projs = "".join(pcard(p, projects[p], by_id, "") for p in feat)
     page = head(f"IoT Visualized: interactive 3D pinouts for Arduino, ESP32, Raspberry Pi and {len(comps)} parts",
                 f"IoT Visualized: free interactive 3D pinout diagrams for {len(comps)} Arduino, ESP32, Raspberry Pi Pico boards, sensors, chips and modules. Tap any pin to see what it does, sourced from the datasheet, with checked wiring and compiled sketches.", 0,
                 path="", ld={"@context": "https://schema.org", "@type": "WebSite", "name": "IoT Visualized", "alternateName": ["IoT Visualised", "iot-visualized"], "url": SITE_URL,
@@ -175,33 +253,95 @@ def gallery(comps):
                              "sameAs": ["https://github.com/JSA-Masterchief/iot-visualized"],
                              "author": {"@type": "Person", "name": "JSA-Masterchief", "url": "https://github.com/JSA-Masterchief"},
                              "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-                             "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "?q={query}",
+                             "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "parts/?q={query}",
                                                  "query-input": "required name=query"}})
-    page += f"""<body>{bar(0)}<main>
+    page += f"""<body class="home">{bar(0)}<main>
 <section class="hero"><div class="wrap">
-<div class="eyebrow"><b>●</b> IoT Visualized · 3D pinouts for Arduino, ESP32, Raspberry Pi and more</div>
+<div class="eyebrow"><b>●</b> 3D pinouts for Arduino, ESP32, Raspberry Pi and more</div>
 <h1>Every pin,<br><span>in 3D.</span></h1>
-<p class="lead">Interactive 3D pinout diagrams for {len(comps)} boards, sensors, chips and modules. Rotate a board, tap a pin, and see what it can do and the mistake people make with it. Every fact links to the datasheet it came from, every wiring example is checked by a script, and every sketch compiles.</p>
-<div class="stats"><span class="stat"><b>{len(comps)}</b> parts</span><span class="stat"><b>{n_pins}</b> pins explained</span><span class="stat"><b>{n_wires}</b> wires checked</span><span class="stat"><b>{n_src}</b> sources cited</span></div>
+<p class="lead">Interactive 3D pinout diagrams for {len(comps):,} boards, sensors, chips and modules. Rotate a board, tap a pin, and see what it does, which mistake people make with it, and the datasheet it came from.</p>
+<form class="bigsearch" action="parts/" role="search"><input type="search" name="q" placeholder="Search parts, pins or specs: ESP32, i2c 3.3v, 74hc595, servo" aria-label="Search parts" autocomplete="off"><button type="submit">Search</button></form>
+<div class="stats"><span class="stat"><b>{len(comps):,}</b> parts</span><span class="stat"><b>{n_pins:,}</b> pins explained</span><span class="stat"><b>{n_wires:,}</b> wires checked</span><span class="stat"><b>{n_src:,}</b> sources cited</span><span class="stat"><b>{len(projects)}</b> projects</span></div>
 </div></section>
-<section class="wrap" id="parts">
-<div class="filters" role="toolbar" aria-label="Filter parts">{chips}<input class="search" type="search" placeholder="Search parts, pins or specs: i2c 3.3v, 74hc595, servo...  ( / )" aria-label="Search parts" autocomplete="off" spellcheck="false"></div>
-<p class="count" aria-live="polite"></p>
-<div class="grid">{''.join(cards)}</div><p class="empty" hidden>Nothing matches yet.</p>
+
+<section class="wrap start"><h2 class="sr">Start here</h2>
+<a class="startcard" href="parts/"><span class="k">01</span><b>Find a pinout</b><p>Search {len(comps):,} parts and open any of them in 3D: every pin labelled and explained.</p><i>Browse parts →</i></a>
+<a class="startcard" href="compat/"><span class="k">02</span><b>Will it work with my board?</b><p>Pick a part and a board: voltage, pins and the wiring that needs care, checked for you.</p><i>Check a part →</i></a>
+<a class="startcard" href="projects/"><span class="k">03</span><b>Build something</b><p>{len(projects)} guided projects with wiring diagrams, 3D wiring, steps and code that compiles.</p><i>See projects →</i></a>
 </section>
-<section class="rules" id="rules"><div class="wrap">
+
+<section class="wrap band"><div class="bandhead"><h2>Browse by category</h2><a href="parts/">All {len(comps):,} parts →</a></div>
+<div class="tiles">{tiles}</div></section>
+
+<section class="wrap band"><div class="bandhead"><h2>Popular boards</h2><a href="parts/?cat=board">All boards →</a></div>
+<div class="minis">{boards}</div></section>
+
+<section class="wrap band"><div class="bandhead"><h2>Popular parts</h2><a href="parts/?cat=sensor">All sensors →</a></div>
+<div class="minis">{parts}</div></section>
+
+<section class="wrap band"><div class="bandhead"><h2>Projects to try</h2><a href="projects/">All {len(projects)} projects →</a></div>
+<div class="grid three">{projs}</div></section>
+
+<section class="rules" id="how"><div class="wrap">
 <div class="eyebrow"><b>●</b> How it stays right</div><h2>Built so it can't lie to you</h2>
 <ol>
 <li><b>Facts have sources</b>Every pin explanation and spec comes from a datasheet or official drawing, linked on the part's page with what it was used for.</li>
 <li><b>Models match the data</b>Each model is built by a Blender script from published dimensions. The checker fails if a pin in the data has no place on the model.</li>
 <li><b>Wiring is checked</b>Every example is tested against the pins' voltages and roles: 5 V into a 3.3 V pin, an input-only pin driven, a flash pin used, an LED with no resistor: all fail the build.</li>
 <li><b>Code compiles</b>Every sketch is compiled for its board with arduino-cli before it ships.</li>
-</ol></div></section>
-</main>{FOOT}
-<script src="assets/gallery.js" defer></script></body></html>"""
+</ol>
+<p class="note">Found a mistake? <a href="{REPO}/issues/new/choose">Report it on GitHub</a>: every fix is checked the same way.</p></div></section>
+</main>{FOOT}</body></html>"""
     (SITE / "index.html").write_text(page, encoding="utf-8")
+
+
+def parts_page(comps):
+    """The catalogue: sidebar filters (category, interface, logic level), search, sort, and 48 results at a time."""
+    root = SITE / "parts"
+    root.mkdir(exist_ok=True)
+    counts = {k: sum(1 for c in comps if c["category"] == k) for k in CAT}
+    ifc = {}
+    for c in comps:
+        for t in c.get("interfaces", []):
+            key = norm(t).replace(" ", "")
+            if key:
+                ifc.setdefault(key, [t, 0])[1] += 1
+    top_if = sorted(ifc.items(), key=lambda kv: -kv[1][1])[:10]
+    cat_opts = (f'<label><input type="radio" name="cat" value="all" checked><span>All parts</span><em>{len(comps)}</em></label>'
+                + "".join(f'<label><input type="radio" name="cat" value="{k}"><span>{CAT[k]}</span><em>{counts[k]}</em></label>'
+                          for k in CAT if counts.get(k)))
+    if_opts = "".join(f'<label><input type="checkbox" name="if" value="{E(k)}"><span>{E(v[0])}</span><em>{v[1]}</em></label>' for k, v in top_if)
+    v_opts = ('<label><input type="radio" name="v" value="" checked><span>Any</span></label>'
+              '<label><input type="radio" name="v" value="3.3"><span>3.3 V</span></label>'
+              '<label><input type="radio" name="v" value="5"><span>5 V</span></label>')
+    cards = "".join(card(c, "../") for c in comps)
+    page = head(f"All {len(comps):,} parts: boards, sensors, chips and modules in 3D · IoT Visualized",
+                f"Browse {len(comps):,} parts with interactive 3D pinouts: filter by category, interface (I2C, SPI, UART) and logic level.",
+                1, path="parts/")
+    page += f"""<body>{bar(1)}<main class="wrap catalog">
+<div class="crumbs"><a href="../">Home</a> / Parts</div>
+<div class="cathead"><h1>Parts</h1><p class="count" aria-live="polite"></p></div>
+<div class="catgrid">
+<aside class="facets" aria-label="Filters">
+<details open><summary>Category</summary><div class="opts" data-f="cat">{cat_opts}</div></details>
+<details open><summary>Interface</summary><div class="opts" data-f="if">{if_opts}</div></details>
+<details open><summary>Logic level</summary><div class="opts" data-f="v">{v_opts}</div></details>
+<button type="button" class="clear" hidden>Clear filters</button>
+</aside>
+<section class="results">
+<div class="toolbar"><input class="search" type="search" placeholder="Search parts, pins or specs  ( / )" aria-label="Search parts" autocomplete="off" spellcheck="false">
+<label class="sort">Sort <select aria-label="Sort"><option value="rel">Best match</option><option value="az">Name A to Z</option><option value="pins">Most pins</option></select></label>
+<button type="button" class="ftoggle" aria-expanded="false">Filters</button></div>
+<div class="grid">{cards}</div>
+<p class="empty" hidden>Nothing matches. Try fewer words, or clear the filters.</p>
+<div class="more"><button type="button" hidden>Show more</button></div>
+</section></div></main>{FOOT}
+<script src="../assets/catalog.js" defer></script></body></html>"""
+    (root / "index.html").write_text(page, encoding="utf-8")
     idx = {c["id"]: search_text(c) for c in comps}
-    (SITE / "search.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    data = json.dumps(idx, ensure_ascii=False, separators=(",", ":"))
+    (root / "search.json").write_text(data, encoding="utf-8")
+    (SITE / "search.json").write_text(data, encoding="utf-8")       # kept for anything linking the old path
 
 
 CAP_NAMES = {"adc": "ADC", "adc1": "ADC1", "adc2": "ADC2", "dac": "DAC", "pwm": "PWM", "touch": "Touch",
@@ -358,7 +498,9 @@ def component_page(c, comps_by_id, boards):
     for p in c["pins"]:
         tg = "".join(f'<span class="tag">{E(t)}</span>' for t in p.get("tags", []))
         tg += "".join(f'<span class="tag cap">{E(cap_label(t))}</span>' for t in p.get("caps", []))
-        capnote = f'<p class="capnote">{E(p["capnote"])}</p>' if p.get("capnote") else ""
+        cn = p.get("capnote") or ""
+        cw = set(re.findall(r"[a-z0-9]+", cn.lower())); tw = set(re.findall(r"[a-z0-9]+", p["text"].lower()))
+        capnote = f'<p class="capnote">{E(cn)}</p>' if cn and len(cw - tw) > max(2, len(cw) // 3) else ""
         rows.append(f'<tr data-pin="{p["id"]}"><td>{E(p["name"])}</td><td><span class="k"><i style="background:{colors[p["kind"]]}"></i>{from_kind[p["kind"]]}</span></td>'
                     f'<td>{E(p["text"])}{capnote}{f"<div class=tg>{tg}</div>" if tg else ""}</td></tr>')
 
@@ -391,7 +533,7 @@ def component_page(c, comps_by_id, boards):
                         f'<div class="cbs">{"".join(good)}</div></div>')
         if care:
             crow.append(f'<details class="cgroup"><summary><span class="badge bad">needs care</span> {len(care)} boards need a level shifter, divider or other change</summary>{"".join(care)}</details>')
-        wiring = f"""<section class="sec"><div class="eyebrow"><b>●</b> Wiring</div><h2>Hook it up</h2>
+        wiring = f"""<section class="sec" id="wiring"><div class="eyebrow"><b>●</b> Wiring</div><h2>Hook it up</h2>
 <div class="two"><div><div class="wires">{''.join(ws)}</div><p class="note">Each wire above is run through the same checker that guards the build: voltage, pin role, and pins that must be left alone.</p></div>
 <div><div class="compat">{''.join(crow)}</div></div></div></section>"""
         bid0 = c["wiring"][0]["to"].partition(":")[0]
@@ -413,31 +555,44 @@ def component_page(c, comps_by_id, boards):
         wiring += simulate_section(diagram, libs, SITE / "components" / cid)
         wokwi_link = (f'<a href="wokwi-diagram.json" download="diagram.json" title="Start a new Wokwi project for the same board, '
                       f'replace its diagram.json with this file and paste the sketch">simulate in Wokwi (diagram.json)</a>')
+    uses = PROJ_USES.get(cid, [])
+    used = ("" if not uses else
+            f'<section class="sec" id="projects"><div class="eyebrow"><b>●</b> Projects</div><h2>Projects that use the {E(c["name"])}</h2>'
+            f'<ul class="uses">{"".join(f"<li><a href=../../projects/{p}/>{E(t)}</a></li>" for p, t in uses)}</ul></section>')
+    links = [("overview", "Overview"), ("mistakes", "Mistakes"), ("pins", "Pins")]
+    if wiring: links.append(("wiring", "Wiring"))
+    if diagram: links.append(("simulate", "Simulate"))
+    links.append(("code", "Code"))
+    if uses: links.append(("projects", f"Projects ({len(uses)})"))
+    links.append(("sources", "Sources"))
+    subnav = '<nav class="subnav" aria-label="On this page">' + "".join(f'<a href="#{a}">{t}</a>' for a, t in links) + "</nav>"
     page = head(f"{c['name']} pinout: interactive 3D diagram · IoT Visualized",
                 f"{c['name']} pinout in 3D: what every one of its {len(c['pins'])} pins does, from the datasheet. " + c["summary"], 2, path=f"components/{cid}/",
                 image=SITE_URL + f"components/{cid}/thumb.webp", ld=part_ld(c))
     page += f"""<body>{bar(2)}<main class="wrap">
-<div class="crumbs"><a href="../../">Parts</a> / {E(CAT[c['category']])} / {E(c['name'])}</div>
+<div class="crumbs"><a href="../../">Home</a> / <a href="../../parts/">Parts</a> / <a href="../../parts/?cat={c['category']}">{E(CAT[c['category']])}</a> / {E(c['name'])}</div>
 <div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
 <div class="hud"><div class="eyebrow"><b>●</b> {E(ONE[c['category']])}</div><h1>{E(c['name'])}</h1></div>
 <aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
 <div class="legend" id="legend"></div><div class="tools">{effect_btn}<button class="tbtn" id="reset" type="button">Reset view</button></div></div>
 
-<section class="intro"><div><p class="lead">{E(c['summary'])}</p>
+{subnav}
+<section class="intro" id="overview"><div><p class="lead">{E(c['summary'])}</p>
 <div class="tg" style="display:flex;flex-wrap:wrap;gap:6px">{''.join(f'<span class="tag">{E(t)}</span>' for t in c.get('interfaces', []))}</div></div>
 <dl class="facts">{facts}</dl></section>
 <nav class="downloads" aria-label="Downloads"><span>Download</span><a href="model.glb" download="{cid}.glb">3D model (.glb)</a><a href="../../api/parts/{cid}.json" download="{cid}.json">pin data (.json)</a><a href="card.html">printable pinout card</a>{wokwi_link}<span class="lic">CC BY-SA 4.0: credit IoT Visualized</span></nav>
 
-<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas">{gotchas}</ul></section>
+<section class="sec" id="mistakes"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas">{gotchas}</ul></section>
 
 <section class="sec" id="pins"><div class="eyebrow"><b>●</b> {len(c['pins'])} pins</div><h2>Every pin</h2>
 <div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></section>
 {wiring}
-<section class="sec"><div class="eyebrow"><b>●</b> Code</div><h2>{E(c['code']['title'])}</h2>
+<section class="sec" id="code"><div class="eyebrow"><b>●</b> Code</div><h2>{E(c['code']['title'])}</h2>
 <div class="code"><header>{E(Path(c['code']['file']).name)}{libline}<button class="copy" type="button">copy</button></header><pre><code>{highlight(code_src)}</code></pre></div>
 <p class="note">Compiled for {E(c['code']['fqbn'])} with arduino-cli on every build.</p></section>
 
-<section class="sec"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
+{used}
+<section class="sec" id="sources"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
 <ul class="sources">{sources}</ul><p class="note">About the model: {E(c['model_notes'])}</p></section>
 </main>{FOOT}
 <script type="application/json" id="data">{data}</script>
@@ -564,14 +719,29 @@ def project_pages(projects, by_id):
         (root / pid).mkdir(exist_ok=True)
         page = page.replace("<!--SIM-->", simulate_section(wokwi_from_build(bld), libs, root / pid))
         (root / pid / "index.html").write_text(page, encoding="utf-8")
-        thumb = next(iter(refs.values()), board)["id"]          # a board-only project shows the board
-        cards.append(f'<a class="card" href="{pid}/"><img class="thumb" src="../components/{thumb}/thumb.webp" alt="" loading="lazy" width="800" height="600">'
-                     f'<div class="body"><div class="cat">{E(pj["level"])} · {E(board["name"])}</div><h3>{E(pj["title"])}</h3><p>{E(pj["summary"])}</p></div></a>')
+        cards.append((board_family(board), pj["level"], pcard(pid, pj, by_id, "../")))
     page = head("Projects: guided builds with checked wiring · IoT Visualized",
                 f"{len(projects)} guided builds: every wire checked by the site's rules, every sketch compiled.", 1, path="projects/")
-    page += f"""<body>{bar(1)}<main class="wrap tool wide"><div class="eyebrow"><b>●</b> Projects</div><h1>Guided builds</h1>
-<p class="lead">Small builds that combine parts from the site. Every wire passes the same checks as the part pages, and every sketch compiles.</p>
-<div class="grid">{''.join(cards) or '<p class="note">Projects are on the way.</p>'}</div></main>{FOOT}</body></html>"""
+    fams = sorted({f for f, _, _ in cards}, key=lambda f: (-sum(1 for x in cards if x[0] == f), f))
+    levels = sorted({l for _, l, _ in cards})
+    fchips = ('<button class="chip" aria-pressed="true" data-fam="all">All boards</button>'
+              + "".join(f'<button class="chip" aria-pressed="false" data-fam="{E(f)}">{E(f)} <em>{sum(1 for x in cards if x[0] == f)}</em></button>' for f in fams))
+    lchips = ('<button class="chip" aria-pressed="true" data-level="all">Any level</button>'
+              + "".join(f'<button class="chip" aria-pressed="false" data-level="{E(l)}">{E(l.capitalize())}</button>' for l in levels))
+    groups = "".join(f'<section class="pgroup" data-fam="{E(f)}"><h2>{E(f)} <em>{sum(1 for x in cards if x[0] == f)}</em></h2>'
+                     f'<div class="grid three">{"".join(h for ff, _, h in cards if ff == f)}</div></section>' for f in fams)
+    page += f"""<body>{bar(1)}<main class="wrap tool wide">
+<div class="crumbs"><a href="../">Home</a> / Projects</div>
+<div class="eyebrow"><b>●</b> Projects</div><h1>Guided builds</h1>
+<p class="lead">{len(projects)} small builds that combine parts from the site. Each has a wiring diagram, 3D wiring, steps and a sketch that compiles, and every wire passes the same checks as the part pages.</p>
+<div class="pfilters"><div class="chips" role="group" aria-label="Board">{fchips}</div><div class="chips" role="group" aria-label="Level">{lchips}</div></div>
+{groups or '<p class="note">Projects are on the way.</p>'}
+<p class="empty" hidden>No projects match these filters.</p></main>{FOOT}
+<script>
+(()=>{{const st={{fam:'all',level:'all'}};
+const apply=()=>{{let any=false;document.querySelectorAll('.pgroup').forEach(g=>{{let n=0;g.querySelectorAll('.projcard').forEach(c=>{{const ok=(st.fam==='all'||c.dataset.fam===st.fam)&&(st.level==='all'||c.dataset.level===st.level);c.hidden=!ok;if(ok)n++;}});g.hidden=!n;if(n)any=true;}});document.querySelector('.empty').hidden=any;}};
+document.querySelectorAll('.pfilters .chip').forEach(b=>b.onclick=()=>{{const k=b.dataset.fam!==undefined?'fam':'level';st[k]=b.dataset[k];b.parentElement.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply();}});}})();
+</script></body></html>"""
     (root / "index.html").write_text(page, encoding="utf-8")
 
 
@@ -595,7 +765,7 @@ def plan_page():
 
 
 def write_sitemap(comps):
-    urls = [SITE_URL, SITE_URL + "compat/", SITE_URL + "plan/", SITE_URL + "projects/"]
+    urls = [SITE_URL, SITE_URL + "parts/", SITE_URL + "compat/", SITE_URL + "plan/", SITE_URL + "projects/"]
     urls += [SITE_URL + f"projects/{p}/" for p in check.load_projects()] + [SITE_URL + f"components/{c['id']}/" for c in comps]
     today = __import__("datetime").date.today().isoformat()
     body = "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)
@@ -668,7 +838,7 @@ def simulate_section(diagram, libs, outdir):
         libfile = '<a class="btn" href="libraries.txt" download="libraries.txt">libraries.txt</a>'
     new = WOKWI_NEW.get(diagram["parts"][0]["type"])
     open_link = f'<a class="btn primary" href="https://wokwi.com/projects/new/{new}" target="_blank" rel="noopener">Open a new Wokwi project</a>' if new else ""
-    return f"""<section class="sec"><div class="eyebrow"><b>●</b> Simulate</div><h2>Try it in your browser first</h2>
+    return f"""<section class="sec" id="simulate"><div class="eyebrow"><b>●</b> Simulate</div><h2>Try it in your browser first</h2>
 <div class="simbox"><div class="simbtns">{open_link}<a class="btn" href="wokwi-diagram.json" download="diagram.json">diagram.json</a>{libfile}</div>
 <ol class="steps"><li>Open a new Wokwi project for this board (the button opens one in a new tab).</li>
 <li>In Wokwi, replace the contents of <code>diagram.json</code> with the downloaded file: the parts and every wire appear{', with the resistors' if any(x["type"] == "wokwi-resistor" for x in diagram["parts"]) else ''}.</li>
@@ -711,16 +881,26 @@ def main():
     comps.sort(key=lambda c: (order[c["category"]], c["name"]))
     by_id = {c["id"]: c for c in comps}
     boards = [c for c in comps if c["category"] == "board"]
+    projects = check.load_projects()
+    global N_PARTS
+    N_PARTS = len(comps)
+    for pid, pj in projects.items():
+        for i in {pj["board"], *(x["id"] for x in pj["parts"])}:
+            PROJ_USES.setdefault(i, []).append((pid, pj["title"]))
     for c in comps:
         component_page(c, by_id, boards)
         card_page(c)
-    gallery(comps)
+    home(comps, projects, by_id)
+    parts_page(comps)
     write_api(comps)
     compat_page(len(comps), len(boards))
     plan_page()
-    projects = check.load_projects()
     project_pages(projects, by_id)
     write_sitemap(comps)
+    for f in SITE.rglob("*.html"):                 # the footer's links depend on how deep each page sits
+        t = f.read_text(encoding="utf-8")
+        if FOOT in t:
+            f.write_text(t.replace(FOOT, foot(len(f.relative_to(SITE).parts) - 1)), encoding="utf-8")
     (SITE / "assets" / "favicon.svg").write_text(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
     print(f"site: {len(comps)} component pages + gallery")

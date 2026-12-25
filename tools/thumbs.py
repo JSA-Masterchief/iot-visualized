@@ -93,6 +93,9 @@ def main():
             asyncio.run(capture([(f"{base}/{path}", out, w, h, ready, full)]))
             return
         ids = sorted(p.name for p in (SITE / "components").iterdir() if (p / "model.glb").exists())
+        only = [a for a in sys.argv[1:] if not a.startswith("-")]      # thumbs.py id1 id2 ... renders just those
+        if only:
+            ids = [i for i in ids if i in only]
         jobs = [(f"{base}/components/{c}/?thumb", SITE / "components" / c / "thumb.webp", 800, 600, "document.title==='ready'", False) for c in ids]
         for i in range(0, len(jobs), 80):               # a fresh browser every 80 pages: long runs wear the GPU process out
             asyncio.run(capture(jobs[i:i + 80]))
