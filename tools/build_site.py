@@ -97,7 +97,7 @@ def foot(depth):
             f'<p>Interactive 3D pinouts. Every pin from a datasheet, every wire checked, every sketch compiled.</p></div>'
             f'<div><h4>Explore</h4><ul><li><a href="{up}parts/">All parts</a></li>{cats}</ul></div>'
             f'<div><h4>Build</h4><ul><li><a href="{up}projects/">Projects</a></li><li><a href="{up}compat/">Will it work?</a></li>'
-            f'<li><a href="{up}plan/">Plan a build</a></li><li><a href="{up}api/parts.json">Open data (JSON)</a></li></ul></div>'
+            f'<li><a href="{up}plan/">Plan a build</a></li></ul></div>'
             f'<div><h4>About</h4><ul><li><a href="{up}#how">How it stays right</a></li><li><a href="{REPO}#using-this-project">How to credit</a></li>'
             f'<li><a href="{REPO}/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="{REPO}/issues/new/choose">Report a mistake</a></li></ul></div>'
             f'</div><div class="wrap flegal"><span>© JSA-Masterchief · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, '
