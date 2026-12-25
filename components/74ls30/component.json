@@ -1,0 +1,270 @@
+{
+ "id": "74ls30",
+ "name": "74LS30 8-input NAND gate",
+ "category": "ic",
+ "summary": "One NAND gate with eight inputs in the 5 V TTL family. The output goes LOW only when every input is HIGH.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.75 to 5.25 V (SN74LS)"
+  ],
+  [
+   "Gates",
+   "1 x 8-input NAND"
+  ],
+  [
+   "Input high (VIH min)",
+   "2 V"
+  ],
+  [
+   "Input low (VIL max)",
+   "0.8 V"
+  ],
+  [
+   "Output high (IOH max)",
+   "-0.4 mA"
+  ],
+  [
+   "Output low (IOL max)",
+   "8 mA"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Input A (pin 1). One of eight inputs: the output is LOW only when all eight are HIGH.",
+   "tags": [
+    "pin 1"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Input B (pin 2).",
+   "tags": [
+    "pin 2"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Input C (pin 3).",
+   "tags": [
+    "pin 3"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "sig_in",
+   "text": "Input D (pin 4).",
+   "tags": [
+    "pin 4"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "E",
+   "name": "E",
+   "kind": "sig_in",
+   "text": "Input E (pin 5).",
+   "tags": [
+    "pin 5"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "F",
+   "name": "F",
+   "kind": "sig_in",
+   "text": "Input F (pin 6).",
+   "tags": [
+    "pin 6"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "Y",
+   "name": "Y",
+   "kind": "sig_out",
+   "text": "Output (pin 8): LOW only when A to H are all HIGH, HIGH otherwise.",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC1",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Pin 9: no internal connection.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "NC2",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Pin 10: no internal connection.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "G",
+   "name": "G",
+   "kind": "sig_in",
+   "text": "Input G (pin 11).",
+   "tags": [
+    "pin 11"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "H",
+   "name": "H",
+   "kind": "sig_in",
+   "text": "Input H (pin 12).",
+   "tags": [
+    "pin 12"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "NC3",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Pin 13: no internal connection.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 4.75 to 5.25 V (5 V only: LS parts are not safe on 3.3 V). Put a 100 nF capacitor from here to GND, close to the chip.",
+   "tags": [
+    "pin 14",
+    "4.75-5.25 V"
+   ],
+   "accepts": [
+    4.75,
+    5.25
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "One bipolar TTL 8-input NAND gate."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Pins 9, 10 and 13 are not connected. The output is on pin 8 and VCC on pin 14.",
+  "Every input must be driven or tied on purpose: a floating LS input reads as 1, the same as an input tied to 5V.",
+  "The output goes LOW only when all eight inputs are HIGH. A single LOW input makes the output HIGH.",
+  "A 74LS output is guaranteed HIGH only down to 2.7 V (VOH min, SN74LS; typical 3.4 V). An Arduino Uno reads HIGH only above about 3.0 V, so a 74LS output can read as LOW on a weak chip. Check the level before you trust it."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet's pin drawing (top view, pin 1 at the notch).",
+ "sources": [
+  {
+   "label": "TI SN74LS30 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls30.pdf",
+   "used_for": "pin numbers, function, recommended operating conditions"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Print the 8-input NAND table",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ls3_tt_nand30/ls3_tt_nand30.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "F",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "H",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "Y",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "id": "cd4025b",
+ "name": "CD4025B triple 3-input NOR gate",
+ "category": "ic",
+ "summary": "Three 3-input NOR gates: J = NOT(A+B+C) (pin 9), K = NOT(D+E+F) (pin 6), L = NOT(G+H+I) (pin 10). Inputs are lettered A to I.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3 to 18 V (recommended range)"
+  ],
+  [
+   "Gates",
+   "3 x 3-input NOR"
+  ],
+  [
+   "Outputs",
+   "buffered, active-low (NOR)"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Gate J input A.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Gate J input B.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "sig_in",
+   "text": "Gate K input D.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "E",
+   "kind": "sig_in",
+   "text": "Gate K input E.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "F",
+   "name": "F",
+   "kind": "sig_in",
+   "text": "Gate K input F.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "K",
+   "kind": "sig_out",
+   "text": "Output K = NOT(D+E+F).",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Gate J input C.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "J",
+   "name": "J",
+   "kind": "sig_out",
+   "text": "Output J = NOT(A+B+C).",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "L",
+   "name": "L",
+   "kind": "sig_out",
+   "text": "Output L = NOT(G+H+I).",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "I",
+   "name": "I",
+   "kind": "sig_in",
+   "text": "Gate L input I.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "H",
+   "name": "H",
+   "kind": "sig_in",
+   "text": "Gate L input H.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "G",
+   "name": "G",
+   "kind": "sig_in",
+   "text": "Gate L input G.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 to 18 V. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 14"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Three 3-input NOR gates. The same datasheet also covers the CD4001B (quad 2-input NOR) and CD4002B (dual 4-input NOR), which are different parts."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The pin numbers are not in gate order: gate J uses pins 1, 2 and 8; gate K uses pins 3, 4 and 5; gate L uses pins 11, 12 and 13.",
+  "An unused NOR input must go to VSS (LOW). A HIGH input forces that gate's output LOW.",
+  "The output is HIGH only when all three inputs of its gate are LOW.",
+  "Pin 7 is VSS and pin 14 is VDD."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4001B, CD4002B, CD4025B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4001B/CD4002B/CD4025B datasheet (PDF, SCHS015C)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4025b.pdf",
+   "used_for": "terminal functional diagram of the CD4025B (read at 5x: inputs, overbars on J, K and L), supply pins"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Test three 3-input NORs",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/nor3_cd4025b/nor3_cd4025b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "F",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "H",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "I",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "J",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "K",
+   "to": "arduino-uno-r3:A1"
+  },
+  {
+   "pin": "L",
+   "to": "arduino-uno-r3:A2"
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

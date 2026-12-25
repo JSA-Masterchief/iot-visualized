@@ -1,0 +1,276 @@
+{
+ "id": "cd4099b",
+ "name": "CD4099B 8-bit addressable latch",
+ "category": "ic",
+ "summary": "Eight latches with one shared DATA input. The address (A0 to A2) picks which latch follows DATA. WRITE DISABLE and RESET modify the mode.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply (VDD)",
+   "3 to 18 V (recommended range)"
+  ],
+  [
+   "Address",
+   "A0 to A2 (3 bits, 8 latches)"
+  ],
+  [
+   "Data",
+   "One DATA input, one WRITE DISABLE, one RESET"
+  ],
+  [
+   "Outputs",
+   "Q0 to Q7"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "Q7",
+   "name": "Q7",
+   "kind": "sig_out",
+   "text": "Latch 7 output.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "RST",
+   "name": "RESET",
+   "kind": "sig_in",
+   "text": "Active HIGH. With WRITE DISABLE LOW, a HIGH makes the addressed latch follow DATA and clears all the others. With WRITE DISABLE HIGH, a HIGH clears all latches.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "DATA",
+   "name": "DATA",
+   "kind": "sig_in",
+   "text": "Data input. Written into the addressed latch while WRITE DISABLE is LOW.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "WD",
+   "name": "WRITE DISABLE",
+   "kind": "sig_in",
+   "text": "Active HIGH. A HIGH locks all latches (the addressed one holds).",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "sig_in",
+   "text": "Address bit 0 (weight 1).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "sig_in",
+   "text": "Address bit 1 (weight 2).",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "sig_in",
+   "text": "Address bit 2 (weight 4).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "Q0",
+   "name": "Q0",
+   "kind": "sig_out",
+   "text": "Latch 0 output.",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q1",
+   "name": "Q1",
+   "kind": "sig_out",
+   "text": "Latch 1 output.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q2",
+   "name": "Q2",
+   "kind": "sig_out",
+   "text": "Latch 2 output.",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q3",
+   "name": "Q3",
+   "kind": "sig_out",
+   "text": "Latch 3 output.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q4",
+   "name": "Q4",
+   "kind": "sig_out",
+   "text": "Latch 4 output.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q5",
+   "name": "Q5",
+   "kind": "sig_out",
+   "text": "Latch 5 output.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q6",
+   "name": "Q6",
+   "kind": "sig_out",
+   "text": "Latch 6 output.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 to 18 V (recommended range). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "An 8-bit addressable latch. The addressed latch follows DATA while the other seven hold their values."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Pin 1 is Q7 and pin 9 is Q0, so the outputs are not in the order you might expect. Check the drawing before you wire them.",
+  "Mode table (datasheet): WD LOW, R LOW: the addressed latch follows DATA and the others hold. WD LOW, R HIGH: the addressed latch follows DATA and the others are reset to 0. WD HIGH, R LOW: all latches hold. WD HIGH, R HIGH: all latches reset to 0.",
+  "WRITE DISABLE and RESET are active HIGH. Tie both LOW when you only want to write.",
+  "Changing the address while DATA is HIGH briefly writes the new latch. Set the address first, then DATA, if that matters."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4099B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4099B datasheet (PDF, Harris scan, SCHS066C)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4099b.pdf",
+   "used_for": "terminal assignment (page 1 of the PDF), mode selection table (page 2)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Write and hold",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/addr_latch_cd4099b/addr_latch_cd4099b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  },
+  {
+   "pin": "DATA",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "WD",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "RST",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "A0",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "A1",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "A2",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "Q0",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "Q7",
+   "to": "arduino-uno-r3:D7"
+  }
+ ]
+}

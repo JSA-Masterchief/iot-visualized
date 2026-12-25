@@ -1,0 +1,21 @@
+"""Seeed Grove haptic motor (DRV2605L). Units: mm. Z up, board bottom at z=0. Outline approximate unless the wiki gives a size."""
+import kit, fam
+kit.start()
+P = kit.palette()
+BT = 1.6
+kit.box("pcb", 20.0, 20.0, BT, 0, 0, 0, kit.mat("pcb_grove_blue", (0.03, 0.14, 0.42), 0, .5), 0.0)
+kit.box("grove_housing", 8.4, 4.4, 4.2, 0, -7.0, BT, P["white"], 0.2)
+kit.box("grove_pin", 0.5, 0.5, 4.0, -3.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("GND", -3.0, -10.6, BT + 1.0)
+kit.box("grove_pin", 0.5, 0.5, 4.0, -1.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("VCC", -1.0, -10.6, BT + 1.0)
+kit.box("grove_pin", 0.5, 0.5, 4.0, 1.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("SDA", 1.0, -10.6, BT + 1.0)
+kit.box("grove_pin", 0.5, 0.5, 4.0, 3.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("SCL", 3.0, -10.6, BT + 1.0)
+kit.box("drv2605l", 3.0, 3.0, 0.9, -4.0, 3.0, BT, P["ic"], 0.05)
+kit.cyl("motor", 4.0, 3.5, 4.0, 4.0, BT, P["steel"], 32)
+fam.chip_text("DRV2605L", 0.7, -4.0, 3.0, BT + 0.91)
+kit.part_anchor("driver", -4.0, 3.0, BT + 1.5)
+kit.part_anchor("motor", 4.0, 4.0, BT + 2.0)
+kit.export()

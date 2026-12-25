@@ -1,0 +1,295 @@
+{
+ "id": "74ls251",
+ "name": "74LS251 8-to-1 multiplexer, 3-state",
+ "category": "ic",
+ "summary": "Eight-input data selector with 3-state outputs. Like the 74LS151, but its outputs can be disconnected so several chips can share one bus.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.75 to 5.25 V (SN74LS)"
+  ],
+  [
+   "Inputs",
+   "8 data, 3 select, 1 active-low enable"
+  ],
+  [
+   "Outputs",
+   "Y and W, 3-state"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D3",
+   "name": "D3",
+   "kind": "sig_in",
+   "text": "Data input 3 (pin 1).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "sig_in",
+   "text": "Data input 2 (pin 2).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "sig_in",
+   "text": "Data input 1 (pin 3).",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "sig_in",
+   "text": "Data input 0 (pin 4). Selected when A, B, C = 0 0 0.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "Y",
+   "name": "Y",
+   "kind": "sig_out",
+   "text": "Selected data input (pin 5). 3-state: floats when G is high.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "W",
+   "name": "W",
+   "kind": "sig_out",
+   "text": "Complement of Y (pin 6): the inverse of the selected data input.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "G",
+   "name": "G",
+   "kind": "sig_in",
+   "text": "Output enable, active LOW (pin 7): low turns the outputs on. High puts Y and W in high impedance.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Select bit C, most significant (pin 9).",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Select bit B (pin 10).",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Select bit A, least significant (pin 11).",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "D7",
+   "name": "D7",
+   "kind": "sig_in",
+   "text": "Data input 7 (pin 12).",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "D6",
+   "name": "D6",
+   "kind": "sig_in",
+   "text": "Data input 6 (pin 13).",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "D5",
+   "name": "D5",
+   "kind": "sig_in",
+   "text": "Data input 5 (pin 14).",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "D4",
+   "name": "D4",
+   "kind": "sig_in",
+   "text": "Data input 4 (pin 15).",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 4.75 to 5.25 V (5 V only: LS parts are not safe on 3.3 V). Put a 100 nF capacitor from here to GND, close to the chip.",
+   "tags": [
+    "pin 16",
+    "4.75-5.25 V"
+   ],
+   "accepts": [
+    4.75,
+    5.25
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Bipolar TTL 8-to-1 data selector with 3-state outputs."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "G is active LOW: tie it to GND to turn the outputs on. With G high, Y and W float (3-state), they are not forced to a level.",
+  "A floating output on a bus needs a pull resistor if nothing else drives it.",
+  "Y is pin 5 and W is pin 6. W is the complement of Y, so do not wire both to the same input.",
+  "The select input A is pin 11 and C is pin 9: the order is not 1-2-3 down the chip."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-16_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet's pin drawing (top view, pin 1 at the notch). The LS-specific input thresholds were not read from the LS table in this datasheet, so no VIH value is given.",
+ "sources": [
+  {
+   "label": "TI SN74LS251 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls251.pdf",
+   "used_for": "pin numbers, function, recommended operating conditions"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Read the selected data input",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ls3_mux251/ls3_mux251.ino"
+ },
+ "logic_v": 5.0,
+ "outputs_note": "3-state outputs: when G is high, Y and W float.",
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "Y",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D0",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "D1",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D2",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "D3",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D4",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "D5",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D6",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "D7",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

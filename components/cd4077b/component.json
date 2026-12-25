@@ -1,0 +1,228 @@
+{
+ "id": "cd4077b",
+ "name": "CD4077B quad exclusive-NOR gate",
+ "category": "ic",
+ "summary": "Four 2-input XNOR gates. Each output is HIGH when its two inputs are the same. The XOR version is the CD4070B (cd4070b in this library).",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "5 V, 10 V and 15 V parametric ratings (datasheet)"
+  ],
+  [
+   "Gates",
+   "4 x 2-input XNOR"
+  ],
+  [
+   "Outputs",
+   "buffered, active-high when inputs match"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Gate J input A.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Gate J input B.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "J",
+   "name": "J",
+   "kind": "sig_out",
+   "text": "Output J = NOT(A XOR B) (XNOR).",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "K",
+   "name": "K",
+   "kind": "sig_out",
+   "text": "Output K = NOT(C XOR D) (XNOR).",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Gate K input C.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "sig_in",
+   "text": "Gate K input D.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "E",
+   "kind": "sig_in",
+   "text": "Gate L input E.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "F",
+   "name": "F",
+   "kind": "sig_in",
+   "text": "Gate L input F.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "L",
+   "name": "L",
+   "kind": "sig_out",
+   "text": "Output L = NOT(E XOR F) (XNOR).",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "M",
+   "name": "M",
+   "kind": "sig_out",
+   "text": "Output M = NOT(G XOR H) (XNOR).",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "G",
+   "name": "G",
+   "kind": "sig_in",
+   "text": "Gate M input G.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "H",
+   "name": "H",
+   "kind": "sig_in",
+   "text": "Gate M input H.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, rated for 5 V, 10 V and 15 V (parametric ratings). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 14"
+   ],
+   "accepts": [
+    5.0,
+    15.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four 2-input XNOR gates. Output is HIGH when the two inputs match, LOW when they differ. Good for comparing two bits."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "These are XNOR gates, not XOR: the output is HIGH when the inputs are equal. The XOR part is the CD4070B.",
+  "The pins are in pairs 1,2 -> 3; 5,6 -> 4; 8,9 -> 10; 12,13 -> 11. Outputs are on pins 3, 4, 10 and 11.",
+  "Two HIGH or two LOW inputs give HIGH out. An unused input must be tied to VDD or VSS, not left open.",
+  "Pin 7 is VSS and pin 14 is VDD."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4070B, CD4077B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4070B/CD4077B datasheet (PDF, SCHS055E)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4077b.pdf",
+   "used_for": "Pinouts page (text layer, page 2): pins, functions and overbars on J, K, L and M; supply pins"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Compare pairs of bits",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/xnor_cd4077b/xnor_cd4077b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "J",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "id": "m5-fan",
+ "name": "M5Stack Unit Fan",
+ "category": "output",
+ "summary": "A fan unit built on an N20 DC motor, started and stopped by a GPIO level or sped up with PWM. Up to 8800 rpm with no load.",
+ "interfaces": [
+  "PWM"
+ ],
+ "camera": [
+  33.6,
+  48.0,
+  34
+ ],
+ "specs": [
+  [
+   "Motor",
+   "N20 DC gear motor"
+  ],
+  [
+   "No-load speed",
+   "up to 8800 rpm"
+  ],
+  [
+   "Control",
+   "GPIO level (start and stop) or PWM (speed)"
+  ],
+  [
+   "Connector",
+   "HY2.0-4P (Grove), PORT.B"
+  ],
+  [
+   "Product size",
+   "32.0 x 24.0 x 12.2 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give 5 V, so supply 5 V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "DIN",
+   "name": "DIN",
+   "kind": "sig_in",
+   "text": "Control input (yellow wire). A GPIO level or PWM from the board.",
+   "tags": [
+    "yellow wire"
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected in the M5 pin map. Leave it unwired.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "motor",
+   "name": "N20 motor",
+   "text": "The DC motor that turns the fan."
+  },
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "The 4-wire cable socket. On the PORT.B port."
+  }
+ ],
+ "gotchas": [
+  "The docs give a no-load speed. A loaded fan turns more slowly and draws more current.",
+  "The white wire is not connected.",
+  "The docs do not give the motor's current draw. Check it with a meter before you power the unit from a small supply."
+ ],
+ "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit Fan",
+   "url": "https://docs.m5stack.com/en/unit/Unit_Fan",
+   "used_for": "PinMap table, specifications and Product Size, all read from this page"
+  }
+ ],
+ "code": {
+  "title": "Ramp the fan with PWM",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/fan_pwm/fan_pwm.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "DIN",
+   "to": "arduino-uno-r3:D9"
+  }
+ ]
+}

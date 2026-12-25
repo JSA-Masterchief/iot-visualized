@@ -1,0 +1,119 @@
+{
+ "id": "seeed-grove-infrared-emitter",
+ "name": "Grove infrared emitter (940 nm)",
+ "category": "output",
+ "summary": "An infrared LED on a Grove module, driven from a digital pin. Pair it with an IR receiver to send remote-control signals.",
+ "interfaces": [
+  "Digital",
+  "PWM"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V or 5 V (wiki table)"
+  ],
+  [
+   "Peak wavelength",
+   "940 nm (wiki table)"
+  ],
+  [
+   "Half-intensity angle",
+   "+/- 17 degrees (wiki table)"
+  ],
+  [
+   "Radiant intensity",
+   "72 mW/sr (wiki table)"
+  ],
+  [
+   "Range",
+   "10 m max (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-40 to +80 C (wiki table)"
+  ],
+  [
+   "Size",
+   "20 mm x 20 mm (wiki table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 3.3 V or 5 V (wiki table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected, per the wiki's wiring table (white lead).",
+   "tags": []
+  },
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "sig_in",
+   "text": "Drive input (yellow lead, wired to D3 in the wiki's table). The wiki's demo sends the IR signal from this pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "ir_led",
+   "name": "IR LED",
+   "text": "An infrared LED with a 940 nm peak (wiki table). It is invisible, so check it with a phone camera."
+  }
+ ],
+ "gotchas": [
+  "The IR LED is invisible. Point it at a phone camera to check it works (most phone cameras show it as a purple glow).",
+  "The wiki says it reaches about 10 m. Beyond that a receiver may not pick the signal up.",
+  "The wiki's demo uses the IRremote library. The sketch here sends a plain 38 kHz-like carrier by toggling the pin, with no library."
+ ],
+ "model_notes": "Board size 20 x 20 mm from the wiki's table. The IR LED is a simplified cylinder placed by eye on the module, and the socket layout is the Grove order from the wiki's table.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove Infrared Emitter",
+   "url": "https://wiki.seeedstudio.com/Grove-Infrared_Emitter/",
+   "used_for": "3.3 V or 5 V operating voltage, 940 nm peak, +/-17 degree angle, 72 mW/sr, 10 m range, 20 mm x 20 mm size, Seeeduino wiring table (5V red, GND black, not connected white, D3 yellow), D3 demo"
+  }
+ ],
+ "code": {
+  "title": "Send a 38 kHz burst from D3",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/burst_d3/burst_d3.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

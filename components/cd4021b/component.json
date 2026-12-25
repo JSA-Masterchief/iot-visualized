@@ -1,0 +1,290 @@
+{
+ "id": "cd4021b",
+ "name": "CD4021B 8-stage static shift register",
+ "category": "ic",
+ "summary": "An 8-bit shift register with serial and parallel inputs. PARALLEL/SERIAL LOW shifts SERIAL IN on each rising clock edge. PARALLEL/SERIAL HIGH loads P1 to P8.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3 to 18 V (recommended range)"
+  ],
+  [
+   "Stages",
+   "8, D-type, master-slave"
+  ],
+  [
+   "Outputs",
+   "Q6, Q7 and Q8 (Q8 is the serial output)"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "P8",
+   "name": "P8",
+   "kind": "sig_in",
+   "text": "Parallel input 8 (loaded when PARALLEL/SERIAL is HIGH).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "Q6",
+   "name": "Q6",
+   "kind": "sig_out",
+   "text": "Output of stage 6.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q8",
+   "name": "Q8",
+   "kind": "sig_out",
+   "text": "Output of stage 8 (serial output).",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "P4",
+   "name": "P4",
+   "kind": "sig_in",
+   "text": "Parallel input 4.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "P3",
+   "name": "P3",
+   "kind": "sig_in",
+   "text": "Parallel input 3.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "P2",
+   "name": "P2",
+   "kind": "sig_in",
+   "text": "Parallel input 2.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "P1",
+   "name": "P1",
+   "kind": "sig_in",
+   "text": "Parallel input 1.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "PS",
+   "name": "PARALLEL/SERIAL",
+   "kind": "sig_in",
+   "text": "HIGH loads P1 to P8 into the register. LOW shifts serial data in on each clock edge.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "CLK",
+   "name": "CLOCK",
+   "kind": "sig_in",
+   "text": "Clock. Serial data shifts on the rising edge.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "SER",
+   "name": "SERIAL IN",
+   "kind": "sig_in",
+   "text": "Serial data input, sampled on the rising clock edge.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "Q7",
+   "name": "Q7",
+   "kind": "sig_out",
+   "text": "Output of stage 7.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "P5",
+   "name": "P5",
+   "kind": "sig_in",
+   "text": "Parallel input 5.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "P6",
+   "name": "P6",
+   "kind": "sig_in",
+   "text": "Parallel input 6.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "P7",
+   "name": "P7",
+   "kind": "sig_in",
+   "text": "Parallel input 7.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 to 18 V. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "An 8-stage static shift register with parallel and serial inputs. The CD4014B in the same datasheet is the synchronous-parallel version."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "In the CD4021B, parallel loading is asynchronous: P1 to P8 are loaded the moment PARALLEL/SERIAL goes HIGH, not on a clock edge.",
+  "Data shifts only on the rising clock edge in serial mode. Q8 is the bit that went in 8 clocks ago.",
+  "Unused parallel inputs must be tied to VSS or VDD. They are inputs, so a floating one can change the output.",
+  "Pin 8 is VSS and pin 16 is VDD."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4014B, CD4021B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4014B/CD4021B datasheet (PDF, SCHS024C)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4021b.pdf",
+   "used_for": "TERMINAL DIAGRAM for the CD4014B and CD4021B (16-lead, top view, read at 2x), the function description (asynchronous parallel entry on CD4021B)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Shift a byte in serial",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/shift8_cd4021b/shift8_cd4021b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "SER",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "PS",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "Q8",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "P1",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "P2",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "P3",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "P4",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "P5",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "P6",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "P7",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "P8",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

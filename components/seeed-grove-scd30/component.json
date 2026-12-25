@@ -1,0 +1,131 @@
+{
+ "id": "seeed-grove-scd30",
+ "name": "Grove CO2, temperature and humidity sensor SCD30",
+ "category": "sensor",
+ "summary": "A Sensirion SCD30 module on a Grove board: CO2 from 0 to 40000 ppm, plus temperature and humidity, over I2C.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply voltage",
+   "3.3 V or 5 V (wiki table)"
+  ],
+  [
+   "I2C address",
+   "0x61 (wiki table)"
+  ],
+  [
+   "CO2 range",
+   "0 to 40000 ppm (wiki table)"
+  ],
+  [
+   "CO2 accuracy",
+   "+/- (30 ppm + 3%) at 400 to 10000 ppm (wiki table)"
+  ],
+  [
+   "Temperature accuracy",
+   "+/- 0.5 C, 0 to 50 C (wiki table)"
+  ],
+  [
+   "Humidity accuracy",
+   "+/- 2 %RH, 0 to 50 C (wiki table)"
+  ],
+  [
+   "Average current",
+   "19 mA at a 2 s interval, 75 mA peak (wiki table)"
+  ],
+  [
+   "Size",
+   "61 x 42 x 19 mm (wiki table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 3.3 V or 5 V (wiki table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (white lead in the wiki's wiring table). Connect to the board's SDA pin.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (yellow lead in the wiki's wiring table). Connect to the board's SCL pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "SCD30 sensor",
+   "text": "The Sensirion SCD30 gas and climate sensor. It uses an NDIR optical CO2 measurement."
+  },
+  {
+   "id": "vent",
+   "name": "Gas inlet",
+   "text": "The open side of the module that lets air reach the sensor."
+  }
+ ],
+ "gotchas": [
+  "Keep the vent open. A closed case gives high CO2 readings and slow changes.",
+  "The wiki's accuracy is +/- (30 ppm + 3%) between 400 and 10000 ppm. Outside that range it is less certain.",
+  "The module draws up to 75 mA in a measurement. Power it from a stable 5 V, not a weak pin."
+ ],
+ "model_notes": "Board outline 61 x 42 mm from the wiki's module size (the module outline, not a PCB drawing). The sensor and vent are simplified shapes placed by eye.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove CO2 Temperature Humidity Sensor SCD30",
+   "url": "https://wiki.seeedstudio.com/Grove-CO2_Temperature_Humidity_Sensor-SCD30/",
+   "used_for": "3.3 V or 5 V supply, I2C address 0x61, CO2 0 to 40000 ppm with its accuracy, temperature and humidity accuracy, 19 mA average and 75 mA peak current, 61 x 42 x 19 mm size"
+  }
+ ],
+ "code": {
+  "title": "I2C scan for the SCD30",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_scd30/scan_scd30.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

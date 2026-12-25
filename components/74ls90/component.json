@@ -1,0 +1,257 @@
+{
+ "id": "74ls90",
+ "name": "74LS90 decade counter",
+ "category": "ic",
+ "summary": "Decade counter with a divide-by-2 stage (CKA) and a divide-by-5 stage (CKB). Counts 0 to 9 in BCD when QA is wired to CKB, or runs as a divide-by-5 on CKB alone.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.75 to 5.25 V (SN74LS)"
+  ],
+  [
+   "Stages",
+   "divide-by-2 (CKA) and divide-by-5 (CKB)"
+  ],
+  [
+   "Typical power",
+   "45 mW (LS90)"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CKB",
+   "name": "CKB",
+   "kind": "sig_in",
+   "text": "Clock for the divide-by-5 stage (pin 1). QB, QC and QD follow this clock.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "R0_1",
+   "name": "R0(1)",
+   "kind": "sig_in",
+   "text": "Reset to 0, input 1 (pin 2). Both R0 inputs HIGH clear the count to 0.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "R0_2",
+   "name": "R0(2)",
+   "kind": "sig_in",
+   "text": "Reset to 0, input 2 (pin 3).",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "NC1",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Pin 4: no internal connection.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 4.75 to 5.25 V (5 V only: LS parts are not safe on 3.3 V). Put a 100 nF capacitor from here to GND, close to the chip.",
+   "tags": [
+    "pin 5",
+    "4.75-5.25 V"
+   ],
+   "accepts": [
+    4.75,
+    5.25
+   ]
+  },
+  {
+   "id": "R9_1",
+   "name": "R9(1)",
+   "kind": "sig_in",
+   "text": "Set to 9, input 1 (pin 6). Both R9 inputs HIGH set the count to 9. Tie LOW when unused.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "R9_2",
+   "name": "R9(2)",
+   "kind": "sig_in",
+   "text": "Set to 9, input 2 (pin 7).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "QC",
+   "name": "QC",
+   "kind": "sig_out",
+   "text": "Output bit 2 (pin 8).",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QB",
+   "name": "QB",
+   "kind": "sig_out",
+   "text": "Output bit 1 (pin 9).",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "QD",
+   "name": "QD",
+   "kind": "sig_out",
+   "text": "Output bit 3 (pin 11).",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QA",
+   "name": "QA",
+   "kind": "sig_out",
+   "text": "Divide-by-2 output (pin 12), bit 0 of the BCD count.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC2",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Pin 13: no internal connection.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "CKA",
+   "name": "CKA",
+   "kind": "sig_in",
+   "text": "Clock for the divide-by-2 stage (pin 14). Count is 0 to 9 when QA is wired to CKB.",
+   "tags": [
+    "pin 14"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Bipolar TTL decade counter with gated reset (R0) and set-to-nine (R9) inputs."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "For a BCD count, QA (pin 12) must be wired to CKB (pin 1) and the clock goes to CKA (pin 14). The sketch does not do that link, so it runs the divide-by-5 on its own.",
+  "Both R0 inputs must be HIGH to clear the count, and both R9 inputs must be HIGH to set it to 9. Tie any unused reset or set input LOW.",
+  "The datasheet's SN74LS90 recommended-conditions table was not read for this part, so no input-threshold spec is given."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet's pin drawing (top view, pin 1 at the notch). The 74LS90 is in the same datasheet as the 74LS92 and 74LS93 (SDLS940A).",
+ "sources": [
+  {
+   "label": "TI SN74LS90 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls90.pdf",
+   "used_for": "pin numbers, function, recommended operating conditions"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Divide by five with the CKB stage",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ls3_cnt90/ls3_cnt90.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "CKB",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "QB",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "QC",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "QD",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "CKA",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "R0_1",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "R0_2",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "R9_1",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "R9_2",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

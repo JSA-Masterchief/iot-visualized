@@ -1,0 +1,112 @@
+{
+ "id": "seeed-grove-variable-color-led",
+ "name": "Grove variable color LED (RGB, 8 mm)",
+ "category": "output",
+ "summary": "An 8 mm RGB LED on a Grove module with three trim resistors that set the mix of red, green and blue.",
+ "interfaces": [
+  "Digital",
+  "PWM"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "5.0 V DC (wiki table)"
+  ],
+  [
+   "Working current",
+   "20 mA (wiki table)"
+  ],
+  [
+   "Variable resistor",
+   "under 1 kohm (wiki table)"
+  ],
+  [
+   "LED",
+   "one 8 mm RGB LED (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 5.0 V DC (wiki table).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected, per the wiki's wiring table (white lead).",
+   "tags": []
+  },
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "sig_in",
+   "text": "Control input (yellow lead). The wiki says the LED lights when SIG is HIGH, and its demo fades it with PWM on D9.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "led",
+   "name": "RGB LED",
+   "text": "An 8 mm RGB LED. Each colour has its own trim resistor on the module."
+  },
+  {
+   "id": "trim",
+   "name": "Trim resistors",
+   "text": "Three adjustable resistors, one for each colour channel. Turn them gently (wiki caution)."
+  }
+ ],
+ "gotchas": [
+  "The wiki says to turn the three trim resistors gently to avoid over-turning them.",
+  "The wiki's demo uses analogWrite on D9 to fade the LED, which needs a PWM pin.",
+  "The wiki gives 5 V and 20 mA, so keep it on the Uno's 5 V pin."
+ ],
+ "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The LED dome and three trim resistors are simplified shapes placed by eye. The wiki's pin table is not given, so the socket order is the standard one shown in the wiki's code comments.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove Variable Color LED",
+   "url": "https://wiki.seeedstudio.com/Grove-Variable_Color_LED/",
+   "used_for": "8 mm RGB LED, 5.0 V DC, 20 mA, under 1 kohm trim resistors, SIG HIGH lights the LED, D9 PWM fade demo"
+  }
+ ],
+ "code": {
+  "title": "Fade the RGB LED on D9",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/fade_d9/fade_d9.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

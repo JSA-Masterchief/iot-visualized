@@ -1,0 +1,284 @@
+{
+ "id": "74ls266",
+ "name": "74LS266 quad XNOR gate, open collector",
+ "category": "ic",
+ "summary": "Four 2-input exclusive-NOR gates with open-collector outputs. Each output is HIGH when its two inputs are equal, and the outputs can be wired together to compare words.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.75 to 5.25 V (SN74LS)"
+  ],
+  [
+   "Gates",
+   "4 x 2-input XNOR, open collector"
+  ],
+  [
+   "Input high (VIH min)",
+   "2 V"
+  ],
+  [
+   "Input low (VIL max)",
+   "0.8 V"
+  ],
+  [
+   "Output high (VOH max, pulled up)",
+   "5.5 V"
+  ],
+  [
+   "Output low (IOL max)",
+   "8 mA"
+  ],
+  [
+   "Output leakage (IOH max, at 5.5 V)",
+   "100 uA"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "1A",
+   "name": "1A",
+   "kind": "sig_in",
+   "text": "Gate 1 input A (pin 1).",
+   "tags": [
+    "pin 1"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1B",
+   "name": "1B",
+   "kind": "sig_in",
+   "text": "Gate 1 input B (pin 2).",
+   "tags": [
+    "pin 2"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1Y",
+   "name": "1Y*",
+   "kind": "sig_out",
+   "text": "Gate 1 output, open collector (pin 3): HIGH when 1A and 1B are equal.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "2Y",
+   "name": "2Y*",
+   "kind": "sig_out",
+   "text": "Gate 2 output, open collector (pin 4).",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "2A",
+   "name": "2A",
+   "kind": "sig_in",
+   "text": "Gate 2 input A (pin 5).",
+   "tags": [
+    "pin 5"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "2B",
+   "name": "2B",
+   "kind": "sig_in",
+   "text": "Gate 2 input B (pin 6).",
+   "tags": [
+    "pin 6"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "3A",
+   "name": "3A",
+   "kind": "sig_in",
+   "text": "Gate 3 input A (pin 8).",
+   "tags": [
+    "pin 8"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "3B",
+   "name": "3B",
+   "kind": "sig_in",
+   "text": "Gate 3 input B (pin 9).",
+   "tags": [
+    "pin 9"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "3Y",
+   "name": "3Y*",
+   "kind": "sig_out",
+   "text": "Gate 3 output, open collector (pin 10).",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "4Y",
+   "name": "4Y*",
+   "kind": "sig_out",
+   "text": "Gate 4 output, open collector (pin 11).",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "4A",
+   "name": "4A",
+   "kind": "sig_in",
+   "text": "Gate 4 input A (pin 12).",
+   "tags": [
+    "pin 12"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "4B",
+   "name": "4B",
+   "kind": "sig_in",
+   "text": "Gate 4 input B (pin 13).",
+   "tags": [
+    "pin 13"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 4.75 to 5.25 V (5 V only: LS parts are not safe on 3.3 V). Put a 100 nF capacitor from here to GND, close to the chip.",
+   "tags": [
+    "pin 14",
+    "4.75-5.25 V"
+   ],
+   "accepts": [
+    4.75,
+    5.25
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four bipolar TTL 2-input exclusive-NOR gates with open-collector outputs."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Open collector: the output can only pull LOW. Without a pull-up resistor to 5 V it never reads HIGH.",
+  "The outputs are open collector, so several of them can share one pull-up. Tying all four outputs together with one pull-up gives a 4-bit equality test (the datasheet calls this a 4-bit digital comparator).",
+  "Gate 2 output is pin 4 and its inputs are pins 5 and 6, so the output comes before the inputs in the pin order. Gate 1 is the same way (output pin 3, inputs pins 1 and 2).",
+  "LS inputs float HIGH: an open input reads as 1. Tie unused inputs to GND or 5V on purpose."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet's pin drawing (top view, pin 1 at the notch).",
+ "sources": [
+  {
+   "label": "TI SN74LS266 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls266.pdf",
+   "used_for": "pin numbers, function, recommended operating conditions"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Print the XNOR truth table (open collector)",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ls3_tt_xnor266/ls3_tt_xnor266.ino"
+ },
+ "logic_v": 5.0,
+ "outputs_note": "Open collector: the output can only pull low. Add a pull-up resistor to the supply on each output that must go high.",
+ "wiring": [
+  {
+   "pin": "1A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "1B",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "1Y",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "2A",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "2B",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "3A",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "3B",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "4A",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "4B",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  }
+ ]
+}

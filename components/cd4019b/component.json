@@ -1,0 +1,286 @@
+{
+ "id": "cd4019b",
+ "name": "CD4019B quad AND-OR select gate",
+ "category": "ic",
+ "summary": "Four outputs, each D = (A AND Ka) OR (B AND Kb). Ka and Kb are shared control bits: Ka selects channel A, Kb selects channel B, both together give A OR B.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3 to 18 V (recommended range)"
+  ],
+  [
+   "Outputs",
+   "4, each (A.Ka + B.Kb)"
+  ],
+  [
+   "Controls",
+   "Ka and Kb, shared by all four"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "B4",
+   "name": "B4",
+   "kind": "sig_in",
+   "text": "Channel B input for output 4.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "A3",
+   "kind": "sig_in",
+   "text": "Channel A input for output 3.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "B3",
+   "name": "B3",
+   "kind": "sig_in",
+   "text": "Channel B input for output 3.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "sig_in",
+   "text": "Channel A input for output 2.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "B2",
+   "name": "B2",
+   "kind": "sig_in",
+   "text": "Channel B input for output 2.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "sig_in",
+   "text": "Channel A input for output 1.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "B1",
+   "name": "B1",
+   "kind": "sig_in",
+   "text": "Channel B input for output 1.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "KA",
+   "name": "Ka",
+   "kind": "sig_in",
+   "text": "Control bit Ka: selects channel A for all four outputs.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "sig_out",
+   "text": "Output 1 = A1.Ka + B1.Kb.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "sig_out",
+   "text": "Output 2 = A2.Ka + B2.Kb.",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "D3",
+   "name": "D3",
+   "kind": "sig_out",
+   "text": "Output 3 = A3.Ka + B3.Kb.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "D4",
+   "name": "D4",
+   "kind": "sig_out",
+   "text": "Output 4 = A4.Ka + B4.Kb.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "KB",
+   "name": "Kb",
+   "kind": "sig_in",
+   "text": "Control bit Kb: selects channel B for all four outputs.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "A4",
+   "name": "A4",
+   "kind": "sig_in",
+   "text": "Channel A input for output 4.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 to 18 V. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four AND-OR select gates sharing two control bits. Each output picks channel A, channel B, both (OR), or neither."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Ka LOW and Kb LOW force every output LOW. Ka HIGH with Kb LOW passes channel A; Ka LOW with Kb HIGH passes channel B.",
+  "With both controls HIGH the output is A OR B (the datasheet truth table).",
+  "Each output has its own A and B inputs. Unused A and B inputs must be tied to VSS or VDD.",
+  "The pins are not in order: Ka is pin 9, Kb is pin 14, and the outputs are on pins 10, 11, 12 and 13."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4019B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4019B datasheet (PDF, SCHS029C)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4019b.pdf",
+   "used_for": "TERMINAL DIAGRAM (16-lead, top view, read at 2x), TRUTH TABLE (Ka, Kb, An, Bn, Dn), output equations from the terminal drawing"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Pick channel A or B",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/andor_cd4019b/andor_cd4019b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "KA",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "KB",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "A1",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "B1",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "A2",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "B2",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "A3",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "B3",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "A4",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "B4",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D1",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "D2",
+   "to": "arduino-uno-r3:A1"
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "id": "cd4076b",
+ "name": "CD4076B 4-bit D register with 3-state outputs",
+ "category": "ic",
+ "summary": "Four D flip-flops with a common clock, a common reset, data-input disables and 3-state outputs.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply (VDD)",
+   "3 to 18 V (recommended range)"
+  ],
+  [
+   "Data",
+   "4 bits (DATA 1 to DATA 4), loaded on the rising CLOCK edge"
+  ],
+  [
+   "Control",
+   "RESET (HIGH clears), G1 and G2 (data input disables), OUTPUT DISABLE M and N"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OM",
+   "name": "OUTPUT DISABLE M",
+   "kind": "sig_in",
+   "text": "Output disable M. HIGH puts Q1 to Q4 in high impedance. Sequential operation is not affected.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "ON",
+   "name": "OUTPUT DISABLE N",
+   "kind": "sig_in",
+   "text": "Output disable N. HIGH puts Q1 to Q4 in high impedance.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "Q1",
+   "name": "Q1",
+   "kind": "sig_out",
+   "text": "Register output 1 (3-state).",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q2",
+   "name": "Q2",
+   "kind": "sig_out",
+   "text": "Register output 2 (3-state).",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q3",
+   "name": "Q3",
+   "kind": "sig_out",
+   "text": "Register output 3 (3-state).",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q4",
+   "name": "Q4",
+   "kind": "sig_out",
+   "text": "Register output 4 (3-state).",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CLK",
+   "name": "CLOCK",
+   "kind": "sig_in",
+   "text": "Clock. Data is loaded on the rising edge when G1 and G2 are LOW.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "G1",
+   "name": "G1 (data input disable)",
+   "kind": "sig_in",
+   "text": "Data input disable 1. HIGH holds the register while G2 is LOW.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "G2",
+   "name": "G2 (data input disable)",
+   "kind": "sig_in",
+   "text": "Data input disable 2. HIGH holds the register while G1 is LOW.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "D4",
+   "name": "DATA 4",
+   "kind": "sig_in",
+   "text": "Data input 4.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "D3",
+   "name": "DATA 3",
+   "kind": "sig_in",
+   "text": "Data input 3.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "D2",
+   "name": "DATA 2",
+   "kind": "sig_in",
+   "text": "Data input 2.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "D1",
+   "name": "DATA 1",
+   "kind": "sig_in",
+   "text": "Data input 1.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "RST",
+   "name": "RESET",
+   "kind": "sig_in",
+   "text": "Active HIGH. Clears all four outputs to 0 asynchronously.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 to 18 V (recommended range). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A 4-bit D register. Data loads on the rising clock edge. Outputs have 3-state control and the register has a reset and two data-input disables."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Truth table (datasheet): RESET HIGH clears Q to 0. With RESET LOW and both G1 and G2 LOW, a rising CLOCK loads D into Q. Any HIGH on G1 or G2 holds Q on a rising clock edge.",
+  "OUTPUT DISABLE M or N HIGH puts the outputs in high impedance. The register keeps counting internally, so the data is still there when the output is enabled again.",
+  "Pins 1 and 2 are both output-disable inputs, so both must be LOW to drive the outputs. Pin 8 is VSS and pin 16 is VDD.",
+  "Pin 14 is DATA 1 and pin 11 is DATA 4. The numbers run backwards from the output numbers."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4076B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4076B datasheet (PDF, Harris scan, SCHS059C)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4076b.pdf",
+   "used_for": "terminal assignment (page 1 of the PDF), truth table (page 2), recommended supply range (page 1)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Load and hold a 4-bit register",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/reg4_cd4076b/reg4_cd4076b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "OM",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "ON",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "G1",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "G2",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "RST",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D1",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "D2",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "D3",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "D4",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "Q1",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "Q2",
+   "to": "arduino-uno-r3:A1"
+  },
+  {
+   "pin": "Q3",
+   "to": "arduino-uno-r3:A2"
+  },
+  {
+   "pin": "Q4",
+   "to": "arduino-uno-r3:A3"
+  }
+ ]
+}

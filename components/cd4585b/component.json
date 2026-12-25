@@ -1,0 +1,292 @@
+{
+ "id": "cd4585b",
+ "name": "CD4585B 4-bit magnitude comparator",
+ "category": "ic",
+ "summary": "A 4-bit magnitude comparator with cascade inputs. It does the same job as the CD4063B but its pins are in a different order.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3 to 18 V (recommended range)"
+  ],
+  [
+   "Inputs",
+   "8 data (A0 to A3, B0 to B3) and 3 cascade"
+  ],
+  [
+   "Outputs",
+   "3: A>B, A=B, A<B"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "B2",
+   "name": "B2",
+   "kind": "sig_in",
+   "text": "Word B, bit 2.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "sig_in",
+   "text": "Word A, bit 2.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "EQOUT",
+   "name": "A=B OUT",
+   "kind": "sig_out",
+   "text": "Output HIGH when A equals B.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GTIN",
+   "name": "A>B IN",
+   "kind": "sig_in",
+   "text": "Cascade input: A greater than B (from the lower-order chip).",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "LTIN",
+   "name": "A<B IN",
+   "kind": "sig_in",
+   "text": "Cascade input: A less than B.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "EQIN",
+   "name": "A=B IN",
+   "kind": "sig_in",
+   "text": "Cascade input: A equal to B.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "sig_in",
+   "text": "Word A, bit 1.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "B1",
+   "name": "B1",
+   "kind": "sig_in",
+   "text": "Word B, bit 1.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "sig_in",
+   "text": "Word A, bit 0 (least significant).",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "B0",
+   "name": "B0",
+   "kind": "sig_in",
+   "text": "Word B, bit 0 (least significant).",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "LTOUT",
+   "name": "A<B OUT",
+   "kind": "sig_out",
+   "text": "Output HIGH when A is less than B.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GTOUT",
+   "name": "A>B OUT",
+   "kind": "sig_out",
+   "text": "Output HIGH when A is greater than B.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "B3",
+   "name": "B3",
+   "kind": "sig_in",
+   "text": "Word B, bit 3 (most significant).",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "A3",
+   "kind": "sig_in",
+   "text": "Word A, bit 3 (most significant).",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 to 18 V. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A 4-bit magnitude comparator with cascade inputs. Same function as the CD4063B, different pin order. Can be cascaded for longer words."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Its pin order is not the CD4063B's. Do not swap the two parts in a design without rewiring: A0 is pin 10 here, pin 7 is A1, pin 2 is A2 and pin 15 is A3.",
+  "For one chip, tie the cascade inputs as the datasheet says: A<B IN low (pin 5), A=B IN high (pin 6), A>B IN low (pin 4).",
+  "A>B is pin 13, A=B is pin 3 and A<B is pin 12. Read the one you need.",
+  "Pin 8 is VSS and pin 16 is VDD."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4585B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4585B datasheet (PDF, SCHS091B)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4585b.pdf",
+   "used_for": "FUNCTIONAL DIAGRAM pin labels (read at 6x: word A, word B, cascade inputs, outputs), single-chip cascade rule from the text"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Compare two 4-bit numbers",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/cmp4_cd4585b/cmp4_cd4585b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "A0",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "A1",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "A2",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "A3",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "B0",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "B1",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "B2",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "B3",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "GTOUT",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "EQOUT",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "LTOUT",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "GTIN",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "LTIN",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "EQIN",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

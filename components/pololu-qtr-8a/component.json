@@ -1,0 +1,194 @@
+{
+ "id": "pololu-qtr-8a",
+ "name": "QTR-8A reflectance sensor array (Pololu)",
+ "category": "sensor",
+ "summary": "A line sensor with eight infrared reflectance sensors on 0.375 in centres, each with its own analog output.",
+ "interfaces": [
+  "analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3.3 to 5.0 V (product page)"
+  ],
+  [
+   "Supply current",
+   "about 100 mA (product page)"
+  ],
+  [
+   "Outputs",
+   "8 analog voltages, 0 V to supply (product page)"
+  ],
+  [
+   "Sensor spacing",
+   "0.375 in (9.525 mm)"
+  ],
+  [
+   "Sensing distance",
+   "about 3 mm optimal, 6 mm maximum (product page)"
+  ],
+  [
+   "Board",
+   "2.95 x 0.5 in (74.9 x 12.7 mm)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "sensors",
+   "name": "Eight IR emitter and phototransistor pairs",
+   "text": "Each pair is an infrared LED and a phototransistor with a pull-up resistor. The phototransistor voltage falls as reflection rises."
+  }
+ ],
+ "gotchas": [
+  "Lower output means more reflection. A white surface reads low and a black surface reads high, which is the reverse of what many people expect (product page).",
+  "The Uno has only six analog inputs, so this sketch reads six of the eight outputs. Read all eight with a board that has more analog inputs.",
+  "At 3.3 V, short the 3.3V BYPASS pads on the board. Otherwise the LEDs get too little current (product page).",
+  "The IR LEDs stay off unless LEDON is driven high. Leaving it open turns the emitters off, so tie it high or drive it from the MCU."
+ ],
+ "model_notes": "Board size (2.95 x 0.5 in) is from Pololu's product page. Pad order and positions come from Pololu's labelled photo of the 11x1 pin row (OUT8 to OUT1, then LEDON, VCC and GND, left to right, as printed on the board). Pad spacing 2.54 mm; row position and the sensor spacing (9.525 mm) are read from the photo by eye (about 0.5 mm). The eight IR pairs are drawn as simple blocks, not as the exact emitter and phototransistor packages. The 100 ohm resistor and header strip shipped loose are not modelled.",
+ "sources": [
+  {
+   "label": "Pololu product 960: QTR-8A Reflectance Sensor Array",
+   "url": "https://www.pololu.com/product/960",
+   "used_for": "supply, output, sensing distance and LEDON behaviour, 3.3 V bypass note"
+  },
+  {
+   "label": "Pololu QTR-8x reflectance sensor array with 11x1 connection pins labeled (picture 0J621)",
+   "url": "https://a.pololu-files.com/picture/0J621.1200.jpg",
+   "used_for": "pin order and names of the 11-pin row"
+  }
+ ],
+ "code": {
+  "title": "Read six sensors and print them",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_six/read_six.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "LEDON",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "OUT1",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "OUT2",
+   "to": "arduino-uno-r3:A1"
+  },
+  {
+   "pin": "OUT3",
+   "to": "arduino-uno-r3:A2"
+  },
+  {
+   "pin": "OUT4",
+   "to": "arduino-uno-r3:A3"
+  },
+  {
+   "pin": "OUT5",
+   "to": "arduino-uno-r3:A4"
+  },
+  {
+   "pin": "OUT6",
+   "to": "arduino-uno-r3:A5"
+  }
+ ],
+ "pins": [
+  {
+   "id": "OUT1",
+   "name": "OUT1",
+   "kind": "analog",
+   "text": "Analog output of sensor 1 (product page: 0 V to supply, lower means more reflection).",
+   "tags": []
+  },
+  {
+   "id": "OUT2",
+   "name": "OUT2",
+   "kind": "analog",
+   "text": "Analog output of sensor 2.",
+   "tags": []
+  },
+  {
+   "id": "OUT3",
+   "name": "OUT3",
+   "kind": "analog",
+   "text": "Analog output of sensor 3.",
+   "tags": []
+  },
+  {
+   "id": "OUT4",
+   "name": "OUT4",
+   "kind": "analog",
+   "text": "Analog output of sensor 4.",
+   "tags": []
+  },
+  {
+   "id": "OUT5",
+   "name": "OUT5",
+   "kind": "analog",
+   "text": "Analog output of sensor 5.",
+   "tags": []
+  },
+  {
+   "id": "OUT6",
+   "name": "OUT6",
+   "kind": "analog",
+   "text": "Analog output of sensor 6.",
+   "tags": []
+  },
+  {
+   "id": "OUT7",
+   "name": "OUT7",
+   "kind": "analog",
+   "text": "Analog output of sensor 7.",
+   "tags": []
+  },
+  {
+   "id": "OUT8",
+   "name": "OUT8",
+   "kind": "analog",
+   "text": "Analog output of sensor 8 (the leftmost pad on the labelled row).",
+   "tags": []
+  },
+  {
+   "id": "LEDON",
+   "name": "LEDON",
+   "kind": "sig_in",
+   "text": "Turns the IR emitters on when high (product page: the LED MOSFET gate is normally pulled high). Drive it low to save power or to vary brightness with PWM.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 3.3 to 5.0 V (product page). About 100 mA total at 5 V.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  }
+ ]
+}

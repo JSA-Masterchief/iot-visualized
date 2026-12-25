@@ -1,0 +1,292 @@
+{
+ "id": "cd4532b",
+ "name": "CD4532B 8-input priority encoder",
+ "category": "ic",
+ "summary": "Encodes the highest-priority active input (D7 is the highest, D0 the lowest) as a 3-bit binary number on Q2 to Q0. GS shows any input is active. EO chains encoders.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3 to 18 V (recommended range)"
+  ],
+  [
+   "Inputs",
+   "8 (D0 to D7), priority: D7 highest"
+  ],
+  [
+   "Outputs",
+   "Q2 to Q0 (binary), GS, EO"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D4",
+   "name": "D4",
+   "kind": "sig_in",
+   "text": "Data input 4.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "D5",
+   "name": "D5",
+   "kind": "sig_in",
+   "text": "Data input 5.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "D6",
+   "name": "D6",
+   "kind": "sig_in",
+   "text": "Data input 6.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "D7",
+   "name": "D7",
+   "kind": "sig_in",
+   "text": "Data input 7 (highest priority).",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "EI",
+   "name": "EI",
+   "kind": "sig_in",
+   "text": "Enable input. LOW inhibits the encoder.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "Q2",
+   "name": "Q2",
+   "kind": "sig_out",
+   "text": "Binary output, bit 2 (value 4).",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q1",
+   "name": "Q1",
+   "kind": "sig_out",
+   "text": "Binary output, bit 1 (value 2).",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "Q0",
+   "name": "Q0",
+   "kind": "sig_out",
+   "text": "Binary output, bit 0 (value 1).",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "sig_in",
+   "text": "Data input 0 (lowest priority).",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "sig_in",
+   "text": "Data input 1.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "sig_in",
+   "text": "Data input 2.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "D3",
+   "name": "D3",
+   "kind": "sig_in",
+   "text": "Data input 3.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "GS",
+   "name": "GS",
+   "kind": "sig_out",
+   "text": "Group select: HIGH when at least one input is active.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "EO",
+   "name": "EO",
+   "kind": "sig_out",
+   "text": "Enable out: LOW when any input is active. Use it to chain encoders.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 to 18 V. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "8-input priority encoder. The highest-numbered active input wins. Used for keyboards, interrupt priority and binary coding of 1-of-8 lines."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Only the highest-priority input is encoded. If D7 and D2 are both HIGH, the output is 7.",
+  "Read GS first: when no input is HIGH, GS is LOW and the Q code does not mean anything.",
+  "EI LOW inhibits the encoder. EO goes LOW when any input is active, so it can be used to inhibit the next encoder in a chain.",
+  "The inputs are not in order on the chip: D4 is pin 1, D5 is pin 2, and D0 is pin 10."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4532B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4532B datasheet (PDF, SCHS082C)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4532b.pdf",
+   "used_for": "TERMINAL ASSIGNMENT drawing (16-lead, top view, read at 2x), function description (D7 highest, GS, EO, EI)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Encode the highest input",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/prio8_cd4532b/prio8_cd4532b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "D0",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "D1",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "D2",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "D3",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "D4",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "D5",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "D6",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "D7",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "EI",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "Q0",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "Q1",
+   "to": "arduino-uno-r3:A1"
+  },
+  {
+   "pin": "Q2",
+   "to": "arduino-uno-r3:A2"
+  },
+  {
+   "pin": "GS",
+   "to": "arduino-uno-r3:A3"
+  },
+  {
+   "pin": "EO",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

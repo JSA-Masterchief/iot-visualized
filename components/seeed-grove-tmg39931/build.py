@@ -1,0 +1,20 @@
+"""Seeed Grove light, gesture, colour and proximity sensor (TMG39931). Units: mm. Z up, board bottom at z=0. Outline approximate unless the wiki gives a size."""
+import kit, fam
+kit.start()
+P = kit.palette()
+BT = 1.6
+kit.box("pcb", 20.0, 20.0, BT, 0, 0, 0, kit.mat("pcb_grove_blue", (0.03, 0.14, 0.42), 0, .5), 0.0)
+kit.box("grove_housing", 8.4, 4.4, 4.2, 0, -7.0, BT, P["white"], 0.2)
+kit.box("grove_pin", 0.5, 0.5, 4.0, -3.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("GND", -3.0, -10.6, BT + 1.0)
+kit.box("grove_pin", 0.5, 0.5, 4.0, -1.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("VCC", -1.0, -10.6, BT + 1.0)
+kit.box("grove_pin", 0.5, 0.5, 4.0, 1.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("SDA", 1.0, -10.6, BT + 1.0)
+kit.box("grove_pin", 0.5, 0.5, 4.0, 3.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("SCL", 3.0, -10.6, BT + 1.0)
+kit.box("tmg_chip", 4.0, 4.0, 1.2, 0, 2.0, BT, P["ic"], 0.05)
+kit.box("window", 6.0, 3.0, 0.4, 0, 6.0, BT + 1.2, kit.mat("tmg_window", (0.25, 0.25, 0.28), 0, .1, .6), 0.02)
+kit.part_anchor("sensor", 0, 2.0, BT + 1.8)
+kit.part_anchor("window", 0, 6.0, BT + 1.4)
+kit.export()

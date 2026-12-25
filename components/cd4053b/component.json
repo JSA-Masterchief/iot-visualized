@@ -1,0 +1,265 @@
+{
+ "id": "cd4053b",
+ "name": "CD4053B triple 2-channel analog switch",
+ "category": "ic",
+ "summary": "Three single-pole double-throw analog switches, each with its own select input (A, B, C) and a shared INHIBIT.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Digital supply (VDD)",
+   "3 to 20 V"
+  ],
+  [
+   "Switches",
+   "3 SPDT (A, B, C), each with a common pin"
+  ],
+  [
+   "Select",
+   "A, B, C (each picks X or Y), INH"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "BY",
+   "name": "B channel Y IN/OUT",
+   "kind": "analog",
+   "text": "B switch, channel Y side.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "BX",
+   "name": "B channel X IN/OUT",
+   "kind": "analog",
+   "text": "B switch, channel X side.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "CY",
+   "name": "C channel Y IN/OUT",
+   "kind": "analog",
+   "text": "C switch, channel Y side.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "CCOM",
+   "name": "C common (CX or CY)",
+   "kind": "analog",
+   "text": "C switch common. Connects to CX when C = 0, to CY when C = 1.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "CX",
+   "name": "C channel X IN/OUT",
+   "kind": "analog",
+   "text": "C switch, channel X side.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "INH",
+   "name": "INH",
+   "kind": "sig_in",
+   "text": "Inhibit. HIGH turns all three switches off. LOW enables them.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "VEE",
+   "name": "VEE",
+   "kind": "gnd",
+   "text": "Negative power input. Tied to VSS (0 V) for single-supply use. The datasheet's electrical tests use VEE = 0 V.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Select for the C switch.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Select for the B switch.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Select for the A switch.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "AX",
+   "name": "A channel X IN/OUT",
+   "kind": "analog",
+   "text": "A switch, channel X side (selected when A = 0).",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "AY",
+   "name": "A channel Y IN/OUT",
+   "kind": "analog",
+   "text": "A switch, channel Y side (selected when A = 1).",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "ACOM",
+   "name": "A common (AX or AY)",
+   "kind": "analog",
+   "text": "A switch common. Connects to AX when A = 0, to AY when A = 1.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "BCOM",
+   "name": "B common (BX or BY)",
+   "kind": "analog",
+   "text": "B switch common. Connects to BX when B = 0, to BY when B = 1.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Digital supply, 3 to 20 V (datasheet features list, digital range). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    3.0,
+    20.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Three SPDT analog switches with separate select inputs A, B and C and a shared INHIBIT. Used here as one switch selected by A."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Truth table (datasheet Table 7-1): with INH LOW, A = 0 connects the A common to AX; A = 1 connects it to AY. Same logic for B (BX or BY) and C (CX or CY). INH HIGH opens all switches.",
+  "Pin 14 is the A common and pin 12 is AX. The common pin is not the same as the channel pin, so check the number before you wire it.",
+  "Unused select inputs must be tied to a rail, not left open. This example ties B and C LOW.",
+  "VEE is a separate pin from VSS. For a single supply, tie VEE to ground."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4051B / CD4052B / CD4053B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4051B / CD4052B / CD4053B datasheet (PDF, SCHS470, revised 2026)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4053b.pdf",
+   "used_for": "pin functions (Table 4-3, page 4 of the PDF), truth table (Table 7-1, page 17), digital supply range (features, page 1)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Switch one SPDT with A",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/spdt_cd4053b/spdt_cd4053b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  },
+  {
+   "pin": "VEE",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "INH",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "AX",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "AY",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "ACOM",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

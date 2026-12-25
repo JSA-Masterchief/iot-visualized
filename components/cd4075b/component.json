@@ -1,0 +1,262 @@
+{
+ "id": "cd4075b",
+ "name": "CD4075B triple 3-input OR gate",
+ "category": "ic",
+ "summary": "Three 3-input OR gates: J = A+B+C (pin 9), K = D+E+F (pin 6), L = G+H+I (pin 10). The inputs are lettered A to I, and their pin numbers are not in order.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3 to 18 V (recommended range)"
+  ],
+  [
+   "Gates",
+   "3 x 3-input OR"
+  ],
+  [
+   "Outputs",
+   "buffered, not inverted"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Gate J input C.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Gate J input B.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "F",
+   "name": "F",
+   "kind": "sig_in",
+   "text": "Gate K input F.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "E",
+   "kind": "sig_in",
+   "text": "Gate K input E.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "sig_in",
+   "text": "Gate K input D.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "K",
+   "kind": "sig_out",
+   "text": "Output K = D+E+F (OR of inputs D, E and F).",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Gate J input A.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "J",
+   "name": "J",
+   "kind": "sig_out",
+   "text": "Output J = A+B+C (OR of inputs A, B and C).",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "L",
+   "name": "L",
+   "kind": "sig_out",
+   "text": "Output L = G+H+I (OR of inputs G, H and I).",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "I",
+   "name": "I",
+   "kind": "sig_in",
+   "text": "Gate L input I.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "H",
+   "name": "H",
+   "kind": "sig_in",
+   "text": "Gate L input H.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "G",
+   "name": "G",
+   "kind": "sig_in",
+   "text": "Gate L input G.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 to 18 V. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 14"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Three 3-input OR gates. The same datasheet also covers the CD4071B and CD4072B, which are different parts."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The input letters do not follow the pin order: gate J uses pins 1, 2 and 8; gate K uses pins 3, 4 and 5; gate L uses pins 11, 12 and 13. Check each gate's letters on the drawing.",
+  "Any HIGH input makes its gate's output HIGH. Unused inputs must go to VSS (ground).",
+  "Pin 7 is VSS and pin 14 is VDD."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4071B, CD4072B, CD4075B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4071B/CD4072B/CD4075B datasheet (PDF, SCHS056D)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4075b.pdf",
+   "used_for": "functional diagram of the CD4075B (letters and pins for the three gates), supply pins"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Test three 3-input ORs",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/or3_cd4075b/or3_cd4075b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "F",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "H",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "I",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "J",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "K",
+   "to": "arduino-uno-r3:A1"
+  },
+  {
+   "pin": "L",
+   "to": "arduino-uno-r3:A2"
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

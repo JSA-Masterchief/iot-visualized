@@ -229,6 +229,10 @@ def part_conn(port="PORT.A"):
     return part("connector", "Grove connector (HY2.0-4P)", f"The 4-wire cable socket. On the {port} port.")
 
 
+EXTRA_SRC = {"m5-gps": S("M5Stack Unit GPS schematic", "https://static-cdn.m5stack.com/resource/docs/products/unit/gps/gps_sch_01.webp",
+                          "the socket RX pin is wired to the module TXD1 (data out), TX to RXD1")}
+
+
 def unit(*, cid, name, category, summary, interfaces, specs, size, slug, pins, tops, parts, gotchas,
          code_title, sketch_name, sketch_text, wiring_pairs, notes_extra="", libraries=()):
     W, D, H = size
@@ -238,7 +242,7 @@ def unit(*, cid, name, category, summary, interfaces, specs, size, slug, pins, t
              "on top are placed by eye and are approximate. " + notes_extra).strip()
     data = dict(name=name, category=category, summary=summary, interfaces=list(interfaces), camera=camera(W, D),
                 specs=[list(s) for s in specs], pins=pins, parts=parts, gotchas=gotchas, model_notes=notes,
-                sources=[docs_src],
+                sources=[docs_src] + ([EXTRA_SRC[cid]] if cid in EXTRA_SRC else []),
                 code=dict(title=code_title, fqbn="arduino:avr:uno", libraries=list(libraries)),
                 wiring=wires(wiring_pairs))
     emit(cid, build_unit(name, W, D, H, [p["id"] for p in pins], tops), data, sketch_name, sketch_text)
@@ -935,16 +939,16 @@ port_unit(cid="m5-gps", name="M5Stack Unit GPS", category="module",
           specs=[("Receiver", "AT6558 (BeiDou and GPS)"), ("Positioning accuracy", "2.5 m"), ("UART baud", "9600 (default)"),
                  ("Connector", "HY2.0-4P (Grove), PORT.C"), ("Product size", "48 x 24 x 8 mm")],
           size=(48, 24, 8), slug="GPS", port="PORT.C",
-          yellow=pin("UART_RX", "UART_RX", "uart", "Yellow wire, labelled UART_RX in the docs. Connected to D2 in the sketch. If no text shows, swap it with the white wire.", ["yellow wire"]),
-          white=pin("UART_TX", "UART_TX", "uart", "White wire, labelled UART_TX in the docs. Connected to D3 in the sketch.", ["white wire"]),
+          yellow=pin("UART_RX", "UART_RX", "uart", "Yellow wire, labelled UART_RX in the docs. The Unit GPS schematic shows this socket pin (RX) wired to the GPS module's TXD1, so the NMEA data comes OUT here: connect it to the board's receive pin (D2 in the sketch). The label names the host's pin, not the module's.", ["yellow wire"]),
+          white=pin("UART_TX", "UART_TX", "uart", "White wire, labelled UART_TX in the docs. The schematic wires it to the GPS module's RXD1 (data into the module): connect it to the board's transmit pin (D3 in the sketch).", ["white wire"]),
           tops=[("module", 22, 16, 3, -10, 0, "ic"), ("antenna", 14, 14, 2, 14, 0, "ceramic")],
           parts=[("module", "AT6558 receiver", "The GNSS chip and its amplifier."),
                  ("antenna", "Patch antenna", "The receiving antenna.")],
           gotchas=["The default rate is 9600 baud (docs). The module sends text sentences; without a view of the sky it may report no position.",
                    "A cold start takes time to get a fix. The first sentences can show no position.",
-                   "The docs label the two signal wires UART_RX and UART_TX. If no text appears, swap them."],
+                   "On this unit the docs' UART_RX and UART_TX name the HOST's pins (the schematic wires the socket's RX pin to the module's TXD1), so connect UART_RX to the board's RX and UART_TX to the board's TX. Other M5Stack units label the other way round: check each unit's schematic."],
           code_title="Print the GPS sentences", sketch_name="gps_nmea", template=GPS,
-          wire_text="UART_RX -> D2, UART_TX -> D3", wiring_pairs=[("UART_RX", "D2"), ("UART_TX", "D3")],
+          wire_text="UART_RX (yellow) -> D2, UART_TX (white) -> D3", wiring_pairs=[("UART_RX", "D2"), ("UART_TX", "D3")],
           interfaces=("UART",), libraries=())
 
 port_unit(cid="m5-ir", name="M5Stack Unit IR", category="sensor",

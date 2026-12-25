@@ -1,0 +1,116 @@
+{
+ "id": "seeed-grove-loudness-sensor",
+ "name": "Grove loudness sensor (analog)",
+ "category": "sensor",
+ "summary": "A microphone and LM2904 amplifier on a Grove module. Its analog output rises with the sound level in the room.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Voltage",
+   "3.5 to 10 V DC (wiki table)"
+  ],
+  [
+   "Working frequency",
+   "5 to 2000 Hz (wiki table)"
+  ],
+  [
+   "Sensitivity",
+   "-60 to -56 dBV/Pa (wiki table)"
+  ],
+  [
+   "Signal-to-noise ratio",
+   "above 58 dB (wiki table)"
+  ],
+  [
+   "Output",
+   "analog, 0 to 1023 on the Uno ADC (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SIG",
+   "name": "A0",
+   "kind": "sig_out",
+   "text": "Analog output (yellow lead, wired to A0 in the wiki's table). It rises with loudness.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected (white lead, per the wiki's table).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 3.5 to 10 V (wiki table). The wiki's table uses the Uno's 5 V pin.",
+   "tags": [],
+   "accepts": [
+    3.5,
+    10.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "mic",
+   "name": "Microphone",
+   "text": "A small electret microphone that picks up the sound."
+  },
+  {
+   "id": "amp",
+   "name": "LM2904 amplifier",
+   "text": "The op-amp that amplifies and filters the microphone signal before the output."
+  }
+ ],
+ "gotchas": [
+  "It reports how loud the room is, not what the sound is. Use it for a threshold, not for speech.",
+  "The wiki's demo reads A0 and says the value changes when you blow on the sensor.",
+  "The output sits near the midpoint in a quiet room. Set your threshold after you watch the readings."
+ ],
+ "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The microphone and amplifier are simplified shapes placed by eye.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove Loudness Sensor",
+   "url": "https://wiki.seeedstudio.com/Grove-Loudness_Sensor/",
+   "used_for": "3.5 to 10 V voltage, 5 to 2000 Hz working frequency, -60 to -56 dBV/Pa sensitivity, 58 dB SNR, LM2904 amplifier, analog output 0 to 1023, Seeeduino wiring table (5V red, GND black, NC white, A0 yellow)"
+  }
+ ],
+ "code": {
+  "title": "Print the loudness reading on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_a0/read_a0.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

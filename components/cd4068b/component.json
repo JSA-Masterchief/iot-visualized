@@ -1,0 +1,254 @@
+{
+ "id": "cd4068b",
+ "name": "CD4068B 8-input NAND/AND gate",
+ "category": "ic",
+ "summary": "One 8-input gate with two buffered outputs. J (pin 13) is the NAND of the eight inputs A to H. K (pin 1) is the AND of the same eight inputs.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3 to 18 V (recommended range)"
+  ],
+  [
+   "Inputs",
+   "8 (A to H)"
+  ],
+  [
+   "Outputs",
+   "J = NAND, K = AND (both buffered)"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "K",
+   "name": "K",
+   "kind": "sig_out",
+   "text": "Output K = A.B.C.D.E.F.G.H (AND of the eight inputs, not inverted).",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Input A.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Input B.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Input C.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "sig_in",
+   "text": "Input D.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "NC_6",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection in the datasheet drawing. Leave it open.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "NC_8",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection in the datasheet drawing. Leave it open.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "E",
+   "kind": "sig_in",
+   "text": "Input E.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "F",
+   "name": "F",
+   "kind": "sig_in",
+   "text": "Input F.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "G",
+   "name": "G",
+   "kind": "sig_in",
+   "text": "Input G.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "H",
+   "name": "H",
+   "kind": "sig_in",
+   "text": "Input H.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "J",
+   "name": "J",
+   "kind": "sig_out",
+   "text": "Output J = NOT(A.B.C.D.E.F.G.H) (NAND of the eight inputs).",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 to 18 V. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 14"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "An 8-input NAND/AND gate in the 4000B family (5 to 15 V ratings, 20 V absolute maximum)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The two outputs are opposite. J (pin 13) is the NAND and K (pin 1) is the AND of the same eight inputs. Read the one you wired.",
+  "All eight inputs must be HIGH for the AND output to be HIGH. One LOW input is enough to make J HIGH.",
+  "Pins 6 and 8 are no-connect. Pin 7 is VSS (ground) and pin 14 is VDD.",
+  "Unused inputs must go to VDD or VSS, never be left open."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4068B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4068B datasheet (PDF, SCHS053C)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4068b.pdf",
+   "used_for": "terminal assignment (14-lead drawing, page 1), functional diagram, output definitions (overbar on J)"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Test the 8-input gate",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/nand8_cd4068b/nand8_cd4068b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "F",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "H",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "J",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "K",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

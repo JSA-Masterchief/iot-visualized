@@ -1,0 +1,119 @@
+{
+ "id": "m5-mini-can",
+ "name": "M5Stack Unit Mini CAN",
+ "category": "module",
+ "summary": "A small CAN bus unit with a TJA1051T transceiver, a wide-range power terminal and a Grove signal port, up to 1 Mbit/s.",
+ "interfaces": [
+  "CAN"
+ ],
+ "camera": [
+  33.6,
+  48.0,
+  34
+ ],
+ "specs": [
+  [
+   "Transceiver",
+   "TJA1051T"
+  ],
+  [
+   "Standard",
+   "ISO 11898-2:2016 and SAE J2284-1 to J2284-5"
+  ],
+  [
+   "Transmission rate",
+   "up to 1 Mbit/s"
+  ],
+  [
+   "Power input",
+   "HT3.96 terminal 9 to 24 V, or Grove 5 V"
+  ],
+  [
+   "Load",
+   "5 V, 700 mA maximum"
+  ],
+  [
+   "Connector",
+   "HY2.0-4P (Grove), PORT.C"
+  ],
+  [
+   "Product size",
+   "32.0 x 24.0 x 10.2 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give 5 V, so supply 5 V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "CAN_TX",
+   "name": "CAN_TX",
+   "kind": "sig_in",
+   "text": "Transmit data from the host (yellow wire). Connect it to the host's CAN controller TX pin.",
+   "tags": [
+    "yellow wire"
+   ]
+  },
+  {
+   "id": "CAN_RX",
+   "name": "CAN_RX",
+   "kind": "sig_out",
+   "text": "Receive data to the host (white wire). Connect it to the host's CAN controller RX pin.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tja",
+   "name": "TJA1051T transceiver",
+   "text": "The CAN transceiver chip."
+  },
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "The 4-wire cable socket. On the PORT.C port."
+  }
+ ],
+ "gotchas": [
+  "The power terminal takes 9 to 24 V; the Grove 5 V pin is for the logic side. The docs list both, so check which one your build uses.",
+  "This unit is only the transceiver. The host needs a CAN controller.",
+  "The bus needs a termination resistor at each end. ISO 11898-2, which the docs cite, specifies 120 ohm.",
+  "The docs do not give the logic level of CAN_TX and CAN_RX. Check it before you connect a 3.3 V board."
+ ],
+ "model_notes": "Overall size is exact, from the docs Product Size. The case is a plain box; the Grove housing and the parts on top are placed by eye and are approximate.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit Mini CAN",
+   "url": "https://docs.m5stack.com/en/unit/Unit_Mini_CAN",
+   "used_for": "PinMap table, specifications and Product Size, all read from this page"
+  }
+ ],
+ "code": {
+  "title": "Print CAN frames (ESP32 TWAI)",
+  "fqbn": "esp32:esp32:esp32",
+  "libraries": [],
+  "file": "code/mini_can_receive/mini_can_receive.ino"
+ },
+ "wiring": []
+}

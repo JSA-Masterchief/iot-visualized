@@ -1,0 +1,287 @@
+{
+ "id": "cd4044b",
+ "name": "CD4044B quad 3-state R/S latch (NAND type)",
+ "category": "ic",
+ "summary": "Four R/S latches with set and reset active LOW and a common ENABLE for the 3-state outputs.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply (VDD)",
+   "3 to 18 V (recommended range)"
+  ],
+  [
+   "Latches",
+   "4 R/S latches, each with its own S and R (active LOW)"
+  ],
+  [
+   "Enable",
+   "one common ENABLE (3-state outputs)"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "Q4",
+   "name": "Q4",
+   "kind": "sig_out",
+   "text": "Latch 4 output. 3-state: open circuit when ENABLE is LOW.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC_2",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection in the datasheet drawing. Leave it open.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "S1",
+   "name": "S1",
+   "kind": "sig_in",
+   "text": "Set for latch 1. Active LOW.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "R1",
+   "name": "R1",
+   "kind": "sig_in",
+   "text": "Reset for latch 1. Active LOW.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "EN",
+   "name": "ENABLE",
+   "kind": "sig_in",
+   "text": "Output enable. HIGH: outputs driven. LOW: outputs open (high impedance).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "R2",
+   "name": "R2",
+   "kind": "sig_in",
+   "text": "Reset for latch 2. Active LOW.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "S2",
+   "name": "S2",
+   "kind": "sig_in",
+   "text": "Set for latch 2. Active LOW.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "Q2",
+   "name": "Q2",
+   "kind": "sig_out",
+   "text": "Latch 2 output. 3-state.",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q3",
+   "name": "Q3",
+   "kind": "sig_out",
+   "text": "Latch 3 output. 3-state.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "S3",
+   "name": "S3",
+   "kind": "sig_in",
+   "text": "Set for latch 3. Active LOW.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "R3",
+   "name": "R3",
+   "kind": "sig_in",
+   "text": "Reset for latch 3. Active LOW.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "Q1",
+   "name": "Q1",
+   "kind": "sig_out",
+   "text": "Latch 1 output. 3-state.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "R4",
+   "name": "R4",
+   "kind": "sig_in",
+   "text": "Reset for latch 4. Active LOW.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "S4",
+   "name": "S4",
+   "kind": "sig_in",
+   "text": "Set for latch 4. Active LOW.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 to 18 V (recommended range). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four cross-coupled R/S latches with active-LOW set and reset and a 3-state output enable. Same family as the CD4043B, with the inputs inverted."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Truth table (datasheet): S=1, R=1 holds the old Q. S=0, R=1 makes Q HIGH. S=1, R=0 makes Q LOW. S=0, R=0 is not a hold state: the datasheet marks it as dominated by the R=0 input.",
+  "Set and reset are active LOW here. The CD4043B has active-HIGH inputs with the same pin numbers for the outputs, so do not swap them.",
+  "ENABLE LOW puts every output in high impedance. Tie ENABLE HIGH to drive the outputs.",
+  "Pin 2 is no-connect. Pin 13 is Q1 and pin 1 is Q4, which is not the same order as the CD4043B."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4043B / CD4044B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4043B / CD4044B datasheet (PDF, Harris scan, SCHS041D)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4044b.pdf",
+   "used_for": "terminal assignment and truth table (page 1 of the PDF, CD4044B half), recommended supply range (page 2)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Set and reset with active-low inputs",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/rs_latch_cd4044b/rs_latch_cd4044b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  },
+  {
+   "pin": "S1",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "R1",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "S2",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "R2",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "S3",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "R3",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "S4",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "R4",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "EN",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "Q1",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "Q2",
+   "to": "arduino-uno-r3:A1"
+  },
+  {
+   "pin": "Q3",
+   "to": "arduino-uno-r3:A2"
+  },
+  {
+   "pin": "Q4",
+   "to": "arduino-uno-r3:A3"
+  }
+ ]
+}

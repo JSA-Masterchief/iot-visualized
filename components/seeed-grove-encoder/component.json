@@ -1,0 +1,121 @@
+{
+ "id": "seeed-grove-encoder",
+ "name": "Grove rotary encoder (incremental)",
+ "category": "basic",
+ "summary": "An incremental rotary encoder on a Grove module. Turning the knob sends two pulse signals, one per detent, that a sketch can count.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Voltage",
+   "4.5 to 5.5 V, 5 V typical (wiki table)"
+  ],
+  [
+   "Current",
+   "10 to 30 mA (wiki table)"
+  ],
+  [
+   "Dimension",
+   "20 x 20 mm (wiki table)"
+  ],
+  [
+   "Net weight",
+   "12 g (wiki table)"
+  ],
+  [
+   "Outputs",
+   "two digital pulse outputs (wiki); no push-button output on this module (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 4.5 to 5.5 V (wiki table). Use the Uno's 5 V pin.",
+   "tags": [],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  },
+  {
+   "id": "S3",
+   "name": "Signal (D3, white)",
+   "kind": "sig_out",
+   "text": "Pulse output on the white lead, wired to D3 in the wiki's table. Changes as the knob turns.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "S2",
+   "name": "Signal (D2, yellow)",
+   "kind": "sig_out",
+   "text": "Pulse output on the yellow lead, wired to D2 in the wiki's table. Changes as the knob turns.",
+   "tags": [],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "disc",
+   "name": "Encoder disc",
+   "text": "A slotted disc on the knob shaft. Its slots open and close two optical or contact paths."
+  },
+  {
+   "id": "contacts",
+   "name": "Output contacts",
+   "text": "The two signal outputs that the rotation pulses."
+  }
+ ],
+ "gotchas": [
+  "The wiki says this module has no push-button output (the lead is left out for the Grove cable count). A press cannot be read here.",
+  "The wiki gives no direction convention. Work out which way is clockwise from your own readings before you rely on it.",
+  "Mechanical encoders bounce. Count edges with an interrupt and expect a few extra pulses per turn in some cases."
+ ],
+ "model_notes": "The board is 20 x 20 mm from the wiki's table. The knob, shaft and disc are simplified shapes placed by eye. The two signal pads follow the wiki's wiring table (white to D3, yellow to D2).",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove Encoder",
+   "url": "https://wiki.seeedstudio.com/Grove-Encoder/",
+   "used_for": "4.5 to 5.5 V voltage, 10 to 30 mA current, 20 x 20 mm dimension, incremental pulse output, no push-button output, Seeeduino wiring table (5V red, GND black, D3 white, D2 yellow)"
+  }
+ ],
+ "code": {
+  "title": "Count encoder pulses on D2",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/count_d2/count_d2.ino"
+ },
+ "wiring": [
+  {
+   "pin": "S2",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "S3",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

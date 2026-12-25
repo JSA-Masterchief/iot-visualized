@@ -1,0 +1,127 @@
+{
+ "id": "seeed-grove-dry-reed-relay",
+ "name": "Grove dry-reed relay",
+ "category": "output",
+ "summary": "A relay on a Grove module with sealed reed contacts. A 5 V coil closes the contacts, and the contacts carry a small resistive load.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Coil voltage",
+   "4.8 to 5.2 V, 5.0 V typical (wiki table)"
+  ],
+  [
+   "Coil resistance",
+   "225 to 275 ohm (wiki table)"
+  ],
+  [
+   "Pick-up voltage",
+   "3.75 V (wiki table)"
+  ],
+  [
+   "Switching voltage",
+   "120 VAC or 60 VDC, max (wiki table)"
+  ],
+  [
+   "Switching current",
+   "0.5 A max (wiki table)"
+  ],
+  [
+   "Carrying current",
+   "1.0 A max (wiki table)"
+  ],
+  [
+   "Operate and release time",
+   "1.0 ms and 0.5 ms max (wiki table)"
+  ],
+  [
+   "Mechanical life",
+   "1 x 10^8 operations, no load (wiki table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "sig_in",
+   "text": "Coil control input (yellow lead). HIGH closes the relay, LOW opens it (wiki demo).",
+   "tags": []
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected (white lead, per the wiki's socket order).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Coil supply, 4.8 to 5.2 V (wiki table). Use the Uno's 5 V pin.",
+   "tags": [],
+   "accepts": [
+    4.8,
+    5.2
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "reed",
+   "name": "Dry-reed contacts",
+   "text": "Reed switches sealed in glass inside a coil. The coil's field pulls the reeds together."
+  },
+  {
+   "id": "coil",
+   "name": "Coil",
+   "text": "The 250 ohm coil (wiki table, typical) that is energised from the Grove signal."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the relay is not for inductive loads such as motors. Use it for resistive loads only.",
+  "Switching is limited to 0.5 A and 120 VAC or 60 VDC (wiki table). Do not exceed these limits.",
+  "The socket order in the wiki's code comment is SIG, NC, VCC, GND. The relay contacts are not on the Grove socket, so the contact terminals are not modelled here."
+ ],
+ "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The reed capsules and coil are simplified shapes placed by eye. Contact terminals are not in this model.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove Dry Reed Relay",
+   "url": "https://wiki.seeedstudio.com/Grove-Dry-Reed_Relay/",
+   "used_for": "coil 4.8 to 5.2 V, 225 to 275 ohm coil, 3.75 V pick-up, 0.5 A switching, 1.0 A carrying, operate and release times, 1e8 mechanical life, resistive loads only, SIG,NC,VCC,GND comment and HIGH/LOW demo"
+  }
+ ],
+ "code": {
+  "title": "Toggle the relay on D2",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/toggle_d2/toggle_d2.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

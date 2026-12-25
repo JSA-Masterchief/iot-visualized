@@ -1,0 +1,264 @@
+{
+ "id": "cd4085b",
+ "name": "CD4085B dual 2-wide AND-OR-INVERT gate",
+ "category": "ic",
+ "summary": "Two AND-OR-INVERT gates. Each output is NOT((A.B) + (C.D) + INHIBIT). The inhibit input forces its output LOW when HIGH.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3 to 18 V (recommended range)"
+  ],
+  [
+   "Gates",
+   "2 x (2 AND pairs into NOR with inhibit)"
+  ],
+  [
+   "Outputs",
+   "inverted (AOI), buffered"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "sig_in",
+   "text": "Half 1, AND pair input A1 (pairs with B1).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "B1",
+   "name": "B1",
+   "kind": "sig_in",
+   "text": "Half 1, AND pair input B1.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "E1",
+   "name": "E1",
+   "kind": "sig_out",
+   "text": "Output E1 = NOT(INH1 + A1.B1 + C1.D1).",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "E2",
+   "name": "E2",
+   "kind": "sig_out",
+   "text": "Output E2 = NOT(INH2 + A2.B2 + C2.D2).",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "sig_in",
+   "text": "Half 2, AND pair input A2.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "B2",
+   "name": "B2",
+   "kind": "sig_in",
+   "text": "Half 2, AND pair input B2.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "C2",
+   "name": "C2",
+   "kind": "sig_in",
+   "text": "Half 2, AND pair input C2 (pairs with D2).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "sig_in",
+   "text": "Half 2, AND pair input D2.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "INH1",
+   "name": "INHIBIT 1",
+   "kind": "sig_in",
+   "text": "Half 1 inhibit. HIGH forces E1 LOW.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "INH2",
+   "name": "INHIBIT 2",
+   "kind": "sig_in",
+   "text": "Half 2 inhibit. HIGH forces E2 LOW.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "C1",
+   "name": "C1",
+   "kind": "sig_in",
+   "text": "Half 1, AND pair input C1 (pairs with D1).",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "sig_in",
+   "text": "Half 1, AND pair input D1.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 to 18 V (recommended range). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 14"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Two 2-wide AND-OR-INVERT gates: each one is two 2-input AND gates into a 3-input NOR, with its own inhibit."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The output is inverted: it goes LOW as soon as either AND pair is fully HIGH, or the inhibit is HIGH.",
+  "Output E1 is pin 3 and E2 is pin 4. INHIBIT 1 is pin 10 and INHIBIT 2 is pin 11.",
+  "Tie the inhibits to VSS for normal use. A floating inhibit input is undefined.",
+  "Pin 7 is VSS and pin 14 is VDD."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4085B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4085B datasheet (PDF, SCHS060C)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4085b.pdf",
+   "used_for": "TERMINAL ASSIGNMENT drawing (14-lead, top view, read at 2x), functional diagram (E = INHIBIT + AB + CD, NOR output)"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Test the AND-OR-INVERT",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/aoi_cd4085b/aoi_cd4085b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "A1",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "B1",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "C1",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "D1",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "A2",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "B2",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "C2",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "D2",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "INH1",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "INH2",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "E1",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "E2",
+   "to": "arduino-uno-r3:A1"
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

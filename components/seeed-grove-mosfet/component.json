@@ -1,0 +1,135 @@
+{
+ "id": "seeed-grove-mosfet",
+ "name": "Grove MOSFET (switch for higher-voltage loads)",
+ "category": "output",
+ "summary": "A MOSFET switch on a Grove module. A 5 V logic pin switches a load that runs from 5 to 15 V, so a small Uno can drive a motor or lamp.",
+ "interfaces": [
+  "Digital",
+  "PWM"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Working voltage",
+   "5 V (wiki table)"
+  ],
+  [
+   "Vin",
+   "5 to 15 V, current less than 2 A (wiki)"
+  ],
+  [
+   "MOSFET",
+   "CJQ4435 (wiki table)"
+  ],
+  [
+   "Switching frequency",
+   "up to 5 MHz (wiki)"
+  ],
+  [
+   "Load connection",
+   "two screw terminals: Vin (source) and Vout (load) (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "sig_in",
+   "text": "Gate input (yellow lead, wired to D6 in the wiki's table). HIGH switches the load on; PWM sets the level.",
+   "tags": []
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected (white lead, per the wiki's table).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Logic supply, 5 V (red lead, the wiki's table uses the Uno's 5 V pin).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VIN",
+   "name": "Vin",
+   "kind": "power",
+   "text": "Load supply terminal: 5 to 15 V, less than 2 A (wiki). It is a separate supply for the load.",
+   "tags": [],
+   "accepts": [
+    5.0,
+    15.0
+   ]
+  },
+  {
+   "id": "VOUT",
+   "name": "Vout",
+   "kind": "lead",
+   "text": "Load terminal: the actuator is wired between Vout and the Vin supply's other side (wiki).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "mosfet",
+   "name": "MOSFET CJQ4435",
+   "text": "The power switch that carries the load current. Its gate is driven from the Grove signal pin."
+  },
+  {
+   "id": "terminals",
+   "name": "Screw terminals",
+   "text": "Two screw terminals: one for the outer supply (Vin) and one for the load (Vout)."
+  }
+ ],
+ "gotchas": [
+  "The Vin supply is separate from the Uno. The wiki says the Uno can power a load below 300 mA, but a motor or lamp needs its own supply for more.",
+  "Use PWM on the signal pin for speed control. The wiki's demo uses D6, a PWM pin on the Uno.",
+  "A motor across Vout needs a flyback diode for its coil spike. The wiki does not show one, so add it yourself for an inductive load.",
+  "Vin accepts 5 to 15 V per the wiki. Do not connect a higher supply."
+ ],
+ "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The two screw terminals are simplified blocks placed by eye on the bottom edge.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove MOSFET",
+   "url": "https://wiki.seeedstudio.com/Grove-MOSFET/",
+   "used_for": "5 V working voltage, Vin 5 to 15 V under 2 A, CJQ4435 MOSFET, 5 MHz switching, Vin and Vout terminals, Seeeduino wiring table (5V red, GND black, not connected white, D6 yellow), PWM demo on D6"
+  }
+ ],
+ "code": {
+  "title": "Fade a load on D6 with PWM",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/fade_d6/fade_d6.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

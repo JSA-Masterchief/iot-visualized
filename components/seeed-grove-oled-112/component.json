@@ -1,0 +1,123 @@
+{
+ "id": "seeed-grove-oled-112",
+ "name": "Grove OLED 1.12 inch (grayscale, I2C)",
+ "category": "display",
+ "summary": "A 1.12 inch grayscale OLED on a Grove module, driven over 4-wire I2C. The wiki lists two versions with different driver chips.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V or 5 V (wiki table)"
+  ],
+  [
+   "Dot matrix",
+   "96 x 96 (v1.0) or 128 x 128 (v2.0) (wiki)"
+  ],
+  [
+   "Gray levels",
+   "16 grayscale (wiki)"
+  ],
+  [
+   "Driver chip",
+   "SSD1327 (v1.0) or SH1107G (v2.1) (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-40 to 70 C (wiki table)"
+  ],
+  [
+   "Panel diagonal",
+   "1.12 inch (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 3.3 V or 5 V (wiki table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (white lead in the wiki's wiring table). Connect to the board's SDA pin.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (yellow lead in the wiki's wiring table). Connect to the board's SCL pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "panel",
+   "name": "OLED panel",
+   "text": "A 1.12 inch organic LED panel with 16 grey levels. It emits its own light, so there is no backlight."
+  },
+  {
+   "id": "driver",
+   "name": "Driver chip",
+   "text": "SSD1327 on version 1.0 or SH1107G on version 2.1, per the wiki. It holds the screen memory."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the two versions use different driver chips (SSD1327 and SH1107G). Check the chip on your module before you copy an init sequence.",
+  "The wiki gives no I2C address for this module, so run the scan first.",
+  "The wiki's demos use an OLED library. This sketch is a plain I2C scan, so it needs no library."
+ ],
+ "model_notes": "The wiki gives the driver and the pixel grid, not a board size, so the 30 x 30 mm outline is approximate. The panel is a simplified box sized from the 1.12 inch diagonal, and the driver chip is placed by eye.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove OLED Display 1.12inch",
+   "url": "https://wiki.seeedstudio.com/Grove-OLED_Display_1.12inch/",
+   "used_for": "1.12 inch 96 x 96 or 128 x 128 16-grey OLED, SSD1327 or SH1107G driver, 3.3 V or 5 V, I2C communication mode, -40 to 70 C, Seeeduino wiring table"
+  }
+ ],
+ "code": {
+  "title": "I2C scan for the 1.12 inch OLED",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_oled112/scan_oled112.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

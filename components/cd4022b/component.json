@@ -1,0 +1,272 @@
+{
+ "id": "cd4022b",
+ "name": "CD4022B octal Johnson counter",
+ "category": "ic",
+ "summary": "A 4-stage Johnson counter with 8 decoded outputs (0 to 7). Each decoded output goes HIGH for one clock period in turn. CARRY OUT gives one pulse every 8 clock inputs.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3 to 18 V (recommended range)"
+  ],
+  [
+   "Counting",
+   "8 states, Johnson (not binary) counter"
+  ],
+  [
+   "Outputs",
+   "8 decoded (0 to 7), 1 carry"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D1",
+   "name": "Decoded 1",
+   "kind": "sig_out",
+   "text": "Decoded output for count 1.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "D0",
+   "name": "Decoded 0",
+   "kind": "sig_out",
+   "text": "Decoded output for count 0.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "D2",
+   "name": "Decoded 2",
+   "kind": "sig_out",
+   "text": "Decoded output for count 2.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "D5",
+   "name": "Decoded 5",
+   "kind": "sig_out",
+   "text": "Decoded output for count 5.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "D6",
+   "name": "Decoded 6",
+   "kind": "sig_out",
+   "text": "Decoded output for count 6.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC_6",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection in the datasheet drawing. Leave it open.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "D3",
+   "name": "Decoded 3",
+   "kind": "sig_out",
+   "text": "Decoded output for count 3.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "NC_9",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection in the datasheet drawing. Leave it open.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "D7",
+   "name": "Decoded 7",
+   "kind": "sig_out",
+   "text": "Decoded output for count 7.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "D4",
+   "name": "Decoded 4",
+   "kind": "sig_out",
+   "text": "Decoded output for count 4.",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CO",
+   "name": "CARRY OUT",
+   "kind": "sig_out",
+   "text": "One pulse for every 8 clock inputs. Use it to clock the next counter.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "INH",
+   "name": "CLOCK INHIBIT",
+   "kind": "sig_in",
+   "text": "HIGH stops the count. LOW lets the clock advance it.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "CLK",
+   "name": "CLOCK",
+   "kind": "sig_in",
+   "text": "Clock. The count advances on the positive-going edge when CLOCK INHIBIT is LOW.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "RST",
+   "name": "RESET",
+   "kind": "sig_in",
+   "text": "HIGH clears the counter to count 0.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 to 18 V. Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A divide-by-8 Johnson counter with decoded outputs. The CD4017B in the same datasheet is the decade (divide-by-10) version."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The decoded outputs are not binary bits. Each one is HIGH for one count only: read them as 'which output is HIGH', not as a number.",
+  "Pins 6 and 9 are no-connect. CLOCK INHIBIT (pin 13) HIGH stops counting; RESET (pin 15) HIGH clears to count 0.",
+  "The CARRY OUT pulse (pin 12) is the ripple clock for a second counter. It is not a divided clock output.",
+  "Pin 8 is VSS and pin 16 is VDD."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4017B, CD4022B datasheet.",
+ "sources": [
+  {
+   "label": "TI CD4017B/CD4022B datasheet (PDF, SCHS027C)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4022b.pdf",
+   "used_for": "TERMINAL DIAGRAM for the CD4022B (16-lead, top view, read at 6x), CLOCK INHIBIT and RESET behaviour from the text"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Read the decoded outputs",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/johnson_cd4022b/johnson_cd4022b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "RST",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "INH",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D0",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "D1",
+   "to": "arduino-uno-r3:A1"
+  },
+  {
+   "pin": "D2",
+   "to": "arduino-uno-r3:A2"
+  },
+  {
+   "pin": "D3",
+   "to": "arduino-uno-r3:A3"
+  },
+  {
+   "pin": "CO",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

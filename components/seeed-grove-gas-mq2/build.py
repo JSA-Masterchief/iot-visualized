@@ -1,0 +1,21 @@
+"""Seeed Grove gas sensor MQ2 (analog). Units: mm. Z up, board bottom at z=0. Outline approximate unless the wiki gives a size."""
+import kit, fam
+kit.start()
+P = kit.palette()
+BT = 1.6
+kit.box("pcb", 20.0, 20.0, BT, 0, 0, 0, kit.mat("pcb_grove_blue", (0.03, 0.14, 0.42), 0, .5), 0.0)
+kit.box("grove_housing", 8.4, 4.4, 4.2, 0, -7.0, BT, P["white"], 0.2)
+kit.box("grove_pin", 0.5, 0.5, 4.0, -3.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("GND", -3.0, -10.6, BT + 1.0)
+kit.box("grove_pin", 0.5, 0.5, 4.0, -1.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("VCC", -1.0, -10.6, BT + 1.0)
+kit.box("grove_pin", 0.5, 0.5, 4.0, 1.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("NC", 1.0, -10.6, BT + 1.0)
+kit.box("grove_pin", 0.5, 0.5, 4.0, 3.0, -7.0, BT + 0.2, P["gold"], 0.05)
+kit.pin_anchor("SIG", 3.0, -10.6, BT + 1.0)
+kit.cyl("mq2_can", 4.0, 6.0, 0, 3.0, BT, P["steel"], 32)
+kit.box("mq2_cap", 4.0, 4.0, 0.4, 0, 3.0, BT + 6.0, P["mesh"], 0.05)
+kit.cyl("pot", 1.5, 2.0, 6.5, -1.5, BT, P["gold"], 24)
+kit.part_anchor("sensor", 0, 3.0, BT + 3.0)
+kit.part_anchor("pot", 6.5, -1.5, BT + 2.0)
+kit.export()

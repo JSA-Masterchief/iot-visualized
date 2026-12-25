@@ -1,0 +1,254 @@
+{
+ "id": "74hc30",
+ "name": "74HC30 8-input NAND gate",
+ "category": "ic",
+ "summary": "One NAND gate with eight inputs (A to H). The output goes LOW only when all eight inputs are HIGH.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2 V to 6 V (HC)"
+  ],
+  [
+   "Function",
+   "Y = NOT(A AND B AND ... AND H)"
+  ],
+  [
+   "Inputs",
+   "8"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Input A.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Input B.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Input C.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "sig_in",
+   "text": "Input D.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "E",
+   "kind": "sig_in",
+   "text": "Input E.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "F",
+   "name": "F",
+   "kind": "sig_in",
+   "text": "Input F.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "Y",
+   "name": "Y",
+   "kind": "sig_out",
+   "text": "Output. LOW only when all inputs are HIGH.",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC1",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "NC2",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "G",
+   "name": "G",
+   "kind": "sig_in",
+   "text": "Input G.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "H",
+   "name": "H",
+   "kind": "sig_in",
+   "text": "Input H.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "NC3",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply, 2 V to 6 V. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+   "tags": [
+    "pin 14"
+   ],
+   "accepts": [
+    2.0,
+    6.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "The CMOS logic of this part: gates, flip-flops or switches, depending on the family, all on one silicon die."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "An unused input must be tied to a level: tie it HIGH (VCC) for a NAND, so it does not change the result. A floating input is not a valid logic level.",
+  "The output is LOW only when every input is HIGH, so one LOW input is enough to make it HIGH.",
+  "Pins 9, 10 and 13 are not connected inside the chip. Leave them open."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI datasheet (pin table and top-view drawing).",
+ "sources": [
+  {
+   "label": "TI CD74HC30 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc30.pdf",
+   "used_for": "pin table, function (Y = A B C D E F G H, inverted), 2 V to 6 V supply"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Two-input test of an 8-input NAND",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/nand8/nand8.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "Y",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "F",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "H",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  }
+ ]
+}
