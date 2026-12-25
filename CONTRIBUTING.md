@@ -54,6 +54,18 @@ python tools/check.py --online        # every source link returns 200 (slow)
 
 If you have Blender 5.3 and arduino-cli, also run `python tools/build_models.py <id>` and `python tools/check.py --compile`. CI runs the full set on every PR, and a PR has to pass it before it can be merged.
 
+## Regenerating the Adafruit parts
+
+About 70 Adafruit boards and breakouts are generated from Adafruit's own Eagle `.brd` files (board outline, holes, header pads). The `.brd` files are not in this repository. `tools/gen/eagle_sources.json` pins every one to its upstream repository, a commit and a SHA-256, so anyone can rebuild the parts:
+
+```
+python tools/gen/regen_eagle.py              # download into .cache/eagle (git-ignored), verify, run every generator
+python tools/gen/fetch_eagle.py              # only download and verify; prints the generator commands
+python tools/gen/regen_eagle.py --only batch_samd_1
+```
+
+With the pinned files the generators rewrite `components/*/build.py` and `component.json` byte for byte, so `git status` should stay clean. A download whose SHA-256 differs is rejected. The Adafruit PCB repositories are published under Creative Commons Attribution-ShareAlike 3.0 (credit: Adafruit Industries); the manifest records each repository's licence wording. If you add a generator that reads new `.brd` files, add them to the manifest too.
+
 ## Chip-level pin facts
 
 The "Pins to be careful with" table on a board page comes from `data/chips/`, not from the board. `<chip>.json` holds one MCU family: its sources and a list of facts (strapping pins, flash pins, input-only pins, ADC2 with Wi-Fi, 5 V tolerance, current limits). Every fact needs a `ref` (the datasheet section or table number) and a `src` (index into that chip's `sources`, each of which must answer HTTP 200). `boards.json` says which chip a board has and how its header pins map to GPIOs (`direct` when the pin names are GPIO numbers, or a `variant` table copied from the official Arduino core). `python tools/check.py --no-models` rejects unknown GPIOs, missing references and unmapped boards. Write facts from the document you read, never from memory.

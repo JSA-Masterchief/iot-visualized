@@ -284,8 +284,10 @@ for _n in list(SHIELD):
 # ------------------------------------------------------------------ Adafruit PCB colours (Eagle-based boards default to black)
 _ADA_BLUE = ("adafruit-7seg-backpack-1-2in adafruit-bicolor-24-bargraph adafruit-bicolor-8x8-backpack adafruit-bss138-4ch-level-shifter "
              "adafruit-eink-2-13-tri-color adafruit-max98357-i2s-amp adafruit-microsd-breakout adafruit-oled-128x32-i2c adafruit-pam8302-amp "
-             "adafruit-rfm69-rfm9x-breakout adafruit-tft-2-8-breakout-v2 adafruit-ultimate-gps ads1015 as7262 drv8871 ds1307 ds3231 ina260").split()
+             "adafruit-rfm69-rfm9x-breakout adafruit-tft-2-8-breakout-v2 adafruit-ultimate-gps ads1015 as7262 drv8871 ds1307 ds3231 ina260 tca9548a tcs34725 veml6070 veml6075 max31856 max31865 max9814 mcp9600 mcp9808 mprls pcf8523 si1145").split()
 _ADA_COL = {i: ("(0.002, 0.10, 0.46)", "Adafruit blue") for i in _ADA_BLUE}
+_ADA_COL["lps25"] = ("(0.0, 0.45, 0.2)", "green")
+_ADA_COL["vl6180x"] = ("(0.0, 0.45, 0.2)", "green")
 _ADA_COL["adxl343"] = ("(0.55, 0.04, 0.02)", "red")
 _ADA_COL["adxl375"] = ("(0.30, 0.04, 0.38)", "purple")
 
@@ -300,14 +302,15 @@ def _ada_colour(cid):
     extra = ""
     if cid in _TERM:
         old = 'blue = kit.mat("big_term", (0.1, 0.35, 0.75), 0.0, 0.5)'
-        assert old in t, cid
+        if old not in t:
+            raise AssertionError(cid)
         t = t.replace(old, f'blue = kit.mat("big_term", {_TERM[cid][0]}, 0.0, 0.5)')
         extra = f" The screw terminal is drawn {_TERM[cid][1]}, as in the photo (the generic terminal colour was light blue)."
     p.write_text(t, encoding="utf-8")
     _notes(cid, f"PCB colour set to {nm}, as in the Adafruit product photo (the Eagle-based model defaulted to black)." + extra)
 
 
-_TERM = {"drv8871": ("(0.1, 0.6, 0.25)", "green"), "adafruit-max98357-i2s-amp": ("(0.1, 0.6, 0.25)", "green"), "ina260": ("(0.05, 0.05, 0.06)", "black")}
+_TERM = {"drv8871": ("(0.1, 0.6, 0.25)", "green"), "adafruit-max98357-i2s-amp": ("(0.1, 0.6, 0.25)", "green"), "ina260": ("(0.05, 0.05, 0.06)", "black"), "max31856": ("(0.1, 0.6, 0.25)", "green"), "max31865": ("(0.1, 0.6, 0.25)", "green"), "mcp9600": ("(0.1, 0.6, 0.25)", "green")}
 for _c in _ADA_COL:
     FIXES[_c] = _ada_colour
 
@@ -395,6 +398,69 @@ def _mux(cid):
             "        kit.male_pin('port_pin', -13.5 + _k * 2.54, _y, BT, P['gold'], kit.mat('port_row_%d' % _r, [(0.75, 0.05, 0.05), (0.05, 0.2, 0.75), (0.05, 0.55, 0.15)][_r], 0, .5), below=True)\n")
     patch(cid, [], "The eight I2C ports are added as three rows of eight 2.54 mm male pins (red, blue and green plastic as in the DFRobot photo, 24 pins), placed by eye on the left of the board; "
           "the photo also shows a 4-pin PH input connector near the top right, not modelled. The 24 channel pins are not part of this part's pin list, so they have no anchors.", append=code)
+
+
+def _xbtn(nm, x, y):
+    return (f'kit.box("{nm}", 2.4, 1.8, 0.9, {x}, {y}, BT, P["steel"], 0.1)\n'
+            f'kit.cyl("{nm}_cap", 0.5, 0.3, {x}, {y}, BT + 0.9, P["ic"], 16)\n')
+
+
+@fix("seeed-xiao-esp32s3")
+def _xiao_s3(cid):
+    patch(cid, [], "The R (reset) and B (boot) buttons at the two top corners beside the USB-C connector and the U.FL antenna connector at the bottom left were added by measuring Seeed's front pinout image "
+          "(about 7.2 px per mm, good to about 0.5 mm); the 2.4 x 1.8 mm button size and the 3 x 3 x 1.25 mm U.FL body are approximate.",
+          append=_xbtn("reset_btn", -7.7, 9.3) + _xbtn("boot_btn", 7.7, 9.3) + 'kit.box("ufl", 3.0, 3.0, 1.25, -4.9, -8.9, BT, P["steel"], 0.1)\n')
+
+
+@fix("seeed-xiao-esp32c6")
+def _xiao_c6(cid):
+    patch(cid, [], "The R (reset) and B (boot) buttons beside the USB-C connector, the U.FL antenna connector (bottom left) and the ceramic chip antenna (bottom right) were added by measuring Seeed's front pinout image "
+          "(about 7.1 px per mm, good to about 0.5 mm); the button size, U.FL body (3 x 3 x 1.25 mm) and antenna height are approximate.",
+          append=_xbtn("reset_btn", -6.4, 9.6) + _xbtn("boot_btn", 6.5, 9.6) + 'kit.box("ufl", 3.0, 3.0, 1.25, -4.6, -9.1, BT, P["steel"], 0.1)\n'
+                 'kit.box("chip_antenna", 6.6, 2.0, 0.8, 3.2, -9.1, BT, kit.mat("ceramic_ant", (0.7, 0.68, 0.6), 0, .5), 0.1)\n')
+
+
+@fix("seeed-xiao-rp2350")
+def _xiao_rp2350(cid):
+    patch(cid, [], "The R (reset) and B (boot) buttons at the bottom corners and the RGB LED next to the USB-C connector were added from Seeed's product photo of the XIAO RP2350 "
+          "(R and B at the two corners of the edge opposite USB, RGB beside the connector); positions are by eye to about 1 mm and the 2.4 x 1.8 mm button size is approximate.",
+          append=_xbtn("reset_btn", -4.3, -8.9) + _xbtn("boot_btn", 4.3, -8.9) + 'kit.box("rgb_led", 1.6, 1.6, 0.6, 6.6, 9.0, BT, P["white"], 0.1)\n')
+
+
+@fix("lolin-s3")
+def _lolin_s3(cid):
+    ant = "".join(f'kit.box("antenna", 11.0, 0.35, 0.03, 0.2, {round(30.4 + k * 1.0, 2)}, BT + 0.8, kit.mat("gold_mod", (0.9, 0.68, 0.32), 1, .3))\n' for k in range(5))
+    patch(cid, [], "The WROOM module's antenna end is now drawn: a 0.8 mm module PCB of 18 x 25.5 mm (ESP32-S3-WROOM-1 dimensions, as used in the Espressif dev-kit models of this site) whose last 6.3 mm "
+          "(the antenna zone) overhangs the top board edge, with a schematic gold meander (not the real trace). The 16.4 x 19.45 mm shield box from the LOLIN drawing is unchanged.",
+          append='kit.box("module_pcb", 18.0, 25.5, 0.8, 0.2, 23.15, BT, kit.mat("module_pcb", (0.02, 0.03, 0.05), 0, .5), 0.05)\n' + ant)
+
+
+@fix("sparkfun-qwiic-fuel-gauge-max17048")
+def _sf_fuel(cid):
+    p = R / cid / "build.py"
+    t = p.read_text(encoding="utf-8")
+    if "# W9" in t or "colour=(0.55, 0.0, 0.0)" not in t:
+        return
+    p.write_text(t.replace("colour=(0.55, 0.0, 0.0)", "colour=(0.02, 0.02, 0.025)", 1).replace("kit.export()", "# W9 colour\nkit.export()", 1), encoding="utf-8")
+    _notes(cid, "PCB colour set to black, as in the SparkFun product photo (the SparkFun Eagle boards default to red here; this newer board is black).")
+
+
+def _wsterm(cid):
+    import re
+    p = R / cid / "build.py"
+    t = p.read_text(encoding="utf-8")
+    if "# W9" in t:
+        return
+    t2 = re.sub(r'(kit\.box\("[a-z_0-9]*terminal[a-z_0-9]*", [^\n]*?)P\["plastic"\]', r'\1P["green"]', t)
+    if t2 == t:
+        return
+    p.write_text(t2.replace("kit.export()", "# W9 colour\nkit.export()", 1), encoding="utf-8")
+    _notes(cid, "The screw-terminal blocks are drawn green, as in the Waveshare product photos (checked on the 2-CH RS485 HAT and the Current/Power Monitor HAT; the first model drew them black).")
+
+
+for _c in ("waveshare-2ch-can-fd-hat waveshare-2ch-can-hat waveshare-2ch-rs485-hat waveshare-current-power-monitor-hat waveshare-pico-can-b "
+           "waveshare-rs485-can-hat-b waveshare-rs485-can-hat waveshare-stepper-motor-hat").split():
+    FIXES[_c] = _wsterm
 
 
 def _rebuild(cid, text, note):
@@ -498,6 +564,68 @@ def _icm(cid):
     _notes(cid, "The chip label read MPU-9250 because the Eagle file's part value is 'MPU-9250_ICM20948'; it now reads ICM-20948.")
 
 
+# ------------------------------------------------------------------ M5Stack Units (shared template of batch_m5_1..5)
+M5_TERMINAL = {"m5-adc": 2, "m5-dac": 2, "m5-can": 4}          # orange HT3.96 terminal at the far end (docs drawing for ADC, photos for DAC and CAN)
+M5_PORT_COL = {"PORT.A": ("(0.75, 0.04, 0.05)", "red"), "PORT.B": ("(0.02, 0.02, 0.025)", "black"), "PORT.C": ("(0.05, 0.2, 0.75)", "blue")}
+
+
+def _m5(cid):
+    import re
+    p = R / cid / "build.py"
+    t = p.read_text(encoding="utf-8")
+    if "# W9" in t or 'kit.box("grove", 4.0, 8.4, 4.0, W / 2 + 2.0' not in t:
+        return
+    title = t[:t.index('"""', 3) + 3]
+    m = re.search(r"W, D, H = ([\d.]+), ([\d.]+), ([\d.]+)", t)
+    W, D, H = (float(x) for x in m.groups())
+    pins = re.search(r"PINS = (\[.*?\])", t).group(1)
+    a = t.index('kit.box("case"')
+    b = t.index('kit.box("grove"')
+    tops = "\n".join(t[a:b].splitlines()[1:])
+    cj = json.loads((R / cid / "component.json").read_text(encoding="utf-8"))
+    conn = next((q["text"] for q in cj["parts"] if q["id"] == "connector"), "")
+    port = (re.findall(r"PORT\.[ABC]", conn) or ["PORT.A"])[0]
+    pcol, pname = M5_PORT_COL[port]
+    hc = 8.0 if cid in M5_TERMINAL else H
+    zc = 4.0
+    holes = D == 24 and W >= 32
+    lines = [title,
+             "# W9 review: Grove socket on the +X end face with the port colour (A red, B black, C blue), 2.0 mm pin pitch; two 5 mm LEGO holes (ADC and Relay size drawings: 16 mm apart, 12 mm from the connector end).",
+             "import kit", "kit.start()", "P = kit.palette()", f"W, D, H = {W:g}, {D:g}, {hc:g}",
+             'case = kit.box("case", W, D, H, 0, 0, 0, P["white"], 0.8)']
+    if holes:
+        lines += ["kit.drill(case, 2.5, W / 2 - 12.0, 8.0)", "kit.drill(case, 2.5, W / 2 - 12.0, -8.0)",
+                  'kit.torus("lego_ring", 3.0, 0.15, W / 2 - 12.0, 8.0, H, P["tin"])' if False else "# (holes only)"]
+    lines.append(tops)
+    npin = len(eval(pins))
+    yc = -3.0 + (npin - 1)
+    gw = max(10.0, 2.0 * npin + 2.0)
+    lines += [f'kit.box("grove", 1.2, {gw}, 5.2, W / 2 + 0.6, {yc}, {zc - 2.6}, kit.mat("grove_{pname}", {pcol}, 0, .5), 0.2)',
+              f'kit.box("grove_opening", 0.3, {gw - 2.0}, 3.4, W / 2 + 1.25, {yc}, {zc - 1.7}, P["ic"], 0.05)',
+              f'kit.part_anchor("connector", W / 2 + 1.2, {yc}, {zc})', f"PINS = {pins}", "for i, pid in enumerate(PINS):",
+              "    y = -3.0 + 2.0 * i",
+              f'    kit.cyl("pin%d" % i, 0.3, 1.0, W / 2 + 1.0, y, {zc}, P["gold"], 12, axis="X")',
+              f"    kit.pin_anchor(pid, W / 2 + 1.6, y, {zc})"]
+    extra = ""
+    n = M5_TERMINAL.get(cid)
+    if n:
+        w = {2: 7.9, 4: 15.8}[n]
+        lines.append(f'kit.box("terminal", 8.5, {w}, 6.2, -W / 2 + 4.25, 0, 4.0, kit.mat("m5_orange", (0.95, 0.4, 0.05), 0, .5), 0.2)')
+        extra = f" The orange {n}-pole HT3.96 terminal block at the far end (docs drawing for ADC, product photos for DAC and CAN; height 10.2 mm is the docs overall height, the case itself 8 mm) is drawn."
+    if cid == "m5-earth":
+        lines += ['for _s in (-1, 1):', '    kit.box("prong", 40.0, 3.0, 0.8, -W / 2 - 20.0, _s * 4.5, 3.0, P["gold"], 0.1)']
+        extra = " The two gold soil prongs (about 40 mm long, 3 mm wide, 9 mm apart) are drawn from the product photo; their size is by eye."
+    lines.append("kit.export()")
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    _notes(cid, f"Connector and mounting redone from the M5Stack docs size drawings (Unit ADC and Unit Relay): the HY2.0-4P Grove socket opens on the end face (housing 10 mm wide, 5.2 mm high), here in the {pname} "
+                f"of {port} as in the docs product images, with the four pins on the 2.0 mm pitch of the connector; pin anchors sit in the socket opening, in the same black/red/yellow/white order as before. "
+                + ("Two 5 mm LEGO holes 16 mm apart and 12 mm from the connector end are cut through the case (read on the ADC and Relay drawings; assumed the same on every 24 mm wide Unit of 32 mm or more). " if holes else "")
+                + "Case corners are rounded roughly; heights of the parts on top are still by eye." + extra)
+
+
+
 def apply(cid):
-    if cid in FIXES:
+    if cid.startswith('m5-'):
+        _m5(cid)
+    elif cid in FIXES:
         FIXES[cid](cid)

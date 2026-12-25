@@ -14,7 +14,7 @@ for _i in range(20):
     for _x in (-8.89, 8.89):
         kit.box("socket_mouth", 1.5, 1.5, 0.06, _x, -24.13 + _i * 2.54, -8.56, P["ic"])
         kit.box("socket_contact", 0.9, 0.9, 0.1, _x, -24.13 + _i * 2.54, -8.6, P["gold"])
-kit.box("terminal", 9.0, 8.0, 7.0, 0, 16.0, BT, P["plastic"], 0.5)
+kit.box("terminal", 9.0, 8.0, 7.0, 0, 16.0, BT, P["green"], 0.5)
 kit.box("mcp2515", 6.0, 9.0, 1.4, 1.5, -2.0, BT, kit.mat("ic_mcp2515", (0.03, 0.03, 0.035), 0, .4), 0.0)
 kit.box("sit65", 4.0, 5.0, 1.2, -4.0, -2.0, BT, kit.mat("ic_sit65", (0.03, 0.03, 0.035), 0, .4), 0.0)
 kit.box("jumper", 4.5, 2.5, 1.2, -5.0, 9.0, BT, P["plastic"], 0.2)
@@ -33,4 +33,5 @@ kit.part_anchor("transceiver", -4.0, -2.0, 2.8)
 kit.part_anchor("terminal", 0, 16.0, 5.6)
 kit.part_anchor("term_jumper", -5.0, 9.0, 3.0)
 kit.part_anchor("socket", 0, -18.0, -4.25)
+# W9 colour
 kit.export()

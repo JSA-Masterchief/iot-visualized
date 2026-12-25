@@ -18,8 +18,8 @@ import eaglebig  # noqa: E402
 
 emit = eaglebig.wrap_emit(emit)
 
-BRD = Path("C:/Users/Admin/AppData/Local/Temp/claude/f71a20a9200e4bbb/2beec7d4-d20b-437a-a291-7b8834ec33c7/"
-           "scratchpad/agents/adafruit-boards/brd")
+BRD = Path(sys.argv[1]) if len(sys.argv) > 1 else (
+    Path(__file__).resolve().parents[2] / ".cache" / "eagle" / "batch_adadev_1" / "arg1")  # see fetch_eagle.py
 GH = "https://github.com/adafruit/"
 LEARN = "https://learn.adafruit.com/"
 DS = "https://datasheets.raspberrypi.com/"
