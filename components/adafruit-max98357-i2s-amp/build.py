@@ -1,4 +1,4 @@
-"""I2S 3 W class-D amplifier breakout (Adafruit). Units: mm. Outline, holes, header pads with their silkscreen labels and the component positions come from Adafruit's Eagle file Adafruit MAX98357 Breakout.brd. Components are simplified boxes. Header pins are drawn fitted. The I2S driver used by the sketch is the ESP32 core's legacy driver (driver/i2s.h)."""
+"""I2S 3 W class-D amplifier breakout (Adafruit). Units: mm. Outline, holes, header pads with their silkscreen labels and the component positions come from Adafruit's Eagle file Adafruit MAX98357 Breakout.brd. Components are simplified boxes. Header pins are drawn fitted. The sketch uses the ESP32 core's ESP_I2S library (I2SClass)."""
 
 import math
 import kit, fam
