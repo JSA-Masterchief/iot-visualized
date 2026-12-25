@@ -1,0 +1,322 @@
+{
+ "id": "74als151",
+ "name": "74ALS151 8-to-1 multiplexer",
+ "category": "ic",
+ "summary": "An 8-to-1 data selector in the 74ALS family. Three select bits pick one of eight data inputs and send it to Y, with the inverse on W.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.5 to 5.5 V (SN74ALS, 5 V nominal)"
+  ],
+  [
+   "Data inputs",
+   "8"
+  ],
+  [
+   "Input high (VIH min)",
+   "2 V"
+  ],
+  [
+   "Input low (VIL max)",
+   "0.8 V"
+  ],
+  [
+   "Output high (IOH max)",
+   "-2.6 mA"
+  ],
+  [
+   "Output low (IOL max)",
+   "24 mA"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D3",
+   "name": "D3",
+   "kind": "sig_in",
+   "text": "Data input 3.",
+   "tags": [
+    "pin 1"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "sig_in",
+   "text": "Data input 2.",
+   "tags": [
+    "pin 2"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "sig_in",
+   "text": "Data input 1.",
+   "tags": [
+    "pin 3"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "sig_in",
+   "text": "Data input 0 (selected when A, B, C = 000).",
+   "tags": [
+    "pin 4"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "Y",
+   "name": "Y",
+   "kind": "sig_out",
+   "text": "True output: the selected data input.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "W",
+   "name": "W",
+   "kind": "sig_out",
+   "text": "Complement output: the inverse of Y.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "G",
+   "name": "G",
+   "kind": "sig_in",
+   "text": "Strobe, active LOW. HIGH forces W HIGH and Y LOW.",
+   "tags": [
+    "pin 7"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Select C (MSB).",
+   "tags": [
+    "pin 9"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Select B.",
+   "tags": [
+    "pin 10"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Select A (LSB).",
+   "tags": [
+    "pin 11"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D7",
+   "name": "D7",
+   "kind": "sig_in",
+   "text": "Data input 7.",
+   "tags": [
+    "pin 12"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D6",
+   "name": "D6",
+   "kind": "sig_in",
+   "text": "Data input 6.",
+   "tags": [
+    "pin 13"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D5",
+   "name": "D5",
+   "kind": "sig_in",
+   "text": "Data input 5.",
+   "tags": [
+    "pin 14"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D4",
+   "name": "D4",
+   "kind": "sig_in",
+   "text": "Data input 4.",
+   "tags": [
+    "pin 15"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply. Put a 100 nF capacitor from here to GND, close to the chip.",
+   "tags": [
+    "pin 16",
+    "4.5-5.5 V"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Bipolar 8-line to 1-line data selector with complementary outputs and an active-low strobe."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The select bits are not in count order on the pins: A is pin 11, B is pin 10 and C is pin 9. A is the least significant bit.",
+  "The strobe G is active LOW. Tie it LOW to make the chip select a data input. A HIGH on G forces Y LOW.",
+  "On the SN74ALS151 the output is high-drive (IOH -2.6 mA, IOL 24 mA): it can drive more current than the other 74ALS gates, but a LED still needs a resistor."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-16_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet's TOP VIEW pin block (pin 1 at the notch).",
+ "sources": [
+  {
+   "label": "TI SN74ALS151 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74als151.pdf",
+   "used_for": "pin numbers, function table, recommended operating conditions, family figures"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Select each data input and print Y and W",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/alsf_mux151/alsf_mux151.ino"
+ },
+ "logic_v": 5.0,
+ "outputs_note": "The 74ALS output is only guaranteed HIGH down to VCC minus 2 V at IOH -0.4 mA (2.5 V at 4.5 V, SN74ALS00A table). A weakly loaded HIGH can read as LOW, so check the level with a meter before you trust it.",
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "D0",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "D1",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D2",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D3",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D4",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D5",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D6",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D7",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "Y",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "W",
+   "to": "arduino-uno-r3:D6"
+  }
+ ]
+}

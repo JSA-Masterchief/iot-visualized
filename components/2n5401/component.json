@@ -1,0 +1,100 @@
+{
+ "id": "2n5401",
+ "name": "2N5401 PNP high-voltage transistor",
+ "category": "basic",
+ "summary": "A PNP in a TO-92 case for 150 V collector-emitter. Use it for amplifiers and drivers that work above the 40 V of the 2N4403.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "PNP, high voltage, TO-92"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "-150 V"
+  ],
+  [
+   "Collector-base voltage (VCBO)",
+   "-160 V"
+  ],
+  [
+   "Emitter-base voltage",
+   "-5 V"
+  ],
+  [
+   "Collector current",
+   "-600 mA continuous"
+  ],
+  [
+   "Power",
+   "625 mW at ambient 25 C"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 1 (left). The supply side.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 2. The control input, through a resistor.",
+   "tags": [
+    "pin 2"
+   ],
+   "warn": true
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 3. The output side.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: pin 1 (E) is on the left."
+  }
+ ],
+ "gotchas": [
+  "150 V is the limit between collector and emitter. It is a small transistor: 600 mA and 625 mW are the real limits.",
+  "The pin order is E-B-C, the same as the 2N4403. The BC557 is C-B-E, so do not swap the two by eye.",
+  "For high voltage, keep the base resistor large enough to limit the drive current."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92 footprint; the pin order follows the datasheet's drawing.",
+ "sources": [
+  {
+   "label": "ON Semiconductor 2N5401 datasheet (PDF)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/2n5401-d.pdf",
+   "used_for": "pin order from the package drawing (1 emitter, 2 base, 3 collector), 150 V, 160 V, 5 V, 600 mA, 625 mW"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Drive a high-voltage load",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/highside_2n5401/highside_2n5401.ino"
+ },
+ "wiring": []
+}

@@ -157,7 +157,7 @@ dip_part(dict(
             "Triggers can be taken from either edge, and each stage has its own reset.",
     spec=[
         ("CX1", "Cx1", "an", "Timing capacitor 1, one end. The other end goes to RxCx(1) (pin 2)."),
-        ("RXCX1", "RxCx(1)", "an", "Timing node 1. Rx goes from here to VDD, and Cx1 (pin 1) goes from here to pin 1."),
+        ("RXCX1", "RxCx(1)", "an", "Timing node 1. The timing resistor Rx runs from this node to VDD. The timing capacitor Cx runs from this node to Cx1 (pin 1)."),
         ("RESET1", "RESET (1), active LOW", "in", "Reset, channel 1. A LOW ends the output pulse at once. Tie HIGH when not used."),
         ("TRP1", "+TR (1)", "in", "Leading-edge trigger, channel 1. A rising edge starts the pulse while -TR (1) is LOW."),
         ("TRN1", "-TR (1)", "in", "Trailing-edge trigger, channel 1. Held LOW to allow the +TR trigger. Tie HIGH to block the +TR path."),

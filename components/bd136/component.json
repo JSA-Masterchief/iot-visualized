@@ -1,0 +1,97 @@
+{
+ "id": "bd136",
+ "name": "BD136 PNP power transistor",
+ "category": "basic",
+ "summary": "The PNP partner of the BD135 in the same SOT-32 case. Used on the supply side of a load, or as the other half of a push-pull pair.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "PNP, medium power"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "-45 V"
+  ],
+  [
+   "Collector current",
+   "-1.5 A continuous, -3 A peak"
+  ],
+  [
+   "Power",
+   "12.5 W at case 25 C; 1.25 W at ambient 25 C"
+  ],
+  [
+   "Package",
+   "SOT-32 (TO-126 style)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 1. To the positive supply in a high-side switch.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 2, and also the metal tab. The load's high side goes here. The tab is the collector.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 3. Pull it below the emitter to switch on. Use a resistor between the base and the control pin.",
+   "tags": [
+    "pin 3"
+   ],
+   "warn": true
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "The PNP chip, bonded to the metal tab."
+  },
+  {
+   "id": "tab",
+   "name": "Metal tab (collector)",
+   "text": "Carries the collector current and is the heatsink mounting point."
+  }
+ ],
+ "gotchas": [
+  "BD136 is PNP. Use it on the supply side of a load. For a load on the ground side, use the BD135 instead.",
+  "The base has to go below the emitter to turn it on; a base at the emitter's voltage keeps it off.",
+  "The tab is the collector and is at the load's supply side: insulate it from a chassis if you mount it on a heatsink."
+ ],
+ "model_notes": "Approximate TO-126 (SOT-32) outline, the same custom model as BD139. Pin order and ratings come from the ON Semiconductor datasheet text.",
+ "sources": [
+  {
+   "label": "onsemi BD136 datasheet (PDF)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/bd136-d.pdf",
+   "used_for": "pin order (1 emitter, 2 collector, 3 base), -45 V, -1.5 A, -3 A peak, 12.5 W and 1.25 W ratings"
+  }
+ ],
+ "code": {
+  "title": "Switch a load from the supply side",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/highside_bd136/highside_bd136.ino"
+ },
+ "wiring": []
+}

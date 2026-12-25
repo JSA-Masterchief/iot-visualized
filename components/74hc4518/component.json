@@ -1,0 +1,286 @@
+{
+ "id": "74hc4518",
+ "name": "74HC4518 dual BCD up-counter",
+ "category": "ic",
+ "summary": "Two independent decade (BCD) up-counters in one package. Each counts 0 to 9 and wraps, and each has an enable and a master reset.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2 V to 6 V (HC)"
+  ],
+  [
+   "Count",
+   "BCD (0 to 9, then wraps)"
+  ],
+  [
+   "Reset",
+   "1MR and 2MR, active HIGH"
+  ],
+  [
+   "Clock edge",
+   "Positive-going on the clock with the enable HIGH (the datasheet allows the other edge too)"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "C1",
+   "name": "1CP (clock 1)",
+   "kind": "sig_in",
+   "text": "Clock input for counter 1. With 1E HIGH, the count advances on the positive-going edge of 1CP. The datasheet says CLOCK and ENABLE can be swapped for the other edge.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "E1",
+   "name": "1E (enable 1)",
+   "kind": "sig_in",
+   "text": "Enable for counter 1. Tie HIGH to count on the clock edge.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "Q1_0",
+   "name": "1Q0",
+   "kind": "sig_out",
+   "text": "Counter 1, output bit 0 (least significant).",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q1_1",
+   "name": "1Q1",
+   "kind": "sig_out",
+   "text": "Counter 1, output bit 1.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q1_2",
+   "name": "1Q2",
+   "kind": "sig_out",
+   "text": "Counter 1, output bit 2.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q1_3",
+   "name": "1Q3",
+   "kind": "sig_out",
+   "text": "Counter 1, output bit 3 (most significant). Also used to cascade into counter 2.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "MR1",
+   "name": "1MR (master reset 1)",
+   "kind": "sig_in",
+   "text": "Master reset, counter 1, active HIGH. HIGH clears the count to 0. Tie LOW to count.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "C2",
+   "name": "2CP (clock 2)",
+   "kind": "sig_in",
+   "text": "Clock input for counter 2.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "E2",
+   "name": "2E (enable 2)",
+   "kind": "sig_in",
+   "text": "Enable for counter 2.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "Q2_0",
+   "name": "2Q0",
+   "kind": "sig_out",
+   "text": "Counter 2, output bit 0.",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q2_1",
+   "name": "2Q1",
+   "kind": "sig_out",
+   "text": "Counter 2, output bit 1.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q2_2",
+   "name": "2Q2",
+   "kind": "sig_out",
+   "text": "Counter 2, output bit 2.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q2_3",
+   "name": "2Q3",
+   "kind": "sig_out",
+   "text": "Counter 2, output bit 3.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "MR2",
+   "name": "2MR (master reset 2)",
+   "kind": "sig_in",
+   "text": "Master reset, counter 2, active HIGH.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply, 2 V to 6 V. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    2.0,
+    6.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Two independent 4-stage synchronous counters of D-type flip-flops, with interchangeable clock and enable inputs."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The count wraps at 9 on this BCD version. The binary sister part (74HC4520) counts 0 to 15 with the same pinout.",
+  "Tie MR HIGH to clear. Tie it LOW (as here) to count. A floating reset input will randomly clear or hold the count.",
+  "Counter 2 is idle in the sketch: its clock, enable and reset are all tied LOW, so no edges reach it and it never counts."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD74HC4518 / CD74HC4520 datasheet (pin drawing).",
+ "sources": [
+  {
+   "label": "CD74HC4518 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc4518.pdf",
+   "used_for": "pinout drawing (page 1, shared with the 4520), counter description and clock/enable rules (page 1)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Count with a BCD counter",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/count_hc4518/count_hc4518.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "C1",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "Q1_0",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "Q1_1",
+   "to": "arduino-uno-r3:A1"
+  },
+  {
+   "pin": "Q1_2",
+   "to": "arduino-uno-r3:A2"
+  },
+  {
+   "pin": "Q1_3",
+   "to": "arduino-uno-r3:A3"
+  },
+  {
+   "pin": "E1",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "MR1",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "C2",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "E2",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "MR2",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  }
+ ]
+}

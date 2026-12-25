@@ -1,0 +1,279 @@
+{
+ "id": "74f74",
+ "name": "74F74 dual D flip-flop",
+ "category": "ic",
+ "summary": "Two positive-edge D flip-flops with preset and clear, in the 74F (Fast) family, 5 V only. Q follows D only on the rising clock edge.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.5 to 5.5 V (SN74F, 5 V nominal)"
+  ],
+  [
+   "Flip-flops",
+   "2 x D, positive edge"
+  ],
+  [
+   "Input high (VIH min)",
+   "2 V"
+  ],
+  [
+   "Input low (VIL max)",
+   "0.8 V"
+  ],
+  [
+   "Output high (IOH max)",
+   "-1 mA"
+  ],
+  [
+   "Output low (IOL max)",
+   "20 mA"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "1CLR",
+   "name": "1CLR",
+   "kind": "sig_in",
+   "text": "Gate 1 clear, active LOW: forces 1Q LOW.",
+   "tags": [
+    "pin 1"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1D",
+   "name": "1D",
+   "kind": "sig_in",
+   "text": "Gate 1 data input: copied to 1Q on the rising clock edge.",
+   "tags": [
+    "pin 2"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1CLK",
+   "name": "1CLK",
+   "kind": "sig_in",
+   "text": "Gate 1 clock. The flip-flop changes only on the positive (rising) edge.",
+   "tags": [
+    "pin 3"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1PRE",
+   "name": "1PRE",
+   "kind": "sig_in",
+   "text": "Gate 1 preset, active LOW: forces 1Q HIGH.",
+   "tags": [
+    "pin 4"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1Q",
+   "name": "1Q",
+   "kind": "sig_out",
+   "text": "Gate 1 output.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "1QN",
+   "name": "1Q*",
+   "kind": "sig_out",
+   "text": "Gate 1 complement output (the datasheet's 1Q-bar).",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "2QN",
+   "name": "2Q*",
+   "kind": "sig_out",
+   "text": "Gate 2 complement output (the datasheet's 2Q-bar).",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "2Q",
+   "name": "2Q",
+   "kind": "sig_out",
+   "text": "Gate 2 output.",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "2PRE",
+   "name": "2PRE",
+   "kind": "sig_in",
+   "text": "Gate 2 preset, active LOW.",
+   "tags": [
+    "pin 10"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "2CLK",
+   "name": "2CLK",
+   "kind": "sig_in",
+   "text": "Gate 2 clock. Rising edge.",
+   "tags": [
+    "pin 11"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "2D",
+   "name": "2D",
+   "kind": "sig_in",
+   "text": "Gate 2 data input.",
+   "tags": [
+    "pin 12"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "2CLR",
+   "name": "2CLR",
+   "kind": "sig_in",
+   "text": "Gate 2 clear, active LOW.",
+   "tags": [
+    "pin 13"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply. Put a 100 nF capacitor from here to GND, close to the chip.",
+   "tags": [
+    "pin 14",
+    "4.5-5.5 V"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Two Fast TTL positive-edge-triggered D flip-flops with active-low preset and clear."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Pin order is the same as the 74ALS74A, but the 74F is a different family (see the family note for its speed and input current).",
+  "PRE and CLR are active LOW and override the clock. Tie them HIGH (to 5 V) when you do not use them.",
+  "The 'QN' pin is the complement (Q-bar) of Q, the opposite of pin 5. Do not tie it to the clock by mistake."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet's TOP VIEW pin block (pin 1 at the notch).",
+ "sources": [
+  {
+   "label": "TI SN74F74 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74f74.pdf",
+   "used_for": "pin numbers, function table, recommended operating conditions, family figures"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Show the D flip-flop capturing data on the rising edge",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/alsf_dff74f/alsf_dff74f.ino"
+ },
+ "logic_v": 5.0,
+ "outputs_note": "The 74F output is guaranteed HIGH down to 2.5 V at IOH -1 mA (2.7 V at 4.75 V, SN74F00 table) and can sink 20 mA (IOL, 0.5 V max). Never short an output: the datasheet's IOS is -60 to -150 mA.",
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "1CLR",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "1PRE",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "1D",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "1CLK",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "1Q",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "2CLR",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "2PRE",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "2D",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "2CLK",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  }
+ ]
+}

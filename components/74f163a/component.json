@@ -1,0 +1,325 @@
+{
+ "id": "74f163a",
+ "name": "74F163A 4-bit binary counter (synchronous clear)",
+ "category": "ic",
+ "summary": "A synchronous 4-bit binary counter in the 74F (Fast) family. It counts 0 to 15 on each rising clock edge, and its clear waits for the next clock.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.5 to 5.5 V (SN74F, 5 V nominal)"
+  ],
+  [
+   "Count",
+   "0 to 15 (binary)"
+  ],
+  [
+   "Input high (VIH min)",
+   "2 V"
+  ],
+  [
+   "Input low (VIL max)",
+   "0.8 V"
+  ],
+  [
+   "Output high (IOH max)",
+   "-1 mA"
+  ],
+  [
+   "Output low (IOL max)",
+   "20 mA"
+  ],
+  [
+   "Operating temp (SN74)",
+   "0 to 70 C"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CLR",
+   "name": "CLR",
+   "kind": "sig_in",
+   "text": "Clear, active LOW. Clears the counter on the next rising clock edge (synchronous on the 163B).",
+   "tags": [
+    "pin 1"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "CLK",
+   "name": "CLK",
+   "kind": "sig_in",
+   "text": "Clock. Counts on the rising edge.",
+   "tags": [
+    "pin 2"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Parallel data A (LSB), used only when LOAD is LOW.",
+   "tags": [
+    "pin 3"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Parallel data B.",
+   "tags": [
+    "pin 4"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Parallel data C.",
+   "tags": [
+    "pin 5"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "sig_in",
+   "text": "Parallel data D (MSB).",
+   "tags": [
+    "pin 6"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "ENP",
+   "name": "ENP",
+   "kind": "sig_in",
+   "text": "Count enable P. Both ENP and ENT must be HIGH to count.",
+   "tags": [
+    "pin 7"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "LOAD",
+   "name": "LOAD",
+   "kind": "sig_in",
+   "text": "Parallel load, active LOW.",
+   "tags": [
+    "pin 9"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "ENT",
+   "name": "ENT",
+   "kind": "sig_in",
+   "text": "Count enable T (also drives the carry).",
+   "tags": [
+    "pin 10"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "QD",
+   "name": "QD",
+   "kind": "sig_out",
+   "text": "Counter output bit 3 (MSB).",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QC",
+   "name": "QC",
+   "kind": "sig_out",
+   "text": "Counter output bit 2.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QB",
+   "name": "QB",
+   "kind": "sig_out",
+   "text": "Counter output bit 1.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QA",
+   "name": "QA",
+   "kind": "sig_out",
+   "text": "Counter output bit 0 (LSB).",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "RCO",
+   "name": "RCO",
+   "kind": "sig_out",
+   "text": "Ripple carry out: HIGH at the terminal count (15) while ENT is HIGH.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply. Put a 100 nF capacitor from here to GND, close to the chip.",
+   "tags": [
+    "pin 16",
+    "4.5-5.5 V"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Fast TTL 4-bit synchronous presettable binary counter with synchronous clear and carry look-ahead."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Same pinout as the 74ALS161B and 74ALS163B. Pin 1 is CLR, pin 9 is LOAD, and pin 15 is RCO. The 74F163A clears on the next clock edge, like the 163B.",
+  "Tie unused data inputs (A to D) firmly to GND or 5 V, as the wiring here does.",
+  "The SN74F163A is rated 0 to 70 C. Do not use it where the design needs military temperature range."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-16_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet's TOP VIEW pin block (pin 1 at the notch).",
+ "sources": [
+  {
+   "label": "TI SN74F163A datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74f163a.pdf",
+   "used_for": "pin numbers, function table, recommended operating conditions, family figures"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Count pulses on CLK and print the 4-bit value",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/alsf_cnt163f/alsf_cnt163f.ino"
+ },
+ "logic_v": 5.0,
+ "outputs_note": "The 74F output is guaranteed HIGH down to 2.5 V at IOH -1 mA (2.7 V at 4.75 V, SN74F00 table) and can sink 20 mA (IOL, 0.5 V max). Never short an output: the datasheet's IOS is -60 to -150 mA.",
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "CLR",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "ENP",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "LOAD",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "ENT",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "QA",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "QB",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "QC",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "QD",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "RCO",
+   "to": "arduino-uno-r3:D7"
+  }
+ ]
+}

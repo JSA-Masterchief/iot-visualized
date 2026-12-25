@@ -1,0 +1,124 @@
+{
+ "id": "dfrobot-capacitive-soil-sen0193",
+ "name": "DFRobot Gravity capacitive soil moisture sensor (SEN0193)",
+ "category": "sensor",
+ "summary": "A 98 x 23 mm capacitive soil probe with a three-wire PH2.0 connector. Its analog output stays between 0 and 3.0 V.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V to 5.5 V DC (wiki)"
+  ],
+  [
+   "Output voltage",
+   "0 to 3.0 V DC (wiki)"
+  ],
+  [
+   "Operating current",
+   "5 mA (wiki)"
+  ],
+  [
+   "Interface",
+   "PH2.0-3P (wiki)"
+  ],
+  [
+   "Dimensions",
+   "3.86 x 0.905 in, about 98 x 23 mm (wiki)"
+  ],
+  [
+   "Weight",
+   "15 g (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground: connector pin 1 (schematic J1 pin 1 goes to GND).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power input, 3.3 V to 5.5 V (wiki). Connector pin 2 (schematic J1 pin 2 goes to VCC).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "sig_out",
+   "text": "Analog output, 0 to 3.0 V (wiki). Connector pin 3, the only signal pin in the schematic.",
+   "tags": [],
+   "drives_v": 3.0
+  }
+ ],
+ "parts": [
+  {
+   "id": "probe",
+   "name": "Probe",
+   "text": "The board that goes into the soil, with its sensing fingers. The wiki gives no drawing, so the model shows a flat strip."
+  },
+  {
+   "id": "regulator",
+   "name": "3.0 V regulator",
+   "text": "The regulator named XC6206P302 in the schematic. It is marked 3.0 V there."
+  },
+  {
+   "id": "timer",
+   "name": "Timer chip",
+   "text": "The timer named TLC555CDR in the schematic. The wiki does not describe its job."
+  }
+ ],
+ "gotchas": [
+  "The output stops at about 3.0 V (wiki) even though the sensor runs from 3.3 to 5.5 V. On a 5 V Uno the readings cover only the lower part of the scale.",
+  "The connector is PH2.0-3P. Pin 1 is GND, pin 2 is VCC and pin 3 is the signal (schematic). Check the cable before you power it.",
+  "Take a reading in dry air and another in wet soil, and use those two readings as your scale. The wiki gives no calibration numbers.",
+  "Keep the electronics end out of the soil. The wiki gives no rating for it."
+ ],
+ "model_notes": "Dimensions (3.86 x 0.905 in, about 98 x 23 mm), supply range, output range, current and connector type are from the wiki's specification table. The pin order (GND, VCC, signal) and the part names (XC6206P302, TLC555CDR) are from the wiki's schematic PDF, because the wiki gives no pinout text for this sensor. The probe, regulator and timer shapes are placed by eye; the schematic gives names, not positions.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0193 wiki",
+   "url": "https://wiki.dfrobot.com/sen0193/",
+   "used_for": "specs (3.3 to 5.5 V, 0 to 3.0 V output, 5 mA, PH2.0-3P, 3.86 x 0.905 in, 15 g)"
+  },
+  {
+   "label": "DFRobot SEN0193 schematic PDF",
+   "url": "https://dfimg.dfrobot.com/wiki/17627/SEN0193_capacitive-soil-moisture-sensor_schematics_1.0.pdf",
+   "used_for": "connector J1 pin order (1 GND, 2 VCC, 3 signal), regulator XC6206P302 (3.0 V), timer TLC555CDR"
+  }
+ ],
+ "code": {
+  "title": "Print the soil reading on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_soil/read_soil.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND_1",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

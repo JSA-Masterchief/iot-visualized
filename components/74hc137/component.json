@@ -1,0 +1,280 @@
+{
+ "id": "74hc137",
+ "name": "74HC137 3-to-8 line decoder with address latches (active-LOW outputs)",
+ "category": "ic",
+ "summary": "Decodes a 3-bit address to one of eight outputs. Outputs are active LOW (the selected one goes LOW). Two enable inputs and an address latch.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2 V to 6 V (HC)"
+  ],
+  [
+   "Outputs",
+   "Eight, active LOW (the 74HC237 is the active-HIGH sister part)"
+  ],
+  [
+   "Enables",
+   "OE1 active LOW, OE0 active HIGH; all outputs HIGH when disabled"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "sig_in",
+   "text": "Address bit 0 (least significant).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "sig_in",
+   "text": "Address bit 1.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "sig_in",
+   "text": "Address bit 2. The pinout drawing labels pin 3 'A3', but the functional diagram and the truth table use A2 for this pin.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "LE",
+   "name": "LE (latch enable)",
+   "kind": "sig_in",
+   "text": "Latch enable. LOW: the address passes straight to the decoder. HIGH: the address is held as it was while LE was LOW.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "OE1",
+   "name": "OE1 (active LOW)",
+   "kind": "sig_in",
+   "text": "Output enable 1, active LOW (overbar). Must be LOW for the outputs to be active.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "OE0",
+   "name": "OE0 (active HIGH)",
+   "kind": "sig_in",
+   "text": "Output enable 0, active HIGH. Must be HIGH for the outputs to be active.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "Y7",
+   "name": "Y7 (active LOW)",
+   "kind": "sig_out",
+   "text": "Output 7, active LOW. Selected output goes LOW, others stay HIGH.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "Y6",
+   "name": "Y6 (active LOW)",
+   "kind": "sig_out",
+   "text": "Output 6, active LOW.",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Y5",
+   "name": "Y5 (active LOW)",
+   "kind": "sig_out",
+   "text": "Output 5, active LOW.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Y4",
+   "name": "Y4 (active LOW)",
+   "kind": "sig_out",
+   "text": "Output 4, active LOW.",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Y3",
+   "name": "Y3 (active LOW)",
+   "kind": "sig_out",
+   "text": "Output 3, active LOW.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Y2",
+   "name": "Y2 (active LOW)",
+   "kind": "sig_out",
+   "text": "Output 2, active LOW.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Y1",
+   "name": "Y1 (active LOW)",
+   "kind": "sig_out",
+   "text": "Output 1, active LOW.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Y0",
+   "name": "Y0 (active LOW)",
+   "kind": "sig_out",
+   "text": "Output 0, active LOW.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply, 2 V to 6 V. Put a 100 nF capacitor between this pin and GND, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    2.0,
+    6.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Three-bit address latch, a 1-of-8 decoder with active-LOW outputs, and an enable gate on OE0 and OE1."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Pin 3 is drawn as 'A3' in the pinout, but this is a 3-input decoder: pin 3 is A2 in the functional diagram and in the truth table. Wire pin 3 to the bit-2 address.",
+  "The outputs are active LOW. A LED from VCC through a resistor to an output lights when that output is selected.",
+  "Output enable: OE0 must be HIGH and OE1 LOW to decode. Otherwise every output stays HIGH."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD74HC137 / CD74HC237 datasheet (pin drawing).",
+ "sources": [
+  {
+   "label": "CD74HC137 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc137.pdf",
+   "used_for": "pinout drawing and functional diagram (page 2), 'HC137 truth table (page 2)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Decode a 2-bit address",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/decode_hc137/decode_hc137.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "A0",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "A1",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "A2",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "Y0",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "Y1",
+   "to": "arduino-uno-r3:A1"
+  },
+  {
+   "pin": "Y2",
+   "to": "arduino-uno-r3:A2"
+  },
+  {
+   "pin": "Y3",
+   "to": "arduino-uno-r3:A3"
+  },
+  {
+   "pin": "LE",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "OE1",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "OE0",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  }
+ ]
+}

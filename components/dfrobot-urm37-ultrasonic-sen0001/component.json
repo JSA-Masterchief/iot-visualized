@@ -1,0 +1,168 @@
+{
+ "id": "dfrobot-urm37-ultrasonic-sen0001",
+ "name": "DFRobot Fermion URM37 ultrasonic distance sensor (SEN0001)",
+ "category": "sensor",
+ "summary": "A 22 x 51 mm ultrasonic distance sensor with nine pins. It has an analog voltage output, a PWM echo, and a serial port that works at RS232 levels.",
+ "interfaces": [
+  "Analog",
+  "PWM",
+  "UART"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V to 5.5 V (wiki)"
+  ],
+  [
+   "Operating current",
+   "20 mA (wiki)"
+  ],
+  [
+   "Working temperature",
+   "-10 C to 70 C (wiki)"
+  ],
+  [
+   "Detecting range",
+   "2 cm to 800 cm, ultimate range 1000 cm (wiki)"
+  ],
+  [
+   "Resolution",
+   "1 cm (wiki)"
+  ],
+  [
+   "Accuracy",
+   "1 % (wiki)"
+  ],
+  [
+   "Measuring period",
+   "under 100 ms (wiki)"
+  ],
+  [
+   "Dimensions",
+   "22 x 51 mm (wiki)"
+  ],
+  [
+   "Weight",
+   "about 25 g (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power input, 3.3 V to 5.5 V (wiki pin 1).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki pin 2).",
+   "tags": []
+  },
+  {
+   "id": "NRST",
+   "name": "NRST",
+   "kind": "ctl",
+   "text": "Reset (wiki pin 3: NRST, Reset). The wiki gives no polarity or use, so it is not wired here.",
+   "tags": []
+  },
+  {
+   "id": "ECHO",
+   "name": "ECHO",
+   "kind": "sig_out",
+   "text": "Measured distance as a PWM pulse width: 0 to 25000 us, 1 cm per 50 us (wiki pin 4). The wiki gives no output level, so no voltage is set here.",
+   "tags": []
+  },
+  {
+   "id": "SERVO",
+   "name": "SERVO",
+   "kind": "io",
+   "text": "Servo control pin (wiki pin 5). The wiki FAQ says an ordinary 180-degree servo can be used with it. Not used here.",
+   "tags": []
+  },
+  {
+   "id": "COMP_TRIG",
+   "name": "COMP/TRIG",
+   "kind": "sig_in",
+   "text": "COMP/TRIG (wiki pin 6). In on/off mode the pin is pulled low when the distance is under a preset value. In PWM mode it is the trigger input. Not wired here.",
+   "tags": []
+  },
+  {
+   "id": "DAC_OUT",
+   "name": "DAC",
+   "kind": "sig_out",
+   "text": "Analog voltage output, proportional to distance (wiki pin 7). The wiki gives no volts-per-centimetre scale, so the sketch prints raw counts.",
+   "tags": []
+  },
+  {
+   "id": "RXD",
+   "name": "RXD",
+   "kind": "uart",
+   "text": "Serial pin RXD (wiki pin 8). The wiki FAQ says the module works at RS232 levels, not TTL, so check its mode before connecting it to an Arduino.",
+   "tags": []
+  },
+  {
+   "id": "TXD",
+   "name": "TXD",
+   "kind": "uart",
+   "text": "Serial pin TXD (wiki pin 9). The wiki's description repeats the word receiving for both serial pins, so check the direction on your board.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "transducer",
+   "name": "Ultrasonic transducer",
+   "text": "Sends the pulse and listens for the echo. The wiki gives no transducer size, so the model uses a simple cylinder."
+  },
+  {
+   "id": "controller",
+   "name": "Controller chip",
+   "text": "Times the echo and drives the outputs. The wiki does not name the chip."
+  }
+ ],
+ "gotchas": [
+  "The serial pins work at RS232 levels, not TTL (wiki FAQ). Check the serial mode before you connect RXD or TXD to an Arduino; RS232 swings can damage a 5 V input.",
+  "The DAC_OUT voltage follows distance, but the wiki gives no scale. Calibrate it against a known distance before you use it as a measurement.",
+  "The wiki FAQ says a wall gives the longest reliable range and a pen gives a good close target. Results on soft or angled surfaces vary."
+ ],
+ "model_notes": "Board size (22 x 51 mm), supply range (3.3 to 5.5 V), range (2 to 800 cm, 1000 cm ultimate), resolution, accuracy, measuring period, the nine pin names and order, the 1 cm per 50 us echo scale and the RS232 FAQ are from the wiki. The transducer and controller are simple shapes placed by eye. The wiki gives no drawing with pin positions, so the header position is approximate.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0001 URM37 wiki",
+   "url": "https://wiki.dfrobot.com/sen0001/",
+   "used_for": "specs (3.3 to 5.5 V, 20 mA, -10 to 70 C, 2 to 800 cm, 1000 cm ultimate, 1 cm, 1 %, under 100 ms, 22 x 51 mm), pinout table (nine pins), FAQ (RS232 level warning, test surfaces)"
+  }
+ ],
+ "code": {
+  "title": "Print the DAC counts on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_dac/read_dac.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "DAC_OUT",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

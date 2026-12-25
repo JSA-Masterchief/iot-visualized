@@ -1,0 +1,117 @@
+{
+ "id": "dfrobot-ip65-soil-sen0308",
+ "name": "DFRobot Gravity IP65 capacitive soil moisture sensor (SEN0308)",
+ "category": "sensor",
+ "summary": "A 175 x 30 mm capacitive soil probe in an IP65 housing, on a four-wire lead. Its analog output stays between 0 and 2.9 V.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V to 5.5 V DC (wiki)"
+  ],
+  [
+   "Output voltage",
+   "0 to 2.9 V DC (wiki)"
+  ],
+  [
+   "Interface",
+   "2.54-3P and 2.54-1P connectors (wiki)"
+  ],
+  [
+   "Dimensions",
+   "175 x 30 mm, 6.89 x 1.18 in (wiki)"
+  ],
+  [
+   "Weight",
+   "15 g (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power input, 3.3 V to 5.5 V DC (wiki, red wire).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki pinout table, first black wire).",
+   "tags": []
+  },
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "sig_out",
+   "text": "Analog output, 0 to 2.9 V DC (wiki, yellow wire, Signal).",
+   "tags": [],
+   "drives_v": 2.9
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Second ground (wiki pinout table, second black wire). Connect one of the two black wires; the other is the same net.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "probe",
+   "name": "Probe",
+   "text": "The capacitive sensing probe that goes into the soil. The wiki gives the IP65 rating in its product title."
+  },
+  {
+   "id": "connector",
+   "name": "Connector block",
+   "text": "The 2.54 mm connector block for the lead (wiki: 3-pin and 1-pin connectors)."
+  }
+ ],
+ "gotchas": [
+  "The output stops at 2.9 V (wiki). On a 5 V Uno the readings cover only the lower part of the scale.",
+  "The pinout table lists two black wires, both GND. Connect one of them to ground; the other is the same net.",
+  "The wiki gives no calibration numbers. Take a dry reading and a wet reading and use those as your range.",
+  "The IP65 rating is in the product title. The wiki gives no rating for the connector end, so keep that end dry."
+ ],
+ "model_notes": "Dimensions (175 x 30 mm), supply range, output range, connector types and the four wire colours and names are from the wiki's specification and pinout tables. The probe is a simple strip and the connector a simple block, both placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0308 wiki",
+   "url": "https://wiki.dfrobot.com/sen0308/",
+   "used_for": "specs (3.3 to 5.5 V, 0 to 2.9 V output, 2.54-3P and 2.54-1P, 175 x 30 mm, 15 g), pinout table (red VCC, black GND, yellow Signal, black GND)"
+  }
+ ],
+ "code": {
+  "title": "Print the soil reading on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_soil/read_soil.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND_1",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

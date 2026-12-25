@@ -1,0 +1,87 @@
+{
+ "id": "1n4744a",
+ "name": "1N4744A 15 V zener diode",
+ "category": "basic",
+ "summary": "A 15 V zener in a DO-41 glass case: the higher-voltage member of the 1N47xxA family, for a 12 V or 15 V reference.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Nominal zener voltage (VZ)",
+   "15 V (standard tolerance 5 %)"
+  ],
+  [
+   "Power dissipation",
+   "1.3 W (leads 4 mm from the case, 25 C)"
+  ],
+  [
+   "Maximum current",
+   "about 87 mA (1.3 W / 15 V)"
+  ],
+  [
+   "Package",
+   "DO-41"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "Anode",
+   "kind": "anode",
+   "text": "The end without the band. Connect it to the lower voltage (ground side).",
+   "tags": [
+    "no band"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Cathode",
+   "kind": "cathode",
+   "text": "The end with the band. Connect it to the higher voltage. It conducts in reverse at 15 V.",
+   "tags": [
+    "band"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "band",
+   "name": "Cathode band",
+   "text": "Marks the cathode end."
+  },
+  {
+   "id": "junction",
+   "name": "Zener junction",
+   "text": "A reverse-breakdown junction: it holds the voltage near 15 V over a range of currents."
+  }
+ ],
+ "gotchas": [
+  "Always use a series resistor, sized for the lowest supply voltage and the highest current the zener needs.",
+  "At 15 V it can be used only from a supply above 15 V. A 5 V Uno pin cannot reach the breakdown.",
+  "The band marks the cathode: reversed, it is forward biased and drops about 0.7 V."
+ ],
+ "model_notes": "Body size and bend spacing follow KiCad's DO-41 footprint. The 1.3 W dissipation is the sheet's absolute maximum.",
+ "sources": [
+  {
+   "label": "Vishay 1N4728A-1N4764A zener datasheet (PDF)",
+   "url": "https://www.vishay.com/docs/85816/1n4728a.pdf",
+   "used_for": "VZ nominal 15 V (1N4744A row), Ptot 1300 mW, +-5 % tolerance, band = cathode"
+  },
+  {
+   "label": "KiCad footprint D_DO-41_SOD81_P10.16mm_Horizontal",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Diode_THT.pretty/D_DO-41_SOD81_P10.16mm_Horizontal.kicad_mod",
+   "used_for": "body size, bend spacing"
+  }
+ ],
+ "code": {
+  "title": "Read the zener voltage through a divider",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/zener_1n4744a/zener_1n4744a.ino"
+ },
+ "wiring": []
+}

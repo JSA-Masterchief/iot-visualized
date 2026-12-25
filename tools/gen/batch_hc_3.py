@@ -43,6 +43,8 @@ def build_pins(spec, vcc_range, family):
             p = pin(pid, name, "io", text, tags, drives_v="vcc")
         elif kind == "nc":
             p = pin(pid, name, "nc", text or "No connection. Leave it open.", tags)
+        elif kind == "an":
+            p = pin(pid, name, "analog", text, tags)
         else:
             raise ValueError(kind)
         out.append(p)
@@ -119,7 +121,7 @@ dip_part(dict(
           "QN1": "A3", "QN0": "A4"},
     title="Store a byte and read it back", sketch_name="store_hc564", sketch="""
 // 74HC564 octal D flip-flop with inverted 3-state outputs.
-// D0..D7 on D2..D9, clock CP on D10, outputs QN0..QN7 read on D11, D12, D13, A0..A4 (QN5, QN6, QN7 on D13, D12, D11 above).
+// D0..D7 on D2..D9, clock CP on D10. Outputs QN0..QN4 on A4, A3, A2, A1, A0; QN5, QN6, QN7 on D13, D12, D11.
 // OE tied LOW (outputs enabled). The outputs are the inverse of the stored byte, so the sketch inverts them.
 
 const int DATA_PIN[8] = {2, 3, 4, 5, 6, 7, 8, 9};        // D0..D7
@@ -189,7 +191,7 @@ dip_part(dict(
     gotchas=[
         "Tie LD HIGH to follow the BCD inputs. With LD LOW the chip shows whatever it latched last, which can be nothing useful after power-on.",
         "Tie BI LOW. A HIGH blanks the display.",
-        "Each segment output must go through a current-limiting resistor to a LED display. The chip drives standard CMOS outputs, not a LED's full current.",
+        "The datasheet says LEDs are driven 'in conjunction with current amplifying devices'. Put a series resistor on every segment (220 Ohm or more) and keep the LED current small. Do not drive a LED straight from a segment pin at full brightness.",
         "Pin 2 is D2 and pin 3 is D1 (the order on the package is not bit order). The wiring here follows the pin names.",
     ],
     ties={"LD": "H", "BI": "L", "PH": "L"},
@@ -252,7 +254,7 @@ dip_part(dict(
     gotchas=[
         "The count wraps at 9 on this BCD version. The binary sister part (74HC4520) counts 0 to 15 with the same pinout.",
         "Tie MR HIGH to clear. Tie it LOW (as here) to count. A floating reset input will randomly clear or hold the count.",
-        "Counter 2 is idle in the sketch: its clock, enable and reset are all tied LOW, as the datasheet cascade notes allow for an unused clock held low.",
+        "Counter 2 is idle in the sketch: its clock, enable and reset are all tied LOW, so no edges reach it and it never counts.",
     ],
     ties=DUAL_COUNTER_TIES, used=DUAL_COUNTER_USED,
     title="Count with a BCD counter", sketch_name="count_hc4518", sketch="""
@@ -603,17 +605,16 @@ dip_part(dict(
     specs=[["Buses", "Two 8-bit, 3-state, bidirectional"], ["Registers", "Two D registers, rising-edge clocks"],
            ["Drive", "15 LSTTL loads on the bus outputs (datasheet)"]],
     gotchas=[
-        "A bus pins are inputs when DIR is HIGH and A is the source. An input left floating will oscillate. This sketch ties the unused A5 to A8 LOW.",
+        "With DIR HIGH the A bus pins are inputs. A5 to A8 are not wired in the sketch. On a real board tie them to GND, because an input left floating will oscillate.",
         "DIR HIGH sends A to B. DIR LOW sends B to A, and only while OE is LOW. Setting OE HIGH disconnects both buses.",
         "The register clocks are not used in real-time mode. The sketch ties CLKAB, CLKBA, SAB and SBA LOW: SBA LOW selects real-time data, as in the datasheet function table.",
     ],
-    ties={"OE": "L", "SAB": "L", "SBA": "L", "CLKAB": "L", "CLKBA": "L", "DIR": "H",
-          "A5": "L", "A6": "L", "A7": "L", "A8": "L"},
+    ties={"OE": "L", "SAB": "L", "SBA": "L", "CLKAB": "L", "CLKBA": "L", "DIR": "H"},
     used={"A1": "D2", "A2": "D3", "A3": "D4", "A4": "D5", "B1": "A0", "B2": "A1", "B3": "A2", "B4": "A3"},
     title="Pass a nibble across the bus", sketch_name="bus_hc646", sketch="""
 // 74HC646 octal bus transceiver, real-time A-to-B path.
 // DIR tied HIGH (A to B), OE tied LOW (enabled), SAB, SBA and both clocks tied LOW (real-time mode).
-// A1..A4 driven from D2..D5 (A1 is bit 0). B1..B4 read on A0..A3. A5..A8 tied LOW.
+// A1..A4 driven from D2..D5 (A1 is bit 0). B1..B4 read on A0..A3. A5..A8 are not wired here (tie them to GND on a real board).
 
 const int A_PIN[4] = {2, 3, 4, 5};
 const int B_PIN[4] = {A0, A1, A2, A3};

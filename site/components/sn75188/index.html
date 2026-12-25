@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SN75188 quadruple RS-232 line driver pinout in 3D · IoT Visualized</title><meta name="description" content="SN75188 quadruple RS-232 line driver. Turns 5 V TTL inputs into RS-232 outputs whose levels come from its +/-7.5 to +/-15 V supply."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><nav><a href="../../#parts">Parts</a><a href="../../#rules">How it stays right</a><a href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap">
+<div class="crumbs"><a href="../../">Parts</a> / Chips / SN75188 quadruple RS-232 line driver</div>
+<div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
+<div class="hud"><div class="eyebrow"><b>●</b> Chip</div><h1>SN75188 quadruple RS-232 line driver</h1></div>
+<aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
+<div class="legend" id="legend"></div><div class="tools"><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
+
+<section class="intro"><div><p class="lead">SN75188 quadruple RS-232 line driver. Turns 5 V TTL inputs into RS-232 outputs whose levels come from its +/-7.5 to +/-15 V supply.</p>
+<div class="tg" style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">RS-232</span></div></div>
+<dl class="facts"><dt>Supplies</dt><dd>VCC+ 7.5 to 15 V and VCC- -7.5 to -15 V (recommended, 9 V typical)</dd><dt>Inputs</dt><dd>TTL: high needs 1.9 V or more, low 0.8 V or less</dd><dt>Output current</dt><dd>10 mA typical (current-limited)</dd><dt>Power-off output impedance</dt><dd>300 ohm min</dd><dt>Temperature</dt><dd>0 to 70 C</dd><dt>Package</dt><dd>DIP-14 (N)</dd></dl></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Watch out</div><h2>Mistakes people make</h2><ul class="gotchas"><li>Needs a +/-7.5 to +/-15 V supply. The Uno&#x27;s 5 V cannot run it, so this model has no wiring: wire the inputs from the Uno yourself.</li><li>Driver 1 inverts; drivers 2 to 4 are NAND gates. Tie the unused NAND input HIGH (to 5 V) to make that driver an inverter.</li><li>The outputs swing to RS-232 levels, well above 5 V. Never connect them to an Arduino pin; read a line with an RS-232 receiver (SN75189A, MC1489) or a MAX232-type level shifter.</li><li>Slew rate is set by the load capacitance on each output (datasheet feature), so a long or capacitive cable changes the edge speed.</li></ul></section>
+
+<section class="sec" id="pins"><div class="eyebrow"><b>●</b> 14 pins</div><h2>Every pin</h2>
+<div class="box scroll"><table class="pins"><thead><tr><th>Pin</th><th>Kind</th><th>What it does</th></tr></thead><tbody><tr data-pin="VCCN"><td>VCC-</td><td><span class="k"><i style="background:#c9a45c"></i>Power</span></td><td>Negative supply, -7.5 to -15 V (-9 V typical), external. The Uno cannot supply it.<div class=tg><span class="tag">pin 1</span></div></td></tr><tr data-pin="1A"><td>1A</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>Driver 1 input (pin 2). Driver 1 is an inverter: 1Y = NOT 1A. TTL input.<div class=tg><span class="tag">pin 2</span></div></td></tr><tr data-pin="1Y"><td>1Y</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>Driver 1 output (pin 3). RS-232 level from the external rails. Never wire this to an Arduino pin.<div class=tg><span class="tag">pin 3</span></div></td></tr><tr data-pin="2A"><td>2A</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>Driver 2 input A (pin 4). Drivers 2 to 4 are NAND gates. TTL input.<div class=tg><span class="tag">pin 4</span></div></td></tr><tr data-pin="2B"><td>2B</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>Driver 2 input B (pin 5). TTL input.<div class=tg><span class="tag">pin 5</span></div></td></tr><tr data-pin="2Y"><td>2Y</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>Driver 2 output (pin 6). NOT (2A AND 2B). RS-232 level.<div class=tg><span class="tag">pin 6</span></div></td></tr><tr data-pin="GND"><td>GND</td><td><span class="k"><i style="background:#6d695f"></i>Ground</span></td><td>Ground (pin 7). Network and logic ground.<div class=tg><span class="tag">pin 7</span></div></td></tr><tr data-pin="3Y"><td>3Y</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>Driver 3 output (pin 8). NOT (3A AND 3B). RS-232 level.<div class=tg><span class="tag">pin 8</span></div></td></tr><tr data-pin="3A"><td>3A</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>Driver 3 input A (pin 9). TTL input.<div class=tg><span class="tag">pin 9</span></div></td></tr><tr data-pin="3B"><td>3B</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>Driver 3 input B (pin 10). TTL input.<div class=tg><span class="tag">pin 10</span></div></td></tr><tr data-pin="4Y"><td>4Y</td><td><span class="k"><i style="background:#b9b2a6"></i>Lead</span></td><td>Driver 4 output (pin 11). NOT (4A AND 4B). RS-232 level.<div class=tg><span class="tag">pin 11</span></div></td></tr><tr data-pin="4A"><td>4A</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>Driver 4 input A (pin 12). TTL input.<div class=tg><span class="tag">pin 12</span></div></td></tr><tr data-pin="4B"><td>4B</td><td><span class="k"><i style="background:#8fb8a8"></i>Signal in</span></td><td>Driver 4 input B (pin 13). TTL input.<div class=tg><span class="tag">pin 13</span></div></td></tr><tr data-pin="VCCP"><td>VCC+</td><td><span class="k"><i style="background:#c9a45c"></i>Power</span></td><td>Positive supply, 7.5 to 15 V (9 V typical), external. The Uno cannot supply it.<div class=tg><span class="tag">pin 14</span></div></td></tr></tbody></table></div></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Code</div><h2>SN75188: send a text line</h2>
+<div class="code"><header>sn75188_bitbang.ino<span>arduino:avr:uno</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// SN75188 quad line driver: send a text line as RS-232 level serial.</span>
+<span class="c">// Bit-bang one line at 9600 baud, 8N1, idle HIGH, out of driver 1.</span>
+<span class="c">// Wiring (outside this model): D2 -&gt; 1A. VCC+ and VCC- rails on the chip, GND shared with the Uno.</span>
+<span class="c">// Driver 1 is an inverter, so a HIGH 1A (idle) gives a negative RS-232 level (mark), as UART idle requires.</span>
+
+<span class="kw">const</span> <span class="kw">int</span> TX_PIN = <span class="n">2</span>;
+<span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">long</span> BIT_US = <span class="n">104</span>;  <span class="c">// one bit at 9600 baud (about 104 microseconds)</span>
+
+<span class="kw">void</span> sendByte(u<span class="kw">int</span>8_t b) {
+  digitalWrite(TX_PIN, <span class="kw">LOW</span>);             <span class="c">// start bit</span>
+  delayMicroseconds(BIT_US);
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="n">0</span>; i &lt; <span class="n">8</span>; i++) {          <span class="c">// data bits, least significant first</span>
+    digitalWrite(TX_PIN, (b &gt;&gt; i) &amp; <span class="n">1</span>);
+    delayMicroseconds(BIT_US);
+  }
+  digitalWrite(TX_PIN, <span class="kw">HIGH</span>);            <span class="c">// stop bit</span>
+  delayMicroseconds(BIT_US);
+}
+
+<span class="kw">void</span> setup() {
+  pinMode(TX_PIN, <span class="kw">OUTPUT</span>);
+  digitalWrite(TX_PIN, <span class="kw">HIGH</span>);            <span class="c">// idle</span>
+}
+
+<span class="kw">void</span> loop() {
+  <span class="kw">const</span> <span class="kw">char</span> *msg = <span class="s">&quot;HELLO&quot;</span>;
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="n">0</span>; msg[i] != <span class="n">0</span>; i++) {
+    sendByte(msg[i]);
+  }
+  sendByte(&#x27;\r&#x27;);
+  sendByte(&#x27;\n&#x27;);
+  delay(<span class="n">1000</span>);
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:uno with arduino-cli on every build.</p></section>
+
+<section class="sec"><div class="eyebrow"><b>●</b> Sources</div><h2>Where every fact comes from</h2>
+<ul class="sources"><li><a href="https://www.ti.com/lit/ds/symlink/sn75188.pdf" rel="noopener">TI MC1488 / SN75188 datasheet (PDF)</a><span>used for: pin figure, driver functions (function table and logic diagram), recommended supplies; ratings and recommended operating conditions</span></li><li><a href="https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod" rel="noopener">KiCad footprint DIP-14_W7.62mm</a><span>used for: pin pitch, row spacing, package outline</span></li></ul><p class="note">About the model: Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad&#x27;s DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and marking text are approximate. Pin numbers and names follow the TI datasheet (pin figure, driver functions (function table and logic diagram), recommended supplies), top view with pin 1 at the notch. Wiring is empty on purpose: the chip needs external +/-7.5 to +/-15 V rails, which an Uno cannot provide.</p></section>
+</main><footer><div class="wrap"><span>IoT Visualized · every pin from a datasheet, every wire checked, every sketch compiled.</span><span><a href="https://github.com/JSA-Masterchief/iot-visualized">source</a> · models built by script in Blender</span></div></footer>
+<script type="application/json" id="data">{"id": "sn75188", "name": "SN75188 quadruple RS-232 line driver", "pins": [{"id": "VCCN", "name": "VCC-", "kind": "power", "text": "Negative supply, -7.5 to -15 V (-9 V typical), external. The Uno cannot supply it.", "tags": ["pin 1"], "accepts": [-15, -7.5]}, {"id": "1A", "name": "1A", "kind": "sig_in", "text": "Driver 1 input (pin 2). Driver 1 is an inverter: 1Y = NOT 1A. TTL input.", "tags": ["pin 2"], "min_high_v": 1.9}, {"id": "1Y", "name": "1Y", "kind": "lead", "text": "Driver 1 output (pin 3). RS-232 level from the external rails. Never wire this to an Arduino pin.", "tags": ["pin 3"]}, {"id": "2A", "name": "2A", "kind": "sig_in", "text": "Driver 2 input A (pin 4). Drivers 2 to 4 are NAND gates. TTL input.", "tags": ["pin 4"], "min_high_v": 1.9}, {"id": "2B", "name": "2B", "kind": "sig_in", "text": "Driver 2 input B (pin 5). TTL input.", "tags": ["pin 5"], "min_high_v": 1.9}, {"id": "2Y", "name": "2Y", "kind": "lead", "text": "Driver 2 output (pin 6). NOT (2A AND 2B). RS-232 level.", "tags": ["pin 6"]}, {"id": "GND", "name": "GND", "kind": "gnd", "text": "Ground (pin 7). Network and logic ground.", "tags": ["pin 7"]}, {"id": "3Y", "name": "3Y", "kind": "lead", "text": "Driver 3 output (pin 8). NOT (3A AND 3B). RS-232 level.", "tags": ["pin 8"]}, {"id": "3A", "name": "3A", "kind": "sig_in", "text": "Driver 3 input A (pin 9). TTL input.", "tags": ["pin 9"], "min_high_v": 1.9}, {"id": "3B", "name": "3B", "kind": "sig_in", "text": "Driver 3 input B (pin 10). TTL input.", "tags": ["pin 10"], "min_high_v": 1.9}, {"id": "4Y", "name": "4Y", "kind": "lead", "text": "Driver 4 output (pin 11). NOT (4A AND 4B). RS-232 level.", "tags": ["pin 11"]}, {"id": "4A", "name": "4A", "kind": "sig_in", "text": "Driver 4 input A (pin 12). TTL input.", "tags": ["pin 12"], "min_high_v": 1.9}, {"id": "4B", "name": "4B", "kind": "sig_in", "text": "Driver 4 input B (pin 13). TTL input.", "tags": ["pin 13"], "min_high_v": 1.9}, {"id": "VCCP", "name": "VCC+", "kind": "power", "text": "Positive supply, 7.5 to 15 V (9 V typical), external. The Uno cannot supply it.", "tags": ["pin 14"], "accepts": [7.5, 15]}], "parts": [{"id": "die", "name": "Silicon die", "text": "Four TTL-input drivers (one inverter, three NAND gates) feeding RS-232 output stages on the external rails."}, {"id": "notch", "name": "Pin 1 notch", "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."}], "camera": [14, 26, 30]}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { mountViewer } from '../../assets/viewer.js';
+const data = JSON.parse(document.getElementById('data').textContent);
+const thumb = new URLSearchParams(location.search).has('thumb');
+if (thumb) document.body.classList.add('thumb');
+if (thumb && new URLSearchParams(location.search).has('clear')) document.body.classList.add('clear');
+const rows = new Map([...document.querySelectorAll('tr[data-pin]')].map(r => [r.dataset.pin, r]));
+const V = mountViewer({ el: document.getElementById('stage'), labelsEl: document.getElementById('labels'), infoEl: document.getElementById('info'),
+  legendEl: document.getElementById('legend'), data, modelUrl: 'model.glb', thumb,
+  onSelect(id) { rows.forEach((r, k) => r.classList.toggle('on', k === id)); } });
+V.ready.then(() => {
+  document.getElementById('loading').remove();
+  const m = location.hash.match(/pin=([\w]+)/); if (m) V.selectPin(m[1]);
+});
+rows.forEach((r, id) => r.onclick = () => { V.selectPin(id); document.querySelector('.stage-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+document.getElementById('reset').onclick = () => location.reload();
+const fx = document.getElementById('fx');
+if (fx) fx.onclick = () => { const on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', String(on)); V.effects.forEach(e => e.on = on); };
+document.querySelector('.copy').onclick = e => { navigator.clipboard.writeText(document.querySelector('.code pre').innerText); e.target.textContent = 'copied'; setTimeout(() => e.target.textContent = 'copy', 1400); };
+</script></body></html>

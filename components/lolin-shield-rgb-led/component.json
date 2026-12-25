@@ -1,0 +1,115 @@
+{
+ "id": "lolin-shield-rgb-led",
+ "name": "LOLIN RGB LED shield (D1 mini)",
+ "category": "module",
+ "summary": "A D1 mini shield with seven WS2812B RGB LEDs in a chain. The data line comes from D4 (GPIO2) by default.",
+ "interfaces": [
+  "GPIO",
+  "RGB"
+ ],
+ "specs": [
+  [
+   "LEDs",
+   "7 x WS2812B-mini, 24-bit colour each (page)"
+  ],
+  [
+   "Data pin",
+   "D4 (GPIO2) by default; the page lists nine optional control pins"
+  ],
+  [
+   "Supply",
+   "+5V from the D1 mini (schematic)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D4",
+   "name": "D4 (GPIO2)",
+   "kind": "sig_in",
+   "text": "D4 (GPIO2): data input of the first LED (schematic: DATA, jumper SJ3, default D4 on the page). The LEDs run from +5V. Their data-input level is set by the LED datasheet, which is not in the sources, so this model does not wire the pin to the D1 mini.",
+   "tags": []
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "+5V from the D1 mini (header pin 9 on the schematic). It powers all seven LEDs. The page gives no supply range; this model uses 5 V only.",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (0 V). Share it with the D1 mini and every module you wire to this board.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "leds",
+   "name": "WS2812B chain (U1 to U7)",
+   "text": "Seven RGB LEDs, each with a driver. The data goes from one to the next (schematic)."
+  },
+  {
+   "id": "caps",
+   "name": "Decoupling capacitors C1 to C5",
+   "text": "Five 100 nF capacitors across the +5V and GND rails (schematic)."
+  },
+  {
+   "id": "jumpers",
+   "name": "Pad jumpers SJ1 to SJ3",
+   "text": "Solder jumpers that choose the header pad for the data line."
+  }
+ ],
+ "gotchas": [
+  "The data pin is not wired in this model because the LED data-input level is not in the sources. Check the level before you connect a 3.3 V pin.",
+  "The sources give no current figure for the seven LEDs. The sketch keeps the brightness at 40 of 255 for that reason.",
+  "The default data pad is D4. SJ1 offers D6, D5, D8 and D7; SJ2 offers D0, D1, D2 and D3 (schematic). Bridge only one.",
+  "The sketch needs the Adafruit NeoPixel library from the Arduino Library Manager."
+ ],
+ "model_notes": "Outline, holes and header pads use the D1 mini layout, which is approximate for this shield (no outline drawing in the sources). The header pins used (D4, 5V, GND) sit on the D1 mini pads of the right column. The LED chain, capacitors and jumpers are boxes placed by eye.",
+ "sources": [
+  {
+   "label": "LOLIN shield page",
+   "url": "https://www.wemos.cc/en/latest/d1_mini_shield/rgb_led.html",
+   "used_for": "features (7 WS2812B-mini LEDs, 9 optional control pins, default D4 = GPIO2)"
+  },
+  {
+   "label": "LOLIN shield schematic (PDF)",
+   "url": "https://www.wemos.cc/en/latest/_static/files/sch_rgb_led_v1.0.0.pdf",
+   "used_for": "the seven-LED data chain, the +5V and GND rails, the 100 nF capacitors, the SJ1 to SJ3 jumper pads"
+  },
+  {
+   "label": "LOLIN D1 mini dimension drawing (PDF)",
+   "url": "https://www.wemos.cc/en/latest/_static/files/dim_d1_mini_v4.0.0.pdf",
+   "used_for": "header column (+-11.43 mm) and row (7.7 mm to the first row, 2.54 mm pitch) positions"
+  },
+  {
+   "label": "LOLIN D1 mini pinout drawing",
+   "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_5_16x9.png",
+   "used_for": "which GPIO sits on each D1 mini header pad (D0 = 16, D5 = 14, D6 = 12, D7 = 13, D8 = 15, D1 = 5, D2 = 4, D3 = 0, D4 = 2)"
+  }
+ ],
+ "code": {
+  "title": "Rainbow on the RGB LED shield",
+  "fqbn": "esp8266:esp8266:d1_mini",
+  "libraries": [
+   "Adafruit NeoPixel"
+  ],
+  "file": "code/rgb_rainbow/rgb_rainbow.ino"
+ },
+ "wiring": [
+  {
+   "pin": "5V",
+   "to": "lolin-d1-mini:VBUS"
+  },
+  {
+   "pin": "GND",
+   "to": "lolin-d1-mini:GND"
+  }
+ ]
+}

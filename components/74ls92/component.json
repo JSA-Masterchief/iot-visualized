@@ -1,0 +1,261 @@
+{
+ "id": "74ls92",
+ "name": "74LS92 divide-by-twelve counter",
+ "category": "ic",
+ "summary": "A counter with a divide-by-2 stage and a divide-by-6 stage that can be chained into a divide-by-12.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.75 to 5.25 V"
+  ],
+  [
+   "Input high (VIH min)",
+   "2 V"
+  ],
+  [
+   "Input low (VIL max)",
+   "0.8 V"
+  ],
+  [
+   "Output high (IOH max)",
+   "-400 uA"
+  ],
+  [
+   "Output low (IOL max)",
+   "8 mA"
+  ],
+  [
+   "Count frequency, A input (max)",
+   "32 MHz"
+  ],
+  [
+   "Count frequency, B input (max)",
+   "16 MHz"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CKB",
+   "name": "CKB",
+   "kind": "sig_in",
+   "text": "Clock input B, the divide-by-6 stage (pin 1).",
+   "tags": [
+    "pin 1"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "NC1",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection (pin 2).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "NC2",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection (pin 3).",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "NC3",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection (pin 4).",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 4.75 to 5.25 V (5 V only: LS parts are not safe on 3.3 V). Put a 100 nF capacitor from here to GND, close to the chip.",
+   "tags": [
+    "pin 5",
+    "4.75-5.25 V"
+   ],
+   "accepts": [
+    4.75,
+    5.25
+   ]
+  },
+  {
+   "id": "R01",
+   "name": "R0(1)",
+   "kind": "sig_in",
+   "text": "Reset input 1, active HIGH (pin 6). Both R0 inputs HIGH clear the counter.",
+   "tags": [
+    "pin 6"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "R02",
+   "name": "R0(2)",
+   "kind": "sig_in",
+   "text": "Reset input 2, active HIGH (pin 7).",
+   "tags": [
+    "pin 7"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "QD",
+   "name": "QD",
+   "kind": "sig_out",
+   "text": "Counter output QD (pin 8).",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QC",
+   "name": "QC",
+   "kind": "sig_out",
+   "text": "Counter output QC (pin 9).",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "QB",
+   "name": "QB",
+   "kind": "sig_out",
+   "text": "Counter output QB (pin 11).",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QA",
+   "name": "QA",
+   "kind": "sig_out",
+   "text": "Counter output QA (pin 12), the divide-by-2 output.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC4",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection (pin 13).",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "CKA",
+   "name": "CKA",
+   "kind": "sig_in",
+   "text": "Clock input A, the divide-by-2 stage (pin 14).",
+   "tags": [
+    "pin 14"
+   ],
+   "min_high_v": 2.0
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Bipolar TTL divide-by-twelve counter (divide-by-2 plus divide-by-6 stages)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Pin 12 is QA (divide-by-2) and pin 14 is CKA. For a full divide-by-12, QA must be wired to CKB (pin 1): that wire is not in this model.",
+  "Pins 2, 3, 4 and 13 have no internal connection. Pin 5 is VCC and pin 10 is GND.",
+  "Both reset inputs (pins 6 and 7) must be HIGH to clear the counter. Leave one LOW and the reset does nothing.",
+  "LS inputs float HIGH: an open input reads as 1. Tie unused inputs to GND or 5V on purpose."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet's pin drawing (top view, pin 1 at the notch). Supply and input/output limits follow the recommended-operating-conditions table of the same datasheet. The sketch counts on CKA only; a divide-by-12 needs the QA to CKB connection, which is not in the wiring list.",
+ "sources": [
+  {
+   "label": "TI SN74LS92 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls92.pdf",
+   "used_for": "pin numbers, function, recommended operating conditions"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Divide a clock by 2 with a 74LS92",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ls5_74ls92/ls5_74ls92.ino"
+ },
+ "logic_v": 5.0,
+ "outputs_note": "A 74LS output is guaranteed HIGH only down to 2.4 V to 2.7 V at its rated IOH (see the datasheet's VOH row). An Arduino Uno reads HIGH only above about 3.0 V, so a weak 74LS output can read as LOW. Check the level before you trust it.",
+ "wiring": [
+  {
+   "pin": "CKA",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "QA",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "CKB",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "R01",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "R02",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

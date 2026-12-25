@@ -1,0 +1,234 @@
+{
+ "id": "waveshare-pico-lcd-1-3",
+ "name": "Waveshare Pico-LCD-1.3",
+ "category": "display",
+ "summary": "A 1.3 inch 240 x 240 colour LCD for the Raspberry Pi Pico with four keys and a joystick, all on Pico GPIO.",
+ "interfaces": [
+  "SPI",
+  "GPIO"
+ ],
+ "specs": [
+  [
+   "Display",
+   "1.3 inch, 65K colours, 240 x 240 pixels (wiki)"
+  ],
+  [
+   "Interface",
+   "4-wire SPI (wiki)"
+  ],
+  [
+   "Inputs",
+   "keys A, B, X, Y and a 5-way joystick (up, down, left, right, press) (wiki table)"
+  ],
+  [
+   "Outline",
+   "26.5 x 52.00 mm (wiki dimension line)"
+  ],
+  [
+   "Display size",
+   "23.4 x 23.4 mm (wiki)"
+  ]
+ ],
+ "gotchas": [
+  "The keys and joystick use GP15 to GP21 and GP2, GP3, GP16 and GP18 to GP20. A module on any of those pins will clash with them.",
+  "The wiki does not give a supply voltage range for this module. Do not assume the Pico's VSYS range.",
+  "The wiki does not say how the keys and joystick are wired (pull-up or pull-down). Check the schematic before reading them.",
+  "The wiki table spells the down key 'DOWM'. The pin is GP18, as the table's pin column shows."
+ ],
+ "model_notes": "Outline (26.5 x 52 mm) and the display size (23.4 x 23.4 mm) come from the wiki's dimension and specification text. All pin names and Pico pins come from the wiki's connection table. The LCD glass, the four keys and the joystick are placed by eye; their positions are approximate. The board thickness and socket height are standard values.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: Pico-LCD-1.3",
+   "url": "https://www.waveshare.com/wiki/Pico-LCD-1.3",
+   "used_for": "connection table (LCD on GP8 to GP13, keys A/B/X/Y on GP15/GP17/GP19/GP21, joystick on GP2/GP16/GP18/GP20/GP3), outline 26.5 x 52 mm, display size 23.4 x 23.4 mm"
+  },
+  {
+   "label": "Raspberry Pi Pico datasheet (PDF)",
+   "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+   "used_for": "40-pin numbering: which Pico pin is GP8, GP20, VSYS, 3V3 and the GND pins (socket layout)"
+  }
+ ],
+ "code": {
+  "title": "Fade the backlight on GP13",
+  "fqbn": "rp2040:rp2040:rpipico",
+  "libraries": [],
+  "file": "code/backlight_fade/backlight_fade.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND_38",
+   "to": "raspberry-pi-pico:GND_38"
+  },
+  {
+   "pin": "VSYS",
+   "to": "raspberry-pi-pico:VSYS"
+  },
+  {
+   "pin": "GP8",
+   "to": "raspberry-pi-pico:GP8"
+  },
+  {
+   "pin": "GP9",
+   "to": "raspberry-pi-pico:GP9"
+  },
+  {
+   "pin": "GP10",
+   "to": "raspberry-pi-pico:GP10"
+  },
+  {
+   "pin": "GP11",
+   "to": "raspberry-pi-pico:GP11"
+  },
+  {
+   "pin": "GP12",
+   "to": "raspberry-pi-pico:GP12"
+  },
+  {
+   "pin": "GP13",
+   "to": "raspberry-pi-pico:GP13"
+  }
+ ],
+ "pins": [
+  {
+   "id": "GND_38",
+   "name": "GND_38",
+   "kind": "gnd",
+   "text": "Ground. The wiki table connects the module's GND to the Pico's GND.",
+   "tags": []
+  },
+  {
+   "id": "VSYS",
+   "name": "VSYS",
+   "kind": "lead",
+   "text": "VCC on the module, fed from VSYS (wiki table: 'Power input'). The wiki gives no supply voltage range for this module, so none is stated here.",
+   "tags": []
+  },
+  {
+   "id": "GP8",
+   "name": "GP8",
+   "kind": "sig_in",
+   "text": "DC: data or command select, high for data, low for command (wiki table: GP8).",
+   "tags": []
+  },
+  {
+   "id": "GP9",
+   "name": "GP9",
+   "kind": "sig_in",
+   "text": "CS: chip select, active low (wiki table: GP9).",
+   "tags": []
+  },
+  {
+   "id": "GP10",
+   "name": "GP10",
+   "kind": "sig_in",
+   "text": "CLK: SPI clock (wiki table: GP10).",
+   "tags": []
+  },
+  {
+   "id": "GP11",
+   "name": "GP11",
+   "kind": "sig_in",
+   "text": "DIN: SPI data from the Pico to the LCD (wiki table: GP11, MOSI).",
+   "tags": []
+  },
+  {
+   "id": "GP12",
+   "name": "GP12",
+   "kind": "sig_in",
+   "text": "RST: LCD reset, active low (wiki table: GP12).",
+   "tags": []
+  },
+  {
+   "id": "GP13",
+   "name": "GP13",
+   "kind": "sig_in",
+   "text": "BL: backlight control (wiki table: GP13).",
+   "tags": []
+  },
+  {
+   "id": "GP15",
+   "name": "GP15",
+   "kind": "sig_out",
+   "text": "Key A (wiki table: 'User key A'). The key is a switch on the module; the wiki gives no polarity, so check the schematic before choosing pull-up or pull-down.",
+   "tags": []
+  },
+  {
+   "id": "GP17",
+   "name": "GP17",
+   "kind": "sig_out",
+   "text": "Key B (wiki table: 'User key B'). The wiki gives no polarity.",
+   "tags": []
+  },
+  {
+   "id": "GP19",
+   "name": "GP19",
+   "kind": "sig_out",
+   "text": "Key X (wiki table: 'User key X'). The wiki gives no polarity.",
+   "tags": []
+  },
+  {
+   "id": "GP21",
+   "name": "GP21",
+   "kind": "sig_out",
+   "text": "Key Y (wiki table: 'User key Y'). The wiki gives no polarity.",
+   "tags": []
+  },
+  {
+   "id": "GP2",
+   "name": "GP2",
+   "kind": "sig_out",
+   "text": "Joystick up (wiki table: 'Joystick up').",
+   "tags": []
+  },
+  {
+   "id": "GP18",
+   "name": "GP18",
+   "kind": "sig_out",
+   "text": "Joystick down (wiki table lists it as 'DOWM', a typo for DOWN).",
+   "tags": []
+  },
+  {
+   "id": "GP16",
+   "name": "GP16",
+   "kind": "sig_out",
+   "text": "Joystick left (wiki table: 'Joystick left').",
+   "tags": []
+  },
+  {
+   "id": "GP20",
+   "name": "GP20",
+   "kind": "sig_out",
+   "text": "Joystick right (wiki table: 'Joystick right').",
+   "tags": []
+  },
+  {
+   "id": "GP3",
+   "name": "GP3",
+   "kind": "sig_out",
+   "text": "Joystick press (wiki table: 'Joystick pressed', called CTRL in the wiki).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "lcd",
+   "name": "1.3 inch LCD",
+   "text": "The 240 x 240 colour display on the front, driven over SPI from GP8 to GP12 and dimmed on GP13."
+  },
+  {
+   "id": "keys",
+   "name": "Keys A, B, X, Y",
+   "text": "Four push keys on the front, wired to GP15, GP17, GP19 and GP21."
+  },
+  {
+   "id": "joystick",
+   "name": "Joystick",
+   "text": "A five-way joystick: up GP2, down GP18, left GP16, right GP20, press GP3."
+  },
+  {
+   "id": "socket",
+   "name": "2x20 socket",
+   "text": "A row of female sockets that the board plugs onto. Each pin sits on the Pico pin of the same number."
+  }
+ ]
+}

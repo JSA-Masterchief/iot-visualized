@@ -1,0 +1,144 @@
+{
+ "id": "m5-hat-spk2",
+ "name": "M5Stack Hat SPK2",
+ "category": "output",
+ "summary": "A 1 W speaker Hat for StickC with a MAX98357A I2S amplifier. The host sends digital audio over I2S, 8 kHz to 96 kHz.",
+ "interfaces": [
+  "I2S"
+ ],
+ "camera": [
+  27.2,
+  36.0,
+  34
+ ],
+ "specs": [
+  [
+   "Amplifier",
+   "MAX98357A, I2S digital input"
+  ],
+  [
+   "Speaker",
+   "1 W mono"
+  ],
+  [
+   "Bit depth",
+   "16, 24 or 32 bits"
+  ],
+  [
+   "Sample rate",
+   "8 kHz to 96 kHz"
+  ],
+  [
+   "Supply",
+   "3.3 V from the host 3V3 pin"
+  ],
+  [
+   "Product size",
+   "24.0 x 18.6 x 13.7 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V on the Hat-Bus (docs). The host supplies it; the example takes it from the board's 3V3 pin.",
+   "tags": [
+    "bus pin"
+   ],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "I2S_LRCK",
+   "name": "I2S_LRCK",
+   "kind": "sig_in",
+   "text": "I2S word select (left/right clock) on the Hat-Bus (docs name it I2S_LRCK).",
+   "tags": [
+    "bus pin"
+   ]
+  },
+  {
+   "id": "I2S_DOUT",
+   "name": "I2S_DOUT",
+   "kind": "sig_in",
+   "text": "I2S audio data on the Hat-Bus (docs name it I2S_DOUT). The amplifier receives it, so the host's data-out pin goes here.",
+   "tags": [
+    "bus pin"
+   ]
+  },
+  {
+   "id": "I2S_BCLK",
+   "name": "I2S_BCLK",
+   "kind": "sig_in",
+   "text": "I2S bit clock on the Hat-Bus (docs name it I2S_BCLK).",
+   "tags": [
+    "bus pin"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground on the Hat-Bus.",
+   "tags": [
+    "bus pin"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "amp",
+   "name": "MAX98357A",
+   "text": "The I2S amplifier that drives the speaker. It has no analog input."
+  },
+  {
+   "id": "speaker",
+   "name": "1 W speaker",
+   "text": "The mono speaker."
+  }
+ ],
+ "gotchas": [
+  "This Hat is I2S, not analog. A PWM or DAC pin does not drive it; the sketch sends I2S frames.",
+  "The docs name the audio line I2S_DOUT. Connect the host's I2S data-out pin to it, not the data-in pin.",
+  "The docs give short-circuit and thermal protection. They do not give a volume setting: keep the sound level in your sketch."
+ ],
+ "model_notes": "Overall size 24.0 x 18.6 x 13.7 mm is exact, from the docs Product Size. The Hat-Bus pin names and their front-view order are from the docs PinMap text. The bus pin positions along the bottom edge are placed by eye (about 0.5 mm). The chips, the case and the parts on top are simple boxes, placed by eye. The speaker is a box here, placed by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Hat SPK2",
+   "url": "https://docs.m5stack.com/en/hat/Hat_SPK2",
+   "used_for": "Hat-Bus pin names (front-view PinMap text), I2C address, specifications and Product Size, read from this page"
+  }
+ ],
+ "code": {
+  "title": "Play a 1 kHz tone over I2S",
+  "fqbn": "esp32:esp32:esp32",
+  "libraries": [],
+  "file": "code/hat_spk2_tone/hat_spk2_tone.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "esp32-devkitc:J2_1"
+  },
+  {
+   "pin": "GND",
+   "to": "esp32-devkitc:J3_1"
+  },
+  {
+   "pin": "I2S_BCLK",
+   "to": "esp32-devkitc:J2_10"
+  },
+  {
+   "pin": "I2S_LRCK",
+   "to": "esp32-devkitc:J2_9"
+  },
+  {
+   "pin": "I2S_DOUT",
+   "to": "esp32-devkitc:J2_11"
+  }
+ ]
+}

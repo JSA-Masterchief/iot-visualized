@@ -1,0 +1,180 @@
+{
+ "id": "dfrobot-pm25-laser-sen0177",
+ "name": "DFRobot Gravity laser PM2.5 air quality sensor (SEN0177)",
+ "category": "sensor",
+ "summary": "A 65 x 42 x 23 mm laser particle sensor with a serial output. Every second it sends a 32-byte frame with PM1.0, PM2.5 and PM10 readings.",
+ "interfaces": [
+  "UART"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "4.95 V to 5.05 V (wiki)"
+  ],
+  [
+   "Maximum current",
+   "120 mA (wiki)"
+  ],
+  [
+   "Standby current",
+   "200 uA or less (wiki)"
+  ],
+  [
+   "Measuring range",
+   "0 to 999 ug/m3 (wiki)"
+  ],
+  [
+   "Particle sizes",
+   "0.3 to 1.0, 1.0 to 2.5 and 2.5 to 10 um (wiki)"
+  ],
+  [
+   "Response time",
+   "10 s or less (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-20 C to 50 C (wiki)"
+  ],
+  [
+   "Operating humidity",
+   "0 to 99 % RH (wiki); 0 to 80 % (datasheet)"
+  ],
+  [
+   "Serial",
+   "9600 baud, no parity, 1 stop bit, 32-byte frame (datasheet)"
+  ],
+  [
+   "Size",
+   "65 x 42 x 23 mm (wiki); 46 x 35 x 20 mm (datasheet)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power input, 4.95 V to 5.05 V (wiki pin 1). The datasheet asks for a stable 5 V (pin 1, power).",
+   "tags": [],
+   "accepts": [
+    4.95,
+    5.05
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki pin 2).",
+   "tags": []
+  },
+  {
+   "id": "SET",
+   "name": "SET",
+   "kind": "sig_in",
+   "text": "Mode input, 3.3 V logic (wiki pin 3, SET). SET = 1 is continuous sampling and SET = 0 is low-power standby (datasheet).",
+   "tags": []
+  },
+  {
+   "id": "RXD",
+   "name": "RXD",
+   "kind": "sig_in",
+   "text": "Serial receive pin, 3.3 V logic (wiki pin 4). Not used by the example, which only reads.",
+   "tags": []
+  },
+  {
+   "id": "TXD",
+   "name": "TXD",
+   "kind": "sig_out",
+   "text": "Serial transmit pin, 3.3 V logic (wiki pin 5). Sends a 32-byte frame each sample (datasheet).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "ctl",
+   "text": "Reset, low resets the module (wiki pin 6). The datasheet says it need not be used when hanging or pulled high, so it is left unconnected.",
+   "tags": []
+  },
+  {
+   "id": "NC_1",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Empty pin (wiki pins 7 and 8).",
+   "tags": []
+  },
+  {
+   "id": "NC_2",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Empty pin (wiki pins 7 and 8).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "Laser sensing chamber",
+   "text": "The optical chamber that counts particles in the air sample. The datasheet describes the principle as laser scattering."
+  },
+  {
+   "id": "laser",
+   "name": "Laser and detector",
+   "text": "The laser and the light detector inside the chamber. The wiki does not describe them."
+  },
+  {
+   "id": "connector",
+   "name": "Front connector",
+   "text": "The pin row on the front face (VCC, GND, SET, RXD, TXD, RESET and two empty pins)."
+  }
+ ],
+ "gotchas": [
+  "The wiki asks for 4.95 to 5.05 V with ripple under 100 mV, and at least 5 V at 200 mA. A USB port or an Uno's 5 V pin may not hold that, so use a regulated 5 V supply for real readings.",
+  "The wiki gives 0 to 99 % RH and the datasheet gives 0 to 80 % RH. Treat 80 % as the limit the datasheet gives.",
+  "The wiki gives a housing of 65 x 42 x 23 mm and the datasheet gives 46 x 35 x 20 mm. Measure the module you have before you design a mount.",
+  "SET is a 3.3 V input. The example ties it to the Uno's 3V3 pin so the sensor samples continuously. The Uno's D0 and D1 are the USB serial pins, so the sketch uses SoftwareSerial on D2 and D3 instead."
+ ],
+ "model_notes": "Supply range, current, measuring range, particle sizes, response time, temperature and the pin names are from the wiki's specification and pinout tables; the pin table matches the datasheet's table. The 9600 baud serial, the 32-byte frame, the PM1.0, PM2.5 and PM10 positions and the 16-bit checksum (sum of the first 30 bytes) are from the HK-A5 datasheet linked from the SEN0177 wiki page. The wiki and the datasheet disagree on size and humidity; both figures are shown. The housing and inlet are simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0177 wiki",
+   "url": "https://wiki.dfrobot.com/sen0177/",
+   "used_for": "specs (4.95 to 5.05 V, 120 mA, 200 uA standby, 0 to 999 ug/m3, particle sizes, 10 s response, -20 to 50 C, 0 to 99 % RH, 65 x 42 x 23 mm), pinout table (VCC, GND, SET, RXD, TXD, RESET, NC), power quality text"
+  },
+  {
+   "label": "DFRobot SEN0177 HK-A5 datasheet",
+   "url": "https://dfimg.dfrobot.com/wiki/19421/SEN0177_laser-pm-air-quality-sensor_datasheet_V1.0.pdf",
+   "used_for": "9600 baud, 32-byte frame starting 0x42 0x4D, data 1 (PM1.0), data 2 (PM2.5), data 3 (PM10), 16-bit check code, SET and RESET behaviour, 0 to 80 % RH, 46 x 35 x 20 mm"
+  }
+ ],
+ "code": {
+  "title": "Print PM1.0, PM2.5 and PM10",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_pm/read_pm.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SET",
+   "to": "arduino-uno-r3:3V3",
+   "tie": true
+  },
+  {
+   "pin": "TXD",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

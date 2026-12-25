@@ -1,0 +1,98 @@
+{
+ "id": "irf630",
+ "name": "IRF630 N-channel MOSFET (ST)",
+ "category": "basic",
+ "summary": "A 200 V, 9 A N-channel MOSFET in TO-220 for mains-free switching and DC-DC converters. Not a logic-level part.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Drain-source voltage (VDS)",
+   "200 V"
+  ],
+  [
+   "On resistance (RDS(on))",
+   "0.40 Ohm max"
+  ],
+  [
+   "Drain current",
+   "9 A"
+  ],
+  [
+   "Package",
+   "TO-220"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Control input (pin 1). Not logic-level; a 10 V drive gives the rated resistance.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "To the low side of the load (pin 2). The metal tab is also the drain.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "To ground (pin 3).",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (drain)",
+   "text": "Electrically the drain. Insulate it if it touches a grounded heatsink."
+  },
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: G, D, S from left to right."
+  }
+ ],
+ "gotchas": [
+  "At 4 A, 0.40 Ohm dissipates about 6.4 W (I squared times R), so it needs a heatsink.",
+  "Not a logic-level part: the sheet gives its resistance at a 10 V gate.",
+  "The tab is the drain. A chassis or heatsink at ground needs insulation."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; the pin order follows the datasheet's pin marks.",
+ "sources": [
+  {
+   "label": "STMicroelectronics IRF630 datasheet (PDF)",
+   "url": "https://www.st.com/resource/en/datasheet/irf630.pdf",
+   "used_for": "pin order (D(2, TAB), G(1), S(3)), 200 V, 0.40 Ohm, 9 A"
+  },
+  {
+   "label": "KiCad footprint TO-220-3_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+   "used_for": "lead spacing, body outline"
+  }
+ ],
+ "code": {
+  "title": "Switch a 200 V-class load",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_irf630/switch_irf630.ino"
+ },
+ "wiring": []
+}

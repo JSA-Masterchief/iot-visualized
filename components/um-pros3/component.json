@@ -1,0 +1,374 @@
+{
+ "id": "um-pros3",
+ "name": "Unexpected Maker ProS3",
+ "category": "board",
+ "summary": "A pro-format ESP32-S3 board with 16 MB flash, 8 MB PSRAM, LiPo charging and a STEMMA QT connector. 27 GPIO are on the pads.",
+ "interfaces": [
+  "GPIO",
+  "ADC",
+  "touch",
+  "I2C",
+  "SPI",
+  "UART",
+  "PWM",
+  "JTAG"
+ ],
+ "specs": [
+  [
+   "Processor",
+   "ESP32-S3, dual-core LX7, up to 240 MHz (product page)"
+  ],
+  [
+   "Flash",
+   "16 MB QSPI (product page)"
+  ],
+  [
+   "PSRAM",
+   "8 MB QSPI (product page)"
+  ],
+  [
+   "Wireless",
+   "Wi-Fi 4 and Bluetooth LE 5 (product page)"
+  ],
+  [
+   "GPIO",
+   "27 pads, labelled on the pinout card (product page: GPIO 27)"
+  ],
+  [
+   "Battery",
+   "1S LiPo charging, I2C fuel gauge (product page); card: VBAT MAX 4.2 V"
+  ],
+  [
+   "Power input",
+   "5 V on USB-C; 3V3 pads are MAX 3V3 IN (pinout card)"
+  ],
+  [
+   "Board",
+   "17 pads per side, 2.54 mm pitch, 15.24 mm between rows (footprint ProS3_TH.kicad_mod)"
+  ]
+ ],
+ "gotchas": [
+  "The 3V3.2 pad is labelled LDO2 and OUT ONLY on the card. It is an output, so do not power the board through it.",
+  "IO0 and IO3 are strapping pins (pinout card): check the ESP32-S3 datasheet before using them during boot.",
+  "The card marks MTCK, MTDO, MTDI and MTMS as JTAG pins. Avoid them for other jobs if you need JTAG.",
+  "The GPIO pads are 3.3 V logic (ESP32-S3 I/O; the card's 3V3 rail is 3.3 V). A 5 V sensor output needs a level shifter or a divider."
+ ],
+ "sources": [
+  {
+   "label": "UM product page: ProS3",
+   "url": "https://www.unexpectedmaker.com/pros3",
+   "used_for": "features, 16 MB flash and 8 MB PSRAM, 27 GPIO, LiPo charging, STEMMA QT connector"
+  },
+  {
+   "label": "ProS3 pinout card (PNG)",
+   "url": "https://raw.githubusercontent.com/UnexpectedMaker/esp32s3/main/Pinout%20Cards/ProS3_Pin_Reference.png",
+   "used_for": "pad names and order, pin functions, strapping pins and JTAG pins"
+  },
+  {
+   "label": "ProS3 KiCad footprint (through-hole)",
+   "url": "https://raw.githubusercontent.com/UnexpectedMaker/esp32s3/main/kicad/footprints/ProS3_TH.kicad_mod",
+   "used_for": "pad rows (2.54 mm pitch, 15.24 mm between rows) and pad numbers"
+  },
+  {
+   "label": "ProS3 KiCad symbol",
+   "url": "https://raw.githubusercontent.com/UnexpectedMaker/esp32s3/main/kicad/symbols/ProS3.kicad_sym",
+   "used_for": "pin name check"
+  },
+  {
+   "label": "ProS3 schematic (PDF)",
+   "url": "https://raw.githubusercontent.com/UnexpectedMaker/esp32s3/main/schematics/schematic-pros3.pdf",
+   "used_for": "listed for the power nets; not read in detail"
+  },
+  {
+   "label": "UM GitHub repo esp32s3",
+   "url": "https://github.com/UnexpectedMaker/esp32s3",
+   "used_for": "source of the pinout card, footprint and symbol"
+  }
+ ],
+ "code": {
+  "title": "Blink GPIO 1 and print a counter",
+  "fqbn": "esp32:esp32:um_pros3",
+  "libraries": [],
+  "file": "code/blink_serial/blink_serial.ino"
+ },
+ "model_notes": "The pad positions are exact: they come from the KiCad footprint ProS3_TH.kicad_mod, and the pad names come from the pinout card. The board outline (17.8 x 51.7 mm) is measured from the card by scale, so it is approximate. The ESP32-S3 chip, USB-C shell, buttons, RGB LED and battery connector are simplified boxes placed by eye from the card.",
+ "max_input_v": 3.3,
+ "logic_v": 3.3,
+ "pins": [
+  {
+   "id": "VBAT",
+   "name": "VBAT",
+   "kind": "lead",
+   "text": "Battery pad, top right. The card reads 1S LiPo, MAX 4.2 V. The card does not state a minimum, so no lower limit is given here.",
+   "tags": [
+    "battery"
+   ]
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground pad, second from the top on the right side (square pad on the card).",
+   "tags": []
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V pad, labelled MAX 5V IN / IN OUT on the card.",
+   "tags": [],
+   "volts": 5.0
+  },
+  {
+   "id": "3V3_1",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V pad, labelled 3V3.1 and MAX 3V3 IN / IN OUT on the card.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "IO1",
+   "name": "IO1",
+   "kind": "gpio",
+   "text": "GPIO 1, also D1, A0, touch 1, ADC1 channel 0 and RTC-IO1 on the card. This is the pin the sketch blinks.",
+   "tags": []
+  },
+  {
+   "id": "IO2",
+   "name": "IO2",
+   "kind": "gpio",
+   "text": "GPIO 2, also D2, A1, touch 2, ADC1 channel 1 and RTC-IO2 on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO3",
+   "name": "IO3",
+   "kind": "strap",
+   "text": "GPIO 3, also D3, A2, touch 3, ADC1 channel 2 and RTC-IO3 on the card. IO3 is a strapping pin: check the ESP32-S3 datasheet before using it at boot.",
+   "tags": []
+  },
+  {
+   "id": "IO4",
+   "name": "IO4",
+   "kind": "gpio",
+   "text": "GPIO 4, also D4, A3, touch 4, ADC1 channel 3 and RTC-IO4 on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO5",
+   "name": "IO5",
+   "kind": "gpio",
+   "text": "GPIO 5, also D5, A4, touch 5, ADC1 channel 4 and RTC-IO5 on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO21",
+   "name": "IO21",
+   "kind": "gpio",
+   "text": "GPIO 21, also D21 and RTC-IO21 on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO0",
+   "name": "IO0",
+   "kind": "strap",
+   "text": "GPIO 0, also D0 and RTC-IO0 on the card. IO0 is a strapping pin: the card says to check the ESP32-S3 datasheet before using it during boot.",
+   "tags": []
+  },
+  {
+   "id": "3V3_2",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V pad, labelled LDO2 and OUT ONLY on the card. It is an output, so do not feed it.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "IO16",
+   "name": "IO16",
+   "kind": "gpio",
+   "text": "GPIO 16, also D16, A15, ADC2 channel 5 and RTC-IO16 on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO15",
+   "name": "IO15",
+   "kind": "gpio",
+   "text": "GPIO 15, also D15, A14, ADC2 channel 4 and RTC-IO15 on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO14",
+   "name": "IO14",
+   "kind": "gpio",
+   "text": "GPIO 14, also D14, A13, touch 14, ADC2 channel 3 and RTC-IO14 on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO13",
+   "name": "IO13",
+   "kind": "gpio",
+   "text": "GPIO 13, also D13, A12, touch 13, ADC2 channel 2 and RTC-IO13 on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO12",
+   "name": "IO12",
+   "kind": "gpio",
+   "text": "GPIO 12, also D12, A11, touch 12, ADC2 channel 1 and RTC-IO12 on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO35",
+   "name": "IO35",
+   "kind": "flash",
+   "text": "GPIO 35, labelled SPI MO (D35) on the card. ",
+   "tags": []
+  },
+  {
+   "id": "IO37",
+   "name": "IO37",
+   "kind": "flash",
+   "text": "GPIO 37, labelled SPI MI (D37) on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO36",
+   "name": "IO36",
+   "kind": "flash",
+   "text": "GPIO 36, labelled SPI SCK (D36) on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO34",
+   "name": "IO34",
+   "kind": "gpio",
+   "text": "GPIO 34, D34 on the card. No ADC, touch or SPI label for this pin.",
+   "tags": []
+  },
+  {
+   "id": "IO9",
+   "name": "IO9",
+   "kind": "gpio",
+   "text": "GPIO 9, D9, A8, touch 9, ADC1 channel 8, RTC-IO9 and labelled SCL (I2C clock) on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO8",
+   "name": "IO8",
+   "kind": "gpio",
+   "text": "GPIO 8, D8, A7, touch 8, ADC1 channel 7, RTC-IO8 and labelled SDA (I2C data) on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO7",
+   "name": "IO7",
+   "kind": "gpio",
+   "text": "GPIO 7, D7, A6, touch 7, ADC1 channel 6 and RTC-IO7 on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO6",
+   "name": "IO6",
+   "kind": "gpio",
+   "text": "GPIO 6, D6, A5, touch 6, ADC1 channel 5 and RTC-IO6 on the card.",
+   "tags": []
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "ctl",
+   "text": "Reset pad. The card labels it RESET.",
+   "tags": []
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground pad, below RESET on the left side (square pad on the card).",
+   "tags": []
+  },
+  {
+   "id": "IO43",
+   "name": "TX",
+   "kind": "uart",
+   "text": "GPIO 43, D43, labelled TX on the card. Default serial transmit. It goes to the RX of the other device.",
+   "tags": []
+  },
+  {
+   "id": "IO44",
+   "name": "RX",
+   "kind": "uart",
+   "text": "GPIO 44, D44, labelled RX on the card. Default serial receive. It takes the TX of the other device.",
+   "tags": []
+  },
+  {
+   "id": "IO38",
+   "name": "IO38",
+   "kind": "gpio",
+   "text": "GPIO 38, D38 on the card. No ADC or touch label for this pin.",
+   "tags": []
+  },
+  {
+   "id": "IO39",
+   "name": "MTCK",
+   "kind": "gpio",
+   "text": "GPIO 39, D39, labelled MTCK (JTAG clock) on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO40",
+   "name": "MTDO",
+   "kind": "gpio",
+   "text": "GPIO 40, D40, labelled MTDO (JTAG data out) on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO41",
+   "name": "MTDI",
+   "kind": "gpio",
+   "text": "GPIO 41, D41, labelled MTDI (JTAG data in) on the card.",
+   "tags": []
+  },
+  {
+   "id": "IO42",
+   "name": "MTMS",
+   "kind": "gpio",
+   "text": "GPIO 42, D42, labelled MTMS (JTAG mode select) on the card.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "mcu",
+   "name": "ESP32-S3 chip",
+   "text": "The processor, under the middle of the board (product page: ESP32-S3, 16 MB flash, 8 MB PSRAM)."
+  },
+  {
+   "id": "usb",
+   "name": "USB-C port",
+   "text": "The USB-C connector on the top edge."
+  },
+  {
+   "id": "rst",
+   "name": "RST button",
+   "text": "Reset button, labelled RST on the card."
+  },
+  {
+   "id": "boot",
+   "name": "BOOT button",
+   "text": "Boot button, labelled BOOT on the card."
+  },
+  {
+   "id": "rgb",
+   "name": "RGB LED",
+   "text": "A NeoPixel-type RGB LED on the bottom-left of the board. The card lists its data line as IO18."
+  },
+  {
+   "id": "vbat",
+   "name": "Battery connector",
+   "text": "The battery connector on the bottom edge. The card labels the pad VBAT."
+  }
+ ]
+}

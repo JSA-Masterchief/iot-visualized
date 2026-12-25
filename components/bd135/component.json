@@ -1,0 +1,112 @@
+{
+ "id": "bd135",
+ "name": "BD135 NPN power transistor",
+ "category": "basic",
+ "summary": "A medium-power NPN transistor in a plastic SOT-32 case with a metal tab. It switches up to 1.5 A, enough for a small motor, a lamp or a relay.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "NPN, medium power"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "45 V"
+  ],
+  [
+   "Collector current",
+   "1.5 A continuous"
+  ],
+  [
+   "Power",
+   "12.5 W at case 25 C; 1.25 W at ambient 25 C"
+  ],
+  [
+   "Package",
+   "SOT-32 (TO-126 style)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 1. To ground in a low-side switch.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 2, and also the metal tab. Connect the load's low side here. The tab is the collector, so insulate it from a grounded heatsink.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 3. The control input. Always put a resistor in series (about 1 kOhm from a 5 V pin) to limit the base current.",
+   "tags": [
+    "pin 3"
+   ],
+   "warn": true
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "The NPN chip, bonded to the metal tab."
+  },
+  {
+   "id": "tab",
+   "name": "Metal tab (collector)",
+   "text": "Carries the collector current and is the heatsink mounting point."
+  }
+ ],
+ "gotchas": [
+  "BD135 is NPN and its partner BD136 is PNP. They are not interchangeable: an NPN is switched from the ground side, a PNP from the supply side.",
+  "The 12.5 W rating needs the tab on a heatsink. In free air the sheet gives only 1.25 W, so keep the current well below 1.5 A without one.",
+  "The tab is the collector: insulate it if it touches a grounded chassis."
+ ],
+ "model_notes": "Approximate TO-126 (SOT-32) outline, the same custom model as BD139. Pin order and ratings come from the ON Semiconductor datasheet text (the sheet calls the case TO-225, CASE 77-09).",
+ "sources": [
+  {
+   "label": "onsemi BD135 datasheet (PDF)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/bd135-d.pdf",
+   "used_for": "pin order (1 emitter, 2 collector and tab, 3 base), 45 V, 1.5 A, 12.5 W and 1.25 W ratings"
+  },
+  {
+   "label": "onsemi BD136 datasheet, same case family (PDF)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/bd136-d.pdf",
+   "used_for": "complementary pair check"
+  }
+ ],
+ "code": {
+  "title": "Switch a motor or lamp",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_bd135/switch_bd135.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "1 kOhm"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

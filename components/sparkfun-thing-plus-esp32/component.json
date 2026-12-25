@@ -1,0 +1,333 @@
+{
+ "id": "sparkfun-thing-plus-esp32",
+ "name": "SparkFun ESP32 Thing Plus WROOM, Micro-B (SparkFun)",
+ "category": "board",
+ "summary": "An ESP32 board with Wi-Fi and Bluetooth, a USB micro-B port, a LiPo charger and a Qwiic connector. Use it to build a connected project with a battery.",
+ "interfaces": [
+  "UART",
+  "I2C",
+  "SPI"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  41,
+  83,
+  78
+ ],
+ "specs": [
+  [
+   "Module",
+   "ESP32-WROOM-32D (pinout picture); the Eagle file lists it as ESP-WROOM-32NARROW"
+  ],
+  [
+   "Processor",
+   "dual-core Xtensa 32-bit LX6, up to 240 MHz, 520 kB SRAM, 16 MB external flash (pinout picture)"
+  ],
+  [
+   "Wireless",
+   "Wi-Fi 802.11 b/g/n, Bluetooth 4.2 / BLE (pinout picture)"
+  ],
+  [
+   "Power in",
+   "USB micro-B 5 V on VUSB (guide: 5.8 V maximum); a single-cell LiPo on VBAT (guide)"
+  ],
+  [
+   "Regulator",
+   "3.3 V at 600 mA, AP2112K-3.3V (pinout picture and schematic)"
+  ],
+  [
+   "Logic",
+   "3.3 V. The guide says the I/O pins are not 5 V tolerant."
+  ],
+  [
+   "USB-serial",
+   "CP2102N (Eagle schematic)"
+  ],
+  [
+   "Board",
+   "22.86 x 58.42 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VBAT",
+   "name": "VBAT",
+   "kind": "lead",
+   "text": "Battery input, labelled VBAT on the pinout picture. The schematic puts it on the V_BATT net, the same net as the JST battery connector. The guide says VBAT should only be connected to a single-cell LiPo battery. The guide gives no voltage range for it, so check your cell.",
+   "tags": []
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "ctl",
+   "text": "Enable pin on the left header, labelled EN on the pinout picture. The schematic puts it on its own EN net, separate from the RESET pad. Leave it unconnected unless you know the circuit you are adding to.",
+   "tags": []
+  },
+  {
+   "id": "VUSB",
+   "name": "VUSB",
+   "kind": "lead",
+   "text": "5 V from USB, labelled VUSB on the pinout picture. The guide gives 5.8 V as the maximum allowed on this pin; it gives no minimum.",
+   "tags": []
+  },
+  {
+   "id": "GPIO13",
+   "name": "GPIO13",
+   "kind": "io",
+   "text": "GPIO 13. The pinout picture labels the blue LED on this pin (LED (Blue)), and the guide's Blink example uses it. 3.3 V logic: the guide says the I/O pins are not 5 V tolerant.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "GPIO12",
+   "name": "GPIO12",
+   "kind": "io",
+   "text": "GPIO 12, also Touch5, ADC2_5 and HSPI_Q on the pinout picture. 3.3 V logic, not 5 V tolerant (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "GPIO27",
+   "name": "GPIO27",
+   "kind": "io",
+   "text": "GPIO 27, also Touch7 and ADC2_7 on the pinout picture. 3.3 V logic, not 5 V tolerant (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "GPIO33",
+   "name": "GPIO33",
+   "kind": "io",
+   "text": "GPIO 33, also Touch8 and ADC1_5 on the pinout picture. 3.3 V logic, not 5 V tolerant (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "GPIO15",
+   "name": "GPIO15",
+   "kind": "io",
+   "text": "GPIO 15, also HSPI_CS0 on the pinout picture. 3.3 V logic, not 5 V tolerant (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "GPIO32",
+   "name": "GPIO32",
+   "kind": "io",
+   "text": "GPIO 32, also Touch9 and ADC1_4 on the pinout picture. 3.3 V logic, not 5 V tolerant (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "GPIO14",
+   "name": "GPIO14",
+   "kind": "io",
+   "text": "GPIO 14, also Touch6, HSPI_CLK and ADC2_6 on the pinout picture. 3.3 V logic, not 5 V tolerant (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock: GPIO 22, labelled SCL on the board. The schematic also ties it to the Qwiic connector's SCL pin. The guide says the I/O pins are 3.3 V only.",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data: GPIO 23, labelled SDA on the board. The schematic also ties it to the Qwiic connector's SDA pin. The guide says the I/O pins are 3.3 V only.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "ctl",
+   "text": "Reset line, labelled RESET on the pinout picture. The schematic joins it to the ESP32 module's EN pin (net CHIP_PU).",
+   "tags": []
+  },
+  {
+   "id": "V3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V output of the board's regulator (AP2112K-3.3V on the schematic). The pinout picture gives 3.3 V / 600 mA, and the guide says it can power external parts. The guide also says a regulated 3.0 to 3.6 V source can be fed here to power the board directly.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected. The pinout picture labels it NC and the schematic has no net on it.",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Connect it to the ground of everything else you wire up.",
+   "tags": []
+  },
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "io",
+   "text": "GPIO 26, labelled A0 on the pinout picture (ADC2_9 there, and DAC2). 3.3 V logic (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "io",
+   "text": "GPIO 25, labelled A1 on the pinout picture (ADC2_8, and DAC1 there). 3.3 V logic (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "input",
+   "text": "GPIO 34, labelled A2. The pinout picture marks it with an asterisk, which its legend says is input only. Do not drive it as an output.",
+   "tags": []
+  },
+  {
+   "id": "A3",
+   "name": "A3",
+   "kind": "input",
+   "text": "GPIO 39 (SENSOR_VN on the schematic), labelled A3. Input only (the picture's asterisk). The pinout picture also says A3 and A4 can be used as a low-noise analog pre-amplifier.",
+   "tags": []
+  },
+  {
+   "id": "A4",
+   "name": "A4",
+   "kind": "input",
+   "text": "GPIO 36 (SENSOR_VP on the schematic), labelled A4. Input only (the picture's asterisk). The pinout picture also says A3 and A4 can be used as a low-noise analog pre-amplifier.",
+   "tags": []
+  },
+  {
+   "id": "A5",
+   "name": "A5",
+   "kind": "io",
+   "text": "GPIO 4, labelled A5 on the pinout picture (ADC2_0 and Touch0 there). 3.3 V logic (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "io",
+   "text": "SPI clock, GPIO 5 (labelled 5 on the board, SCK on the picture).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "MOSI",
+   "name": "MOSI",
+   "kind": "io",
+   "text": "SPI data out from the board, GPIO 18 (labelled MOSI on the board and picture).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "MISO",
+   "name": "MISO",
+   "kind": "io",
+   "text": "SPI data in to the board, GPIO 19 (labelled MISO on the board and picture).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "RX1",
+   "name": "RX1",
+   "kind": "uart",
+   "text": "UART receive, GPIO 16 (labelled RX1 on the pinout picture). This is not the USB serial port, which the board uses for programming.",
+   "tags": []
+  },
+  {
+   "id": "TX1",
+   "name": "TX1",
+   "kind": "uart",
+   "text": "UART transmit, GPIO 17 (labelled TX1 on the pinout picture). This is not the USB serial port, which the board uses for programming.",
+   "tags": []
+  },
+  {
+   "id": "GPIO21",
+   "name": "GPIO21",
+   "kind": "io",
+   "text": "GPIO 21, labelled 21 on the board (the pinout picture lists it with the V_SPI_HD function). 3.3 V I/O.",
+   "tags": [],
+   "drives_v": 0
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "ESP-WROOM-32",
+   "text": "The ESP32-WROOM-32D module (pinout picture). It runs the sketch and provides the Wi-Fi and Bluetooth radios."
+  },
+  {
+   "id": "regulator",
+   "name": "AP2112K-3.3V regulator",
+   "text": "The 3.3 V regulator that makes the board's 3V3 supply from VUSB or VBAT (schematic U3)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connector",
+   "text": "A 4-pin JST SH (1 mm) socket for Qwiic cables. The schematic ties it to the module's SDA and SCL (GPIO 23 and 22) and to 3.3 V and GND, so no soldering is needed."
+  },
+  {
+   "id": "lipo",
+   "name": "LiPo battery connector",
+   "text": "A 2-pin JST socket for a single-cell LiPo battery. It is on the V_BATT net (schematic), and the board's charger charges the cell from USB."
+  },
+  {
+   "id": "usb",
+   "name": "CP2102N USB-to-serial bridge",
+   "text": "The chip that connects the micro-B USB port to the ESP32's serial pins, so the board can be programmed over USB (schematic U4)."
+  }
+ ],
+ "gotchas": [
+  "The I/O pins are 3.3 V only and are not 5 V tolerant (guide). Use a level shifter for any 5 V part.",
+  "A2, A3 and A4 (GPIO 34, 39 and 36) are input only, so do not drive them as outputs (pinout picture, asterisks).",
+  "VBAT is for a single-cell LiPo only (guide). The board charges it from USB, and the charge LED is yellow (pinout picture).",
+  "The guide's Blink example uses GPIO 13, which is the blue LED on this board (guide and pinout picture)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file ESP32_Thing_Plus.brd (in ESP32_Thing_Plus_v20.zip) (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. Every header pad name was checked against the Eagle schematic's net names and the official pinout picture; the silkscreen text next to the pads is partly hidden by the logo, so the names are not read from it. The pinout picture lists the module as ESP32-WROOM-32D while the Eagle file names it ESP-WROOM-32NARROW (the same module family). The guide's stated operating range is 3.0 to 3.6 V; the pinout picture also lists the ESP32 chip's own range as 2.2 to 3.6 V.",
+ "sources": [
+  {
+   "label": "SparkFun product 15663: SparkFun ESP32 Thing Plus WROOM, Micro-B (SparkFun)",
+   "url": "https://www.sparkfun.com/products/15663",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/esp32-thing-plus-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (ESP32_Thing_Plus.brd (in ESP32_Thing_Plus_v20.zip))",
+   "url": "https://cdn.sparkfun.com/assets/a/3/9/3/b/ESP32_Thing_Plus_v20.zip",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun ESP32 Thing Plus pinout (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/learn_tutorials/8/5/2/ESP32ThingPlusV20.pdf",
+   "used_for": "official pinout picture: the GPIO number behind each header label, the input-only pins and the ADC/DAC functions"
+  },
+  {
+   "label": "SparkFun ESP32 Thing Plus schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/6/d/c/6/c/ESP32_Thing_Plus_Schematic.pdf",
+   "used_for": "net names of the header pins (ESP32 GPIO, EN, RESET, V_USB, V_BATT)"
+  }
+ ],
+ "code": {
+  "title": "Blink the blue LED on GPIO 13",
+  "fqbn": "esp32:esp32:esp32thing_plus",
+  "libraries": [],
+  "file": "code/blink_led/blink_led.ino"
+ },
+ "max_input_v": 3.3
+}

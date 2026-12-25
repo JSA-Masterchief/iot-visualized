@@ -1,0 +1,112 @@
+{
+ "id": "fqp30n06l",
+ "name": "FQP30N06L logic-level MOSFET",
+ "category": "basic",
+ "summary": "A 60 V, 32 A N-channel MOSFET for switching motors, lamps and LED strips. The L means it is designed for logic-level gate drive.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Drain-source voltage (VDSS)",
+   "60 V"
+  ],
+  [
+   "Drain current",
+   "32 A at case 25 C; 22.6 A at 100 C"
+  ],
+  [
+   "On resistance (RDS(on))",
+   "35 mOhm max at 10 V gate, 16 A"
+  ],
+  [
+   "Gate-source voltage",
+   "+-20 V max"
+  ],
+  [
+   "Package",
+   "TO-220"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Control input. Put 220 Ohm in series with it from the Uno pin, and a 10 kOhm pull-down to ground so the gate is not floating.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "To the low side of the load. The metal tab is also the drain.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "To ground.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (drain)",
+   "text": "Electrically the drain. Insulate it if it touches a grounded heatsink."
+  },
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: G, D, S from left to right."
+  }
+ ],
+ "gotchas": [
+  "The 35 mOhm figure is quoted for a 10 V gate. Check the sheet's curves before you rely on a 5 V gate drive.",
+  "The gate voltage limit is +-20 V. Do not connect the gate to a supply above that.",
+  "A motor or solenoid needs a flyback diode across it."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; the pin order follows the datasheet's package drawing.",
+ "sources": [
+  {
+   "label": "Fairchild/onsemi FQP30N06L datasheet (PDF)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/fqp30n06l-d.pdf",
+   "used_for": "pin order (G, D, S) from the package drawing, 60 V, 32 A, 35 mOhm at 10 V, +-20 V gate"
+  },
+  {
+   "label": "KiCad footprint TO-220-3_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+   "used_for": "lead spacing, body outline"
+  }
+ ],
+ "code": {
+  "title": "PWM a motor or LED strip",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/pwm_fqp30n06l/pwm_fqp30n06l.ino"
+ },
+ "wiring": [
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D9",
+   "via": "220 Ohm"
+  },
+  {
+   "pin": "S",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

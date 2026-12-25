@@ -1,0 +1,234 @@
+{
+ "id": "sparkfun-easy-driver",
+ "name": "SparkFun EasyDriver stepper motor driver (SparkFun)",
+ "category": "output",
+ "summary": "A small driver for bipolar stepper motors. It takes STEP and DIR pulses from a microcontroller and sets the motor coil currents, with microstepping.",
+ "interfaces": [
+  "GPIO"
+ ],
+ "logic_v": 5.0,
+ "camera": [
+  34,
+  68,
+  65
+ ],
+ "specs": [
+  [
+   "Chip",
+   "Allegro A3967SLB (schematic IC1)"
+  ],
+  [
+   "Motor supply",
+   "6 to 30 V, 2 A (guide)"
+  ],
+  [
+   "Logic supply",
+   "3.3 V or 5 V, set by the 3/5V jumper (guide)"
+  ],
+  [
+   "Current",
+   "150 mA to 750 mA, set by the trimmer (guide)"
+  ],
+  [
+   "Microsteps",
+   "full, half, quarter and eighth (guide truth table)"
+  ],
+  [
+   "Board",
+   "48.26 x 20.32 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Connect it to the controller's ground and to the motor supply's ground.",
+   "tags": []
+  },
+  {
+   "id": "MP",
+   "name": "M+",
+   "kind": "power",
+   "text": "Motor supply, 6 to 30 V and up to 2 A (guide). Disconnect this supply before you connect or disconnect the motor.",
+   "tags": [],
+   "accepts": [
+    6.0,
+    30.0
+   ]
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Connect it to the controller's ground and to the motor supply's ground.",
+   "tags": []
+  },
+  {
+   "id": "STEP",
+   "name": "STEP",
+   "kind": "sig_in",
+   "text": "Step input. Each LOW-to-HIGH edge moves the motor one step (microstep size set by MS1 and MS2). Logic follows the VCC level (guide).",
+   "tags": []
+  },
+  {
+   "id": "DIR",
+   "name": "DIR",
+   "kind": "sig_in",
+   "text": "Direction input. The motor's direction changes on the next STEP edge after DIR changes (guide).",
+   "tags": []
+  },
+  {
+   "id": "OUT2A",
+   "name": "OUT2A",
+   "kind": "io",
+   "text": "Motor coil A+ (the guide's 'Coil A+ - H-Bridge 2 Output A'). The schematic net is OUT2A. The silkscreen on this pad reads TP1, so the name comes from the schematic and the guide.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "OUT2B",
+   "name": "OUT2B",
+   "kind": "io",
+   "text": "Motor coil A- (the guide's 'Coil A- - H-Bridge 2 Output B'). The schematic net is OUT2B. The silkscreen reads MOTOR here.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "OUT1A",
+   "name": "OUT1A",
+   "kind": "io",
+   "text": "Motor coil B+ (the guide's 'Coil B+ - H-Bridge 1 Output A'). The schematic net is OUT1A. The silkscreen reads ADJ here.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "OUT1B",
+   "name": "OUT1B",
+   "kind": "io",
+   "text": "Motor coil B- (the guide's 'Coil B- - H-Bridge 1 Output B'). The schematic net is OUT1B. The silkscreen is blank on this pad.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "lead",
+   "text": "Logic supply (VCC). The 3/5V solder jumper sets it to 5 V when open and 3.3 V when closed (guide). The guide does not give a single range for it, so match it to your controller's logic level.",
+   "tags": []
+  },
+  {
+   "id": "GND_2_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Connect it to the controller's ground and to the motor supply's ground.",
+   "tags": []
+  },
+  {
+   "id": "MS1",
+   "name": "MS1",
+   "kind": "sig_in",
+   "text": "Microstep select 1. With MS1 and MS2 both LOW the driver takes full steps, and both HIGH gives eighth steps (the default), per the guide's truth table.",
+   "tags": []
+  },
+  {
+   "id": "SLEEP",
+   "name": "SLEEP",
+   "kind": "sig_in",
+   "text": "Sleep input (/SLEEP on the schematic, SLP on the silkscreen). When LOW the outputs are disabled and power use is reduced (guide).",
+   "tags": []
+  },
+  {
+   "id": "ENABLE",
+   "name": "ENABLE",
+   "kind": "sig_in",
+   "text": "Enable input, active LOW. The motor outputs are on only while ENABLE is LOW (guide). HIGH turns the outputs off.",
+   "tags": []
+  },
+  {
+   "id": "MS2",
+   "name": "MS2",
+   "kind": "sig_in",
+   "text": "Microstep select 2. See MS1: LOW/LOW is full step, HIGH/HIGH is eighth step (the guide's truth table).",
+   "tags": []
+  },
+  {
+   "id": "PFD",
+   "name": "PFD",
+   "kind": "analog",
+   "text": "Voltage input that selects the current decay mode (guide). The guide's example leaves it unconnected.",
+   "tags": []
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "sig_in",
+   "text": "Reset input (/RESET on the schematic, RST on the silkscreen). When LOW, STEP commands are ignored and the outputs are turned off. It must be HIGH for STEP to work (guide). The guide's example does not drive it.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "A3967",
+   "text": "The Allegro A3967 stepper driver IC, which switches the motor coils (schematic IC1)."
+  }
+ ],
+ "gotchas": [
+  "Disconnect the motor supply before you connect or disconnect the motor (guide).",
+  "Set the 3/5V jumper for your controller: it is 5 V when open and 3.3 V when closed (guide). Logic inputs follow VCC.",
+  "ENABLE is active LOW (guide): the outputs stay off while it is HIGH.",
+  "The silkscreen labels some coil and test pads inaccurately (TP1, MOTOR, ADJ). This model uses the schematic's net names instead."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file EasyDriver_v45.brd (in EasyDriver_v45.zip) (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. Pad names are from the Eagle schematic (EasyDriver_v45.sch): every header pad's net was traced. The four-pad coil header is OUT2A, OUT2B, OUT1A, OUT1B by schematic pin number; the silkscreen on those pads does not name the coils. The trimmer, the TP1 test point and the two solder jumpers are not modelled as pins. The logic supply pad is kept as 'lead' because the guide gives 3.3 V or 5 V depending on the jumper.",
+ "sources": [
+  {
+   "label": "SparkFun product 12779: SparkFun EasyDriver stepper motor driver (SparkFun)",
+   "url": "https://www.sparkfun.com/products/12779",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/easy-driver-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (EasyDriver_v45.brd (in EasyDriver_v45.zip))",
+   "url": "https://cdn.sparkfun.com/datasheets/Robotics/EasyDriver_v45.zip",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  }
+ ],
+ "code": {
+  "title": "Step the motor 200 steps each way",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/step_motor/step_motor.ino"
+ },
+ "max_input_v": 5.0,
+ "wiring": [
+  {
+   "pin": "STEP",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "DIR",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "MS1",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "MS2",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "ENABLE",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

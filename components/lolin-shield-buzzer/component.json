@@ -1,0 +1,118 @@
+{
+ "id": "lolin-shield-buzzer",
+ "name": "LOLIN Buzzer shield (D1 mini)",
+ "category": "module",
+ "summary": "A D1 mini shield with a 5 V piezo buzzer (MLT-8540), switched by an S8050 transistor. It is driven from D5 (GPIO14) by default.",
+ "interfaces": [
+  "GPIO",
+  "Sound"
+ ],
+ "specs": [
+  [
+   "Frequency",
+   "1 kHz to 3 kHz (page)"
+  ],
+  [
+   "Control pins",
+   "D5/D6/D7/D8 (GPIO14/12/13/15), default D5 (page)"
+  ],
+  [
+   "Buzzer",
+   "MLT-8540, fed from +5V (schematic B1)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D5",
+   "name": "D5 (GPIO14)",
+   "kind": "sig_in",
+   "text": "D5 (GPIO14): drives the buzzer switch through a 470 Ohm resistor (schematic R1). Jumpers SJ3 to SJ6 select D5, D6, D7 or D8; the default is D5 (page). A HIGH level switches the buzzer on.",
+   "tags": []
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "+5V from the D1 mini (header pin 9 on the schematic). The buzzer's + terminal is on this rail (schematic). The page gives no supply range; this model uses 5 V only.",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (0 V). Share it with the D1 mini and every module you wire to this board.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "buzzer",
+   "name": "Buzzer MLT-8540",
+   "text": "The piezo buzzer, fed from +5V (schematic B1)."
+  },
+  {
+   "id": "transistor",
+   "name": "Switch transistor Q1 (S8050)",
+   "text": "Switches the buzzer's negative lead to ground when the pin is HIGH (schematic)."
+  },
+  {
+   "id": "jumpers",
+   "name": "Pad jumpers SJ3 to SJ6",
+   "text": "Solder jumpers that choose which header pad drives the transistor."
+  }
+ ],
+ "gotchas": [
+  "Select one jumper at a time. Two bridged pads would connect two D1 mini pins to the same base resistor.",
+  "The page gives 1 kHz to 3 kHz. Other frequencies are outside its range, so do not assume the sound level at other frequencies.",
+  "The sketch uses tone(), which the ESP8266 core supports on any pin.",
+  "The buzzer is on the +5V rail, so the D1 mini's 5 V pad has to supply it."
+ ],
+ "model_notes": "Outline, holes and header pads use the D1 mini layout, which is approximate for this shield (no outline drawing in the sources). The header pins used (D5, 5V, GND) sit on the D1 mini pads. The buzzer, transistor and jumpers are boxes placed by eye.",
+ "sources": [
+  {
+   "label": "LOLIN shield page",
+   "url": "https://www.wemos.cc/en/latest/d1_mini_shield/buzzer.html",
+   "used_for": "features (1 kHz to 3 kHz, default D5 = GPIO14), pin table (D5/D6/D7/D8 = 14/12/13/15)"
+  },
+  {
+   "label": "LOLIN shield schematic (PDF)",
+   "url": "https://www.wemos.cc/en/latest/_static/files/sch_buzzer_v1.0.0.pdf",
+   "used_for": "header pins, the 470 Ohm base resistor, the S8050 transistor, the buzzer on +5V, the SJ3 to SJ6 jumpers"
+  },
+  {
+   "label": "LOLIN D1 mini dimension drawing (PDF)",
+   "url": "https://www.wemos.cc/en/latest/_static/files/dim_d1_mini_v4.0.0.pdf",
+   "used_for": "header column (+-11.43 mm) and row (7.7 mm to the first row, 2.54 mm pitch) positions"
+  },
+  {
+   "label": "LOLIN D1 mini pinout drawing",
+   "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_5_16x9.png",
+   "used_for": "which GPIO sits on each D1 mini header pad (D0 = 16, D5 = 14, D6 = 12, D7 = 13, D8 = 15, D1 = 5, D2 = 4, D3 = 0, D4 = 2)"
+  }
+ ],
+ "code": {
+  "title": "Beep the buzzer",
+  "fqbn": "esp8266:esp8266:d1_mini",
+  "libraries": [],
+  "file": "code/buzzer_beep/buzzer_beep.ino"
+ },
+ "wiring": [
+  {
+   "pin": "D5",
+   "to": "lolin-d1-mini:14",
+   "via": "470 Ohm"
+  },
+  {
+   "pin": "5V",
+   "to": "lolin-d1-mini:VBUS"
+  },
+  {
+   "pin": "GND",
+   "to": "lolin-d1-mini:GND"
+  }
+ ]
+}

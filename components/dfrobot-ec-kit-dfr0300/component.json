@@ -1,0 +1,134 @@
+{
+ "id": "dfrobot-ec-kit-dfr0300",
+ "name": "DFRobot lab-grade analog EC sensor kit, signal board (DFR0300)",
+ "category": "sensor",
+ "summary": "A 42 x 32 mm signal board for a BNC conductivity probe. It gives an analog voltage from 0 to 3.4 V that tracks the water's conductivity.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply voltage",
+   "3.0 V to 5.0 V (wiki)"
+  ],
+  [
+   "Output voltage",
+   "0 to 3.4 V (wiki)"
+  ],
+  [
+   "Probe connector",
+   "BNC (wiki)"
+  ],
+  [
+   "Signal connector",
+   "PH2.0-3P (wiki)"
+  ],
+  [
+   "Measurement accuracy",
+   "+/-5 % F.S. (wiki)"
+  ],
+  [
+   "Board size",
+   "42 x 32 mm (wiki)"
+  ],
+  [
+   "Probe type",
+   "Laboratory grade, cell constant 1.0 (wiki)"
+  ],
+  [
+   "Detection range",
+   "0 to 20 mS/cm; recommended 1 to 15 mS/cm (wiki)"
+  ],
+  [
+   "Probe temperature range",
+   "0 to 40 C (wiki)"
+  ],
+  [
+   "Probe life",
+   "over 0.5 year at typical use (wiki)"
+  ],
+  [
+   "Cable length",
+   "100 cm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "NEG",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Power ground, 0 V (wiki pin 1, '-').",
+   "tags": []
+  },
+  {
+   "id": "POS",
+   "name": "+",
+   "kind": "power",
+   "text": "Power input, 3.0 V to 5.0 V (wiki pin 2, '+').",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "AOUT",
+   "name": "A",
+   "kind": "sig_out",
+   "text": "Analog signal output, 0 to 3.4 V (wiki pin 3, 'A').",
+   "tags": [],
+   "drives_v": 3.4
+  }
+ ],
+ "parts": [
+  {
+   "id": "signal",
+   "name": "Signal conditioner circuit",
+   "text": "The circuit that turns the probe's signal into a 0 to 3.4 V output. The wiki gives no part names."
+  },
+  {
+   "id": "bnc",
+   "name": "BNC probe socket",
+   "text": "The socket the lab-grade probe plugs into (wiki pin 4: BNC probe connector). The probe itself (cell constant 1.0, 100 cm cable, per the wiki) is not modelled."
+  }
+ ],
+ "gotchas": [
+  "The probe's cell constant is 1.0 and the recommended range is 1 to 15 mS/cm (wiki). Readings outside 0 to 20 mS/cm are beyond the wiki's stated range.",
+  "The wiki gives no formula from output voltage to conductivity. The sketch prints volts only. Calibrate with two solutions of known conductivity before you trust the numbers.",
+  "The output goes up to 3.4 V (wiki). On a 5 V Uno the readings stay below that level.",
+  "The probe's temperature range is 0 to 40 C and its life is over half a year at typical use (wiki). Keep it within those limits."
+ ],
+ "model_notes": "Board size (42 x 32 mm), supply (3.0 to 5.0 V), output (0 to 3.4 V), the three board pin names and order, the probe and connector types, the cell constant and the detection ranges are from the wiki's specification and pinout tables for the EC kit. The signal circuit, socket and header are simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0300 lab-grade EC kit wiki",
+   "url": "https://wiki.dfrobot.com/dfr0300/",
+   "used_for": "specs (3.0 to 5.0 V, 0 to 3.4 V output, BNC probe, PH2.0-3P, +/-5 % F.S., 42 x 32 mm, cell constant 1.0, 0 to 20 and 1 to 15 mS/cm, 0 to 40 C, 100 cm cable), pinout table (-, +, A, BNC)"
+  }
+ ],
+ "code": {
+  "title": "Print the EC signal voltage on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_ec/read_ec.ino"
+ },
+ "wiring": [
+  {
+   "pin": "NEG",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "POS",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "AOUT",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "id": "seeed-xiao-rp2040",
+ "name": "Seeed XIAO RP2040",
+ "category": "board",
+ "summary": "A thumb-sized RP2040 board with 2 MB of flash, 264 KB of RAM and a USB-C port, for small projects that run from USB power.",
+ "interfaces": [
+  "GPIO",
+  "I2C",
+  "SPI",
+  "UART",
+  "ADC",
+  "PWM"
+ ],
+ "specs": [
+  [
+   "Processor",
+   "RP2040, dual Cortex-M0+ up to 133 MHz (wiki)"
+  ],
+  [
+   "Memory",
+   "264 KB SRAM and 2 MB on-board flash (wiki)"
+  ],
+  [
+   "Logic level",
+   "3.3 V on all I/O pins (wiki)"
+  ],
+  [
+   "Power in",
+   "USB-C, or 5 V on the 5V and VIN pads (wiki)"
+  ],
+  [
+   "Peripherals",
+   "11 digital pins, 4 analog pins, 11 PWM pins, 1 I2C, 1 UART, 1 SPI (wiki)"
+  ],
+  [
+   "Buttons",
+   "R (reset) and B (boot) (wiki)"
+  ],
+  [
+   "Board",
+   "21 x 17.8 mm (KiCad footprint; the wiki's overview says 20 x 17.5 mm)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "analog",
+   "text": "Pad D0, GPIO26 (ADC0, A0). Analog input and a normal digital pin. The core's pins_arduino.h names it D0 and A0 (core 6.5.0).",
+   "tags": []
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "analog",
+   "text": "Pad D1, GPIO27 (ADC1, A1). Analog input and a normal digital pin (pins_arduino.h).",
+   "tags": []
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "analog",
+   "text": "Pad D2, GPIO28 (ADC2, A2). Analog input and a normal digital pin (pins_arduino.h).",
+   "tags": []
+  },
+  {
+   "id": "D3",
+   "name": "D3",
+   "kind": "analog",
+   "text": "Pad D3, GPIO29 (ADC3, A3). Analog input and a normal digital pin (pins_arduino.h).",
+   "tags": []
+  },
+  {
+   "id": "D4",
+   "name": "D4",
+   "kind": "gpio",
+   "text": "Pad D4, GPIO6, the I2C data line (SDA) of the core's default Wire bus (pins_arduino.h).",
+   "tags": []
+  },
+  {
+   "id": "D5",
+   "name": "D5",
+   "kind": "gpio",
+   "text": "Pad D5, GPIO7, the I2C clock line (SCL) of the core's default Wire bus (pins_arduino.h).",
+   "tags": []
+  },
+  {
+   "id": "D6",
+   "name": "D6",
+   "kind": "gpio",
+   "text": "Pad D6, GPIO0, the UART transmit pin (TX) of Serial1 (pins_arduino.h).",
+   "tags": []
+  },
+  {
+   "id": "VBUS",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V pad (VBUS in Seeed's KiCad symbol). The wiki says the board can be powered from 5 V on this pad and the VIN pad, through its built-in DC-DC converter.",
+   "tags": [],
+   "volts": 5.0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "Regulated 3.3 V from the on-board converter. The wiki gives no current limit for this pad. Do not feed 5 V into it.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "D10",
+   "name": "D10",
+   "kind": "gpio",
+   "text": "Pad D10, GPIO3, the SPI MOSI line (pins_arduino.h).",
+   "tags": []
+  },
+  {
+   "id": "D9",
+   "name": "D9",
+   "kind": "gpio",
+   "text": "Pad D9, GPIO4, the SPI MISO line (pins_arduino.h).",
+   "tags": []
+  },
+  {
+   "id": "D8",
+   "name": "D8",
+   "kind": "gpio",
+   "text": "Pad D8, GPIO2, the SPI clock line (SCK) (pins_arduino.h).",
+   "tags": []
+  },
+  {
+   "id": "D7",
+   "name": "D7",
+   "kind": "gpio",
+   "text": "Pad D7, GPIO1, the UART receive pin (RX) of Serial1 (pins_arduino.h).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "RP2040 chip",
+   "text": "The processor: two Cortex-M0+ cores with 264 KB of SRAM. The wiki lists 2 MB of flash on the board (wiki)."
+  },
+  {
+   "id": "usb",
+   "name": "USB-C connector",
+   "text": "Powers the board and carries the programming and serial link. Hold the B button while plugging in to enter the bootloader (wiki)."
+  }
+ ],
+ "gotchas": [
+  "Every I/O pin is 3.3 V. The wiki warns that a higher voltage on an I/O pin can damage the chip, so use a level shifter for 5 V sensors.",
+  "D6 and D7 are Serial1 (GPIO0 and GPIO1). Use Serial1 in the sketch to reach those pads; plain Serial is the USB port.",
+  "The built-in RGB LEDs are active low: a pin must go LOW to light them. LED_BUILTIN is the red LED on GPIO17 (pins_arduino.h and the wiki).",
+  "The wiki says the board cannot be connected to USB-C while a battery is connected, because that may be unsafe.",
+  "If the upload port disappears after a failed upload, hold B while plugging in the board to get the drive back (wiki)."
+ ],
+ "model_notes": "Board outline (21 x 17.8 mm), the 14 edge pads and their numbers come from Seeed's KiCad footprint XIAO-RP2040-SMD (exact). Pin names come from Seeed's KiCad symbol library, and Dn to GPIO numbers from the rp2040 core's pins_arduino.h (identical to the 6.5.0 tag upstream). The four test pads and two rounded pads near the top and bottom are drawn from the footprint but are not listed as pins. The RP2040 chip and USB-C outline are simplified boxes placed by eye.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Getting Started with XIAO RP2040",
+   "url": "https://wiki.seeedstudio.com/XIAO-RP2040/",
+   "used_for": "specs, 3.3 V I/O warning, 5 V and VIN power, reset and boot buttons, LED polarity, battery caution"
+  },
+  {
+   "label": "Seeed KiCad footprint XIAO-RP2040-SMD",
+   "url": "https://raw.githubusercontent.com/Seeed-Studio/OSHW-XIAO-Series/main/Seeed%20Studio%20XIAO%20Series%20Library/XIAO-RP2040-SMD.kicad_mod",
+   "used_for": "edge pad positions and numbers, board outline (exact)"
+  },
+  {
+   "label": "Seeed KiCad symbol library (Seeed_Studio_XIAO_Series)",
+   "url": "https://raw.githubusercontent.com/Seeed-Studio/OSHW-XIAO-Series/main/Seeed%20Studio%20XIAO%20Series%20Library/Seeed_Studio_XIAO_Series.kicad_sym",
+   "used_for": "pin names by pad number (D0 to D10, 3V3_OUT, GND, VBUS)"
+  },
+  {
+   "label": "rp2040 core 6.5.0 variant seeed_xiao_rp2040 pins_arduino.h",
+   "url": "https://raw.githubusercontent.com/earlephilhower/arduino-pico/6.5.0/variants/seeed_xiao_rp2040/pins_arduino.h",
+   "used_for": "Dn to GPIO numbers, LED, Serial1, Wire and SPI pins"
+  }
+ ],
+ "code": {
+  "title": "Blink an LED on D0",
+  "fqbn": "rp2040:rp2040:seeed_xiao_rp2040",
+  "libraries": [],
+  "file": "code/blink_d0/blink_d0.ino"
+ },
+ "max_input_v": 3.3,
+ "logic_v": 3.3
+}

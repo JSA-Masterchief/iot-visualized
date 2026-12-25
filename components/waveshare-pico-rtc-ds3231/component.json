@@ -1,0 +1,139 @@
+{
+ "id": "waveshare-pico-rtc-ds3231",
+ "name": "Waveshare Pico-RTC-DS3231",
+ "category": "module",
+ "summary": "A real-time clock board for the Raspberry Pi Pico: a DS3231 on I2C0 (GP20, GP21) with a CR1220 backup cell.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "RTC chip",
+   "DS3231 (wiki and chip marking in the pinout picture)"
+  ],
+  [
+   "Operating voltage",
+   "3.3 V (wiki specification)"
+  ],
+  [
+   "Backup battery",
+   "2.3 V to 5.5 V (wiki specification); CR1220 holder (pinout picture)"
+  ],
+  [
+   "Operating temperature",
+   "-40 C to 85 C (wiki specification)"
+  ],
+  [
+   "Current with backup",
+   "100 nA to keep time and date (wiki specification)"
+  ],
+  [
+   "Outline",
+   "21.00 x 52.00 mm (wiki dimension picture)"
+  ]
+ ],
+ "gotchas": [
+  "Power it from the Pico's 3V3(OUT) pin (3.3 V). The wiki specification says 3.3 V operation.",
+  "The module's I2C is on GP20 and GP21 (I2C0). The Pico's default Wire pins are different, so set them in the sketch.",
+  "The INT pin is not connected by default. The wiki says zero-ohm resistors R5, R6 and R7 connect it to GP3, 3V3_EN or RUN, and each has side effects (R6 and R7 can switch off or reset the Pico).",
+  "The backup cell is a CR1220 in the holder. Without it the clock stops when the Pico loses power."
+ ],
+ "model_notes": "Outline (21 x 52 mm), the 48.26 mm header span and the 17.78 mm row spacing come from the wiki's dimension picture. Pin names and Pico pins (3V3, GND, GP20 SDA, GP21 SCL) come from the wiki's pinout picture. The DS3231 chip, the CR1220 holder and its cell are simplified and placed by eye; the cell size is a standard value. The board thickness and socket height are standard values.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: Pico-RTC-DS3231",
+   "url": "https://www.waveshare.com/wiki/Pico-RTC-DS3231",
+   "used_for": "specification (3.3 V, backup 2.3 V to 5.5 V, -40 to 85 C, 100 nA), INT resistor options R5/R6/R7, Pico-RTC-DS3231 description"
+  },
+  {
+   "label": "Waveshare pinout picture (Pico-RTC-DS3231)",
+   "url": "https://www.waveshare.com/w/upload/4/40/Pico-RTC-DS3231-details-inter.jpg",
+   "used_for": "pin highlights: 3V3(OUT), GND, GP20 SDA and GP21 SCL labelled I2C0, DS3231SN chip and CR1220 cell"
+  },
+  {
+   "label": "Waveshare dimension picture (Pico-RTC-DS3231)",
+   "url": "https://www.waveshare.com/w/upload/a/ad/Pico-RTC-DS3231-details-dimension.jpg",
+   "used_for": "21.00 x 52.00 mm outline, 48.26 mm header span, 17.78 mm row spacing, 2.54 mm pitch"
+  },
+  {
+   "label": "Raspberry Pi Pico datasheet (PDF)",
+   "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+   "used_for": "40-pin numbering: which Pico pin is GP8, GP20, VSYS, 3V3 and the GND pins (socket layout)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus on GP20 and GP21",
+  "fqbn": "rp2040:rp2040:rpipico",
+  "libraries": [],
+  "file": "code/i2c_scan/i2c_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "raspberry-pi-pico:3V3"
+  },
+  {
+   "pin": "GND_18",
+   "to": "raspberry-pi-pico:GND_18"
+  },
+  {
+   "pin": "GP20",
+   "to": "raspberry-pi-pico:GP20"
+  },
+  {
+   "pin": "GP21",
+   "to": "raspberry-pi-pico:GP21"
+  }
+ ],
+ "pins": [
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3V3(OUT) from the Pico. The wiki specification says the module runs at 3.3 V, so feed it from 3V3, not VSYS.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "GND_18",
+   "name": "GND_18",
+   "kind": "gnd",
+   "text": "Ground. The wiki's pinout picture marks GND on pin 18.",
+   "tags": []
+  },
+  {
+   "id": "GP20",
+   "name": "GP20",
+   "kind": "io",
+   "text": "I2C0 SDA, data to the DS3231 (wiki pinout picture: GP20 SDA, labelled I2C0).",
+   "tags": []
+  },
+  {
+   "id": "GP21",
+   "name": "GP21",
+   "kind": "sig_in",
+   "text": "I2C0 SCL, clock from the Pico to the DS3231 (wiki pinout picture: GP21 SCL, labelled I2C0).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "rtc",
+   "name": "DS3231 real-time clock",
+   "text": "The clock chip. It keeps time and date and talks to the Pico over I2C on GP20 and GP21."
+  },
+  {
+   "id": "battery",
+   "name": "CR1220 backup cell",
+   "text": "A coin cell that keeps the clock running while the Pico has no power."
+  },
+  {
+   "id": "socket",
+   "name": "2x20 socket",
+   "text": "A row of female sockets that the board plugs onto. Each pin sits on the Pico pin of the same number."
+  }
+ ]
+}

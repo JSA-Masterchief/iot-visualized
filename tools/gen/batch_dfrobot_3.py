@@ -517,7 +517,7 @@ MLX_DATA = dict(
            ["Field of view", "35 degrees (wiki)"],
            ["Dimensions", "31.5 x 18 mm (wiki)"]],
     pins=MLX_PINS,
-    parts=[part("ir_sensor", "Infrared sensor", "The MLX90614 sensing element in its metal can (the chip is named in the wiki's product title)."),
+    parts=[part("ir_sensor", "Infrared sensor", "The MLX90614 infrared sensing element (the chip name is on the wiki's pinout heading). The wiki gives no drawing of its package."),
            part("lens", "Sensor window", "The window over the sensor. The wiki gives a 35 degree field of view for the sensor.")],
     gotchas=["It reads the object in view, not the air around it. Aim it at the target and keep the target inside the 35 degree field of view (wiki).",
              "The factory I2C address is 0x5A (datasheet). The sketch uses it; run a scan first if your board differs.",

@@ -1,0 +1,213 @@
+{
+ "id": "sparkfun-sam-m8q-gnss",
+ "name": "SparkFun GNSS Breakout, SAM-M8Q (Qwiic) (SparkFun)",
+ "category": "sensor",
+ "summary": "A GPS/GNSS receiver breakout with the antenna built into the u-blox module. It reports position over I2C through a Qwiic connector, or over the serial FTDI header.",
+ "interfaces": [
+  "I2C",
+  "UART"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  29,
+  58,
+  54
+ ],
+ "specs": [
+  [
+   "Module",
+   "u-blox SAM-M8Q, a smart antenna GNSS receiver (product page)"
+  ],
+  [
+   "Constellations",
+   "GPS, GLONASS and Galileo (product page)"
+  ],
+  [
+   "Supply",
+   "3.3 V on the 3V3 pin; module range 2.7 to 3.6 V (product page)"
+  ],
+  [
+   "I2C address",
+   "0x42 (hookup guide)"
+  ],
+  [
+   "Interfaces",
+   "I2C (DDC), UART, plus PPS, interrupt, safeboot and reset pins (product page)"
+  ],
+  [
+   "Board",
+   "40.64 x 40.64 mm (Eagle file, 1.6 inch)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock for the u-blox module (DDC), on the 8-pin header. Also on both Qwiic connectors (schematic). The guide gives 0x42 as the module's I2C address.",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data for the u-blox module (DDC), on the 8-pin header. Also on both Qwiic connectors (schematic).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "V3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V supply in. The product page gives the SAM-M8Q's supply as 2.7 to 3.6 V, and the guide says to power the board from 3.3 V.",
+   "tags": [],
+   "accepts": [
+    2.7,
+    3.6
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_in",
+   "text": "Interrupt input: the guide says it can wake the chip from power save mode. Leave it unconnected if you do not use power save.",
+   "tags": []
+  },
+  {
+   "id": "SAFE",
+   "name": "SAFE",
+   "kind": "sig_in",
+   "text": "Safeboot pin (SAFE on the product page, !SAFE on the schematic). The guide says it starts the chip in safe boot mode. Leave it unconnected for normal use.",
+   "tags": []
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "Reset pin (!RESET on the schematic). The guide says it resets the chip. Leave it unconnected for normal use.",
+   "tags": []
+  },
+  {
+   "id": "PPS",
+   "name": "PPS",
+   "kind": "sig_out",
+   "text": "Pulse per second output. The guide says it pulses once per second by default, synchronised to GNSS or UTC time once the board has a satellite fix.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "GND2",
+   "name": "GND2",
+   "kind": "gnd",
+   "text": "Ground on the 6-pin FTDI header, connected to the board's ground (schematic).",
+   "tags": []
+  },
+  {
+   "id": "GND2_2",
+   "name": "GND2",
+   "kind": "gnd",
+   "text": "Ground on the 6-pin FTDI header, connected to the board's ground (schematic).",
+   "tags": []
+  },
+  {
+   "id": "V3V3_2",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V supply in. The product page gives the SAM-M8Q's supply as 2.7 to 3.6 V, and the guide says to power the board from 3.3 V.",
+   "tags": [],
+   "accepts": [
+    2.7,
+    3.6
+   ]
+  },
+  {
+   "id": "RXI",
+   "name": "RXI",
+   "kind": "sig_in",
+   "text": "Serial data into the module (RXI on the schematic, RX on the silkscreen). Connect it to the host's TX pin. The FTDI header is 3.3 V: the guide warns that a 5 V adapter can damage the board.",
+   "tags": []
+  },
+  {
+   "id": "TXO",
+   "name": "TXO",
+   "kind": "sig_out",
+   "text": "Serial data out of the module (TXO on the schematic, TX on the silkscreen). Connect it to the host's RX pin. Drives 3.3 V.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected. The 6-pin FTDI header has no net on this pin in the schematic.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "SAM-M8Q",
+   "text": "The u-blox SAM-M8Q GNSS module with its antenna and LNA (product page)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "Power from 3.3 V. The module's range is 2.7 to 3.6 V (product page), and a 5 V supply will damage it.",
+  "The FTDI header is 3.3 V only. The guide says a 5 V adapter can damage the board.",
+  "The I2C address is 0x42 (guide). It stays fixed unless you change it in the module's software.",
+  "The I2C scan only shows that the module answers on the bus. It does not show that the module has a satellite fix."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Ublox SAM-M8Q.brd (in SparkFun_Ublox_SAM-M8Q_V10.zip) (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. Header names come from the Eagle schematic's net names on each pad (the 8-pin header is SCL, SDA, 3V3, GND, INT, SAFE, RST, PPS, and the 6-pin FTDI header is GND, GND, 3V3, RXI, TXO, and an unconnected pin). The 0x42 address comes from the guide. The board is the 1.6 inch variant with the I2C jumper on the top side; the compact Qwiic-only variant is a different board and is not modelled.",
+ "sources": [
+  {
+   "label": "SparkFun product 15210: SparkFun GNSS Breakout, SAM-M8Q (Qwiic) (SparkFun)",
+   "url": "https://www.sparkfun.com/products/15210",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/sparkfun-gps-breakout-zoe-m8q-and-sam-m8q-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Ublox SAM-M8Q.brd (in SparkFun_Ublox_SAM-M8Q_V10.zip))",
+   "url": "https://cdn.sparkfun.com/assets/7/6/4/4/7/SparkFun_Ublox_SAM-M8Q_V10.zip",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  }
+ ],
+ "code": {
+  "title": "Find the GNSS module on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "V3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "id": "74ls393",
+ "name": "74LS393 dual 4-bit binary counter",
+ "category": "ic",
+ "summary": "Two independent 4-bit binary counters, each with its own clock and clear.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.75 to 5.25 V"
+  ],
+  [
+   "Input high (VIH min)",
+   "2 V"
+  ],
+  [
+   "Input low (VIL max)",
+   "0.8 V"
+  ],
+  [
+   "Output high (IOH max)",
+   "-400 uA"
+  ],
+  [
+   "Output low (IOL max)",
+   "8 mA"
+  ],
+  [
+   "Count frequency, A input (max)",
+   "25 MHz"
+  ],
+  [
+   "Count frequency, B input (max)",
+   "12.5 MHz"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "1A",
+   "name": "1A",
+   "kind": "sig_in",
+   "text": "Clock input for counter 1, the divide-by-2 stage (pin 1).",
+   "tags": [
+    "pin 1"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1CLR",
+   "name": "1CLR",
+   "kind": "sig_in",
+   "text": "Clear for counter 1, active HIGH (pin 2).",
+   "tags": [
+    "pin 2"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1QA",
+   "name": "1QA",
+   "kind": "sig_out",
+   "text": "Counter 1 output QA (pin 3), the least significant bit.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "1QB",
+   "name": "1QB",
+   "kind": "sig_out",
+   "text": "Counter 1 output QB (pin 4).",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "1QC",
+   "name": "1QC",
+   "kind": "sig_out",
+   "text": "Counter 1 output QC (pin 5).",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "1QD",
+   "name": "1QD",
+   "kind": "sig_out",
+   "text": "Counter 1 output QD (pin 6), the most significant bit.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "2QD",
+   "name": "2QD",
+   "kind": "sig_out",
+   "text": "Counter 2 output QD (pin 8).",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "2QC",
+   "name": "2QC",
+   "kind": "sig_out",
+   "text": "Counter 2 output QC (pin 9).",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "2QB",
+   "name": "2QB",
+   "kind": "sig_out",
+   "text": "Counter 2 output QB (pin 10).",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "2QA",
+   "name": "2QA",
+   "kind": "sig_out",
+   "text": "Counter 2 output QA (pin 11).",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "2CLR",
+   "name": "2CLR",
+   "kind": "sig_in",
+   "text": "Clear for counter 2, active HIGH (pin 12).",
+   "tags": [
+    "pin 12"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "2A",
+   "name": "2A",
+   "kind": "sig_in",
+   "text": "Clock input for counter 2 (pin 13).",
+   "tags": [
+    "pin 13"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 4.75 to 5.25 V (5 V only: LS parts are not safe on 3.3 V). Put a 100 nF capacitor from here to GND, close to the chip.",
+   "tags": [
+    "pin 14",
+    "4.75-5.25 V"
+   ],
+   "accepts": [
+    4.75,
+    5.25
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Bipolar TTL dual 4-bit binary counter with individual clocks and clears."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Counter 1's clock is pin 1 (1A) and its clear is pin 2 (1CLR, active HIGH). Pin 13 is 2A, the clock for counter 2.",
+  "The outputs of counter 1 are pins 3, 4, 5 and 6. Pin 7 is GND, pin 14 is VCC.",
+  "Counter 2 is tied off in this entry. Its clear (pin 12) is active HIGH and must be tied LOW to count.",
+  "LS inputs float HIGH: an open input reads as 1. Tie unused inputs to GND or 5V on purpose."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-14_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbering follow the TI datasheet's pin drawing (top view, pin 1 at the notch). Supply and input/output limits follow the recommended-operating-conditions table of the same datasheet. The LS column of the combined 390/393 datasheet is used (A input 25 MHz, B input 12.5 MHz).",
+ "sources": [
+  {
+   "label": "TI SN74LS393 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls393.pdf",
+   "used_for": "pin numbers, function, recommended operating conditions"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Count with a 74LS393",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ls5_74ls393/ls5_74ls393.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "1A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "1QA",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "1QB",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "1QC",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "1QD",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "1CLR",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "2CLR",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "2A",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

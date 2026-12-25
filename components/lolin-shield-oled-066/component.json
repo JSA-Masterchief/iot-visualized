@@ -1,0 +1,154 @@
+{
+ "id": "lolin-shield-oled-066",
+ "name": "LOLIN OLED 0.66 shield (D1 mini)",
+ "category": "module",
+ "summary": "A D1 mini shield with a 0.66 inch 64 x 48 SSD1306 OLED and two buttons that a small controller reads over I2C.",
+ "interfaces": [
+  "I2C",
+  "Display"
+ ],
+ "specs": [
+  [
+   "Display",
+   "0.66 inch, 64 x 48 pixels, SSD1306 (page)"
+  ],
+  [
+   "Display address",
+   "0x3C with DC# closed (short); 0x3D when open (schematic table)"
+  ],
+  [
+   "Buttons",
+   "2 x I2C button, default address 0x31 (page)"
+  ],
+  [
+   "Supply",
+   "3.3 V (page: operating voltage 3.3 V)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SCL",
+   "name": "SCL (D1, GPIO5)",
+   "kind": "io",
+   "text": "SCL: I2C clock. It reaches the D1 mini's D1 pad (GPIO5) and the sensor through the shield's pull-up resistors (4.7 kOhm to +3V3 on the schematic). The display answers at 0x3C with the DC# jumper closed, and at 0x3D with it open (schematic).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA (D2, GPIO4)",
+   "kind": "io",
+   "text": "SDA: I2C data. It reaches the D1 mini's D2 pad (GPIO4) and the sensor through the shield's pull-up resistors (4.7 kOhm to +3V3 on the schematic).",
+   "tags": []
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "ctl",
+   "text": "RST: the D1 mini's reset line. Jumper SJ0 joins it to the OLED reset (schematic RES#). Not wired in this model; SJ0 decides whether the D1 mini resets the display.",
+   "tags": []
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "+3V3 from the D1 mini (header pin 8 on the schematic). The page gives 3.3 V as the operating voltage.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (0 V). Share it with the D1 mini and every module you wire to this board.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "display",
+   "name": "OLED panel 64 x 48",
+   "text": "The SSD1306 display on I2C (page, schematic)."
+  },
+  {
+   "id": "controller",
+   "name": "Button controller (U2)",
+   "text": "A small microcontroller that reads KEY1 and KEY2 and answers on I2C. The chip name is not printed on the schematic."
+  },
+  {
+   "id": "key_1",
+   "name": "Button KEY1",
+   "text": "A push button read by the controller, not by a D1 mini pin (schematic)."
+  },
+  {
+   "id": "key_2",
+   "name": "Button KEY2",
+   "text": "A push button read by the controller, not by a D1 mini pin (schematic)."
+  },
+  {
+   "id": "address_jumper",
+   "name": "Address jumper DC#",
+   "text": "Closed: display at 0x3C. Open: display at 0x3D (schematic table)."
+  },
+  {
+   "id": "i2c_port",
+   "name": "I2C connector P2",
+   "text": "A 4-pin SH1.0 connector (GND, SDA, SCL, +3V3) for other I2C modules (schematic)."
+  }
+ ],
+ "gotchas": [
+  "KEY1 and KEY2 are not on the D1 mini header. The controller reads them and reports over I2C at the page's default address 0x31.",
+  "Close the DC# jumper for 0x3C. The sketch scans the bus, so it shows whichever address is in use.",
+  "The shield's SJ0 jumper decides whether the D1 mini's RST pin resets the display too. Leave it open unless you need that.",
+  "The UART and JTAG headers (JP1 and JP5 on the schematic) are not modelled."
+ ],
+ "model_notes": "Outline, holes and header pads use the D1 mini layout, which is approximate for this shield (no outline drawing in the sources). The header pins used (RST, SCL on D1, SDA on D2, 3V3, GND) sit on the D1 mini pads. The panel, controller, buttons and jumpers are boxes placed by eye.",
+ "sources": [
+  {
+   "label": "LOLIN shield page",
+   "url": "https://www.wemos.cc/en/latest/d1_mini_shield/oled_0_66.html",
+   "used_for": "features (64 x 48 SSD1306, 3.3 V, 2 x I2C button, default button address 0x31), pin table (D1 = SCL, D2 = SDA)"
+  },
+  {
+   "label": "LOLIN shield schematic (PDF)",
+   "url": "https://www.wemos.cc/en/latest/_static/files/sch_oled_v2.1.0.pdf",
+   "used_for": "the SSD1306 panel connections, the DC# address table, the RES# jumper SJ0, the button controller and its key nets, the 4-pin connector"
+  },
+  {
+   "label": "LOLIN D1 mini dimension drawing (PDF)",
+   "url": "https://www.wemos.cc/en/latest/_static/files/dim_d1_mini_v4.0.0.pdf",
+   "used_for": "header column (+-11.43 mm) and row (7.7 mm to the first row, 2.54 mm pitch) positions"
+  },
+  {
+   "label": "LOLIN D1 mini pinout drawing",
+   "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_5_16x9.png",
+   "used_for": "which GPIO sits on each D1 mini header pad (D0 = 16, D5 = 14, D6 = 12, D7 = 13, D8 = 15, D1 = 5, D2 = 4, D3 = 0, D4 = 2)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the OLED",
+  "fqbn": "esp8266:esp8266:d1_mini",
+  "libraries": [],
+  "file": "code/oled_scan/oled_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SCL",
+   "to": "lolin-d1-mini:5"
+  },
+  {
+   "pin": "SDA",
+   "to": "lolin-d1-mini:4"
+  },
+  {
+   "pin": "3V3",
+   "to": "lolin-d1-mini:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "lolin-d1-mini:GND"
+  }
+ ]
+}

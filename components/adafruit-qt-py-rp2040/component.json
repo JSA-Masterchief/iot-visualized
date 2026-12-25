@@ -1,0 +1,198 @@
+{
+ "id": "adafruit-qt-py-rp2040",
+ "name": "QT Py RP2040 (Adafruit)",
+ "category": "board",
+ "summary": "A small RP2040 board with USB-C, a NeoPixel and a STEMMA QT connector, with 7 header pins on each side.",
+ "interfaces": [
+  "USB",
+  "UART",
+  "I2C",
+  "SPI"
+ ],
+ "logic_v": 3.3,
+ "max_input_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Board",
+   "17.78 x 20.701 mm (QT Py format)"
+  ],
+  [
+   "Chip",
+   "RP2040 microcontroller"
+  ],
+  [
+   "Logic",
+   "3.3 V"
+  ],
+  [
+   "Regulator",
+   "onboard 3V output, up to 500 mA (pinout guide)"
+  ],
+  [
+   "Connector",
+   "STEMMA QT (I2C1), 4-pin"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A0",
+   "name": "A0/D0",
+   "kind": "analog",
+   "text": "ADC3 input, also usable as digital pin 0. Also SPI1 CS, I2C0 SCL and PWM6 B.",
+   "tags": []
+  },
+  {
+   "id": "A1",
+   "name": "A1/D1",
+   "kind": "analog",
+   "text": "ADC2 input, also digital pin 1. Also SPI1 MISO, I2C1 SDA and PWM6 A.",
+   "tags": []
+  },
+  {
+   "id": "A2",
+   "name": "A2/D2",
+   "kind": "analog",
+   "text": "ADC1 input, also digital pin 2. Also SPI1 MOSI, I2C1 SCL and PWM5 B.",
+   "tags": []
+  },
+  {
+   "id": "A3",
+   "name": "A3/D3",
+   "kind": "analog",
+   "text": "ADC0 input, also digital pin 3. Also SPI1 SCK, I2C1 SDA and PWM5 A.",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA/D4",
+   "kind": "io",
+   "text": "I2C0 data, and digital pin 4. Also UART1 TX and PWM4 A.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "SCL",
+   "name": "SCL/D5",
+   "kind": "sig_in",
+   "text": "I2C0 clock, and digital pin 5. Also UART1 RX and PWM4 B.",
+   "tags": []
+  },
+  {
+   "id": "TX",
+   "name": "TX/D6",
+   "kind": "uart",
+   "text": "Main UART1 transmit, and digital pin 6. Also I2C0 SDA and PWM2 A.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V out from the USB port (pinout guide). A diode is needed if you feed 5 V in from elsewhere.",
+   "tags": [],
+   "volts": 5.0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your circuit.",
+   "tags": []
+  },
+  {
+   "id": "3V",
+   "name": "3V",
+   "kind": "power",
+   "text": "Regulated output from the onboard regulator, up to 500 mA (pinout guide).",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "MO",
+   "name": "MO/D10",
+   "kind": "sig_out",
+   "text": "Main SPI0 MOSI (data from the board to the device), digital pin 10. Also I2C1 SCL and PWM1 B.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "MI",
+   "name": "MI/D9",
+   "kind": "sig_in",
+   "text": "Main SPI0 MISO (data from the device into the board), digital pin 9. Also UART1 TX and I2C0 SDA.",
+   "tags": []
+  },
+  {
+   "id": "SCK",
+   "name": "SCK/D8",
+   "kind": "sig_out",
+   "text": "Main SPI0 clock, digital pin 8. The board drives this line for SPI devices. Also I2C1 SDA.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "RX",
+   "name": "RX/D7",
+   "kind": "uart",
+   "text": "Main UART1 receive, digital pin 7. Connect to the TX of a sensor or module. Also SPI0 CS and I2C0 SCL.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "Microcontroller module",
+   "text": "The microcontroller: the chip that runs your code. The header pins are wired straight to it."
+  },
+  {
+   "id": "usb",
+   "name": "USB-C connector",
+   "text": "The USB-C socket: power and programming. It is also the serial console over USB."
+  }
+ ],
+ "gotchas": [
+  "5V is an output from the USB port, not a supply for the board. The guide says you can feed 5 V in only through a diode.",
+  "The header pins are 3.3 V logic. Do not connect a 5 V signal to them directly; use a level shifter.",
+  "The NeoPixel is on its own pin (board.NEOPIXEL in CircuitPython), not on a header pin."
+ ],
+ "model_notes": "Board outline, mounting holes and header pad positions are exact, from Adafruit's Eagle file. The header pads carry no labels in that file, so each side's seven pads are named top to bottom from Adafruit's pin photo and pinout list. The castellated edge pads are not modelled. The STEMMA QT connector is not modelled as a header. The RP2040 chip is on the back of the board, so it has no box on this top view; its part anchor sits at the board centre. The USB-C connector is a simplified box.",
+ "sources": [
+  {
+   "label": "Adafruit product 4900: QT Py RP2040",
+   "url": "https://www.adafruit.com/product/4900",
+   "used_for": "product name and the STEMMA QT connector"
+  },
+  {
+   "label": "Adafruit QT Py RP2040 pinouts guide",
+   "url": "https://learn.adafruit.com/adafruit-qt-py-2040/pinouts",
+   "used_for": "pin list with GP numbers (A0/D0 to RX/D7, MO/D10), 5V (USB output) and 3V (500 mA) text, NeoPixel on its own pin"
+  },
+  {
+   "label": "Adafruit QT Py RP2040 pin photo",
+   "url": "https://cdn-learn.adafruit.com/assets/assets/000/101/670/large1024/adafruit_products_QTRP_pinouts_pins.jpg",
+   "used_for": "the two rows of header pads and their silkscreen names"
+  },
+  {
+   "label": "Adafruit QT Py RP2040 Eagle file (Adafruit QT Py RP2040.brd)",
+   "url": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB",
+   "used_for": "board outline, mounting holes and header pad positions"
+  },
+  {
+   "label": "Raspberry Pi RP2040 datasheet",
+   "url": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",
+   "used_for": "IOVDD (digital IO supply) nominal 1.8 V to 3.3 V: basis for the 3.3 V logic level"
+  }
+ ],
+ "code": {
+  "title": "Print a counter over USB serial",
+  "fqbn": "rp2040:rp2040:adafruit_qtpy",
+  "libraries": [],
+  "file": "code/count_serial/count_serial.ino"
+ }
+}

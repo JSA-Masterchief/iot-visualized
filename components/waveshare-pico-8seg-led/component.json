@@ -1,0 +1,119 @@
+{
+ "id": "waveshare-pico-8seg-led",
+ "name": "Waveshare Pico-8SEG-LED",
+ "category": "display",
+ "summary": "A 4-digit 8-segment display board (0.4 inch digits) for the Raspberry Pi Pico, driven by three serial lines on GP9 to GP11.",
+ "interfaces": [
+  "GPIO",
+  "serial shift register"
+ ],
+ "specs": [
+  [
+   "Display",
+   "4-digit, 8-segment, 0.4 inch digits (wiki title and specification)"
+  ],
+  [
+   "Interface",
+   "serial: data input, data clock and output latch (wiki pin table)"
+  ],
+  [
+   "Outline",
+   "21 x 52.00 mm (wiki specification)"
+  ]
+ ],
+ "gotchas": [
+  "The wiki gives no supply voltage range. VSYS is shown as a lead with no range, so do not assume the Pico's VSYS figure.",
+  "The wiki does not say which bit lights which segment or digit. Use the wiki's demo code for the mapping.",
+  "GP9 to GP11 are used by the display. A module on those pins will fight the display."
+ ],
+ "model_notes": "Outline (21 x 52 mm), the 0.4 inch digit size and the three-line interface come from the wiki. Pin names and Pico pins come from the wiki's connection table. The display window is placed by eye and its segment layout is not modelled. The board thickness and socket height are standard values.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: Pico-8SEG-LED",
+   "url": "https://www.waveshare.com/wiki/Pico-8SEG-LED",
+   "used_for": "title (4-digit 8-segment display), specification (0.4 inch digits, 21 x 52 mm), connection table (VSYS, GND, GP11 serial data, GP10 clock, GP9 latch)"
+  },
+  {
+   "label": "Raspberry Pi Pico datasheet (PDF)",
+   "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+   "used_for": "40-pin numbering: which Pico pin is GP8, GP20, VSYS, 3V3 and the GND pins (socket layout)"
+  }
+ ],
+ "code": {
+  "title": "Walk one bit along the shift register",
+  "fqbn": "rp2040:rp2040:rpipico",
+  "libraries": [],
+  "file": "code/shift_walk/shift_walk.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VSYS",
+   "to": "raspberry-pi-pico:VSYS"
+  },
+  {
+   "pin": "GND_38",
+   "to": "raspberry-pi-pico:GND_38"
+  },
+  {
+   "pin": "GP11",
+   "to": "raspberry-pi-pico:GP11"
+  },
+  {
+   "pin": "GP10",
+   "to": "raspberry-pi-pico:GP10"
+  },
+  {
+   "pin": "GP9",
+   "to": "raspberry-pi-pico:GP9"
+  }
+ ],
+ "pins": [
+  {
+   "id": "VSYS",
+   "name": "VSYS",
+   "kind": "lead",
+   "text": "VCC on the module, fed from VSYS (wiki table: 'Power input'). The wiki gives no supply voltage range for this module, so none is stated here.",
+   "tags": []
+  },
+  {
+   "id": "GND_38",
+   "name": "GND_38",
+   "kind": "gnd",
+   "text": "Ground (wiki table: GND on the Pico's GND pins).",
+   "tags": []
+  },
+  {
+   "id": "GP11",
+   "name": "GP11",
+   "kind": "sig_in",
+   "text": "DIN: serial data input to the display's shift register (wiki table: 'Serial data input').",
+   "tags": []
+  },
+  {
+   "id": "GP10",
+   "name": "GP10",
+   "kind": "sig_in",
+   "text": "CLK: data input clock (wiki table: 'Data input clock pin').",
+   "tags": []
+  },
+  {
+   "id": "GP9",
+   "name": "GP9",
+   "kind": "sig_in",
+   "text": "RCLK: output latch clock (wiki table: 'Output latch register clock pin').",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "display",
+   "name": "4-digit 8-segment display",
+   "text": "Four 0.4 inch digits in a row along the board. The three serial lines drive all segments through the shift register."
+  },
+  {
+   "id": "socket",
+   "name": "2x20 socket",
+   "text": "A row of female sockets that the board plugs onto. Each pin sits on the Pico pin of the same number."
+  }
+ ]
+}

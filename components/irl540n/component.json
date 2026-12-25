@@ -1,0 +1,108 @@
+{
+ "id": "irl540n",
+ "name": "IRL540N logic-level MOSFET",
+ "category": "basic",
+ "summary": "A 100 V, 36 A logic-level N-channel MOSFET in TO-220. It has a rated resistance at 5 V gate drive, which the IRFZ44N does not.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Drain-source voltage (V(BR)DSS)",
+   "100 V"
+  ],
+  [
+   "Drain current",
+   "36 A"
+  ],
+  [
+   "On resistance (RDS(on))",
+   "44 mOhm max at 10 V; 63 mOhm max at 5 V (18 A)"
+  ],
+  [
+   "Package",
+   "TO-220AB"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Control input (pin 1). The sheet rates it at 5 V gate as well as 10 V. Use a 220 Ohm series resistor from the Uno.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "To the low side of the load (pin 2). The metal tab is also the drain.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "To ground (pin 3).",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (drain)",
+   "text": "Electrically the drain. Insulate it if it touches a grounded heatsink."
+  },
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: G, D, S from left to right."
+  }
+ ],
+ "gotchas": [
+  "The 63 mOhm figure at 5 V is the sheet's number for 18 A. Expect more heat at 5 V than at 10 V.",
+  "Logic-level does not mean it fully switches at 3.3 V: check the sheet before driving it from a 3.3 V board.",
+  "A motor or solenoid needs a flyback diode across it."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220 footprint; the pin order follows the datasheet's package legend.",
+ "sources": [
+  {
+   "label": "Infineon IRL540N datasheet (PDF)",
+   "url": "https://www.infineon.com/dgdl/irl540npbf.pdf",
+   "used_for": "pin order (G, D, S) from the package legend, 100 V, 36 A, 44 mOhm at 10 V, 63 mOhm at 5 V"
+  },
+  {
+   "label": "KiCad footprint TO-220-3_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+   "used_for": "lead spacing, body outline"
+  }
+ ],
+ "code": {
+  "title": "PWM an LED strip or motor at 5 V",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/pwm_irl540n/pwm_irl540n.ino"
+ },
+ "wiring": [
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D9",
+   "via": "220 Ohm"
+  },
+  {
+   "pin": "S",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

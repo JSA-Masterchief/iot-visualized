@@ -1,0 +1,235 @@
+{
+ "id": "lolin-c3-pico",
+ "name": "LOLIN C3 Pico (ESP32-C3)",
+ "category": "board",
+ "summary": "A 25.4 mm square ESP32-C3 board with a LiPo charger, a 3.3 V regulator, a battery port and a LOLIN I2C port, for battery-powered Wi-Fi projects.",
+ "interfaces": [
+  "Wi-Fi",
+  "Bluetooth",
+  "USB",
+  "GPIO",
+  "ADC",
+  "I2C",
+  "SPI",
+  "UART"
+ ],
+ "logic_v": 3.3,
+ "max_input_v": 3.3,
+ "specs": [
+  [
+   "Chip",
+   "ESP32-C3 (product page)"
+  ],
+  [
+   "Flash",
+   "4 MB (product page)"
+  ],
+  [
+   "Logic",
+   "3.3 V (product page: operating voltage 3.3 V)"
+  ],
+  [
+   "Battery charger",
+   "500 mA, Li-ion (pinout drawing: 4.2 V / 500 mA)"
+  ],
+  [
+   "Regulator",
+   "3.3 V / 500 mA LDO (pinout drawing)"
+  ],
+  [
+   "RGB LED",
+   "1x WS2812 (product page)"
+  ],
+  [
+   "Size",
+   "25.4 x 25.4 mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "ctl",
+   "text": "Chip enable. On the ESP32-C3 this is CHIP_EN: high runs the chip, low shuts it down (ESP32-C3 datasheet). Do not leave it floating.",
+   "tags": []
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V output of the board's 500 mA LDO (back view of the pinout drawing: 3.3 V / 500 mA LDO).",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "lead",
+   "text": "Power pad marked V (VIN) on the pinout drawing. The LOLIN page does not state its voltage range; the board is normally powered from its Type-C USB port. Leave it unconnected unless you have checked the input range.",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (0 V). Share it with the Uno and any module you wire to this board.",
+   "tags": []
+  },
+  {
+   "id": "0",
+   "name": "0",
+   "kind": "analog",
+   "text": "GPIO0: ADC1 channel 0 (ESP32-C3 datasheet), labelled A0 on the drawing (MISO on the drawing's SPI legend). An analog input and a general I/O pin.",
+   "tags": []
+  },
+  {
+   "id": "1",
+   "name": "1",
+   "kind": "analog",
+   "text": "GPIO1: labelled A1 on the drawing (SCK on the drawing's SPI legend). An analog input and a general I/O pin.",
+   "tags": []
+  },
+  {
+   "id": "2",
+   "name": "2",
+   "kind": "analog",
+   "text": "GPIO2: labelled A2 on the drawing. It is a strapping pin (ESP32-C3 datasheet).",
+   "tags": []
+  },
+  {
+   "id": "3",
+   "name": "3",
+   "kind": "analog",
+   "text": "GPIO3: labelled A3 on the drawing and VBAT on the back view: the battery voltage is routed to this pin (back view of the pinout drawing: Battery to IO3(A3)).",
+   "tags": []
+  },
+  {
+   "id": "4",
+   "name": "4",
+   "kind": "analog",
+   "text": "GPIO4: labelled A4 on the drawing (MOSI on the drawing's SPI legend). An analog input and a general I/O pin.",
+   "tags": []
+  },
+  {
+   "id": "5",
+   "name": "5",
+   "kind": "analog",
+   "text": "GPIO5: labelled A5 on the drawing. An analog input and a general I/O pin.",
+   "tags": []
+  },
+  {
+   "id": "21",
+   "name": "21",
+   "kind": "uart",
+   "text": "GPIO21: labelled TX on the pinout drawing (UART transmit). Connect it to the RX of a serial module.",
+   "tags": []
+  },
+  {
+   "id": "20",
+   "name": "20",
+   "kind": "uart",
+   "text": "GPIO20: labelled RX on the pinout drawing (UART receive). Connect it to the TX of a serial module.",
+   "tags": []
+  },
+  {
+   "id": "10",
+   "name": "10",
+   "kind": "gpio",
+   "text": "GPIO10: labelled 10 on the drawing and SCL in the drawing's I2C legend. I2C clock on this board (pinout drawing).",
+   "tags": []
+  },
+  {
+   "id": "8",
+   "name": "8",
+   "kind": "strap",
+   "text": "GPIO8: labelled SDA on the drawing's I2C legend. It is a strapping pin on the ESP32-C3 (datasheet): keep external loads off it during power-up.",
+   "tags": []
+  },
+  {
+   "id": "7",
+   "name": "7",
+   "kind": "gpio",
+   "text": "GPIO7: labelled RGB_LED on the pinout drawing (the on-board WS2812 RGB LED).",
+   "tags": []
+  },
+  {
+   "id": "6",
+   "name": "6",
+   "kind": "gpio",
+   "text": "GPIO6: a general I/O pin at 3.3 V logic (pinout drawing).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "mcu",
+   "name": "ESP32-C3 chip",
+   "text": "The Wi-Fi and Bluetooth LE processor on the front of the board."
+  },
+  {
+   "id": "usb",
+   "name": "USB-C port",
+   "text": "Power and program upload, on the ESP32-C3's own USB. The back view of the pinout drawing shows an onboard Li-ion charger."
+  },
+  {
+   "id": "battery",
+   "name": "Battery port (PH 2.0 mm)",
+   "text": "A two-pin PH 2.0 mm connector for a single-cell LiPo. The pinout drawing says the charger is 4.2 V, 500 mA Li-ion."
+  },
+  {
+   "id": "i2c",
+   "name": "LOLIN I2C port",
+   "text": "A small connector for LOLIN I2C modules. It is printed I2C on the board (front pinout drawing)."
+  },
+  {
+   "id": "reset",
+   "name": "RST switch",
+   "text": "Resets the chip when pressed. It is labelled RST on the drawing."
+  },
+  {
+   "id": "button9",
+   "name": "Button labelled 9",
+   "text": "Button labelled 9 on the drawing (GPIO9: a strapping pin on the ESP32-C3)."
+  },
+  {
+   "id": "rgb",
+   "name": "WS2812 RGB LED",
+   "text": "The on-board RGB LED. The pinout drawing labels it WS2812 RGB LED, on GPIO7."
+  }
+ ],
+ "gotchas": [
+  "The board is 3.3 V logic. The GPIO pins must never see more than 3.3 V.",
+  "GPIO3 (A3) is the battery voltage input from the charger circuit (back view of the pinout drawing). Do not drive it from another source.",
+  "GPIO2 and GPIO8 are strapping pins on the ESP32-C3 (datasheet). Keep external loads off them during power-up.",
+  "The VIN pad's voltage is not stated by the maker. Only connect it after you have checked the board's input range."
+ ],
+ "model_notes": "Outline (25.4 x 25.4 mm) and the 16 header pads (one column per side, 2.54 mm pitch, 22.86 mm between columns) are from the LOLIN dimension drawing and the pinout drawing. Pin order is from the front pinout drawing's labels. The chip, USB-C shell, battery port, I2C port, switches and RGB LED are simplified boxes placed by eye from the front view; their sizes are approximate. The board thickness (1.6 mm) is a standard PCB value.",
+ "sources": [
+  {
+   "label": "LOLIN C3 Pico product page",
+   "url": "https://www.wemos.cc/en/latest/c3/c3_pico.html",
+   "used_for": "features (ESP32-C3, 4 MB flash, RGB LED, LOLIN I2C port, battery port with 500 mA charging), 3.3 V operating voltage, size 25.4 x 25.4 mm"
+  },
+  {
+   "label": "LOLIN C3 Pico pinout drawing (front and back)",
+   "url": "https://www.wemos.cc/en/latest/_static/boards/c3_pico_v1.0.0_4_16x9.png",
+   "used_for": "front: header pin names and order, A0 to A5 labels, TX, RX, SCL, SDA, RGB_LED, VIN, EN, 3V3; back: 3.3 V / 500 mA LDO, 4.2 V / 500 mA charger, battery to IO3 (A3), enable/disable of the charging LED"
+  },
+  {
+   "label": "LOLIN C3 Pico dimension drawing (PDF)",
+   "url": "https://www.wemos.cc/en/latest/_static/files/dim_c3_pico_v1.0.0.pdf",
+   "used_for": "25.4 x 25.4 mm outline, 22.86 mm between header columns, 2.54 mm pitch, 6.3 mm from the top edge to the first row"
+  },
+  {
+   "label": "Espressif ESP32-C3 datasheet",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf",
+   "used_for": "CHIP_EN high on, low off; strapping pins GPIO2, GPIO8, GPIO9; ADC1_CH0 on GPIO0"
+  }
+ ],
+ "code": {
+  "title": "Read the ADC on GPIO0",
+  "fqbn": "esp32:esp32:lolin_c3_pico",
+  "libraries": [],
+  "file": "code/adc_read/adc_read.ino"
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "id": "mpsa42",
+ "name": "MPSA42 high-voltage NPN",
+ "category": "basic",
+ "summary": "A 300 V NPN in a TO-92 case for switching up to 500 mA where the voltage across the switch is high.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "NPN high voltage, TO-92"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "300 V"
+  ],
+  [
+   "Collector-base voltage (VCBO)",
+   "300 V"
+  ],
+  [
+   "Emitter-base voltage",
+   "6 V"
+  ],
+  [
+   "Collector current",
+   "500 mA continuous"
+  ],
+  [
+   "Power",
+   "625 mW at ambient 25 C"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 1 (left). To ground in a low-side switch.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 2. The control input, through a resistor.",
+   "tags": [
+    "pin 2"
+   ],
+   "warn": true
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 3. The high-voltage side goes here. Keep the voltage across it below 300 V.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: pin 1 (E) is on the left."
+  }
+ ],
+ "gotchas": [
+  "The 300 V rating is across the collector and emitter. The MPSA43 in the same sheet is the 200 V version.",
+  "500 mA and 625 mW are the real limits: a high voltage with a few milliamps is the normal use.",
+  "The pin order is E-B-C, not the C-B-E of the BC547."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92 footprint; the pin order follows the datasheet's symbol drawing.",
+ "sources": [
+  {
+   "label": "ON Semiconductor MPSA42 datasheet (PDF)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/mpsa42-d.pdf",
+   "used_for": "pin order from the symbol (1 emitter, 2 base, 3 collector), VCEO 300 V, VCBO 300 V, VEBO 6 V, 500 mA, 625 mW"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Switch a high-voltage load",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_mpsa42/switch_mpsa42.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "10 kOhm"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

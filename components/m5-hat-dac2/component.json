@@ -1,0 +1,132 @@
+{
+ "id": "m5-hat-dac2",
+ "name": "M5Stack Hat DAC2",
+ "category": "module",
+ "summary": "A two-channel 15-bit DAC Hat (GP8413) for StickC that outputs 0 to 5 V or 0 to 10 V per channel, set over I2C.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  36.0,
+  52.5,
+  34
+ ],
+ "specs": [
+  [
+   "DAC chip",
+   "GP8413, 15-bit"
+  ],
+  [
+   "Channels",
+   "2"
+  ],
+  [
+   "Output range",
+   "0 to 5 V or 0 to 10 V per channel (docs)"
+  ],
+  [
+   "Output error",
+   "below 0.2 %"
+  ],
+  [
+   "I2C address",
+   "0x58 to 0x5F, default 0x59 (set by A0, A1, A2)"
+  ],
+  [
+   "Product size",
+   "35.0 x 24.0 x 13.7 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V on the Hat-Bus (docs). The host supplies it; the example takes it from the board's 3V3 pin.",
+   "tags": [
+    "bus pin"
+   ],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "I2C_SDA",
+   "name": "I2C_SDA",
+   "kind": "io",
+   "text": "I2C data on the Hat-Bus (docs name it I2C_SDA).",
+   "tags": [
+    "bus pin"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "I2C_SCL",
+   "name": "I2C_SCL",
+   "kind": "sig_in",
+   "text": "I2C clock on the Hat-Bus (docs name it I2C_SCL).",
+   "tags": [
+    "bus pin"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground on the Hat-Bus.",
+   "tags": [
+    "bus pin"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "dac",
+   "name": "GP8413 DAC",
+   "text": "The 15-bit converter with its two output channels. It shares ground with the host."
+  },
+  {
+   "id": "terminal",
+   "name": "Output terminal (HT3.96-4P)",
+   "text": "The four-pole output terminal. The docs text does not name its poles, so they are not modelled as pins."
+  }
+ ],
+ "gotchas": [
+  "The address is set by A0, A1 and A2. The docs say a resistor to the pin reads as high and an open pin reads as low. The default is 0x59.",
+  "The docs give 0 to 10 V as the maximum output. Check the load on each channel before you connect it.",
+  "The output terminal is not modelled as pins: the docs text does not name its four poles."
+ ],
+ "model_notes": "Overall size 35.0 x 24.0 x 13.7 mm is exact, from the docs Product Size. The Hat-Bus pin names and their front-view order are from the docs PinMap text. The bus pin positions along the bottom edge are placed by eye (about 0.5 mm). The chips, the case and the parts on top are simple boxes, placed by eye. The output terminal is not modelled as pins; the example only scans the bus.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Hat DAC2",
+   "url": "https://docs.m5stack.com/en/hat/Hat_DAC2",
+   "used_for": "Hat-Bus pin names (front-view PinMap text), I2C address, specifications and Product Size, read from this page"
+  }
+ ],
+ "code": {
+  "title": "Scan the Hat-Bus I2C address",
+  "fqbn": "esp32:esp32:esp32",
+  "libraries": [],
+  "file": "code/hat_dac2_scan/hat_dac2_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "esp32-devkitc:J2_1"
+  },
+  {
+   "pin": "GND",
+   "to": "esp32-devkitc:J3_1"
+  },
+  {
+   "pin": "I2C_SDA",
+   "to": "esp32-devkitc:J3_6"
+  },
+  {
+   "pin": "I2C_SCL",
+   "to": "esp32-devkitc:J3_3"
+  }
+ ]
+}

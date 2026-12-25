@@ -1,0 +1,107 @@
+{
+ "id": "bd679",
+ "name": "BD679 NPN Darlington",
+ "category": "basic",
+ "summary": "Two transistors in one SOT-32 case for very high gain: a small base current switches up to 4 A. Built-in base resistors keep it from needing much drive.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "NPN Darlington, with antiparallel collector-emitter diode"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "80 V"
+  ],
+  [
+   "Collector current",
+   "4 A continuous, 6 A peak"
+  ],
+  [
+   "Power",
+   "40 W at case 25 C"
+  ],
+  [
+   "Package",
+   "SOT-32"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 1. The control input. Use a resistor from the control pin; the internal base resistors (15 kOhm and 100 Ohm in the sheet's schematic) limit the rest.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 2, and also the metal tab. The load's low side goes here. The tab is the collector.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 3. To ground in a low-side switch.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Darlington die",
+   "text": "Two NPN transistors in one chip, with the built-in resistors shown in the datasheet's Figure 1."
+  },
+  {
+   "id": "tab",
+   "name": "Metal tab (collector)",
+   "text": "Carries the collector current and is the heatsink mounting point."
+  }
+ ],
+ "gotchas": [
+  "The built-in diode runs from emitter to collector. It conducts only when the collector is pulled below the emitter, so it does not clamp the kick from a load on the collector. Keep an external flyback diode across inductive loads.",
+  "A Darlington drops more voltage when fully on than a single transistor, so it runs warmer at the same current. Heatsink it for a few amps.",
+  "BD680 is the PNP partner; the BD679 pinout is B-C-E, not the BD135's E-C-B."
+ ],
+ "model_notes": "Approximate SOT-32 outline, the same custom model as BD139. Pin order from the datasheet's schematic (B 1, C 2, E 3). The PNP BD680 shares this datasheet and this pin order.",
+ "sources": [
+  {
+   "label": "STMicroelectronics BD6xxx datasheet, Rev 5 (PDF)",
+   "url": "https://www.st.com/resource/en/datasheet/bd679.pdf",
+   "used_for": "pin order (figure 1: B 1, C 2, E 3), 80 V, 4 A, 6 A peak, 40 W, internal R1 15 kOhm and R2 100 Ohm, antiparallel diode"
+  }
+ ],
+ "code": {
+  "title": "Drive a DC motor",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_bd679/switch_bd679.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "1 kOhm"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

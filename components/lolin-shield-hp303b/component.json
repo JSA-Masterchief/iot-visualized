@@ -1,0 +1,141 @@
+{
+ "id": "lolin-shield-hp303b",
+ "name": "LOLIN HP303B shield (D1 mini)",
+ "category": "module",
+ "summary": "A D1 mini shield with an HP303B barometric pressure and temperature sensor on I2C. It has a 4-pin I2C connector for other LOLIN modules.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "Sensor",
+   "HP303B (page: pressure 300 to 1200 hPa, temperature -40 to 85 C)"
+  ],
+  [
+   "I2C address",
+   "0x77 by default; 0x76 when SDO is tied to GND (page, schematic and HP303B datasheet)"
+  ],
+  [
+   "Supply",
+   "HP303B datasheet: VDD 1.7 V to 3.6 V; the shield is fed +3V3"
+  ],
+  [
+   "Pins",
+   "SCL = D1 (GPIO5), SDA = D2 (GPIO4) (page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SCL",
+   "name": "SCL (D1, GPIO5)",
+   "kind": "io",
+   "text": "SCL: I2C clock. It reaches the D1 mini's D1 pad (GPIO5) and the sensor through the shield's pull-up resistors (4.7 kOhm to +3V3 on the schematic). The HP303B is at 0x77 with SJ1 open and at 0x76 with SJ1 closed (schematic).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA (D2, GPIO4)",
+   "kind": "io",
+   "text": "SDA: I2C data. It reaches the D1 mini's D2 pad (GPIO4) and the sensor through the shield's pull-up resistors (4.7 kOhm to +3V3 on the schematic).",
+   "tags": []
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "+3V3 from the D1 mini (header pin 8 on the schematic). The HP303B datasheet gives VDD as 1.7 V to 3.6 V; the shield is fed 3.3 V.",
+   "tags": [],
+   "accepts": [
+    1.7,
+    3.6
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (0 V). Share it with the D1 mini and every module you wire to this board.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "HP303B sensor (U1)",
+   "text": "The pressure and temperature sensor, on I2C. Its SDO pin sets the address (HP303B datasheet)."
+  },
+  {
+   "id": "pullups",
+   "name": "Pull-up resistors R1 and R2",
+   "text": "4.7 kOhm pull-ups on SDA and SCL to +3V3 (schematic)."
+  },
+  {
+   "id": "sdo_jumper",
+   "name": "SDO jumper SJ1",
+   "text": "Open: SDO high, address 0x77. Closed: SDO to GND, address 0x76 (schematic)."
+  },
+  {
+   "id": "i2c_port",
+   "name": "I2C connector P2",
+   "text": "A 4-pin SH1.0 connector (GND, SDA, SCL, +3V3) for other I2C modules (schematic)."
+  }
+ ],
+ "gotchas": [
+  "The sketch reads only the ID register (0x0D). Pressure and temperature need the calibration coefficients in registers 0x10 to 0x21 (HP303B datasheet), which this sketch does not read.",
+  "The reset value of the ID register is 0x10 (datasheet). Any other value means a different chip or a bad read.",
+  "Close SJ1 for 0x76. The sketch tries both addresses, so you do not need to change it.",
+  "The page gives 300 to 1200 hPa for pressure and -40 to 85 C for temperature."
+ ],
+ "model_notes": "Outline, holes and header pads use the D1 mini layout, which is approximate for this shield (no outline drawing in the sources). The header pins used (SCL on D1, SDA on D2, 3V3, GND) sit on the D1 mini pads. The sensor, pull-ups, jumper and connector are boxes placed by eye.",
+ "sources": [
+  {
+   "label": "LOLIN shield page",
+   "url": "https://www.wemos.cc/en/latest/d1_mini_shield/barometric_pressure.html",
+   "used_for": "features (I2C, addresses 0x77 and 0x76, pressure and temperature ranges), pin table (D1 = SCL, D2 = SDA)"
+  },
+  {
+   "label": "LOLIN shield schematic (PDF)",
+   "url": "https://www.wemos.cc/en/latest/_static/files/sch_hp303b_v1.0.0.pdf",
+   "used_for": "header pins, the 4.7 kOhm pull-ups, the SDO jumper with its default and GND addresses, the 4-pin connector"
+  },
+  {
+   "label": "HP303B datasheet (PDF)",
+   "url": "https://www.wemos.cc/en/latest/_static/files/hp303b_datasheet.pdf",
+   "used_for": "VDD 1.7 V to 3.6 V, the SDO address rule (0x77 or 0x76), the product ID register 0x0D with reset value 0x10"
+  },
+  {
+   "label": "LOLIN D1 mini dimension drawing (PDF)",
+   "url": "https://www.wemos.cc/en/latest/_static/files/dim_d1_mini_v4.0.0.pdf",
+   "used_for": "header column (+-11.43 mm) and row (7.7 mm to the first row, 2.54 mm pitch) positions"
+  },
+  {
+   "label": "LOLIN D1 mini pinout drawing",
+   "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_5_16x9.png",
+   "used_for": "which GPIO sits on each D1 mini header pad (D0 = 16, D5 = 14, D6 = 12, D7 = 13, D8 = 15, D1 = 5, D2 = 4, D3 = 0, D4 = 2)"
+  }
+ ],
+ "code": {
+  "title": "Find the HP303B and read its ID",
+  "fqbn": "esp8266:esp8266:d1_mini",
+  "libraries": [],
+  "file": "code/hp303b_id/hp303b_id.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SCL",
+   "to": "lolin-d1-mini:5"
+  },
+  {
+   "pin": "SDA",
+   "to": "lolin-d1-mini:4"
+  },
+  {
+   "pin": "3V3",
+   "to": "lolin-d1-mini:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "lolin-d1-mini:GND"
+  }
+ ]
+}

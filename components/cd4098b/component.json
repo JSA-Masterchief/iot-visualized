@@ -1,0 +1,275 @@
+{
+ "id": "cd4098b",
+ "name": "CD4098B dual retriggerable monostable multivibrator",
+ "category": "ic",
+ "summary": "Two one-shot timers in one 16-pin package. Each output pulse width is set by an external resistor and capacitor. Triggers can be taken from either edge, and each stage has its own reset.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply (VDD)",
+   "3 to 18 V (recommended range)"
+  ],
+  [
+   "Pulse width",
+   "t = 0.5 x Rx x Cx for Cx of 0.01 uF or more (datasheet)"
+  ],
+  [
+   "Rx range",
+   "Minimum 5 kOhm (datasheet)"
+  ],
+  [
+   "Cx range",
+   "Up to 100 uF (datasheet)"
+  ],
+  [
+   "Outputs",
+   "Q and Q-bar, buffered"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CX1",
+   "name": "Cx1",
+   "kind": "analog",
+   "text": "Timing capacitor 1, one end. The other end goes to RxCx(1) (pin 2).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "RXCX1",
+   "name": "RxCx(1)",
+   "kind": "analog",
+   "text": "Timing node 1. The timing resistor Rx runs from this node to VDD. The timing capacitor Cx runs from this node to Cx1 (pin 1).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "RESET1",
+   "name": "RESET (1), active LOW",
+   "kind": "sig_in",
+   "text": "Reset, channel 1. A LOW ends the output pulse at once. Tie HIGH when not used.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "TRP1",
+   "name": "+TR (1)",
+   "kind": "sig_in",
+   "text": "Leading-edge trigger, channel 1. A rising edge starts the pulse while -TR (1) is LOW.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "TRN1",
+   "name": "-TR (1)",
+   "kind": "sig_in",
+   "text": "Trailing-edge trigger, channel 1. Held LOW to allow the +TR trigger. Tie HIGH to block the +TR path.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "Q1",
+   "name": "Q1",
+   "kind": "sig_out",
+   "text": "Output 1 (true). Goes HIGH for the pulse width.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q1N",
+   "name": "Q1 (inverted)",
+   "kind": "sig_out",
+   "text": "Output 1, inverted (overbar in the datasheet).",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground (0 V).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "Q2N",
+   "name": "Q2 (inverted)",
+   "kind": "sig_out",
+   "text": "Output 2, inverted (overbar in the datasheet).",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q2",
+   "name": "Q2",
+   "kind": "sig_out",
+   "text": "Output 2 (true).",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "TRN2",
+   "name": "-TR (2)",
+   "kind": "sig_in",
+   "text": "Trailing-edge trigger, channel 2.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "TRP2",
+   "name": "+TR (2)",
+   "kind": "sig_in",
+   "text": "Leading-edge trigger, channel 2.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "RESET2",
+   "name": "RESET (2), active LOW",
+   "kind": "sig_in",
+   "text": "Reset, channel 2.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "RXCX2",
+   "name": "RxCx(2)",
+   "kind": "analog",
+   "text": "Timing node 2 (Rx and Cx2 connect here, as for channel 1).",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "CX2",
+   "name": "Cx2",
+   "kind": "analog",
+   "text": "Timing capacitor 2, one end.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Positive supply, 3 V to 18 V (datasheet recommended range). Put a 100 nF capacitor between this pin and VSS, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    3.0,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Two monostable cores (MONO 1 and MONO 2 in the functional diagram), each with +TR, -TR and RESET inputs and buffered Q and Q-bar outputs."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Trigger path: +TR (pin 4) fires on a rising edge only while -TR (pin 5) is LOW. Holding -TR HIGH disables that path, which is why the datasheet ties an unused -TR to VDD.",
+  "An unused +TR goes to VSS and an unused -TR goes to VDD (datasheet). If a whole section is unused, tie its RESET to VSS, as this part does for channel 2.",
+  "The timing resistor sits between RxCx(1) and VDD, and the timing capacitor between Cx1 and RxCx(1). Both are off-board here. Use a non-polarised capacitor for Cx.",
+  "Pulse width depends on Rx and Cx and changes with temperature and supply. The datasheet quotes about plus or minus 2.5 % over temperature at VDD = 10 V."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD4098B datasheet (terminal drawing).",
+ "sources": [
+  {
+   "label": "TI CD4098B datasheet (PDF, Harris scan SCHS065C)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4098b.pdf",
+   "used_for": "terminal assignment (page 1 drawing), trigger and reset notes, Rx and Cx limits and timing formula (page 1 text)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Measure a one-shot pulse",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/oneshot_cd4098b/oneshot_cd4098b.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "TRP1",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "Q1",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "TRN1",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "RESET1",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "TRP2",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "TRN2",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "RESET2",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  }
+ ]
+}

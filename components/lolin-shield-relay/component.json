@@ -1,0 +1,142 @@
+{
+ "id": "lolin-shield-relay",
+ "name": "LOLIN Relay shield (D1 mini)",
+ "category": "module",
+ "summary": "A D1 mini shield with one relay (5 A at 250 VAC or 30 VDC), a 2N7002 switch and a screw terminal. The relay is switched from D1 (GPIO5).",
+ "interfaces": [
+  "GPIO",
+  "Relay"
+ ],
+ "specs": [
+  [
+   "Relay",
+   "1 relay: NO 5 A 250 VAC / 30 VDC, 10 A 125 VAC; NC 3 A 250 VAC / 30 VDC (page)"
+  ],
+  [
+   "Load limit",
+   "NO: 1250 VA / 150 W; NC: 750 VA / 90 W (page)"
+  ],
+  [
+   "Control pin",
+   "D1 (GPIO5) by default (page)"
+  ],
+  [
+   "Coil supply",
+   "+5V from the D1 mini (schematic)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D1",
+   "name": "D1 (GPIO5)",
+   "kind": "sig_in",
+   "text": "D1 (GPIO5): relay control. Jumper SJ1 joins this pad to the gate of the 2N7002 MOSFET (schematic). The page gives D1 as the default. A HIGH level turns the MOSFET on, which energises the coil.",
+   "tags": []
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "+5V from the D1 mini (header pin 9 on the schematic). It feeds the relay coil and its flyback diode. The page gives no supply range; this model uses 5 V only.",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (0 V). Share it with the D1 mini and every module you wire to this board.",
+   "tags": []
+  },
+  {
+   "id": "COM",
+   "name": "COM",
+   "kind": "lead",
+   "text": "COM: the relay's common contact on the 3-pin screw terminal (P2 pin 2 on the schematic). The load goes between COM and NO or NC.",
+   "tags": []
+  },
+  {
+   "id": "NO",
+   "name": "NO",
+   "kind": "lead",
+   "text": "NO: normally open contact (P2 pin 1). It is joined to COM while the relay is on. Rated 5 A at 250 VAC or 30 VDC, 10 A at 125 VAC (page).",
+   "tags": []
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "lead",
+   "text": "NC: normally closed contact (P2 pin 3). It is joined to COM while the relay is off. Rated 3 A at 250 VAC or 30 VDC (page).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "relay",
+   "name": "Relay K1A",
+   "text": "The relay. Its coil sits on the +5V rail and is switched to ground by the MOSFET (schematic)."
+  },
+  {
+   "id": "mosfet",
+   "name": "MOSFET Q1 (2N7002)",
+   "text": "The low-side switch that energises the coil from the D1 pin (schematic)."
+  },
+  {
+   "id": "terminals",
+   "name": "Screw terminal P2",
+   "text": "The three contacts COM, NO and NC (schematic: P2 pins 1 to 3)."
+  }
+ ],
+ "gotchas": [
+  "Mains loads need mains-rated wiring and an enclosure. The schematic drives the coil straight from the MOSFET with no opto-isolator, so keep mains wiring away from the D1 mini.",
+  "The default control pin is D1 (GPIO5). Jumpers SJ1 and SJ2 can move the control to other header pads (schematic); bridge only one pad at a time.",
+  "A 1N4148W diode (D1 on the schematic) is across the coil to clamp the voltage spike when the coil switches off.",
+  "Check the load against the contact ratings on the page before you switch it."
+ ],
+ "model_notes": "Outline, holes and header pads use the D1 mini layout, which is approximate for this shield (no outline drawing in the sources). The header pins used (D1, 5V, GND) sit on the D1 mini pads of the right column. The relay, the MOSFET and the screw terminal are boxes placed by eye. COM, NO and NC are at approximate terminal positions; their order follows the schematic (P2 pin 1 = NO, pin 2 = COM, pin 3 = NC).",
+ "sources": [
+  {
+   "label": "LOLIN shield page",
+   "url": "https://www.wemos.cc/en/latest/d1_mini_shield/relay.html",
+   "used_for": "pin table (D1 = GPIO5 default), contact ratings, features"
+  },
+  {
+   "label": "LOLIN shield schematic (PDF)",
+   "url": "https://www.wemos.cc/en/latest/_static/files/sch_relay_v2.0.0.pdf",
+   "used_for": "header pins (D1, 5V, GND), the MOSFET, the flyback diode, the terminal pin order, SJ1 and SJ2"
+  },
+  {
+   "label": "LOLIN D1 mini dimension drawing (PDF)",
+   "url": "https://www.wemos.cc/en/latest/_static/files/dim_d1_mini_v4.0.0.pdf",
+   "used_for": "header column (+-11.43 mm) and row (7.7 mm to the first row, 2.54 mm pitch) positions"
+  },
+  {
+   "label": "LOLIN D1 mini pinout drawing",
+   "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_5_16x9.png",
+   "used_for": "which GPIO sits on each D1 mini header pad (D0 = 16, D5 = 14, D6 = 12, D7 = 13, D8 = 15, D1 = 5, D2 = 4, D3 = 0, D4 = 2)"
+  }
+ ],
+ "code": {
+  "title": "Switch the relay on and off",
+  "fqbn": "esp8266:esp8266:d1_mini",
+  "libraries": [],
+  "file": "code/relay_switch/relay_switch.ino"
+ },
+ "wiring": [
+  {
+   "pin": "D1",
+   "to": "lolin-d1-mini:5"
+  },
+  {
+   "pin": "5V",
+   "to": "lolin-d1-mini:VBUS"
+  },
+  {
+   "pin": "GND",
+   "to": "lolin-d1-mini:GND"
+  }
+ ]
+}

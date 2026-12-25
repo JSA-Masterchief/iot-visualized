@@ -1,0 +1,183 @@
+{
+ "id": "sn75451b",
+ "name": "SN75451B dual peripheral AND driver",
+ "category": "ic",
+ "summary": "Dual peripheral AND driver: two open-collector outputs that sink up to 300 mA, for lamps, relays and LED strings from 5 V logic.",
+ "interfaces": [
+  "TTL",
+  "Open collector"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply (VCC)",
+   "4.75 to 5.25 V (0 to 70 C)"
+  ],
+  [
+   "Inputs",
+   "TTL: high needs 2 V or more, low 0.8 V or less"
+  ],
+  [
+   "Output",
+   "Open collector, pulls to ground only"
+  ],
+  [
+   "Off-state output voltage",
+   "30 V max"
+  ],
+  [
+   "Output current",
+   "300 mA characterized; 400 mA continuous absolute max; 500 mA peak"
+  ],
+  [
+   "Logic function",
+   "AND of the two inputs, per channel"
+  ],
+  [
+   "Package",
+   "DIP-8 (P)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "1A",
+   "name": "1A",
+   "kind": "sig_in",
+   "text": "Channel 1 logic input A (pin 1). TTL input: reads high at 2 V or more.",
+   "tags": [
+    "pin 1"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1B",
+   "name": "1B",
+   "kind": "sig_in",
+   "text": "Channel 1 logic input B (pin 2). TTL input: reads high at 2 V or more.",
+   "tags": [
+    "pin 2"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1Y",
+   "name": "1Y",
+   "kind": "lead",
+   "text": "Channel 1 open-collector output (pin 3). Pulled to ground when the function is true. The load goes between its own supply and this pin.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (pin 4).",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "2Y",
+   "name": "2Y",
+   "kind": "lead",
+   "text": "Channel 2 open-collector output (pin 5). Same rule as channel 1, using 2A and 2B.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "2A",
+   "name": "2A",
+   "kind": "sig_in",
+   "text": "Channel 2 logic input A (pin 6). TTL input.",
+   "tags": [
+    "pin 6"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "2B",
+   "name": "2B",
+   "kind": "sig_in",
+   "text": "Channel 2 logic input B (pin 7). TTL input.",
+   "tags": [
+    "pin 7"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 4.75 to 5.25 V (SN7545xB, 0 to 70 C). 100 nF from here to GND.",
+   "tags": [
+    "pin 8"
+   ],
+   "accepts": [
+    4.75,
+    5.25
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Two TTL gates, one per channel, each driving an NPN open-collector output that can sink 300 mA."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Function is AND: the driver is ON only when BOTH inputs are high.",
+  "Open collector: the output can only pull LOW. With no load, or with no supply on the load side, the pin floats.",
+  "The datasheet describes no output clamp diodes for this family. Put a flyback diode across any relay coil or solenoid.",
+  "Inputs are TTL with diode clamps. An unused input floats high, so tie it on purpose (to 5 V for an unused AND input, to GND for an unused OR input)."
+ ],
+ "model_notes": "Pin pitch (2.54 mm), row spacing (7.62 mm) and pad positions follow KiCad's DIP-8_W7.62mm footprint. Body length and width are derived from that pitch; body height, lead shape and marking text are approximate. Pin numbers and names follow the TI datasheet (Pin Functions table and logic diagram), top view with pin 1 at the notch.",
+ "sources": [
+  {
+   "label": "TI SN75451B datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn75451b.pdf",
+   "used_for": "Pin Functions table and logic diagram; ratings and recommended operating conditions"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "SN75451B: step the input combinations",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/sn75451b_steps/sn75451b_steps.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "1A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "1B",
+   "to": "arduino-uno-r3:D3"
+  }
+ ]
+}

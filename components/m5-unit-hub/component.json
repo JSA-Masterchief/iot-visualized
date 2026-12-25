@@ -1,0 +1,119 @@
+{
+ "id": "m5-unit-hub",
+ "name": "M5Stack Unit Hub",
+ "category": "module",
+ "summary": "A HY2.0-4P (Grove) expander that turns one port into three, so several I2C units with different addresses can share one port.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  33.6,
+  48.0,
+  34
+ ],
+ "specs": [
+  [
+   "Ports",
+   "1 input and 3 output HY2.0-4P (Grove) ports"
+  ],
+  [
+   "Wiring",
+   "the input port's four wires are connected to all three output ports (docs: directly connected)"
+  ],
+  [
+   "Product size",
+   "32.0 x 24.0 x 10.8 mm"
+  ],
+  [
+   "Package",
+   "1 x Unit Hub, 1 x 20 cm HY2.0-4P cable"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give 5 V, so supply 5 V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (yellow wire). Connect it to your board's SDA.",
+   "tags": [
+    "yellow wire"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (white wire). Connect it to your board's SCL.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "The 4-wire cable socket for the input port."
+  }
+ ],
+ "gotchas": [
+  "The docs say the three output ports are directly connected. Treat all four ports as one bus: two devices with the same address will clash.",
+  "All devices on the hub share the same four wires, including the power wire. Add up the devices' current draw before you connect them.",
+  "The docs do not describe the hub as isolating one port from another. A short on one output port affects the whole bus."
+ ],
+ "model_notes": "Overall size is exact, from the docs Product Size. The input port is HY2.0-4P (Grove). The docs' text does not print the wire colours of the port; the order shown (black GND, red 5V, yellow SDA, white SCL) is the HY2.0-4P colour code used by the other M5Stack units in this library, not a figure from this page. The three output ports are not modelled as pins; the docs say they are directly connected to the input port. The case and the connector are placed by eye. The output ports are not modelled as pins. The three output ports are described in the text only.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit Hub",
+   "url": "https://docs.m5stack.com/en/unit/Unit_Hub",
+   "used_for": "Specifications, Product Size and the port description, read from this page"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus behind the hub",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/unit_hub_scan/unit_hub_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

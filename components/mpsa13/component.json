@@ -1,0 +1,110 @@
+{
+ "id": "mpsa13",
+ "name": "MPSA13 Darlington NPN",
+ "category": "basic",
+ "summary": "A Darlington pair in TO-92 with very high gain: a few microamps on the base switch 500 mA. Good for sensors and high-gain amplifiers.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "NPN Darlington, TO-92"
+  ],
+  [
+   "Collector-emitter voltage (VCES)",
+   "30 V"
+  ],
+  [
+   "Collector-base voltage (VCBO)",
+   "30 V"
+  ],
+  [
+   "Emitter-base voltage",
+   "10 V"
+  ],
+  [
+   "Collector current",
+   "500 mA continuous"
+  ],
+  [
+   "Power",
+   "625 mW at ambient 25 C"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 1 (left). To ground.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 2. Input with a very small base current; a resistor from the control pin is still required.",
+   "tags": [
+    "pin 2"
+   ],
+   "warn": true
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 3. The load's low side.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Darlington die",
+   "text": "Two NPN transistors in one TO-92 package."
+  }
+ ],
+ "gotchas": [
+  "A Darlington drops more voltage than a single transistor when it is on, so it runs warmer at the same current.",
+  "Its limit is 30 V between collector and emitter; the sheet labels it VCES.",
+  "Its pin order is E-B-C, the same as the MPSA42."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92 footprint; the pin order follows the datasheet's symbol drawing.",
+ "sources": [
+  {
+   "label": "ON Semiconductor MPSA13 datasheet (PDF)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/mpsa13-d.pdf",
+   "used_for": "pin order from the symbol (1 emitter, 2 base, 3 collector), VCES 30 V, VCBO 30 V, VEBO 10 V, 500 mA, 625 mW"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Switch a sensor-driven relay",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_mpsa13/switch_mpsa13.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "10 kOhm"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

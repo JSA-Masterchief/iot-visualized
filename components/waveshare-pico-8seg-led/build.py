@@ -1,0 +1,20 @@
+"""Waveshare Pico-8SEG-LED. Units: mm. Z up, board bottom at z=0, USB end toward +Y, front face up.
+Board 21 x 52 mm (wiki specification or dimension picture). The 2x20 female socket under the board follows the
+Pico footprint: 2.54 mm pitch, 17.78 mm between rows, pin 1 top left. The socket is centred on the board because
+the wiki gives no header position (approximate). Display, chips and buttons are simplified boxes placed by eye."""
+import kit, fam
+kit.start()
+P = kit.palette()
+BT = 1.6
+kit.box("pcb", 21, 52, BT, 0, 0, 0, kit.mat("pcb_ws_hat", (0.03, 0.14, 0.42), 0, .5), 0.0)
+kit.box("socket_left", 2.54, 48.26, 8.5, -8.89, 0, -8.5, P["plastic"], 0.0)
+kit.box("socket_right", 2.54, 48.26, 8.5, 8.89, 0, -8.5, P["plastic"], 0.0)
+kit.box("digits", 13.0, 40.0, 1.4, 0, 0, BT, kit.mat("seg_window", (0.04, 0.02, 0.02), 0, .25), 0.0)
+kit.pin_anchor("VSYS", 12.39, 21.59, -4.25)
+kit.pin_anchor("GND_38", 12.39, 19.05, -4.25)
+kit.pin_anchor("GP11", -12.39, -11.43, -4.25)
+kit.pin_anchor("GP10", -12.39, -8.89, -4.25)
+kit.pin_anchor("GP9", -12.39, -3.81, -4.25)
+kit.part_anchor("display", 0, 0, 3.0)
+kit.part_anchor("socket", 0, -18.0, -4.25)
+kit.export()

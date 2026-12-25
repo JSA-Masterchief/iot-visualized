@@ -75,6 +75,9 @@ def check_component(cid, c, errs):
             E(f"pin {pid}: no explanation text")
         if p.get("kind") == "power" and "volts" not in p and "accepts" not in p:
             E(f"pin {pid}: power pins need 'volts' (supplies) or 'accepts' (consumes)")
+    for lib in (c.get("code") or {}).get("libraries", []):
+        if lib in ("SoftwareSerial", "Wire", "SPI", "EEPROM", "HID", "Keyboard", "Mouse"):
+            E(f"library '{lib}' ships with the board core; it is not a Library Manager package, leave it out of 'libraries'")
     if c.get("category") == "board" and "max_input_v" not in c:
         E("boards need 'max_input_v' (highest safe voltage on a GPIO)")
     for s in c.get("sources", []):
@@ -187,7 +190,7 @@ def supply_of(c, comps):
     """Volts of the board pin this part's power input is wired to (None if not wired)."""
     pins = {p["id"]: p for p in c.get("pins", [])}
     seen = []
-    for w in c.get("wiring", []):
+    for w in (c.get("wiring") or []):
         p = pins.get(w["pin"])
         bid, _, bp = w["to"].partition(":")
         q = next((q for q in comps.get(bid, {}).get("pins", []) if q["id"] == bp), None)
@@ -201,7 +204,7 @@ def supply_of(c, comps):
 def check_wiring(cid, c, comps, errs):
     pins = {p["id"]: p for p in c.get("pins", [])}
     sv = supply_of(c, comps)
-    for w in c.get("wiring", []):
+    for w in (c.get("wiring") or []):
         w = dict(w, supply_v=sv)
         bid, _, bp = w["to"].partition(":")
         if w["pin"] not in pins:
@@ -287,7 +290,7 @@ def main():
         print("compiling sketches")
         compile_all(comps, errs)
     n_pins = sum(len(c["pins"]) for c in comps.values())
-    n_wires = sum(len(c.get("wiring", [])) for c in comps.values())
+    n_wires = sum(len((c.get("wiring") or [])) for c in comps.values())
     if errs:
         print(f"\n{len(errs)} problem(s):")
         for e in errs:
