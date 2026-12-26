@@ -1,0 +1,97 @@
+{
+  "id": "fridge-door-alarm",
+  "title": "Fridge door and temperature alarm",
+  "summary": "A magnetic switch notices a fridge door left open, a DS18B20 watches the temperature inside, and a buzzer and LED warn you about either one.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "sensor",
+      "id": "ds18b20"
+    },
+    {
+      "ref": "door",
+      "id": "seeed-grove-magnetic-switch"
+    },
+    {
+      "ref": "buzzer",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "sensor:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "sensor:DQ",
+      "to": "D2"
+    },
+    {
+      "from": "sensor:DQ",
+      "to": "5V",
+      "via": "4.7 kOhm"
+    },
+    {
+      "from": "sensor:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "door:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "door:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "door:SIG",
+      "to": "D3"
+    },
+    {
+      "from": "buzzer:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buzzer:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "buzzer:SIG",
+      "to": "D6"
+    },
+    {
+      "from": "led:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_3"
+    }
+  ],
+  "steps": [
+    "Wire the DS18B20: VDD to 5V, GND to GND, DQ to D2. Put a 4.7 kOhm resistor between DQ and 5V. Without it there is no valid reading.",
+    "Wire the Grove magnetic switch: VCC to 5V, GND to GND, SIG to D3. Its output is HIGH while a magnet is near, so a closed door reads HIGH.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND, SIG to D6. Wire the LED: long leg through 220 Ohm to D9, short leg to GND.",
+    "Install 'OneWire' and 'DallasTemperature' from the Library Manager, then upload fridge_door_alarm.ino. Open the Serial Monitor at 9600 baud: a line with the door state and the temperature appears every 2 seconds.",
+    "Test it on the desk first. Move the magnet to the switch and the line says 'door closed'. Take it away for 30 seconds: the LED turns on and the buzzer beeps once a second until the magnet is back.",
+    "Test the temperature alarm: set WARM_LIMIT_MS to 10000UL and upload again. With the magnet near the switch, a room warmer than 8 C sets off a beep every 5 seconds after about 10 seconds. Then put 600000UL back.",
+    "Fix the switch to the fridge frame and the magnet to the door, so they are close together when the door is shut. Put only the sensor inside, on thin wires past the door seal, and keep its bare legs insulated and dry.",
+    "If the LED blinks fast, the sensor is not answering: check DQ, the pull-up resistor and the ground wire.",
+    "Try: change WARM_LIMIT_C and DOOR_LIMIT_MS to suit your fridge, or set WARM_LIMIT_C to -10.0 to watch a freezer."
+  ],
+  "code": {
+    "file": "code/fridge_door_alarm/fridge_door_alarm.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "OneWire",
+      "DallasTemperature"
+    ]
+  },
+  "contributor": "Arjun111223"
+}
