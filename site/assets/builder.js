@@ -2,12 +2,13 @@
 // wiring rules run on every wire. State and logic live in builder-core.js, the 3D stage in builder3d.js.
 import {
   emptyCircuit, partOf, labels, pinInfo, autoColor, buildNets, checkCircuit, makeChecker, bom, bomCsv, netlistText, sketchOf,
-  toCompact, fromCompact, toJSONFile, encodeShare, decodeShare, fromProject, toWokwi, SWATCHES, WIRE_GND, WIRE_POWER,
+  toCompact, fromCompact, customRecord, cleanCustom, isCustomId, fromWokwi, markTies, CUSTOM_KINDS, toJSONFile, encodeShare, decodeShare, fromProject, toWokwi, SWATCHES, WIRE_GND, WIRE_POWER,
 } from './builder-core.js';
 import { createStage } from './builder3d.js';
 import { renderSchematic } from './schematic.js';
 import { kicadNetlist, wiringCsv } from './netexport.js';
 import { BB_KINDS, partRecord, catalogMeta, isBreadboard } from './breadboard.js';
+import { initRun } from './builder-run.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -78,6 +79,7 @@ function mutate(fn) { snapshot(); fn(); return afterChange(); }
 // ---------- circuit edits ----------
 async function addPart(id, at = null) {
   if (!meta.has(id)) return null;
+  if (isCustomId(id) && !(circuit.custom || []).some(d => d.id === id)) { const d = customDefs.get(id); if (d) (circuit.custom ||= []).push(d); }
   await ensure([id]);
   const uid = circuit.nextUid++;
   mutate(() => circuit.parts.push({ uid, id, x: at?.x ?? null, z: at?.z ?? null, rot: 0 }));
@@ -224,6 +226,7 @@ async function touch(sync) {
   if (sync) { await stage.sync(circuit, { orient: circuit.parts.some(p => p.x == null) && circuit.parts.length > 1 && circuit.wires.length > 0 }); stage.setSelected(sel?.kind === 'part' ? sel.id : null); }
   stage.setIssues(new Set(issues.filter(i => i.sev === 'error').flatMap(i => i.wires)));
   renderAll();
+  runUi.changed();
   clearTimeout(saveTimer); saveTimer = setTimeout(autosave, 400);
 }
 function autosave() { try { localStorage.setItem(STORE, JSON.stringify(toCompact(circuit))); } catch { } }
@@ -263,7 +266,7 @@ function renderCard() {
     const pl = partOf(circuit, sel.id); if (!pl) { card.hidden = true; return; }
     const part = P.get(pl.id), mine = issues.filter(i => i.parts.includes(pl.uid) && i.sev !== 'info');
     card.innerHTML = `<header><b>${esc(lab.get(pl.uid))}</b><button type="button" class="x" data-act="deselect" aria-label="Close">×</button></header>
-      <p class="sub">${esc(CATS[part.category] || part.category)} · ${part.pins.length} pins · <a href="${base}components/${pl.id}/" target="_blank" rel="noopener">part page</a></p>
+      <p class="sub">${esc(CATS[part.category] || part.category)} · ${part.pins.length} pins · ${part.custom ? '<b class="warn">custom: not verified</b>' : `<a href="${base}components/${pl.id}/" target="_blank" rel="noopener">part page</a>`}</p>
       <div class="row"><button type="button" data-act="rot">Rotate 90°</button><button type="button" data-act="dup">Duplicate</button><button type="button" data-act="del" class="danger">Delete</button></div>
       ${mine.length ? `<ul class="mlist">${mine.slice(0, 3).map(i => `<li class="s-${i.sev}">${esc(i.msg)}</li>`).join('')}</ul>` : ''}`;
   } else {
@@ -395,7 +398,7 @@ async function renderResults() {
   if (toks.length) hits.sort((a, b) => b[0] - a[0]); else hits.sort((a, b) => (a[1].category === 'board' ? 0 : 1) - (b[1].category === 'board' ? 0 : 1) || a[1].name.localeCompare(b[1].name));
   $('#res-n').textContent = `${hits.length} of ${index.length} parts`;
   $('#results').innerHTML = hits.slice(0, shownN).map(([, p]) =>
-    `<li><button type="button" data-add="${p.id}" aria-label="Add ${esc(p.name)}"><img src="${p.virtual ? BB_THUMB : `${base}components/${p.id}/thumb.webp`}" alt="" width="56" height="42" loading="lazy"><span class="nm">${esc(p.name)}</span><span class="mt">${esc(CATS[p.category] || p.category)} · ${p.pins} pins</span><b>+</b></button></li>`).join('')
+    `<li><button type="button" data-add="${p.id}" aria-label="Add ${esc(p.name)}"><img src="${p.thumb ? p.thumb : p.virtual ? BB_THUMB : `${base}components/${p.id}/thumb.webp`}" alt="" width="56" height="42" loading="lazy"><span class="nm">${esc(p.name)}</span><span class="mt">${esc(CATS[p.category] || p.category)} · ${p.pins} pins</span><b>+</b></button></li>`).join('')
     || '<li class="empty">No part matches. Try fewer words.</li>';
   $('#more').hidden = hits.length <= shownN;
 }
@@ -410,7 +413,17 @@ const download = (name, text, type = 'application/json') => {
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 };
 const slug = () => (circuit.name || 'circuit').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'circuit';
+// ---------- custom parts (defined in the circuit; see custom-part.js) ----------
+const CUSTOM_THUMB = color => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="56" height="42" viewBox="0 0 56 42"><rect x="6" y="10" width="44" height="24" rx="3" fill="${color}"/><g fill="#d9b25f">${[0, 1, 2, 3, 4].map(i => `<rect x="${12 + i * 8}" y="4" width="2" height="8"/>`).join('')}</g><text x="28" y="27" font-size="9" text-anchor="middle" fill="#fff" font-family="monospace">custom</text></svg>`);
+function registerCustom(def) {
+  const rec = customRecord(def); P.set(def.id, rec); customDefs.set(def.id, def);
+  const m = { id: def.id, name: rec.name, category: 'basic', summary: rec.summary, pins: rec.pins.length, virtual: true, thumb: CUSTOM_THUMB(def.color) };
+  const at = index.findIndex(p => p.id === def.id); if (at >= 0) index[at] = m; else index.push(m);
+  meta.set(def.id, m);
+}
+function forgetCustom() { for (const id of [...meta.keys()].filter(isCustomId)) { meta.delete(id); P.delete(id); const i = index.findIndex(p => p.id === id); if (i >= 0) index.splice(i, 1); } }
 async function loadCircuit(c, { orient = false } = {}) {
+  forgetCustom(); for (const d of c.custom || []) registerCustom(d);
   const ok = c.parts.filter(p => meta.has(p.id)), dropped = c.parts.length - ok.length;
   if (dropped) { const keep = new Set(ok.map(p => p.uid)); c.parts = ok; c.wires = c.wires.filter(w => keep.has(w.a[0]) && keep.has(w.b[0])); toast(`${dropped} part(s) in that file are not on this site and were skipped`); }
   await ensure(c.parts.map(p => p.id));
@@ -445,6 +458,7 @@ async function shareLink() {
 }
 const history_replace = url => { try { window.history.replaceState(null, '', url); } catch { } };
 let wokwiData = null;
+const customDefs = new Map();           // custom parts defined this session (so one can be added again after New circuit)
 async function exportWokwi() {
   wokwiData ||= await fetch(`${base}api/wokwi.json`).then(r => r.json());
   const res = toWokwi(circuit, P, wokwiData);
@@ -456,6 +470,79 @@ async function exportWokwi() {
     + `<div class="row">${res.newUrl ? `<a class="btn primary" href="${res.newUrl}" target="_blank" rel="noopener">Open a new Wokwi project</a>` : ''}<button type="button" id="wk-dl" class="btn">Download diagram.json</button></div>`
     + `<p class="note">In Wokwi, replace the project's <code>diagram.json</code> with this file, then paste the starter sketch from the Sketch tab.</p>`;
   $('#wk-dl').onclick = () => download('diagram.json', json);
+}
+
+// ---------- Wokwi import ----------
+async function importWokwi(file) {
+  wokwiData ||= await fetch(`${base}api/wokwi.json`).then(r => r.json());
+  let json, res;
+  try { json = JSON.parse(await file.text()); } catch { toast('That file is not JSON'); return; }
+  try { res = fromWokwi(json, wokwiData); } catch { toast('That does not look like a Wokwi diagram.json'); return; }
+  const box = $('#wokwi-out');
+  const list = (cls, arr) => arr.length ? `<ul class="mlist">${arr.map(x => `<li class="${cls}">${esc(x)}</li>`).join('')}</ul>` : '';
+  if (!res.circuit.parts.length) { setTab('export'); box.innerHTML = `<p class="bad">Nothing in ${esc(file.name)} has an equivalent part here.</p>${list('warn', res.skipped)}`; toast('No parts could be imported'); return; }
+  if (circuit.parts.length && !confirm('Replace the circuit on the stage with the imported Wokwi diagram?')) return;
+  res.circuit.name = 'Wokwi: ' + file.name.replace(/\.json$/i, '').slice(0, 60);
+  await loadCircuit(res.circuit, { orient: true });
+  const ties = markTies(circuit, P); if (ties) await touch(false);
+  setTab('export');
+  box.innerHTML = `<p class="good">Imported ${res.counts.parts} parts and ${res.counts.wires} wires${res.counts.resistors ? ` (${res.counts.resistors} resistor${res.counts.resistors > 1 ? 's' : ''} became series resistors on wires)` : ''} from ${esc(file.name)}.</p>`
+    + (res.skipped.length ? `<p class="note">Not imported (listed, not guessed):</p>${list('warn', res.skipped)}` : '<p class="note">Every part and wire in the file was imported.</p>')
+    + (res.notes.length ? `<p class="note">Choices made:</p>${list('', res.notes)}` : '')
+    + (ties ? `<p class="note">${ties} input pin(s) wired straight to ground or a supply were marked as deliberate ties (Wokwi has no such flag).</p>` : '')
+    + `<p class="note">Positions are laid out automatically. Part colours, labels and Wokwi attributes other than resistor values are not carried over.</p>`;
+  toast(`Imported ${res.counts.parts} parts, ${res.counts.wires} wires${res.skipped.length ? `; ${res.skipped.length} item(s) left out` : ''}`);
+}
+
+// ---------- custom part creator ----------
+function customDialog() {
+  let dlg = $('#cp-dlg'); if (dlg) { dlg.querySelector('form').reset(); fillRows(dlg); return dlg; }
+  if (!$('#cp-css')) document.head.insertAdjacentHTML('beforeend', `<style id="cp-css">#cp-dlg{border:1px solid var(--line2);border-radius:14px;background:var(--panel);color:var(--ink);padding:18px;max-width:min(560px,94vw);width:100%}#cp-dlg::backdrop{background:rgba(0,0,0,.6)}
+#cp-dlg h2{margin:0 0 4px;font-size:20px}#cp-dlg .fld{display:grid;gap:4px;margin:10px 0;font:12px var(--mono);color:var(--ink2)}#cp-dlg input,#cp-dlg select{font:13px var(--mono);background:var(--panel2);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;min-width:0}
+#cp-dlg .dims{display:grid;grid-template-columns:repeat(3,1fr) 70px;gap:8px}#cp-dlg .prow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) 80px 36px;gap:6px;margin:4px 0}#cp-dlg .prow button{padding:0}
+#cp-dlg .warnbox{border-left:3px solid var(--warn,#f5a524);padding:6px 10px;font:12px/1.4 var(--mono);color:var(--ink2);margin:10px 0}#cp-dlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}#cp-dlg .err{color:var(--bad,#ff6b6b);font:12px var(--mono);min-height:16px}</style>`);
+  dlg = document.createElement('dialog'); dlg.id = 'cp-dlg';
+  dlg.innerHTML = `<form method="dialog" id="cp-form"><h2>Custom part</h2><p class="note">Define a part this site does not have. It is placed and wired like any other part and saved inside the circuit (file and share link).</p>
+<div class="warnbox">Custom part: <b>not verified</b>. The wire checks use the pin kinds and voltages you type here, not a datasheet, and the part is labelled "(custom)" everywhere.</div>
+<label class="fld">Name<input name="name" maxlength="40" required placeholder="e.g. My level shifter" autocomplete="off"></label>
+<div class="fld">Box size in mm (width, depth, height) and colour<div class="dims"><input name="w" type="number" min="4" max="120" value="24" aria-label="Width mm"><input name="d" type="number" min="4" max="120" value="14" aria-label="Depth mm"><input name="h" type="number" min="1" max="60" value="6" aria-label="Height mm"><input name="color" type="color" value="#3a6ea5" aria-label="Colour"></div></div>
+<label class="fld">Picture on top (optional, shrunk to fit)<input name="img" type="file" accept="image/*"></label>
+<div class="fld">Pins: name, kind, volts (for a supply pin)<div id="cp-rows"></div><button type="button" id="cp-add" class="btn">+ Add pin</button></div>
+<p class="err" id="cp-err" role="alert"></p>
+<div class="acts"><button type="button" class="btn" id="cp-cancel">Cancel</button><button type="submit" class="btn primary" id="cp-ok">Create and place</button></div></form>`;
+  document.body.append(dlg);
+  dlg.querySelector('#cp-add').onclick = () => addRow(dlg);
+  dlg.querySelector('#cp-cancel').onclick = () => dlg.close();
+  dlg.querySelector('#cp-form').onsubmit = async e => { e.preventDefault(); await submitCustom(dlg); };
+  fillRows(dlg); return dlg;
+}
+function addRow(dlg, name = '', kind = 'io', volts = '') {
+  const r = document.createElement('div'); r.className = 'prow';
+  r.innerHTML = `<input class="pn" value="${esc(name)}" placeholder="pin name" maxlength="20" aria-label="Pin name"><select class="pk" aria-label="Pin kind">${CUSTOM_KINDS.map(k => `<option${k === kind ? ' selected' : ''}>${k}</option>`).join('')}</select><input class="pv" type="number" step="0.1" value="${volts}" placeholder="V" aria-label="Volts"><button type="button" class="btn" aria-label="Remove pin">x</button>`;
+  r.querySelector('button').onclick = () => r.remove(); dlg.querySelector('#cp-rows').append(r);
+}
+function fillRows(dlg) { dlg.querySelector('#cp-rows').replaceChildren(); [['VCC', 'power', 3.3], ['GND', 'gnd', ''], ['SIG', 'io', '']].forEach(a => addRow(dlg, ...a)); dlg.querySelector('#cp-err').textContent = ''; }
+async function shrinkImage(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const k = Math.min(1, 192 / Math.max(img.width, img.height)), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(img.width * k)); cv.height = Math.max(1, Math.round(img.height * k));
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); return cv.toDataURL('image/jpeg', 0.8);
+  } finally { URL.revokeObjectURL(url); }
+}
+async function submitCustom(dlg) {
+  const f = dlg.querySelector('form'), err = dlg.querySelector('#cp-err'), v = n => f.elements[n].value;
+  const pins = [...dlg.querySelectorAll('.prow')].map(r => ({ name: r.querySelector('.pn').value, kind: r.querySelector('.pk').value, volts: r.querySelector('.pv').value })).filter(p => p.name.trim());
+  if (!pins.length) { err.textContent = 'Add at least one pin with a name.'; return; }
+  const names = pins.map(p => p.name.trim().toLowerCase()); if (new Set(names).size !== names.length) { err.textContent = 'Two pins have the same name.'; return; }
+  const bad = pins.find(p => p.kind === 'power' && p.volts === ''); if (bad) { err.textContent = `Pin ${bad.name}: a power pin needs its voltage (use "accepts" style checks only on real parts).`; return; }
+  let image; const file = f.elements.img.files[0]; if (file) { try { image = await shrinkImage(file); } catch { err.textContent = 'That image could not be read.'; return; } }
+  const slugN = v('name').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'part';
+  let id = 'custom-' + slugN; for (let k = 2; (circuit.custom || []).some(d => d.id === id) || (customDefs.has(id) && customDefs.get(id).name !== v('name').trim()); k++) id = `custom-${slugN}-${k}`;
+  const def = cleanCustom({ id, name: v('name'), size: [v('w'), v('d'), v('h')], color: v('color'), image, pins });
+  if (!def.pins.length) { err.textContent = 'Add at least one pin with a name.'; return; }
+  registerCustom(def); if (!(circuit.custom ||= []).some(d => d.id === id)) circuit.custom.push(def);
+  dlg.close(); renderResults(); await addPart(id); toast(`${def.name} added: custom part, not verified`);
 }
 
 // ---------- events ----------
@@ -482,6 +569,7 @@ function setTab(t) {
   $$(".bd-panel .bd-pane").forEach(p => { p.hidden = p.dataset.pane !== t; });
   $('#bd-grid').dataset.tab = t;
 }
+const runUi = initRun({ stage, getCircuit: () => circuit, P });   // adds the Run tab (edit + compile + simulate your own sketch)
 $$('.bd-tabs [role=tab]').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 $('#t-move').onclick = () => setTool('move'); $('#t-wire').onclick = () => setTool('wire');
 $('#v-3d').onclick = () => setView('3d'); $('#v-2d').onclick = () => setView('2d'); $('#v-sch').onclick = () => setView('sch');
@@ -532,6 +620,11 @@ new ResizeObserver(() => { const w = $('#bd-2d').clientWidth; if (w && Math.abs(
 $('#bd-empty').addEventListener('click', e => { const b = e.target.closest('[data-ex]'); if (b) openProject(b.dataset.ex); });
 $('#b-proj').onchange = e => { if (e.target.value) openProject(e.target.value); e.target.value = ''; };
 $('#copy-sketch').onclick = e => { navigator.clipboard.writeText($('#sketch').textContent).then(() => { e.target.textContent = 'copied'; setTimeout(() => e.target.textContent = 'copy sketch', 1400); }); };
+// File menu + parts panel entries for the two features (added here so they exist only where the script runs)
+document.body.insertAdjacentHTML('beforeend', '<input type="file" id="wfile" accept=".json,application/json" hidden>');
+$('.bd-file .menu-pop').insertAdjacentHTML('beforeend', '<button type="button" data-do="wokwi-import"><b>Import Wokwi diagram.json…</b><span>Parts and wires that map; the rest is listed</span></button><button type="button" data-do="custom"><b>New custom part…</b><span>Your own pins and box, saved in the circuit</span></button>');
+$('#cats').insertAdjacentHTML('afterend', '<div class="row" style="margin:6px 0"><button type="button" class="btn" data-do="custom">+ Custom part</button></div>');
+$('#wfile').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (f) await importWokwi(f); });
 $$('[data-do]').forEach(b => b.addEventListener('click', async () => {
   $$('details.bd-file').forEach(d => d.open = false);
   const a = b.dataset.do;
@@ -540,6 +633,8 @@ $$('[data-do]').forEach(b => b.addEventListener('click', async () => {
   if (a === 'open') $('#file').click();
   if (a === 'share') shareLink();
   if (a === 'wokwi') exportWokwi();
+  if (a === 'wokwi-import') $('#wfile').click();
+  if (a === 'custom') customDialog().showModal();
   if (a === 'netlist') download(`${slug()}.netlist.txt`, netlistText(circuit, P, nets), 'text/plain');
   if (a === 'kicad') { const k = kicadNetlist(circuit, P); download(`${slug()}.net`, k.text, 'text/plain'); toast(`KiCad netlist: ${k.components} parts, ${k.nets} nets (no footprints assigned)`); }
   if (a === 'wiringcsv') download(`${slug()}.wiring.csv`, wiringCsv(circuit, P), 'text/csv');

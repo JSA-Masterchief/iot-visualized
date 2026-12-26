@@ -667,3 +667,25 @@ table.traps td.src{width:24%;font-size:12.5px}.ref{display:block;color:var(--ink
 .gres b{font:10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
 .gres a{font:12px/1.2 var(--mono);border:1px solid rgba(201,164,92,.45);border-radius:999px;padding:7px 12px;color:var(--brass2)}
 .gres a:hover{border-color:var(--brass);color:var(--ink)}
+/* pin filters (pin guides and the planner): the chips work without JS through :has(); pinfilters-ui.js adds combining and highlight mode */
+.pf-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;position:sticky;top:60px;z-index:5;background:var(--bg);padding:8px 0}
+.pf-r{position:absolute;opacity:0;pointer-events:none}
+.pfc{font:12px/1 var(--mono);letter-spacing:.03em;padding:9px 13px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);background:var(--panel2);cursor:pointer;user-select:none}
+.pfc:hover{border-color:var(--brass);color:var(--brass2)}
+.pf-r:checked+.pfc,.pfc[aria-pressed="true"]{background:var(--brass-dim);color:var(--brass2);border-color:var(--brass)}
+.pf-r:focus-visible+.pfc{outline:2px solid var(--brass);outline-offset:2px}
+.pf-count{font:12px var(--mono);color:var(--ink3);margin:0 0 8px}.pf-count:empty{display:none}
+.pf:not(.pf-js):has(#pf-safe-out:checked) .pf-table tr.pr:not([data-f~="safe-out"]),.pf:not(.pf-js):has(#pf-safe-in:checked) .pf-table tr.pr:not([data-f~="safe-in"]),
+.pf:not(.pf-js):has(#pf-adc:checked) .pf-table tr.pr:not([data-f~="adc"]),.pf:not(.pf-js):has(#pf-adc-wifi:checked) .pf-table tr.pr:not([data-f~="adc-wifi"]),
+.pf:not(.pf-js):has(#pf-pwm:checked) .pf-table tr.pr:not([data-f~="pwm"]),.pf:not(.pf-js):has(#pf-touch:checked) .pf-table tr.pr:not([data-f~="touch"]),
+.pf:not(.pf-js):has(#pf-interrupt:checked) .pf-table tr.pr:not([data-f~="interrupt"]),.pf:not(.pf-js):has(#pf-tol5:checked) .pf-table tr.pr:not([data-f~="tol5"]){display:none}
+.pf-off{display:none!important}
+.pf-dim{opacity:.28}
+.pf-mode{font:12px var(--mono);background:var(--panel2);color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:8px 12px}
+.pf-pin{outline:2px solid var(--brass);outline-offset:1px}
+@media (max-width:640px){.pf-bar{top:52px;gap:6px}.pfc{padding:9px 11px}}
+#pf-plan{margin:18px 0 6px}#pf-plan .pf-bar{position:static;padding:0}#pf-plan .jl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#pf-plan .pc{display:inline-block;font:12px/1 var(--mono);padding:6px 9px;border-radius:7px;border:1px solid var(--line2);color:var(--ink2)}
+#pf-plan .pc.t-ok{border-color:rgba(143,184,168,.55);color:#b4d8c8;background:rgba(143,184,168,.08)}
+#pf-plan .pc.t-warn{border-color:rgba(217,139,79,.55);color:#e6a874;background:rgba(217,139,79,.08)}
+#pf-plan .pc.t-bad{border-color:rgba(201,100,76,.6);color:#e08a74}

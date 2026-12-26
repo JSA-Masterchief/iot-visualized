@@ -6,6 +6,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { makePinFinder, drawWire, disposeWire } from './wirekit.js';
+import { buildCustomModel } from './custom-part.js';
 import { BB_KINDS, isBreadboardId, layout as bbLayout } from './breadboard.js';
 
 const INSERT = 2.5;                 // mm a plugged pin goes into a breadboard
@@ -129,8 +130,8 @@ export function createStage({ el, base, P, on = {} }) {
       const m = bbModel(pl.id);
       holder.add(m.group); it.w = m.w; it.d = m.d; it.h = m.h; it.bb = { L: m.L, top: m.h };
     } else try {
-      const proto = await loadGLB(`${base}components/${pl.id}/model.glb`);
-      const model = proto.clone(true);
+      const rec = P.get(pl.id);
+      const model = rec?.custom ? buildCustomModel(rec) : (await loadGLB(`${base}components/${pl.id}/model.glb`)).clone(true);
       const box = new THREE.Box3().setFromObject(model), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
       model.position.set(-c.x, -box.min.y, -c.z);
       holder.add(model);
@@ -535,9 +536,13 @@ export function createStage({ el, base, P, on = {} }) {
   // ---------- loop ----------
   let visible = true;
   new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(el);
+  const frameHooks = new Set();           // simulator (builder-run.js): fn(dtMs) once per rendered frame while the stage is visible
+  let lastT = 0;
   (function loop(t) {
     if (visible && el.offsetParent !== null) {
       ctl.update();
+      if (frameHooks.size) { const dt = Math.min(t - lastT || 16, 100); for (const f of frameHooks) f(dt); dirty = true; }
+      lastT = t;
       const pulsing = issueWires.size > 0;
       if (pulsing) for (const rec of wires.values()) if (rec.drawn?.mat.userData.bad && selWire !== rec.w.id && hotWire !== rec.w.id) { rec.drawn.mat.emissiveIntensity = 0.25 + 0.3 * (0.5 + 0.5 * Math.sin(t / 260)); dirty = true; }
       if (dirty) { dirty = false; r.render(scene, cam); }
@@ -547,6 +552,9 @@ export function createStage({ el, base, P, on = {} }) {
 
   return {
     el, canvas: cv, items, sync, fit, endOf, pinPos, plugScan,
+    // for the simulator: what sim3d.js bindSim3D() needs (keys are 'u' + part uid), and a per-frame callback
+    simHost: () => ({ THREE, scene, camera: cam, renderer: r, controls: ctl, rootOf: k => items.get(+String(k).replace(/^u/, ''))?.holder }),
+    addFrameHook(fn) { frameHooks.add(fn); return () => frameHooks.delete(fn); },
     get mode() { return mode; },
     setMode(m) { mode = m; if (m !== 'wire') { setRubber(null, null); } paintPins(); },
     setSelected(uid) { selPart = uid; paintPins(); paintSel(); },

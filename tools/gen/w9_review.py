@@ -221,6 +221,11 @@ SHIELD_SENSOR = {   # shields with a sensor on a small breakout tab (outline slo
  "hp303b": ((-2.7, -2.2, 6.4, 4.7), (2.0, -10.8, 4.1, 3.8), "HP303B"),
  "sht30": ((-2.8, -3.1, 6.8, 4.5), (-1.6, -8.9, 2.5, 2.5), "SHT30"),
 }
+SLOT_CUT = ("bh1750", "hp303b")
+SLOT_CODE = ["_cuts = [(-8.0, -6.3, -13.2, 0.9), (6.2, 7.9, -13.2, 0.9), (-8.0, 7.9, -0.9, 0.9)]", "for _x0, _x1, _y0, _y1 in _cuts:",
+             "    _o = kit.box(\"slot_cut\", _x1 - _x0, _y1 - _y0, 10.0, (_x0 + _x1) / 2, (_y0 + _y1) / 2, -4.0, pcb.data.materials[0])",
+             "    _m = pcb.modifiers.new(\"s\", \"BOOLEAN\")", "    _m.object = _o", "    _m.operation = \"DIFFERENCE\"", "    kit.bpy.context.view_layer.objects.active = pcb",
+             "    kit.bpy.ops.object.modifier_apply(modifier=\"s\")", "    kit.bpy.data.objects.remove(_o)"]
 for _n, (_jst, _chip, _lbl) in SHIELD_SENSOR.items():
     _x, _y, _w, _h = _jst
     _cx, _cy, _cw, _ch = _chip
@@ -228,8 +233,10 @@ for _n, (_jst, _chip, _lbl) in SHIELD_SENSOR.items():
                    f"kit.box(\"pullups\", 1.6, 0.8, 0.5, 0.2, -9.8, BT, P[\"ic\"], 0.05)", f"kit.box(\"pullups\", 1.6, 0.8, 0.5, 3.8, -8.9, BT, P[\"ic\"], 0.05)", "kit.part_anchor(\"pullups\", 0.2, -9.8, BT + 1.1)",
                    f"kit.box(\"jumper\", 2.0, 2.0, 0.3, 5.0, -11.5, BT, P[\"gold\"], 0.05)",
                    f"kit.part_anchor(\"{ {'bh1750':'adr_jumper','hp303b':'sdo_jumper','sht30':'addr_jumper'}[_n] }\", 5.0, -11.5, BT + 0.9)",
-                   f"kit.box(\"i2c_port\", {_w}, {_h}, 3.0, {_x}, {_y}, BT, P[\"white\"], 0.2)", f"kit.part_anchor(\"i2c_port\", {_x}, {_y}, BT + 3.6)"], {},
-                  f"the I2C connector (JST SH, {_w} x {_h} mm) and the {_lbl} chip are on the small breakout tab at the bottom of the board, as in the photo (the first model put the connector on the top edge); the slot cut around the tab is not modelled; the pull-up resistors and the address jumper are by eye")
+                   f"kit.box(\"i2c_port\", {_w}, {_h}, 3.0, {_x}, {_y}, BT, P[\"white\"], 0.2)", f"kit.part_anchor(\"i2c_port\", {_x}, {_y}, BT + 3.6)"] + (SLOT_CODE if _n in SLOT_CUT else []), {},
+                  f"the I2C connector (JST SH, {_w} x {_h} mm) and the {_lbl} chip are on the small breakout tab at the bottom of the board, as in the photo (the first model put the connector on the top edge); "
+                  + ("the U-shaped slot around the tab (two 1.7 mm legs and a 1.8 mm bar, boxes read off the photo, about 0.5 mm) is cut through the board; " if _n in SLOT_CUT else "the slot cut around the tab is not modelled; ")
+                  + "the pull-up resistors and the address jumper are by eye")
 for _n in ("bh1750", "hp303b", "sht30"):
     pass
 
@@ -425,6 +432,24 @@ def _xiao_rp2350(cid):
     patch(cid, [], "The R (reset) and B (boot) buttons at the bottom corners and the RGB LED next to the USB-C connector were added from Seeed's product photo of the XIAO RP2350 "
           "(R and B at the two corners of the edge opposite USB, RGB beside the connector); positions are by eye to about 1 mm and the 2.4 x 1.8 mm button size is approximate.",
           append=_xbtn("reset_btn", -4.3, -8.9) + _xbtn("boot_btn", 4.3, -8.9) + 'kit.box("rgb_led", 1.6, 1.6, 0.6, 6.6, 9.0, BT, P["white"], 0.1)\n')
+
+
+@fix("waveshare-pico-2ch-rs485")
+def _pico_rs485(cid):
+    patch(cid, [('kit.box("connector", 12.0, 8.0, 8.0, 0, 16.0, BT, P["plastic"], 0.4)', 'kit.box("connector", 12.0, 8.0, 8.0, 0, 16.0, BT, P["green"], 0.4)')],
+          "The screw-terminal block is drawn green, as in the Waveshare product photo (the photo shows two 3-pole terminals; this model keeps the single block of the first version).")
+
+
+@fix("arduino-nano-rp2040-connect")
+def _nano_connect(cid):
+    mod = '''kit.box("nina_module_pcb", 14.0, 10.0, 0.8, -14.1, 0, BT, kit.mat("module_pcb", (0.02, 0.03, 0.05), 0, .5), 0.05)
+kit.box("nina_w102", 10.2, 9.6, 1.4, -12.2, 0, BT + 0.8, P["steel"], 0.15)
+for _k in range(5):
+    kit.box("nina_pifa", 0.35, 8.0, 0.03, -20.4 + _k * 0.7, 0, BT + 0.8, kit.mat("gold_mod", (0.9, 0.68, 0.32), 1, .3))'''
+    patch(cid, [('kit.box("nina_w102", 13.5, 10.6, 2.4, -14.1, 0, BT, P["steel"], 0.15)', mod), ('kit.part_anchor("wifi", -14.1, 0, BT + 2.4)', 'kit.part_anchor("wifi", -12.2, 0, BT + 2.2)')],
+          "The NINA-W102 is redrawn from the u-blox NINA-W10 data sheet (UBX-17065507 R17, section 5.2, Figure 7 and Table 19): module PCB 14.0 x 10.0 mm, shield cover and PCB 2.2 mm thick, the PIFA antenna zone "
+          "3.8 mm long at one end (3.8 mm overall height at the antenna). The shield is drawn 10.2 mm long over the rest of the module and a schematic gold meander marks the 3.8 mm antenna zone, placed at the board's "
+          "left end edge (the data sheet does not say which board edge the antenna faces; that placement is assumed from the Arduino board photo). The meander is not the real antenna.")
 
 
 @fix("lolin-s3")
@@ -624,8 +649,106 @@ def _m5(cid):
 
 
 
+# ------------------------------------------------------------------ Seeed Grove modules (shared grove_build() of batch_seeed_1..4)
+def _grove_outline():
+    """20 x 20 mm Grove board from Seeed's Grove_System wiki drawing (20_20dip.png), rotated so the socket is on the bottom edge:
+    R0.8 corners, two R2.0 ears around the 2.2 mm holes on the left and right edges, a 1.7 mm radius notch in the middle of the top edge."""
+    import math
+    pts = []
+
+    def arc(cx, cy, r, a0, a1, n):
+        for k in range(n + 1):
+            a = math.radians(a0 + (a1 - a0) * k / n)
+            pts.append((round(cx + r * math.cos(a), 3), round(cy + r * math.sin(a), 3)))
+    ya = math.sqrt(2.0 ** 2 - 0.5 ** 2)
+    ea = math.degrees(math.atan2(ya, 0.5))                      # 75.5 deg
+    arc(-9.2, -9.2, 0.8, 180, 270, 4)
+    arc(9.2, -9.2, 0.8, 270, 360, 4)
+    arc(10.5, 0.0, 2.0, -(180 - ea), 180 - ea, 18)
+    arc(9.2, 9.2, 0.8, 0, 90, 4)
+    arc(0.0, 10.0, 1.7, 0, -180, 12)
+    arc(-9.2, 9.2, 0.8, 90, 180, 4)
+    arc(-10.5, 0.0, 2.0, ea, 360 - ea, 18)
+    return pts
+
+
+def _seeed_grove(cid):
+    import re
+    p = R / cid / "build.py"
+    t = p.read_text(encoding="utf-8")
+    if "# W9" in t or 'kit.box("grove_housing", 8.4, 4.4, 4.2' not in t:
+        return
+    m = re.search(r'kit\.box\("grove_housing", 8\.4, 4\.4, 4\.2, 0, (-?[\d.]+), BT, P\["white"\], 0\.2\)', t)
+    y0 = float(m.group(1))
+    y = round(y0 + 0.7, 3)
+    t = t.replace(m.group(0), f'kit.box("grove_housing", 10.0, 5.0, 6.0, 0, {y}, BT, P["white"], 0.2)')
+    t = re.sub(r'kit\.box\("grove_pin", 0\.5, 0\.5, 4\.0, (-?[\d.]+), -?[\d.]+, BT \+ 0\.2, P\["gold"\], 0\.05\)',
+               lambda q: f'kit.box("grove_pin", 0.6, 0.6, 6.2, {q.group(1)}, {y}, BT, P["gold"], 0.05)', t)
+    t = re.sub(r'kit\.pin_anchor\("(\w+)", (-?[\d.]+), -?[\d.]+, BT \+ 1\.0\)',
+               lambda q: f'kit.pin_anchor("{q.group(1)}", {q.group(2)}, {y}, BT + 6.4)', t)
+    shape = ""
+    mm = re.search(r'kit\.box\("pcb", 20\.0, 20\.0, BT, 0, 0, 0, (kit\.mat\([^\n]*?\)), 0\.0\)', t)
+    if mm and abs(y0 + 7.0) < 1e-6:
+        t = t.replace(mm.group(0), f'pcb = kit.outline_board("pcb", {_grove_outline()!r}, BT, {mm.group(1)})\nkit.drill(pcb, 1.1, -10.5, 0.0)\nkit.drill(pcb, 1.1, 10.5, 0.0)')
+        shape = ("The 20 x 20 mm board now has Seeed's Grove outline: R0.8 corners, two R2.0 ears around 2.2 mm mounting holes (left and right edge, as the drawing rotated to put the socket at the bottom) "
+                 "and the 1.7 mm radius notch on the opposite edge from the socket. ")
+    t = t.replace("kit.export()", "# W9 review: Grove socket and outline from Seeed's Grove_System wiki drawings\nkit.export()", 1)
+    p.write_text(t, encoding="utf-8")
+    _notes(cid, shape + "The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height "
+                "is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. "
+                "Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.")
+
+
+
+@fix("arduino-mega-2560")
+def _mega(cid):
+    import math
+    import re
+    import w9_mega_data as md
+    p = R / cid / "build.py"
+    t = p.read_text(encoding="utf-8")
+    if "# W9" in t:
+        return
+    OX, OY = 49.1, 26.35                                   # corner frame -> centre frame of the first model (kept so every measured part stays put)
+    pads = [(n, x, y) for n, lst in md.HEADERS.items() for x, y in lst]
+    m = re.search(r"for pid, x, y in (\[.*?\]):", t, re.S)
+    pins = eval(m.group(1))
+    pairs = sorted(((math.hypot(px - (x + OX), py - (y + OY)), i, k) for i, (_, x, y) in enumerate(pins) for k, (_, px, py) in enumerate(pads)))
+    got, used = {}, set()
+    for dd, i, k in pairs:
+        if i not in got and k not in used and dd < 1.5:
+            got[i] = k
+            used.add(k)
+    assert len(got) == len(pins), (len(got), len(pins))
+    new = [(pid, round(pads[got[i]][1] - OX, 2), round(pads[got[i]][2] - OY, 2)) for i, (pid, x, y) in enumerate(pins)]
+    t = t.replace(m.group(1), repr(new))
+    # shield-header housings: one box per official header (JP6 top-left, COMMUNICATION, XIO ...) built from the pad bounding boxes
+    hm = re.search(r"for cx, cy, hw, hh in (\[.*?\]):", t, re.S)
+    boxes = []
+    for n, lst in md.HEADERS.items():
+        if n in ("JP6", "PWML", "COMMUNICATION", "ADCL", "ADCH", "POWER", "XIO"):
+            xs = [q[0] for q in lst]
+            ys = [q[1] for q in lst]
+            boxes.append((round((min(xs) + max(xs)) / 2 - OX, 2), round((min(ys) + max(ys)) / 2 - OY, 2), round(max(xs) - min(xs) + 2.54, 2), round(max(ys) - min(ys) + 2.54, 2)))
+    t = t.replace(hm.group(1), repr(boxes))
+    t = t.replace("W, H = 98.2, 52.7\nOX, OY = W / 2, H / 2\n", f"W, H = 101.6, 53.34\nOX, OY = {OX}, {OY}   # W9: corner frame of the first model kept; the outline below is the official 101.6 x 53.34 mm\n")
+    old = 'board = kit.box("pcb", W, H, BT, 0, 0, 0, P["pcb_teal"])'
+    assert old in t
+    outline = [(round(x - OX, 3), round(y - OY, 3)) for x, y in md.OUTLINE]
+    t = t.replace(old, f'board = kit.outline_board("pcb", {outline!r}, BT, P["pcb_teal"])')
+    t = re.sub(r"for hx, hy in \[\(15\.2, 50\.4\).*?\]:", "for hx, hy in " + repr(md.HOLES) + ":", t, count=1, flags=re.S)
+    t = t.replace("kit.export()", "# W9 review: official Arduino Eagle outline, holes and header pads\nkit.export()", 1)
+    p.write_text(t, encoding="utf-8")
+    _notes(cid, "Outline, the six 3.2 mm holes and every header pad now come from Arduino's own reference-design Eagle file (Arduino_MEGA_2560-Rev3.brd, arduino-mega2560_R3-reference-design.zip, read with tools/eagle.py; data in "
+                "tools/gen/w9_mega_data.py): the board is 101.6 x 53.34 mm with the chamfered corners of the Eagle outline (the first model measured 98.2 x 52.7 mm off the datasheet drawing). The 86 header pin anchors were snapped "
+                "one-to-one to the nearest official pad (all within 1.5 mm of the earlier measured position, mean 0.7 mm) and the shield-header housings rebuilt from the official header groups. Chips, USB, DC jack, "
+                "reset button and crystal keep their earlier measured positions (about 0.5 mm) and are not taken from the Eagle file.")
+
+
 def apply(cid):
     if cid.startswith('m5-'):
         _m5(cid)
+    elif cid.startswith('seeed-grove-') and cid not in FIXES:
+        _seeed_grove(cid)
     elif cid in FIXES:
         FIXES[cid](cid)

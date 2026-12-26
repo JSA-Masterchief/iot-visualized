@@ -59,13 +59,33 @@ export async function attachSim({ api, build, base, pid, el }) {
       b3d = bindSim3D(sim, host);
       window.iotSim = { sim, host, bind: b3d };   // handy in the console, and used by the browser tests
       buildPanel();
+      try { const { createInstruments } = await import('./sim-instruments.js'); const inst = createInstruments({ sim, host, names }); inst.mount(instSlot); window.iotInstruments = inst.api; } catch (e) { console.error('instruments failed to load', e); }
       let last = performance.now();
       api.onFrame(() => { const now = performance.now(), dt = Math.min(now - last, 100); last = now; sim.frame(dt); b3d.update(dt); tick(); });
       sim.start(); sync();
+      mountEditor();
     } catch (e) { console.error(e); start.disabled = false; start.textContent = 'Simulate this build'; bar.append(h('p', { class: 'warn' }, 'The simulator could not start: ' + e.message)); }
   };
 
-  let readout, playBtn, serialEl, ctlBox, soundBtn, unsup;
+  // Edit code: compile the visitor's version in the browser (compile.js) and swap the firmware under the running sim
+  let codeUi = null;
+  async function mountEditor() {
+    if (codeUi) return;
+    const src = (document.querySelector('.code pre code') || document.querySelector('.code pre'))?.textContent;
+    if (!src || !(entry.mcu === 'avr')) return;
+    const { mountCodePanel } = await import('./code-panel.js');
+    const reload = async hex => {
+      const { parseHex } = await import('./sim.js');
+      sim.program = parseHex(hex, /mega/i.test(entry.fqbn) ? 0x20000 : 0x4000);
+      sim.reset(); serialEl.textContent = ''; ctlBox.replaceChildren(...controls()); sim.start(); sync();
+    };
+    const orig = async () => { const t = await (await fetch(base + 'sim/' + entry.file)).text(); await reload(t); };
+    reload.reset = orig;
+    codeUi = mountCodePanel({ parent: el, fqbn: entry.fqbn, original: src.replace(/\s+$/, '') + '\n', libraries: [], name: pid.replace(/-/g, '_') + '.ino', onFirmware: Object.assign(hex => reload(hex), { reset: orig }) });
+    window.iotCode = codeUi;
+  }
+
+  let readout, playBtn, serialEl, ctlBox, soundBtn, unsup, instSlot;
   function sync() { playBtn.textContent = sim.running ? 'Pause' : 'Play'; }
   function buildPanel() {
     bar.replaceChildren();
@@ -87,6 +107,7 @@ export async function attachSim({ api, build, base, pid, el }) {
     sim.onSerial = c => { serialEl.textContent += c; if (serialEl.textContent.length > 8000) serialEl.textContent = serialEl.textContent.slice(-6000); serialEl.scrollTop = serialEl.scrollHeight; };
     unsup = sim.unsupported.length ? h('p', { class: 'hint' }, 'Not simulated yet (shown but inert): ' + [...new Set(sim.unsupported.map(p => names[p.key] || p.id))].join(', ')) : null;
     if (unsup) bar.append(unsup);
+    instSlot = h('div', { class: 'instslot' }); bar.append(instSlot);
     bar.append(h('p', { class: 'honest' }, 'Simulated, timing approximate: the CPU runs cycle by cycle, but sensors, LEDs and wires are idealised (no analog noise, contact bounce or part tolerance) and your browser sets how close to real time it runs.'));
   }
   function controls() {

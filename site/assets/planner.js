@@ -2,6 +2,7 @@
 // site's own rules, and a starter sketch. Pin capabilities come from each board's pincaps data when it exists.
 import { checkWire, pinAdvice } from './rules.js';
 import { arduinoPin, starterSketch } from './sketchgen.js';
+import { pinFlags, boardFilters } from './pinfilters.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -16,7 +17,7 @@ const getPart = id => fetch(`${base}api/parts/${id}.json`).then(r => r.json()).t
 $('#boards').innerHTML = boards.map(b => `<option value="${esc(b.name)}">`).join('');
 $('#parts').innerHTML = parts.map(p => `<option value="${esc(p.name)}">`).join('');
 
-const state = { board: null, items: [] };   // items: {uid, part, assign: {partPinId: boardPinId}}
+const state = { board: null, items: [], filters: new Set(), mode: 'dim' };   // items: {uid, part, assign: {partPinId: boardPinId}}
 let uid = 0;
 
 const caps = bp => bp.caps || [];
@@ -80,8 +81,35 @@ function autoAssign(item) {
   item.assign = a;
 }
 
+// ---- pin filters: chips above the plan; board-pin dropdowns list matching pins first, and a pin strip shows which pins match
+const pf = document.createElement('section'); pf.className = 'pf pf-js'; pf.id = 'pf-plan'; pf.setAttribute('aria-label', 'Pin filters');
+document.querySelector('.plan-grid').before(pf);
+const flagsOf = bp => (pinFlags(bp, state.board) || {}).flags;
+const matches = bp => { const f = flagsOf(bp); return !!f && [...state.filters].every(x => f.includes(x)); };
+function renderFilters() {
+  const b = state.board; if (!b) { pf.innerHTML = ''; return; }
+  const avail = boardFilters(b); for (const f of [...state.filters]) if (!avail.some(a => a.flag === f)) state.filters.delete(f);
+  const pins = b.pins.map(bp => ({ bp, f: pinFlags(bp, b) })).filter(x => x.f), n = pins.filter(x => matches(x.bp)).length;
+  pf.innerHTML = `<div class="pf-bar" role="group" aria-label="Show only pins that are">${avail.map(f => `<button type="button" class="pfc" data-pf="${f.flag}" aria-pressed="${state.filters.has(f.flag)}" title="${esc(f.tip)}">${esc(f.label)}</button>`).join('')}
+    ${state.filters.size ? '<button type="button" class="pfc" data-pf="">Clear</button>' : ''}<select class="pf-mode" id="pf-mode" aria-label="Hide or highlight"><option value="dim"${state.mode === 'dim' ? ' selected' : ''}>Highlight matches</option><option value="hide"${state.mode === 'hide' ? ' selected' : ''}>Hide other pins</option></select></div>
+    <p class="pf-count" aria-live="polite">${state.filters.size ? `${n} of ${pins.length} pins on ${esc(b.name)} match` : `${pins.length} usable pins on ${esc(b.name)}. Pick filters to narrow the board-pin lists below.`}</p>
+    <div class="jl" id="pf-strip">${pins.filter(x => !state.filters.size || state.mode === 'dim' || matches(x.bp)).map(x => `<span class="pc t-${x.f.tier} ${state.filters.size && !matches(x.bp) ? 'pf-dim' : state.filters.size ? 'pf-pin' : ''}" title="${esc(x.f.flags.join(', ') || 'no special function')}">${esc(x.bp.name)}</span>`).join('')}</div>`;
+}
+pf.addEventListener('click', e => { const f = e.target.closest('[data-pf]'); if (!f) return; const v = f.dataset.pf; if (!v) state.filters.clear(); else state.filters.has(v) ? state.filters.delete(v) : state.filters.add(v); render(); });
+pf.addEventListener('change', e => { if (e.target.id === 'pf-mode') { state.mode = e.target.value; render(); } });
+// the options of a board-pin dropdown: with filters on, matching pins come first (or alone in hide mode); the current choice always stays
+function boardOptions(b, sel) {
+  const label = bp => `${esc(bp.name)}${caps(bp).length ? ' · ' + esc(caps(bp).slice(0, 3).join(', ')) : ''}`;
+  const opt = bp => `<option value="${bp.id}" ${bp.id === sel ? 'selected' : ''}>${label(bp)}</option>`;
+  const none = '<option value="">not connected</option>';
+  if (!state.filters.size) return none + b.pins.map(opt).join('');
+  const yes = b.pins.filter(bp => matches(bp) || bp.id === sel), no = b.pins.filter(bp => !yes.includes(bp));
+  return none + `<optgroup label="Match the filters (${yes.length})">${yes.map(opt).join('')}</optgroup>` + (state.mode === 'hide' ? '' : `<optgroup label="Other pins">${no.map(opt).join('')}</optgroup>`);
+}
+
 function render() {
   const b = state.board, out = $('#plan');
+  renderFilters();
   if (!b) { out.innerHTML = '<p class="note">Choose a board to start.</p>'; return; }
   const taken = new Map();
   let problems = 0;
@@ -89,8 +117,7 @@ function render() {
     const sv = supplyFor(it);
     const rows = it.part.pins.map(p => {
       const sel = it.assign[p.id] || '';
-      const opts = ['<option value="">not connected</option>', ...b.pins.map(bp =>
-        `<option value="${bp.id}" ${bp.id === sel ? 'selected' : ''}>${esc(bp.name)}${caps(bp).length ? ' · ' + esc(caps(bp).slice(0, 3).join(', ')) : ''}</option>`)].join('');
+      const opts = boardOptions(b, sel);
       let msgs = [], advice = [];
       if (sel) {
         const bp = b.pins.find(q => q.id === sel);

@@ -149,7 +149,7 @@ export function mountWiring({ el, build, base }) {
       }
     }
     el.querySelector('.loading')?.remove();
-    readyOk({ THREE, scene, camera: cam, renderer: r, controls: ctl, rootOf: k => inst.get(k) });
+    readyOk({ THREE, scene, camera: cam, renderer: r, controls: ctl, rootOf: k => inst.get(k), pinPoint: (k, pin) => anchor(k, pin) });
   }).catch(() => {
     const l = el.querySelector('.loading'); if (l) l.textContent = 'A 3D MODEL FAILED TO LOAD';
   });

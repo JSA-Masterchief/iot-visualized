@@ -9,7 +9,38 @@ export const WIRE_SIG = ['#4fb3ff', '#f5a524', '#3ccf91', '#c47bff', '#ff7ab6', 
 export const SWATCHES = ['#e5484d', '#8a8f98', '#ece7dd', '#4fb3ff', '#3ccf91', '#f5a524', '#facc15', '#c47bff', '#ff7ab6', '#2dd4bf'];
 
 // plugs: parts standing in a breadboard, [{ a: partUid, pin, bb: breadboardUid, hole }] (found when a part is dropped on a board)
-export const emptyCircuit = () => ({ name: 'Untitled circuit', parts: [], wires: [], plugs: [], nextUid: 1, nextWid: 1 });
+export const emptyCircuit = () => ({ name: 'Untitled circuit', parts: [], wires: [], plugs: [], nextUid: 1, nextWid: 1, custom: [] });
+
+// ---------- custom parts ----------
+// A part the visitor defines: { id: 'custom-<slug>', name, size: [w, d, h] mm, color, image?: dataURL, pins: [{ id, name, kind, volts?, accepts?: [lo, hi] }] }.
+// It is saved inside the circuit (JSON and share link). Its pin kinds are what the visitor typed, never a datasheet: marked `custom` + `verified: false` everywhere.
+export const CUSTOM_KINDS = ['power', 'gnd', 'gpio', 'input', 'analog', 'sig_in', 'sig_out', 'io', 'uart', 'ctl', 'anode', 'cathode', 'lead', 'nc'];
+export const isCustomId = id => /^custom-/.test(id || '');
+export function customRecord(d) {
+  return {
+    id: d.id, name: d.name + ' (custom)', category: 'basic', custom: true, verified: false, size: d.size, color: d.color, image: d.image || null,
+    summary: 'A custom part you defined. Its pin kinds and voltages are what you typed, not from a datasheet: not verified.',
+    interfaces: [], specs: [], gotchas: ['Custom part: not verified. The wire checks only know what you entered for each pin.'],
+    pins: d.pins.map(p => ({ id: p.id, name: p.name, kind: p.kind, text: 'Custom pin (' + p.kind + '): not verified.', tags: [],
+      ...(p.volts != null ? { volts: p.volts } : {}), ...(p.accepts ? { accepts: p.accepts } : {}) })),
+  };
+}
+export function cleanCustom(d) {
+  const pins = []; const seen = new Set();
+  for (const p of d.pins || []) {
+    let id = String(p.name || p.id || '').trim().replace(/[^A-Za-z0-9_+\-]/g, '_').slice(0, 20); if (!id) continue;
+    for (let k = 2; seen.has(id); k++) id = id.replace(/_\d+$/, '') + '_' + k;
+    seen.add(id);
+    const kind = CUSTOM_KINDS.includes(p.kind) ? p.kind : 'io';
+    const o = { id, name: String(p.name || id).slice(0, 24), kind };
+    const v = Number(p.volts); if (p.volts !== '' && p.volts != null && isFinite(v) && (kind === 'power')) o.volts = v;
+    if (Array.isArray(p.accepts) && p.accepts.length === 2 && p.accepts.every(isFinite)) o.accepts = p.accepts.map(Number);
+    pins.push(o);
+  }
+  const sz = (d.size || [20, 12, 6]).map((n, i) => Math.max(4, Math.min(120, +n || [20, 12, 6][i])));
+  const name = String(d.name || 'Custom part').trim().slice(0, 40) || 'Custom part';
+  return { id: d.id, name, size: sz, color: /^#[0-9a-f]{6}$/i.test(d.color) ? d.color : '#3a6ea5', ...(d.image && String(d.image).length < 90000 && /^data:image\//.test(d.image) ? { image: d.image } : {}), pins: pins.slice(0, 40) };
+}
 
 const isBoard = p => p && p.category === 'board';
 const isBB = p => !!p && isBreadboard(p);
@@ -296,6 +327,7 @@ export function checkCircuit(circuit, P, nets = buildNets(circuit, P)) {
     if (pw.length && !pw.some(p => wired.has(p.id))) out.push({ sev: 'warn', msg: `${lab.get(pl.uid)} has wires but no power pin (${pw.map(p => p.name).join(' / ')}) is connected`, wires: [], parts: [pl.uid] });
     if (gn.length && !gn.some(p => wired.has(p.id))) out.push({ sev: 'warn', msg: `${lab.get(pl.uid)} has wires but no ground (${gn.map(p => p.name).join(' / ')}) is connected`, wires: [], parts: [pl.uid] });
   }
+  for (const pl of circuit.parts) if (P.get(pl.id)?.custom) out.push({ sev: 'info', msg: `${lab.get(pl.uid)} is a custom part: its pin kinds and voltages are what you entered, not from a datasheet, so the checks on its wires are not verified`, wires: [], parts: [pl.uid] });
   const rank = { error: 0, warn: 1, info: 2 };
   out.sort((a, b) => rank[a.sev] - rank[b.sev]);
   return out;
@@ -351,6 +383,7 @@ export function toCompact(c) {
   const idx = new Map(c.parts.map((p, i) => [p.uid, i]));
   return {
     v: 1, n: c.name,
+    ...(c.custom?.length ? { u: c.custom.map(d => [d.id, d.name, d.size, d.color, d.image || '', d.pins.map(p => [p.id, p.name, p.kind, p.volts ?? null, p.accepts ?? null])]) } : {}),
     p: c.parts.map(p => [p.id, +p.x.toFixed(1), +p.z.toFixed(1), p.rot || 0, ...(p.label ? [p.label] : [])]),
     ...(c.plugs?.length ? { g: c.plugs.filter(g => idx.has(g.a) && idx.has(g.bb)).map(g => [idx.get(g.a), g.pin, idx.get(g.bb), g.hole]) } : {}),
     w: c.wires.filter(w => idx.has(w.a[0]) && idx.has(w.b[0])).map(w => [idx.get(w.a[0]), w.a[1], idx.get(w.b[0]), w.b[1], w.color, ...(w.via || w.tie ? [w.via || ''] : []), ...(w.tie ? [1] : [])]),
@@ -360,6 +393,7 @@ export function fromCompact(j) {
   if (!j || j.v !== 1 || !Array.isArray(j.p) || !Array.isArray(j.w)) throw new Error('not a circuit file');
   const c = emptyCircuit();
   c.name = String(j.n || 'Untitled circuit').slice(0, 80);
+  for (const u of j.u || []) { if (!isCustomId(u[0])) continue; c.custom.push(cleanCustom({ id: String(u[0]), name: u[1], size: u[2], color: u[3], image: u[4], pins: (u[5] || []).map(q => ({ id: q[0], name: q[1], kind: q[2], volts: q[3] ?? '', accepts: q[4] || undefined })) })); }
   j.p.forEach((p, i) => c.parts.push({ uid: i + 1, id: String(p[0]), x: +p[1] || 0, z: +p[2] || 0, rot: ((+p[3] || 0) % 4 + 4) % 4, ...(p[4] ? { label: String(p[4]) } : {}) }));
   j.w.forEach((w, i) => {
     if (!c.parts[w[0]] || !c.parts[w[2]]) return;
@@ -476,3 +510,75 @@ export function toWokwi(circuit, P, wk) {
     newUrl: t && wk.new[t] ? `https://wokwi.com/projects/new/${wk.new[t]}` : null };
 }
 export { arduinoPin };
+
+// ---------- Wokwi diagram.json import (the inverse of toWokwi) ----------
+// wk = api/wokwi.json. Parts whose Wokwi type is in the mapping become our parts (when several of ours share one Wokwi type the first listed wins,
+// and the choice is reported); wokwi-resistor parts sitting between two wires become the resistor on that wire; everything else is listed, not guessed.
+// Returns { circuit, skipped: [text], notes: [text], counts: { parts, wires, resistors } }. Positions are left for the builder's auto layout.
+export function fromWokwi(diagram, wk, P = null) {
+  const skipped = [], notes = [];
+  if (!diagram || !Array.isArray(diagram.parts) || !Array.isArray(diagram.connections)) throw new Error('not a Wokwi diagram.json');
+  const byType = new Map(), pinBack = new Map();
+  for (const [id, e] of Object.entries(wk.parts)) {
+    if (!byType.has(e.type)) byType.set(e.type, []);
+    byType.get(e.type).push(id);
+    const back = new Map(); for (const [ours, theirs] of Object.entries(e.pins)) if (!back.has(theirs)) back.set(theirs, ours);
+    pinBack.set(id, back);
+  }
+  const c = emptyCircuit(); c.name = 'Imported from Wokwi';
+  const uidOf = new Map(), idOf = new Map(), typeOf = new Map(), attrs = new Map();
+  for (const p of diagram.parts) {
+    typeOf.set(p.id, p.type); attrs.set(p.id, p.attrs || {});
+    if (p.type === 'wokwi-resistor') continue;
+    const cand = byType.get(p.type);
+    if (!cand) { skipped.push(`${p.id} (${p.type}): no equivalent part on this site`); continue; }
+    // several of our parts share a Wokwi type (two OLEDs, two photoresistors): prefer the first whose pin names cover every pin the diagram wires
+    const used = new Set(diagram.connections.flatMap(cn => (Array.isArray(cn) ? cn.slice(0, 2) : [])).filter(e => typeof e === 'string' && e.startsWith(p.id + ':')).map(e => e.slice(p.id.length + 1)));
+    const pick = cand.find(id => [...used].every(u => pinBack.get(id).has(u))) || cand[0];
+    if (cand.length > 1 && !notes.some(n => n.startsWith(p.type))) notes.push(`${p.type} could be ${cand.join(', ')}: used ${pick}`);
+    const uid = c.nextUid++; c.parts.push({ uid, id: pick, x: null, z: null, rot: 0 }); uidOf.set(p.id, uid); idOf.set(p.id, pick);
+  }
+  const split = s => { const i = s.indexOf(':'); return [s.slice(0, i), s.slice(i + 1)]; };
+  // resistors: remember what each of its two pins connects to
+  const resEnds = new Map();            // resistor id -> { '1': [endpoint...], '2': [...] }
+  const conns = [];
+  for (const cn of diagram.connections) {
+    if (!Array.isArray(cn) || typeof cn[0] !== 'string' || typeof cn[1] !== 'string') continue;
+    const [pa, pina] = split(cn[0]), [pb, pinb] = split(cn[1]);
+    let isRes = false;
+    for (const [me, other] of [[[pa, pina], cn[1]], [[pb, pinb], cn[0]]]) if (typeOf.get(me[0]) === 'wokwi-resistor') {
+      isRes = true; const m = resEnds.get(me[0]) || { 1: [], 2: [] }; (m[me[1]] ||= []).push(other); resEnds.set(me[0], m);
+    }
+    if (!isRes) conns.push([cn[0], cn[1]]);
+  }
+  const fmtOhm = v => { const n = parseFloat(v); if (!isFinite(n)) return null; return n >= 1e6 ? +(n / 1e6).toFixed(3) + ' MOhm' : n >= 1e3 ? +(n / 1e3).toFixed(3) + ' kOhm' : n + ' Ohm'; };
+  const via = [];
+  let nres = 0;
+  for (const [rid, e] of resEnds) {
+    const a = e[1] || [], b = e[2] || [], val = fmtOhm(attrs.get(rid).value ?? '1000');
+    if (a.length === 1 && b.length === 1 && !(typeOf.get(split(a[0])[0]) === 'wokwi-resistor') && !(typeOf.get(split(b[0])[0]) === 'wokwi-resistor')) { via.push([a[0], b[0], val]); nres++; }
+    else skipped.push(`resistor ${rid}: not a plain series resistor between two pins (${a.length} wire(s) on pin 1, ${b.length} on pin 2)`);
+  }
+  for (const [a, b, v] of via) conns.push([a, b, v]);
+  let nw = 0;
+  for (const [ea, eb, v] of conns) {
+    const [ia, pa] = split(ea), [ib, pb] = split(eb);
+    const desc = `${ea} to ${eb}`;
+    if (!uidOf.has(ia) || !uidOf.has(ib)) { skipped.push(`wire ${desc}: one end is a part that was not imported`); continue; }
+    const oa = pinBack.get(idOf.get(ia))?.get(pa), ob = pinBack.get(idOf.get(ib))?.get(pb);
+    if (!oa || !ob) { skipped.push(`wire ${desc}: pin ${!oa ? ea : eb} is not in the Wokwi mapping`); continue; }
+    c.wires.push({ id: c.nextWid++, a: [uidOf.get(ia), oa], b: [uidOf.get(ib), ob], color: null, ...(v ? { via: v } : {}) }); nw++;
+  }
+  return { circuit: c, skipped, notes, counts: { parts: c.parts.length, wires: nw, resistors: nres } };
+}
+
+// Wokwi has no "tied on purpose" flag: a signal-input pin wired straight to ground or a fixed supply (OE to GND, SRCLR to 5V) is marked as a deliberate tie.
+export function markTies(circuit, P) {
+  let n = 0;
+  for (const w of circuit.wires) {
+    const x = pinInfo(circuit, P, ...w.a), y = pinInfo(circuit, P, ...w.b); if (!x || !y || w.tie || w.via) continue;
+    const fixed = q => q.kind === 'gnd' || (q.kind === 'power' && q.volts != null && !q.accepts);
+    if ((x.kind === 'sig_in' && fixed(y)) || (y.kind === 'sig_in' && fixed(x))) { w.tie = true; n++; }
+  }
+  return n;
+}

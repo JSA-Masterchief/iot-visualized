@@ -131,13 +131,83 @@ def ld_graph(B, headline, desc, url, crumb, extra=()):
     return {"@context": "https://schema.org", "@graph": nodes + list(extra)}
 
 
+# Pin filters (the chips on every pin guide and in the planner). site/assets/pinfilters.js holds the same rules for the planner;
+# tests/test_pinfilters_js.py checks that both give the same flags for every board.
+FILTERS = [  # flag, chip label, what it means, needs data on the board to be shown
+    ("safe-out", "Safe output", "No known trap, and the pin can drive a signal", False),
+    ("safe-in", "Safe input", "No known trap, and the pin can read a signal", False),
+    ("adc", "Analog in", "Has an ADC channel", False),
+    ("adc-wifi", "Analog in that works with Wi-Fi", "Has an ADC channel the chip documents as unaffected by Wi-Fi (ESP32 ADC2 pins are not)", True),
+    ("pwm", "PWM", "Can output PWM and is not input-only", False),
+    ("touch", "Touch", "Has a capacitive touch channel", False),
+    ("interrupt", "Interrupt-capable", "Marked interrupt-capable in the board's pin data (only some boards have this data)", True),
+    ("tol5", "5 V tolerant", "A 5 V logic board, or a pin the chip documents as 5 V tolerant (only boards with that data)", True),
+]
+
+
+def pin_flags(b, x):
+    """The filter flags of one analysed pin (see FILTERS). Mirrors pinFlags() in site/assets/pinfilters.js."""
+    p, caps, kinds = x["p"], x["caps"], {t["kind"] for t in x["traps"]}
+    ok = x["tier"] == "ok"
+    usable = x["tier"] != "bad"
+    out = []
+    if ok and x["digital"] and not x["in_only"]:
+        out.append("safe-out")
+    if ok and x["digital"]:
+        out.append("safe-in")
+    adc = bool(caps & {"adc", "adc1", "adc2"}) and usable
+    if adc:
+        out.append("adc")
+        if "adc_wifi" not in kinds:
+            out.append("adc-wifi")
+    if "pwm" in caps and usable and not x["in_only"]:
+        out.append("pwm")
+    if "touch" in caps and usable:
+        out.append("touch")
+    if "interrupt" in caps and usable:
+        out.append("interrupt")
+    if any(t["title"].startswith("5 V tolerant") for t in x["traps"]) or b.get("logic_v") == 5:
+        out.append("tol5")
+    return out
+
+
+def board_filters(b, an):
+    """Which chips this board gets: the data-dependent ones only when some pin has the data."""
+    have = set()
+    for x in an["pins"]:
+        have.update(pin_flags(b, x))
+    wifi = any(t["kind"] == "adc_wifi" for x in an["pins"] for t in x["traps"])
+    return [f for f in FILTERS if (f[0] in have) and (not f[3] or f[0] != "adc-wifi" or wifi)]
+
+
+def filter_section(B, b, an, up):
+    fl = board_filters(b, an)
+    if not fl:
+        return ""
+    chips = '<input class="pf-r" type="radio" name="pf" id="pf-all" value="" checked><label for="pf-all" class="pfc">All pins</label>'
+    chips += "".join(f'<input class="pf-r" type="radio" name="pf" id="pf-{f}" value="{f}"><label for="pf-{f}" class="pfc" title="{E(tip)}">{E(lab)}</label>' for f, lab, tip, _ in fl)
+    rows = ""
+    for x in an["pins"]:
+        p = x["p"]
+        flags = " ".join(pin_flags(b, x))
+        tags = "".join(f'<span class="tag cap">{E(B.cap_label(c))}</span>' for c in p.get("caps", [])) or '<span class="dim">plain GPIO</span>'
+        rows += (f'<tr class="pr t-{x["tier"]}" data-f="{flags}"><td><a href="{up}components/{b["id"]}/#pin={E(p["id"])}">{E(p["name"])}</a></td>'
+                 f'<td><span class="pc t-{x["tier"]}">{TIER_WORD[x["tier"]]}</span></td><td><div class="tg">{tags}</div></td></tr>')
+    return (f'<section class="sec pf" id="pins"><div class="eyebrow"><b>●</b> Filter</div><h2>Filter the pins</h2>'
+            f'<p class="note">Pick a filter to show only the pins that match. With JavaScript you can combine filters and choose to highlight instead of hide.</p>'
+            f'<div class="pf-bar" role="group" aria-label="Pin filters">{chips}</div>'
+            f'<p class="pf-count" aria-live="polite"></p>'
+            f'<div class="box scroll"><table class="gt pf-table"><thead><tr><th>Pin</th><th>Verdict</th><th>Can be used as</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="note pf-none" hidden>No pin matches every filter you picked.</p></section>')
+
+
 def chip(b, x, up):
     p = x["p"]
     tip = TIER_WORD[x["tier"]]
     why = [t["title"] for t in x["traps"] if t["sev"] in SEV_RANK]
     if why:
         tip += ": " + "; ".join(dict.fromkeys(why))
-    return f'<a class="pc t-{x["tier"]}" href="{up}components/{b["id"]}/#pin={E(p["id"])}" title="{E(tip)}">{E(p["name"])}</a>'
+    return f'<a class="pc t-{x["tier"]}" data-f="{" ".join(pin_flags(b, x))}" href="{up}components/{b["id"]}/#pin={E(p["id"])}" title="{E(tip)}">{E(p["name"])}</a>'
 
 
 def trap_groups(items, sevs):
@@ -253,19 +323,20 @@ def pins_page(B, b, boards_by_id):
     ld = ld_graph(B, title, desc, B.SITE_URL + f"pins/{b['id']}/", [("Guides", "guides/"), ("Pins", "pins/"), (name, f"pins/{b['id']}/")],
                   [{"@type": "FAQPage", "mainEntity": faq}])
     nav = ('<nav class="subnav" aria-label="On this page"><a href="#jobs">By job</a>'
-           + ('<a href="#safe">Safe</a>' if ok else "") + ('<a href="#conditions">Conditions</a>' if warn else "")
+           + ('<a href="#pins">Filter</a>' if board_filters(b, an) else "") + ('<a href="#safe">Safe</a>' if ok else "") + ('<a href="#conditions">Conditions</a>' if warn else "")
            + ('<a href="#avoid">Avoid</a>' if bad else "") + ('<a href="#wiring">Wiring guides</a>' if wires else "") + '<a href="#sources">Sources</a></nav>')
     body = f"""{crumbs([("Home", up), ("Guides", up + "guides/"), ("Pins", up + "pins/"), (name, None)])}
 <div class="eyebrow"><b>●</b> Pin guide</div><h1>Which pins can I use on the {E(name)}?</h1>
 <p class="lead">{n['ok']} of its {total} GPIO pins have no known trap, {n['warn']} are fine if you respect one condition, and {n['bad']} should be left alone. Built from the {E(chipd['name'])} documents, with the datasheet section next to every warning.</p>
 <div class="g-top"><a class="btn primary" href="{up}components/{b['id']}/">See the {E(name)} in 3D</a><a class="btn" href="{up}plan/?board={b['id']}">Plan a build on it</a>{comp_links}</div>
 {nav}
+{filter_section(B, b, an, up)}
 <section class="sec" id="jobs"><div class="eyebrow"><b>●</b> By job</div><h2>What do you want to connect?</h2>{legend}<div class="jobs">{jobs_html}</div>
 <p class="note">Counts: {uniq_count(job_pins(an, 'dout')[0][1])} output-capable and {uniq_count(job_pins(an, 'din')[0][1])} input-capable pins outside the avoid list. Pins that share one chip pin (for example SDA and A4) are the same pin.</p></section>
 {safe_sec}{warn_sec}{bad_sec}
 <section class="sec">{gen_sec}{info_sec}</section>
 {wire_sec}{srcs_sec}"""
-    write(B, f"pins/{b['id']}", shell(B, title, desc, 2, f"pins/{b['id']}/", body, ld))
+    write(B, f"pins/{b['id']}", shell(B, title, desc, 2, f"pins/{b['id']}/", body, ld, extra='<script type="module" src="../../assets/pinfilters-ui.js"></script>' if board_filters(b, an) else ""))
 
 
 def pins_index(B, boards):

@@ -125,7 +125,7 @@ class AvrMcu {
       port.addListener(() => this.portChanged(name));
     }
     this.pinCb = null;
-    this.usart.onByteTransmit = b => this.sim.serialByte(b);
+    this.usart.onByteTransmit = b => { this.sim.serialByte(b); this.sim.emit('uart-tx', { byte: b, baud: this.usart.baudRate }); };
   }
   handle(pinId) {
     if (this.handles.has(pinId)) return this.handles.get(pinId);
@@ -156,7 +156,7 @@ class AvrMcu {
       if (performance.now() > deadline) break;
     }
   }
-  serialRx(b) { this.usart.writeByte(b); }
+  serialRx(b) { this.sim.emit('uart-rx', { byte: b, baud: this.usart.baudRate }); this.usart.writeByte(b); }
 }
 
 // ---------- RP2040 (Raspberry Pi Pico) on rp2040js: GPIO, ADC (GP26-28), PWM, I2C0/1, USB serial. Cycles here are nanoseconds. ----------
@@ -168,7 +168,7 @@ class RpMcu {
     rp.core.PC = 0x10000000;                     // run the second-stage loader from flash, then the sketch (what the rp2040js demos do)
     this.handles = new Map(); this.pinCb = null; this.nanosPerCycle = 8;      // 125 MHz
     const cdc = this.cdc = new RP.USBCDC(rp.usbCtrl);
-    cdc.onSerialData = buf => { for (const b of buf) sim.serialByte(b); };
+    cdc.onSerialData = buf => { for (const b of buf) { sim.serialByte(b); sim.emit('uart-tx', { byte: b, baud: null }); } };
     cdc.onDeviceConnected = () => {};
     const buses = [0, 1].map(n => new I2CBus(sim, null, rp.i2c[n], RP.I2CMode));
     this.i2cPins = [];                            // I2C0: SDA on GP0/4/8/12/16/20, I2C1: SDA on GP2/6/10/14/18/26 (SCL is the next pin)
@@ -199,7 +199,7 @@ class RpMcu {
       if (performance.now() > deadline) break;
     }
   }
-  serialRx(b) { this.cdc.sendSerialByte(b); }
+  serialRx(b) { this.sim.emit('uart-rx', { byte: b, baud: null }); this.cdc.sendSerialByte(b); }
 }
 
 // ---------- the simulator ----------
@@ -208,7 +208,26 @@ export class Sim {
     this.o = o; this.avgs = new Set(); this.parts = new Map(); this.unsupported = []; this.watchers = []; this.drivers = new Map();
     this.switches = []; this.running = false; this.speed = 1; this.stats = { speed: 0, simSeconds: 0, cycles: 0 };
     this.serialText = ''; this.onSerial = null; this.onFrame = []; this.window = 0; this.lastWall = 0; this.err = null;
+    this.listeners = []; this.traces = new Map();
   }
+  // peripheral events for the instruments (sim-instruments.js): sim.listeners.push((type, data, cycle) => ...); types 'uart-tx', 'uart-rx', 'i2c', 'reset'
+  emit(type, d) { for (const f of this.listeners) { try { f(type, d, this.cycles()); } catch (e) { console.error(e); } } }
+  // -- signal history of a net: trace(key, pin) -> { id, key, pin, node, t: cycles[], v: volts[] } (v = -1 while nothing drives the net).
+  // Board pins are always recorded (set up in setup()); any other net starts recording the first time trace() is called for it.
+  trace(key, pin, always = false) {
+    const id = key + '|' + pin; let tr = this.traces.get(id);
+    if (!tr) { tr = { id, key, pin, node: -1, t: [], v: [], always }; this.traces.set(id, tr); }
+    this.bindTrace(tr); return tr;
+  }
+  bindTrace(tr) { const n = this.nodeIx.get(tr.id); tr.node = n == null ? -1 : n; if (tr.node >= 0 && !tr.t.length) this.sampleTrace(tr); }
+  sampleTrace(tr) {
+    if (tr.node < 0 || this.rep[tr.node] == null) return;
+    const th = this.thev(tr.node), v = th ? Math.round(th.v * 100) / 100 : -1, n = tr.v.length;
+    if (n && tr.v[n - 1] === v) return;
+    tr.t.push(this.cycles()); tr.v.push(v);
+    if (n > 300000) { tr.t.splice(0, 100000); tr.v.splice(0, 100000); }
+  }
+  sampleTraces(skipAlways) { for (const tr of this.traces.values()) if (!(skipAlways && tr.always)) this.sampleTrace(tr); }
   cycles() { return this.mcu ? this.mcu.cycles() : 0; }
 
   // -- nets: every (part key, pin) is a node; plain wires union nodes, resistor wires are resistive links, closed switches union too
@@ -290,7 +309,7 @@ export class Sim {
   }
 
   // after a part changed an output: re-read MCU inputs and tell watchers
-  changed() { if (!this.mcu) return; this.dispatch(); this.refreshInputs(); }
+  changed() { if (!this.mcu) return; this.dispatch(); this.refreshInputs(); this.sampleTraces(false); }
   dispatch() {
     const commits = [];
     for (const w of this.watchers) {
@@ -362,6 +381,9 @@ export class Sim {
     this.rebuild();
     for (const w of this.watchers) w.last = this.level(w.node);
     this.refreshInputs(); this.refreshAnalog();
+    for (const tr of this.traces.values()) { tr.t.length = 0; tr.v.length = 0; }
+    for (const h of this.pinHandles) if (h.port) this.trace(o.boardKey, h.id, true);
+    for (const tr of this.traces.values()) this.bindTrace(tr);
     this.snapshot();
   }
   // arduino-pico probes an I2C address (Wire.endTransmission() with no data, used by Adafruit_BusIO's device check) by bit-banging
@@ -391,6 +413,7 @@ export class Sim {
   pinChanged(h) {
     // a board pin changed: parts watching its net (or nets behind a resistor) see the new level; inputs are re-read
     this.dispatch(); this.refreshInputs();
+    if (this.traces.size) { for (const tr of this.traces.values()) if (!tr.always || tr.node === h.node) this.sampleTrace(tr); }
   }
   snapshot() {
     for (const a of this.avgs) a.snap(this.mcu.hz * 0.02);
@@ -398,7 +421,7 @@ export class Sim {
   }
   start() { this.running = true; this.lastWall = performance.now(); }
   pause() { this.running = false; }
-  reset() { const was = this.running; this.setup(); this.running = was; this.stats = { speed: 0, simSeconds: 0, cycles: 0 }; this.onReset && this.onReset(); }
+  reset() { const was = this.running; this.setup(); this.running = was; this.stats = { speed: 0, simSeconds: 0, cycles: 0 }; this.onReset && this.onReset(); this.emit('reset', {}); }
   frame(dtMs) {
     if (!this.mcu) return;
     if (this.running) {
@@ -629,17 +652,18 @@ class I2CBus {
   // twi: avr8js AVRTWI (uses eventHandler), or rp: an rp2040js RPI2C controller (uses on* callbacks); both expose completeStart/Connect/Write/Read/Stop
   constructor(sim, twi, rp, modes) {
     this.sim = sim; this.devs = new Map(); this.cur = null;
+    this.hzScl = () => (twi && twi.sclFrequency) || 100000;      // bus clock for the instruments (the Pico model has no register to read: 100 kHz, arduino-pico's default)
     if (rp) {
       this.twi = rp;
       rp.onStart = () => this.start(); rp.onConnect = (a, m) => this.connectToSlave(a, m === modes.Write); rp.onWriteByte = v => this.writeByte(v);
       rp.onReadByte = ack => this.readByte(ack); rp.onStop = () => this.stop();
     } else { this.twi = twi; twi.eventHandler = this; }
   }
-  start() { this.cur = null; this.twi.completeStart(); }
-  stop() { this.cur && this.cur.stop && this.cur.stop(); this.cur = null; this.twi.completeStop(); }
-  connectToSlave(addr, write) { const d = this.devs.get(addr); this.cur = d || null; if (d && d.start) d.start(write); this.twi.completeConnect(!!d); }
-  writeByte(v) { const ok = this.cur ? this.cur.write(v) !== false : false; this.twi.completeWrite(ok); }
-  readByte(ack) { this.twi.completeRead(this.cur ? this.cur.read() & 255 : 0xff); }
+  start() { this.sim.emit('i2c', { bus: this, ev: 'start' }); this.cur = null; this.twi.completeStart(); }
+  stop() { this.sim.emit('i2c', { bus: this, ev: 'stop' }); this.cur && this.cur.stop && this.cur.stop(); this.cur = null; this.twi.completeStop(); }
+  connectToSlave(addr, write) { const d = this.devs.get(addr); this.sim.emit('i2c', { bus: this, ev: 'addr', addr, write, ack: !!d }); this.cur = d || null; if (d && d.start) d.start(write); this.twi.completeConnect(!!d); }
+  writeByte(v) { const ok = this.cur ? this.cur.write(v) !== false : false; this.sim.emit('i2c', { bus: this, ev: 'wr', v, ack: ok }); this.twi.completeWrite(ok); }
+  readByte(ack) { const v = this.cur ? this.cur.read() & 255 : 0xff; this.sim.emit('i2c', { bus: this, ev: 'rd', v, ack: !!ack }); this.twi.completeRead(v); }
 }
 const sameNet = (sim, a, b) => a >= 0 && b >= 0 && sim.rep[a] === sim.rep[b];
 
