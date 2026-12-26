@@ -3,12 +3,17 @@ name: check
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "17 2 * * *"   # nightly full run: every sketch and every source link
+  workflow_dispatch:
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # a pull request compares against its base to find what changed
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -49,10 +54,35 @@ jobs:
           $HOME/bin/arduino-cli core install arduino:samd adafruit:samd adafruit:nrf52 arduino:mbed_nano STMicroelectronics:stm32
           pip install adafruit-nrfutil   # the Adafruit nRF52 core calls it to package every build
 
+      # A pull request compiles and link-checks only the parts and projects it adds or changes, so a
+      # contribution is checked in minutes. Changes to tools/, tests/ or the workflows, pushes to main
+      # and the nightly run check everything.
+      - name: Work out what changed
+        id: scope
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            files=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+            echo "$files"
+            if echo "$files" | grep -qE '^(tools|tests|\.github|data)/'; then
+              echo "only=" >> "$GITHUB_OUTPUT"; echo "full run: shared code or data changed"
+            else
+              ids=$(echo "$files" | sed -nE "s#^(components|projects)/([^/]+)/.*#\2#p" | sort -u | paste -sd, -)
+              echo "only=${ids:-__none__}" >> "$GITHUB_OUTPUT"; echo "only: ${ids:-nothing to compile}"
+            fi
+          else
+            echo "only=" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Every sketch compiles
+        if: steps.scope.outputs.only != '__none__'
+        env:
+          ONLY: ${{ steps.scope.outputs.only }}
         run: python tools/check.py --compile
 
       - name: Every source link answers
+        if: steps.scope.outputs.only != '__none__'
+        env:
+          ONLY: ${{ steps.scope.outputs.only }}
         run: python tools/check.py --online
         continue-on-error: true   # a publisher's server being down should not block a fix
 

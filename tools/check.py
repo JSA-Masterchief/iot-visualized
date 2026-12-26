@@ -767,8 +767,9 @@ def main():
                         n_info += 1
     chipfacts.validate(comps, *chipfacts.load(), errs)
     if "--online" in sys.argv:
-        print("checking source links")
-        check_links(comps, errs)
+        only_links = set(filter(None, os.environ.get("ONLY", "").split(",")))
+        print("checking source links" + (f" of {len(only_links)} changed part(s)" if only_links else ""))
+        check_links({k: v for k, v in comps.items() if not only_links or k in only_links}, errs)
     if "--compile" in sys.argv:
         print("compiling sketches")
         compile_all(comps, errs)
