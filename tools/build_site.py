@@ -23,9 +23,37 @@ ONE = {"board": "Board", "sensor": "Sensor", "module": "Module", "output": "Outp
        "wireless": "Wireless", "power": "Power", "ic": "Chip", "basic": "Basic"}
 E = html.escape
 
+_FONT_CSS = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500"
+             "&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap")
+# the font stylesheet is loaded without blocking the first paint (text shows in the fallback font, then swaps: font-display=swap)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500'
-         '&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">')
+         f'<link href="{_FONT_CSS}" rel="stylesheet" media="print" onload="this.media=\'all\'"><noscript><link href="{_FONT_CSS}" rel="stylesheet"></noscript>')
+# Optional visitor counter. Leave "provider" empty and no tracking code is added to any page. To switch it on, set
+# "provider": "goatcounter" and "code": "<your goatcounter code>" in tools/analytics.json and rebuild (see CONTRIBUTING.md, "Visitor statistics").
+# GoatCounter: free for non-commercial sites, no cookies, no personal data. The snippet is skipped for visitors whose browser sends
+# Do Not Track or Global Privacy Control, and it is never added to the embed pages' iframes (those are static files, not built here).
+ANALYTICS = {"provider": "", "code": ""}
+ANALYTICS_FILE = ROOT / "tools" / "analytics.json"          # the owner's switch: same two keys, overrides the (empty) defaults here
+
+
+def analytics_snippet():
+    cfg = dict(ANALYTICS)
+    if ANALYTICS_FILE.exists():
+        cfg.update(json.loads(ANALYTICS_FILE.read_text(encoding="utf-8")))
+    prov, code = str(cfg.get("provider", "")).strip().lower(), str(cfg.get("code", "")).strip().lower()
+    if not prov or not code:
+        return ""
+    if prov != "goatcounter":
+        raise SystemExit(f'ANALYTICS provider "{prov}" is not supported (only "goatcounter")')
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", code):
+        raise SystemExit(f'ANALYTICS code "{code}": a GoatCounter code is letters, digits and hyphens only')
+    # official snippet: <script data-goatcounter="https://CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>,
+    # added here by a loader so Do Not Track / Global Privacy Control visitors are never counted (count.js has no DNT check of its own)
+    return ('<script>(function(n){if(n.doNotTrack==="1"||window.doNotTrack==="1"||n.msDoNotTrack==="1"||n.globalPrivacyControl)return;'
+            'var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";'
+            f's.setAttribute("data-goatcounter","https://{code}.goatcounter.com/count");document.head.appendChild(s)}})(navigator)</script>')
+
+
 IMPORTMAP = ('<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",'
              '"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>')
 LOGO = ('<svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true">'
@@ -33,10 +61,13 @@ LOGO = ('<svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4
         '<circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>')
 
 
+_3 = "https://cdn.jsdelivr.net/npm/three@0.160.0/"
+VIEWER_PRELOAD = tuple(f'<link rel="modulepreload" href="{_3}{f}" crossorigin>' for f in ("build/three.module.js", "examples/jsm/controls/OrbitControls.js", "examples/jsm/loaders/GLTFLoader.js", "examples/jsm/environments/RoomEnvironment.js"))   # the part page's hero is 3D: start these now
+CDN_HINT = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>'      # pages that load three.js
 SITE_URL = "https://jsa-masterchief.github.io/iot-visualized/"
 
 
-def head(title, desc, depth, path="", image=None, ld=None, noindex=False):
+def head(title, desc, depth, path="", image=None, ld=None, noindex=False, cdn=False, preload=()):
     """path: the page's path under SITE_URL (for canonical and share tags); image: absolute share image URL."""
     up = "../" * depth
     url = SITE_URL + path
@@ -55,8 +86,9 @@ def head(title, desc, depth, path="", image=None, ld=None, noindex=False):
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}">'
             f'<meta name="theme-color" content="#09090b"><link rel="icon" href="{up}assets/favicon.svg">'
-            f'{social}{FONTS}<link rel="stylesheet" href="{up}assets/style.css">'
+            f'{social}{FONTS}{CDN_HINT if cdn else ""}{"".join(preload)}<link rel="stylesheet" href="{up}assets/style.css">'
             f'<link rel="manifest" href="{up}manifest.webmanifest">'
+            f'{analytics_snippet()}'
             f'<script>if("serviceWorker" in navigator)addEventListener("load",()=>{{navigator.serviceWorker.register("{up}sw.js");import("{up}assets/offline.js").catch(()=>0)}})</script></head>')
 
 
@@ -469,14 +501,15 @@ def wiring_section(build, base, title="Wiring diagram", pid=None, anchor=None):
 <div class="wview" data-v="2d">{wiring_svg(build)}</div>
 <div class="wview" data-v="3d" hidden><div class="w3d"><div class="loading">LOADING MODELS</div></div><p class="note">Drag to rotate, scroll to zoom. Hover a wire in the list below to light it up.</p></div>
 <script type="application/json" class="wbuild">{data}</script></section>""", f"""<script type="module">
-import {{ mountWiring }} from '{base}assets/wire3d.js';
 const sec = document.querySelector('.wiring-views');
 const build = JSON.parse(sec.querySelector('.wbuild').textContent);
-let api = null;
+let api = null, loading = false;
 sec.querySelectorAll('.vtabs button').forEach(b => b.onclick = async () => {{
   sec.querySelectorAll('.vtabs button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
   sec.querySelectorAll('.wview').forEach(v => v.hidden = v.dataset.v !== b.dataset.v);
-  if (b.dataset.v === '3d' && !api) {{
+  if (b.dataset.v === '3d' && !api && !loading) {{
+    loading = true;     // three.js (1.3 MB) and the models are fetched here, on the first click, not when the page opens
+    const {{ mountWiring }} = await import('{base}assets/wire3d.js');
     api = mountWiring({{ el: sec.querySelector('.w3d'), build, base: '{base}' }});
     {sim_js}
   }}
@@ -617,7 +650,7 @@ def component_page(c, comps_by_id, boards):
     subnav = '<nav class="subnav" aria-label="On this page">' + "".join(f'<a href="#{a}">{t}</a>' for a, t in links) + "</nav>"
     page = head(f"{c['name']} pinout: interactive 3D diagram · IoT Visualized",
                 f"{c['name']} pinout in 3D: what every one of its {len(c['pins'])} pins does, from the datasheet. " + c["summary"], 2, path=f"components/{cid}/",
-                image=SITE_URL + f"components/{cid}/thumb.webp", ld=part_ld(c))
+                image=SITE_URL + f"components/{cid}/thumb.webp", ld=part_ld(c), cdn=True, preload=VIEWER_PRELOAD)
     page += f"""<body>{bar(2)}<main class="wrap">
 <div class="crumbs"><a href="../../">Home</a> / <a href="../../parts/">Parts</a> / <a href="../../parts/?cat={c['category']}">{E(CAT[c['category']])}</a> / {E(c['name'])}</div>
 <div class="stage-wrap"><div id="stage"></div><div id="labels"></div><div class="loading" id="loading">LOADING MODEL</div>
@@ -756,7 +789,7 @@ def project_pages(projects, by_id):
         code_src = (ROOT / "projects" / pid / pj["code"]["file"]).read_text(encoding="utf-8")
         libs = pj["code"].get("libraries") or []
         plan = f'../../plan/?board={pj["board"]}&parts={",".join(p["id"] for p in pj["parts"])}'
-        page = head(f"{pj['title']} · IoT Visualized projects", pj["summary"], 2, path=f"projects/{pid}/")
+        page = head(f"{pj['title']} · IoT Visualized projects", pj["summary"], 2, path=f"projects/{pid}/", cdn=True)
         page += f"""<body>{bar(2)}<main class="wrap tool">
 <div class="crumbs"><a href="../">Projects</a> / {E(pj['title'])}</div>
 <div class="eyebrow"><b>●</b> {E(pj['level'])} project</div><h1>{E(pj['title'])}</h1><p class="lead">{E(pj['summary'])}</p>{guides.credit_html(pj)}
@@ -838,7 +871,7 @@ def write_builder_data(projects):
 def builder_page():
     page = head("Circuit Builder: wire any parts together in 3D · IoT Visualized",
                 f"Build any circuit from {N_PARTS:,} parts in 3D: drag parts, click pin to pin, and every wire is checked live. "
-                "Netlist, bill of materials, share by link, export to Wokwi.", 1, path="build/")
+                "Netlist, bill of materials, share by link, export to Wokwi.", 1, path="build/", cdn=True)
     page += f"""<body class="bd-page">{bar(1)}<main class="bd" id="bd">
 <div class="bd-bar" role="toolbar" aria-label="Builder tools">
 <input id="bd-name" class="bd-name" value="Untitled circuit" aria-label="Circuit name" maxlength="80" autocomplete="off">

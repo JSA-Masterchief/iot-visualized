@@ -179,15 +179,18 @@ function banners() {
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) bar('A new version was installed.', 'Reload', () => location.reload()); had = true; });
 }
 
-// The Builder and the project pages also need the simulator and blocks libraries (assets/vendor) and, to compile, the in-browser compiler
-// (~6 MB over the wire). Fetched once, in the background, only from those pages and on a connection that can take it.
+// The Builder and the project pages also use the simulator and blocks libraries (assets/vendor, ~1.4 MB): fetched once in the background, only from
+// those pages and only on an unmetered connection. The in-browser compiler (12 MB unpacked, ~6 MB over the wire) is NOT fetched on a plain visit any
+// more: the Code panel loads it the moment someone compiles, and "Download for offline use" fetches it for people who ask. Only a visitor who
+// already chose "compiler" in that dialog gets it refreshed here after a release.
 async function prefetch() {
   const builder = /\/build\/?$/.test(location.pathname), project = /\/projects\/[^/]+\/?$/.test(location.pathname);
   if (!builder && !project) return;
-  const c = navigator.connection; if (c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ''))) return;
+  const c = navigator.connection; if (c && (c.saveData || c.type === 'cellular' || /(^|-)2g|3g/.test(c.effectiveType || ''))) return;
   let m; try { m = await loadManifest(); } catch { return; }
   for (const e of m.extra) { try { if (!(await caches.match(ROOT + e.u))) await fetch(ROOT + e.u); } catch { return; } }
   if (!builder) return;
+  try { if (!JSON.parse(localStorage.getItem('iotv-offline') || 'null')?.compiler) return; } catch { return; }      // only for someone who asked for offline use
   try { if (localStorage.getItem('iotv-compiler-prefetch') === m.version) return; } catch { /* private mode: fetch anyway */ }
   const { files } = await compilerFiles();
   for (const u of files) { try { if (!(await caches.match(ROOT + u))) await fetch(ROOT + u); } catch { return; } }

@@ -787,3 +787,40 @@ table.traps td.src{width:24%;font-size:12.5px}.ref{display:block;color:var(--ink
 .menu-pop.mega a,.bar nav .menu-pop.mega a{white-space:normal}
 @media (max-width:760px){.menu-pop.mega{grid-template-columns:minmax(0,1fr)}}
 .bar nav .menu-pop.mega a:not(.mall){display:grid!important}
+
+/* a <details class="more"> is not a flex row (the old .more rule put its summary and table side by side and widened the page on phones) */
+details.more{display:block;padding:0}
+/* long unbreakable text in a source row (a URL, a part number) must wrap instead of widening a phone's page */
+.sources{grid-template-columns:minmax(0,1fr)}.sources li,.note{overflow-wrap:anywhere}
+
+/* phones and touch screens: every link and button is at least 40px tall, and the part page's toolbar sits above the title */
+@media (max-width:900px),(pointer:coarse){
+  .bar nav{gap:2px}
+  .bar nav a,.bar nav a:nth-child(2),.bar nav .menu summary{display:inline-flex;align-items:center;min-height:44px;padding:0 7px}
+  .bar nav a.gh{min-height:36px;padding:0 12px}
+  .brand{min-height:44px;padding:0 4px}
+  .menu-pop{top:46px}
+  .menu-pop a{min-height:44px}
+  .menu-pop a.mall{min-height:44px;display:flex;align-items:center}
+  .crumbs{line-height:1;padding-top:6px}
+  .crumbs a{display:inline-block;padding:14px 3px}
+  .subnav a{padding:14px 12px}
+  .tbtn{min-height:40px;display:inline-flex;align-items:center;padding:0 14px}
+  .pfc,.chip,.tag-link{min-height:40px;display:inline-flex;align-items:center}
+  .site-foot li a,.site-foot .flegal a{display:inline-flex;align-items:center;min-height:40px}
+  .site-foot .fbrand .brand{min-height:44px}
+  .ctalink,.small a,.tmore,.tgo{display:inline-flex;align-items:center;min-height:40px}
+  .tlink{display:inline-flex;align-items:center;min-height:40px}
+  .btn{min-height:44px}
+  .vtabs button,.copy{min-height:40px}
+  .brand{min-width:44px;justify-content:center}
+  .legend button{min-height:40px}
+  .bd .grp button,.bd .seg button,.bd .bd-file>summary,.bd select{min-height:40px}
+  .more button{min-height:44px}
+}
+@media (max-width:900px){
+  /* part page: Embed / Open in Builder / Reset view run along the top, the title and kind label move below them */
+  .stage-wrap .tools{left:12px;right:12px;top:10px;bottom:auto;flex-wrap:wrap;gap:6px}
+  .stage-wrap .tools .tbtn{flex:0 0 auto}
+  .stage-wrap .hud{top:58px}
+}

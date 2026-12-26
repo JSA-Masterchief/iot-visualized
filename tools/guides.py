@@ -103,7 +103,7 @@ def uniq_count(sel):
 # ------------------------------------------------------------------ small html helpers
 
 def shell(B, title, desc, depth, path, body, ld=None, extra=""):
-    page = B.head(title, desc, depth, path=path, ld=ld)
+    page = B.head(title, desc, depth, path=path, ld=ld, cdn=bool(extra))
     return page + f'<body>{B.bar(depth)}<main class="wrap tool wide g">{body}</main>{B.FOOT}{extra}</body></html>'
 
 

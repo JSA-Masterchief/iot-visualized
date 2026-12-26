@@ -100,12 +100,12 @@ export function bindSim3D(sim, host) {
       const g = makeGlow(root, at, Math.max(size.x, size.y, size.z) * 1.7); followGlows.push(g);
       const em = epoxy.map(o => matOf(o)), dm = dies.map(o => matOf(o));
       b.update = () => {
-        const rgb = id === 'led-5mm' ? LED_RGB[part.state.color].map(x => x * part.state.b) : part.state.rgb.map((v, i) => v * [[1, .1, .05], [.1, 1, .2], [.1, .25, 1]][i]).reduce((s, c) => [s[0] + c[0], s[1] + c[1], s[2] + c[2]]);
+        const rgb = id === 'led-5mm' ? LED_RGB[part.state.color].map(x => x * part.state.b) : part.state.rgb.map((v, i) => [[1, .1, .05], [.1, 1, .2], [.1, .25, 1]][i].map(x => x * v)).reduce((s, c) => [s[0] + c[0], s[1] + c[1], s[2] + c[2]]);
         const m = Math.max(...rgb, 1e-3), lvl = Math.min(1, m);
         const col = rgb.map(x => Math.min(1, x / m));
-        for (const mat of em) { mat.emissive.setRGB(col[0], col[1], col[2]); mat.emissiveIntensity = lvl * 1.5; if (id === 'led-5mm') { mat.userData.c0 ||= mat.color.clone(); mat.color.copy(mat.userData.c0).multiplyScalar(0.55 + 0.45 * lvl); } if (id === 'rgb-led') { mat.color.setRGB(1 - 0.3 * lvl + 0.3 * col[0] * lvl, 1 - 0.3 * lvl + 0.3 * col[1] * lvl, 1 - 0.3 * lvl + 0.3 * col[2] * lvl); mat.opacity = 0.55; mat.transparent = true; } }
-        for (const mat of dm) { mat.emissive.setRGB(col[0], col[1], col[2]); mat.emissiveIntensity = lvl * 1.6; }
-        g.material.color.setRGB(col[0], col[1], col[2]); g.material.opacity = Math.min(1, lvl * 0.95); g.visible = lvl > 0.02;
+        for (const mat of em) { mat.emissive.setRGB(col[0], col[1], col[2]); mat.emissiveIntensity = lvl * 1.5; if (id === 'led-5mm') { mat.userData.c0 ||= mat.color.clone(); mat.color.copy(mat.userData.c0).multiplyScalar(0.55 + 0.45 * lvl); } if (id === 'rgb-led') { mat.emissiveIntensity = lvl * 0.55; mat.color.setRGB(1 - lvl * (1 - 0.3 * col[0]) * 0.95, 1 - lvl * (1 - 0.3 * col[1]) * 0.95, 1 - lvl * (1 - 0.3 * col[2]) * 0.95); mat.opacity = 0.55; mat.transparent = true; } }
+        for (const mat of dm) { mat.emissive.setRGB(col[0], col[1], col[2]); mat.emissiveIntensity = lvl * (id === 'rgb-led' ? 0.9 : 1.6); }
+        g.material.color.setRGB(col[0], col[1], col[2]); g.material.opacity = Math.min(1, lvl * (id === 'rgb-led' ? 0.55 : 0.95)); g.visible = lvl > 0.02;
         part.state.over && (g.material.color.setRGB(1, 1, 1));
       };
     } else if (id === 'seven-segment-5161as') {

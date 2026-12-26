@@ -2,6 +2,10 @@
 
 Interactive 3D models of boards, sensors and modules. Rotate a part, tap a pin, and see what it does and the mistake people make with it.
 
+[![Short loop: rotate a board and tap a pin, build a circuit in the 3D Circuit Builder, get a wiring check, compile the sketch in the browser and watch the LED blink in 3D](site/assets/demo-loop.gif)](https://jsa-masterchief.github.io/iot-visualized/)
+
+**[Try it live: jsa-masterchief.github.io/iot-visualized](https://jsa-masterchief.github.io/iot-visualized/)**: build, wire and simulate circuits in the browser, free.
+
 **1148 parts, 13264 pins explained, 6894 wires checked, 2445 sources cited.** Live site: https://jsa-masterchief.github.io/iot-visualized/
 
 | | Parts |

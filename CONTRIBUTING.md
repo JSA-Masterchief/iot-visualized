@@ -66,6 +66,20 @@ python tools/gen/regen_eagle.py --only batch_samd_1
 
 With the pinned files the generators rewrite `components/*/build.py` and `component.json` byte for byte, so `git status` should stay clean. A download whose SHA-256 differs is rejected. The Adafruit PCB repositories are published under Creative Commons Attribution-ShareAlike 3.0 (credit: Adafruit Industries); the manifest records each repository's licence wording. If you add a generator that reads new `.brd` files, add them to the manifest too.
 
+## Visitor statistics (owner setup, optional, 2 minutes)
+
+The site ships with no analytics. To count visitors without cookies and without personal data, it can add [GoatCounter](https://www.goatcounter.com/) (free for non-commercial sites). Nothing is injected until you fill in one file.
+
+1. Sign up at https://www.goatcounter.com/signup and pick a site code, for example `iot-visualized`. Your stats page will be `https://iot-visualized.goatcounter.com`.
+2. Edit `tools/analytics.json`:
+   ```json
+   { "provider": "goatcounter", "code": "iot-visualized" }
+   ```
+3. Rebuild and publish: `python tools/build_site.py`, then push as usual. Every page now carries GoatCounter's official snippet (`data-goatcounter="https://iot-visualized.goatcounter.com/count"`, script from `gc.zgo.at/count.js`).
+4. Open the live site once and check your GoatCounter dashboard for the first hit (ad blockers hide it from your own browser; test in a private window or on a phone).
+
+Leave `provider` or `code` empty (the default) and no tracking code is added at all. Visitors whose browser sends Do Not Track or Global Privacy Control are never counted (the loader checks both before it fetches the script). The service worker (`site/sw.js`) never caches or answers `gc.zgo.at` and `*.goatcounter.com`, so a visit is always sent live and never replayed from a cache. The embed iframes (`site/embed/`) are static files and carry no counter.
+
 ## Chip-level pin facts
 
 The "Pins to be careful with" table on a board page comes from `data/chips/`, not from the board. `<chip>.json` holds one MCU family: its sources and a list of facts (strapping pins, flash pins, input-only pins, ADC2 with Wi-Fi, 5 V tolerance, current limits). Every fact needs a `ref` (the datasheet section or table number) and a `src` (index into that chip's `sources`, each of which must answer HTTP 200). `boards.json` says which chip a board has and how its header pins map to GPIOs (`direct` when the pin names are GPIO numbers, or a `variant` table copied from the official Arduino core). `python tools/check.py --no-models` rejects unknown GPIOs, missing references and unmapped boards. Write facts from the document you read, never from memory.

@@ -8,11 +8,13 @@
 //   iotv-pages           every page you open (network-first, the saved copy is used offline)
 //   iotv-big             the in-browser compiler (avrc/*: wasm, libraries): cache-first, entries replaced when their hash in precache.json changes
 //   iotv-run             models, thumbnails, firmware, data files and the CDN files (three.js, fonts) you used: stale-while-revalidate
-const VERSION = '2fe7bef873';
+const VERSION = '183caa2a6c';
 const ROOT = new URL('./', self.registration.scope).href;
 const CORE = 'iotv-core-' + VERSION, PAGES = 'iotv-pages', BIG = 'iotv-big', RUN = 'iotv-run';
 const KEEP = [CORE, PAGES, BIG, RUN];
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
+// visitor statistics (GoatCounter, only when the owner has switched it on in tools/build_site.py ANALYTICS): never cached, never answered by the worker
+const ANALYTICS = /^https:\/\/(gc\.zgo\.at|[a-z0-9-]+\.goatcounter\.com)\//;
 const rel = url => (url.startsWith(ROOT) ? url.slice(ROOT.length).split(/[?#]/)[0] : null);
 const manifest = async () => (await fetch(ROOT + 'precache.json', { cache: 'no-store' })).json();
 
@@ -71,6 +73,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = req.url;
+  if (ANALYTICS.test(url)) return;                                                      // straight to the network, nothing stored
   if (req.mode === 'navigate') {
     e.respondWith(networkFirst(req, PAGES, { max: 400, search: true }).catch(() => new Response(OFFLINE, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } })));
     return;

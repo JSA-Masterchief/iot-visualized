@@ -50,7 +50,9 @@ export function mountWiring({ el, build, base }) {
     const sizes = parts.map(p => new THREE.Box3().setFromObject(p).getSize(new THREE.Vector3()));
     const gap = Math.max(6, bb.getSize(new THREE.Vector3()).x * 0.08);
     const rowW = Math.max(bb.max.x - bb.min.x, 80);
-    let x = 0, z = bb.max.z + gap * 3, rowD = 0, row = [];
+    // a tall part (a 5 mm LED stands 28 mm high) hides the board's front edge from the default camera, so it is set further out
+    const tall = Math.max(0, ...sizes.map(s => s.y));
+    let x = 0, z = bb.max.z + gap * 3 + (tall > 12 ? Math.min(tall * 0.6, 24) : 0), rowD = 0, row = [];
     const rows = [];
     parts.forEach((p, i) => {
       const s = sizes[i];
