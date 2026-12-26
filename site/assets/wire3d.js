@@ -159,6 +159,7 @@ export function mountWiring({ el, build, base }) {
   new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(el);
   (function loop() {
     if (visible && el.offsetParent !== null) { ctl.update(); for (const f of frameCbs) f(); r.render(scene, cam); }
+    else if (window.iotDebugActive && el.offsetParent !== null) { for (const f of frameCbs) f(); }   // debugger on: the sim must keep running while the code below is in view
     requestAnimationFrame(loop);
   })();
 

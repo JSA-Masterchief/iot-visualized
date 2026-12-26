@@ -50,8 +50,11 @@ jobs:
           export PATH=$HOME/bin:$PATH
           arduino-cli config init --overwrite
           arduino-cli config add board_manager.additional_urls https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
           arduino-cli core update-index
-          arduino-cli core install arduino:avr rp2040:rp2040
+          # esp32 is pinned to the exact core tools/esp32_shim was written and tested against (its linker --wrap list and the UART sideband
+          # depend on the core's Wire / LEDC internals); check.yml keeps compiling against the newest esp32 core on purpose
+          arduino-cli core install arduino:avr rp2040:rp2040 esp32:esp32@3.2.0
           python tools/build_sim.py   # one sketch at a time, -j 2 each; fails the job if a simulatable sketch does not compile
       - name: Build pages
         run: python tools/build_site.py

@@ -220,5 +220,5 @@ export async function compile(board, { files, main }) {
   ], { ...sys, ...libFiles, ...objects }, ['/s/sketch.elf'])
   const oc = await step('objcopy', 'objcopy', ['-O', 'ihex', '-R', '.eeprom', '/s/sketch.elf', '/s/sketch.hex'],
     { '/s/sketch.elf': ld.out['/s/sketch.elf'] }, ['/s/sketch.hex'])
-  return { hex: dec(oc.out['/s/sketch.hex']), log, times, source: pre.source, libraries: found.map(f => manifest.libs[f].name) }
+  return { hex: dec(oc.out['/s/sketch.hex']), elf: ld.out['/s/sketch.elf'], log, times, source: pre.source, libraries: found.map(f => manifest.libs[f].name) }
 }

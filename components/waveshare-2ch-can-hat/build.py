@@ -71,5 +71,9 @@ kit.part_anchor("mcp2515_1", -2.0, 8.0, 2.8)
 kit.part_anchor("can_terminal_0", 24.0, -6.0, 10.6)
 kit.part_anchor("can_terminal_1", 24.0, -18.0, 10.6)
 kit.part_anchor("socket", 0.0, 24.25, -4.25)
+# W9 review additions
+kit.box("jumper_0", 2.6, 7.6, 2.5, 17.0, -6.0, BT, kit.mat("jumper_yellow", (0.9, 0.7, 0.05), 0, .5), 0.1)
+kit.box("jumper_1", 2.6, 7.6, 2.5, 17.0, -18.0, BT, kit.mat("jumper_yellow", (0.9, 0.7, 0.05), 0, .5), 0.1)
+kit.box("header_strip", 2.54, 25.4, 2.5, -29.0, -6.0, BT, kit.mat("jumper_yellow", (0.9, 0.7, 0.05), 0, .5), 0.1)
 # W9 colour
 kit.export()

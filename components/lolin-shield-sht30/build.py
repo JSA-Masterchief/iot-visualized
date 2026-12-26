@@ -41,4 +41,13 @@ kit.box("jumper", 2.0, 2.0, 0.3, 5.0, -11.5, BT, P["gold"], 0.05)
 kit.part_anchor("addr_jumper", 5.0, -11.5, BT + 0.9)
 kit.box("i2c_port", 6.8, 4.5, 3.0, -2.8, -3.1, BT, P["white"], 0.2)
 kit.part_anchor("i2c_port", -2.8, -3.1, BT + 3.6)
+_cuts = [(-7.9, -6.4, -11.4, 0.9), (6.3, 7.5, -11.4, 0.9), (-7.9, 7.5, -1.1, 0.9)]
+for _x0, _x1, _y0, _y1 in _cuts:
+    _o = kit.box("slot_cut", _x1 - _x0, _y1 - _y0, 10.0, (_x0 + _x1) / 2, (_y0 + _y1) / 2, -4.0, pcb.data.materials[0])
+    _m = pcb.modifiers.new("s", "BOOLEAN")
+    _m.object = _o
+    _m.operation = "DIFFERENCE"
+    kit.bpy.context.view_layer.objects.active = pcb
+    kit.bpy.ops.object.modifier_apply(modifier="s")
+    kit.bpy.data.objects.remove(_o)
 kit.export()

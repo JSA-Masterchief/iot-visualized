@@ -5,6 +5,9 @@
 import { sketchOf, flatWires } from './builder-core.js';
 import { isBreadboard } from './breadboard.js';
 import { mountCodePanel } from './code-panel.js';
+import { attachBlocks } from './blocks-ui.js';
+import { circuitItems } from './blocks-circuit.js';
+import { mountMpyPanel, mpyStarter } from './mpy-ui.js';   // Raspberry Pi Pico: MicroPython instead of a compiled sketch
 
 const CSS = `
 .runpane .rnote{font-size:12.5px;color:var(--ink3);margin:0 0 10px}
@@ -18,10 +21,11 @@ const CSS = `
 .runpane .rsim .ctl input[type=range]{width:100%;accent-color:var(--brass)}.runpane .rsim .ctl output{color:var(--brass2);text-align:right}
 .runpane .rsim .hint{font:12px/1.4 var(--mono);color:var(--ink3)}
 .runpane .codepanel{margin:0;padding:10px;border-radius:10px}
+@media (min-width:961px){#bd-grid[data-tab=run][data-blocks='1']{grid-template-columns:0 minmax(300px,1fr) minmax(0,min(880px,60vw));gap:0 12px}#bd-grid[data-tab=run][data-blocks='1'] .bd-side{visibility:hidden;border:0;padding:0}}
 `;
 const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } for (const c of kids.flat()) e.append(c); return e; };
 
-export function initRun({ stage, getCircuit, P }) {
+export function initRun({ stage, getCircuit, P, blocks = null }) {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const tab = h('button', { type: 'button', role: 'tab', 'data-tab': 'run', 'aria-selected': 'false' }, 'Run');
   const pane = h('div', { class: 'bd-pane runpane', 'data-pane': 'run', hidden: '' });
@@ -31,7 +35,7 @@ export function initRun({ stage, getCircuit, P }) {
   const lead = h('p', { class: 'rnote' });
   const body = h('div'), simBox = h('div', { class: 'rsim' });
   pane.append(lead, body, simBox);
-  let panel = null, panelFqbn = null, starter = '', sim = null, b3d = null, unhook = null, serialEl = null, readout = null, url = null;
+  let panel = null, blk = null, lastBlocks = null, panelFqbn = null, starter = '', sim = null, b3d = null, unhook = null, serialEl = null, readout = null, playBtn = null, url = null, runner = null;
 
   const boardOf = c => c.parts.find(p => P.get(p.id)?.category === 'board');
   const fqbnOf = c => { const b = boardOf(c); return b ? P.get(b.id)?.code?.fqbn || null : null; };
@@ -40,35 +44,45 @@ export function initRun({ stage, getCircuit, P }) {
     if (unhook) { unhook(); unhook = null; }
     if (b3d) { try { b3d.dispose(); } catch (e) { console.warn(e); } b3d = null; }
     if (sim) { sim.pause(); sim = null; }
-    simBox.replaceChildren(); window.iotRun = null;
+    runner = null; simBox.replaceChildren(); window.iotRun = null;
     if (msg && panel) panel.say(msg, 'off');
   }
 
-  async function runHex(hex) {
+  const isPico = fqbn => fqbn === 'rp2040:rp2040:rpipico';   // the one board the RP2040 emulator models (Pico 2 and Pico W are other chips)
+  async function runHex(hex, fw) {
     stopSim();
     const c = getCircuit(), board = boardOf(c); if (!board) throw new Error('Add a board first.');
     const { createSim } = await import('./sim.js'), { bindSim3D } = await import('./sim3d.js');
     const key = u => 'u' + u;
     const parts = c.parts.filter(p => p.uid !== board.uid && !isBreadboard(P.get(p.id))).map(p => ({ key: key(p.uid), id: p.id }));
     const wires = flatWires(c, P).map(w => ({ a: [key(w.a[0]), w.a[1]], b: [key(w.b[0]), w.b[1]], via: w.via || null }));
-    if (url) URL.revokeObjectURL(url);
-    url = URL.createObjectURL(new Blob([hex], { type: 'text/plain' }));
-    sim = await createSim({ boardKey: key(board.uid), boardId: board.id, parts, wires, firmware: { url, mcu: 'avr', fqbn: fqbnOf(c) } });
+    if (!fw) { if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob([hex], { type: 'text/plain' })); }
+    sim = await createSim({ boardKey: key(board.uid), boardId: board.id, parts, wires, firmware: fw || { url, mcu: 'avr', fqbn: fqbnOf(c) } });
     b3d = bindSim3D(sim, stage.simHost());
     unhook = stage.addFrameHook(dt => { sim.frame(dt); b3d.update(dt); tick(); });
     buildSimBox(c); sim.start();
     window.iotRun = { sim, bind: b3d };
   }
 
+  // MicroPython: boot the official firmware on the simulated Pico (mpy.js), then the panel sends the script to its REPL
+  async function runMpy() {
+    if (sim && runner) return runner;
+    const { MpyRunner, MPY_UF2 } = await import('./mpy.js');
+    await runHex(null, { url: new URL('../mpy/' + MPY_UF2, import.meta.url).href, fmt: 'uf2', mcu: 'rp2040', fqbn: fqbnOf(getCircuit()) });
+    runner = new MpyRunner(sim); const c = getCircuit(); sim.onReset = () => buildSimBox(c);
+    return runner;
+  }
+
   let acc = 0;
   function tick() {
+    if (playBtn && sim) playBtn.textContent = sim.running ? 'Pause' : 'Play';   // a breakpoint pauses from inside the frame loop
     if (performance.now() - acc < 250 || !readout) return; acc = performance.now();
     readout.replaceChildren(h('b', {}, (sim.stats.speed || 0).toFixed(2) + 'x'), ` real time | sim ${sim.stats.simSeconds.toFixed(1)} s` + (sim.err ? ' | emulator error: ' + sim.err.message : ''));
   }
   function buildSimBox(c) {
     const names = new Map(c.parts.map(p => [('u' + p.uid), P.get(p.id)?.name || p.id]));
     serialEl = h('pre', { 'aria-label': 'Serial monitor output' });
-    const play = h('button', { type: 'button', onclick: () => { sim.running ? sim.pause() : sim.start(); play.textContent = sim.running ? 'Pause' : 'Play'; } }, 'Pause');
+    const play = playBtn = h('button', { type: 'button', onclick: () => { sim.running ? sim.pause() : sim.start(); play.textContent = sim.running ? 'Pause' : 'Play'; } }, 'Pause');
     const reset = h('button', { type: 'button', onclick: () => { sim.reset(); serialEl.textContent = ''; } }, 'Restart');
     const stop = h('button', { type: 'button', onclick: () => { stopSim(); panelSay('Stopped. Edit the circuit or the code and run again.'); } }, 'Stop');
     readout = h('span', { class: 'stat' });
@@ -90,21 +104,40 @@ export function initRun({ stage, getCircuit, P }) {
 
   function render() {
     const c = getCircuit(), fqbn = fqbnOf(c);
-    starter = sketchOf(c, P);
-    if (!fqbn) { lead.textContent = 'Add a board (Arduino Uno, Nano or Mega) to write and run a sketch for your circuit.'; body.replaceChildren(); panel = null; panelFqbn = null; return; }
-    lead.textContent = 'Write the sketch for the circuit you built, then compile and run it: your wires and parts are simulated in the 3D view. The editor starts from the generated pin list; changing the circuit refreshes it until you edit it.';
-    if (panel && panelFqbn === fqbn) { panel.setOriginal(starter, panel.getCode() !== prevStarter); prevStarter = starter; return; }
+    starter = sketchOf(c, P); if (isPico(fqbn)) starter = mpyStarter(starter);
+    if (!fqbn) { lead.textContent = 'Add a board (Arduino Uno, Nano, Mega, or a Raspberry Pi Pico for MicroPython) to write and run a program for your circuit.'; blk?.editor?.dispose(); blk = null; body.replaceChildren(); panel = null; panelFqbn = null; syncWide(); return; }
+    lead.textContent = isPico(fqbn) ? 'Write a MicroPython script for the circuit you built and run it on the simulated Pico: your wires and parts react in the 3D view. The editor starts from the generated pin list; changing the circuit refreshes it until you edit it.' : 'Build the program with blocks, or write the sketch yourself, then compile and run it: your wires and parts are simulated in the 3D view. In Code mode the editor starts from the generated pin list; changing the circuit refreshes it until you edit it.';
+    const info = circuitItems(c, P);
+    if (panel && panelFqbn === fqbn) {
+      if (blk) {
+        blk.setInfo(info);
+        if ((c.blocks || null) !== lastBlocks) { lastBlocks = c.blocks || null; blk.setState(lastBlocks); }
+      }
+      panel.setOriginal(starter, blk?.mode === 'blocks' || panel.getCode() !== prevStarter); prevStarter = starter; return;
+    }
+    blk?.editor?.dispose(); blk = null;
     body.replaceChildren(); panelFqbn = fqbn; prevStarter = starter;
-    panel = mountCodePanel({ parent: body, fqbn, original: starter, name: 'sketch.ino', open: true, runLabel: 'Compile & run', onFirmware: Object.assign(hex => runHex(hex), { reset: async () => { stopSim(); } }) });
+    panel = isPico(fqbn) ? mountMpyPanel({ parent: body, original: starter, getRunner: runMpy })
+      : mountCodePanel({ parent: body, fqbn, original: starter, name: 'sketch.ino', open: true, runLabel: 'Compile & run', onFirmware: Object.assign(hex => runHex(hex), { reset: async () => { stopSim(); } }), debug: { getSim: () => sim } });
+    if (canBlocks(fqbn)) {
+      lastBlocks = c.blocks || null;
+      blk = attachBlocks({ panel, info, state: lastBlocks, onState: s => { lastBlocks = s; if (blocks) blocks.set(s); } });
+      blk.onMode = syncWide;
+    }
+    syncWide();
   }
+  // the AVR boards are the ones the in-browser compiler handles, and the blocks generate Arduino C++ for them
+  const canBlocks = fqbn => /^arduino:avr:/.test(fqbn);
+  // Blocks need room: while the Run tab is in Blocks mode the right-hand panel grows (wide screens only)
+  function syncWide() { const g = document.getElementById('bd-grid'); if (g) { if (blk?.mode === 'blocks') g.dataset.blocks = '1'; else delete g.dataset.blocks; } }
   let prevStarter = '';
   render();
   return {
     changed() {
       const was = !!sim; if (was) stopSim();
       render();
-      if (was && panel) panelSay('The circuit changed, so the simulation was stopped. Press Compile & run to start it again.', 'off');
+      if (was && panel) panelSay('The circuit changed, so the simulation was stopped. Press ' + (isPico(panelFqbn) ? 'Run script' : 'Compile & run') + ' to start it again.', 'off');
     },
-    tab, pane,
+    tab, pane, get blocks() { return blk; }, syncWide,
   };
 }

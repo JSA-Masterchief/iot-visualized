@@ -64,4 +64,5 @@ kit.pin_anchor("GPIO3", -19.05, 10.23, BT + 1.2)
 kit.part_anchor("pca9685", -14.0, -2.0, 2.8)
 kit.part_anchor("servo_headers", 0.0, -10.0, 10.1)
 kit.part_anchor("socket", 0.0, 11.5, -4.25)
+# W9 review applied
 kit.export()

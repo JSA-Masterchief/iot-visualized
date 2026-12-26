@@ -18,4 +18,7 @@ for r, row in enumerate(extra):
             kit.pin_anchor(h["id"], h["x"], h["y"] + out * st, 2.4)
         else:
             kit.pin_anchor(h["id"], h["x"] + out * st, h["y"], 2.4)
+# W9 review additions
+kit.box("relay_g5le", 16.51, 22.5, 19.0, 0.0, -3.35, 1.6, kit.mat("relay_black", (0.02, 0.02, 0.025), 0, .4), 0.3)
+kit.box("terminal_5mm", 17.4, 7.5, 10.0, 0.08, -18.86, 1.6, kit.mat("term_blue", (0.05, 0.25, 0.75), 0, .5), 0.2)
 kit.export()

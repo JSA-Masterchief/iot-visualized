@@ -18,4 +18,9 @@ for r, row in enumerate(extra):
             kit.pin_anchor(h["id"], h["x"], h["y"] + out * st, 2.4)
         else:
             kit.pin_anchor(h["id"], h["x"] + out * st, h["y"], 2.4)
+# W9 review additions
+_u = [e for e in g["smd"] if e["name"] == "U1"][0]
+_ux = sum(p["x"] for p in _u["pads"]) / len(_u["pads"])
+_uy = sum(p["y"] for p in _u["pads"]) / len(_u["pads"])
+kit.box("sam_patch", 15.5, 15.5, 6.3, _ux, _uy, 1.6, kit.mat("patch_beige", (0.78, 0.70, 0.52), 0, .5), 0.3)
 kit.export()

@@ -67,7 +67,7 @@ const stage = createStage({
 const snap = () => JSON.stringify(circuit);
 function snapshot() { history.push(snap()); if (history.length > 60) history.shift(); future = []; $('#b-undo').disabled = false; }
 function restore(s) {
-  circuit = JSON.parse(s); pending = null; stage.setPending(null);
+  const keepBlocks = circuit.blocks; circuit = JSON.parse(s); if (keepBlocks) circuit.blocks = keepBlocks; else delete circuit.blocks; pending = null; stage.setPending(null);   // undo covers the circuit, not the Blocks editor (it has its own undo)
   const keep = sel && (sel.kind === 'part' ? circuit.parts.some(p => p.uid === sel.id) : circuit.wires.some(w => w.id === sel.id));
   if (keep) select(sel); else select(null);        // the selection survives an undo when what it points at still exists
   afterChange(true);
@@ -569,7 +569,7 @@ function setTab(t) {
   $$(".bd-panel .bd-pane").forEach(p => { p.hidden = p.dataset.pane !== t; });
   $('#bd-grid').dataset.tab = t;
 }
-const runUi = initRun({ stage, getCircuit: () => circuit, P });   // adds the Run tab (edit + compile + simulate your own sketch)
+const runUi = initRun({ stage, getCircuit: () => circuit, P, blocks: { set(st) { if (st) circuit.blocks = st; else delete circuit.blocks; clearTimeout(saveTimer); saveTimer = setTimeout(autosave, 400); } } });   // adds the Run tab (edit + compile + simulate your own sketch)
 $$('.bd-tabs [role=tab]').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 $('#t-move').onclick = () => setTool('move'); $('#t-wire').onclick = () => setTool('wire');
 $('#v-3d').onclick = () => setView('3d'); $('#v-2d').onclick = () => setView('2d'); $('#v-sch').onclick = () => setView('sch');
@@ -647,7 +647,7 @@ $('#file').addEventListener('change', async e => {
   try { await loadCircuit(fromCompact(JSON.parse(await f.text()))); toast(`Opened ${f.name}`); } catch { toast('That file is not a circuit saved from this builder'); }
 });
 document.addEventListener('keydown', e => {
-  if (e.target.matches?.('input, textarea, select') || e.target.isContentEditable) return;
+  if (e.target.matches?.('input, textarea, select') || e.target.isContentEditable || e.target.closest?.('.blkwrap')) return;
   const k = e.key.toLowerCase();
   if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); redo(); return; }
@@ -693,4 +693,4 @@ renderAll();
 document.body.dataset.ready = '1';
 readyOnce = true;
 $('#share-url').addEventListener('focus', e => e.target.select());
-window.__builder = { renderSchematic, kicadNetlist, wiringCsv, replug, rotatePart, get circuit() { return circuit; }, get sel() { return sel; }, get issues() { return issues; }, get nets() { return nets; }, addPart, loadCircuit, openProject, stage, pinClick, P, select, setTool, setView, setTab, shareLink };
+window.__builder = { runUi, renderSchematic, kicadNetlist, wiringCsv, replug, rotatePart, get circuit() { return circuit; }, get sel() { return sel; }, get issues() { return issues; }, get nets() { return nets; }, addPart, loadCircuit, openProject, stage, pinClick, P, select, setTool, setView, setTab, shareLink };

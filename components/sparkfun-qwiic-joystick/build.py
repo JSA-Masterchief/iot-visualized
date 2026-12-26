@@ -18,4 +18,8 @@ for r, row in enumerate(extra):
             kit.pin_anchor(h["id"], h["x"], h["y"] + out * st, 2.4)
         else:
             kit.pin_anchor(h["id"], h["x"] + out * st, h["y"], 2.4)
+# W9 review additions
+kit.box("thumbstick_base", 25.4, 26.67, 9.0, 0.0, -12.06, 1.6, kit.mat("stick_black", (0.02, 0.02, 0.025), 0, .5), 0.4)
+kit.cyl("thumbstick_stem", 3.0, 9.0, 0.0, -12.06, 10.6, kit.palette()["ic"], 24)
+kit.cyl("thumbstick_cap", 6.5, 2.5, 0.0, -12.06, 19.6, kit.palette()["ic"], 32)
 kit.export()

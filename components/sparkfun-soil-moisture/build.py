@@ -18,4 +18,16 @@ for r, row in enumerate(extra):
             kit.pin_anchor(h["id"], h["x"], h["y"] + out * st, 2.4)
         else:
             kit.pin_anchor(h["id"], h["x"] + out * st, h["y"], 2.4)
+# W9 review additions
+_cuts = [[(-6.35, -31.48), (-6.35, -30.48), (-3.81, -22.86), (-3.81, 13.97), (-2.54, 15.24), (2.54, 15.24), (3.81, 13.97), (3.81, -22.86), (6.35, -30.48), (6.35, -31.48)], [(-12.43, -31.48), (-12.43, -22.86), (-11.43, -22.86), (-8.89, -30.48), (-8.89, -31.48)], [(8.89, -31.48), (8.89, -30.48), (11.43, -22.86), (12.43, -22.86), (12.43, -31.48)]]
+pcb = kit.bpy.data.objects["pcb"]
+for _poly in _cuts:
+    _o = kit.outline_board("slot_cut", _poly[::-1], 10.0, pcb.data.materials[0])
+    _o.location.z = -4.0
+    _m = pcb.modifiers.new("s", "BOOLEAN")
+    _m.object = _o
+    _m.operation = "DIFFERENCE"
+    kit.bpy.context.view_layer.objects.active = pcb
+    kit.bpy.ops.object.modifier_apply(modifier="s")
+    kit.bpy.data.objects.remove(_o)
 kit.export()

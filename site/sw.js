@@ -1,6 +1,6 @@
 // Offline support: pages are network-first (fresh when online, cached copy when offline);
 // scripts, styles, models, thumbnails and data are served from cache and refreshed in the background.
-const VERSION = 'iotv-1';
+const VERSION = 'd6ca4f30d4';
 const SHELL = ['./', 'assets/style.css', 'assets/gallery.js', 'assets/viewer.js', 'assets/rules.js', 'assets/favicon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {

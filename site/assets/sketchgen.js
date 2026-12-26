@@ -18,7 +18,8 @@ export function starterSketch(board, rows, { link = 'https://jsa-masterchief.git
   lines.push('');
   const seen = new Set();
   for (const { partId, partName, pin, bp } of rows) {
-    const tag = partId.toUpperCase().replace(/[^A-Z0-9]+/g, '_');
+    // a C++ identifier cannot start with a digit (74hc595 -> IC_74HC595)
+    const tag = partId.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^(?=\d)/, 'IC_');
     let id = `${tag}_${pin.id.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}`;
     for (let k = 2; seen.has(id); k++) id = `${tag}_${pin.id.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}_${k}`;
     seen.add(id);

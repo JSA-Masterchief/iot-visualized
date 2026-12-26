@@ -26,6 +26,12 @@ def main():
     files = {}
     for n in FIXED:
         files[n] = get(n)
+    # one local patch: compile() also returns the linked ELF (it already builds with -g) for the step debugger (assets/debugger.js)
+    old = b"return { hex: dec(oc.out['/s/sketch.hex']), log, times,"
+    if old in files["compiler.js"]:
+        files["compiler.js"] = files["compiler.js"].replace(old, b"return { hex: dec(oc.out['/s/sketch.hex']), elf: ld.out['/s/sketch.elf'], log, times,")
+    else:
+        print("WARNING: compiler.js changed upstream, the ELF patch did not apply")
     libs = json.loads(files["libs/libs.json"])["libs"]
     for key in libs:
         for b in BOARDS:

@@ -386,6 +386,7 @@ export function toCompact(c) {
     ...(c.custom?.length ? { u: c.custom.map(d => [d.id, d.name, d.size, d.color, d.image || '', d.pins.map(p => [p.id, p.name, p.kind, p.volts ?? null, p.accepts ?? null])]) } : {}),
     p: c.parts.map(p => [p.id, +p.x.toFixed(1), +p.z.toFixed(1), p.rot || 0, ...(p.label ? [p.label] : [])]),
     ...(c.plugs?.length ? { g: c.plugs.filter(g => idx.has(g.a) && idx.has(g.bb)).map(g => [idx.get(g.a), g.pin, idx.get(g.bb), g.hole]) } : {}),
+    ...(c.blocks ? { k: c.blocks } : {}),
     w: c.wires.filter(w => idx.has(w.a[0]) && idx.has(w.b[0])).map(w => [idx.get(w.a[0]), w.a[1], idx.get(w.b[0]), w.b[1], w.color, ...(w.via || w.tie ? [w.via || ''] : []), ...(w.tie ? [1] : [])]),
   };
 }
@@ -400,6 +401,7 @@ export function fromCompact(j) {
     c.wires.push({ id: i + 1, a: [w[0] + 1, String(w[1])], b: [w[2] + 1, String(w[3])], color: /^#[0-9a-f]{6}$/i.test(w[4]) ? w[4] : WIRE_SIG[0], ...(w[5] ? { via: String(w[5]) } : {}), ...(w[6] ? { tie: true } : {}) });
   });
   for (const g of j.g || []) if (c.parts[g[0]] && c.parts[g[2]]) c.plugs.push({ a: g[0] + 1, pin: String(g[1]), bb: g[2] + 1, hole: String(g[3]) });
+  if (j.k && typeof j.k === 'object' && j.k.blocks) c.blocks = j.k;   // the Blocks editor's workspace (Blockly JSON)
   c.nextUid = c.parts.length + 1; c.nextWid = c.wires.length + 1;
   return c;
 }

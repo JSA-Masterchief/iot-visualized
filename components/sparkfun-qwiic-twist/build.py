@@ -18,4 +18,8 @@ for r, row in enumerate(extra):
             kit.pin_anchor(h["id"], h["x"], h["y"] + out * st, 2.4)
         else:
             kit.pin_anchor(h["id"], h["x"] + out * st, h["y"], 2.4)
+# W9 review additions
+kit.box("encoder_body", 12.0, 12.0, 7.0, 0.25, 0.0, 1.6, kit.mat("encoder_metal", (0.72, 0.73, 0.75), 1, .4), 0.3)
+kit.cyl("encoder_bushing", 4.5, 7.5, 0.25, 0.0, 8.6, kit.mat("encoder_metal", (0.72, 0.73, 0.75), 1, .4), 32)
+kit.cyl("encoder_shaft", 3.0, 10.5, 0.25, 0.0, 16.1, kit.mat("shaft_clear", (0.8, 0.82, 0.85), 0, .3), 32)
 kit.export()

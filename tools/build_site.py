@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import check  # noqa: E402
 import chip_ui  # noqa: E402  (pin-trap badges and table for board pages)
 import guides  # noqa: E402  (pin guides, wiring guides, comparisons, contributors)
+import toolhub  # noqa: E402  (tool screenshots: home grid, /tools/, menu, action bars)
 
 SITE = ROOT / "site"
 REPO = "https://github.com/JSA-Masterchief/iot-visualized"
@@ -56,7 +57,7 @@ def head(title, desc, depth, path="", image=None, ld=None, noindex=False):
             f'<meta name="theme-color" content="#09090b"><link rel="icon" href="{up}assets/favicon.svg">'
             f'{social}{FONTS}<link rel="stylesheet" href="{up}assets/style.css">'
             f'<link rel="manifest" href="{up}manifest.webmanifest">'
-            f'<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("{up}sw.js"))</script></head>')
+            f'<script>if("serviceWorker" in navigator)addEventListener("load",()=>{{navigator.serviceWorker.register("{up}sw.js");import("{up}assets/offline.js").catch(()=>0)}})</script></head>')
 
 
 def part_ld(c):
@@ -85,11 +86,8 @@ def bar(depth):
             f'<form class="hsearch" action="{up}parts/" role="search"><input type="search" name="q" '
             f'placeholder="Search {N_PARTS:,} parts" aria-label="Search parts" autocomplete="off"></form>'
             f'<nav aria-label="Main"><a href="{up}parts/">Parts</a><a href="{up}projects/">Projects</a>'
-            f'<details class="menu"><summary>Tools</summary><div class="menu-pop">'
-            f'<a href="{up}build/"><b>Circuit Builder</b><span>Wire any parts together in 3D, with live checks</span></a>'
-            f'<a href="{up}compat/"><b>Will it work?</b><span>Check one part against your board</span></a>'
-            f'<a href="{up}plan/"><b>Plan a build</b><span>Pick parts, get pins and a starter sketch</span></a></div></details>'
-            f'<a href="{up}#how">How it works</a><a class="gh" href="{REPO}">GitHub</a></nav></div></header>')
+            f'<a class="hl" href="{up}build/">Build</a><a href="{up}pins/">Pins</a>{toolhub.menu(up)}'
+            f'<a class="gh" href="{REPO}">GitHub</a></nav></div></header>')
 
 
 def foot(depth):
@@ -98,9 +96,8 @@ def foot(depth):
     return (f'<footer class="site-foot"><div class="wrap fcols">'
             f'<div class="fbrand"><a class="brand" href="{up}">{LOGO}IoT Visualized</a>'
             f'<p>Interactive 3D pinouts. Every pin from a datasheet, every wire checked, every sketch compiled.</p></div>'
-            f'<div><h4>Explore</h4><ul><li><a href="{up}parts/">All parts</a></li>{cats}</ul></div>'
-            f'<div><h4>Build</h4><ul><li><a href="{up}projects/">Projects</a></li><li><a href="{up}compat/">Will it work?</a></li>'
-            f'<li><a href="{up}build/">Circuit Builder</a></li><li><a href="{up}plan/">Plan a build</a></li></ul></div>'
+            f'<div><h4>Explore</h4><ul><li><a href="{up}parts/">All parts</a></li><li><a href="{up}projects/">Projects</a></li>{cats}</ul></div>'
+            f'{toolhub.foot_col(up)}'
             f'<div><h4>Guides</h4><ul><li><a href="{up}pins/">Which pins can I use?</a></li><li><a href="{up}wire/">Part + board wiring</a></li>'
             f'<li><a href="{up}compare/">Compare boards</a></li><li><a href="{up}contributors/">Contributors</a></li></ul></div>'
             f'<div><h4>About</h4><ul><li><a href="{up}#how">How it stays right</a></li><li><a href="{REPO}#using-this-project">How to credit</a></li>'
@@ -265,15 +262,12 @@ def home(comps, projects, by_id):
 <div class="eyebrow"><b>●</b> 3D pinouts for Arduino, ESP32, Raspberry Pi and more</div>
 <h1>Every pin,<br><span>in 3D.</span></h1>
 <p class="lead">Interactive 3D pinout diagrams for {len(comps):,} boards, sensors, chips and modules. Rotate a board, tap a pin, and see what it does, which mistake people make with it, and the datasheet it came from.</p>
+<div class="ctas"><a class="btn primary big" href="build/">Open the Circuit Builder</a><a class="btn big" href="projects/">Try a project</a><a class="ctalink" href="#tools">See everything you can do ↓</a></div>
 <form class="bigsearch" action="parts/" role="search"><input type="search" name="q" placeholder="Search parts, pins or specs: ESP32, i2c 3.3v, 74hc595, servo" aria-label="Search parts" autocomplete="off"><button type="submit">Search</button></form>
 <div class="stats"><span class="stat"><b>{len(comps):,}</b> parts</span><span class="stat"><b>{n_pins:,}</b> pins explained</span><span class="stat"><b>{n_wires:,}</b> wires checked</span><span class="stat"><b>{n_src:,}</b> sources cited</span><span class="stat"><b>{len(projects)}</b> projects</span></div>
 </div></section>
 
-<section class="wrap start"><h2 class="sr">Start here</h2>
-<a class="startcard" href="parts/"><span class="k">01</span><b>Find a pinout</b><p>Search {len(comps):,} parts and open any of them in 3D: every pin labelled and explained.</p><i>Browse parts →</i></a>
-<a class="startcard" href="compat/"><span class="k">02</span><b>Will it work with my board?</b><p>Pick a part and a board: voltage, pins and the wiring that needs care, checked for you.</p><i>Check a part →</i></a>
-<a class="startcard" href="projects/"><span class="k">03</span><b>Build something</b><p>{len(projects)} guided projects with wiring diagrams, 3D wiring, steps and code that compiles.</p><i>See projects →</i></a>
-</section>
+{toolhub.home_section("", len(comps), len(guides.S.get("boards", [])), len(projects), projects)}
 
 <section class="wrap band"><div class="bandhead"><h2>Browse by category</h2><a href="parts/">All {len(comps):,} parts →</a></div>
 <div class="tiles">{tiles}</div></section>
@@ -464,13 +458,13 @@ def wiring_svg(build):
     return "".join(s)
 
 
-def wiring_section(build, base, title="Wiring diagram", pid=None):
+def wiring_section(build, base, title="Wiring diagram", pid=None, anchor=None):
     """The diagram plus a 3D view that loads only when asked (two or more models are a lot to fetch up front)."""
     data = json.dumps(build, ensure_ascii=False).replace("</", "<\\/")
     # project pages get a Simulate panel under the 3D view (assets/sim-ui.js checks at run time whether firmware was built)
     sim_js = (f"import('{base}assets/sim-ui.js').then(m => m.attachSim({{ api, build, base: '{base}', pid: {json.dumps(pid)}, "
               f"el: sec.querySelector('.wview[data-v=\"3d\"]') }}));" if pid else "")
-    return f"""<section class="sec wiring-views"><div class="eyebrow"><b>●</b> Wiring</div><h2>{E(title)}</h2>
+    return f"""<section class="sec wiring-views"{f' id="{anchor}"' if anchor else ''}><div class="eyebrow"><b>●</b> Wiring</div><h2>{E(title)}</h2>
 <div class="vtabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="2d">Diagram</button><button type="button" role="tab" aria-selected="false" data-v="3d">3D wiring</button></div>
 <div class="wview" data-v="2d">{wiring_svg(build)}</div>
 <div class="wview" data-v="3d" hidden><div class="w3d"><div class="loading">LOADING MODELS</div></div><p class="note">Drag to rotate, scroll to zoom. Hover a wire in the list below to light it up.</p></div>
@@ -631,6 +625,7 @@ def component_page(c, comps_by_id, boards):
 <aside class="info" id="info" aria-live="polite"><div class="t">Drag to rotate · scroll to zoom</div><h2>Tap a pin</h2><p>Every pin is labelled and coloured by what it does. The numbered dots are the parts on the board.</p></aside>
 <div class="legend" id="legend"></div><div class="tools">{effect_btn}<a class="tbtn" href="../../build/?add={cid}" title="Add this part to a new circuit in the Circuit Builder">Open in Builder</a><button class="tbtn" id="reset" type="button">Reset view</button></div></div>
 
+{toolhub.part_links(c, sys.modules[__name__], guides)}
 {subnav}
 <section class="intro" id="overview"><div><p class="lead">{E(c['summary'])}</p>
 <div class="tg" style="display:flex;flex-wrap:wrap;gap:6px">{''.join(f'<span class="tag">{E(t)}</span>' for t in c.get('interfaces', []))}</div></div>
@@ -753,7 +748,7 @@ def project_pages(projects, by_id):
             ref, _, pin = w["from"].partition(":")
             wl.append((ref, pin, w["to"] if ":" in w["to"] else "@" + w["to"], w.get("via"), w.get("tie")))
         bld = build_of(board, list(refs.items()), wl)
-        wsec, wjs = wiring_section(bld, "../../", "Wiring diagram", pid=pid) if bld["wires"] else ("", "")
+        wsec, wjs = wiring_section(bld, "../../", "Wiring diagram", pid=pid, anchor="wiring") if bld["wires"] else ("", "")
         nm = {m["key"]: m["name"] for m in bld["models"]}
         rows = [f'<tr data-wi="{i}"><td><span class="k"><i style="background:{bld["wires"][i]["color"]}"></i>{E(nm[ref])}</span></td><td>{E(pn)}</td><td>{dest}{extra}</td></tr>'
                 for i, (ref, pn, dest, extra) in enumerate(rows)]
@@ -765,18 +760,19 @@ def project_pages(projects, by_id):
         page += f"""<body>{bar(2)}<main class="wrap tool">
 <div class="crumbs"><a href="../">Projects</a> / {E(pj['title'])}</div>
 <div class="eyebrow"><b>●</b> {E(pj['level'])} project</div><h1>{E(pj['title'])}</h1><p class="lead">{E(pj['summary'])}</p>{guides.credit_html(pj)}
+{toolhub.project_bar(pid, pj, board["name"])}
 <div class="pchips">{parts_html}</div>
-<p class="bd-open"><a class="btn primary" href="../../build/?project={pid}">Open in Builder</a><span>Edit this circuit in 3D, add parts, and re-check every wire.</span></p>
+<nav class="subnav" aria-label="On this page"><a href="#wiring">Wiring</a><a href="#wiring" data-go="sim">Simulate</a><a href="#wires">Every wire</a><a href="#steps">Steps</a><a href="#code">Code</a><a href="#simulate">Wokwi</a></nav>
 {wsec}
-<section class="sec"><h2>Every wire</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to ({E(board['name'])} pin or another part)</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<section class="sec" id="wires"><h2>Every wire</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to ({E(board['name'])} pin or another part)</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="note">Every wire is run through the same checker that guards the part pages. <a href="{plan}">Open this build in the planner</a> to change pins.</p></section>
-<section class="sec"><h2>Steps</h2><ol class="steps">{steps}</ol></section>
+<section class="sec" id="steps"><h2>Steps</h2><ol class="steps">{steps}</ol></section>
 <!--SIM-->
-<section class="sec"><h2>Code</h2><div class="code"><header>{E(Path(pj['code']['file']).name)}<span>{E(', '.join(libs) if libs else pj['code']['fqbn'])}</span><button class="copy" type="button">copy</button></header><pre><code>{highlight(code_src)}</code></pre></div>
+<section class="sec" id="code"><h2>Code</h2><div class="code"><header>{E(Path(pj['code']['file']).name)}<span>{E(', '.join(libs) if libs else pj['code']['fqbn'])}</span><button class="copy" type="button">copy</button></header><pre><code>{highlight(code_src)}</code></pre></div>
 <p class="note">Compiled for {E(pj['code']['fqbn'])} with arduino-cli on every build.</p></section>
 </main>{FOOT}
 <script>document.querySelector('.copy').onclick=e=>{{navigator.clipboard.writeText(document.querySelector('.code pre').innerText);e.target.textContent='copied';setTimeout(()=>e.target.textContent='copy',1400)}}</script>
-{IMPORTMAP}{wjs}</body></html>"""
+{IMPORTMAP}{wjs}{toolhub.PROJECT_JS}</body></html>"""
         (root / pid).mkdir(exist_ok=True)
         page = page.replace("<!--SIM-->", simulate_section(wokwi_from_build(bld), libs, root / pid))
         (root / pid / "index.html").write_text(page, encoding="utf-8")
@@ -895,7 +891,7 @@ def builder_page():
 
 
 def write_sitemap(comps):
-    urls = [SITE_URL, SITE_URL + "parts/", SITE_URL + "compat/", SITE_URL + "plan/", SITE_URL + "build/", SITE_URL + "projects/"]
+    urls = [SITE_URL, SITE_URL + "parts/", SITE_URL + "tools/", SITE_URL + "compat/", SITE_URL + "plan/", SITE_URL + "build/", SITE_URL + "projects/"]
     urls += [SITE_URL + f"projects/{p}/" for p in check.load_projects()] + [SITE_URL + f"components/{c['id']}/" for c in comps]
     urls += guides.sitemap_urls()
     today = __import__("datetime").date.today().isoformat()
@@ -1030,6 +1026,7 @@ def main():
     builder_page()
     write_builder_data(projects)
     project_pages(projects, by_id)
+    toolhub.hub_page(sys.modules[__name__], projects, {"boards": len(guides.S["boards"]), "pairs": len(guides.S["pairs"]), "compare": len(guides.S["compare"])})
     print("guides:", guides.build(sys.modules[__name__], comps, projects, by_id))
     write_sitemap(comps)
     for f in SITE.rglob("*.html"):                 # the footer's links depend on how deep each page sits
@@ -1038,6 +1035,8 @@ def main():
             f.write_text(t.replace(FOOT, foot(len(f.relative_to(SITE).parts) - 1)), encoding="utf-8")
     (SITE / "assets" / "favicon.svg").write_text(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
+    import stamp_sw
+    stamp_sw.main()                                # service worker version + precache.json (after every asset is final)
     print(f"site: {len(comps)} component pages + gallery")
 
 

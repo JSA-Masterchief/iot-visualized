@@ -1,5 +1,6 @@
 // "Edit code" panel shared by project pages (sim-ui.js) and the Circuit Builder: editor + Compile & run + Reset to original + errors.
-//   mountCodePanel({ parent, fqbn, original, libraries, name, onFirmware(hexText) -> Promise|void, runLabel })  ->  { setOriginal(text), getCode(), editor }
+//   mountCodePanel({ parent, fqbn, original, libraries, name, onFirmware(hexText, result) -> Promise|void, runLabel, debug })  ->  { setOriginal(text), getCode(), editor }
+// debug = { getSim: () => sim, originalInfo?: () => Promise<debug info> } adds the Debug button (debug-ui.js): breakpoints, stepping, variables
 // onFirmware is called with the compiled Intel HEX text; the caller reloads its simulator with it.
 import { createEditor } from './code-editor.js';
 import { compileSketch, canCompile, unavailableReason, CompileUnavailable, preload } from './compile.js';
@@ -21,7 +22,7 @@ const CSS = `
 `;
 const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } for (const c of kids.flat()) e.append(c); return e; };
 
-export function mountCodePanel({ parent, fqbn, original, libraries = [], name = 'sketch.ino', onFirmware, runLabel = 'Compile & run', open = false }) {
+export function mountCodePanel({ parent, fqbn, original, libraries = [], name = 'sketch.ino', onFirmware, runLabel = 'Compile & run', open = false, debug = null }) {
   if (!document.getElementById('codepanelcss')) { const s = document.createElement('style'); s.id = 'codepanelcss'; s.textContent = CSS; document.head.appendChild(s); }
   const det = h('details', { class: 'codepanel' }); if (open) det.open = true;
   det.append(h('summary', {}, 'Edit the code and run your own version'));
@@ -35,7 +36,9 @@ export function mountCodePanel({ parent, fqbn, original, libraries = [], name = 
   const note = h('p', { class: 'cnote' }, mode === 'browser'
     ? 'Compiled in your browser with a WebAssembly avr-gcc: nothing is uploaded. The first build downloads the toolchain (a few MB, cached afterwards).'
     : mode === 'server' ? 'Compiled on the configured compile server.' : '');
-  det.append(h('div', { class: 'row' }, runBtn, resetBtn, stat), errs, note);
+  const row = h('div', { class: 'row' }, runBtn, resetBtn, stat);
+  det.append(row, errs, note);
+  let dbgUi = null;
   parent.appendChild(det);
   const say = (t, cls = '') => { stat.textContent = t; stat.className = 'cstat ' + cls; };
   const makeEditor = () => { if (ed) return; ed = createEditor(host, { value: orig, height: '340px' }); };
@@ -51,12 +54,13 @@ export function mountCodePanel({ parent, fqbn, original, libraries = [], name = 
   runBtn.onclick = async () => {
     makeEditor(); runBtn.disabled = true; showErrors([]); say('Compiling...');
     try {
-      const r = await compileSketch({ fqbn, code: ed.value, name, libraries });
+      const code = ed.value, r = await compileSketch({ fqbn, code, name, libraries });
       const list = r.errors || [];
       if (!r.ok) { showErrors(list); say(`Build failed: ${list.filter(e => e.severity === 'error').length} error(s). Fix them and run again.`, 'bad'); return; }
       showErrors(list.filter(e => e.severity === 'warning'));
       say(`Compiled in ${(r.ms / 1000).toFixed(1)} s. Loading it into the simulator...`, 'ok');
       if (onFirmware) await onFirmware(r.hex, r);
+      if (dbgUi) await dbgUi.built(r, code);
       say(`Running your code (compiled in ${(r.ms / 1000).toFixed(1)} s).`, 'ok');
     } catch (e) {
       if (e instanceof CompileUnavailable) say(e.message + ' The rest of the page works as before.', 'off');
@@ -65,7 +69,12 @@ export function mountCodePanel({ parent, fqbn, original, libraries = [], name = 
   };
   resetBtn.onclick = async () => {
     makeEditor(); ed.setValue(orig); showErrors([]); say('Original code restored.');
-    if (onFirmware && onFirmware.reset) { try { await onFirmware.reset(); say('Original code restored and running.', 'ok'); } catch (e) { say('Restored the text; ' + e.message, 'bad'); } }
+    if (onFirmware && onFirmware.reset) { try { await onFirmware.reset(); if (dbgUi) await dbgUi.original(); say('Original code restored and running.', 'ok'); } catch (e) { say('Restored the text; ' + e.message, 'bad'); } }
   };
-  return { el: det, get editor() { makeEditor(); return ed; }, getCode: () => (ed ? ed.value : orig), setOriginal(t, keepText) { orig = t; if (ed && !keepText) ed.setValue(t); }, say, open() { det.open = true; makeEditor(); ed.refresh(); } };
+  const api = { el: det, row, get original() { return orig; }, get debug() { return dbgUi; }, get editor() { makeEditor(); return ed; }, getCode: () => (ed ? ed.value : orig), setOriginal(t, keepText) { orig = t; if (ed && !keepText) ed.setValue(t); }, say, open() { det.open = true; makeEditor(); ed.refresh(); },
+    // used by the Blocks editor (blocks-ui.js): compile what is in the editor now, and show the code as read-only generated text
+    run: () => runBtn.onclick(),
+    lock(on, title) { makeEditor(); ed.textarea.readOnly = !!on; resetBtn.hidden = !!on; note.hidden = !!on; det.querySelector('summary').textContent = on ? (title || 'Generated C++ (read only)') : 'Edit the code and run your own version'; if (on) det.open = true; } };
+  if (debug && mode === 'browser') import('./debug-ui.js').then(m => { dbgUi = m.mountDebug({ panel: api, name, ...debug }); }).catch(e => console.warn('debugger unavailable', e));
+  return api;
 }

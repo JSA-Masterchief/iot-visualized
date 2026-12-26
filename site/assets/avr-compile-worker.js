@@ -6,7 +6,8 @@ self.onmessage = async e => {
   try {
     if (!mod || base !== b) { mod = await import(b + 'compiler.js'); base = b; }
     const r = await mod.compile(board, { files, main });
-    self.postMessage({ id, ok: true, hex: r.hex, log: r.log || '', times: r.times || null });
+    const elf = r.elf ? new Uint8Array(r.elf) : null;   // the linked ELF (with -g line tables) feeds the step debugger
+    self.postMessage({ id, ok: true, hex: r.hex, elf, log: r.log || '', times: r.times || null }, elf ? [elf.buffer] : []);
   } catch (err) {
     self.postMessage({ id, ok: false, log: err && err.log ? String(err.log) : '', message: err && err.log ? 'compile failed' : String(err && err.message || err) });
   }

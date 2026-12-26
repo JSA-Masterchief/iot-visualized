@@ -38,11 +38,11 @@ export async function attachSim({ api, build, base, pid, el }) {
       'The Wokwi export in the Simulate section below runs the same wiring and sketch there.'));
     return null;
   }
-  const chip = /mega/.test(entry.fqbn) ? 'ATmega2560 (avr8js)' : /rp2040/.test(entry.fqbn) ? 'RP2040 (rp2040js)' : 'ATmega328P (avr8js)';
+  const chip = /mega/.test(entry.fqbn) ? 'ATmega2560 (avr8js)' : /^esp32:/.test(entry.fqbn) ? 'ESP32 (esp32sim, WebAssembly)' : /rp2040/.test(entry.fqbn) ? 'RP2040 (rp2040js)' : 'ATmega328P (avr8js)';
   const names = Object.fromEntries(build.models.map(m => [m.key, m.name]));
   const start = h('button', { class: 'primary', type: 'button' }, 'Simulate this build');
   bar.append(h('div', { class: 'row' }, start, h('span', { class: 'hint' },
-    `Runs the real compiled sketch (${entry.bytes ?? '?'} bytes, ${entry.fqbn}) on an emulated ${chip} in your browser.`)));
+    `Runs the real compiled sketch (${entry.bytes ?? '?'} bytes, ${entry.fqbn}) on an emulated ${chip} in your browser.` + (entry.mcu === 'rp2040' ? ' Once it runs you can switch to MicroPython and edit the script.' : ''))));
   let sim = null, b3d = null, audio = null;
 
   start.onclick = async () => {
@@ -63,7 +63,7 @@ export async function attachSim({ api, build, base, pid, el }) {
       let last = performance.now();
       api.onFrame(() => { const now = performance.now(), dt = Math.min(now - last, 100); last = now; sim.frame(dt); b3d.update(dt); tick(); });
       sim.start(); sync();
-      mountEditor();
+      mountEditor(); mountPico();
     } catch (e) { console.error(e); start.disabled = false; start.textContent = 'Simulate this build'; bar.append(h('p', { class: 'warn' }, 'The simulator could not start: ' + e.message)); }
   };
 
@@ -81,8 +81,35 @@ export async function attachSim({ api, build, base, pid, el }) {
     };
     const orig = async () => { const t = await (await fetch(base + 'sim/' + entry.file)).text(); await reload(t); };
     reload.reset = orig;
-    codeUi = mountCodePanel({ parent: el, fqbn: entry.fqbn, original: src.replace(/\s+$/, '') + '\n', libraries: [], name: pid.replace(/-/g, '_') + '.ino', onFirmware: Object.assign(hex => reload(hex), { reset: orig }) });
+    codeUi = mountCodePanel({ parent: el, fqbn: entry.fqbn, original: src.replace(/\s+$/, '') + '\n', libraries: [], name: pid.replace(/-/g, '_') + '.ino', onFirmware: Object.assign(hex => reload(hex), { reset: orig }),
+      debug: { getSim: () => sim, originalInfo: async () => { const r = await fetch(base + 'sim/' + pid + '.dbg.json'); return r.ok ? r.json() : null; } } });
     window.iotCode = codeUi;
+    mountBlocks(codeUi).catch(e => console.warn('blocks editor unavailable', e));
+  }
+  // Blocks / Code switch (AVR projects): the blocks come from this project's circuit; five projects also have a blocks version
+  async function mountBlocks(panel) {
+    const [{ attachBlocks }, { circuitItems }, core, ex] = await Promise.all([import('./blocks-ui.js'), import('./blocks-circuit.js'), import('./builder-core.js'), import('./blocks-examples.js')]);
+    const pj = (await (await fetch(base + 'api/projects.json')).json())[pid]; if (!pj) return;
+    const P = new Map();
+    await Promise.all([...new Set([pj.board, ...pj.parts.map(p => p.id)])].map(async id => P.set(id, (await (await fetch(`${base}api/parts/${id}.json`)).json()).part)));
+    const info = circuitItems(core.fromProject(pj), P), exState = ex.blocksFor(pid), KEY = 'iotv-blocks-' + pid;
+    let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* private mode */ }
+    window.iotBlocks = attachBlocks({ panel, info, state: saved, example: exState && { label: 'Blocks version of this project', state: exState },
+      onState: s => { try { s ? localStorage.setItem(KEY, JSON.stringify(s)) : localStorage.removeItem(KEY); } catch { /* ignore */ } } });
+  }
+
+  // Raspberry Pi Pico pages: switch between the precompiled C++ and an editable MicroPython script (mpy-ui.js; the firmware is site/mpy/)
+  async function mountPico() {
+    if (entry.mcu !== 'rp2040') return;
+    try {
+      const { mountPicoLanguage } = await import('./mpy-ui.js'), { MPY_UF2 } = await import('./mpy.js');
+      const hint = bar.querySelector('.serial .hint'), hint0 = hint && hint.textContent, refresh = () => { serialEl.textContent = ''; ctlBox.replaceChildren(...controls()); };
+      window.iotPico = await mountPicoLanguage({ barParent: bar, panelParent: el, sim, uf2Url: base + 'mpy/' + MPY_UF2, exampleUrl: base + 'mpy/examples/' + pid + '.py', onSwitch: lang => {
+        sim.onReset = lang === 'py' ? refresh : null;
+        if (hint) hint.textContent = lang === 'py' ? "Serial monitor (MicroPython's REPL on the Pico's USB serial port)" : hint0;
+        refresh(); sync();
+      } });
+    } catch (e) { console.error('MicroPython switch failed to load', e); }
   }
 
   let readout, playBtn, serialEl, ctlBox, soundBtn, unsup, instSlot;
@@ -102,7 +129,7 @@ export async function attachSim({ api, build, base, pid, el }) {
     serialEl = h('pre', { 'aria-label': 'Serial monitor output' });
     const inp = h('input', { type: 'text', placeholder: 'Type to send to the board (Enter)', 'aria-label': 'Serial input' });
     inp.onkeydown = e => { if (e.key === 'Enter') { sim.serialSend(inp.value + '\n'); inp.value = ''; } };
-    bar.append(h('div', { class: 'serial' }, h('div', { class: 'row' }, h('span', { class: 'hint' }, 'Serial monitor (the board\'s TX pin, 9600 baud assumed)'),
+    bar.append(h('div', { class: 'serial' }, h('div', { class: 'row' }, h('span', { class: 'hint' }, entry.baud ? `Serial monitor (the board\'s TX pin, ${entry.baud} baud)` : 'Serial monitor (the board\'s TX pin, 9600 baud assumed)'),
       h('button', { type: 'button', onclick: () => { sim.serialText = ''; serialEl.textContent = ''; } }, 'Clear')), serialEl, h('div', { class: 'row' }, inp)));
     sim.onSerial = c => { serialEl.textContent += c; if (serialEl.textContent.length > 8000) serialEl.textContent = serialEl.textContent.slice(-6000); serialEl.scrollTop = serialEl.scrollHeight; };
     unsup = sim.unsupported.length ? h('p', { class: 'hint' }, 'Not simulated yet (shown but inert): ' + [...new Set(sim.unsupported.map(p => names[p.key] || p.id))].join(', ')) : null;
@@ -146,6 +173,7 @@ export async function attachSim({ api, build, base, pid, el }) {
   }
   let tAcc = 0;
   function tick() {
+    if (playBtn) sync();   // a breakpoint pauses the sim from inside the frame loop
     const f = Math.max(0, ...[...sim.parts.values()].map(p => p.state.freq || 0));
     if (audio && audio.on) { audio.gain.gain.setTargetAtTime(f ? 0.035 : 0, audio.ctx.currentTime, 0.01); if (f) audio.osc.frequency.setTargetAtTime(Math.min(f, 12000), audio.ctx.currentTime, 0.005); }
     if (performance.now() - tAcc < 250) return; tAcc = performance.now();

@@ -1,6 +1,7 @@
 // Makes the 3D models react to a running Sim (sim.js): LED glow, button press, knob turn, servo horn, 7-segment, LCD text.
 // host = { THREE, scene, camera, renderer, controls, rootOf(key) } (what wire3d.js and the Circuit Builder's stage provide)
 // bindSim3D(sim, host) returns { update(dtMs), dispose(), audio } and also installs click/drag on parts that are interactive.
+const TAU3 = Math.PI * 2 / 3;
 const LED_RGB = { red: [1, 0.12, 0.06], green: [0.15, 1, 0.25], yellow: [1, 0.8, 0.05], blue: [0.15, 0.35, 1], white: [1, 0.95, 0.85], orange: [1, 0.45, 0.05] };
 
 // HD44780U character generator ROM, code A00 (codes 0x20-0xFF), 5 column bytes per glyph (bit 0 = top row).
@@ -36,6 +37,52 @@ export function bindSim3D(sim, host) {
   };
   const followGlows = [];
   const placeGlow = s => { s.position.copy(s.userData.follow.localToWorld(s.userData.local.clone())); };
+
+  // Parts without model-specific 3D code (sim-parts.js): part.vis() -> { glow, level, spin, prop, arm, text } and part.overlay -> { w, h, ver(), draw(g) }.
+  // A glow sprite and a floating readout sit above the part, a fan / weight / arm is added on top of it when asked for, a display's canvas lies on its top face.
+  const generic = (part, root, size) => {
+    const bb = bbox(root), cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, span = Math.max(size.x, size.z, 1e-3);
+    const topW = new THREE.Vector3(cx, bb.max.y, cz);
+    let glowS = null, label = null, lastText = null, prop = null, propKind = null, ov = null, ovVer = -1;
+    const mkLabel = () => {
+      const cv = document.createElement('canvas'); cv.width = 384; cv.height = 72; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false })); sp.renderOrder = 12;
+      const w = Math.max(span * 2.4, 30); sp.scale.set(w, w * 72 / 384, 1); sp.position.copy(topW).add(new THREE.Vector3(0, w * 0.22 + size.y * 0.1, 0));
+      scene.add(sp); sp.userData.follow = root; sp.userData.local = root.worldToLocal(sp.position.clone()); followGlows.push(sp);
+      label = { sp, cv, tex, g: cv.getContext('2d') };
+    };
+    const mkProp = kind => {
+      propKind = kind; prop = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({ color: 0xd8dde4, metalness: 0.2, roughness: 0.5 });
+      if (kind === 'fan') { for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(span * 0.36, span * 0.02, span * 0.1), mat); b.position.x = span * 0.19; const arm = new THREE.Group(); arm.rotation.y = i * TAU3; arm.add(b); prop.add(arm); } prop.add(new THREE.Mesh(new THREE.CylinderGeometry(span * 0.05, span * 0.05, span * 0.05, 12), mat)); }
+      else if (kind === 'weight') { const m = new THREE.Mesh(new THREE.SphereGeometry(span * 0.09, 12, 8), new THREE.MeshStandardMaterial({ color: 0xff8a3d, roughness: 0.5 })); m.position.x = span * 0.17; const a = new THREE.Mesh(new THREE.BoxGeometry(span * 0.17, span * 0.02, span * 0.02), mat); a.position.x = span * 0.085; prop.add(m, a); }
+      else { const a = new THREE.Mesh(new THREE.BoxGeometry(span * 0.5, span * 0.04, span * 0.08), new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.5 })); a.position.x = span * 0.2; prop.add(a); }
+      prop.position.copy(topW); prop.position.y += span * 0.06; scene.add(prop); root.attach(prop);
+    };
+    if (part.overlay) {
+      const o = part.overlay, cv = document.createElement('canvas'); cv.width = o.w; cv.height = o.h; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+      root.updateWorldMatrix(true, true); const lb = bb.clone().applyMatrix4(root.matrixWorld.clone().invert()), ls = lb.getSize(new THREE.Vector3()), lc = lb.getCenter(new THREE.Vector3());
+      const along = ls.x >= ls.z ? 'x' : 'z', L = Math.max(ls.x, ls.z) * 0.86, S = Math.min(ls.x, ls.z) * 0.9, k = o.h / o.w;
+      let pw = L, ph = L * k; if (ph > S) { ph = S; pw = S / k; }
+      const plane = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+      plane.rotation.x = -Math.PI / 2; if (along === 'z') plane.rotation.z = Math.PI / 2; plane.position.set(lc.x, lb.max.y + 0.06, lc.z); root.add(plane);
+      ov = { cv, g: cv.getContext('2d'), tex, o };
+    }
+    return (dt = 16) => {
+      const v = part.vis ? part.vis() : null;
+      if (ov && ov.o.ver() !== ovVer) { ovVer = ov.o.ver(); ov.o.draw(ov.g, { glyph: GLYPH }); ov.tex.needsUpdate = true; }
+      if (!v) return;
+      if (v.glow) { if (!glowS) { glowS = makeGlow(root, topW.clone(), span * 1.6); followGlows.push(glowS); } glowS.material.color.setRGB(...v.glow); glowS.material.opacity = Math.min(1, v.level || 0); glowS.visible = (v.level || 0) > 0.03; }
+      if (v.text !== lastText) {
+        lastText = v.text;
+        if (v.text && !label) mkLabel();
+        if (label) { label.sp.visible = !!v.text; if (v.text) { const g = label.g; g.clearRect(0, 0, 384, 72); g.fillStyle = 'rgba(14,16,20,.85)'; g.beginPath(); g.roundRect(2, 6, 380, 60, 14); g.fill(); g.fillStyle = '#ffe3a0'; g.font = '600 30px ui-monospace, Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(v.text.length > 26 ? v.text.slice(0, 25) + '…' : v.text, 192, 38); label.tex.needsUpdate = true; } }
+      }
+      const kind = v.prop || (v.arm != null ? 'arm' : null);
+      if (kind && !prop) mkProp(kind);
+      if (prop) { if (v.arm != null) prop.rotation.y = (90 - v.arm) * Math.PI / 180; else prop.rotation.y += (v.spin || 0) * dt / 1000; prop.visible = v.arm != null || (v.spin || 0) > 0.05; }
+    };
+  };
 
   for (const p0 of [...sim.parts.values()]) {
     const key = p0.key;
@@ -111,6 +158,8 @@ export function bindSim3D(sim, host) {
       if (piezo) { const m0 = piezo.position.y; b.update = () => { piezo.position.y = m0 + (part.state.freq ? (Math.sin(performance.now() / 8) * 0.12) : 0); }; }
     } else if (id === 'dfrobot-pir-motion-sen0018' || id === 'seeed-grove-touch') {
       b.pick = true;
+    } else if (part.vis || part.overlay) {
+      b.update = generic(part, root, size);
     }
     bound.push(b);
   }

@@ -13,6 +13,7 @@
 // Switches (buttons) merge nets while closed. Voltages come from drivers: board power pins, MCU output pins (weak pull-ups
 // too), and part outputs (74HC595 Qx, pot wiper, sensors, HC-SR04 echo). Timing is the real CPU cycle count (16 MHz).
 import * as AVR from './vendor/avr8js-0.21.1.js';
+import { makeParts } from './sim-parts.js';        // the second table of part models (sensors, loads, displays, drivers)
 
 const OHM = s => { const m = /([\d.]+)\s*([kKmM]?)/.exec(s || ''); if (!m) return 0; return parseFloat(m[1]) * ({ k: 1e3, K: 1e3, M: 1e6, m: 1e6 }[m[2]] || 1); };
 export const ohms = OHM;
@@ -151,6 +152,7 @@ class AvrMcu {
   after(cycles, fn) { this.cpu.addClockEvent(fn, Math.max(1, Math.round(cycles))); }
   run(cycles, deadline) {
     const cpu = this.cpu, end = cpu.cycles + cycles;
+    if (this.sim.dbg && this.sim.dbg.armed()) return this.sim.dbg.run(this, cycles, deadline, AVR);   // breakpoints / stepping (debugger.js)
     while (cpu.cycles < end) {
       for (let i = 0; i < 4000; i++) { AVR.avrInstruction(cpu); cpu.tick(); }
       if (performance.now() > deadline) break;
@@ -168,7 +170,7 @@ class RpMcu {
     rp.core.PC = 0x10000000;                     // run the second-stage loader from flash, then the sketch (what the rp2040js demos do)
     this.handles = new Map(); this.pinCb = null; this.nanosPerCycle = 8;      // 125 MHz
     const cdc = this.cdc = new RP.USBCDC(rp.usbCtrl);
-    cdc.onSerialData = buf => { for (const b of buf) { sim.serialByte(b); sim.emit('uart-tx', { byte: b, baud: null }); } };
+    cdc.onSerialData = buf => { for (const b of buf) { sim.emit('uart-tx', { byte: b, baud: null }); if (!(sim.serialTap && sim.serialTap(b))) sim.serialByte(b); } };   // serialTap (mpy.js) may swallow REPL protocol bytes
     cdc.onDeviceConnected = () => {};
     const buses = [0, 1].map(n => new I2CBus(sim, null, rp.i2c[n], RP.I2CMode));
     this.i2cPins = [];                            // I2C0: SDA on GP0/4/8/12/16/20, I2C1: SDA on GP2/6/10/14/18/26 (SCL is the next pin)
@@ -180,7 +182,8 @@ class RpMcu {
     if (m && +m[1] <= 28) {
       const n = +m[1], pin = this.rp.gpio[n];
       h = { id, port: 'rp', bit: n, gp: n, adc: n >= 26 ? n - 26 : undefined, last: 'in', avg: new Avg(this.sim, 0), node: -1 };
-      pin.addListener(() => { const s = this.state(h); if (s !== h.last) { h.avg.set(s === 'high' ? this.vcc : 0); h.last = s; this.pinCb && this.pinCb(h); } });
+      pin.addListener(() => { if (pin.outputEnable && pin.rawInputValue !== pin.outputValue) pin.setInputValue(pin.outputValue);   // reading an output pin returns the pad level: what it drives (MicroPython's led.value(), digitalRead)
+        const s = this.state(h); if (s !== h.last) { h.avg.set(s === 'high' ? this.vcc : 0); h.last = s; this.pinCb && this.pinCb(h); } });
     }
     this.handles.set(id, h); return h;
   }
@@ -266,7 +269,7 @@ export class Sim {
     }
     if (best) return best;
     const par = weak.slice();
-    for (const e of net.via) { const t = this.thev(e.other, mode, seen); if (t) par.push({ v: t.v, vhi: t.vhi, r: t.r + e.r }); }
+    for (const e of net.via) { const t = this.thev(e.other, mode, seen); if (t) par.push({ v: t.v, vhi: t.vhi, r: t.r + (typeof e.r === 'function' ? e.r() : e.r) }); }
     if (!par.length) return null;
     let g = 0, gv = 0, vhi = 0;
     for (const t of par) { const c = 1 / Math.max(t.r, 0.01); g += c; gv += c * t.v; vhi = Math.max(vhi, t.vhi); }
@@ -295,6 +298,8 @@ export class Sim {
       watch(pin, fn) { sim.watchers.push({ node: nd(pin), fn, last: sim.level(nd(pin)) }); },
       switchOf(a, b) { const s = { n: nd(a), closed: false }, t = { n: nd(b) }; const sw = [s, t]; sw.closed = false; sim.switches.push(sw); return v => { if (sw.closed !== v) { sw.closed = v; sim.rebuild(); sim.changed(); } }; },
       changed: () => sim.changed(),
+      // a two-pin resistive part (LDR, thermistor, resistor): r is ohms or a function returning ohms (read every time the net is solved)
+      link(a, b, r) { sim.via.push([nd(a), nd(b), r]); },
       // the bus this part sits on, or null when its SDA / SCL pins are not wired to the board's (pin id lists: the part's own names)
       i2cBus(sda, scl) {
         const pick = ids => ids.find(p => sim.nodeIx.has(key + '|' + p)); const a = pick(sda), c = pick(scl); if (!a || !c) return null;
@@ -339,10 +344,15 @@ export class Sim {
   // -- run control
   async load() {
     const o = this.o; this.buildNets();
+    if (o.firmware.mcu === 'esp32') {                // ESP32: esp32sim (WebAssembly) in a worker, see sim_esp32.js
+      const E = await import('./sim_esp32.js'); this.esp = Object.assign(await E.loadEsp32(o), { make: E.makeEsp32 });
+      return this.setup();
+    }
     const res = await fetch(o.firmware.url);
     if (o.firmware.mcu === 'rp2040') {              // the emulator and its boot ROM load only for Pico pages
       const [RP, rom] = await Promise.all([import('./vendor/rp2040js-1.4.4.js'), import('./vendor/rp2040-bootrom-b1.js')]);
-      this.rp = { RP, bootrom: rom.bootromB1 }; this.flash = new Uint8Array(await res.arrayBuffer());
+      this.rp = { RP, bootrom: rom.bootromB1 }; const raw = new Uint8Array(await res.arrayBuffer());
+      this.flash = o.firmware.fmt === 'uf2' ? (await import('./mpy.js')).uf2ToFlash(raw) : raw;      // .bin from arduino-pico, or the official MicroPython .uf2
     } else this.program = parseHex(await res.text(), /mega/i.test(o.boardId) ? 0x20000 : 0x4000);
     this.setup();
   }
@@ -350,13 +360,14 @@ export class Sim {
     const o = this.o;
     this.parts.clear(); this.unsupported = []; this.watchers = []; this.drivers = new Map(); this.switches = []; this.avgs = new Set();
     this.serialText = ''; this.buildNets();
-    this.mcu = this.rp ? new RpMcu(this, this.flash, this.rp.RP, this.rp.bootrom) : new AvrMcu(this, this.program, /mega/i.test(this.o.boardId) ? 'mega' : 'uno');
+    if (this.mcu && this.mcu.dispose) this.mcu.dispose();
+    this.mcu = this.esp ? this.esp.make(this, this.esp) : this.rp ? new RpMcu(this, this.flash, this.rp.RP, this.rp.bootrom) : new AvrMcu(this, this.program, /mega/i.test(this.o.boardId) ? 'mega' : 'uno');
     this.mcu.pinCb = h => this.pinChanged(h);
     // board pins: rails and MCU pins are drivers
     this.pinHandles = [];
     for (const [key, pin] of this.nodeList.slice()) {
       if (key !== o.boardKey) continue;
-      const node = this.node(key, pin), rail = RAIL(pin);
+      const node = this.node(key, pin), rail = RAIL(this.esp ? this.esp.names.get(pin) || pin : pin);
       if (rail != null) { this.addDriver(node, { v: () => rail, avg: () => rail, r: 0, prio: 3 }); continue; }
       const h = this.mcu.handle(pin); if (!h) continue;
       h.node = node; this.pinHandles.push(h);
@@ -419,8 +430,8 @@ export class Sim {
     for (const a of this.avgs) a.snap(this.mcu.hz * 0.02);
     for (const p of this.parts.values()) p.snap && p.snap();
   }
-  start() { this.running = true; this.lastWall = performance.now(); }
-  pause() { this.running = false; }
+  start() { this.running = true; this.lastWall = performance.now(); if (this.mcu && this.mcu.setRunning) this.mcu.setRunning(true); }
+  pause() { this.running = false; if (this.mcu && this.mcu.setRunning) this.mcu.setRunning(false); }
   reset() { const was = this.running; this.setup(); this.running = was; this.stats = { speed: 0, simSeconds: 0, cycles: 0 }; this.onReset && this.onReset(); this.emit('reset', {}); }
   frame(dtMs) {
     if (!this.mcu) return;
@@ -556,10 +567,10 @@ function servo(ctx, part) {
   return { snap() { part.state.angle = part.state.target; } };
 }
 
-function buzzer(ctx, part) {
+function buzzer(ctx, part, pin = 'SIG') {
   part.state = { freq: 0 };
   let lastRise = 0, lastEdge = 0, periodEma = 0;
-  ctx.watch('SIG', (lv, t) => { lastEdge = t; if (lv) { if (lastRise) { const per = t - lastRise; periodEma = periodEma ? periodEma * 0.5 + per * 0.5 : per; } lastRise = t; } });
+  ctx.watch(pin, (lv, t) => { lastEdge = t; if (lv) { if (lastRise) { const per = t - lastRise; periodEma = periodEma ? periodEma * 0.5 + per * 0.5 : per; } lastRise = t; } });
   return { snap() {
     const now = ctx.cycles();
     part.state.freq = periodEma && now - lastEdge < ctx.hz * 0.03 ? ctx.hz / periodEma : 0;
@@ -784,9 +795,9 @@ const bmeH = (adc, tf) => {
   v = v - (((((v >> 15) * (v >> 15)) >> 7) * C.H1) >> 4); v = v < 0 ? 0 : v; v = v > 419430400 ? 419430400 : v; return (v >> 12) / 1024;
 };
 const bisect = (f, lo, hi, target, up) => { while (lo < hi) { const m = (lo + hi) >> 1; if ((f(m) < target) === up) lo = m + 1; else hi = m; } return lo; };
-function bme280(ctx, part) {
+function bme280(ctx, part, chipId = 0x60) {      // chipId 0x58 = BMP280 (same registers and compensation, no humidity)
   part.state = { t: 22.5, h: 45, p: 1013 };
-  const regs = new Uint8Array(256); regs[0xd0] = 0x60; regs[0xf3] = 0; regs[0xf2] = 0; regs[0xf4] = 0; regs[0xf5] = 0;
+  const regs = new Uint8Array(256); regs[0xd0] = chipId; regs[0xf3] = 0; regs[0xf2] = 0; regs[0xf4] = 0; regs[0xf5] = 0;
   const w16 = (o, v) => { regs[o] = v & 255; regs[o + 1] = (v >> 8) & 255; };
   const C = BME_CAL; C.T.forEach((v, i) => w16(0x88 + i * 2, v)); C.P.forEach((v, i) => w16(0x8e + i * 2, v));
   regs[0xa1] = C.H1; w16(0xe1, C.H2); regs[0xe3] = C.H3; regs[0xe4] = C.H4 >> 4; regs[0xe5] = (C.H4 & 15) | ((C.H5 & 15) << 4); regs[0xe6] = C.H5 >> 4; regs[0xe7] = C.H6;
@@ -803,14 +814,14 @@ function bme280(ctx, part) {
   const a = ctx.has('SDO') && !ctx.high('SDO') ? 0x76 : 0x77;     // SDO tied low selects 0x76; the Adafruit board pulls it high
   const bus = ctx.i2cBus(['SDI', 'SDA'], ['SCK', 'SCL']); if (bus) bus.devs.set(a, dev);
   part.controls.push({ id: 't', label: 'Temperature', min: -20, max: 60, step: 0.5, unit: '°C', value: 22.5, set: v => { part.state.t = v; } });
-  part.controls.push({ id: 'h', label: 'Humidity', min: 5, max: 95, step: 1, unit: '%', value: 45, set: v => { part.state.h = v; } });
+  if (chipId === 0x60) part.controls.push({ id: 'h', label: 'Humidity', min: 5, max: 95, step: 1, unit: '%', value: 45, set: v => { part.state.h = v; } });
   part.controls.push({ id: 'p', label: 'Pressure', min: 950, max: 1050, step: 1, unit: 'hPa', value: 1013, set: v => { part.state.p = v; } });
   return {};
 }
 
 // ---- DHT22 / AM2302 single-wire protocol (timings from the datasheet: start >= 1 ms low, 80 us low + 80 us high reply,
 // then 40 bits of 50 us low + 26-28 us (0) or 70 us (1) high, then 50 us low and release) ----
-function dht22(ctx, part) {
+function dht22(ctx, part, kind = 22) {          // kind 11: the DHT11 sends whole numbers (RH 20-90 %, 0-50 °C), same wire protocol and timings
   part.state = { t: 24, h: 45 };
   let out = null;                                         // null = released, 0 / vcc = driven
   ctx.drive('DATA', { v: () => out, avg() { return out; }, r: 100, prio: 2 });
@@ -818,7 +829,7 @@ function dht22(ctx, part) {
   const set = v => { out = v; ctx.changed(); };
   const frame = () => {
     const h = Math.round(part.state.h * 10), t = Math.round(Math.abs(part.state.t) * 10) | (part.state.t < 0 ? 0x8000 : 0);
-    const b = [h >> 8, h & 255, t >> 8, t & 255]; b.push((b[0] + b[1] + b[2] + b[3]) & 255);
+    const b = kind === 11 ? [Math.round(part.state.h), 0, Math.round(part.state.t), 0] : [h >> 8, h & 255, t >> 8, t & 255]; b.push((b[0] + b[1] + b[2] + b[3]) & 255);
     return b.flatMap(x => [7, 6, 5, 4, 3, 2, 1, 0].map(i => x >> i & 1));
   };
   ctx.watch('DATA', (lv, c) => {
@@ -834,8 +845,9 @@ function dht22(ctx, part) {
     ev.push([t, 0]); t += 50; ev.push([t, null]);
     for (const [at, lvl] of ev) ctx.after(ctx.us(at), () => { set(lvl); if (at === t) busy = false; });
   });
-  part.controls.push({ id: 't', label: 'Temperature', min: -40, max: 80, step: 0.5, unit: '°C', value: 24, set: v => { part.state.t = v; } });
-  part.controls.push({ id: 'h', label: 'Humidity', min: 0, max: 100, step: 1, unit: '%', value: 45, set: v => { part.state.h = v; } });
+  part.controls.push(kind === 11 ? { id: 't', label: 'Temperature', min: 0, max: 50, step: 1, unit: '°C', value: 24, note: 'DHT11 range 0 to 50 °C, whole degrees', set: v => { part.state.t = v; } } : { id: 't', label: 'Temperature', min: -40, max: 80, step: 0.5, unit: '°C', value: 24, set: v => { part.state.t = v; } });
+  part.controls.push(kind === 11 ? { id: 'h', label: 'Humidity', min: 20, max: 90, step: 1, unit: '%', value: 45, note: 'DHT11 range 20 to 90 % RH, whole percent', set: v => { part.state.h = v; } } : { id: 'h', label: 'Humidity', min: 0, max: 100, step: 1, unit: '%', value: 45, set: v => { part.state.h = v; } });
+  return { vis: () => ({ text: part.state.t + ' °C  ' + part.state.h + ' %' }) };
 }
 
 // ---- rotary encoder (mechanical, EC11 style): contacts A and B each close to C in quadrature, four phases per detent ----
@@ -895,9 +907,9 @@ function ws2812(ctx, part) {
 
 // ---- TSOP38238 IR receiver: output idles high; buttons send a 38 kHz NEC frame (shown demodulated: low = burst) ----
 const NEC_KEYS = { 'CH-': 0x45, 'CH': 0x46, 'CH+': 0x47, 'PREV': 0x44, 'NEXT': 0x40, 'PLAY': 0x43, 'VOL-': 0x07, 'VOL+': 0x15, 'EQ': 0x09, '0': 0x16, '1': 0x0c, '2': 0x18, '3': 0x5e, '4': 0x08, '5': 0x1c, '6': 0x5a, '7': 0x42, '8': 0x52, '9': 0x4a };
-function tsop(ctx, part) {
+function tsop(ctx, part, pin = 'OUT') {
   let out = ctx.vcc; part.state = { sent: '' };
-  ctx.drive('OUT', { v: () => out, avg() { return out; }, r: 100, prio: 2 });
+  ctx.drive(pin, { v: () => out, avg() { return out; }, r: 100, prio: 2 });
   const send = cmd => {
     const addr = 0x00, bytes = [addr, addr ^ 255, cmd, cmd ^ 255]; let t = 0; const ev = [];
     const mark = us => { ev.push([t, 0]); t += us; ev.push([t, ctx.vcc]); };
@@ -1051,6 +1063,8 @@ export const PERIPHERALS = {
   'seven-segment-5161as': sevenSeg,
   'servo-sg90': servo,
   'seeed-grove-buzzer': buzzer,
+  'speaker-40mm-8ohm': (ctx, part) => buzzer(ctx, part, 'T1'),   // a bare speaker driven by tone(): T1 on the pin, T2 on GND
+  'hc-sr501': digitalToggle('OUT', 'Motion seen (OUT goes HIGH)', true),
   'hc-sr04': hcsr04,
   'lcd-1602': lcd1602,
   'dht22': dht22,
@@ -1079,3 +1093,5 @@ export const PERIPHERALS = {
   'dfrobot-pir-motion-sen0018': digitalToggle('OUT', 'Motion seen (output goes LOW, SEN0018 wiki)', false),
   'seeed-grove-touch': digitalToggle('SIG', 'Touched', true, true),
 };
+// the second table of models: sim-parts.js builds on these helpers, passed in so the two files do not import each other
+Object.assign(PERIPHERALS, makeParts({ dht22, analogSensor, digitalToggle, buzzer, led, ledDrive, LED_VF, servo, tsop, bme280, simpleI2c, HD44780, SSD1306, crc8, ohms: OHM }));

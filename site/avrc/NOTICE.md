@@ -1,6 +1,6 @@
 # In-browser AVR toolchain (third-party, not covered by this site's licences)
 
-The files in this folder are an unmodified copy of the published `/v1/` build of
+The files in this folder are an unmodified copy (except one added word in `compiler.js`: `compile()` also returns the linked `elf`, which the step debugger reads; `tools/vendor_avr_wasm.py` re-applies it) of the published `/v1/` build of
 [edrys-labs/avr-gcc-wasm](https://github.com/edrys-labs/avr-gcc-wasm) (commit `8b3c08ab4cffdf85782027c8d545841fbd39e847`),
 fetched by `tools/vendor_avr_wasm.py` with every file's size and sha256 listed in `MANIFEST.txt`.
 They let visitors compile Arduino sketches in their own browser; nothing they write is uploaded.

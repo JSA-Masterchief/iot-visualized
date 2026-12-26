@@ -62,4 +62,7 @@ kit.part_anchor("atmega328p", -16.0, -4.0, 3.1)
 kit.part_anchor("ph20_connector", 20.0, -14.0, 7.6)
 kit.part_anchor("usb_connector", -26.0, -22.0, 7.6)
 kit.part_anchor("socket", 0.0, 24.25, -4.25)
+# W9 review additions
+kit.cyl("coin_cell_holder", 7.5, 4.0, -1.6, -5.0, 1.6, kit.mat("cell_holder", (0.45, 0.33, 0.2), 0, .5), 40)
+kit.box("jumper_3pin", 7.6, 2.5, 2.5, 14.0, 6.0, 1.6, kit.mat("jumper_yellow", (0.9, 0.7, 0.05), 0, .5), 0.1)
 kit.export()

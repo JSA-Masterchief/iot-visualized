@@ -18,4 +18,7 @@ for r, row in enumerate(extra):
             kit.pin_anchor(h["id"], h["x"], h["y"] + out * st, 2.4)
         else:
             kit.pin_anchor(h["id"], h["x"] + out * st, h["y"], 2.4)
+# W9 review additions
+kit.cyl("electret_can", 4.85, 6.5, -12.4, 0.0, 1.6, kit.mat("steel_can", (0.72, 0.73, 0.75), 1, .35), 40)
+kit.cyl("electret_mesh", 4.2, 0.1, -12.4, 0.0, 8.1, kit.palette()["ic"], 40)
 kit.export()

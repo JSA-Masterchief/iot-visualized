@@ -48,7 +48,7 @@ async function viaBrowser(fqbn, code, name) {
   });
   if (!res.ok && !res.log) throw new CompileUnavailable('Could not load the in-browser compiler: ' + res.message);
   const errors = parseErrors(res.log);
-  return res.ok ? { ok: true, hex: res.hex, errors, log: res.log, via: 'browser' } : { ok: false, errors: errors.length ? errors : [{ line: 0, col: 0, severity: 'error', message: res.log.trim().split('\n').slice(-3).join(' ') || res.message }], log: res.log, via: 'browser' };
+  return res.ok ? { ok: true, hex: res.hex, elf: res.elf || null, errors, log: res.log, via: 'browser' } : { ok: false, errors: errors.length ? errors : [{ line: 0, col: 0, severity: 'error', message: res.log.trim().split('\n').slice(-3).join(' ') || res.message }], log: res.log, via: 'browser' };
 }
 
 async function viaServer(fqbn, code, name, libraries) {

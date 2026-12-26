@@ -221,7 +221,8 @@ SHIELD_SENSOR = {   # shields with a sensor on a small breakout tab (outline slo
  "hp303b": ((-2.7, -2.2, 6.4, 4.7), (2.0, -10.8, 4.1, 3.8), "HP303B"),
  "sht30": ((-2.8, -3.1, 6.8, 4.5), (-1.6, -8.9, 2.5, 2.5), "SHT30"),
 }
-SLOT_CUT = ("bh1750", "hp303b")
+SLOT_CUT = ("bh1750", "hp303b", "sht30")
+SLOT_SHT30 = "_cuts = [(-7.9, -6.4, -11.4, 0.9), (6.3, 7.5, -11.4, 0.9), (-7.9, 7.5, -1.1, 0.9)]"
 SLOT_CODE = ["_cuts = [(-8.0, -6.3, -13.2, 0.9), (6.2, 7.9, -13.2, 0.9), (-8.0, 7.9, -0.9, 0.9)]", "for _x0, _x1, _y0, _y1 in _cuts:",
              "    _o = kit.box(\"slot_cut\", _x1 - _x0, _y1 - _y0, 10.0, (_x0 + _x1) / 2, (_y0 + _y1) / 2, -4.0, pcb.data.materials[0])",
              "    _m = pcb.modifiers.new(\"s\", \"BOOLEAN\")", "    _m.object = _o", "    _m.operation = \"DIFFERENCE\"", "    kit.bpy.context.view_layer.objects.active = pcb",
@@ -233,7 +234,7 @@ for _n, (_jst, _chip, _lbl) in SHIELD_SENSOR.items():
                    f"kit.box(\"pullups\", 1.6, 0.8, 0.5, 0.2, -9.8, BT, P[\"ic\"], 0.05)", f"kit.box(\"pullups\", 1.6, 0.8, 0.5, 3.8, -8.9, BT, P[\"ic\"], 0.05)", "kit.part_anchor(\"pullups\", 0.2, -9.8, BT + 1.1)",
                    f"kit.box(\"jumper\", 2.0, 2.0, 0.3, 5.0, -11.5, BT, P[\"gold\"], 0.05)",
                    f"kit.part_anchor(\"{ {'bh1750':'adr_jumper','hp303b':'sdo_jumper','sht30':'addr_jumper'}[_n] }\", 5.0, -11.5, BT + 0.9)",
-                   f"kit.box(\"i2c_port\", {_w}, {_h}, 3.0, {_x}, {_y}, BT, P[\"white\"], 0.2)", f"kit.part_anchor(\"i2c_port\", {_x}, {_y}, BT + 3.6)"] + (SLOT_CODE if _n in SLOT_CUT else []), {},
+                   f"kit.box(\"i2c_port\", {_w}, {_h}, 3.0, {_x}, {_y}, BT, P[\"white\"], 0.2)", f"kit.part_anchor(\"i2c_port\", {_x}, {_y}, BT + 3.6)"] + ((SLOT_CODE if _n != "sht30" else [SLOT_SHT30] + SLOT_CODE[1:]) if _n in SLOT_CUT else []), {},
                   f"the I2C connector (JST SH, {_w} x {_h} mm) and the {_lbl} chip are on the small breakout tab at the bottom of the board, as in the photo (the first model put the connector on the top edge); "
                   + ("the U-shaped slot around the tab (two 1.7 mm legs and a 1.8 mm bar, boxes read off the photo, about 0.5 mm) is cut through the board; " if _n in SLOT_CUT else "the slot cut around the tab is not modelled; ")
                   + "the pull-up resistors and the address jumper are by eye")
@@ -434,10 +435,97 @@ def _xiao_rp2350(cid):
           append=_xbtn("reset_btn", -4.3, -8.9) + _xbtn("boot_btn", 4.3, -8.9) + 'kit.box("rgb_led", 1.6, 1.6, 0.6, 6.6, 9.0, BT, P["white"], 0.1)\n')
 
 
+def _tactb(nm, x, y):
+    return (f'kit.box("{nm}", 3.7, 4.8, 1.8, {x}, {y}, BT, P["steel"], 0.15)\n'
+            f'kit.cyl("{nm}_cap", 1.0, 0.4, {x}, {y}, BT + 1.8, P["ic"], 16)\n')
+
+
+def _joystick(x, y):
+    return (f'kit.box("joystick", 7.6, 7.6, 3.0, {x}, {y}, BT, P["steel"], 0.3)\n'
+            f'kit.cyl("joystick_cap", 2.2, 1.8, {x}, {y}, BT + 3.0, P["ic"], 24)\n')
+
+
+@fix("waveshare-pico-lcd-1-14")
+def _pico_lcd114(cid):
+    patch(cid, [('kit.box("lcd_glass", 14.9, 24.9, 1.4, 0, 8.0, BT,', 'kit.box("lcd_glass", 14.9, 24.9, 1.4, 0, -0.5, BT,'), ('kit.part_anchor("lcd", 0, 8.0, 3.2)', 'kit.part_anchor("lcd", 0, -0.5, 3.2)')],
+          "The LCD is centred on the board and the 5-way joystick (left end) and the two buttons A and B (right end) of the product photo are added; positions are measured on the Waveshare wiki photo (about 6.9 px per mm, "
+          "good to about 1 mm; the photo's left-right order is kept along the board's long axis, the up-down order along the short axis is assumed). The first model had the glass 8 mm off centre and no controls. "
+          "Joystick (7.6 x 7.6 mm) and button (3.7 x 4.8 mm) sizes are from the photo; heights are typical.",
+          append=_joystick(0.0, -20.5) + _tactb("key_a", 6.6, 22.4) + _tactb("key_b", -5.6, 22.4))
+
+
+@fix("waveshare-pico-lcd-1-3")
+def _pico_lcd13(cid):
+    patch(cid, [('kit.box("lcd_glass", 23.4, 23.4, 1.4, 0, 9.0, BT,', 'kit.box("lcd_glass", 23.4, 23.4, 1.4, 0, 1.9, BT,'), ('kit.part_anchor("lcd", 0, 9.0, 3.2)', 'kit.part_anchor("lcd", 0, 1.9, 3.2)'),
+                ('kit.box("key_a", 2.4, 2.4, 1.2, 5.0, -16.0, BT, P["steel"], 0.2)\n', ''), ('kit.box("key_b", 2.4, 2.4, 1.2, 9.0, -16.0, BT, P["steel"], 0.2)\n', ''),
+                ('kit.box("key_x", 2.4, 2.4, 1.2, 5.0, -20.0, BT, P["steel"], 0.2)\n', ''), ('kit.box("key_y", 2.4, 2.4, 1.2, 9.0, -20.0, BT, P["steel"], 0.2)\n', ''),
+                ('kit.box("joystick", 4.5, 4.5, 2.0, -5.0, -18.0, BT, P["steel"], 0.3)\n', ''),
+                ('kit.part_anchor("keys", 7.0, -18.0, 2.8)', 'kit.part_anchor("keys", 2.0, 21.8, 3.8)'), ('kit.part_anchor("joystick", -5.0, -18.0, 3.6)', 'kit.part_anchor("joystick", 0.0, -20.1, 5.2)')],
+          "The LCD is centred and the 5-way joystick (left end) and the four buttons A, B, X, Y (right end) of the product photo are added; positions are measured on the Waveshare wiki photo (about 5.1 px per mm, "
+          "good to about 1 mm; the photo's left-right order is kept along the board's long axis, the up-down order is assumed). The first model had the glass 9 mm off centre and the four keys and the joystick together at one end (small blocks). "
+          "Joystick and button sizes are from the photo; heights are typical.",
+          append=_joystick(0.0, -20.1) + _tactb("key_a", 10.6, 21.8) + _tactb("key_b", 4.6, 21.8) + _tactb("key_x", -2.0, 21.8) + _tactb("key_y", -9.3, 21.8))
+
+
+def _pico_2ch(cid, label):
+    term = ('kit.box("terminal_ch0", 10.5, 8.5, 9.5, -5.0, -21.5, BT, P["green"], 0.3)' + chr(10) +
+            'kit.box("terminal_ch1", 10.5, 8.5, 9.5, 5.0, 21.5, BT, P["green"], 0.3)' + chr(10) +
+            'kit.box("jumper_ch0", 2.6, 7.6, 2.5, -1.0, -14.5, BT, kit.mat("jumper_yellow", (0.9, 0.7, 0.05), 0, .5), 0.1)' + chr(10) +
+            'kit.box("jumper_ch1", 2.6, 7.6, 2.5, 1.0, 14.5, BT, kit.mat("jumper_yellow", (0.9, 0.7, 0.05), 0, .5), 0.1)')
+    patch(cid, [('kit.box("connector", 12.0, 8.0, 8.0, 0, 16.0, BT, P["plastic"], 0.4)', term), ('kit.part_anchor("connector", 0, 16.0, 5.6)', 'kit.part_anchor("connector", 5.0, 21.5, BT + 9.5)')],
+          "The Waveshare product photo (Pico-" + label + ") shows two green 3-pole screw terminals, one at each end of the board on opposite long edges (Channel0 and Channel1), each with a yellow 3-pin jumper header beside it; "
+          "the first model drew one 12 x 8 mm block. Terminals (10.5 x 8.5 x 9.5 mm) and jumpers (2.6 x 7.6 mm) are sized and placed from the photo to about 1.5 mm; their heights are typical values.")
+
+
 @fix("waveshare-pico-2ch-rs485")
 def _pico_rs485(cid):
-    patch(cid, [('kit.box("connector", 12.0, 8.0, 8.0, 0, 16.0, BT, P["plastic"], 0.4)', 'kit.box("connector", 12.0, 8.0, 8.0, 0, 16.0, BT, P["green"], 0.4)')],
-          "The screw-terminal block is drawn green, as in the Waveshare product photo (the photo shows two 3-pole terminals; this model keeps the single block of the first version).")
+    _pico_2ch(cid, "2CH-RS485")
+
+
+@fix("waveshare-pico-2ch-rs232")
+def _pico_rs232(cid):
+    _pico_2ch(cid, "2CH-RS232")
+
+
+@fix("sparkfun-electret-mic")
+def _sf_mic(cid):
+    patch(cid, [], "The electret capsule (a 9.7 mm diameter, 6.5 mm tall can, typical size, not from the Eagle file) is added over the board end that carries the two capsule solder pads at x = -7.08 mm, "
+          "as in the SparkFun product photo; the Eagle file holds only the PCB.",
+          append='kit.cyl("electret_can", 4.85, 6.5, -5.0, 0.0, 1.6, kit.mat("steel_can", (0.72, 0.73, 0.75), 1, .35), 40)\nkit.cyl("electret_mesh", 4.2, 0.1, -5.0, 0.0, 8.1, kit.palette()["ic"], 40)\n')
+
+
+def _qtpy_castellated(cid):
+    code = ('_pcb = kit.bpy.data.objects["pcb"]\n'
+            'for _h in g["headers"]:\n'
+            '    for _p in _h["pins"]:\n'
+            '        _ex = 8.89 if _p["x"] > 0 else -8.89\n'
+            '        kit.drill(_pcb, 0.5, _ex, _p["y"])\n'
+            '        kit.torus("castellation", 0.5, 0.12, _ex, _p["y"], 1.6, kit.palette()["gold"])\n')
+    patch(cid, [], "Castellated edge pads (half-holes in the board edge, a gold ring in each) are added at the pin rows' pitch on both long edges. Adafruit's product page says the board has Seeed XIAO-compatible castellated pads "
+          "so it can be soldered flat, but the Eagle file used here carries only the 0.1 inch through-hole pads, so the exact half-hole position (centred on the edge, 0.5 mm radius, in line with each through-hole pad) is assumed, not measured.",
+          append=code)
+
+
+FIXES["adafruit-qt-py-rp2040"] = _qtpy_castellated
+FIXES["adafruit-qt-py-esp32-s3"] = _qtpy_castellated
+
+
+@fix("arduino-nano-esp32")
+def _nano_esp32(cid):
+    mod = '''kit.box("nora_w106_pcb", 14.3, 10.4, 0.5, -14.4, 0, BT, kit.mat("module_pcb", (0.02, 0.03, 0.05), 0, .5), 0.05)
+kit.box("nora_w106", 10.4, 9.5, 1.4, -12.85, 0, BT + 0.5, P["steel"], 0.2)
+kit.text("NORA-W106", 0.9, -12.85, 0, BT + 1.92, P["ic"])
+for _k in range(5):
+    kit.box("nora_antenna", 0.35, 8.0, 0.03, -20.9 + _k * 0.65, 0, BT + 0.5, kit.mat("gold_mod", (0.9, 0.68, 0.32), 1, .3))'''
+    patch(cid, [('kit.box("nora_w106", 10.3, 14.3, 1.8, -2.0, 0, BT, P["steel"], 0.2)', mod),
+                ('kit.text("NORA-W106", 1.2, -2.0, 0, BT + 1.82, P["ic"])\n', ''),
+                ('kit.part_anchor("module", -2.0, 0, BT + 2.6)', 'kit.part_anchor("module", -12.85, 0, BT + 2.0)'),
+                ('kit.box("buck", 3.0, 3.0, 1.0, -13.0, -2.5, BT, P["ic"], 0.05)', 'kit.box("buck", 3.0, 3.0, 1.0, -3.0, -2.5, BT, P["ic"], 0.05)'),
+                ('kit.part_anchor("regulator", -13.0, -2.5, BT + 1.8)', 'kit.part_anchor("regulator", -3.0, -2.5, BT + 1.8)')],
+          "The NORA-W106 is redrawn from the u-blox NORA-W10 data sheet (UBX-21036702 R05, section 5.1, Figure 5): module PCB 10.4 x 14.3 mm, 0.5 mm thick, 1.9 mm overall height, shield about 10.4 x 9.5 mm leaving an antenna zone of about 3.5 mm "
+          "(measured on the figure, about 0.2 mm). In the ABX00083 data sheet photo the module sits at the end of the board opposite the USB-C connector with its antenna end at the board edge and its long side along the board, "
+          "so it is turned and moved there (the first model had it across the board, mid-board). The gold meander is schematic, not the real antenna trace. The buck regulator box was in the module's new place and moved to a free spot by eye; "
+          "the remaining small parts keep their earlier by-eye positions.")
 
 
 @fix("arduino-nano-rp2040-connect")
@@ -470,11 +558,11 @@ def _sf_fuel(cid):
     _notes(cid, "PCB colour set to black, as in the SparkFun product photo (the SparkFun Eagle boards default to red here; this newer board is black).")
 
 
-def _wsterm(cid):
+def _wsterm(cid, force=False):
     import re
     p = R / cid / "build.py"
     t = p.read_text(encoding="utf-8")
-    if "# W9" in t:
+    if "# W9" in t and not force:
         return
     t2 = re.sub(r'(kit\.box\("[a-z_0-9]*terminal[a-z_0-9]*", [^\n]*?)P\["plastic"\]', r'\1P["green"]', t)
     if t2 == t:
@@ -672,6 +760,31 @@ def _grove_outline():
     return pts
 
 
+def _grove_outline_20x40():
+    """20 x 40 mm Grove board from Seeed's Grove_System drawing 40_40dip.png (the 40.0 x 20.0 module, socket at the short end), rotated so the socket is at the bottom:
+    R0.8 corners, R2.0 ears round 2.2 mm holes on the left and right edges (y = -10) and at the middle of the top edge, 1.7 mm radius notches in the left and right edges at y = +10.2."""
+    import math
+    pts = []
+
+    def arc(cx, cy, r, a0, a1, n):
+        for k in range(n + 1):
+            a = math.radians(a0 + (a1 - a0) * k / n)
+            pts.append((round(cx + r * math.cos(a), 3), round(cy + r * math.sin(a), 3)))
+    ya = math.sqrt(2.0 ** 2 - 0.5 ** 2)
+    ea = math.degrees(math.atan2(ya, 0.5))              # 75.5 deg: ear on a vertical edge
+    eb = math.degrees(math.atan2(0.5, ya))              # 14.5 deg: ear on a horizontal edge
+    arc(-9.2, -19.2, 0.8, 180, 270, 4)
+    arc(9.2, -19.2, 0.8, 270, 360, 4)
+    arc(10.5, -10.0, 2.0, -(180 - ea), 180 - ea, 18)
+    arc(10.0, 10.2, 1.7, 270, 90, 12)
+    arc(9.2, 19.2, 0.8, 0, 90, 4)
+    arc(0.0, 20.5, 2.0, -eb, 180 + eb, 18)
+    arc(-9.2, 19.2, 0.8, 90, 180, 4)
+    arc(-10.0, 10.2, 1.7, 90, -90, 12)
+    arc(-10.5, -10.0, 2.0, ea, 360 - ea, 18)
+    return pts
+
+
 def _seeed_grove(cid):
     import re
     p = R / cid / "build.py"
@@ -692,6 +805,10 @@ def _seeed_grove(cid):
         t = t.replace(mm.group(0), f'pcb = kit.outline_board("pcb", {_grove_outline()!r}, BT, {mm.group(1)})\nkit.drill(pcb, 1.1, -10.5, 0.0)\nkit.drill(pcb, 1.1, 10.5, 0.0)')
         shape = ("The 20 x 20 mm board now has Seeed's Grove outline: R0.8 corners, two R2.0 ears around 2.2 mm mounting holes (left and right edge, as the drawing rotated to put the socket at the bottom) "
                  "and the 1.7 mm radius notch on the opposite edge from the socket. ")
+    m2 = re.search(r'kit\.box\("pcb", 20\.0, 40\.0, BT, 0, 0, 0, (kit\.mat\([^\n]*?\)), 0\.0\)', t)
+    if m2 and abs(y0 + 17.0) < 1e-6:
+        t = t.replace(m2.group(0), f'pcb = kit.outline_board("pcb", {_grove_outline_20x40()!r}, BT, {m2.group(1)})\nkit.drill(pcb, 1.1, -10.5, -10.0)\nkit.drill(pcb, 1.1, 10.5, -10.0)\nkit.drill(pcb, 1.1, 0.0, 20.5)')
+        shape = ("The 20 x 40 mm board has Seeed's Grove outline from the 40.0 x 20.0 mm drawing rotated to put the socket at the bottom: R0.8 corners, three R2.0 ears round 2.2 mm holes and two 1.7 mm notches. ")
     t = t.replace("kit.export()", "# W9 review: Grove socket and outline from Seeed's Grove_System wiki drawings\nkit.export()", 1)
     p.write_text(t, encoding="utf-8")
     _notes(cid, shape + "The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height "
@@ -744,6 +861,172 @@ def _mega(cid):
                 "one-to-one to the nearest official pad (all within 1.5 mm of the earlier measured position, mean 0.7 mm) and the shield-header housings rebuilt from the official header groups. Chips, USB, DC jack, "
                 "reset button and crystal keep their earlier measured positions (about 0.5 mm) and are not taken from the Eagle file.")
 
+
+# ------------------------------------------------------------------ SparkFun boards: big parts from the Eagle package outlines (layers 21/51) plus datasheet heights
+# Footprints (centre x, y and size, board-centre frame) were read with tools/eaglebig.py from SparkFun's own Eagle files:
+# Qwiic_Single_Relay.brd (product 15093: K1 RELAY_G5LE, J5 SCREWTERMINAL-5MM-3), Qwiic Joystick.brd (15168: S1 JOYSTICK),
+# Qwiic_OLED_Breakout_v11 (14532: OLED1 OLED-0.66-64X48, on the bottom layer). The files are the ones the SparkFun generators already read.
+@fix("sparkfun-qwiic-relay")
+def _sf_relay(cid):
+    patch(cid, [], "The Omron G5LE relay (footprint 16.51 x 22.5 mm from the Eagle package RELAY_G5LE, body height 19.0 mm max from the G5LE data sheet, Dimensions page: 22.5 x 16.5 x 19.0 mm) and the 3-pole 5 mm "
+          "screw terminal (footprint 17.4 x 7.5 mm from the Eagle package SCREWTERMINAL-5MM-3; its 10 mm height is a typical value, not from a drawing) are added; the first model had neither.",
+          append='kit.box("relay_g5le", 16.51, 22.5, 19.0, 0.0, -3.35, 1.6, kit.mat("relay_black", (0.02, 0.02, 0.025), 0, .4), 0.3)\n'
+                 'kit.box("terminal_5mm", 17.4, 7.5, 10.0, 0.08, -18.86, 1.6, kit.mat("term_blue", (0.05, 0.25, 0.75), 0, .5), 0.2)\n')
+
+
+@fix("sparkfun-qwiic-joystick")
+def _sf_joy(cid):
+    patch(cid, [], "The thumbstick is added: gimbal footprint 25.4 x 26.67 mm from the Eagle package JOYSTICK. Its heights (9 mm base, stick to about 20 mm above the board) are NOT in the Eagle file or the Qwiic Joystick schematic "
+          "PDF and the thumbstick has no dimensioned drawing among the sources I could fetch, so they are typical values.",
+          append='kit.box("thumbstick_base", 25.4, 26.67, 9.0, 0.0, -12.06, 1.6, kit.mat("stick_black", (0.02, 0.02, 0.025), 0, .5), 0.4)\n'
+                 'kit.cyl("thumbstick_stem", 3.0, 9.0, 0.0, -12.06, 10.6, kit.palette()["ic"], 24)\n'
+                 'kit.cyl("thumbstick_cap", 6.5, 2.5, 0.0, -12.06, 19.6, kit.palette()["ic"], 32)\n')
+
+
+@fix("sparkfun-micro-oled-qwiic")
+def _sf_oled(cid):
+    patch(cid, [], "The 0.66 inch 64 x 48 OLED module is added on the back of the board (the Eagle file puts it on the bottom layer): footprint 18.5 x 20.3 mm from the Eagle package OLED-0.66-64X48; "
+          "its 1.2 mm glass thickness is a typical value (as used for the other OLED models here), not from a drawing.",
+          append='kit.box("oled_module", 18.5, 20.3, 1.2, 0.09, -4.57, -1.2, kit.mat("oled_glass_back", (0.03, 0.04, 0.07), 0, .2), 0.1)\n')
+
+
+@fix("sparkfun-qwiic-scale")
+def _sf_scale(cid):
+    patch(cid, [], "The green 4-pole screw/spring terminal of the product photo is added over the two rows of four through-hole pads of the Eagle file (pad pitch 2.54 mm, rows 5.08 mm apart): body typed from that pad pattern "
+          "(4 x 2.54 = 10.16 mm wide, 7.62 mm deep). The photo's block looks wider than the pads allow, so the size may be small; its 8.0 mm height is a typical value, not from a drawing.",
+          append='kit.box("terminal_4p", 10.16, 7.62, 8.0, -1.524, 8.0, 1.6, kit.mat("term_green", (0.1, 0.6, 0.25), 0, .5), 0.2)\n')
+
+
+@fix("sparkfun-qwiic-twist")
+def _sf_twist(cid):
+    patch(cid, [], "The RGB rotary encoder (Bourns PEL12T family) is added with its shaft up, as in the SparkFun product photo (the Eagle file puts the part on the bottom layer, which I could not reconcile with that photo): "
+          "12 x 12 mm body, 7.0 mm thick (the 7.0 mm dimension of the PEL12T drawing, assumed to be the body), M9 bushing 7.5 mm long and 6.0 mm shaft (both from the PEL12T data sheet), shaft end 25.0 mm above the board "
+          "(the 'Height 0.984in (25mm)' line of the SparkFun product page). Placed on the Eagle footprint centre (0.25, 0).",
+          append='kit.box("encoder_body", 12.0, 12.0, 7.0, 0.25, 0.0, 1.6, kit.mat("encoder_metal", (0.72, 0.73, 0.75), 1, .4), 0.3)\n'
+                 'kit.cyl("encoder_bushing", 4.5, 7.5, 0.25, 0.0, 8.6, kit.mat("encoder_metal", (0.72, 0.73, 0.75), 1, .4), 32)\n'
+                 'kit.cyl("encoder_shaft", 3.0, 10.5, 0.25, 0.0, 16.1, kit.mat("shaft_clear", (0.8, 0.82, 0.85), 0, .3), 32)\n')
+
+
+@fix("sparkfun-qwiic-keypad")
+def _sf_keypad(cid):
+    patch(cid, [], "This model is the Qwiic Keypad PCB only. The 12-button keypad that the product photo shows soldered to it is a separate part, and I found no dimensions for it, so it is not drawn.")
+
+
+@fix("sparkfun-soil-moisture")
+def _sf_soil(cid):
+    pts = [(5.08, -1.0), (5.08, 0.0), (7.62, 7.62), (7.62, 44.45), (8.89, 45.72), (13.97, 45.72), (15.24, 44.45), (15.24, 7.62), (17.78, 0.0), (17.78, -1.0)]
+    left = [(-1.0, -1.0), (-1.0, 7.62), (0.0, 7.62), (2.54, 0.0), (2.54, -1.0)]
+    right = [(20.32, -1.0), (20.32, 0.0), (22.86, 7.62), (23.86, 7.62), (23.86, -1.0)]
+    def c(poly):
+        return [(round(x - 11.43, 3), round(y - 30.48, 3)) for x, y in poly]
+    code = (f'_cuts = {[c(pts), c(left), c(right)]!r}\n'
+            'pcb = kit.bpy.data.objects["pcb"]\n'
+            'for _poly in _cuts:\n'
+            '    _o = kit.outline_board("slot_cut", _poly[::-1], 10.0, pcb.data.materials[0])\n'
+            '    _o.location.z = -4.0\n'
+            '    _m = pcb.modifiers.new("s", "BOOLEAN")\n'
+            '    _m.object = _o\n'
+            '    _m.operation = "DIFFERENCE"\n'
+            '    kit.bpy.context.view_layer.objects.active = pcb\n'
+            '    kit.bpy.ops.object.modifier_apply(modifier="s")\n'
+            '    kit.bpy.data.objects.remove(_o)\n')
+    patch(cid, [], "The board outline now follows the Eagle file's dimension layer (SparkFun product 13322): 22.86 x 60.96 mm with the 7.62 mm wide U-slot between the two prongs (open at the bottom, rounded top at y = 45.72 mm) and the chamfered "
+          "prong tips. The two top corners are left square instead of rounded (R2.54).", append=code)
+
+
+@fix("sparkfun-sam-m8q-gnss")
+def _sf_sam(cid):
+    patch(cid, [], "The module is drawn as the beige ceramic patch antenna of the product photo: 15.5 x 15.5 x 6.3 mm from the u-blox SAM-M8Q data sheet (UBX-16012619 R07, front page and section 1), placed on the module's Eagle pads.",
+          append='_u = [e for e in g["smd"] if e["name"] == "U1"][0]\n'
+                 '_ux = sum(p["x"] for p in _u["pads"]) / len(_u["pads"])\n'
+                 '_uy = sum(p["y"] for p in _u["pads"]) / len(_u["pads"])\n'
+                 'kit.box("sam_patch", 15.5, 15.5, 6.3, _ux, _uy, 1.6, kit.mat("patch_beige", (0.78, 0.70, 0.52), 0, .5), 0.3)\n')
+
+
+@fix("sparkfun-sound-detector")
+def _sf_sound(cid):
+    patch(cid, [], "The electret capsule (typical 9.7 mm x 6.5 mm can, not from the Eagle file) is added over the two capsule solder pads at x = -14.51 mm, as in the SparkFun product photo; the Eagle file holds only the PCB.",
+          append='kit.cyl("electret_can", 4.85, 6.5, -12.4, 0.0, 1.6, kit.mat("steel_can", (0.72, 0.73, 0.75), 1, .35), 40)\n'
+                 'kit.cyl("electret_mesh", 4.2, 0.1, -12.4, 0.0, 8.1, kit.palette()["ic"], 40)\n')
+
+
+@fix("waveshare-pico-lcd-1-44")
+def _pico_lcd144(cid):
+    old = ['kit.box("key0", 2.4, 2.4, 1.2, -8.0, -18.0, BT, P["steel"], 0.2)\n', 'kit.box("key1", 2.4, 2.4, 1.2, -4.0, -18.0, BT, P["steel"], 0.2)\n',
+           'kit.box("key2", 2.4, 2.4, 1.2, 4.0, -18.0, BT, P["steel"], 0.2)\n', 'kit.box("key3", 2.4, 2.4, 1.2, 8.0, -18.0, BT, P["steel"], 0.2)\n']
+    patch(cid, [('kit.box("lcd_glass", 25.5, 26.5, 1.4, 0, 8.0, BT,', 'kit.box("lcd_glass", 25.5, 26.5, 1.4, 0, -4.2, BT,'), ('kit.part_anchor("lcd", 0, 8.0, 3.2)', 'kit.part_anchor("lcd", 0, -4.2, 3.2)'),
+                ('kit.part_anchor("keys", 0, -18.0, 2.8)', 'kit.part_anchor("keys", 0, 21.8, 3.0)')] + [(o, "") for o in old],
+          "The four buttons KEY0-KEY3 are moved to the end of the board in a column and the LCD centred, as in the Waveshare wiki photo (about 5.9 px per mm, good to about 1 mm; the order of the keys along the short axis follows the photo, "
+          "its up-down direction is assumed). The first model had the keys next to the connector end and the glass 12 mm off centre.",
+          append=_tactb("key3", 10.3, 21.8) + _tactb("key2", 4.0, 21.8) + _tactb("key1", -3.5, 21.8) + _tactb("key0", -11.5, 21.8))
+
+
+# ------------------------------------------------------------------ Waveshare HATs: connectors seen in the product photos
+def _db9(nm, x, y):
+    return (f'kit.box("{nm}", 12.5, 30.8, 12.5, {x}, {y}, BT, kit.mat("db9_shell", (0.72, 0.73, 0.75), 1, .35), 0.3)\n'
+            f'kit.box("{nm}_face", 11.5, 22.8, 8.0, {x}, {y}, BT + 1.0, P["ic"], 0.1)')
+
+
+@fix("waveshare-2ch-rs232-hat")
+def _hat_rs232(cid):
+    patch(cid, [('kit.box("rs232_port", 16.0, 12.0, 12.0, 20.0, -10.0, BT, P["plastic"], 0.2)', _db9("rs232_port", 26.0, -8.0) + "\n" + _db9("rs232_port_2", -26.0, -8.0))],
+          "The product photo shows two D-sub 9 connectors, one per channel; the first model drew one 16 x 12 mm block. Each is drawn as a standard D-sub shell (30.8 mm flange length, 12.5 mm deep, about 12.5 mm high, "
+          "typical connector-standard sizes) on opposite short edges; the photo is oblique, so their exact edge and position are approximate. The existing rs232_port part anchor stays on the first connector.")
+
+
+def _hat_jumpers(terminals):
+    yel = 'kit.mat("jumper_yellow", (0.9, 0.7, 0.05), 0, .5)'
+    code = "".join(f'kit.box("jumper_{k}", 2.6, 7.6, 2.5, {tx - 7.0}, {ty}, BT, {yel}, 0.1)\n' for k, (tx, ty) in enumerate(terminals))
+    code += f'kit.box("header_strip", 2.54, 25.4, 2.5, -29.0, -6.0, BT, {yel}, 0.1)\n'
+    return code
+
+
+@fix("waveshare-servo-driver-hat")
+def _hat_servo(cid):
+    patch(cid, [], "Checked against the Waveshare product photo: the 16 channels x 3 pins (signal, V+, GND) are right. The real header is four groups of four channels with gaps (the model draws one continuous 16-column block), "
+          "and the photo also shows a green 2-pole external power terminal that is not drawn; both left as they were because the photo is oblique and the wiki gives no dimension for them.")
+
+
+@fix("waveshare-rtc-watchdog-hat")
+def _hat_rtc(cid):
+    patch(cid, [('kit.box("battery_holder", 20.0, 10.0, 4.0, 14.0, -6.0, BT, P["plastic"], 0.2)', 'kit.cyl("battery_holder", 7.5, 4.0, -23.3, 0.5, BT, kit.mat("cell_holder", (0.45, 0.33, 0.2), 0, .5), 40)\nkit.box("usb_c", 8.94, 7.35, 3.2, 11.7, -12.5, BT, P["steel"], 0.5)'),
+                ('kit.part_anchor("battery_holder", 14.0, -6.0, 5.6)', 'kit.part_anchor("battery_holder", -23.3, 0.5, BT + 4.0)')],
+          "The photo shows a round CR1220 coin-cell holder at the left and a USB-C receptacle on the long edge opposite the GPIO header: the holder is a 15 mm round body (typical CR1220 holder size, not from a drawing; the first "
+          "model had a 20 x 10 mm box at the other end) and the USB-C uses the standard 8.94 x 7.35 x 3.2 mm receptacle outline. Positions are measured on the oblique photo to about 3 mm. The USB-C is not a listed part, so it has no anchor.")
+
+
+@fix("waveshare-power-management-hat")
+def _hat_pm(cid):
+    patch(cid, [], "A round CR1220-style coin-cell holder (15 mm, typical size) and a yellow 3-pin jumper header are added near the middle of the board as in the Waveshare photo (positions about 5 mm, the photo is oblique). "
+          "The AA battery case in the photo is a separate accessory and is not modelled. The ATmega328P, PH connector and USB connector keep their earlier by-eye boxes.",
+          append='kit.cyl("coin_cell_holder", 7.5, 4.0, -1.6, -5.0, 1.6, kit.mat("cell_holder", (0.45, 0.33, 0.2), 0, .5), 40)\n'
+                 'kit.box("jumper_3pin", 7.6, 2.5, 2.5, 14.0, 6.0, 1.6, kit.mat("jumper_yellow", (0.9, 0.7, 0.05), 0, .5), 0.1)\n')
+
+
+@fix("waveshare-stepper-motor-hat")
+def _hat_stepper(cid):
+    patch(cid, [('kit.box("motor_terminal", 14.0, 6.0, 8.0, 22.0, 6.0, BT, P["plastic"], 0.2)', 'kit.box("motor_terminal", 8.0, 44.0, 10.0, -27.0, 1.0, BT, P["green"], 0.2)'),
+                ('kit.part_anchor("motor_terminal", 22.0, 6.0, 9.6)', 'kit.part_anchor("motor_terminal", -27.0, 1.0, 11.6)')],
+          "From the Waveshare product photo: the 10-pole motor terminal strip runs along the short left edge (about 44 mm long measured on the oblique photo, 8 mm deep and 10 mm high typical for a PCB screw terminal), two white 4-pin "
+          "JST XH connectors (standard B4B-XH-A housing 12.4 x 5.75 x 7.0 mm) sit on the bottom edge and the black DC jack (standard DC-005 size 9 x 14 x 11 mm) at the lower right; positions about 3 mm. "
+          "The first model had a single 14 x 6 mm terminal.",
+          append='kit.box("jst_xh_1", 12.4, 5.75, 7.0, -18.7, -24.5, 1.6, P["white"], 0.2)\n'
+                 'kit.box("jst_xh_2", 12.4, 5.75, 7.0, -6.0, -24.5, 1.6, P["white"], 0.2)\n'
+                 'kit.box("dc_jack", 9.0, 14.0, 11.0, 10.0, -21.0, 1.6, P["ic"], 0.3)\n')
+
+
+@fix("waveshare-2ch-can-hat")
+def _hat_can(cid):
+    patch(cid, [], "Yellow 3-pin jumper headers beside each CAN terminal (the termination jumpers) and a yellow 1 x 10 header strip on the left edge are added as seen in the Waveshare product photo; "
+          "2.54 mm pitch parts, positions by eye from an oblique photo (about 3 mm), heights typical.", append=_hat_jumpers([(24.0, -6.0), (24.0, -18.0)]))
+    _wsterm(cid, force=True)
+
+
+@fix("waveshare-2ch-can-fd-hat")
+def _hat_canfd(cid):
+    patch(cid, [], "Yellow 3-pin jumper headers beside each CAN terminal and a yellow 1 x 10 header strip on the left edge are added as seen in the Waveshare product photo; "
+          "2.54 mm pitch parts, positions by eye from an oblique photo (about 3 mm), heights typical.", append=_hat_jumpers([(22.0, -6.0), (22.0, -18.0)]))
+    _wsterm(cid, force=True)
 
 def apply(cid):
     if cid.startswith('m5-'):

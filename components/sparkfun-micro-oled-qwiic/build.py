@@ -18,4 +18,6 @@ for r, row in enumerate(extra):
             kit.pin_anchor(h["id"], h["x"], h["y"] + out * st, 2.4)
         else:
             kit.pin_anchor(h["id"], h["x"] + out * st, h["y"], 2.4)
+# W9 review additions
+kit.box("oled_module", 18.5, 20.3, 1.2, 0.09, -4.57, -1.2, kit.mat("oled_glass_back", (0.03, 0.04, 0.07), 0, .2), 0.1)
 kit.export()

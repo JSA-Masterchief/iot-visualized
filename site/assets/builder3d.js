@@ -539,6 +539,7 @@ export function createStage({ el, base, P, on = {} }) {
   const frameHooks = new Set();           // simulator (builder-run.js): fn(dtMs) once per rendered frame while the stage is visible
   let lastT = 0;
   (function loop(t) {
+    if (!visible && window.iotDebugActive && el.offsetParent !== null && frameHooks.size) { const dt = Math.min(t - lastT || 16, 100); lastT = t; for (const f of frameHooks) f(dt); }   // debugger on: keep the sim running off screen
     if (visible && el.offsetParent !== null) {
       ctl.update();
       if (frameHooks.size) { const dt = Math.min(t - lastT || 16, 100); for (const f of frameHooks) f(dt); dirty = true; }

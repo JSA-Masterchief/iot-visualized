@@ -18,4 +18,6 @@ for r, row in enumerate(extra):
             kit.pin_anchor(h["id"], h["x"], h["y"] + out * st, 2.4)
         else:
             kit.pin_anchor(h["id"], h["x"] + out * st, h["y"], 2.4)
+# W9 review additions
+kit.box("terminal_4p", 10.16, 7.62, 8.0, -1.524, 8.0, 1.6, kit.mat("term_green", (0.1, 0.6, 0.25), 0, .5), 0.2)
 kit.export()
