@@ -932,6 +932,10 @@ def wokwi_from_build(build):
     conns, sig, nres = [], 0, 0
     for w in build["wires"]:
         ea, eb = WOKWI[ids[w["a"][0]]]["pins"], WOKWI[ids[w["b"][0]]]["pins"]
+        # a pin mapped to null has no Wokwi counterpart by design (e.g. a Grove buzzer's VCC on a bare piezo): its wire
+        # is left out, as the map's note says. A pin missing from the map is unknown, so no diagram is made.
+        if (w["a"][1] in ea and ea[w["a"][1]] is None) or (w["b"][1] in eb and eb[w["b"][1]] is None):
+            continue
         pa, pb = ea.get(w["a"][1]), eb.get(w["b"][1])
         if not pa or not pb:
             return None
