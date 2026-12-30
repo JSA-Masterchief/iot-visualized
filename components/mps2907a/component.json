@@ -1,0 +1,93 @@
+{
+ "id": "mps2907a",
+ "name": "MPS2907A PNP transistor (TO-92)",
+ "category": "basic",
+ "summary": "A general-purpose PNP in a TO-92 case: -60 V and -600 mA, with 625 mW dissipation. Pin order is E-B-C.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "PNP, TO-92"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "-60 V (datasheet, maximum ratings)"
+  ],
+  [
+   "Collector current, continuous",
+   "-600 mA (datasheet, maximum ratings)"
+  ],
+  [
+   "Total device dissipation at TA = 25 C",
+   "625 mW (datasheet, maximum ratings)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 1. To the positive supply in a high-side switch.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 2. Pull it toward ground through a resistor to switch on.",
+   "tags": [
+    "pin 2"
+   ],
+   "warn": true
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 3. The load's high side goes here.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: pin 1 is on the left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is E-B-C (1 Emitter, 2 Base, 3 Collector). It is not the C-B-E of the BC546.",
+  "A PNP is a high-side switch: pull the base low to turn the load on.",
+  "Always use a base resistor."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+ "sources": [
+  {
+   "label": "onsemi MPS2907A datasheet (PDF, MPS2907A/D)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/mps2907a-d.pdf",
+   "used_for": "pin list (1 Emitter, 2 Base, 3 Collector), VCEO -60 V, IC -600 mA, PD 625 mW"
+  }
+ ],
+ "code": {
+  "title": "High-side switch",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/highside_mps2907a/highside_mps2907a.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "1 kOhm"
+  }
+ ]
+}

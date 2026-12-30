@@ -1,0 +1,93 @@
+{
+ "id": "ksc945",
+ "name": "KSC945 NPN transistor (TO-92)",
+ "category": "basic",
+ "summary": "A small-signal NPN in a TO-92 case: 50 V and 150 mA. Pin order is E-C-B, the reverse of the BC546's C-B-E.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "NPN, TO-92"
+  ],
+  [
+   "Collector-emitter voltage",
+   "50 V (datasheet, maximum ratings)"
+  ],
+  [
+   "Collector current",
+   "150 mA (datasheet, maximum ratings)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 1. To GND in a low-side switch.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 2. The low side of the load goes here.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 3. The control input, through a resistor.",
+   "tags": [
+    "pin 3"
+   ],
+   "warn": true
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: pin 1 is on the left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is E-C-B (1 Emitter, 2 Collector, 3 Base). Do not copy a C-B-E wiring onto it.",
+  "The 150 mA rating is small: keep LEDs and relays within it.",
+  "Always use a base resistor."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+ "sources": [
+  {
+   "label": "onsemi KSC945 datasheet (PDF, KSC945/D)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/ksc945-d.pdf",
+   "used_for": "pin list (1 Emitter, 2 Collector, 3 Base), VCEO 50 V, IC 150 mA"
+  }
+ ],
+ "code": {
+  "title": "Switch an LED",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_ksc945/switch_ksc945.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "1 kOhm"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

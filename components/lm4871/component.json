@@ -1,0 +1,147 @@
+{
+ "id": "lm4871",
+ "name": "LM4871 1.5 W audio power amplifier",
+ "category": "ic",
+ "summary": "A small audio power amplifier in a DIP-8. It runs from a single 2.0 V to 5.5 V supply, so it works from a 5 V Uno, and drives an 8 ohm speaker with about 1.5 W.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.0 V to 5.5 V (datasheet key specifications)"
+  ],
+  [
+   "Output",
+   "1.5 W into 8 ohm at 10% THD+N, 1 kHz (datasheet key specifications)"
+  ],
+  [
+   "Shutdown current",
+   "0.6 uA typical (datasheet key specifications)"
+  ],
+  [
+   "Package",
+   "DIP-8 (PDIP)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SHUTDOWN",
+   "name": "SHUTDOWN",
+   "kind": "ctl",
+   "text": "Shutdown control. The datasheet sets the active level; leave it at the level the datasheet's shutdown table gives for normal operation.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "BYPASS",
+   "name": "BYPASS",
+   "kind": "analog",
+   "text": "Bypass capacitor pin. A capacitor here sets the reference for the output (datasheet application section).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "INP",
+   "name": "+IN",
+   "kind": "sig_in",
+   "text": "Non-inverting audio input.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "INN",
+   "name": "-IN",
+   "kind": "sig_in",
+   "text": "Inverting audio input. The gain is set by the external resistors (datasheet).",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "VO1",
+   "name": "Vo1",
+   "kind": "sig_out",
+   "text": "Output 1 of the bridged output. The speaker goes between Vo1 and Vo2 (bridge-tied load).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 2.0 V to 5.5 V (datasheet key specifications).",
+   "tags": [
+    "pin 6",
+    "2.0-5.5 V"
+   ],
+   "accepts": [
+    2.0,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VO2",
+   "name": "Vo2",
+   "kind": "sig_out",
+   "text": "Output 2 of the bridged output.",
+   "tags": [
+    "pin 8"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Bridged audio power amplifier chip, 1.5 W into 8 ohm, with shutdown and bypass pins (TI datasheet)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The output is bridged: the speaker connects between Vo1 and Vo2, not from an output to ground. Wiring it to ground ruins the output.",
+  "The 1.5 W figure is for 8 ohm at 10% THD+N (datasheet key specifications). Lower speaker impedance or higher supply draws more current and heats the chip.",
+  "Keep the shutdown pin at the level the datasheet gives. Do not leave it floating."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI LM4871 connection diagram (PDIP top view, rendered and read).",
+ "sources": [
+  {
+   "label": "TI LM4871 datasheet SNAS002F (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm4871.pdf",
+   "used_for": "PDIP connection diagram (1 SHUTDOWN, 2 BYPASS, 3 +IN, 4 -IN, 5 Vo1, 6 VDD, 7 GND, 8 Vo2), supply range 2.0 V to 5.5 V, 1.5 W into 8 ohm, shutdown current"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Audio amp, not wired",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lm4871_note/lm4871_note.ino"
+ }
+}

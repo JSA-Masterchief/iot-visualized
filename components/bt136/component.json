@@ -1,0 +1,91 @@
+{
+ "id": "bt136",
+ "name": "BT136 triac (sensitive gate, TO-220)",
+ "category": "basic",
+ "summary": "A 4-quadrant sensitive-gate triac in a TO-220 case for bidirectional AC switching. Its gate can be driven from a microcontroller pin through a resistor, with a mains load on the main terminals.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Type",
+   "Triac, 4 quadrant, sensitive gate, SOT78 (TO-220AB)"
+  ],
+  [
+   "Package",
+   "SOT78 / TO-220AB"
+  ],
+  [
+   "Gate trigger current",
+   "see the datasheet's IGT table (VD = 12 V, IT = 0.1 A)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "T1",
+   "name": "Main terminal 1 (MT1)",
+   "kind": "lead",
+   "text": "Pin 1. The reference terminal for the gate. In a mains circuit this is one side of the load.",
+   "tags": [
+    "pin 1",
+    "MT1"
+   ]
+  },
+  {
+   "id": "T2",
+   "name": "Main terminal 2 (MT2)",
+   "kind": "lead",
+   "text": "Pin 2, and also the metal tab (mounting base). The other side of the load. The tab is live: insulate it.",
+   "tags": [
+    "pin 2",
+    "MT2",
+    "tab"
+   ]
+  },
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Pin 3. The trigger input, through a series resistor from the control pin.",
+   "tags": [
+    "pin 3"
+   ],
+   "warn": true
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (MT2)",
+   "text": "Electrically MT2. It is not insulated on the BT136: mount it on an insulated pad or an insulating washer."
+  },
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "A planar, passivated sensitive-gate triac die."
+  }
+ ],
+ "gotchas": [
+  "This is a mains-rated device when used with a mains load. The Uno must never be connected to the mains side: use an optocoupler and a snubber in a real design.",
+  "The tab is MT2, not insulated: a grounded heatsink connected to it is at mains potential.",
+  "Pin order is T1, T2, G. Do not confuse the BTA insulated-tab series with the BT136's live tab."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220-3 footprint; pin order follows the datasheet named in sources. Tab height and marking are approximate.",
+ "sources": [
+  {
+   "label": "NXP BT136-600E 4Q triac datasheet (PDF, mirror at components101.com)",
+   "url": "https://components101.com/sites/default/files/component_datasheet/BT136-600E%20Datasheet_0.pdf",
+   "used_for": "pin order from the pinning table (1 T1 main terminal 1, 2 T2 main terminal 2, 3 G gate, mb T2)"
+  }
+ ],
+ "code": {
+  "title": "Gate pulse",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/gate_bt136/gate_bt136.ino"
+ },
+ "wiring": []
+}

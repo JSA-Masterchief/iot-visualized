@@ -1,0 +1,120 @@
+{
+ "id": "moc3021",
+ "name": "MOC3021 triac driver optocoupler (DIP-6)",
+ "category": "basic",
+ "summary": "A 6-pin optically isolated triac driver: an infrared LED drives a silicon bilateral switch that triggers a larger triac. The input side is isolated from the mains-side triac.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Package",
+   "DIP-6"
+  ],
+  [
+   "Repetitive peak off-state voltage (VDRM)",
+   "400 V (datasheet, page 1 description)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "LED anode",
+   "kind": "anode",
+   "text": "Pin 1. Input side. Through a series resistor from the control pin.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "LED cathode",
+   "kind": "cathode",
+   "text": "Pin 2. Input side. To GND.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "Not connected",
+   "kind": "nc",
+   "text": "Pin 3. Leave it open.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "MT4",
+   "name": "Main terminal (pin 4)",
+   "kind": "lead",
+   "text": "Pin 4. One main terminal of the output bilateral switch. It is a mains-side connection in a real circuit.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "DNC",
+   "name": "Do not connect",
+   "kind": "nc",
+   "text": "Pin 5. The datasheet says do not connect.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "MT6",
+   "name": "Main terminal (pin 6)",
+   "kind": "lead",
+   "text": "Pin 6. The other main terminal of the output bilateral switch. In a real circuit the triac is wired between pins 4 and 6.",
+   "tags": [
+    "pin 6"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "LED and bilateral switch",
+   "text": "An infrared LED and a silicon bilateral switch face each other inside the clear body. The output is isolated from the input."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 mark",
+   "text": "The dot or notch on the body marks pin 1; count the other pins from it."
+  }
+ ],
+ "gotchas": [
+  "This part is for isolating a triac's gate from a microcontroller. A mains load needs a snubber and proper safety design; the Uno must never touch the mains side.",
+  "The datasheet says pin 5 is do not connect: leave it open.",
+  "The 'M' and 'V' suffixes on the part number change the VDE and isolation options: read the suffix on your part."
+ ],
+ "model_notes": "Package geometry: KiCad Package_DIP DIP-6_W7.62mm (2.54 mm pitch, rows 7.62 mm apart). Pins 1 to 3 on the left (top to bottom), 4 to 6 on the right (bottom to top), as in the datasheet's pin numbering. Body size approximate.",
+ "sources": [
+  {
+   "label": "Fairchild / onsemi MOC3021 / MOC3020 series datasheet (PDF, farnell copy)",
+   "url": "https://www.farnell.com/datasheets/97984.pdf",
+   "used_for": "pin list: 1 ANODE, 2 CATHODE, 3 NC, 4 MAIN TERMINAL, 5 DO NOT CONNECT, 6 MAIN TERMINAL; VDRM 400 V"
+  }
+ ],
+ "code": {
+  "title": "Drive the LED",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/drive_moc3021/drive_moc3021.ino"
+ },
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D7",
+   "via": "330 Ohm"
+  },
+  {
+   "pin": "K",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

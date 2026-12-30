@@ -1,0 +1,109 @@
+{
+  "id": "fsr-squeeze-meter",
+  "title": "Squeeze meter on an LCD",
+  "summary": "A force-sensing pad under your palm fills a bar on a 16x2 LCD: the harder you squeeze, the longer the bar.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "fsr",
+      "id": "fsr-402"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "contrast",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "fsr:L1",
+      "to": "5V"
+    },
+    {
+      "from": "fsr:L2",
+      "to": "A0"
+    },
+    {
+      "from": "fsr:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "contrast:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "contrast:CW",
+      "to": "5V"
+    },
+    {
+      "from": "contrast:WIPER",
+      "to": "lcd:V0"
+    }
+  ],
+  "steps": [
+    "Wire the force sensor as a divider: one leg to 5V, the other to A0, and a 10 kOhm resistor from that A0 leg to GND_1.",
+    "Wire the LCD in 4-bit mode: RS D12, E D11, D4 D5, D5 D4, D6 D3, D7 D2, RW to GND_2, VSS to GND_1, VDD to 5V.",
+    "Wire the backlight: A through 220 Ohm to 5V, K to GND_3. Turn the contrast pot until the text shows clearly.",
+    "Install 'LiquidCrystal' from the Library Manager if your IDE does not have it, then upload squeeze_meter.ino.",
+    "Press the pad with your palm: the bar grows and the percent rises. Light touches stay near zero.",
+    "Try: change the 0 and 1023 in map() after you find the readings for your softest and firmest squeeze."
+  ],
+  "code": {
+    "file": "code/fsr_squeeze_meter/fsr_squeeze_meter.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "LiquidCrystal"
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp4131",
+  "name": "MCP4131 7-bit SPI digital potentiometer",
+  "category": "ic",
+  "summary": "A digital potentiometer with 128 resistors (129 steps) controlled over SPI. The resistance between A and B is 5, 10, 50 or 100 kohm depending on the part-number suffix.",
+  "interfaces": [
+   "SPI",
+   "Analog"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "2.7 V to 5.5 V specified, 1.8 V to 5.5 V operation (datasheet features)"
+   ],
+   [
+    "Steps",
+    "129 (7-bit, 128 resistors)"
+   ],
+   [
+    "Wiper resistance",
+    "75 ohm typical (datasheet features)"
+   ],
+   [
+    "Interface",
+    "SPI modes 0,0 and 1,1, up to 10 MHz"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select, active low. Pull it low for the duration of each command.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "SCK",
+    "name": "SCK",
+    "kind": "sig_in",
+    "text": "SPI clock (modes 0,0 and 1,1, up to 10 MHz).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "SDISDO",
+    "name": "SDI/SDO",
+    "kind": "io",
+    "text": "Serial data in and out on one pin (the MCP41X1 multiplexes them). The Uno's MOSI drives it for writes; for reads the chip drives it too.",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "P0A",
+    "name": "P0A",
+    "kind": "analog",
+    "text": "Terminal A of the potentiometer (one end of the resistor).",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "P0W",
+    "name": "P0W",
+    "kind": "analog",
+    "text": "Wiper. Its position along the resistor is set by the 7-bit wiper register (0..128).",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "P0B",
+    "name": "P0B",
+    "kind": "analog",
+    "text": "Terminal B of the potentiometer (the other end of the resistor).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 2.7 V to 5.5 V specified; the device operates down to 1.8 V (datasheet features).",
+    "tags": [
+     "pin 8",
+     "2.7-5.5 V"
+    ],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Resistor ladder with a wiper switch network and an SPI register (Microchip datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The wiper register is volatile: after power-up the wiper sits at mid-scale and your setting is lost. The MCP4131 is not a non-volatile potentiometer.",
+   "The resistance is not fixed at 10 kohm: the suffix of the part number says which (-502 = 5k, -103 = 10k, -503 = 50k, -104 = 100k).",
+   "SDI and SDO share pin 3 on the MCP41X1. A Uno wire from MOSI is enough to write, but reading the value back needs MISO wired through a resistor."
+  ],
+  "wiring": [
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "CS",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "SCK",
+    "to": "arduino-uno-r3:D13"
+   },
+   {
+    "pin": "SDISDO",
+    "to": "arduino-uno-r3:D11"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Microchip MCP413X/415X/423X/425X datasheet DS22060B (PDF)",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22060b.pdf",
+    "used_for": "Package Types drawing on page 1 (MCP41X1 single potentiometer PDIP/SOIC/MSOP: 1 CS, 2 SCK, 3 SDI/SDO, 4 VSS, 5 P0A, 6 P0W, 7 P0B, 8 VDD) and features list"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the Microchip datasheet.",
+  "code": {
+   "title": "Set the wiper over SPI",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mcp4131_wiper/mcp4131_wiper.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp4131/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp4131/model.glb"
+ }
+}

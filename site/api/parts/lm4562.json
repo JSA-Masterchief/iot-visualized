@@ -1,0 +1,159 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm4562",
+  "name": "LM4562 dual audio op amp",
+  "category": "ic",
+  "summary": "Two low-noise, low-distortion audio op amps in one DIP-8. Built for preamps, active filters and line drivers, not for reading sensors on a microcontroller.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "+/-2.5 V to +/-17 V (datasheet key specifications)"
+   ],
+   [
+    "Noise density",
+    "2.7 nV/rtHz typical (datasheet)"
+   ],
+   [
+    "Slew rate",
+    "20 V/us typical (datasheet)"
+   ],
+   [
+    "Output current",
+    "+/-26 mA (datasheet)"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUTA",
+    "name": "OUT A",
+    "kind": "sig_out",
+    "text": "Output of amplifier A. The output swings to within 1 V of each supply with a 2 kohm load (datasheet).",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "INAN",
+    "name": "IN A-",
+    "kind": "sig_in",
+    "text": "Inverting input of amplifier A.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "INAP",
+    "name": "IN A+",
+    "kind": "sig_in",
+    "text": "Non-inverting input of amplifier A.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VNEG",
+    "name": "V-",
+    "kind": "power",
+    "text": "Negative supply, -2.5 V to -17 V (datasheet). This part is meant for a split supply.",
+    "tags": [
+     "pin 4",
+     "-2.5 to -17 V"
+    ],
+    "accepts": [
+     -17.0,
+     -2.5
+    ]
+   },
+   {
+    "id": "INBP",
+    "name": "IN B+",
+    "kind": "sig_in",
+    "text": "Non-inverting input of amplifier B.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "INBN",
+    "name": "IN B-",
+    "kind": "sig_in",
+    "text": "Inverting input of amplifier B.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "OUTB",
+    "name": "OUT B",
+    "kind": "sig_out",
+    "text": "Output of amplifier B.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VPOS",
+    "name": "V+",
+    "kind": "power",
+    "text": "Positive supply, +2.5 V to +17 V (datasheet). The total supply (V+ minus V-) is 5 V to 34 V.",
+    "tags": [
+     "pin 8",
+     "+2.5 to +17 V"
+    ],
+    "accepts": [
+     2.5,
+     17.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Dual audio op amp: 2.7 nV/rtHz noise, 20 V/us slew rate, +/-2.5 V to +/-17 V supply."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "It needs a split supply (V+ and V-, both referenced to ground). On a single 5 V Arduino supply the output will not reach the bottom rail.",
+   "The output can drive only 26 mA (datasheet). Do not short it to a supply rail.",
+   "Unused amplifier: tie its + input to a fixed voltage and leave its output open."
+  ],
+  "sources": [
+   {
+    "label": "TI LM4562 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm4562.pdf",
+    "used_for": "pin table (DIP-8 top view), supply range, noise, slew rate, output current"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet pin table.",
+  "code": {
+   "title": "Audio op amp, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/lm4562_note/lm4562_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm4562/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm4562/model.glb"
+ }
+}

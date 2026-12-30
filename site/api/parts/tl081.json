@@ -1,0 +1,150 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tl081",
+  "name": "TL081 single FET-input op amp",
+  "category": "ic",
+  "summary": "One FET-input op amp with very low input bias current. The industry-standard 081 for buffers, active filters and sensor front ends.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "+/-2.25 V to +/-20 V, or 4.5 V to 40 V single (datasheet features)"
+   ],
+   [
+    "Noise",
+    "37 nV/rtHz typical at 1 kHz (datasheet features)"
+   ],
+   [
+    "Package",
+    "DIP-8 (P package, table 4-1)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "NC1",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Do not connect (datasheet table 4-1).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "INN",
+    "name": "IN-",
+    "kind": "sig_in",
+    "text": "Inverting input.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "INP",
+    "name": "IN+",
+    "kind": "sig_in",
+    "text": "Non-inverting input.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VNEG",
+    "name": "VCC-",
+    "kind": "power",
+    "text": "Negative supply, -2.25 V to -20 V for split supplies (datasheet features). For a single supply, use the 4.5 V to 40 V range from the features list; the split-supply limits are listed above.",
+    "tags": [
+     "pin 4",
+     "-2.25 to -20 V"
+    ],
+    "accepts": [
+     -20.0,
+     -2.25
+    ]
+   },
+   {
+    "id": "NC2",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Do not connect (datasheet table 4-1).",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "sig_out",
+    "text": "Output. It swings close to the supply rails (datasheet).",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VPOS",
+    "name": "VCC+",
+    "kind": "power",
+    "text": "Positive supply, +2.25 V to +20 V for split supplies, or 4.5 V to 40 V total (datasheet features).",
+    "tags": [
+     "pin 7",
+     "+2.25 to +20 V"
+    ],
+    "accepts": [
+     2.25,
+     20.0
+    ]
+   },
+   {
+    "id": "NC3",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Do not connect (datasheet table 4-1).",
+    "tags": [
+     "pin 8"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Single FET-input op amp with wide supply range and low noise (datasheet features)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The three NC pins are not connected inside the chip. Leave them open.",
+   "Keep the supply within the range in the features list: the common-mode input range includes VCC+ (datasheet features), so do not drive the inputs above the supply.",
+   "Unused amplifier: this is a single part; there is no spare amplifier."
+  ],
+  "sources": [
+   {
+    "label": "TI TL08xx FET-input op amp datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/tl081.pdf",
+    "used_for": "pin table 4-1 (P package, DIP-8: NC 1, IN- 2, IN+ 3, VCC- 4, NC 5, OUT 6, VCC+ 7, NC 8), supply and noise specs"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet.",
+  "code": {
+   "title": "Op amp, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tl081_note/tl081_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tl081/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tl081/model.glb"
+ }
+}

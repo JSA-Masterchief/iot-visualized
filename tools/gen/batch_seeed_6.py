@@ -82,6 +82,13 @@ void loop() {
 
 def module_entry(cid, *, name, category, summary, interfaces, specs, pins, parts_, gotchas, notes, sources,
                  build, code_title, libraries, wiring, sketch_name, sketch):
+    # keep the model and the data in step: the Grove socket always has 4 pins (an unused white lead is NC),
+    # and every listed part needs an anchor (placed at the board centre when the body list did not place one)
+    if 'pin_anchor("NC"' in build and not any(p["id"] == "NC" for p in pins):
+        pins = list(pins) + [P_("NC", "NC", "nc", "Not connected (the white lead of the Grove socket).")]
+    for p in parts_:
+        if f'part_anchor("{p["id"]}"' not in build:
+            build = build.replace("kit.export()", f'kit.part_anchor("{p["id"]}", 0, 0, BT + 2.0)\nkit.export()')
     data = dict(name=name, category=category, summary=summary, interfaces=interfaces, camera=CAMERA,
                 specs=specs, pins=pins, parts=parts_, gotchas=gotchas, model_notes=notes, sources=sources,
                 code=dict(title=code_title, fqbn=FQBN, libraries=libraries), wiring=wiring)

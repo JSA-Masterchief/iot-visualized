@@ -1,0 +1,56 @@
+{
+  "id": "cupboard-light-alarm",
+  "title": "Cupboard door light alarm",
+  "summary": "A light sensor inside a cupboard learns the dark level when armed; when the door opens and light floods in, the buzzer sounds.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "eye",
+      "id": "seeed-grove-light-sensor"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "eye:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "eye:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "eye:SIG",
+      "to": "A0"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D6"
+    }
+  ],
+  "steps": [
+    "Wire the Grove light sensor: VCC to 5V, GND to GND_1, SIG to A0.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_2, SIG to D6.",
+    "Fix the sensor inside the cupboard, facing the opening, and close the door. Upload cupboard_alarm.ino.",
+    "Wait 5 seconds after power-up: the sketch learns the dark level while the door is shut.",
+    "Open the door: the reading jumps and the buzzer sounds for 5 seconds. The sketch does not care whether the reading goes up or down.",
+    "Try: change the 120 threshold if a night light nearby sets it off."
+  ],
+  "code": {
+    "file": "code/cupboard_light_alarm/cupboard_light_alarm.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

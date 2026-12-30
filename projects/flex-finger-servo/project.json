@@ -1,0 +1,59 @@
+{
+  "id": "flex-finger-servo",
+  "title": "Bend a finger, move a servo",
+  "summary": "A flex sensor glued to a finger turns a servo arm as you bend the finger.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "flex",
+      "id": "flex-sensor"
+    },
+    {
+      "ref": "arm",
+      "id": "servo-sg90"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "flex:L1",
+      "to": "5V"
+    },
+    {
+      "from": "flex:L2",
+      "to": "A0"
+    },
+    {
+      "from": "flex:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "arm:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "arm:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "arm:SIG",
+      "to": "D9"
+    }
+  ],
+  "steps": [
+    "Wire the flex sensor as a divider: one leg to 5V, the other to A0, and 10 kOhm from that A0 leg to GND_1.",
+    "Wire the servo: VCC to 5V, GND to GND_2, SIG to D9.",
+    "Install 'Servo' from the Library Manager, then upload flex_finger.ino.",
+    "Note the raw numbers in the Serial Monitor for a flat and a bent sensor. Each sensor differs by about 30 percent.",
+    "Put those two numbers in FLAT and BENT, then upload again. Bend the sensor: the arm follows.",
+    "Tape the sensor to a finger with the bend on the outside of the joint, and keep the pins from flexing."
+  ],
+  "code": {
+    "file": "code/flex_finger_servo/flex_finger_servo.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Servo"
+    ]
+  }
+}

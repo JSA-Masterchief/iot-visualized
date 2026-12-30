@@ -1,0 +1,94 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mmbt3904",
+  "name": "MMBT3904 NPN transistor (SOT-23)",
+  "category": "basic",
+  "summary": "The surface-mount version of the 2N3904 in a SOT-23 package: a general-purpose NPN for small signal switching. Its pin order is B-E-C.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN, SOT-23 (TO-236)"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "40 V (datasheet, maximum ratings)"
+   ],
+   [
+    "Package",
+    "SOT-23 (TO-236), 3 leads"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 1. The control input, through a resistor (1 kOhm from a 5 V pin is typical).",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 2. To GND in a low-side switch.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 3. The low side of the load goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The NPN chip in the SOT-23 body. Pin 1 is the base, at the lower left."
+   }
+  ],
+  "gotchas": [
+   "The SOT-23 pin order is B-E-C, which is different from the TO-92 2N3904 (E-B-C). Check the pin order on the package.",
+   "It is a small-signal part: keep the load current low and check the datasheet's collector current rating before you design a load.",
+   "Use a base resistor: a bare pin can overdrive the base."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi MMBT3904LT1 datasheet (PDF, MMBT3904LT1/D)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf",
+    "used_for": "pin order (figure: 1 BASE, 2 EMITTER, 3 COLLECTOR), VCEO 40 V"
+   }
+  ],
+  "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+  "code": {
+   "title": "Switch an LED",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_mmbt3904/switch_mmbt3904.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mmbt3904/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mmbt3904/model.glb"
+ }
+}

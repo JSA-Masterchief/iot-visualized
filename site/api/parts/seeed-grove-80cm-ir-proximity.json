@@ -1,0 +1,104 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-80cm-ir-proximity",
+  "name": "Grove 80 cm infrared proximity sensor",
+  "category": "sensor",
+  "summary": "A Sharp GP2Y0A21YK reflective distance sensor. It gives an analog voltage that falls as the object moves away, for 10 cm to 80 cm.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Working voltage",
+    "2.5 V to 7 V, 5 V typical (wiki table)"
+   ],
+   [
+    "Analog output at 80 cm",
+    "0.25 V min, 0.4 V typ, 0.5 V max (wiki table)"
+   ],
+   [
+    "Measuring range",
+    "10 cm (4 in) to 80 cm (30 in) (wiki)"
+   ],
+   [
+    "Sensor chip",
+    "Sharp GP2Y0A21YK (wiki)"
+   ],
+   [
+    "Connector",
+    "3-pin JST on the sensor, 4-pin Grove on the board end (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (JST ground wire).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 2.5 V to 7 V, 5 V typical (wiki table).",
+    "tags": [],
+    "accepts": [
+     2.5,
+     7.0
+    ]
+   },
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "analog",
+    "text": "Analog output: voltage falls as the object moves away (wiki, 0.25 to 0.5 V at 80 cm). Connect to an analog input.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "ir",
+    "name": "Infrared emitter and receiver",
+    "text": "Sharp GP2Y0A21YK reflective distance sensor. An IR LED and a position-sensitive receiver sit side by side."
+   }
+  ],
+  "gotchas": [
+   "The output is not linear with distance (wiki). Convert the voltage with the wiki's curve, not a straight line.",
+   "The sensor fires continuously and needs no clock, but the output has a short settling time after power-up.",
+   "The wiki's sketch assumes a 5 V reference on the Uno (ADC_REF = 5)."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:A1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove 80cm Infrared Proximity Sensor",
+    "url": "https://wiki.seeedstudio.com/Grove-80cm_Infrared_Proximity_Sensor/",
+    "used_for": "GP2Y0A21YK, 2.5-7 V working voltage (5 V typical), 0.25-0.5 V output at 80 cm, 10-80 cm range, JST connector, A1 wiring and 5 V ADC reference"
+   }
+  ],
+  "model_notes": "The wiki gives no body size, so the box is approximate (about 40 x 14 x 14 mm). The 3-wire JST lead and the Grove end are modelled as one 3-pin group, following the wiki's text.",
+  "code": {
+   "title": "Read the 80 cm IR sensor on A1",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_ir_a1/read_ir_a1.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-80cm-ir-proximity/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-80cm-ir-proximity/model.glb"
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "id": "4n25",
+ "name": "4N25 phototransistor optocoupler (DIP-6)",
+ "category": "basic",
+ "summary": "A 6-pin optocoupler with a phototransistor output and a base connection: a gallium arsenide LED on the input and a silicon phototransistor on the output. Same pin order as the 4N26.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Package",
+   "DIP-6"
+  ],
+  [
+   "Isolation test voltage (RMS)",
+   "3.75 kV (datasheet, page 1 features)"
+  ],
+  [
+   "Current transfer ratio (CTR)",
+   "more than 20 % for 4N25 (datasheet, order information)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "LED anode",
+   "kind": "anode",
+   "text": "Pin 1. Input side. Through a series resistor from the control pin.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "LED cathode",
+   "kind": "cathode",
+   "text": "Pin 2. Input side. To GND.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "Not connected",
+   "kind": "nc",
+   "text": "Pin 3. Leave it open.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Phototransistor emitter",
+   "kind": "lead",
+   "text": "Pin 4. Output side. To the output circuit's ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "CL",
+   "name": "Phototransistor collector",
+   "kind": "lead",
+   "text": "Pin 5. Output side. Pull up to the output supply through a resistor to read the output.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Phototransistor base",
+   "kind": "lead",
+   "text": "Pin 6. Base connection of the output phototransistor. Leave it open unless you need to adjust its speed or gain.",
+   "tags": [
+    "pin 6"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "LED and phototransistor",
+   "text": "A gallium arsenide LED and a silicon phototransistor face each other across the isolation gap."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 mark",
+   "text": "The dot or notch on the body marks pin 1; count the other pins from it."
+  }
+ ],
+ "gotchas": [
+  "The input and output sides share no electrical connection: the output needs its own supply and ground.",
+  "Pin 3 is not connected inside the part: do not use it as a ground or supply pin.",
+  "CTR is a percentage of the input current, so the output current is small. Design with the low end of the CTR range."
+ ],
+ "model_notes": "Package geometry: KiCad Package_DIP DIP-6_W7.62mm (2.54 mm pitch, rows 7.62 mm apart). Pins 1 to 3 on the left (top to bottom), 4 to 6 on the right (bottom to top), as in the datasheet's pin numbering. Body size approximate.",
+ "sources": [
+  {
+   "label": "Vishay 4N25 / 4N26 / 4N27 / 4N28 datasheet (PDF, Rev A4 1999; CERN mirror)",
+   "url": "https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/4N26_Optocoupler_Vishay%20Semiconductors.pdf",
+   "used_for": "pin figure on page 1 shared by the family: 1 A(+), 2 C(-), 3 n.c., 4 E, 5 C, 6 B; isolation 3.75 kV RMS; CTR > 20 % (4N25/4N26)"
+  }
+ ],
+ "code": {
+  "title": "Drive the LED",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/drive_4n25/drive_4n25.ino"
+ },
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D7",
+   "via": "330 Ohm"
+  },
+  {
+   "pin": "K",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

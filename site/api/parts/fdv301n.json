@@ -1,0 +1,102 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "fdv301n",
+  "name": "FDV301N N-channel digital FET (SOT-23)",
+  "category": "basic",
+  "summary": "A 25 V, 0.22 A logic-level N-channel FET in a SOT-23 package, made to replace a bias-resistor NPN in digital circuits. Gate drive down to 3 V.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "N-channel logic level, SOT-23"
+   ],
+   [
+    "Drain-source voltage",
+    "25 V (datasheet, features)"
+   ],
+   [
+    "Continuous drain current",
+    "0.22 A; 0.5 A peak (datasheet, features)"
+   ],
+   [
+    "RDS(on)",
+    "4 Ohm at VGS = 4.5 V; 5 Ohm at VGS = 2.7 V (datasheet, features)"
+   ],
+   [
+    "Gate threshold",
+    "VGS(th) below 1.06 V (datasheet, features)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "lead",
+    "text": "Pin 1. Insulated gate: drive it directly from a logic output. Put a series resistor in the gate lead.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "S",
+    "name": "Source",
+    "kind": "lead",
+    "text": "Pin 2. To GND in a low-side switch.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "Drain",
+    "kind": "lead",
+    "text": "Pin 3. The low side of the load goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The N-channel logic-level FET chip. Pin 1 is the gate, at the lower left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is G, S, D: the datasheet's drawing has G at the lower left, S at the lower right and D at the top. The drawing shows no printed numbers: 1 G, 2 S, 3 D follows the usual SOT-23 layout.",
+   "At 0.22 A it is for logic-level switching and small loads, not relays or motors.",
+   "Its datasheet points out that it replaces several bias-resistor transistors: check the gate drive for your circuit against the RDS(on) numbers."
+  ],
+  "wiring": [
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:D7",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "S",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi FDV301N datasheet (PDF, FDV301N/D Rev 10)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/fdv301n-d.pdf",
+    "used_for": "package drawing (G lower left, S lower right, D top), 25 V, 0.22 A continuous, RDS(on) 4 Ohm at 4.5 V"
+   }
+  ],
+  "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+  "code": {
+   "title": "Switch a small load",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_fdv301n/switch_fdv301n.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/fdv301n/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/fdv301n/model.glb"
+ }
+}

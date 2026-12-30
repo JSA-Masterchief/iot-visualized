@@ -1,0 +1,102 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "nds355an",
+  "name": "NDS355AN N-channel MOSFET (SOT-23)",
+  "category": "basic",
+  "summary": "A 30 V, 1.7 A logic-level N-channel MOSFET in a SOT-23 (SuperSOT-3) package from onsemi, with RDS(on) of 0.085 Ohm at 10 V.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "N-channel logic level, SOT-23 (SuperSOT-3)"
+   ],
+   [
+    "Drain-source voltage (VDSS)",
+    "30 V (datasheet, absolute maximum ratings)"
+   ],
+   [
+    "Continuous drain current",
+    "1.7 A (datasheet, absolute maximum ratings)"
+   ],
+   [
+    "Gate-source voltage",
+    "+/-20 V (datasheet, absolute maximum ratings)"
+   ],
+   [
+    "RDS(on)",
+    "0.125 Ohm at VGS = 4.5 V; 0.085 Ohm at VGS = 10 V (datasheet, features)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "lead",
+    "text": "Pin 1. Insulated gate. Put a series resistor in the gate lead.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "S",
+    "name": "Source",
+    "kind": "lead",
+    "text": "Pin 2. To GND in a low-side switch.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "Drain",
+    "kind": "lead",
+    "text": "Pin 3. The low side of the load goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The N-channel MOSFET chip. Pin 1 is the gate, at the lower left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is G, S, D: the datasheet's drawing has G at the lower left, S at the lower right and D at the top.",
+   "The drawing shows no printed pin numbers: the numbering 1 G, 2 S, 3 D follows the usual SOT-23 layout.",
+   "At 1.7 A it is for small loads: LEDs, logic-level switches, small relays."
+  ],
+  "wiring": [
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:D7",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "S",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi NDS355AN datasheet (PDF, NDS355AN/D Rev 5)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/nds355an-d.pdf",
+    "used_for": "package drawing (G lower left, S lower right, D top), VDSS 30 V, ID 1.7 A, VGS +/-20 V, RDS(on) 0.085 Ohm at 10 V"
+   }
+  ],
+  "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+  "code": {
+   "title": "Switch a small load",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_nds355an/switch_nds355an.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/nds355an/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/nds355an/model.glb"
+ }
+}

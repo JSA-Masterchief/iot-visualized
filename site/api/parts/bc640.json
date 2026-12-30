@@ -1,0 +1,98 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bc640",
+  "name": "BC640 PNP transistor",
+  "category": "basic",
+  "summary": "A PNP high-current transistor in a TO-92 case: -0.5 A and -80 V. The pin order is E-C-B, the reverse of the BC546's C-B-E.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP, TO-92"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "-80 V (datasheet, maximum ratings table)"
+   ],
+   [
+    "Collector current, continuous",
+    "-0.5 A (datasheet, maximum ratings table)"
+   ],
+   [
+    "Total device dissipation at 25 C (TA)",
+    "625 mW (datasheet, maximum ratings table)"
+   ],
+   [
+    "Package",
+    "TO-92, case 29"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 1. To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 2. The load's high side goes here.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 3. Pull it toward ground through a resistor to switch on.",
+    "tags": [
+     "pin 3"
+    ],
+    "warn": true
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 is on the left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is E-C-B. The figure in the datasheet shows COLLECTOR on pin 2, BASE on pin 3 and EMITTER on pin 1.",
+   "A PNP is a high-side switch: the base must be pulled toward ground to turn it on.",
+   "Use a base resistor; the 0.5 A rating is for the collector current only."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi BC640 datasheet (PDF, BC640/D, part BC640-016G)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/bc640-d.pdf",
+    "used_for": "pin order (figure: EMITTER 1, COLLECTOR 2, BASE 3), VCEO -80 V, IC -0.5 A, PD 625 mW"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+  "code": {
+   "title": "High-side switch",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_bc640/highside_bc640.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bc640/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bc640/model.glb"
+ }
+}

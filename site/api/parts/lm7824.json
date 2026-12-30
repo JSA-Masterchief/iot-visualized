@@ -1,0 +1,106 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm7824",
+  "name": "LM7824 24 V regulator",
+  "category": "power",
+  "summary": "Turns a 27.3 V to 38 V supply into a steady 24 V.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "24 V (fixed)"
+   ],
+   [
+    "Output current",
+    "1.0 A (datasheet features; more with a heatsink)"
+   ],
+   [
+    "Input",
+    "27.3 V to 38 V (MC7800 datasheet, output voltage row)"
+   ],
+   [
+    "Dropout",
+    "2.0 V at 1.0 A (datasheet electrical table)"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "IN",
+    "name": "Input",
+    "kind": "power",
+    "text": "Unregulated input, 27.3 V to 38 V (MC7800 datasheet, output voltage row). Add a 0.33 uF capacitor here if the supply is far away.",
+    "tags": [
+     "pin 1"
+    ],
+    "accepts": [
+     27.3,
+     38.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "Ground",
+    "kind": "gnd",
+    "text": "Common ground for input and output. The metal tab is connected to it.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "Output",
+    "kind": "power",
+    "text": "Regulated 24 V output. A 0.1 uF capacitor here improves response to sudden load changes. The datasheet calls it optional; values below 0.1 uF can cause instability.",
+    "tags": [
+     "pin 3"
+    ],
+    "volts": 24.0
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Metal tab",
+    "text": "Connected to GND. It bolts to a heatsink and is at ground potential."
+   },
+   {
+    "id": "die",
+    "name": "Regulator chip",
+    "text": "A reference, an error amplifier and a pass transistor that drops the extra voltage as heat."
+   }
+  ],
+  "gotchas": [
+   "The 27.3 V minimum input is the output voltage row of the 1.0 A table (MC7800 datasheet). Input above 38 V is out of the datasheet's window.",
+   "Heat: (input - 24 V) x current. 30 V in at 0.5 A burns (30 - 24) x 0.5 = 3 W, so it needs a heatsink.",
+   "A 12 V or 18 V supply cannot make 24 V: the regulator only steps the voltage down."
+  ],
+  "sources": [
+   {
+    "label": "onsemi MC7800 / MC7800A datasheet (PDF)",
+    "url": "https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf",
+    "used_for": "pin list (1 Input, 2 Ground, 3 Output), 24 V output, input window 27.3 to 38 V, 2.0 V dropout"
+   },
+   {
+    "label": "KiCad footprint TO-220-3_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+    "used_for": "lead spacing, body outline"
+   }
+  ],
+  "model_notes": "Lead spacing and body outline follow KiCad's TO-220-3_Vertical footprint. The pinout (Input 1, Ground 2, Output 3) follows the onsemi MC7800 datasheet's pin list. Tab height and the hole are approximate.",
+  "code": {
+   "title": "Check the 24 V rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_24v_rail/check_24v_rail.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm7824/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm7824/model.glb"
+ }
+}

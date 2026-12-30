@@ -1,0 +1,85 @@
+{
+ "id": "irlz34n",
+ "name": "IRLZ34N N-channel MOSFET (logic level)",
+ "category": "basic",
+ "summary": "A logic-level N-channel power MOSFET in a TO-220 case. Its gate is designed to switch fully on from a logic-level gate voltage.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Type",
+   "N-channel MOSFET, logic level, TO-220AB"
+  ],
+  [
+   "Package",
+   "TO-220AB"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Pin 1. The gate is insulated: it draws almost no current, but its capacitance must be charged. Put a resistor in series with the gate.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "Pin 2, and also the metal tab. The load's low side goes here for a low-side switch.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "Pin 3. To GND in a low-side switch.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (drain)",
+   "text": "Electrically the drain. Insulate it if it touches a grounded heatsink."
+  },
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "The N-channel MOSFET die. Drain on the back, connected to the tab."
+  }
+ ],
+ "gotchas": [
+  "Pin order is G-D-S on the TO-220AB. The tab is the drain.",
+  "The gate needs a series resistor (about 100 to 220 Ohm) to limit the charge current spikes from the Uno pin.",
+  "Check the datasheet's drain-source and on-resistance values at your gate voltage before choosing a load: the rating depends on the gate drive."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220-3 footprint; pin order follows the datasheet named in sources. Tab height and marking are approximate.",
+ "sources": [
+  {
+   "label": "Infineon IRLZ34NPbf datasheet (PDF)",
+   "url": "https://www.infineon.com/dgdl/irlz34npbf.pdf",
+   "used_for": "pin order from the package drawing (G, D, S) and the TO-220AB outline"
+  }
+ ],
+ "code": {
+  "title": "Switch a motor",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_irlz34n/switch_irlz34n.ino"
+ },
+ "wiring": []
+}

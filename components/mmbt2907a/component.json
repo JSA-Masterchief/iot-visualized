@@ -1,0 +1,97 @@
+{
+ "id": "mmbt2907a",
+ "name": "MMBT2907A PNP transistor (SOT-23)",
+ "category": "basic",
+ "summary": "The surface-mount PNP partner of the MMBT2222A: -60 V and -600 mA in a SOT-23 package. Pin order is B-E-C.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "PNP, SOT-23 (TO-236AB)"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "-60 V (datasheet, maximum ratings)"
+  ],
+  [
+   "Collector current, continuous",
+   "-600 mA (datasheet, maximum ratings)"
+  ],
+  [
+   "Total device dissipation, FR-5 board",
+   "225 mW at TA = 25 C (datasheet, thermal characteristics)"
+  ],
+  [
+   "Package",
+   "SOT-23"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 1. Pull it toward ground through a resistor to switch on.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 2. To the positive supply in a high-side switch.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 3. The load's high side goes here.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "The PNP chip in the SOT-23 body. Pin 1 is the base, at the lower left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is B-E-C on the SOT-23. The TO-92 2907A has a different order: check the package before wiring.",
+  "A PNP is a high-side switch: pull the base toward ground to turn the load on.",
+  "Use a base resistor. The 600 mA rating is for the collector current; the power limit is 225 mW on FR-5."
+ ],
+ "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+ "sources": [
+  {
+   "label": "onsemi MMBT2907AL datasheet (PDF, MMBT2907ALT1/D)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt2907alt1-d.pdf",
+   "used_for": "pin order (1 BASE, 2 EMITTER, 3 COLLECTOR), VCEO -60 V, IC -600 mA, PD 225 mW"
+  }
+ ],
+ "code": {
+  "title": "High-side switch",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/highside_mmbt2907a/highside_mmbt2907a.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "1 kOhm"
+  }
+ ]
+}

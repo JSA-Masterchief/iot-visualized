@@ -1,0 +1,105 @@
+{
+ "id": "ao3400a",
+ "name": "AO3400A N-channel MOSFET (SOT-23)",
+ "category": "basic",
+ "summary": "A 30 V, 5.7 A N-channel MOSFET in a SOT-23 package, from Alpha and Omega Semiconductor. Made for load switches and PWM use with a 2.5 V to 10 V gate drive.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "N-channel MOSFET, SOT-23"
+  ],
+  [
+   "Drain-source voltage (VDS)",
+   "30 V (datasheet, absolute maximum ratings)"
+  ],
+  [
+   "Continuous drain current at TA = 25 C",
+   "5.7 A (datasheet, absolute maximum ratings)"
+  ],
+  [
+   "Gate-source voltage",
+   "+/-12 V (datasheet, absolute maximum ratings)"
+  ],
+  [
+   "RDS(on) at VGS = 10 V",
+   "less than 26.5 mOhm (datasheet, product summary)"
+  ],
+  [
+   "Package",
+   "SOT-23"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Pin 1. Insulated gate. Put a series resistor in the gate lead.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "Pin 2. To GND in a low-side switch.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "Pin 3. The low side of the load goes here.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "The N-channel trench MOSFET chip. Pin 1 is the gate, at the lower left."
+  }
+ ],
+ "gotchas": [
+  "The gate is rated for +/-12 V (datasheet, absolute maximum ratings): never drive it above 12 V.",
+  "Pin order: 1 Gate, 2 Source, 3 Drain, the same as the BSS138 SOT-23 package.",
+  "Keep the drain current within the thermal limit: the 5.7 A rating is the datasheet's TA = 25 C figure on the specified board."
+ ],
+ "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+ "sources": [
+  {
+   "label": "AO3400A datasheet (PDF, Alpha and Omega, AO3400A Rev 3.1)",
+   "url": "http://www.aosmd.com/res/data_sheets/AO3400A.pdf",
+   "used_for": "package drawing and product summary: VDS 30 V, ID 5.7 A, VGS +/-12 V, RDS(on) < 26.5 mOhm at 10 V"
+  }
+ ],
+ "code": {
+  "title": "Switch a small load",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_ao3400a/switch_ao3400a.ino"
+ },
+ "wiring": [
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D7",
+   "via": "100 Ohm"
+  },
+  {
+   "pin": "S",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

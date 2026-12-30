@@ -1,0 +1,247 @@
+{
+ "id": "mcp3004",
+ "name": "MCP3004 4-channel 10-bit SPI ADC",
+ "category": "ic",
+ "summary": "A 10-bit, 4-channel successive-approximation ADC with an SPI interface. It is the 4-channel sibling of the popular MCP3008.",
+ "interfaces": [
+  "SPI",
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.7 V to 5.5 V (datasheet features)"
+  ],
+  [
+   "Resolution",
+   "10 bit"
+  ],
+  [
+   "Sampling rate",
+   "200 ksps at VDD = 5 V; 75 ksps at 2.7 V (datasheet features)"
+  ],
+  [
+   "Interface",
+   "SPI modes 0,0 and 1,1"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CH0",
+   "name": "CH0",
+   "kind": "analog",
+   "text": "Analog input channel 0. Single-ended or pseudo-differential, set by the command bits (datasheet table 5-2).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "CH1",
+   "name": "CH1",
+   "kind": "analog",
+   "text": "Analog input channel 1. Single-ended or pseudo-differential, set by the command bits (datasheet table 5-2).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "CH2",
+   "name": "CH2",
+   "kind": "analog",
+   "text": "Analog input channel 2. Single-ended or pseudo-differential, set by the command bits (datasheet table 5-2).",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "CH3",
+   "name": "CH3",
+   "kind": "analog",
+   "text": "Analog input channel 3. Single-ended or pseudo-differential, set by the command bits (datasheet table 5-2).",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "NC1",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection (datasheet package drawing).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "NC2",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection (datasheet package drawing).",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "DGND",
+   "name": "DGND",
+   "kind": "gnd",
+   "text": "Digital ground. Connect it with AGND to one ground.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "CS",
+   "name": "CS/SHDN",
+   "kind": "sig_in",
+   "text": "Chip select, active low, also shutdown. Pull it low to start a conversion and high to end it (datasheet features and section 5).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "DIN",
+   "name": "DIN",
+   "kind": "sig_in",
+   "text": "SPI data in: the start bit and the channel-select bits are clocked in here.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "DOUT",
+   "name": "DOUT",
+   "kind": "sig_out",
+   "text": "SPI data out: a null bit and then the 10-bit result, MSB first.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CLK",
+   "name": "CLK",
+   "kind": "sig_in",
+   "text": "SPI clock (modes 0,0 and 1,1).",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "AGND",
+   "name": "AGND",
+   "kind": "gnd",
+   "text": "Analog ground. Tie it to DGND.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "VREF",
+   "name": "VREF",
+   "kind": "power",
+   "text": "Reference voltage input; it sets full scale. Use a clean reference up to VDD; for a 5 V Uno, tie it to 5 V (datasheet features, VREF range).",
+   "tags": [
+    "pin 13",
+    "2.7-5.5 V"
+   ],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 2.7 V to 5.5 V (datasheet features).",
+   "tags": [
+    "pin 14",
+    "2.7-5.5 V"
+   ],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Successive-approximation ADC with an input multiplexer (Microchip datasheet)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Both grounds matter: DGND (pin 7) and AGND (pin 12) are separate pins. Connect both.",
+  "VREF is an input, not an output. The ADC measures against whatever voltage you put on pin 13; a noisy VREF means noisy readings.",
+  "Command is 3 bytes: start bit, then SGL/DIFF and channel bits. The reading comes back in the last 10 bits (see the sketch)."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the Microchip datasheet.",
+ "sources": [
+  {
+   "label": "Microchip MCP3004/3008 datasheet DS21295D (PDF)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21295d.pdf",
+   "used_for": "Package Types drawing on page 1 (MCP3004 PDIP/SOIC/TSSOP 14-pin: 1 CH0, 2 CH1, 3 CH2, 4 CH3, 5 NC, 6 NC, 7 DGND, 8 CS/SHDN, 9 DIN, 10 DOUT, 11 CLK, 12 AGND, 13 VREF, 14 VDD) and features list"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Read CH0 over SPI",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/mcp3004_read/mcp3004_read.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VREF",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "DGND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "AGND",
+   "to": "arduino-uno-r3:GND_2"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "DIN",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "DOUT",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D13"
+  }
+ ]
+}

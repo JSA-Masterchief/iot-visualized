@@ -1,0 +1,90 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ksp92",
+  "name": "KSP92 PNP high-voltage transistor (TO-92)",
+  "category": "basic",
+  "summary": "A PNP high-voltage transistor in a TO-92 case: -300 V and -500 mA, for high-voltage small-signal stages. Pin order is E-B-C.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP high-voltage, TO-92"
+   ],
+   [
+    "Collector-emitter voltage",
+    "-300 V (datasheet, maximum ratings)"
+   ],
+   [
+    "Collector current",
+    "-500 mA (datasheet, maximum ratings)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 1. To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 2. Pull it toward ground through a resistor to switch on.",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 3. The load's high side goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 is on the left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is E-B-C (1 Emitter, 2 Base, 3 Collector).",
+   "The 300 V rating is for the collector-emitter voltage: the base-emitter drive is still a small-signal input.",
+   "Keep the collector current well under 500 mA and use a base resistor."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi KSP92 datasheet (PDF, KSP92/D)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/ksp92-d.pdf",
+    "used_for": "pin list (1 Emitter, 2 Base, 3 Collector), VCEO -300 V, IC -500 mA"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+  "code": {
+   "title": "High-side switch",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_ksp92/highside_ksp92.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ksp92/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ksp92/model.glb"
+ }
+}

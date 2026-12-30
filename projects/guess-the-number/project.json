@@ -1,0 +1,120 @@
+{
+  "id": "guess-the-number",
+  "title": "Guess the number",
+  "summary": "The Uno picks a secret number from 1 to 100. Turn the pot to a guess and press the button to hear too high, too low or got it.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "guess",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "submit",
+      "id": "push-button"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "contrast",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "guess:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "guess:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "guess:CW",
+      "to": "5V"
+    },
+    {
+      "from": "submit:1a",
+      "to": "D6"
+    },
+    {
+      "from": "submit:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "contrast:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "contrast:CW",
+      "to": "5V"
+    },
+    {
+      "from": "contrast:WIPER",
+      "to": "lcd:V0"
+    }
+  ],
+  "steps": [
+    "Wire the guess pot: CCW leg to GND_1, wiper to A0, CW leg to 5V.",
+    "Wire the submit button: one leg to D6, the diagonal leg to GND_2.",
+    "Wire the LCD and its contrast pot as in the squeeze meter project.",
+    "Upload guess_the_number.ino. The top row shows the rules, the bottom row shows your guess.",
+    "Turn the pot and press the button. The top row says 'Too low' or 'Too high'. When you get it, it shows the tries and starts a new game after 4 seconds.",
+    "Try: change the range from 1 to 100 to 1 to 50 to make the game easier."
+  ],
+  "code": {
+    "file": "code/guess_the_number/guess_the_number.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "LiquidCrystal"
+    ]
+  }
+}

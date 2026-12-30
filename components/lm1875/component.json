@@ -1,0 +1,121 @@
+{
+ "id": "lm1875",
+ "name": "LM1875 20 W audio power amplifier",
+ "category": "power",
+ "summary": "A 20 W audio power amplifier in a TO-220-5 package, with protection for shorts and overheating. Needs a heatsink for large output.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Output",
+   "20 W into 4 or 8 ohm, +/-25 V supplies (datasheet description)"
+  ],
+  [
+   "Supply",
+   "16 V to 60 V total (datasheet features)"
+  ],
+  [
+   "Package",
+   "TO-220-5 (front view, pins 1 to 5)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "INP",
+   "name": "+IN",
+   "kind": "sig_in",
+   "text": "Non-inverting input (pin 1 in the TI front-view drawing).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "INN",
+   "name": "-IN",
+   "kind": "sig_in",
+   "text": "Inverting input (pin 2).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "VEE",
+   "name": "-VEE",
+   "kind": "power",
+   "text": "Negative supply (pin 3). Wide-range supply: total VCC to VEE from 16 V to 60 V (datasheet features).",
+   "tags": [
+    "pin 3",
+    "-8 to -30 V"
+   ],
+   "accepts": [
+    -30.0,
+    -8.0
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "OUTPUT",
+   "kind": "sig_out",
+   "text": "Amplifier output (pin 4). Drives the speaker.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply (pin 5). Total supply 16 V to 60 V (datasheet features).",
+   "tags": [
+    "pin 5",
+    "+8 to +30 V"
+   ],
+   "accepts": [
+    8.0,
+    30.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Metal tab",
+   "text": "The metal tab is the mounting surface. Check the package drawing and the datasheet for its connection before mounting it on a heatsink."
+  },
+  {
+   "id": "die",
+   "name": "Amplifier chip",
+   "text": "20 W audio power amplifier chip, TO-220 package (TI datasheet)."
+  }
+ ],
+ "gotchas": [
+  "The package needs a heatsink for any real output. The datasheet gives a 54 C/W junction-to-ambient figure for a TO-220 package without a heatsink; it will overheat and shut down without one.",
+  "The -VEE pin (3) is the negative supply. Leave the split supply within the total range above.",
+  "Keep the speaker load at 4 or 8 ohm as the datasheet describes; a lower load draws more current from the supply and heats the package."
+ ],
+ "model_notes": "Lead spacing and body outline follow KiCad's TO-220-5 footprint (1.7 mm pitch); the 5-lead package is the one the TI datasheet draws. The tab height and mounting hole are approximate. Tab connection is not stated in the text layer used here; the model shows the tab as a mounting surface only.",
+ "sources": [
+  {
+   "label": "TI LM1875 20 W audio power amplifier datasheet SNAS524A (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm1875.pdf",
+   "used_for": "connection diagram (front view: 1 +IN, 2 -IN, 3 -VEE, 4 OUTPUT, 5 VCC), supply range 16 V to 60 V, 20 W output, 54 C/W TO-220 thermal figure"
+  },
+  {
+   "label": "KiCad footprint TO-220-5_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-5_Vertical.kicad_mod",
+   "used_for": "5-lead spacing (1.7 mm pitch), body outline"
+  }
+ ],
+ "code": {
+  "title": "Audio amp, not wired",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lm1875_note/lm1875_note.ino"
+ }
+}

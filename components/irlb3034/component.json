@@ -1,0 +1,97 @@
+{
+ "id": "irlb3034",
+ "name": "IRLB3034 N-channel MOSFET (logic level, TO-220)",
+ "category": "basic",
+ "summary": "A 40 V logic-level N-channel power MOSFET in a TO-220AB case, with very low on-resistance (1.7 mOhm max). Built for high-current switching and motor drive.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Type",
+   "N-channel HEXFET, logic level, TO-220AB"
+  ],
+  [
+   "Drain-source voltage (VDSS)",
+   "40 V (datasheet, front page)"
+  ],
+  [
+   "RDS(on)",
+   "typ 1.4 mOhm, max 1.7 mOhm (datasheet, front page summary)"
+  ],
+  [
+   "Continuous drain current",
+   "343 A silicon-limited, 195 A package-limited, at TC = 25 C (datasheet, ratings table)"
+  ],
+  [
+   "Package",
+   "TO-220AB"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Pin 1. Insulated; needs a series resistor from the control pin. Logic-level: its RDS(on) is specified at a 4.5 V gate drive (datasheet, front page).",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "Pin 2, and also the metal tab. The load's low side goes here for a low-side switch.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "Pin 3. To GND in a low-side switch.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (drain)",
+   "text": "Electrically the drain. Insulate it if it touches a grounded heatsink."
+  },
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "The N-channel HEXFET die. Drain on the back, connected to the tab."
+  }
+ ],
+ "gotchas": [
+  "Pin order is G-D-S on the TO-220AB package, as printed in the datasheet's pin table. The tab is the drain.",
+  "Its current rating is far above what a pin can supply to the gate: a series resistor keeps the gate charge spikes small.",
+  "The tab is electrically the drain: insulate it from any grounded heatsink, and check the current with a heatsink and wiring that can carry it."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220-3 footprint; pin order follows the datasheet named in sources. Tab height and marking are approximate.",
+ "sources": [
+  {
+   "label": "Infineon IRLB3034PbF datasheet (PDF, PD-97363)",
+   "url": "https://www.infineon.com/dgdl/irlb3034pbf.pdf",
+   "used_for": "pin table (G, D, S), VDSS 40 V, RDS(on) typ 1.4 mOhm and max 1.7 mOhm, ID 343 A (silicon) and 195 A (package)"
+  }
+ ],
+ "code": {
+  "title": "Switch a motor",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_irlb3034/switch_irlb3034.ino"
+ },
+ "wiring": []
+}

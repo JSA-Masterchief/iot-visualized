@@ -1,0 +1,109 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp1700-5002",
+  "name": "MCP1700 5.0 V LDO (SOT-23)",
+  "category": "power",
+  "summary": "A 5.0 V, 250 mA low-quiescent LDO in SOT-23. Pin order: GND 1, VOUT 2, VIN 3, which is not the same as its SOT-89 order.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "5.0 V (fixed)"
+   ],
+   [
+    "Output current",
+    "250 mA (datasheet p.1, for VOUT >= 2.5 V)"
+   ],
+   [
+    "Input",
+    "2.3 V to 6.0 V (datasheet p.1)"
+   ],
+   [
+    "Quiescent current",
+    "1.6 uA typ (datasheet p.1)"
+   ],
+   [
+    "Dropout",
+    "178 mV typ at 250 mA, VOUT = 2.8 V (datasheet p.1)"
+   ],
+   [
+    "Package",
+    "SOT-23"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Regulator ground. Tie it to the negative side of the input and the load.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Regulated output. Use a 1.0 uF ceramic capacitor here: the datasheet says 1.0 uF is what the LDO is stable with.",
+    "tags": [
+     "pin 2"
+    ],
+    "volts": 5.0
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Unregulated input, 2.3 V to 6.0 V (datasheet p.1). Add a 1.0 uF capacitor here if the supply is far away.",
+    "tags": [
+     "pin 3"
+    ],
+    "accepts": [
+     2.3,
+     6.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Regulator chip",
+    "text": "A reference, an error amplifier and a pass transistor with very low quiescent current (1.6 uA typ)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 mark",
+    "text": "The bevel or dot on the body marks pin 1; count the other pins from it."
+   }
+  ],
+  "gotchas": [
+   "SOT-23 pin order is GND, VOUT, VIN (pins 1, 2, 3). The SOT-89 is GND, VIN, VOUT and the TO-92 is GND, VIN, VOUT: swapping input and output is an easy mistake.",
+   "Stable with 1.0 uF ceramic on VOUT (datasheet p.1). The input needs bypassing too if the supply is long.",
+   "Input must be 2.3 V or more: the part drops out below that. Maximum input is 6.0 V."
+  ],
+  "sources": [
+   {
+    "label": "Microchip MCP1700 datasheet (DS20001826C, Farnell copy)",
+    "url": "https://www.farnell.com/datasheets/1784514.pdf",
+    "used_for": "package figure p.1 (SOT-23: GND 1, VOUT 2, VIN 3); input 2.3 V to 6.0 V (p.1 features); 250 mA, 1.6 uA quiescent (p.1)"
+   },
+   {
+    "label": "KiCad footprint SOT-23-3",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-3.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pads are from the KiCad SOT-23-3 footprint (exact). The body is the nominal SOT-23 size (approximate). The pin order follows the MCP1700 package figure (SOT-23: 1 GND, 2 VOUT, 3 VIN).",
+  "code": {
+   "title": "Check the 5.0 V rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_mcp1700_5002/check_mcp1700_5002.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp1700-5002/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp1700-5002/model.glb"
+ }
+}

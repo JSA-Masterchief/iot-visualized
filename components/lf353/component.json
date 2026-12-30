@@ -1,0 +1,150 @@
+{
+ "id": "lf353",
+ "name": "LF353 dual JFET op amp",
+ "category": "ic",
+ "summary": "Two JFET-input op amps in one DIP-8. The very high input impedance suits buffers and sensor front ends.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "+3.5 V to +18 V and -3.5 V to -18 V (datasheet recommended operating conditions)"
+  ],
+  [
+   "Absolute maximum",
+   "+/-18 V supplies (datasheet)"
+  ],
+  [
+   "Package",
+   "DIP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OUT1",
+   "name": "1OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 1.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "IN1N",
+   "name": "1IN-",
+   "kind": "sig_in",
+   "text": "Inverting input of amplifier 1.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "IN1P",
+   "name": "1IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of amplifier 1.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VNEG",
+   "name": "VCC-",
+   "kind": "power",
+   "text": "Negative supply, -3.5 V to -18 V (datasheet). Split supply.",
+   "tags": [
+    "pin 4",
+    "-3.5 to -18 V"
+   ],
+   "accepts": [
+    -18.0,
+    -3.5
+   ]
+  },
+  {
+   "id": "IN2P",
+   "name": "2IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input of amplifier 2.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "IN2N",
+   "name": "2IN-",
+   "kind": "sig_in",
+   "text": "Inverting input of amplifier 2.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "OUT2",
+   "name": "2OUT",
+   "kind": "sig_out",
+   "text": "Output of amplifier 2.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VPOS",
+   "name": "VCC+",
+   "kind": "power",
+   "text": "Positive supply, +3.5 V to +18 V (datasheet).",
+   "tags": [
+    "pin 8",
+    "+3.5 to +18 V"
+   ],
+   "accepts": [
+    3.5,
+    18.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Dual JFET-input op amp: high input impedance, low input bias current, 3.5 V to 18 V supplies."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Like most JFET op amps, the LF353 runs best from a split supply. Keep both rails within the recommended range.",
+  "The absolute maximum supply is 18 V either way. Going above it can damage the part (datasheet).",
+  "Unused amplifier: tie its + input to a fixed voltage and leave its output open."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet pin table.",
+ "sources": [
+  {
+   "label": "TI LF353 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lf353.pdf",
+   "used_for": "pin table (DIP-8 top view), recommended and absolute supply ranges"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Op amp, not wired",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lf353_note/lf353_note.ino"
+ }
+}

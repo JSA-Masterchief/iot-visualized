@@ -1,0 +1,52 @@
+{
+  "id": "silent-vibe-timer",
+  "title": "Silent vibrating timer",
+  "summary": "Press the button once per minute you want; when you stop pressing, the timer counts down and then buzzes your pocket with a vibration motor.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "buzz",
+      "id": "dfrobot-vibration-motor"
+    },
+    {
+      "ref": "add",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "buzz:SIG",
+      "to": "D9"
+    },
+    {
+      "from": "buzz:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buzz:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "add:1a",
+      "to": "D2"
+    },
+    {
+      "from": "add:2b",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the vibration motor module: SIG to D9, VCC to 5V, GND to GND_1. Only the signal pin goes to the Uno.",
+    "Wire the button: one leg to D2, the diagonal leg to GND_2.",
+    "Upload silent_vibe_timer.ino and open the Serial Monitor at 9600 baud.",
+    "Press the button three times: the Monitor shows 3 minutes. Stop pressing for 2 seconds and the countdown starts.",
+    "When the countdown ends, the motor buzzes in three pulses. Press the button during the countdown to add more time.",
+    "Try: change the pulse length in buzz_pulses() to make the buzz stronger or softer."
+  ],
+  "code": {
+    "file": "code/silent_vibe_timer/silent_vibe_timer.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

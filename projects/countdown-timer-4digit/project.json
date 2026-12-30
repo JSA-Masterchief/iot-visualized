@@ -1,0 +1,89 @@
+{
+  "id": "countdown-timer-4digit",
+  "title": "Countdown timer on a 4-digit display",
+  "summary": "A pot sets up to 600 seconds, and the 4-digit display counts down to zero with a beep at the end.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "set",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "go",
+      "id": "push-button"
+    },
+    {
+      "ref": "disp",
+      "id": "seeed-grove-4-digit-display"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "set:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "set:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "set:CW",
+      "to": "5V"
+    },
+    {
+      "from": "go:1a",
+      "to": "D4"
+    },
+    {
+      "from": "go:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "disp:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "disp:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "disp:DIO",
+      "to": "D3"
+    },
+    {
+      "from": "disp:CLK",
+      "to": "D2"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_3"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D6"
+    }
+  ],
+  "steps": [
+    "Wire the set pot: CCW leg to GND_1, wiper to A0, CW leg to 5V.",
+    "Wire the start button: one leg to D4, the diagonal leg to GND_1.",
+    "Wire the 4-digit display: VCC to 5V, GND to GND_2, DIO to D3, CLK to D2. It is not I2C, so these are plain digital pins.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_3, SIG to D6.",
+    "Upload countdown_timer.ino. The display shows the seconds you dialled in. Turn the pot to set it.",
+    "Press the start button. The display counts down. At zero the buzzer beeps three times.",
+    "Try: show minutes and seconds as 'MM:SS' by splitting the number, which takes two dots on this display."
+  ],
+  "code": {
+    "file": "code/countdown_timer_4digit/countdown_timer_4digit.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

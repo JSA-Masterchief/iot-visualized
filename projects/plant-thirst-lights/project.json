@@ -1,0 +1,79 @@
+{
+  "id": "plant-thirst-lights",
+  "title": "Plant thirst lights",
+  "summary": "A capacitive soil probe lights one of three LEDs: the top one means wet, the middle one okay, the bottom one thirsty.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "soil",
+      "id": "dfrobot-capacitive-soil-sen0193"
+    },
+    {
+      "ref": "wet",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "ok",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "dry",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "soil:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "soil:GND_1",
+      "to": "GND_2"
+    },
+    {
+      "from": "soil:SIG",
+      "to": "A0"
+    },
+    {
+      "from": "wet:A",
+      "to": "D2",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "wet:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "ok:A",
+      "to": "D3",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "ok:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "dry:A",
+      "to": "D4",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "dry:K",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the capacitive soil sensor: VCC to 5V, GND to GND_2, SIG to A0. Keep the electronics end out of the soil.",
+    "Wire the three LEDs: each anode through 220 Ohm to D2 (wet), D3 (okay), D4 (dry), and each cathode to GND_1. All three LEDs are red, so tape labels on them.",
+    "Upload plant_thirst_lights.ino and open the Serial Monitor at 9600 baud.",
+    "Hold the probe in dry air and note the raw number. Put it in a glass of water and note the second number.",
+    "Put your two numbers in DRY_AT and WET_AT. The sketch shipped with example values, which must be replaced.",
+    "Upload again. Plant the probe: the dry LED lights when the soil reads below 30 percent, the okay LED between 30 and 60, and the wet LED above 60."
+  ],
+  "code": {
+    "file": "code/plant_thirst_lights/plant_thirst_lights.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

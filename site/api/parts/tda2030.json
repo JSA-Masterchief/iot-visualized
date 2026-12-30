@@ -1,0 +1,122 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tda2030",
+  "name": "TDA2030 audio power amplifier",
+  "category": "power",
+  "summary": "A split-supply audio power amplifier in a 5-lead Multiwatt package. External parts are needed to make a complete speaker amplifier. ST marks it obsolete.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "+/-6 V to +/-18 V (datasheet electrical characteristics, Vs)"
+   ],
+   [
+    "Absolute max",
+    "+/-18 V (36 V total), datasheet table 2"
+   ],
+   [
+    "Package",
+    "Multiwatt5 (pin order from datasheet figure 2)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "INP",
+    "name": "Non-inverting input",
+    "kind": "sig_in",
+    "text": "Non-inverting input (pin 1 in the datasheet drawing).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "INN",
+    "name": "Inverting input",
+    "kind": "sig_in",
+    "text": "Inverting input (pin 2).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "VNEG",
+    "name": "-Vs",
+    "kind": "power",
+    "text": "Negative supply, -6 V to -18 V (datasheet electrical table). The tab is connected to this pin.",
+    "tags": [
+     "pin 3",
+     "-6 to -18 V"
+    ],
+    "accepts": [
+     -18.0,
+     -6.0
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "Output",
+    "kind": "sig_out",
+    "text": "Amplifier output (pin 4). Drives the speaker through the output coupling network.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "VPOS",
+    "name": "+Vs",
+    "kind": "power",
+    "text": "Positive supply, +6 V to +18 V (datasheet electrical table).",
+    "tags": [
+     "pin 5",
+     "+6 to +18 V"
+    ],
+    "accepts": [
+     6.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Metal tab",
+    "text": "Connected to pin 3 (-Vs). Mounts on a heatsink, which must be insulated from ground."
+   },
+   {
+    "id": "die",
+    "name": "Amplifier chip",
+    "text": "Audio power amplifier chip in a Multiwatt5 package (ST datasheet)."
+   }
+  ],
+  "gotchas": [
+   "Obsolete product: the datasheet carries an 'Obsolete Product(s)' notice. Check ST's status before using it in a new design.",
+   "The tab is connected to pin 3 (-Vs), not to ground. Insulate the heatsink from ground or use a mica washer.",
+   "This is a split-supply amplifier. The Uno cannot drive its supply pins, so the model has no wiring."
+  ],
+  "sources": [
+   {
+    "label": "ST TDA2030 datasheet, Doc ID 1458 Rev 3 (PDF)",
+    "url": "https://www.st.com/resource/en/datasheet/tda2030.pdf",
+    "used_for": "pin connections (figure 2, top view: 1 non-inverting input, 2 inverting, 3 -Vs with tab, 4 output, 5 +Vs), supply range, absolute maximum ratings"
+   },
+   {
+    "label": "KiCad footprint TO-220-5_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-5_Vertical.kicad_mod",
+    "used_for": "5-lead spacing (1.7 mm pitch), body outline"
+   }
+  ],
+  "model_notes": "Lead spacing and body outline follow KiCad's TO-220-5 footprint (1.7 mm pitch); the 5-lead package is the one the STMicroelectronics datasheet draws. The tab height and mounting hole are approximate. Lead order is the drawing's pin 1 to pin 5, with the tab at pin 3.",
+  "code": {
+   "title": "Audio amp, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tda2030_note/tda2030_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tda2030/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tda2030/model.glb"
+ }
+}

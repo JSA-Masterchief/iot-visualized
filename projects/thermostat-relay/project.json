@@ -1,0 +1,89 @@
+{
+  "id": "thermostat-relay",
+  "title": "Thermostat with a relay",
+  "summary": "A TMP36 reads the room, a pot sets the target temperature, and a relay switches the heater on below it. The LED stands in for the heater.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "temp",
+      "id": "tmp36"
+    },
+    {
+      "ref": "set",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "relay",
+      "id": "dfrobot-gravity-digital-relay"
+    },
+    {
+      "ref": "heater",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "temp:VS",
+      "to": "5V"
+    },
+    {
+      "from": "temp:VOUT",
+      "to": "A0"
+    },
+    {
+      "from": "temp:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "set:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "set:WIPER",
+      "to": "A1"
+    },
+    {
+      "from": "set:CW",
+      "to": "5V"
+    },
+    {
+      "from": "relay:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "relay:GND",
+      "to": "GND_3"
+    },
+    {
+      "from": "relay:D",
+      "to": "D7"
+    },
+    {
+      "from": "relay:COM",
+      "to": "5V"
+    },
+    {
+      "from": "relay:NO",
+      "to": "heater:A",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "heater:K",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the TMP36: flat face toward you, +Vs to 5V, VOUT to A0, GND to GND_1. Check it is not swapped: it gets hot if it is.",
+    "Wire the setpoint pot: CCW leg to GND_2, wiper to A1, CW leg to 5V.",
+    "Wire the relay module: VCC to 5V, GND to GND_3, D to D7. The COM pin goes to 5V and NO goes through 220 Ohm to the heater LED's anode.",
+    "Upload thermostat_relay.ino and open the Serial Monitor. It prints the temperature and the target every second.",
+    "Turn the pot above the room temperature: the relay clicks on and the heater LED lights. Hold the sensor to warm it: at target plus half a degree the relay clicks off.",
+    "A real heater needs mains: use a finished relay box and an enclosure, never a bare breadboard. The DFRobot wiki does not state the coil's active level; this sketch assumes HIGH turns it on, so check with the LED first."
+  ],
+  "code": {
+    "file": "code/thermostat_relay/thermostat_relay.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

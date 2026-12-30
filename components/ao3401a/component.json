@@ -1,0 +1,101 @@
+{
+ "id": "ao3401a",
+ "name": "AO3401A P-channel MOSFET (SOT-23)",
+ "category": "basic",
+ "summary": "A -30 V, -4 A P-channel MOSFET in a SOT-23 package from Alpha and Omega Semiconductor, for load switches and general use with gate drive as low as 2.5 V.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "P-channel MOSFET, SOT-23"
+  ],
+  [
+   "Drain-source voltage (VDS)",
+   "-30 V (datasheet, absolute maximum ratings)"
+  ],
+  [
+   "Continuous drain current at TA = 25 C",
+   "-4 A (datasheet, absolute maximum ratings)"
+  ],
+  [
+   "Gate-source voltage",
+   "+/-12 V (datasheet, absolute maximum ratings)"
+  ],
+  [
+   "RDS(on) at VGS = -10 V",
+   "less than 50 mOhm; less than 85 mOhm at VGS = -2.5 V (datasheet, product summary)"
+  ],
+  [
+   "Package",
+   "SOT-23"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Pin 1. Pull it toward ground through a resistor to turn the high-side switch on.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "Pin 2. To the positive supply in a high-side switch.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "Pin 3. The load's high side goes here.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "The P-channel trench MOSFET chip. Pin 1 is the gate, at the lower left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is G, S, D on the SOT-23 layout drawn in the datasheet (gate at the lower left). Its partner AO3400A is an N-channel with the same layout.",
+  "A P-channel switches high: pull the gate toward ground to turn it on.",
+  "The gate is rated for +/-12 V: never drive it above 12 V."
+ ],
+ "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+ "sources": [
+  {
+   "label": "AO3401A datasheet (PDF, Alpha and Omega, Rev 3.1)",
+   "url": "http://www.aosmd.com/res/data_sheets/AO3401A.pdf",
+   "used_for": "package drawing (gate lower left, source lower right, drain top), VDS -30 V, ID -4 A, VGS +/-12 V, RDS(on) < 50 mOhm at -10 V"
+  }
+ ],
+ "code": {
+  "title": "High-side switch",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/highside_ao3401a/highside_ao3401a.ino"
+ },
+ "wiring": [
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D7",
+   "via": "100 Ohm"
+  }
+ ]
+}

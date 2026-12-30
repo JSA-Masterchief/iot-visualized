@@ -1,0 +1,101 @@
+{
+ "id": "2n6517",
+ "name": "2N6517 NPN high-voltage transistor (TO-92)",
+ "category": "basic",
+ "summary": "A 350 V NPN transistor in a TO-92 case with a 500 mA collector current rating. Pin order is E-B-C (the 2N6517C variant has a center collector).",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "NPN, TO-92"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "350 V for 2N6517 (datasheet, maximum ratings)"
+  ],
+  [
+   "Collector current, continuous",
+   "500 mA (datasheet, maximum ratings)"
+  ],
+  [
+   "Collector power dissipation (PC)",
+   "625 mW (datasheet, maximum ratings)"
+  ],
+  [
+   "Package",
+   "TO-92 (case 135AN)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 1. To GND in a low-side switch.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 2. The control input, through a resistor.",
+   "tags": [
+    "pin 2"
+   ],
+   "warn": true
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 3. The low side of the load goes here.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: pin 1 is on the left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is E-B-C (1 Emitter, 2 Base, 3 Collector) from the datasheet's marking diagram. The -C suffix on the part number means center collector: a different pin order.",
+  "The 350 V rating is for the collector-emitter voltage, not for a logic-level input.",
+  "Always use a base resistor."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+ "sources": [
+  {
+   "label": "onsemi 2N6517 datasheet (PDF, 2N6517/D Rev 4)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/2n6517-d.pdf",
+   "used_for": "pin list (1 Emitter, 2 Base, 3 Collector), VCEO 350 V, IC 500 mA, PC 625 mW"
+  }
+ ],
+ "code": {
+  "title": "Switch an LED",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_2n6517/switch_2n6517.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "1 kOhm"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

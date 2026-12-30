@@ -1,0 +1,143 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-16-channel-pwm-driver",
+  "name": "Grove 16-channel PWM driver (PCA9685)",
+  "category": "module",
+  "summary": "A 16-channel, 12-bit PWM driver on an I2C Grove board. It drives up to 16 servos or LEDs from two I2C wires.",
+  "interfaces": [
+   "I2C",
+   "PWM"
+  ],
+  "specs": [
+   [
+    "PWM chip",
+    "NXP PCA9685, 16 channels, 12-bit (wiki)"
+   ],
+   [
+    "MCU operating voltage",
+    "3.3 V / 5 V (wiki item table)"
+   ],
+   [
+    "PWM supply voltage",
+    "2.3 V to 5.5 V (wiki item table)"
+   ],
+   [
+    "Tolerant inputs",
+    "5.5 V (wiki item table)"
+   ],
+   [
+    "Output current per LEDn",
+    "25 mA (wiki item table)"
+   ],
+   [
+    "Ground supply current",
+    "400 mA (wiki item table)"
+   ],
+   [
+    "I2C address range",
+    "0x40 to 0x7F, default 0x7F (wiki address section)"
+   ],
+   [
+    "Bus speed",
+    "1 MHz Fast-mode Plus (wiki features)"
+   ],
+   [
+    "Size",
+    "60 x 40 x 18 mm (wiki item table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (black lead).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Logic supply, 3.3 V or 5 V (wiki pin out: 'you can use 5V or 3.3V'). Item table: MCU operating voltage 3.3 V / 5 V.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (white lead in the wiki's wiring table). Connect to the board's SDA pin.",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock (yellow lead in the wiki's wiring table). Connect to the board's SCL pin.",
+    "tags": []
+   },
+   {
+    "id": "V_PWM",
+    "name": "V_PWM",
+    "kind": "power",
+    "text": "PWM power input: 2.3 to 5.5 V (wiki item table). The wiki says to offer external power on the Power In port when a servo is used.",
+    "tags": [],
+    "accepts": [
+     2.3,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "pca9685",
+    "name": "PCA9685 PWM driver",
+    "text": "NXP PCA9685 16-channel 12-bit I2C PWM driver. The 16 output groups (P1 to P16) are on the board's header rows."
+   }
+  ],
+  "gotchas": [
+   "The 16 output groups each carry a PWM pin, a 5 V pin and a ground pin (wiki). Only the I2C and power pins are modelled here.",
+   "The wiki says the address pads are all high by default (0x7F). Pulling a pad to GND changes the address; it does not take effect until power-up.",
+   "Servos draw more than the Uno's 5 V pin can supply. Power the servos from V_PWM with an external supply, as the wiki says."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove 16 Channel PWM Driver PCA9685",
+    "url": "https://wiki.seeedstudio.com/Grove-16-Channel_PWM_Driver-PCA9685/",
+    "used_for": "chip, I2C address 0x40-0x7F, default 0x7F, item table (3.3/5 V, 2.3-5.5 V PWM supply, 25 mA per LEDn, 60x40x18 mm), 16 output groups, power-in note"
+   }
+  ],
+  "model_notes": "Outline is the wiki's dimension figure (60 x 40 x 18 mm). The 16 output headers are drawn as the board's edge without individual pads: their names are in the text only. The I2C Grove socket follows the wiki's Grove socket order. [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+  "code": {
+   "title": "Scan the PCA9685 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_pca9685/scan_pca9685.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-16-channel-pwm-driver/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-16-channel-pwm-driver/model.glb"
+ }
+}

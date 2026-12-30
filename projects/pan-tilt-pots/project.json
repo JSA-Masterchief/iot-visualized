@@ -1,0 +1,89 @@
+{
+  "id": "pan-tilt-pots",
+  "title": "Pan and tilt with two knobs",
+  "summary": "Two potentiometers aim a two-servo pan and tilt head: one knob turns it left and right, the other up and down.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "pan_pot",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "tilt_pot",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "pan_servo",
+      "id": "servo-sg90"
+    },
+    {
+      "ref": "tilt_servo",
+      "id": "servo-sg90"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pan_pot:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "pan_pot:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "pan_pot:CW",
+      "to": "5V"
+    },
+    {
+      "from": "tilt_pot:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "tilt_pot:WIPER",
+      "to": "A1"
+    },
+    {
+      "from": "tilt_pot:CW",
+      "to": "5V"
+    },
+    {
+      "from": "pan_servo:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pan_servo:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "pan_servo:SIG",
+      "to": "D9"
+    },
+    {
+      "from": "tilt_servo:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "tilt_servo:GND",
+      "to": "GND_3"
+    },
+    {
+      "from": "tilt_servo:SIG",
+      "to": "D10"
+    }
+  ],
+  "steps": [
+    "Wire the pan pot: CCW leg to GND_1, wiper to A0, CW leg to 5V. Wire the tilt pot the same way, with its wiper on A1.",
+    "Wire the pan servo: SIG to D9, VCC to 5V, GND to GND_2. Wire the tilt servo: SIG to D10, VCC to 5V, GND to GND_3.",
+    "Two servos on the Uno's 5 V pin can reset the board when both move. Use a 5 V supply with the grounds joined for real use.",
+    "Install 'Servo' from the Library Manager, then upload pan_tilt.ino.",
+    "Turn the pan knob: the first servo sweeps 0 to 180 degrees. Turn the tilt knob: the second one follows."
+  ],
+  "code": {
+    "file": "code/pan_tilt_pots/pan_tilt_pots.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Servo"
+    ]
+  }
+}

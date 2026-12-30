@@ -1,0 +1,115 @@
+{
+  "id": "scrolling-message-lcd",
+  "title": "Scrolling message board",
+  "summary": "Two buttons flip through three messages on a 16x2 LCD, and a long message scrolls across the screen.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "next",
+      "id": "push-button"
+    },
+    {
+      "ref": "prev",
+      "id": "push-button"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "contrast",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "next:1a",
+      "to": "D6"
+    },
+    {
+      "from": "next:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "prev:1a",
+      "to": "D7"
+    },
+    {
+      "from": "prev:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "contrast:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "contrast:CW",
+      "to": "5V"
+    },
+    {
+      "from": "contrast:WIPER",
+      "to": "lcd:V0"
+    }
+  ],
+  "steps": [
+    "Wire the next button: one leg to D6, diagonal leg to GND_2. Wire the previous button: one leg to D7, diagonal leg to GND_2.",
+    "Wire the LCD and its contrast pot as in the squeeze meter project.",
+    "Upload scrolling_message.ino. The first message appears and the long one scrolls across the screen.",
+    "Press next (D6) and previous (D7) to flip between messages.",
+    "Try: add your own message to the MESSAGES list, keeping each one under 40 characters."
+  ],
+  "code": {
+    "file": "code/scrolling_message_lcd/scrolling_message_lcd.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "LiquidCrystal"
+    ]
+  }
+}

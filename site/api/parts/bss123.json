@@ -1,0 +1,106 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bss123",
+  "name": "BSS123 N-channel MOSFET (SOT-23)",
+  "category": "basic",
+  "summary": "A 100 V, 170 mA N-channel MOSFET in a SOT-23 package from onsemi. A small switch for low-current loads and logic signals.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "N-channel MOSFET, SOT-23"
+   ],
+   [
+    "Drain-source voltage (VDSS)",
+    "100 V (datasheet, maximum ratings)"
+   ],
+   [
+    "Drain current, continuous",
+    "0.17 A (datasheet, maximum ratings)"
+   ],
+   [
+    "Gate-source voltage, continuous",
+    "+/-20 V (datasheet, maximum ratings)"
+   ],
+   [
+    "RDS(on)",
+    "6 Ohm (datasheet, front page)"
+   ],
+   [
+    "Package",
+    "SOT-23 (case 318, style 21)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "lead",
+    "text": "Pin 1. Insulated gate. Put a series resistor in the gate lead.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "S",
+    "name": "Source",
+    "kind": "lead",
+    "text": "Pin 2. To GND in a low-side switch.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "Drain",
+    "kind": "lead",
+    "text": "Pin 3. The low side of the load goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The N-channel MOSFET chip. Pin 1 is the gate, at the lower left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is G, S, D (1, 2, 3) from the datasheet's pin assignment drawing: drain is pin 3 at the top of the drawing.",
+   "At 170 mA and 6 Ohm RDS(on) it is for small loads only: LEDs, logic levels, small relays.",
+   "The datasheet has no gate overvoltage rating beyond +/-20 V VGS and the ESD note (note 4): handle the gate pin carefully."
+  ],
+  "wiring": [
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:D7",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "S",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi BSS123LT1G datasheet (PDF, BSS123LT1/D Rev 13)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/bss123lt1-d.pdf",
+    "used_for": "pin assignment (1 Gate, 2 Source, 3 Drain), VDSS 100 V, ID 0.17 A, VGS +/-20 V, RDS(on) 6 Ohm"
+   }
+  ],
+  "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+  "code": {
+   "title": "Switch a small load",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_bss123/switch_bss123.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bss123/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bss123/model.glb"
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "id": "seeed-grove-slide-potentiometer",
+ "name": "Grove slide potentiometer (10 kohm)",
+ "category": "basic",
+ "summary": "A linear slide pot on a Grove board. Its wiper voltage runs from 0 V to Vcc as the slider moves end to end.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Total resistance",
+   "10 kohm, tolerance ±20 % (wiki table)"
+  ],
+  [
+   "Stroke length",
+   "30 mm (wiki table)"
+  ],
+  [
+   "Voltage (DC)",
+   "3.3 V, 5.0 V; 30 V listed as the rating (wiki table)"
+  ],
+  [
+   "Current",
+   "30 mA (wiki table)"
+  ],
+  [
+   "Dimension",
+   "24 x 60 mm (wiki table)"
+  ],
+  [
+   "Rotational (slide) life",
+   "more than 15,000 cycles (wiki table)"
+  ],
+  [
+   "Taper",
+   "linear (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 3.3 V or 5 V (wiki table: Voltage 3.3 V, 5.0 V).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not used (white lead).",
+   "tags": []
+  },
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "analog",
+   "text": "Wiper output, 0 V at GND to Vcc at the other end (wiki).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "pot",
+   "name": "Linear slide potentiometer",
+   "text": "A 10 kohm linear slide pot with a 30 mm stroke."
+  }
+ ],
+ "gotchas": [
+  "The output runs from 0 V to Vcc (wiki), so it tracks the supply: read it with the same reference as the Uno.",
+  "The wiki gives 10 kohm with ±20 % tolerance, so two pots can read differently at the same position. Calibrate end to end.",
+  "The wiki lists 30 V as the rating (wiki table), but the Grove board is meant for 3.3 V or 5 V logic."
+ ],
+ "model_notes": "Outline is the wiki's dimension (24 x 60 mm). The slider and track are simplified boxes placed by eye. The Grove socket follows the wiki's Grove socket order. [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove Slide Potentiometer",
+   "url": "https://wiki.seeedstudio.com/Grove-Slide_Potentiometer/",
+   "used_for": "10 kohm linear, 30 mm stroke, 3.3/5 V, 30 mA, 24x60 mm, 15,000 cycles, output 0 V to Vcc, voltage-divider use with A0"
+  }
+ ],
+ "code": {
+  "title": "Read the slide pot on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_slide_a0/read_slide_a0.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

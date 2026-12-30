@@ -1,0 +1,107 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pc817",
+  "name": "PC817 phototransistor optocoupler",
+  "category": "basic",
+  "summary": "A 4-pin optocoupler: an infrared LED on the input side and a phototransistor on the output side, . The input is driven from the Uno, the output switches a second circuit with its own ground.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Package",
+    "DIP-4 (4-pin)"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "80 V (datasheet, absolute maximum)"
+   ],
+   [
+    "Current transfer ratio (CTR)",
+    "50 % min at IF 5 mA, VCE 5 V (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A",
+    "name": "LED anode",
+    "kind": "anode",
+    "text": "Pin 1. Input side. Through a 330 Ohm resistor from a digital pin when driving the LED.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "K",
+    "name": "LED cathode",
+    "kind": "cathode",
+    "text": "Pin 2. Input side. To the Uno's GND.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Phototransistor emitter",
+    "kind": "lead",
+    "text": "Pin 3. Output side. To the output circuit's ground.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Phototransistor collector",
+    "kind": "lead",
+    "text": "Pin 4. Output side. Pull up to the output supply through a resistor (about 10 kOhm) to read the output.",
+    "tags": [
+     "pin 4"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "LED and phototransistor",
+    "text": "An infrared LED and a phototransistor face each other inside the clear body. The output is isolated from the input."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 mark",
+    "text": "The dot or notch on the body marks pin 1; count the other pins from it."
+   }
+  ],
+  "gotchas": [
+   "The input and output sides share no electrical connection: the output needs its own supply and ground.",
+   "Pin order is anode, cathode, emitter, collector (1 to 4), as listed in the datasheet's pin table.",
+   "CTR varies a lot between units (50 % to 600 %). Design for the low end of the range."
+  ],
+  "wiring": [
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D7",
+    "via": "330 Ohm"
+   },
+   {
+    "pin": "K",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Sharp PC817 datasheet (PDF)",
+    "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8886/PC817X.pdf",
+    "used_for": "pin order (1 Anode, 2 Cathode, 3 Emitter, 4 Collector), VCEO 80 V, CTR 50 % min at 5 mA"
+   }
+  ],
+  "model_notes": "DIP-4 outline and 2.54 mm pin pitch from KiCad's DIP-4 footprint geometry; the body is a simple box, approximate.",
+  "code": {
+   "title": "Drive the LED",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/drive_pc817/drive_pc817.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pc817/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pc817/model.glb"
+ }
+}

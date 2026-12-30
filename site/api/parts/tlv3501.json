@@ -1,0 +1,173 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tlv3501",
+  "name": "TLV3501 single comparator with shutdown (SOIC-8)",
+  "category": "ic",
+  "summary": "A fast single comparator with a shutdown pin that idles the device. It runs from 2.2 V to 5.5 V, so it works from a 5 V Uno.",
+  "interfaces": [
+   "Analog",
+   "Logic"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "2.2 V to 5.5 V (datasheet recommended operating conditions)"
+   ],
+   [
+    "Supply",
+    "2.2 V to 5.5 V (datasheet recommended operating conditions)"
+   ],
+   [
+    "Shutdown",
+    "Active-low SHDN pin (datasheet table)"
+   ],
+   [
+    "Package",
+    "SOIC-8 (D, pin functions table)"
+   ],
+   [
+    "Package",
+    "SOIC-8 (D)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "NC1",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No internal connection. Can be left floating (datasheet pin functions table).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "INN",
+    "name": "-IN",
+    "kind": "sig_in",
+    "text": "Inverting input (pin 2).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "INP",
+    "name": "+IN",
+    "kind": "sig_in",
+    "text": "Non-inverting input (pin 3).",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VNEG",
+    "name": "V-",
+    "kind": "gnd",
+    "text": "Negative supply, or ground for a single supply (pin 4).",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "NC2",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No internal connection. Can be left floating (datasheet pin functions table).",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "sig_out",
+    "text": "Comparator output (pin 6). Push-pull: it swings between V- and V+.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VPOS",
+    "name": "V+",
+    "kind": "power",
+    "text": "Positive supply (pin 7). Supply range 2.2 V to 5.5 V (datasheet recommended operating conditions).",
+    "tags": [
+     "pin 7",
+     "2.2-5.5 V"
+    ],
+    "accepts": [
+     2.2,
+     5.5
+    ]
+   },
+   {
+    "id": "SHDN",
+    "name": "SHDN",
+    "kind": "sig_in",
+    "text": "Shutdown, active low (pin 8). Pull it below V+ minus 1.7 V to enable the comparator, or above V+ minus 0.9 V to disable it (datasheet recommended operating conditions).",
+    "tags": [
+     "pin 8"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Single comparator with shutdown, SOIC-8 (TI datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "SHDN is not a fixed input: leaving it floating does not guarantee the comparator is enabled. Tie it to V- to keep the comparator on, or drive it as the datasheet describes.",
+   "NC pins 1 and 5 are not connected. Leave them open.",
+   "Comparators have no feedback. Add hysteresis with a resistor from OUT to +IN if the output chatters near the threshold."
+  ],
+  "wiring": [
+   {
+    "pin": "VPOS",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VNEG",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "OUT",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "SHDN",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI TLV3501 datasheet SBOS321E (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+    "used_for": "Pin functions table and figure (SOIC: 1 NC, 2 -IN, 3 +IN, 4 V-, 5 NC, 6 OUT, 7 V+, 8 SHDN); recommended operating conditions (VS 2.2 V min, 5.5 V max), SHDN thresholds"
+   },
+   {
+    "label": "KiCad footprint SOIC-8_3.9x4.9mm_P1.27mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOIC-8_3.9x4.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-8 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet. Pin order is from the TI pin functions table (rendered page 3 read to confirm the D package drawing).",
+  "code": {
+   "title": "Comparator demo",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tlv3501_demo/tlv3501_demo.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tlv3501/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tlv3501/model.glb"
+ }
+}

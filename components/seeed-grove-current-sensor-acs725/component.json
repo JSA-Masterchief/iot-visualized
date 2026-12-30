@@ -1,0 +1,118 @@
+{
+ "id": "seeed-grove-current-sensor-acs725",
+ "name": "Grove 10 A DC current sensor (ACS725)",
+ "category": "sensor",
+ "summary": "An ACS725 current sensor on a Grove board. It measures up to 10 A DC through screw terminals and gives an analog voltage that follows the current.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply voltage",
+   "3.3 V / 5 V (wiki specification table)"
+  ],
+  [
+   "Current sensing range",
+   "0 to 10 A (wiki specification table)"
+  ],
+  [
+   "Sensitivity",
+   "264 mV/A typical (wiki specification table)"
+  ],
+  [
+   "Working voltage (isolation)",
+   "less than 400 V (wiki specification table)"
+  ],
+  [
+   "Operating temperature",
+   "-40 °C to 150 °C (wiki specification table)"
+  ],
+  [
+   "Output interface",
+   "analog (wiki specification table)"
+  ],
+  [
+   "Input interface",
+   "screw terminal (wiki specification table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 3.3 V or 5 V (wiki specification table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected (standard Grove socket; the wiki gives no colour map).",
+   "tags": []
+  },
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "analog",
+   "text": "Analog output read on A0 (wiki: 'Connect the Grove - 10A DC Current Sensor(ACS725) to the A0 port'). Sensitivity 264 mV/A typical.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "acs725",
+   "name": "ACS725 current sensor",
+   "text": "The ACS725 current sensor chip on the Grove board (wiki: 0 to 10 A, 264 mV/A typical)."
+  }
+ ],
+ "gotchas": [
+  "The wiki rates it to 10 A and 264 mV/A typical (wiki). Above 10 A the output is outside the spec, so do not run it past its range.",
+  "The current conductor goes through the screw terminals, not the Grove socket: wire the measured circuit to the screw terminals (wiki step 2).",
+  "The wiki gives 264 mV/A typical but no zero-current offset. Measure the output at 0 A yourself before you convert readings to amps."
+ ],
+ "model_notes": "The wiki gives no board size and no colour map. The screw-terminal pins are not modelled (the wiki's pinout is an image). The socket order is the standard Grove order, so the NC lead is an assumption. [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove 10A DC Current Sensor ACS725",
+   "url": "https://wiki.seeedstudio.com/Grove-10A_DC_Current_Sensor-ACS725/",
+   "used_for": "supply 3.3/5 V, 0-10 A, 264 mV/A typical, working voltage <400 V, -40 to 150 C, analog output, screw terminal input, A0 port step"
+  }
+ ],
+ "code": {
+  "title": "Read the ACS725 output on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_acs725_a0/read_acs725_a0.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

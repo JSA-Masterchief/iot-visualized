@@ -1,0 +1,69 @@
+{
+  "id": "gas-alarm",
+  "title": "Gas level alarm",
+  "summary": "An MQ-2 gas sensor learns the clean-air level for a minute on power-up, then sounds the buzzer when the reading rises well above it.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "gas",
+      "id": "seeed-grove-gas-mq2"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "light",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "gas:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "gas:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "gas:SIG",
+      "to": "A0"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D6"
+    },
+    {
+      "from": "light:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "light:K",
+      "to": "GND_3"
+    }
+  ],
+  "steps": [
+    "Wire the Grove MQ-2 sensor: VCC to 5V, GND to GND_1, SIG to A0.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_2, SIG to D6.",
+    "Wire the LED: anode through 220 Ohm to D9, cathode to GND_3.",
+    "Power the board in clean air and leave it for a minute: the sketch averages its readings to set the baseline.",
+    "Open the Serial Monitor at 9600 baud. Breathe on the sensor or hold a sealed bottle of cleaning spirit near it: the reading rises a little. Do not test with real gas.",
+    "The sensor needs many hours to warm up properly (the wiki says over 24 hours), so the baseline drifts. This is a demo, not a safety device."
+  ],
+  "code": {
+    "file": "code/gas_alarm/gas_alarm.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

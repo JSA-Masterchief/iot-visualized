@@ -1,0 +1,57 @@
+{
+  "id": "sound-mood-neopixel",
+  "title": "Sound mood light",
+  "summary": "A sound sensor measures how loud the room is, and one WS2812B LED turns from green through to red as the noise rises.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "ear",
+      "id": "seeed-grove-sound-sensor"
+    },
+    {
+      "ref": "mood",
+      "id": "ws2812b"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "ear:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "ear:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "ear:SIG",
+      "to": "A0"
+    },
+    {
+      "from": "mood:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "mood:VSS",
+      "to": "GND_2"
+    },
+    {
+      "from": "mood:DIN",
+      "to": "D6"
+    }
+  ],
+  "steps": [
+    "Wire the Grove sound sensor: VCC to 5V, GND to GND_1, SIG to A0.",
+    "Wire the WS2812B: VDD to 5V, VSS to GND_2, DIN to D6. The DOUT pin stays empty. A longer strip would chain from DOUT.",
+    "Install 'Adafruit NeoPixel' from the Library Manager, then upload sound_mood.ino.",
+    "Stay quiet: the LED glows green. Clap or talk: it moves through yellow to red.",
+    "Try: change the 300 and 700 in the map() call after you see the level your room gives."
+  ],
+  "code": {
+    "file": "code/sound_mood_neopixel/sound_mood_neopixel.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit NeoPixel"
+    ]
+  }
+}

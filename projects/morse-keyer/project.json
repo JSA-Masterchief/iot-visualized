@@ -1,0 +1,65 @@
+{
+  "id": "morse-keyer",
+  "title": "Morse code keyer",
+  "summary": "Tap a button in dots and dashes: the LED and buzzer sound each symbol, and the letter appears in the Serial Monitor.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "key",
+      "id": "push-button"
+    },
+    {
+      "ref": "light",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "key:1a",
+      "to": "D2"
+    },
+    {
+      "from": "key:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "light:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "light:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_3"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D6"
+    }
+  ],
+  "steps": [
+    "Wire the key: one leg to D2, diagonal leg to GND_1.",
+    "Wire the LED: anode through 220 Ohm to D9, cathode to GND_2. Wire the Grove buzzer: VCC to 5V, GND to GND_3, SIG to D6.",
+    "Upload morse_keyer.ino and open the Serial Monitor at 9600 baud.",
+    "Press briefly for a dot (under 250 ms) and longer for a dash. Pause 700 ms or more between letters.",
+    "Send S (three dots) and then O (three dashes). The Monitor prints each letter after the pause that ends it.",
+    "Try: change DOT_MS to slow down or speed up the keying."
+  ],
+  "code": {
+    "file": "code/morse_keyer/morse_keyer.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

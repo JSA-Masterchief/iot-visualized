@@ -1,0 +1,90 @@
+{
+ "id": "uf4005",
+ "name": "UF4005 ultrafast rectifier (1 A, 600 V)",
+ "category": "basic",
+ "summary": "A 600 V, 1 A ultrafast rectifier in a DO-41 body (reverse recovery about 75 ns). For switching power supplies and inverters.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Repetitive peak reverse voltage (VRRM)",
+   "600 V (table, Vishay 88755)"
+  ],
+  [
+   "Average forward current (IF(AV))",
+   "1.0 A at 55 C, 0.375 in leads (table)"
+  ],
+  [
+   "Peak forward surge (IFSM)",
+   "30 A, 8.3 ms half sine (table)"
+  ],
+  [
+   "Forward voltage (VF)",
+   "1.7 V at 1.0 A (table: 1.0 V for UF4001-4004, 1.7 V for UF4005-4007)"
+  ],
+  [
+   "Reverse recovery time (trr)",
+   "75 ns, IF 0.5 A, IR 1.0 A (table: 50 ns for UF4001-4004, 75 ns for UF4005-4007)"
+  ],
+  [
+   "Package",
+   "DO-41 (DO-204AL)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "Anode",
+   "kind": "anode",
+   "text": "The end without the band.",
+   "tags": [
+    "no band"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Cathode",
+   "kind": "cathode",
+   "text": "The end with the band. The band marks the cathode.",
+   "tags": [
+    "band"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "band",
+   "name": "Cathode band",
+   "text": "Marks the cathode end."
+  },
+  {
+   "id": "die",
+   "name": "Silicon junction",
+   "text": "A fast-recovery junction."
+  }
+ ],
+ "gotchas": [
+  "Ultrafast means a short reverse recovery, which matters in a switching supply. A slow 1N400x in the same place will run hot.",
+  "The forward drop is higher than a Schottky (1.0 to 1.7 V vs about 0.4 V).",
+  "Band is the cathode. The datasheet's trr test is at 0.5 A forward and 1.0 A reverse."
+ ],
+ "model_notes": "Body size from the DO-41 outline on the rectifier sheet; lead spacing approximate.",
+ "sources": [
+  {
+   "label": "Vishay UF4001 - UF4007 datasheet (doc 88755, PDF; mirror)",
+   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2607/UF4001%20thru%20UF4007.pdf",
+   "used_for": "VRRM 600 V, IF(AV) 1.0 A, IFSM 30 A, VF 1.7 V, trr 75 ns, DO-204AL (DO-41) case, cathode band"
+  }
+ ],
+ "code": {
+  "title": "Flyback diode",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/flyback_uf4005/flyback_uf4005.ino"
+ },
+ "wiring": []
+}

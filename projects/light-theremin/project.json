@@ -1,0 +1,57 @@
+{
+  "id": "light-theremin",
+  "title": "Light theremin",
+  "summary": "An LDR divider sets the pitch of a buzzer: wave your hand over the sensor and the note drops.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "ldr",
+      "id": "ldr-gl5528"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "ldr:L1",
+      "to": "5V"
+    },
+    {
+      "from": "ldr:L2",
+      "to": "A0"
+    },
+    {
+      "from": "ldr:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D8"
+    }
+  ],
+  "steps": [
+    "Wire the LDR as a voltage divider: one leg to 5V, the other leg to A0.",
+    "Add a 10 kOhm resistor from the same A0 leg to GND_1. Together they make a divider whose middle reads brighter as light rises.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_2, SIG to D8.",
+    "Upload light_theremin.ino and open the Serial Monitor at 9600 baud to see the raw light reading.",
+    "Hold your hand over the LDR: the raw value falls and the pitch drops. Uncover it and the note rises.",
+    "Try: change the map() limits if your room is darker or brighter than the sketch expects."
+  ],
+  "code": {
+    "file": "code/light_theremin/light_theremin.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "pir-visitor-counter",
+  "title": "Visitor counter",
+  "summary": "A PIR motion sensor counts each person who walks past, and the total shows on a 16x2 LCD.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "pir",
+      "id": "seeed-grove-pir-motion"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "contrast",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pir:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pir:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "pir:SIG",
+      "to": "A1"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "contrast:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "contrast:CW",
+      "to": "5V"
+    },
+    {
+      "from": "contrast:WIPER",
+      "to": "lcd:V0"
+    }
+  ],
+  "steps": [
+    "Wire the Grove PIR sensor: VCC to 5V, GND to GND_1, SIG to A1. A1 is read as a digital input here, and D2 is taken by the LCD.",
+    "Wire the LCD in 4-bit mode and its contrast pot exactly as in the squeeze meter project.",
+    "Install 'LiquidCrystal' if needed, then upload visitor_counter.ino.",
+    "Wait about a minute for the sensor to settle. Walk past it: the count goes up by one each time.",
+    "Stay still in front of it: the count does not change, because the sensor only reacts to movement.",
+    "Try: change the 3000 ms pause so a group walking together counts as one visit."
+  ],
+  "code": {
+    "file": "code/pir_visitor_counter/pir_visitor_counter.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "LiquidCrystal"
+    ]
+  }
+}

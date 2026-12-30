@@ -1,0 +1,150 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp6002",
+  "name": "MCP6002 dual 1 MHz rail-to-rail op amp",
+  "category": "ic",
+  "summary": "Two general-purpose CMOS op amps in one 8-pin DIP. Rail-to-rail input and output, 1.8 V to 6 V single supply.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "1.8 V to 6.0 V (datasheet features)"
+   ],
+   [
+    "Gain bandwidth",
+    "1 MHz typical (datasheet features)"
+   ],
+   [
+    "Quiescent current",
+    "100 uA typical per amplifier (datasheet features)"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VOUTA",
+    "name": "VOUTA",
+    "kind": "sig_out",
+    "text": "Output of op amp A.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VINAN",
+    "name": "VINA-",
+    "kind": "sig_in",
+    "text": "Inverting input of op amp A.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "VINAP",
+    "name": "VINA+",
+    "kind": "sig_in",
+    "text": "Non-inverting input of op amp A.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Negative supply. Ground for a single supply.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "VINBP",
+    "name": "VINB+",
+    "kind": "sig_in",
+    "text": "Non-inverting input of op amp B.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "VINBN",
+    "name": "VINB-",
+    "kind": "sig_in",
+    "text": "Inverting input of op amp B.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "VOUTB",
+    "name": "VOUTB",
+    "kind": "sig_out",
+    "text": "Output of op amp B.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Positive supply, 1.8 V to 6.0 V (datasheet features).",
+    "tags": [
+     "pin 8",
+     "1.8-6.0 V"
+    ],
+    "accepts": [
+     1.8,
+     6.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two CMOS op amps sharing one supply (Microchip datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Both amplifiers share VDD and VSS. Tie the inputs of an unused amplifier to a voltage inside the supply range, and its output to its inverting input, so it does not oscillate.",
+   "The pin order has VSS on pin 4 and VDD on pin 8, the same as an LM358, so an LM358 footprint fits, but the MCP6002 maximum supply is only 6 V.",
+   "Not a 12 V or 15 V part. 6.0 V is the top of the range in the datasheet."
+  ],
+  "sources": [
+   {
+    "label": "Microchip MCP6001/1R/1U/2/4 datasheet DS20001733L (PDF)",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf",
+    "used_for": "Package Types drawing on page 1 (MCP6002, 8-lead PDIP, SOIC, MSOP: 1 VOUTA, 2 VINA-, 3 VINA+, 4 VSS, 5 VINB+, 6 VINB-, 7 VOUTB, 8 VDD); supply range in the features list"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the Microchip datasheet.",
+  "code": {
+   "title": "Op amp, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mcp6002_note/mcp6002_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp6002/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp6002/model.glb"
+ }
+}

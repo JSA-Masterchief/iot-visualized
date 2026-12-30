@@ -1,0 +1,56 @@
+{
+  "id": "wave-switch",
+  "title": "Wave to switch the light",
+  "summary": "Wave a hand in front of an ultrasonic sensor to toggle an LED. Hold your hand still and it does not toggle again.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "sonar",
+      "id": "hc-sr04"
+    },
+    {
+      "ref": "light",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "sonar:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "sonar:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "sonar:TRIG",
+      "to": "D2"
+    },
+    {
+      "from": "sonar:ECHO",
+      "to": "D3"
+    },
+    {
+      "from": "light:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "light:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the HC-SR04: VCC to 5V, GND to GND_1, TRIG to D2, ECHO to D3.",
+    "Wire the LED: anode through 220 Ohm to D9, cathode to GND_2.",
+    "Upload wave_switch.ino. Hold a hand about 5 to 12 cm from the sensor and take it away.",
+    "Each wave toggles the LED once. The hand has to leave the zone before the next wave counts.",
+    "Try: change NEAR_CM to set the distance the wave has to reach."
+  ],
+  "code": {
+    "file": "code/wave_switch/wave_switch.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

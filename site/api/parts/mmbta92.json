@@ -1,0 +1,98 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mmbta92",
+  "name": "MMBTA92 PNP high-voltage transistor (SOT-23)",
+  "category": "basic",
+  "summary": "A -300 V PNP transistor in a SOT-23 package for high-voltage small-signal use, with a -500 mA collector current rating. Pin order is B-E-C.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP high-voltage, SOT-23 (TO-236AF)"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "-300 V for MMBTA92 (datasheet, maximum ratings)"
+   ],
+   [
+    "Collector current, continuous",
+    "-500 mA (datasheet, maximum ratings)"
+   ],
+   [
+    "Total device dissipation, FR-5 board",
+    "225 mW at TA = 25 C (datasheet, thermal characteristics)"
+   ],
+   [
+    "Package",
+    "SOT-23 (TO-236AF), case 318 style 6"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 1. Pull it toward ground through a series resistor to switch on.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 2. To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 3. The load's high side goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The PNP chip in the SOT-23 body. Pin 1 is the base, at the lower left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is 1 Base, 2 Emitter, 3 Collector on the datasheet's pin drawing. The MMBTA93 has -200 V: check the part number.",
+   "A PNP is a high-side switch: pull the base toward ground to turn the load on.",
+   "Use a base resistor. Keep the load small: the power limit is 225 mW on FR-5."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi MMBTA92LT1 datasheet (PDF, MMBTA92LT1/D)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbta92lt1-d.pdf",
+    "used_for": "pin drawing (1 BASE, 2 EMITTER, 3 COLLECTOR), VCEO -300 V (MMBTA92), IC -500 mA, PD 225 mW"
+   }
+  ],
+  "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+  "code": {
+   "title": "High-side switch",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_mmbta92/highside_mmbta92.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mmbta92/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mmbta92/model.glb"
+ }
+}

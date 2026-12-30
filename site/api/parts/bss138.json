@@ -1,0 +1,102 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bss138",
+  "name": "BSS138 N-channel MOSFET (SOT-23)",
+  "category": "basic",
+  "summary": "A small N-channel MOSFET in a SOT-23 package, rated 50 V and 0.22 A. A common choice for switching a low-current load or shifting logic levels.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "N-channel enhancement MOSFET, SOT-23"
+   ],
+   [
+    "Drain-source voltage (VDSS)",
+    "50 V (datasheet, maximum ratings table)"
+   ],
+   [
+    "Drain current, continuous",
+    "0.22 A (datasheet, maximum ratings table)"
+   ],
+   [
+    "Power dissipation",
+    "0.36 W (datasheet, note 1: FR-4 PCB; derate 2.8 mW/C above 25 C)"
+   ],
+   [
+    "Package",
+    "SOT-23, 3 leads"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "lead",
+    "text": "Pin 1. Insulated: it needs almost no current, but its input capacitance must be charged. Put a series resistor in the gate lead.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "S",
+    "name": "Source",
+    "kind": "lead",
+    "text": "Pin 2. To GND in a low-side switch.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "Drain",
+    "kind": "lead",
+    "text": "Pin 3. The low side of the load goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The N-channel MOSFET chip in the SOT-23 body. Pin 1 is the gate, at the lower left."
+   }
+  ],
+  "gotchas": [
+   "The pin order on the datasheet drawing is 1 Gate, 2 Source, 3 Drain: not the drain-first order of many TO-220 parts.",
+   "The drain current is 0.22 A: keep loads small (an LED or a small relay coil is fine, a motor is not).",
+   "Put a series resistor (about 100 to 220 Ohm) in the gate lead to limit the current from the Uno pin."
+  ],
+  "wiring": [
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:D7",
+    "via": "220 Ohm"
+   },
+   {
+    "pin": "S",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi BSS138 datasheet (PDF, BSS138/D)",
+    "url": "https://www.onsemi.com/pdf/datasheet/bss138-d.pdf",
+    "used_for": "pin order (package drawing: 1 Gate, 2 Source, 3 Drain), VDSS 50 V, ID 0.22 A, PD 0.36 W"
+   }
+  ],
+  "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+  "code": {
+   "title": "Switch a small load",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_bss138/switch_bss138.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bss138/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bss138/model.glb"
+ }
+}

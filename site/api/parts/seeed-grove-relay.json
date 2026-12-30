@@ -1,0 +1,115 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-relay",
+  "name": "Grove relay (single channel)",
+  "category": "output",
+  "summary": "A single-channel relay on a Grove board. A HIGH on SIG closes the relay, so a low-voltage pin can switch a higher-voltage circuit.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "V1.1: 5 V; V1.2: 3.3 V to 5 V (wiki table)"
+   ],
+   [
+    "Operating current",
+    "V1.1: 60 mA; V1.2: 100 mA (wiki table)"
+   ],
+   [
+    "Max switching voltage",
+    "250 VAC / 30 VDC (wiki table)"
+   ],
+   [
+    "Max switching current",
+    "5 A (wiki table)"
+   ],
+   [
+    "Relay life",
+    "100,000 cycles (wiki table)"
+   ],
+   [
+    "Indicator",
+    "LED lights when the contacts close (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (black lead).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 3.3 V to 5 V for V1.2 (wiki table: V1.1 is 5 V only).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not used (white lead, per the standard Grove socket).",
+    "tags": []
+   },
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "sig_in",
+    "text": "Control input. HIGH closes the relay (wiki demo: digitalWrite(4, HIGH) turns the relay on).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "relay",
+    "name": "Relay coil and contacts",
+    "text": "A small coil-operated relay on a Grove board. The coil is driven by SIG through a transistor on the board."
+   }
+  ],
+  "gotchas": [
+   "Switching mains loads is dangerous. The wiki rates it for 250 VAC / 30 VDC at 5 A. Keep mains wiring enclosed and isolated.",
+   "Use V1.2 for 3.3 V logic: V1.1 needs 5 V (wiki table). Check the version printed on the board.",
+   "The wiki's demo drives SIG HIGH to close the relay and LOW to open it. Do not expect the relay to hold state on reset."
+  ],
+  "wiring": [
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove Relay",
+    "url": "https://wiki.seeedstudio.com/Grove-Relay/",
+    "used_for": "V1.1 5 V 60 mA and V1.2 3.3-5 V 100 mA, 250 VAC/30 VDC and 5 A, 100,000 cycles, LED indicator, D4 wiring, HIGH=on demo sketch"
+   }
+  ],
+  "model_notes": "The wiki gives no board size, so the 40 x 30 mm outline is approximate. The screw terminals are not named in the wiki's text, so they are not modelled. The Grove socket follows the wiki's Grove socket order. [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+  "code": {
+   "title": "Toggle the relay on D4",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/toggle_relay_d4/toggle_relay_d4.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-relay/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-relay/model.glb"
+ }
+}

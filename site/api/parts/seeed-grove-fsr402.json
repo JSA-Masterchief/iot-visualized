@@ -1,0 +1,119 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-fsr402",
+  "name": "Grove round force sensor (FSR402)",
+  "category": "sensor",
+  "summary": "A force-sensing resistor that changes its resistance as you press it. The voltage it gives rises with the force, for about 0.2 N to 20 N.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Working voltage",
+    "3.3 V / 5 V (wiki item table)"
+   ],
+   [
+    "Force sensitivity range",
+    "0.2 N to 20 N (wiki item table)"
+   ],
+   [
+    "Analog output",
+    "0 to 650 (wiki item table, ADC counts)"
+   ],
+   [
+    "Non-actuated resistance",
+    "more than 10 Mohm (wiki item table)"
+   ],
+   [
+    "Minimum resistance",
+    "1 kohm (wiki item table)"
+   ],
+   [
+    "Device rise time",
+    "less than 3 us (wiki item table)"
+   ],
+   [
+    "Size",
+    "75 x 20 x 11 mm (wiki item table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (black lead).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 3.3 V or 5 V (wiki item table).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not connected (white lead, per the wiki's wiring table).",
+    "tags": []
+   },
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "analog",
+    "text": "Analog output on the yellow lead, read on A0 (wiki pin map: 'A0 Yellow'). The output rises with force (wiki: 0 to 650 counts).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "fsr",
+    "name": "Force-sensing resistor",
+    "text": "A polymer force-sensing resistor whose resistance drops as force is applied."
+   }
+  ],
+  "gotchas": [
+   "The output is 0 to 650 counts (wiki). Calibrate with known weights: the wiki gives no curve, so the counts-to-newton mapping is yours to measure.",
+   "The wiki's pin map lists the white lead as 'Not Connected': do not wire it.",
+   "The package is 75 x 20 x 11 mm (wiki item table). The wiki gives no drawing of the sensing area, so check the layout on your module before you mount it."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove Round Force Sensor FSR402",
+    "url": "https://wiki.seeedstudio.com/Grove-Round_Force_Sensor_FSR402/",
+    "used_for": "working voltage 3.3/5 V, force range 0.2-20 N, analog output 0-650, non-actuated resistance >10 Mohm, minimum resistance 1 kohm, rise time <3 us, 75x20x11 mm, pin map 5V red GND black NC white A0 yellow"
+   }
+  ],
+  "model_notes": "Outline is the wiki's size (75 x 20 x 11 mm). The sensing pad is drawn as a flat box on the board; the Grove socket follows the wiki's colour map (5V red, GND black, NC white, A0 yellow). [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+  "code": {
+   "title": "Read the force sensor on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_fsr_a0/read_fsr_a0.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-fsr402/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-fsr402/model.glb"
+ }
+}

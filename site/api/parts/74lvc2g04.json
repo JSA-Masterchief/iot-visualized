@@ -1,0 +1,153 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74lvc2g04",
+  "name": "SN74LVC2G04 dual inverter (SOT-23-6, DBV)",
+  "category": "ic",
+  "summary": "Dual inverter in a 6-pin SOT-23 package: two inverters, each with its own A and Y.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Supply",
+    "1.65 V to 5.5 V (datasheet recommended range)"
+   ],
+   [
+    "Logic family",
+    "LVC (low-voltage CMOS)"
+   ],
+   [
+    "Package",
+    "SOT-23-6"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "1A",
+    "name": "1A",
+    "kind": "sig_in",
+    "text": "Logic input. Any voltage from GND up to the supply is read as a 0 or 1 by the device's input thresholds.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "2A",
+    "name": "2A",
+    "kind": "sig_in",
+    "text": "Logic input. Any voltage from GND up to the supply is read as a 0 or 1 by the device's input thresholds.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "2Y",
+    "name": "2Y",
+    "kind": "sig_out",
+    "text": "Logic output. It swings between GND and the VCC pin's voltage (push-pull).",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 1.65 V to 5.5 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND, close to the chip.",
+    "tags": [
+     "pin 5"
+    ],
+    "accepts": [
+     1.65,
+     5.5
+    ]
+   },
+   {
+    "id": "1Y",
+    "name": "1Y",
+    "kind": "sig_out",
+    "text": "Logic output. It swings between GND and the VCC pin's voltage (push-pull).",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two CMOS inverters sharing the VCC and GND pins."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "Pin order: 1A 1, GND 2, 2A 3, 2Y 4, VCC 5, 1Y 6. Ground is on pin 2, not pin 4.",
+   "Pin 6 is the output of gate 1; pin 4 is the output of gate 2."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "1A",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "1Y",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "2A",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "2Y",
+    "to": "arduino-uno-r3:D5"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI SN74LVC2G04 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2g04.pdf",
+    "used_for": "pin table (Pin Functions), Recommended Operating Conditions (supply range)"
+   },
+   {
+    "label": "KiCad footprint SOT-23-6",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-6.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOT-23-6 footprint (exact pad geometry). The body is the nominal SOT-23-6 outline; the marking and the exact lead shape are approximate. Pin numbers and names follow the TI datasheet's Pin Functions table.",
+  "code": {
+   "title": "Test a dual inverter",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/test_74lvc2g04/test_74lvc2g04.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74lvc2g04/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74lvc2g04/model.glb"
+ }
+}

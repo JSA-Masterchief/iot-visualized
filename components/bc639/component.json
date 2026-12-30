@@ -1,0 +1,97 @@
+{
+ "id": "bc639",
+ "name": "BC639 NPN transistor",
+ "category": "basic",
+ "summary": "A high-current NPN in a TO-92 case: 1 A and 80 V collector-emitter voltage. Its pin order is E-C-B, like the BC637.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "NPN, TO-92"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "80 V for BC639 (datasheet, maximum ratings table)"
+  ],
+  [
+   "Collector current, continuous",
+   "1 A; peak 1.5 A (datasheet, maximum ratings table)"
+  ],
+  [
+   "Package",
+   "TO-92"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 1. To GND in a low-side switch.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 2. The low side of the load goes here.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 3. The control input, through a resistor.",
+   "tags": [
+    "pin 3"
+   ],
+   "warn": true
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: pin 1 is on the left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is E-C-B. Do not copy the C-B-E wiring of the BC546 onto this part.",
+  "The datasheet covers BC635, BC637 and BC639 in one document, with different voltages: check the suffix on your part.",
+  "A 1 A rating is for the collector current; the base still needs a resistor to limit its current."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+ "sources": [
+  {
+   "label": "onsemi BC639 datasheet (PDF, BC639/D)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/bc639-d.pdf",
+   "used_for": "pin order (figure list: 1 Emitter, 2 Collector, 3 Base), VCEO 80 V for BC639, IC 1 A"
+  }
+ ],
+ "code": {
+  "title": "Switch an LED or relay",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_bc639/switch_bc639.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "1 kOhm"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

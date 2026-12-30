@@ -1,0 +1,80 @@
+{
+  "id": "ping-pong-scoreboard",
+  "title": "Ping-pong scoreboard",
+  "summary": "Two buttons add a point for each player, and a 4-digit display shows the scores as 'player 1 | player 2'.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "disp",
+      "id": "seeed-grove-4-digit-display"
+    },
+    {
+      "ref": "p1",
+      "id": "push-button"
+    },
+    {
+      "ref": "p2",
+      "id": "push-button"
+    },
+    {
+      "ref": "reset",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "disp:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "disp:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "disp:DIO",
+      "to": "D3"
+    },
+    {
+      "from": "disp:CLK",
+      "to": "D2"
+    },
+    {
+      "from": "p1:1a",
+      "to": "D4"
+    },
+    {
+      "from": "p1:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "p2:1a",
+      "to": "D5"
+    },
+    {
+      "from": "p2:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "reset:1a",
+      "to": "D6"
+    },
+    {
+      "from": "reset:2b",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the 4-digit display: VCC to 5V, GND to GND_1, DIO to D3, CLK to D2. It is not I2C.",
+    "Wire the three buttons: one leg each to D4 (player 1), D5 (player 2) and D6 (reset), diagonal legs to GND_2.",
+    "Upload ping_pong_scoreboard.ino. The display shows 0000 at the start.",
+    "Press a player's button to add a point. The left two digits are player 1, the right two are player 2 (for example 0305 is 3 to 5).",
+    "Press reset to set both scores to zero.",
+    "Try: add a rule that a game ends at 11 points and the display flashes the winner."
+  ],
+  "code": {
+    "file": "code/ping_pong_scoreboard/ping_pong_scoreboard.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

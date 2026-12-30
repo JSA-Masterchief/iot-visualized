@@ -1,0 +1,109 @@
+{
+  "id": "tank-level-bar",
+  "title": "Water tank level bar",
+  "summary": "An HC-SR04 looks down into a tank and five LEDs show how full it is: one LED for each fifth of the tank.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "sonar",
+      "id": "hc-sr04"
+    },
+    {
+      "ref": "b1",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "b2",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "b3",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "b4",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "b5",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "sonar:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "sonar:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "sonar:TRIG",
+      "to": "D2"
+    },
+    {
+      "from": "sonar:ECHO",
+      "to": "D3"
+    },
+    {
+      "from": "b1:A",
+      "to": "D4",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "b1:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "b2:A",
+      "to": "D5",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "b2:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "b3:A",
+      "to": "D6",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "b3:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "b4:A",
+      "to": "D7",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "b4:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "b5:A",
+      "to": "D8",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "b5:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the HC-SR04: VCC to 5V, GND to GND_1, TRIG to D2, ECHO to D3.",
+    "Wire five LEDs: anodes through 220 Ohm to D4 (bottom bar) up to D8 (top bar), cathodes to GND_2.",
+    "Measure your tank's empty depth in cm: the distance from the sensor to the bottom when the tank is empty. Put it in TANK_CM.",
+    "Upload tank_level.ino. Mount the sensor on the lid pointing down, then pour water in.",
+    "Each lit LED is one fifth full. Lower the water and the lights go out one by one.",
+    "Ultrasonic sensors read badly on foam or sloped surfaces; keep the surface flat and wide if you can."
+  ],
+  "code": {
+    "file": "code/tank_level_bar/tank_level_bar.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

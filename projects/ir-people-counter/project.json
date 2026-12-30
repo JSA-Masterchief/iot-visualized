@@ -1,0 +1,134 @@
+{
+  "id": "ir-people-counter",
+  "title": "Doorway people counter",
+  "summary": "Two IR obstacle sensors one after the other across a doorway count people in and out, and show the number inside.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "outside",
+      "id": "dfrobot-ir-obstacle"
+    },
+    {
+      "ref": "inside",
+      "id": "dfrobot-ir-obstacle"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "contrast",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "outside:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "outside:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "outside:OUT",
+      "to": "D6"
+    },
+    {
+      "from": "outside:OUT",
+      "to": "5V",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "inside:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "inside:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "inside:OUT",
+      "to": "A0"
+    },
+    {
+      "from": "inside:OUT",
+      "to": "5V",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "contrast:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "contrast:CW",
+      "to": "5V"
+    },
+    {
+      "from": "contrast:WIPER",
+      "to": "lcd:V0"
+    }
+  ],
+  "steps": [
+    "Wire the outside sensor: VCC to 5V, GND to GND_1, OUT to D6, and OUT up to 5V through 10 kOhm.",
+    "Wire the inside sensor the same way, with its OUT on A0 instead of D6.",
+    "Mount the two sensors one behind the other, both pointing across the doorway, about 20 cm apart.",
+    "Wire and set up the LCD exactly as in the squeeze meter project, then upload doorway_counter.ino.",
+    "Walk through from outside to inside: 'In' goes up by one. Walk back the other way: 'Out' goes up by one.",
+    "Try: add a 'full' warning when the number inside passes 10."
+  ],
+  "code": {
+    "file": "code/ir_people_counter/ir_people_counter.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "LiquidCrystal"
+    ]
+  }
+}

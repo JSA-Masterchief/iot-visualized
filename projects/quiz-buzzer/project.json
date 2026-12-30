@@ -1,0 +1,90 @@
+{
+  "id": "quiz-buzzer",
+  "title": "Quiz buzzer for two players",
+  "summary": "Two players race to press their buttons; the first press lights its player's LED and sounds the buzzer.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "p1",
+      "id": "push-button"
+    },
+    {
+      "ref": "p2",
+      "id": "push-button"
+    },
+    {
+      "ref": "l1",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l2",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "p1:1a",
+      "to": "D2"
+    },
+    {
+      "from": "p1:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "p2:1a",
+      "to": "D3"
+    },
+    {
+      "from": "p2:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "l1:A",
+      "to": "D4",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l1:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "l2:A",
+      "to": "D5",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l2:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_3"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D6"
+    }
+  ],
+  "steps": [
+    "Wire player 1's button to D2 and player 2's button to D3. The diagonal leg of each goes to GND_1.",
+    "Wire the two LEDs: player 1's light (anode through 220 Ohm) to D4, player 2's to D5. Cathodes to GND_2.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_3, SIG to D6.",
+    "Upload quiz_buzzer.ino. Both lights are off while the game waits.",
+    "Press a button. The first press wins: its LED lights and the buzzer chirps. The lights go out again after 3 seconds.",
+    "Try: add a third player on D7 with an LED on D8."
+  ],
+  "code": {
+    "file": "code/quiz_buzzer/quiz_buzzer.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

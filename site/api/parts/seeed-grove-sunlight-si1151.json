@@ -1,0 +1,119 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-sunlight-si1151",
+  "name": "Grove sunlight sensor (SI1151)",
+  "category": "sensor",
+  "summary": "A visible and infrared light sensor on a Grove board. It reports ambient light over I2C at the default address 0x60.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Chip",
+    "SI1151 (wiki version note: 'replace Si1145 with Si1151-AB00-GMR' in v2.0)"
+   ],
+   [
+    "Operating voltage",
+    "3.0 V to 5.5 V (wiki specification table)"
+   ],
+   [
+    "Working current",
+    "3.5 mA (wiki specification table)"
+   ],
+   [
+    "Wavelength range",
+    "280 nm to 950 nm (wiki specification table)"
+   ],
+   [
+    "Default I2C address",
+    "0x60 (wiki specification table)"
+   ],
+   [
+    "Operating temperature",
+    "-45 °C to 85 °C (wiki specification table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (black lead).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 3.0 V to 5.5 V (wiki specification table).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.5
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (white lead in the wiki's wiring table). Connect to the board's SDA pin.",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock (yellow lead in the wiki's wiring table). Connect to the board's SCL pin.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "si1151",
+    "name": "SI1151 light sensor chip",
+    "text": "SI1151 ambient light sensor with an I2C interface (wiki: 280 nm to 950 nm)."
+   }
+  ],
+  "gotchas": [
+   "The wiki names the four Grove lines (VCC, GND, SDA, SCL) but gives no colour map. This model uses the standard Grove I2C layout (white SDA, yellow SCL): check the scan.",
+   "Default address is 0x60 (wiki). The v2.0 board uses the SI1151 chip (wiki), so older Si1145-based boards are a different chip.",
+   "The sensor reads raw light counts. The wiki gives no lux conversion, so do not treat the count as lux."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove Sunlight Sensor",
+    "url": "https://wiki.seeedstudio.com/Grove-Sunlight_Sensor/",
+    "used_for": "operating voltage 3.0-5.5 V, working current 3.5 mA, 280-950 nm, default I2C address 0x60, v2.0 SI1151 chip, Grove 4-pin with VCC GND SDA SCL"
+   }
+  ],
+  "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The socket order is the standard Grove I2C layout because the wiki gives no colour map. [W9 review] The 20 x 20 mm board now has Seeed's Grove outline: R0.8 corners, two R2.0 ears around 2.2 mm mounting holes (left and right edge, as the drawing rotated to put the socket at the bottom) and the 1.7 mm radius notch on the opposite edge from the socket. The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+  "code": {
+   "title": "Scan the SI1151 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_si1151/scan_si1151.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-sunlight-si1151/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-sunlight-si1151/model.glb"
+ }
+}

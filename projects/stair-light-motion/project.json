@@ -1,0 +1,69 @@
+{
+  "id": "stair-light-motion",
+  "title": "Stair light at night",
+  "summary": "A PIR sensor and a light sensor switch an LED on, with a soft fade, only when it is dark and someone walks past.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "pir",
+      "id": "seeed-grove-pir-motion"
+    },
+    {
+      "ref": "lux",
+      "id": "seeed-grove-light-sensor"
+    },
+    {
+      "ref": "step",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pir:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pir:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "pir:SIG",
+      "to": "D2"
+    },
+    {
+      "from": "lux:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "lux:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "lux:SIG",
+      "to": "A0"
+    },
+    {
+      "from": "step:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "step:K",
+      "to": "GND_3"
+    }
+  ],
+  "steps": [
+    "Wire the Grove PIR sensor: VCC to 5V, GND to GND_1, SIG to D2.",
+    "Wire the Grove light sensor: VCC to 5V, GND to GND_2, SIG to A0.",
+    "Wire the LED: anode through 220 Ohm to D9 (PWM), cathode to GND_3.",
+    "Open the Serial Monitor. Note the light reading in a bright room and in a dark one, then set DARK_BELOW between them.",
+    "Upload stair_light.ino. In the dark, walk past the PIR: the LED fades up, stays on 10 seconds and fades down.",
+    "In a bright room, walking past does nothing."
+  ],
+  "code": {
+    "file": "code/stair_light_motion/stair_light_motion.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

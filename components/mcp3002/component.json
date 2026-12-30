@@ -1,0 +1,179 @@
+{
+ "id": "mcp3002",
+ "name": "MCP3002 10-bit ADC (SPI)",
+ "category": "ic",
+ "summary": "Two-channel 10-bit successive-approximation ADC with an SPI interface, running from 2.7 V to 5.5 V. It reads sensors that the Uno cannot read with its own 10-bit analog pins.",
+ "interfaces": [
+  "SPI",
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.7 V to 5.5 V (datasheet features)"
+  ],
+  [
+   "Resolution",
+   "10 bit"
+  ],
+  [
+   "Sampling rate",
+   "200 ksps at VDD = 5 V; 75 ksps at 2.7 V (datasheet features)"
+  ],
+  [
+   "Interface",
+   "SPI modes 0,0 and 1,1"
+  ],
+  [
+   "Package",
+   "PDIP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CS",
+   "name": "CS/SHDN",
+   "kind": "input",
+   "text": "Chip select, active low. Drive it low to start a conversion; a high level ends it (datasheet section 5.1).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "CH0",
+   "name": "CH0",
+   "kind": "analog",
+   "text": "Analog input channel 0. Single-ended or pseudo-differential, set by the control bits (datasheet table 5-1).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "CH1",
+   "name": "CH1",
+   "kind": "analog",
+   "text": "Analog input channel 1.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "DIN",
+   "name": "DIN",
+   "kind": "sig_in",
+   "text": "SPI data in. The control bits are clocked in here, MSB first (datasheet section 5.1).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "DOUT",
+   "name": "DOUT",
+   "kind": "sig_out",
+   "text": "SPI data out. It sends a null bit and then the 10-bit result.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CLK",
+   "name": "CLK",
+   "kind": "sig_in",
+   "text": "SPI clock input. Mode 0,0 and 1,1 are both supported (datasheet features).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD/VREF",
+   "kind": "power",
+   "text": "Supply and voltage reference. VDD also sets the full-scale input range, so the supply is the reference here.",
+   "tags": [
+    "pin 8",
+    "2.7-5.5 V"
+   ],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Dual-channel 10-bit SAR ADC with SPI. Supply 2.7 V to 5.5 V; 200 ksps at 5 V."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "VDD is also the voltage reference (pin 8 is VDD/VREF). The reading is a ratio of the input to the supply: a noisy supply means a noisy reading.",
+  "CH0 and CH1 are single-ended to ground in this model. Keep each input between VSS and VDD.",
+  "Clock out the 16 bits in one CS-low frame: the null bit and the result come out after the control bits (datasheet section 5.1)."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the Microchip datasheet.",
+ "sources": [
+  {
+   "label": "Microchip MCP3002 datasheet DS21294E (PDF)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21294E.pdf",
+   "used_for": "pin table (package drawing: CS/SHDN 1, CH0 2, CH1 3, VSS 4, DIN 5, DOUT 6, CLK 7, VDD/VREF 8), supply range, control bits table 5-1, null bit and result timing"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Read CH0 over SPI",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/mcp3002_read/mcp3002_read.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "DIN",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "DOUT",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D13"
+  }
+ ]
+}

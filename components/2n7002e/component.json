@@ -1,0 +1,101 @@
+{
+ "id": "2n7002e",
+ "name": "2N7002E N-channel MOSFET (SOT-23)",
+ "category": "basic",
+ "summary": "A 60 V, 300 mA N-channel MOSFET in a SOT-23 package from Diodes Incorporated. A small switch for logic-level signals and low-current loads.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "N-channel enhancement MOSFET, SOT23"
+  ],
+  [
+   "Drain-source voltage (BVDSS)",
+   "60 V (datasheet, product summary)"
+  ],
+  [
+   "RDS(on) at VGS = 10 V",
+   "3 Ohm max (datasheet, product summary)"
+  ],
+  [
+   "Drain current at TA = 25 C",
+   "300 mA (datasheet, product summary)"
+  ],
+  [
+   "Package",
+   "SOT23"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Pin 1. Insulated gate. Put a series resistor in the gate lead.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "Pin 2. To GND in a low-side switch.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "Pin 3. The low side of the load goes here.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "The N-channel MOSFET chip. Pin 1 is the gate, at the lower left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is G, S, D: the datasheet's 'Pinout Configuration' drawing has the drain at the top, the gate at the lower left, the source at the lower right.",
+  "At 300 mA and 3 Ohm RDS(on) it is for small loads and logic-level switching, not motors or lamps.",
+  "Do not confuse it with the 2N7002 in other packages: the E suffix is the Diodes part shown here."
+ ],
+ "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+ "sources": [
+  {
+   "label": "Diodes Inc. 2N7002E datasheet (PDF, DS30376 Rev 17)",
+   "url": "https://www.diodes.com/assets/Datasheets/ds30376.pdf",
+   "used_for": "pinout drawing (D top, G lower left, S lower right), BVDSS 60 V, RDS(on) 3 Ohm at 10 V, ID 300 mA"
+  }
+ ],
+ "code": {
+  "title": "Switch a small load",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_2n7002e/switch_2n7002e.ino"
+ },
+ "wiring": [
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D7",
+   "via": "220 Ohm"
+  },
+  {
+   "pin": "S",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

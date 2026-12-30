@@ -1,0 +1,152 @@
+{
+ "id": "opa340",
+ "name": "OPA340 5.5 MHz rail-to-rail CMOS op amp",
+ "category": "ic",
+ "summary": "A single-supply rail-to-rail CMOS op amp designed to drive ADC inputs. 5.5 MHz gain-bandwidth and a 6 V/us slew rate.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.7 V to 5.5 V (datasheet table 6.3)"
+  ],
+  [
+   "Gain bandwidth",
+   "5.5 MHz (datasheet features)"
+  ],
+  [
+   "Slew rate",
+   "6 V/us (datasheet features)"
+  ],
+  [
+   "Quiescent current",
+   "750 uA per channel (datasheet features)"
+  ],
+  [
+   "Package",
+   "DIP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "NC1",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection; can be left floating (datasheet pin functions).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "INN",
+   "name": "-IN",
+   "kind": "sig_in",
+   "text": "Inverting input.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "INP",
+   "name": "+IN",
+   "kind": "sig_in",
+   "text": "Non-inverting input. Rail-to-rail input range.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VNEG",
+   "name": "V-",
+   "kind": "gnd",
+   "text": "Negative supply. Ground for a single supply.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "NC2",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection; can be left floating.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "OUT",
+   "kind": "sig_out",
+   "text": "Output. Rail-to-rail, within 1 mV of the supply with a light load.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VPOS",
+   "name": "V+",
+   "kind": "power",
+   "text": "Positive supply, 2.7 V to 5.5 V (datasheet 6.3).",
+   "tags": [
+    "pin 7",
+    "2.7-5.5 V"
+   ],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  },
+  {
+   "id": "NC3",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection; can be left floating.",
+   "tags": [
+    "pin 8"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Single CMOS op amp with rail-to-rail input and output (TI datasheet)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Maximum supply is 5.5 V (absolute maximum 5.5 V in the datasheet). A 6 V battery pack will damage it.",
+  "Pins 1, 5 and 8 are no-connect on the 8-pin P/D package. The supply is on pin 7, not pin 8.",
+  "Inputs are diode-clamped to the rails: limit any input that can go more than 0.5 V beyond the supply to 10 mA."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet.",
+ "sources": [
+  {
+   "label": "TI OPA340/OPA2340/OPA4340 datasheet SBOS073C (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/opa340.pdf",
+   "used_for": "Pin Functions: OPA340 (P/D 8-pin: NC 1, -IN 2, +IN 3, V- 4, NC 5, OUT 6, V+ 7, NC 8), table 6.3 supply voltage 2.7 V to 5.5 V, features list"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Op amp, not wired",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/opa340_note/opa340_note.ino"
+ }
+}

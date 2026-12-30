@@ -1,0 +1,98 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pn2907a",
+  "name": "PN2907A PNP transistor (TO-92)",
+  "category": "basic",
+  "summary": "A general-purpose PNP transistor in a TO-92 case: -60 V and -600 mA. Its TO-92 pin order is E-B-C, the reverse of the BC546's C-B-E.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP, TO-92 (case 29, style 1)"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "-60 V (datasheet, maximum ratings)"
+   ],
+   [
+    "Collector current, continuous",
+    "-600 mA (datasheet, maximum ratings)"
+   ],
+   [
+    "Total device dissipation at TA = 25 C",
+    "625 mW (datasheet, maximum ratings)"
+   ],
+   [
+    "Package",
+    "TO-92"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 1. To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 2. Pull it toward ground through a resistor to switch on.",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 3. The load's high side goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 is on the left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is E-B-C on this datasheet's figure (1 Emitter, 2 Base, 3 Collector). Do not copy a C-B-E wiring from the BC546.",
+   "A PNP is a high-side switch: pull the base low to turn the load on.",
+   "Always use a base resistor."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi PN2907A datasheet (PDF, PN2907A/D Rev 3)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/pn2907a-d.pdf",
+    "used_for": "figure (3 COLLECTOR, 2 BASE, 1 EMITTER), VCEO -60 V, IC -600 mA, PD 625 mW"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+  "code": {
+   "title": "High-side switch",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_pn2907a/highside_pn2907a.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pn2907a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pn2907a/model.glb"
+ }
+}

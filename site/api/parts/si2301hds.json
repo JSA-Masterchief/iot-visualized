@@ -1,0 +1,102 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "si2301hds",
+  "name": "Si2301HDS P-channel MOSFET (SOT-23)",
+  "category": "basic",
+  "summary": "A -20 V, -3.1 A P-channel MOSFET in a SOT-23 (TO-236) package from Vishay, sold as a load switch.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "P-channel TrenchFET, SOT-23 (TO-236)"
+   ],
+   [
+    "Drain-source voltage (VDS)",
+    "-20 V (datasheet, absolute maximum ratings)"
+   ],
+   [
+    "Drain current, TC = 25 C",
+    "-3.1 A (datasheet, absolute maximum ratings)"
+   ],
+   [
+    "Gate-source voltage",
+    "+/-8 V (datasheet, absolute maximum ratings)"
+   ],
+   [
+    "RDS(on) max at VGS = -4.5 V",
+    "0.112 Ohm (datasheet, product summary)"
+   ],
+   [
+    "Package",
+    "SOT-23 (TO-236)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "lead",
+    "text": "Pin 1. Pull it toward ground through a resistor to turn the high-side switch on.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "S",
+    "name": "Source",
+    "kind": "lead",
+    "text": "Pin 2. To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "Drain",
+    "kind": "lead",
+    "text": "Pin 3. The load's high side goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The P-channel TrenchFET chip. Pin 1 is the gate, at the lower left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is G (1), S (2), D (3) on the top view in the datasheet. Gate is at the lower left.",
+   "The gate is rated for only +/-8 V: never drive it above 8 V. A 5 V logic output is within the rating.",
+   "The current figures depend on the board and temperature: the 3.1 A is at case temperature 25 C; at 70 C ambient it is lower."
+  ],
+  "wiring": [
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:D7",
+    "via": "100 Ohm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Vishay Si2301HDS datasheet (PDF, Document 61626 Rev A, 14-Oct-2024)",
+    "url": "https://www.vishay.com/docs/61626/si2301hds.pdf",
+    "used_for": "top view (1 G, 2 S, 3 D), VDS -20 V, VGS +/-8 V, ID -3.1 A (TC 25 C), RDS(on) max 0.112 Ohm at -4.5 V"
+   }
+  ],
+  "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+  "code": {
+   "title": "High-side switch",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_si2301hds/highside_si2301hds.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/si2301hds/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/si2301hds/model.glb"
+ }
+}

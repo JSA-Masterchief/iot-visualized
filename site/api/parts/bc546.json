@@ -1,0 +1,102 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bc546",
+  "name": "BC546 NPN transistor",
+  "category": "basic",
+  "summary": "A small NPN for switching or amplifying up to 100 mA. Same family as the BC547 and BC548; the BC546 has the highest collector-emitter voltage of the three at 65 V.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN, TO-92"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "65 V for BC546 (datasheet, maximum ratings table)"
+   ],
+   [
+    "Collector current, continuous",
+    "100 mA (datasheet, maximum ratings table)"
+   ],
+   [
+    "Total device dissipation at 25 C",
+    "625 mW (datasheet, maximum ratings table)"
+   ],
+   [
+    "Package",
+    "TO-92"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 1. The low side of the load goes here.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 2. The control input, through a resistor (4.7 kOhm from a 5 V pin is typical for 10 to 20 mA loads).",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 3. To GND in a low-side switch.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 is on the left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is C-B-E. The PN2222A and KSP2222A are E-B-C: swapping them is the classic mistake.",
+   "Always use a base resistor. The base is a diode junction and a bare pin can overdrive it.",
+   "100 mA is the limit: fine for an LED or a small relay, not a motor."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "4.7 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi BC546 / BC547 / BC548 datasheet (PDF, BC546/D)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/bc546-d.pdf",
+    "used_for": "pin order (figure: COLLECTOR 1, BASE 2, EMITTER 3), VCEO 65 V, IC 100 mA, PD 625 mW"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+  "code": {
+   "title": "Switch an LED or relay",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_bc546/switch_bc546.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bc546/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bc546/model.glb"
+ }
+}

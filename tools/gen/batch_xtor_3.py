@@ -34,6 +34,8 @@ def W(pin_id, board_pin, via=None):
 
 def mk(cid, name, category, summary, build, pins, parts, specs, gotchas, sources, notes, code_title, sketch_name, sketch,
        fqbn="arduino:avr:uno", libs=(), wiring=None, interfaces=(), camera=(16, 22, 34)):
+    if "fam.dip(" in build and not any(p["id"] == "notch" for p in parts):   # auto-notch: fam.dip anchors C__notch
+        parts = list(parts) + [part("notch", "Pin 1 mark", "The dot or notch on the body marks pin 1; count the other pins from it.")]
     data = dict(name=name, category=category, summary=summary, interfaces=list(interfaces), camera=list(camera),
                 specs=specs, pins=pins, parts=parts, gotchas=gotchas, model_notes=notes, sources=sources,
                 code=dict(title=code_title, fqbn=fqbn, libraries=list(libs)), wiring=list(wiring or []))

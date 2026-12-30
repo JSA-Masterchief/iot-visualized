@@ -1,0 +1,162 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm4875",
+  "name": "LM4875 750 mW audio power amplifier (SOIC-8)",
+  "category": "ic",
+  "summary": "A mono bridged audio amplifier with a DC voltage volume control and a headphone mode. It drives 750 mW into 8 ohm from a 5 V supply.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "2.7 V to 5.5 V (datasheet recommended operating conditions)"
+   ],
+   [
+    "Output",
+    "750 mW into 8 ohm at 1% THD+N, 5 V (datasheet key specifications)"
+   ],
+   [
+    "Shutdown current",
+    "0.7 uA typical (datasheet electrical table, ISD)"
+   ],
+   [
+    "Gain",
+    "18.8 to 20 dB with DC volume at 80% of VDD (datasheet electrical table)"
+   ],
+   [
+    "Package",
+    "SOIC-8 (D)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 2.7 V to 5.5 V (datasheet electrical characteristics table, VDD). Put a 1 uF capacitor across VDD and GND (datasheet figure 1, Cs).",
+    "tags": [
+     "pin 1",
+     "2.7-5.5 V"
+    ],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   },
+   {
+    "id": "VIN",
+    "name": "-VIN",
+    "kind": "analog",
+    "text": "Inverting audio input (pin 2). It goes to the audio input through a 10 kohm resistor (datasheet figure 1).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "HPS",
+    "name": "HP Sense",
+    "kind": "analog",
+    "text": "Headphone sense (pin 3). Above 4 V, the amp runs in headphone mode; below 0.8 V it drives the bridged speaker (datasheet electrical table, VIH and VIL).",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VOL",
+    "name": "DC Vol/SD",
+    "kind": "analog",
+    "text": "DC volume control and shutdown (pin 4). Below 0.3 V the amp shuts down (datasheet text). Gain is 20 dB at 80% of VDD and -72 dB at 20% of VDD.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "VO1",
+    "name": "Vo1",
+    "kind": "analog",
+    "text": "Bridge output 1 (pin 5). It drives one side of the speaker.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (pin 6).",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "BYP",
+    "name": "Bypass",
+    "kind": "analog",
+    "text": "Bypass capacitor pin (pin 7). A 1 uF capacitor to ground sets the click and pop suppression (datasheet figure 1, Cb).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VO2",
+    "name": "Vo2",
+    "kind": "analog",
+    "text": "Bridge output 2 (pin 8). It drives the other side of the speaker.",
+    "tags": [
+     "pin 8"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Bridged audio power amplifier chip with DC volume control (TI datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "Shutdown needs the DC Vol/SD pin below 0.3 V (datasheet). Leaving it floating can keep the amp off or at an unknown gain.",
+   "This is a bridged amp: the speaker goes between Vo1 and Vo2. Do not connect either output to ground.",
+   "Headphone mode: a voltage above 4 V on HP Sense disconnects the speaker drive (datasheet electrical table, VIH)."
+  ],
+  "wiring": [
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI LM4875 datasheet SNAS042C (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm4875.pdf",
+    "used_for": "Connection diagram (SOIC top view: 1 VDD, 2 -VIN, 3 HP Sense, 4 DC Vol/SD, 5 Vo1, 6 GND, 7 Bypass, 8 Vo2), supply range 2.7 V to 5.5 V and electrical characteristics table, shutdown and gain specs"
+   },
+   {
+    "label": "KiCad footprint SOIC-8_3.9x4.9mm_P1.27mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOIC-8_3.9x4.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-8 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet. Pin order is from the TI connection diagram (rendered and read).",
+  "code": {
+   "title": "Audio amp, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/lm4875_note/lm4875_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm4875/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm4875/model.glb"
+ }
+}

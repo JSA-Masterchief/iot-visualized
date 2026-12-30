@@ -1,0 +1,75 @@
+{
+  "id": "bin-lid-servo",
+  "title": "Hands-free bin lid",
+  "summary": "Wave a hand within 15 cm of the ultrasonic sensor and a servo lifts the bin lid for four seconds, with an LED on.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "sonar",
+      "id": "hc-sr04"
+    },
+    {
+      "ref": "lid",
+      "id": "servo-sg90"
+    },
+    {
+      "ref": "light",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "sonar:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "sonar:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "sonar:TRIG",
+      "to": "D2"
+    },
+    {
+      "from": "sonar:ECHO",
+      "to": "D3"
+    },
+    {
+      "from": "lid:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "lid:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "lid:SIG",
+      "to": "D6"
+    },
+    {
+      "from": "light:A",
+      "to": "D8",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "light:K",
+      "to": "GND_3"
+    }
+  ],
+  "steps": [
+    "Wire the HC-SR04: VCC to 5V, GND to GND_1, TRIG to D2, ECHO to D3.",
+    "Wire the servo: SIG to D6, VCC to 5V, GND to GND_2. Give a larger servo its own 5 V supply and join the grounds.",
+    "Wire the LED: anode through 220 Ohm to D8, cathode to GND_3.",
+    "Install 'Servo' from the Library Manager, then upload bin_lid.ino. Keep the sensor pointed at the approach to the bin.",
+    "Wave a hand within 15 cm: the lid servo swings to 90 degrees and the LED lights for four seconds, then the lid closes.",
+    "Try: change OPEN_CM to a bigger number so the lid opens from further away."
+  ],
+  "code": {
+    "file": "code/bin_lid_servo/bin_lid_servo.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Servo"
+    ]
+  }
+}

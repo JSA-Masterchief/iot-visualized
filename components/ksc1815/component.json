@@ -1,0 +1,101 @@
+{
+ "id": "ksc1815",
+ "name": "KSC1815 NPN transistor (TO-92)",
+ "category": "basic",
+ "summary": "A low-frequency NPN amplifier and switch in a TO-92 case, with 50 V and 150 mA ratings. Its complement is the KSA1015. Pin order is E-C-B.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "NPN, TO-92"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "50 V (datasheet, maximum ratings)"
+  ],
+  [
+   "Collector current",
+   "150 mA (datasheet, maximum ratings)"
+  ],
+  [
+   "Total device dissipation",
+   "400 mW (datasheet, thermal characteristics, FR-4 PCB)"
+  ],
+  [
+   "Package",
+   "TO-92 3L (case 135AR, leadformed shown)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 1. To GND in a low-side switch.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 2. The low side of the load goes here.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 3. The control input, through a resistor.",
+   "tags": [
+    "pin 3"
+   ],
+   "warn": true
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: pin 1 is on the left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is E-C-B (1 Emitter, 2 Collector, 3 Base). It is not the C-B-E of the BC546.",
+  "The 150 mA rating is small: keep LEDs and relays within it.",
+  "Always use a base resistor."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+ "sources": [
+  {
+   "label": "onsemi KSC1815 datasheet (PDF, KSC1815/D Rev 4)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/ksc1815-d.pdf",
+   "used_for": "pin list (1 Emitter, 2 Collector, 3 Base), VCEO 50 V, IC 150 mA, PD 400 mW"
+  }
+ ],
+ "code": {
+  "title": "Switch an LED",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_ksc1815/switch_ksc1815.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "1 kOhm"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

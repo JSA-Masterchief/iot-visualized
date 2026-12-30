@@ -1,0 +1,104 @@
+{
+  "id": "button-combo-lock",
+  "title": "Three-button combination lock",
+  "summary": "Press three buttons in the right order and a servo latch opens for four seconds; a wrong code blinks the red light.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "k1",
+      "id": "push-button"
+    },
+    {
+      "ref": "k2",
+      "id": "push-button"
+    },
+    {
+      "ref": "k3",
+      "id": "push-button"
+    },
+    {
+      "ref": "ok",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "bad",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "latch",
+      "id": "servo-sg90"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "k1:1a",
+      "to": "D2"
+    },
+    {
+      "from": "k1:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "k2:1a",
+      "to": "D3"
+    },
+    {
+      "from": "k2:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "k3:1a",
+      "to": "D4"
+    },
+    {
+      "from": "k3:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "ok:A",
+      "to": "D5",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "ok:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "bad:A",
+      "to": "D6",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "bad:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "latch:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "latch:GND",
+      "to": "GND_3"
+    },
+    {
+      "from": "latch:SIG",
+      "to": "D9"
+    }
+  ],
+  "steps": [
+    "Wire the three buttons to D2, D3 and D4 (diagonal legs to GND_1). Left is button 1, middle is 2, right is 3.",
+    "Wire the two LEDs through 220 Ohm: 'ok' to D5 and 'bad' to D6, cathodes to GND_2.",
+    "Wire the servo: SIG to D9, VCC to 5V, GND to GND_3. If the Uno resets when the servo moves, give the servo its own 5 V supply and join the grounds.",
+    "Install 'Servo' from the Library Manager, then upload combination_lock.ino.",
+    "The secret code is middle, right, left. Enter it: the latch swings to 90 degrees and the 'ok' light stays on for 4 seconds.",
+    "Try: change CODE to a different sequence. Any wrong sequence blinks the 'bad' light."
+  ],
+  "code": {
+    "file": "code/button_combo_lock/button_combo_lock.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Servo"
+    ]
+  }
+}

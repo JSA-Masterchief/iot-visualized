@@ -1,0 +1,100 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm78l15",
+  "name": "LM78L15 15 V regulator (100 mA)",
+  "category": "power",
+  "summary": "A 100 mA regulator that makes 15 V from 17.5 V to 30 V.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "15 V (fixed)"
+   ],
+   [
+    "Output current",
+    "100 mA"
+   ],
+   [
+    "Input",
+    "17.5 V to 30 V"
+   ],
+   [
+    "Dropout",
+    "1.7 V (datasheet electrical table, 5 V version)"
+   ],
+   [
+    "Package",
+    "TO-92"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUT",
+    "name": "Output",
+    "kind": "power",
+    "text": "Regulated 15 V output, 100 mA maximum. The datasheet asks for an output capacitor of 0.1 uF for stability with the 0.33 uF input capacitor.",
+    "tags": [
+     "pin 1"
+    ],
+    "volts": 15.0
+   },
+   {
+    "id": "GND",
+    "name": "Ground",
+    "kind": "gnd",
+    "text": "Common ground for input and output.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "IN",
+    "name": "Input",
+    "kind": "power",
+    "text": "Unregulated input, 17.5 V to 30 V (datasheet electrical table, output voltage row). Add a 0.33 uF capacitor here if the supply is far away.",
+    "tags": [
+     "pin 3"
+    ],
+    "accepts": [
+     17.5,
+     30.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Regulator chip",
+    "text": "A regulator with internal current limiting and thermal shutdown. It needs no external parts for basic use."
+   }
+  ],
+  "gotchas": [
+   "Pin order on the TO-92 is Output 1, Ground 2, Input 3.",
+   "Heat: (input - 15 V) x 0.1 A. A 24 V input at 100 mA burns (24 - 15) x 0.1 = 0.9 W, so keep the input low if the board is enclosed.",
+   "The 17.5 V minimum input is the datasheet's 15 V row. A 12 V supply cannot make 15 V."
+  ],
+  "sources": [
+   {
+    "label": "onsemi MC78L00A / NCV78L00A datasheet (PDF)",
+    "url": "https://www.onsemi.com/pdf/datasheet/mc78l00a-d.pdf",
+    "used_for": "TO-92 pin drawing (1 Output, 2 Ground, 3 Input), 15 V output, input window 17.5 to 30 V"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92_Inline footprint (exact for the pads). The pin order (Output 1, Ground 2, Input 3) follows the drawing on page 1 of the onsemi MC78L00A datasheet. The body outline is approximate.",
+  "code": {
+   "title": "Check the 15 V rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_78l15_rail/check_78l15_rail.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm78l15/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm78l15/model.glb"
+ }
+}

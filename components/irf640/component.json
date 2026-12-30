@@ -1,0 +1,85 @@
+{
+ "id": "irf640",
+ "name": "IRF640 N-channel power MOSFET",
+ "category": "basic",
+ "summary": "A 200 V N-channel power MOSFET in a TO-220 case. Standard-gate: it needs about 10 V on the gate to switch fully on, so a 5 V pin does not drive it.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Type",
+   "N-channel MOSFET, standard gate, TO-220AB"
+  ],
+  [
+   "Package",
+   "TO-220AB"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Pin 1. Insulated: it draws almost no current, but needs about 10 V to turn fully on. Put a series resistor in the gate lead.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "Pin 2, and also the metal tab. The load's low side goes here for a low-side switch.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "Pin 3. To GND in a low-side switch.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (drain)",
+   "text": "Electrically the drain. Insulate it if it touches a grounded heatsink."
+  },
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "The N-channel MOSFET die. Drain on the back, connected to the tab."
+  }
+ ],
+ "gotchas": [
+  "Standard gate: a 5 V pin does not fully turn it on. Use a logic-level part such as the IRLZ34N for direct drive from an Uno pin.",
+  "Pin order is G-D-S on the TO-220AB. The tab is the drain.",
+  "The gate is insulated, so static charge can damage it: keep the gate lead short and use a series resistor."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220-3 footprint; pin order follows the datasheet named in sources. Tab height and marking are approximate.",
+ "sources": [
+  {
+   "label": "Vishay IRF640 datasheet (PDF, document 91061)",
+   "url": "https://www.vishay.com/docs/91061/91061.pdf",
+   "used_for": "pin order (figure: G, D, S, TO-220AB)"
+  }
+ ],
+ "code": {
+  "title": "Switch a motor",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_irf640/switch_irf640.ino"
+ },
+ "wiring": []
+}

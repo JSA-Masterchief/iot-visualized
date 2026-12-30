@@ -1,0 +1,102 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ksp2222a",
+  "name": "KSP2222A NPN transistor",
+  "category": "basic",
+  "summary": "A general-purpose NPN in a TO-92 case: 40 V and 600 mA. It is the same die as the PN2222A, with the E-B-C pin order of that part.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN, TO-92"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "40 V (datasheet, maximum ratings)"
+   ],
+   [
+    "Collector current",
+    "600 mA (datasheet, maximum ratings)"
+   ],
+   [
+    "Power dissipation by RJA",
+    "625 mW (datasheet, thermal characteristics)"
+   ],
+   [
+    "Package",
+    "TO-92"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 1. To GND in a low-side switch.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 2. The control input, through a resistor (1 kOhm from a 5 V pin is typical).",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 3. The low side of the load goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 is on the left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is E-B-C, the reverse of the BC546's C-B-E. Read the pin order from the part you have.",
+   "Use a base resistor. The 600 mA rating is for the collector, not for a bare base pin.",
+   "Its collector current is much higher than a BC546's, but the power dissipation limit is the same 625 mW."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi KSP2222A datasheet (PDF, KS910/D)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/ksp2222a-d.pdf",
+    "used_for": "pin order (1 Emitter, 2 Base, 3 Collector), VCEO 40 V, IC 600 mA, PD 625 mW"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+  "code": {
+   "title": "Switch an LED or relay",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_ksp2222a/switch_ksp2222a.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ksp2222a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ksp2222a/model.glb"
+ }
+}

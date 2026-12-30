@@ -1,0 +1,102 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "irlml6402",
+  "name": "IRLML6402 P-channel MOSFET (SOT-23)",
+  "category": "basic",
+  "summary": "A -20 V, -3.7 A P-channel MOSFET in a SOT-23 (Micro3) package. Used as a high-side switch: its source goes to the supply.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "P-channel HEXFET, SOT-23 (Micro3)"
+   ],
+   [
+    "Drain-source voltage (VDSS)",
+    "-20 V (datasheet, absolute maximum ratings)"
+   ],
+   [
+    "Continuous drain current at TA = 25 C, VGS = -4.5 V",
+    "-3.7 A (datasheet, absolute maximum ratings)"
+   ],
+   [
+    "Gate-source voltage",
+    "+/-12 V (datasheet, absolute maximum ratings)"
+   ],
+   [
+    "RDS(on)",
+    "0.065 Ohm (datasheet, front page)"
+   ],
+   [
+    "Package",
+    "SOT-23 (Micro3)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "lead",
+    "text": "Pin 1. Pull it toward ground through a resistor to turn the high-side switch on.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "S",
+    "name": "Source",
+    "kind": "lead",
+    "text": "Pin 2. To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "Drain",
+    "kind": "lead",
+    "text": "Pin 3. The load's high side goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The P-channel HEXFET chip. Pin 1 is the gate, at the lower left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is G-S-D (1, 2, 3), from the datasheet drawing. The source is the pin to the supply.",
+   "A P-channel switches high: the gate must be pulled below the source (about the supply voltage) to turn it on.",
+   "The gate is rated for +/-12 V: do not apply the full supply voltage to the gate."
+  ],
+  "wiring": [
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:D7",
+    "via": "100 Ohm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Infineon IRLML6402PbF datasheet (PDF)",
+    "url": "https://www.infineon.com/dgdl/irlml6402pbf.pdf",
+    "used_for": "pin drawing (1 G, 2 S, 3 D), VDSS -20 V, ID -3.7 A at TA 25 C, RDS(on) 0.065 Ohm"
+   }
+  ],
+  "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+  "code": {
+   "title": "High-side switch",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_irlml6402/highside_irlml6402.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/irlml6402/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/irlml6402/model.glb"
+ }
+}

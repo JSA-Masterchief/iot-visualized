@@ -1,0 +1,120 @@
+{
+ "id": "seeed-grove-led-button",
+ "name": "Grove LED button",
+ "category": "basic",
+ "summary": "A push button with an LED in its cap on one Grove board. The button goes to SIG2 and the LED is driven from SIG1.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Working voltage",
+   "3.3 V / 5 V (wiki specification table)"
+  ],
+  [
+   "LED rated current",
+   "50 mA (wiki specification table)"
+  ],
+  [
+   "Size",
+   "40 x 20 x 13 mm (wiki specification table)"
+  ],
+  [
+   "Variants",
+   "red, blue and yellow LED buttons (wiki product names)"
+  ],
+  [
+   "Wiring",
+   "5V red, GND black, SIG2 white (button), SIG1 yellow (LED) (wiki wiring table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 3.3 V or 5 V (wiki specification table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "SIG2",
+   "name": "SIG2",
+   "kind": "sig_out",
+   "text": "Button output on the white lead (wiki: 'SIG2 connect to the button pin'). Reads HIGH or LOW with the button state.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "SIG1",
+   "name": "SIG1",
+   "kind": "sig_in",
+   "text": "LED control input on the yellow lead (wiki: 'SIG1 the LED control signal'). Driving it lights the LED.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "button",
+   "name": "Momentary push button",
+   "text": "A momentary switch under the cap. The wiki gives no force rating for this module."
+  },
+  {
+   "id": "led",
+   "name": "LED in the cap",
+   "text": "A single LED in the button cap, rated for 50 mA (wiki)."
+  }
+ ],
+ "gotchas": [
+  "The LED is rated for 50 mA (wiki specification table). Drive it from SIG1 only as the wiki's demo does; do not wire it straight to a supply.",
+  "The button is on SIG2 (white lead), and the LED is on SIG1 (yellow lead) (wiki). The two signals are separate, so do not swap them.",
+  "The wiki gives 3.3 V / 5 V as the operating voltage. Use the Uno's 5 V pin, as the wiki's table does."
+ ],
+ "model_notes": "Outline is the wiki's size (40 x 20 x 13 mm). The cap and the button body are simplified boxes. The socket order follows the wiki's colour map (5V red, GND black, SIG2 white, SIG1 yellow). [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove LED Button",
+   "url": "https://wiki.seeedstudio.com/Grove-LED_Button/",
+   "used_for": "working voltage 3.3/5 V, LED rated current 50 mA, 40x20x13 mm, wiring 5V red, GND black, SIG2 white (button), SIG1 yellow (LED control)"
+  }
+ ],
+ "code": {
+  "title": "Light the LED while the button is pressed",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/led_follows_button/led_follows_button.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG2",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "SIG1",
+   "to": "arduino-uno-r3:D3"
+  }
+ ]
+}

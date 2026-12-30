@@ -37,6 +37,7 @@ def sot223_build(doc, label, pin_ids):
         kit.pin_anchor(PIN_IDS[n - 1], x, y, 0.3)
     kit.part_anchor("die", 0, 0, {ZL} + {h} + 1.0)
     kit.part_anchor("notch", -{w}/2 + 0.2, {l}/2 - 0.3, {ZL} + {h} + 0.2)
+    kit.part_anchor("tab", {tx}, {ty}, {ZL} + 0.3)
     kit.export()
     '''
 
@@ -57,7 +58,8 @@ def make_sot223_ldo(cid, title, label, volts, vin_lo, vin_hi, vin_src, summary, 
                ["Package", "SOT-223"]] + specs_extra,
         pins=pin_block,
         parts=[part("tab", GENERIC_TAB[0], GENERIC_TAB[1]),
-               part("die", "Regulator chip", "A bandgap reference, an error amplifier and a pass transistor. It holds VOUT at the fixed voltage relative to GND.")],
+               part("die", "Regulator chip", "A bandgap reference, an error amplifier and a pass transistor. It holds VOUT at the fixed voltage relative to GND."),
+               part("notch", "Pin 1 mark", "The bevel or dot on the body marks pin 1; count the other pins from it.")],
         gotchas=gotchas,
         model_notes=model_note,
         sources=sources + [kicad(SOT223_FP, "pad centres and sizes")],

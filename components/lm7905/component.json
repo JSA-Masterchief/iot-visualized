@@ -1,0 +1,101 @@
+{
+ "id": "lm7905",
+ "name": "LM7905 -5 V regulator",
+ "category": "power",
+ "summary": "Makes a steady -5 V from a negative supply. The output is below ground, so it is the mirror image of the 7805.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Output",
+   "-5 V (fixed, negative)"
+  ],
+  [
+   "Output current",
+   "1.0 A (datasheet features)"
+  ],
+  [
+   "Input",
+   "-7.5 V to -20 V (negative, relative to GND; MC7900 datasheet, output voltage row)"
+  ],
+  [
+   "Package",
+   "TO-220"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "Ground",
+   "kind": "gnd",
+   "text": "Common ground. The metal tab is connected to it. It goes to the board's GND, not to a positive rail.",
+   "tags": [
+    "pin 1",
+    "tab"
+   ]
+  },
+  {
+   "id": "IN",
+   "name": "Input",
+   "kind": "power",
+   "text": "Negative input, -7.5 V to -20 V relative to GND (MC7900 datasheet, output voltage row).",
+   "tags": [
+    "pin 2"
+   ],
+   "accepts": [
+    -20.0,
+    -7.5
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "Output",
+   "kind": "power",
+   "text": "Regulated -5 V output, measured against GND. An Uno analog pin reads only 0 V to 5 V, so it cannot read this rail directly.",
+   "tags": [
+    "pin 3"
+   ],
+   "volts": -5.0
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Metal tab",
+   "text": "Connected to GND. Bolt it to a heatsink; it is at ground potential."
+  },
+  {
+   "id": "die",
+   "name": "Regulator chip",
+   "text": "A reference, an error amplifier and a pass transistor. It regulates the negative output against GND."
+  }
+ ],
+ "gotchas": [
+  "Pin order is reversed from the 78xx: pin 1 is GND, pin 2 is IN, pin 3 is OUT. Wiring a 78xx pin list onto a 79xx swaps the input and the output.",
+  "The input is negative with respect to GND: from -7.5 V to -20 V (MC7900 datasheet, output voltage row of the 1.0 A table).",
+  "Its output cannot be read by an Uno analog pin, which only takes 0 V to 5 V. Use a multimeter."
+ ],
+ "model_notes": "Lead spacing and body outline follow KiCad's TO-220-3_Vertical footprint. The pinout (Ground 1, Input 2, Output 3) follows the onsemi MC7900 datasheet's pin list, which is the reverse of the 78xx order. Tab height and the hole are approximate.",
+ "sources": [
+  {
+   "label": "onsemi MC7900 datasheet (PDF)",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc7900-d.pdf",
+   "used_for": "pin list (1 Ground, 2 Input, 3 Output), -5 V output, input window -7.5 to -20 V"
+  },
+  {
+   "label": "KiCad footprint TO-220-3_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+   "used_for": "lead spacing, body outline"
+  }
+ ],
+ "code": {
+  "title": "Negative rail is powered",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/blink_79xx/blink_79xx.ino"
+ }
+}

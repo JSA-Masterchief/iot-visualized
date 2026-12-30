@@ -1,0 +1,120 @@
+{
+ "id": "moc3023",
+ "name": "MOC3023 triac driver optocoupler (DIP-6)",
+ "category": "basic",
+ "summary": "A 6-pin optically isolated triac driver with 400 V peak blocking voltage: an infrared LED drives a silicon bilateral switch that triggers a larger triac on the mains side.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Package",
+   "DIP-6"
+  ],
+  [
+   "Peak blocking voltage",
+   "400 V (datasheet, title: 250/400 V peak; MOC302XM is the 400 V series)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "LED anode",
+   "kind": "anode",
+   "text": "Pin 1. Input side. Through a series resistor from the control pin.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "LED cathode",
+   "kind": "cathode",
+   "text": "Pin 2. Input side. To GND.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "Not connected",
+   "kind": "nc",
+   "text": "Pin 3. Leave it open.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "MT4",
+   "name": "Main terminal (pin 4)",
+   "kind": "lead",
+   "text": "Pin 4. One main terminal of the output bilateral switch. A mains-side connection in a real circuit.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "DNC",
+   "name": "Do not connect (triac substrate)",
+   "kind": "nc",
+   "text": "Pin 5. The datasheet marks it do not connect (triac substrate).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "MT6",
+   "name": "Main terminal (pin 6)",
+   "kind": "lead",
+   "text": "Pin 6. The other main terminal of the output bilateral switch. In a real circuit the triac is wired between pins 4 and 6.",
+   "tags": [
+    "pin 6"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "LED and bilateral switch",
+   "text": "An infrared LED and a silicon bilateral switch face each other inside the clear body. The output is isolated from the input."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 mark",
+   "text": "The dot or notch on the body marks pin 1; count the other pins from it."
+  }
+ ],
+ "gotchas": [
+  "This part isolates a triac's gate from a microcontroller. A mains load needs a snubber and proper safety design; the Uno must never touch the mains side.",
+  "Pin 5 is marked do not connect (triac substrate): leave it open.",
+  "The 250 V and 400 V versions are different parts (MOC301XM and MOC302XM): check the part number before you choose a mains voltage."
+ ],
+ "model_notes": "Package geometry: KiCad Package_DIP DIP-6_W7.62mm (2.54 mm pitch, rows 7.62 mm apart). Pins 1 to 3 on the left (top to bottom), 4 to 6 on the right (bottom to top), as in the datasheet's pin numbering. Body size approximate.",
+ "sources": [
+  {
+   "label": "onsemi MOC3023M triac driver optocoupler datasheet (PDF, MOC3023M/D Rev 3)",
+   "url": "https://www.onsemi.com/pdf/datasheet/moc3023m-d.pdf",
+   "used_for": "Figure 1 schematic: 1 ANODE, 2 CATHODE, 3 N/C, 4 MAIN TERM., 5 NC (triac substrate), 6 MAIN TERM.; 400 V peak for MOC302XM"
+  }
+ ],
+ "code": {
+  "title": "Drive the LED",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/drive_moc3023/drive_moc3023.ino"
+ },
+ "wiring": [
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D7",
+   "via": "330 Ohm"
+  },
+  {
+   "pin": "K",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

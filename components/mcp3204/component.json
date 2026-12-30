@@ -1,0 +1,247 @@
+{
+ "id": "mcp3204",
+ "name": "MCP3204 4-channel 12-bit SPI ADC",
+ "category": "ic",
+ "summary": "A 12-bit, 4-channel SPI ADC in a 14-pin DIP. The MCP3208 is the 8-channel sibling in 16 pins.",
+ "interfaces": [
+  "SPI",
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.7 V to 5.5 V (datasheet features)"
+  ],
+  [
+   "Resolution",
+   "12 bit"
+  ],
+  [
+   "Sampling rate",
+   "100 ksps at VDD = 5 V; 50 ksps at 2.7 V (datasheet features)"
+  ],
+  [
+   "Interface",
+   "SPI modes 0,0 and 1,1"
+  ],
+  [
+   "Package",
+   "DIP-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CH0",
+   "name": "CH0",
+   "kind": "analog",
+   "text": "Analog input channel 0. Single-ended or pseudo-differential, set by the command bits (datasheet table 5-2).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "CH1",
+   "name": "CH1",
+   "kind": "analog",
+   "text": "Analog input channel 1. Single-ended or pseudo-differential, set by the command bits (datasheet table 5-2).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "CH2",
+   "name": "CH2",
+   "kind": "analog",
+   "text": "Analog input channel 2. Single-ended or pseudo-differential, set by the command bits (datasheet table 5-2).",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "CH3",
+   "name": "CH3",
+   "kind": "analog",
+   "text": "Analog input channel 3. Single-ended or pseudo-differential, set by the command bits (datasheet table 5-2).",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "NC1",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection (datasheet package drawing).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "NC2",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection (datasheet package drawing).",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "DGND",
+   "name": "DGND",
+   "kind": "gnd",
+   "text": "Digital ground. Connect it with AGND to one ground.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "CS",
+   "name": "CS/SHDN",
+   "kind": "sig_in",
+   "text": "Chip select, active low, also shutdown.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "DIN",
+   "name": "DIN",
+   "kind": "sig_in",
+   "text": "SPI data in: the start bit, SGL/DIFF and channel bits are clocked in here.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "DOUT",
+   "name": "DOUT",
+   "kind": "sig_out",
+   "text": "SPI data out: a null bit and then the 12-bit result, MSB first.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CLK",
+   "name": "CLK",
+   "kind": "sig_in",
+   "text": "SPI clock (modes 0,0 and 1,1).",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "AGND",
+   "name": "AGND",
+   "kind": "gnd",
+   "text": "Analog ground. Tie it to DGND.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "VREF",
+   "name": "VREF",
+   "kind": "power",
+   "text": "Reference voltage input; it sets full scale (datasheet features).",
+   "tags": [
+    "pin 13",
+    "2.7-5.5 V"
+   ],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 2.7 V to 5.5 V (datasheet features).",
+   "tags": [
+    "pin 14",
+    "2.7-5.5 V"
+   ],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "12-bit successive-approximation ADC with an input multiplexer (Microchip datasheet)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The MCP3204 command has 5 leading zero bits before the start bit, so it needs 3 bytes where the MCP3004 needs the start bit in byte 1 (see the sketch).",
+  "DGND (pin 7) and AGND (pin 12) are separate pins. Connect both.",
+  "VREF is an input. Full scale is VREF, so 4096 counts equal VREF."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the Microchip datasheet.",
+ "sources": [
+  {
+   "label": "Microchip MCP3204/3208 datasheet DS21298E (PDF)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21298e.pdf",
+   "used_for": "Package Types drawing on page 1 (MCP3204 PDIP/SOIC/TSSOP 14-pin: 1 CH0, 2 CH1, 3 CH2, 4 CH3, 5 NC, 6 NC, 7 DGND, 8 CS/SHDN, 9 DIN, 10 DOUT, 11 CLK, 12 AGND, 13 VREF, 14 VDD) and features list"
+  },
+  {
+   "label": "KiCad footprint DIP-14_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Read CH0 over SPI",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/mcp3204_read/mcp3204_read.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VREF",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "DGND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "AGND",
+   "to": "arduino-uno-r3:GND_2"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "DIN",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "DOUT",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D13"
+  }
+ ]
+}

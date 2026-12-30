@@ -1,0 +1,111 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ld1117s33",
+  "name": "LD1117S33 3.3 V regulator (SOT-223, ST)",
+  "category": "power",
+  "summary": "A 3.3 V, 800 mA low-dropout regulator in SOT-223 from STMicroelectronics. Pin order is ADJ/GND, VOUT, VIN, the same as AMS1117.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "3.3 V (fixed)"
+   ],
+   [
+    "Input",
+    "6.5 V to 15 V (ST LD1117 datasheet, 3.3 V section: 0 to 800 mA, Vin 6.5 V to 15 V)"
+   ],
+   [
+    "Package",
+    "SOT-223"
+   ],
+   [
+    "Output current",
+    "800 mA (datasheet, 0 to 800 mA row)"
+   ],
+   [
+    "Dropout",
+    "1.0 V typ (datasheet p.1)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "ADJ/GND",
+    "kind": "gnd",
+    "text": "Ground pin on the fixed version (ADJ on the adjustable part).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Regulated 3.3 V output. The tab is connected to it.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ],
+    "volts": 3.3
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Raw input, 6.5 V to 15 V for the 3.3 V version (datasheet p.13).",
+    "tags": [
+     "pin 3"
+    ],
+    "accepts": [
+     6.5,
+     15.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (metal, wide pad)",
+    "text": "Connected to the VOUT pin, not to GND. On a grounded heatsink it would short the output: insulate it."
+   },
+   {
+    "id": "die",
+    "name": "Regulator chip",
+    "text": "A bandgap reference, an error amplifier and a pass transistor. It holds VOUT at the fixed voltage relative to GND."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 mark",
+    "text": "The bevel or dot on the body marks pin 1; count the other pins from it."
+   }
+  ],
+  "gotchas": [
+   "Input is 6.5 V to 15 V for the 3.3 V version (datasheet p.13). Below 6.5 V the output drops out.",
+   "The datasheet puts the tab on VOUT (note under fig. 2). Bolting the tab to a grounded heatsink shorts VOUT to ground.",
+   "LD1117 is a family: the S33 suffix is the 3.3 V SOT-223 version. The 1.2 V, 1.8 V and ADJ variants share the drawing but not the output voltage."
+  ],
+  "sources": [
+   {
+    "label": "ST LD1117 datasheet (PDF, DocID2572 Rev 38)",
+    "url": "https://st.com/resource/en/datasheet/ld1117.pdf",
+    "used_for": "pin connections fig. 2 p.6 (ADJ/GND 1, VOUT 2, VIN 3; TAB connected to VOUT); 3.3 V electrical table p.13: input 6.5 V to 15 V; dropout typ 1 V (p.1)"
+   },
+   {
+    "label": "KiCad footprint SOT-223-3_TabPin2",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-223-3_TabPin2.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "The pad centres and sizes come from the KiCad SOT-223 footprint; the tab pad is on pin 2 (VOUT). The body size is nominal.",
+  "code": {
+   "title": "LD1117S33 check",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_ld1117_3v3/check_ld1117_3v3.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ld1117s33/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ld1117s33/model.glb"
+ }
+}

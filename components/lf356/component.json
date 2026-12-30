@@ -1,0 +1,156 @@
+{
+ "id": "lf356",
+ "name": "LF356 JFET-input op amp",
+ "category": "ic",
+ "summary": "A fast JFET-input op amp with very low input bias current (30 pA) and a 5 MHz gain-bandwidth. It wants a split supply of +/-15 V.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "+/-15 V nominal, +/-20 V maximum (datasheet table 6.3)"
+  ],
+  [
+   "Gain bandwidth",
+   "5 MHz for the LFx56 (datasheet features)"
+  ],
+  [
+   "Slew rate",
+   "12 V/us for the LFx56 (datasheet features)"
+  ],
+  [
+   "Input bias current",
+   "30 pA (datasheet features)"
+  ],
+  [
+   "Package",
+   "DIP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "BAL1",
+   "name": "BALANCE",
+   "kind": "analog",
+   "text": "Offset balance input. A 25 kohm to 100 kohm pot between pins 1 and 5, with its wiper to V-, trims the input offset voltage (datasheet pin functions and offset adjust note).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "INN",
+   "name": "-INPUT",
+   "kind": "sig_in",
+   "text": "Inverting input (datasheet pin functions table).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "INP",
+   "name": "+INPUT",
+   "kind": "sig_in",
+   "text": "Non-inverting input (datasheet pin functions table).",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VNEG",
+   "name": "V-",
+   "kind": "power",
+   "text": "Negative supply. The datasheet lists supply voltages of +/-15 V nominal and +/-20 V maximum (recommended operating conditions 6.3).",
+   "tags": [
+    "pin 4",
+    "-20 to -15 V"
+   ],
+   "accepts": [
+    -20.0,
+    -15.0
+   ]
+  },
+  {
+   "id": "BAL2",
+   "name": "BALANCE",
+   "kind": "analog",
+   "text": "Second offset balance pin (pin 5), used with pin 1.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "OUTPUT",
+   "kind": "analog",
+   "text": "Output. It stays well inside the supply rails; this is not a rail-to-rail op amp.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "VPOS",
+   "name": "V+",
+   "kind": "power",
+   "text": "Positive supply. +/-15 V nominal, +/-20 V maximum (recommended operating conditions 6.3).",
+   "tags": [
+    "pin 7",
+    "+15 to +20 V"
+   ],
+   "accepts": [
+    15.0,
+    20.0
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection (datasheet pin functions table).",
+   "tags": [
+    "pin 8"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "JFET-input op amp chip (TI datasheet)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "This is a split-supply part: the datasheet gives +/-15 V nominal. It is not meant for a single 5 V supply or a 5 V Arduino.",
+  "Pins 1 and 5 are the offset-balance pair, not no-connect pins. Pin 8 is the only NC.",
+  "The LF356 is stable at gain 1 but is a 'wideband' part: keep leads short and put 100 nF decoupling at each supply pin."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet. Pin order is from the TI pin functions table for the D and P packages.",
+ "sources": [
+  {
+   "label": "TI LF155/LF156/LF256/LF257/LF355/LF356/LF357 datasheet SNOSBH0D (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lf356.pdf",
+   "used_for": "Pin Configuration and Functions (D/P package 8-pin: BALANCE 1 and 5, -INPUT 2, +INPUT 3, V- 4, OUTPUT 6, V+ 7, NC 8), table 6.3 supply voltage, features list"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Op amp, not wired",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lf356_note/lf356_note.ino"
+ }
+}

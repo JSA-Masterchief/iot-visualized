@@ -61,7 +61,8 @@ def make_mcp1700(volts, cid_suffix):
                ["Input", "2.3 V to 6.0 V (datasheet p.1)"], ["Quiescent current", "1.6 uA typ (datasheet p.1)"],
                ["Dropout", "178 mV typ at 250 mA, VOUT = 2.8 V (datasheet p.1)"], ["Package", "SOT-23"]],
         pins=pins,
-        parts=[part("die", "Regulator chip", "A reference, an error amplifier and a pass transistor with very low quiescent current (1.6 uA typ).")],
+        parts=[part("die", "Regulator chip", "A reference, an error amplifier and a pass transistor with very low quiescent current (1.6 uA typ)."),
+               part("notch", "Pin 1 mark", "The bevel or dot on the body marks pin 1; count the other pins from it.")],
         gotchas=[
             "SOT-23 pin order is GND, VOUT, VIN (pins 1, 2, 3). The SOT-89 is GND, VIN, VOUT and the TO-92 is GND, VIN, VOUT: swapping input and output is an easy mistake.",
             "Stable with 1.0 uF ceramic on VOUT (datasheet p.1). The input needs bypassing too if the supply is long.",

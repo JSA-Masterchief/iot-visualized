@@ -1,0 +1,146 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tl071",
+  "name": "TL071 single FET-input op amp",
+  "category": "ic",
+  "summary": "One low-noise FET-input op amp. The 071 is the single version of the TL07x family; the TL072 and TL074 are its dual and quad forms.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "4.5 V to 40 V total (table 5.3, all devices except the TL07xM and PS/NS packages)"
+   ],
+   [
+    "Slew rate",
+    "20 V/us typical, TL07xH (datasheet features)"
+   ],
+   [
+    "Package",
+    "PDIP-8 (P, table 4-1)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "NC1",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No internal connection (datasheet table 4-1).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "INN",
+    "name": "IN-",
+    "kind": "analog",
+    "text": "Inverting input (datasheet table 4-1).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "INP",
+    "name": "IN+",
+    "kind": "analog",
+    "text": "Non-inverting input (datasheet table 4-1).",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VNEG",
+    "name": "VCC-",
+    "kind": "power",
+    "text": "Negative supply. For a single supply, connect this pin to 0 V. Total supply VCC+ minus VCC- is 4.5 V to 40 V (datasheet table 5.3).",
+    "tags": [
+     "pin 4"
+    ],
+    "volts": 0.0
+   },
+   {
+    "id": "NC2",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No internal connection (datasheet table 4-1).",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "sig_out",
+    "text": "Output. It swings close to the supply rails (datasheet section 4).",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VPOS",
+    "name": "VCC+",
+    "kind": "power",
+    "text": "Positive supply. Total supply 4.5 V to 40 V (datasheet table 5.3).",
+    "tags": [
+     "pin 7",
+     "4.5-40 V total"
+    ],
+    "accepts": [
+     4.5,
+     40.0
+    ]
+   },
+   {
+    "id": "NC3",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No internal connection (datasheet table 4-1).",
+    "tags": [
+     "pin 8"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Single FET-input op amp with 20 V/us slew rate and low offset drift (datasheet features)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The NC pins (1, 5 and 8) are not connected inside the chip. Leave them open.",
+   "The output swings close to the rails, but the inputs are limited to VCC- + 4 V to VCC+ + 0.1 V (table 5.3). Do not drive the inputs below VCC-.",
+   "Single supply: VCC- at 0 V and VCC+ at 5 V is inside the 4.5 V to 40 V range. Add a 100 nF capacitor across the supply."
+  ],
+  "sources": [
+   {
+    "label": "TI TL071 datasheet SLOS080W (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/tl071.pdf",
+    "used_for": "Table 4-1 pin functions and figure 4-3 (D and P packages: NC 1, IN- 2, IN+ 3, VCC- 4, NC 5, OUT 6, VCC+ 7, NC 8), recommended operating conditions table 5.3"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet.",
+  "code": {
+   "title": "Op amp, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tl071_note/tl071_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tl071/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tl071/model.glb"
+ }
+}

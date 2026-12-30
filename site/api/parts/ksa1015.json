@@ -1,0 +1,98 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ksa1015",
+  "name": "KSA1015 PNP transistor (TO-92)",
+  "category": "basic",
+  "summary": "A low-frequency PNP amplifier and switch in a TO-92 case, with -50 V and -150 mA ratings. Its complement is the KSC1815. Pin order is E-C-B.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP, TO-92"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "-50 V (datasheet, maximum ratings)"
+   ],
+   [
+    "Collector current",
+    "-150 mA (datasheet, maximum ratings)"
+   ],
+   [
+    "Total device dissipation",
+    "400 mW (datasheet, thermal characteristics, FR-4 PCB)"
+   ],
+   [
+    "Package",
+    "TO-92 3L (case 135AR, leadformed shown)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 1. To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 2. The load's high side goes here.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 3. Pull it toward ground through a resistor to switch on.",
+    "tags": [
+     "pin 3"
+    ],
+    "warn": true
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 is on the left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is E-C-B (1 Emitter, 2 Collector, 3 Base). It is not the C-B-E of the BC327.",
+   "A PNP is a high-side switch: pull the base low to turn the load on.",
+   "The 150 mA rating is small: keep LEDs and relays within it."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi KSA1015 datasheet (PDF, KSA1015/D Rev 2002)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/ksa1015-d.pdf",
+    "used_for": "pin list (1 Emitter, 2 Collector, 3 Base), VCEO -50 V, IC -150 mA, PD 400 mW"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+  "code": {
+   "title": "High-side switch",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_ksa1015/highside_ksa1015.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ksa1015/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ksa1015/model.glb"
+ }
+}

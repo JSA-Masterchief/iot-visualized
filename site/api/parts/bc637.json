@@ -1,0 +1,102 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bc637",
+  "name": "BC637 NPN transistor",
+  "category": "basic",
+  "summary": "A 1 A NPN in a TO-92 case, with 60 V collector-emitter voltage. Its pin order is E-C-B, the reverse of the BC546's C-B-E.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN, TO-92"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "60 V for BC637 (datasheet, maximum ratings)"
+   ],
+   [
+    "Collector current, continuous",
+    "1 A (datasheet, maximum ratings)"
+   ],
+   [
+    "Total device dissipation at 25 C",
+    "625 mW (datasheet, maximum ratings)"
+   ],
+   [
+    "Package",
+    "TO-92"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 1. To GND in a low-side switch.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 2. The low side of the load goes here.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 3. The control input, through a resistor.",
+    "tags": [
+     "pin 3"
+    ],
+    "warn": true
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 is on the left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is E-C-B. Do not swap it with the C-B-E of the BC546 when you copy a wiring.",
+   "The datasheet covers BC637 (60 V) and BC639 (80 V) in one document: check the suffix on your part.",
+   "1 A from a logic pin is far above what the base drive supplies; use a resistor sized for the load current."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi BC637 / BC639 datasheet (PDF, BC637/D)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/bc637-d.pdf",
+    "used_for": "pin order (figure: EMITTER 1, COLLECTOR 2, BASE 3), VCEO 60 V (BC637), IC 1 A, PD 625 mW"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+  "code": {
+   "title": "Switch an LED or relay",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_bc637/switch_bc637.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bc637/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bc637/model.glb"
+ }
+}

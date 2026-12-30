@@ -1,0 +1,274 @@
+{
+ "id": "tca6408a",
+ "name": "TCA6408A I/O expander (8 pins)",
+ "category": "ic",
+ "summary": "Eight I/O pins over I2C, with its own supply pin for the port side. Works at 1.65 V to 5.5 V.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "1.65 V to 5.5 V (datasheet recommended range)"
+  ],
+  [
+   "Ports",
+   "8 I/O (P0-P7)"
+  ],
+  [
+   "Supply",
+   "1.65 V to 5.5 V on VCCI and VCCP (datasheet, Recommended Operating Conditions)"
+  ],
+  [
+   "Package",
+   "TSSOP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCCI",
+   "name": "VCCI",
+   "kind": "power",
+   "text": "Supply, 1.65 V to 5.5 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND.",
+   "tags": [
+    "pin 1"
+   ],
+   "accepts": [
+    1.65,
+    5.5
+   ]
+  },
+  {
+   "id": "ADDR",
+   "name": "ADDR",
+   "kind": "sig_in",
+   "text": "Address input. Connect directly to VCCP or GND (datasheet pin description).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "sig_in",
+   "text": "Active-low reset. Connect to VCCI through a pull-up resistor if not used.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "P0",
+   "name": "P0",
+   "kind": "io",
+   "text": "Port pin: an input or an output, set in the configuration register.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "P1",
+   "name": "P1",
+   "kind": "io",
+   "text": "Port pin: an input or an output, set in the configuration register.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "P2",
+   "name": "P2",
+   "kind": "io",
+   "text": "Port pin: an input or an output, set in the configuration register.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "P3",
+   "name": "P3",
+   "kind": "io",
+   "text": "Port pin: an input or an output, set in the configuration register.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "P4",
+   "name": "P4",
+   "kind": "io",
+   "text": "Port pin: an input or an output, set in the configuration register.",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "P5",
+   "name": "P5",
+   "kind": "io",
+   "text": "Port pin: an input or an output, set in the configuration register.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "P6",
+   "name": "P6",
+   "kind": "io",
+   "text": "Port pin: an input or an output, set in the configuration register.",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "P7",
+   "name": "P7",
+   "kind": "io",
+   "text": "Port pin: an input or an output, set in the configuration register.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt output, active low. Needs a pull-up if used.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock. Needs a pull-up to VCC.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, open drain. Needs a pull-up to VCC: the example wiring adds 10 kOhm.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "VCCP",
+   "name": "VCCP",
+   "kind": "power",
+   "text": "Supply, 1.65 V to 5.5 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    1.65,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "The logic, the port registers and the I2C interface sit on this die."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot near pin 1 marks the top left corner. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "The pins are a register setting: at power-up every port pin is an input. Set the configuration register before you read a pin you meant to drive.",
+  "VCCI runs the I2C side and VCCP runs the port pins. They can be at different voltages; the example ties both to 5 V.",
+  "The reset pin needs a pull-up when it is not driven."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's TSSOP-16_4.4x5mm_P0.65mm footprint (exact pad geometry). The body is the nominal TSSOP-16 outline; the marking and the exact lead shape are approximate. Pin numbers and names follow the datasheet's pin table. Pin 1 is VCCI, then ADDR, RESET and P0-P3 down the left side; GND is pin 8, and the right side is P4-P7, INT, SCL, SDA, VCCP.",
+ "sources": [
+  {
+   "label": "TI TCA6408A datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/tca6408a.pdf",
+   "used_for": "pin table, supply range, I2C address, registers"
+  },
+  {
+   "label": "KiCad footprint TSSOP-16_4.4x5mm_P0.65mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/TSSOP-16_4.4x5mm_P0.65mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Scan the bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/tca6408a_scan/tca6408a_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:5V",
+   "via": "10 kOhm"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:5V",
+   "via": "10 kOhm"
+  },
+  {
+   "pin": "ADDR",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "RESET",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "VCCI",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VCCP",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

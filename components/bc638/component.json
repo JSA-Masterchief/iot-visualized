@@ -1,0 +1,93 @@
+{
+ "id": "bc638",
+ "name": "BC638 PNP transistor",
+ "category": "basic",
+ "summary": "A 1 A PNP in a TO-92 case, for switching the supply side of a load. Its pin order is E-C-B, the same as the BC639 NPN.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "PNP, TO-92"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "-60 V (datasheet, maximum ratings table)"
+  ],
+  [
+   "Collector current, continuous",
+   "-1 A; peak -1.5 A (datasheet, maximum ratings table)"
+  ],
+  [
+   "Package",
+   "TO-92"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 1. To the positive supply in a high-side switch.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 2. The load's high side goes here.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 3. Pull it toward ground through a resistor to switch on.",
+   "tags": [
+    "pin 3"
+   ],
+   "warn": true
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: pin 1 is on the left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is E-C-B. The NPN BC546 is C-B-E: do not copy a wiring between them.",
+  "A PNP is a high-side switch: pull the base low to turn the load on, and keep it at the emitter voltage to turn it off.",
+  "Always use a base resistor; the base is a diode junction."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+ "sources": [
+  {
+   "label": "onsemi BC638 datasheet (PDF, BC638/D)",
+   "url": "https://www.onsemi.com/pdf/datasheet/bc638-d.pdf",
+   "used_for": "pin order (figure list: 1 Emitter, 2 Collector, 3 Base), VCEO -60 V, IC -1 A, ICP -1.5 A"
+  }
+ ],
+ "code": {
+  "title": "High-side switch",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/highside_bc638/highside_bc638.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "1 kOhm"
+  }
+ ]
+}

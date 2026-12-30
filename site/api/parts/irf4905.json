@@ -1,0 +1,102 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "irf4905",
+  "name": "IRF4905 P-channel power MOSFET",
+  "category": "basic",
+  "summary": "A -55 V, -74 A P-channel power MOSFET in a TO-220 case. Used as a high-side switch for high-current loads.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "P-channel HEXFET, TO-220"
+   ],
+   [
+    "Drain-source breakdown voltage (V(BR)DSS)",
+    "-55 V (datasheet, front page)"
+   ],
+   [
+    "RDS(on) max",
+    "0.02 Ohm (datasheet, front page)"
+   ],
+   [
+    "Continuous drain current at TC = 25 C, VGS = -10 V",
+    "-74 A (datasheet, ratings table)"
+   ],
+   [
+    "Gate-source voltage",
+    "+/-20 V (datasheet, ratings table)"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "lead",
+    "text": "Pin 1. Pull it toward ground through a resistor to turn the high-side switch on.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "D",
+    "name": "Drain",
+    "kind": "lead",
+    "text": "Pin 2, and also the metal tab (the drain is the tab). The load's high side goes here.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "S",
+    "name": "Source",
+    "kind": "lead",
+    "text": "Pin 3. To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (drain)",
+    "text": "Electrically the drain. Insulate it if it touches a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The P-channel HEXFET die. Drain on the back, connected to the tab."
+   }
+  ],
+  "gotchas": [
+   "Pin order is G, D, S (pins 1, 2, 3) from the datasheet's pin drawing; the tab is the drain (pin 2).",
+   "A P-channel high-side switch: pull the gate toward ground to turn it on. A 5 V pin needs a level shifter to pull the gate low enough to switch it fully on.",
+   "The tab is the drain: insulate it from a grounded heatsink."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "Infineon IRF4905PbF datasheet (PDF, rev 2.2)",
+    "url": "https://www.infineon.com/dgdl/irf4905.pdf",
+    "used_for": "pin drawing (Gate pin 1, Drain pin 2 and tab, Source pin 3), V(BR)DSS -55 V, RDS(on) max 0.02 Ohm, ID -74 A"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220-3 footprint; pin order follows the datasheet named in sources. Tab height and marking are approximate.",
+  "code": {
+   "title": "Switch a motor",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_irf4905/switch_irf4905.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/irf4905/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/irf4905/model.glb"
+ }
+}

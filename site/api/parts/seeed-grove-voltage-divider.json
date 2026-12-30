@@ -1,0 +1,122 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-voltage-divider",
+  "name": "Grove voltage divider (0.3 V to 43 V input)",
+  "category": "basic",
+  "summary": "A divider board that scales a higher external voltage down to the Uno's analog input range. A dial switch picks the gain.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Working voltage",
+    "4.7 V to 5.3 V, 5.0 V typical (wiki item table)"
+   ],
+   [
+    "External voltage range, gain 3",
+    "0.3 V to 12.9 V (wiki item table)"
+   ],
+   [
+    "External voltage range, gain 10",
+    "1.0 V to 43 V (wiki item table)"
+   ],
+   [
+    "Measurement accuracy",
+    "1 % or better in range (wiki text)"
+   ],
+   [
+    "Dimension",
+    "24 x 20 mm (wiki item table)"
+   ],
+   [
+    "Output",
+    "analog voltage on the Grove SIG line, read on A0 (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "J1",
+    "name": "J1",
+    "kind": "input",
+    "text": "External voltage input (wiki: 'connect the external voltage to J1'). Keep it within the range of the gain you select on the dial switch.",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (black lead).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Grove supply, 4.7 V to 5.3 V (wiki item table). The on-board indicator lights when the output exceeds VCC (wiki).",
+    "tags": [],
+    "accepts": [
+     4.7,
+     5.3
+    ]
+   },
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "analog",
+    "text": "Scaled output on the yellow lead, read by an analog input (A0 in the wiki).",
+    "tags": []
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not connected (the white lead of the Grove socket).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "divider",
+    "name": "Resistive divider and gain switch",
+    "text": "A resistor divider with a dial switch that selects gain 3 or gain 10."
+   }
+  ],
+  "gotchas": [
+   "The gain is set by the dial switch: gain 3 reads 0.3 V to 12.9 V and gain 10 reads 1 V to 43 V (wiki item table). Do not exceed the range for the setting.",
+   "The wiki's demo prints the reading for both gains (wiki sketch). Confirm the scale factor in the wiki sketch before you trust a volts reading.",
+   "The on-board indicator lights when the output rises above VCC (wiki). That means the input is out of range."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove Voltage Divider",
+    "url": "https://wiki.seeedstudio.com/Grove-Voltage_Divider/",
+    "used_for": "working voltage 4.7-5.3 V, gain 3 range 0.3-12.9 V and gain 10 range 1-43 V, 24x20 mm, J1 external voltage input, output on A0, indicator above VCC"
+   }
+  ],
+  "model_notes": "Outline is the wiki's dimension (24 x 20 mm). The Grove socket follows the standard order because the wiki gives no colour map. The J1 terminal is shown as an input pin; the wiki does not give polarity text for it. [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+  "code": {
+   "title": "Read the divider output on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_divider_a0/read_divider_a0.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-voltage-divider/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-voltage-divider/model.glb"
+ }
+}

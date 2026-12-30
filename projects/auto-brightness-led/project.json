@@ -1,0 +1,53 @@
+{
+  "id": "auto-brightness-led",
+  "title": "Automatic night lamp brightness",
+  "summary": "An LDR sets an LED's brightness: the darker the room, the brighter the lamp, with a smooth change as the light moves.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "ldr",
+      "id": "ldr-gl5528"
+    },
+    {
+      "ref": "lamp",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "ldr:L1",
+      "to": "5V"
+    },
+    {
+      "from": "ldr:L2",
+      "to": "A0"
+    },
+    {
+      "from": "ldr:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "lamp:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lamp:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the LDR as a divider: one leg to 5V, the other to A0, and 10 kOhm from that A0 leg to GND_1.",
+    "Wire the lamp LED: anode through 220 Ohm to D9 (a PWM pin), cathode to GND_2.",
+    "Upload auto_brightness.ino and open the Serial Monitor. Note the raw reading in a bright room and in a dark one.",
+    "Adjust the 100 and 900 in the map() call to match those two readings.",
+    "Cover the LDR: the lamp gets brighter. Shine light on it: the lamp dims."
+  ],
+  "code": {
+    "file": "code/auto_brightness_led/auto_brightness_led.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

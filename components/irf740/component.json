@@ -1,0 +1,85 @@
+{
+ "id": "irf740",
+ "name": "IRF740 N-channel power MOSFET",
+ "category": "basic",
+ "summary": "A 400 V N-channel power MOSFET in a TO-220 case, for high-voltage switching. Standard gate: it needs about 10 V to switch fully on.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Type",
+   "N-channel MOSFET, standard gate, TO-220AB"
+  ],
+  [
+   "Package",
+   "TO-220AB"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Pin 1. Insulated, needs about 10 V to turn fully on. Put a series resistor in the gate lead.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "Pin 2, and also the metal tab. The load's low side goes here for a low-side switch.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "Pin 3. To GND in a low-side switch.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (drain)",
+   "text": "Electrically the drain. Insulate it if it touches a grounded heatsink."
+  },
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "The N-channel MOSFET die. Drain on the back, connected to the tab."
+  }
+ ],
+ "gotchas": [
+  "Standard gate: a 5 V pin does not fully turn it on, so it is not driven directly from the Uno.",
+  "Pin order is G-D-S on the TO-220AB. The tab is the drain.",
+  "Do not connect mains voltage to the Uno; a mains load needs isolation and safety design beyond this part."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220-3 footprint; pin order follows the datasheet named in sources. Tab height and marking are approximate.",
+ "sources": [
+  {
+   "label": "Vishay IRF740 datasheet (PDF, document 91054)",
+   "url": "https://www.vishay.com/docs/91054/91054.pdf",
+   "used_for": "pin order (figure: G, D, S, TO-220AB)"
+  }
+ ],
+ "code": {
+  "title": "Switch a motor",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_irf740/switch_irf740.ino"
+ },
+ "wiring": []
+}

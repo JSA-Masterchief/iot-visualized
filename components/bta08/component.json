@@ -1,0 +1,97 @@
+{
+ "id": "bta08",
+ "name": "BTA08 triac (insulated tab, TO-220AB)",
+ "category": "basic",
+ "summary": "An 8 A standard triac in an insulated-tab TO-220AB case, for AC switching with a 600 V repetitive peak voltage. The insulated tab can sit on a heatsink without a washer.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Type",
+   "Triac, standard, TO-220AB insulated"
+  ],
+  [
+   "On-state RMS current (IT(RMS))",
+   "8 A (datasheet, front page)"
+  ],
+  [
+   "Repetitive peak off-state voltage (VDRM)",
+   "600 V (datasheet, front page: 600 V to 800 V)"
+  ],
+  [
+   "Triggering gate current (IGT Q1)",
+   "5 to 50 mA (datasheet, front page)"
+  ],
+  [
+   "Insulation voltage (tab)",
+   "2500 VRMS (datasheet, description)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A1",
+   "name": "Main terminal 1 (A1)",
+   "kind": "lead",
+   "text": "Pin 1. The reference terminal for the gate. In a mains circuit this is one side of the load.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "Main terminal 2 (A2)",
+   "kind": "lead",
+   "text": "Pin 2. The other side of the load. The BTA tab is insulated from A2 in this package.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Pin 3. The trigger input, through a series resistor from the control pin.",
+   "tags": [
+    "pin 3"
+   ],
+   "warn": true
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Tab (insulated)",
+   "text": "Insulated from the chip by a ceramic pad, rated 2500 VRMS: it can touch a heatsink."
+  },
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "A planar triac die with a snubberless or standard gate, depending on the variant."
+  }
+ ],
+ "gotchas": [
+  "Pin order is A1, A2, G (pins 1, 2, 3) from the datasheet's package drawing. The insulated tab is not A2 on the BTA: a BTB part has its tab at A2.",
+  "The triac is for mains switching. The Uno must never touch the mains side: an optocoupler (MOC3023) isolates the gate.",
+  "Use a snubber for inductive loads (the datasheet's snubberless versions are a different part)."
+ ],
+ "model_notes": "Outline and lead spacing follow KiCad's TO-220-3 footprint; pin order follows the datasheet named in sources. Tab height and marking are approximate.",
+ "sources": [
+  {
+   "label": "STMicroelectronics BTA08 / BTB08 / T810 / T835 datasheet (PDF, DocID7472 Rev 10)",
+   "url": "https://www.st.com/resource/en/datasheet/bta08.pdf",
+   "used_for": "package drawing (A2 tab not on BTA insulated; pins A1, A2, G), IT(RMS) 8 A, VDRM 600 V, IGT 5 to 50 mA, insulation 2500 VRMS"
+  }
+ ],
+ "code": {
+  "title": "Gate pulse",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/gate_bta08/gate_bta08.ino"
+ },
+ "wiring": []
+}

@@ -1,0 +1,204 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "24lc64",
+  "name": "24LC64 EEPROM",
+  "category": "ic",
+  "summary": "8 KB (64 Kbit) of memory that keeps its contents with the power off, over I2C. A bigger sibling of the 24LC256 on this site.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "2.5 V to 5.5 V (datasheet recommended range)"
+   ],
+   [
+    "Size",
+    "64 Kbit = 8 KB (8,192 x 8)"
+   ],
+   [
+    "I2C",
+    "100 kHz and 400 kHz (datasheet clock table)"
+   ],
+   [
+    "Page write",
+    "32 bytes, 5 ms max (datasheet 'Page Write Time')"
+   ],
+   [
+    "Endurance",
+    "1,000,000 write cycles (datasheet)"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "sig_in",
+    "text": "Address bit 0. A0, A1 and A2 set the chip's I2C address (0x50 to 0x57).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "sig_in",
+    "text": "Address bit 1.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "sig_in",
+    "text": "Address bit 2.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, open drain. Needs a pull-up to VCC: 10 kOhm at 100 kHz, 2 kOhm at 400 kHz. The example wiring adds 10 kOhm.",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock. Needs a pull-up to VCC too.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "WP",
+    "name": "WP",
+    "kind": "sig_in",
+    "text": "Write protect. Tied to VCC blocks writes; tied to VSS allows them.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 2.5 V to 5.5 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND.",
+    "tags": [
+     "pin 8"
+    ],
+    "accepts": [
+     2.5,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A 64-Kbit EEPROM array with an I2C interface and a 32-byte write buffer."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "A write takes up to 5 ms. Wait before the next one, or poll for an ACK.",
+   "A page write that crosses the 32-byte page boundary wraps around inside the same page.",
+   "The chip is 2.5 V to 5.5 V only. The 24AA64 (1.7 V) and the 24FC64 are separate parts."
+  ],
+  "wiring": [
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:5V",
+    "via": "10 kOhm"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:5V",
+    "via": "10 kOhm"
+   },
+   {
+    "pin": "A0",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "A1",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "A2",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "WP",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Microchip 24AA64/24FC64/24LC64 datasheet (DS20001189, copy hosted by Farnell)",
+    "url": "https://www.farnell.com/datasheets/3698046.pdf",
+    "used_for": "pin table, supply range (device selection table), page size, write time, endurance"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "package outline, pin spacing"
+   }
+  ],
+  "model_notes": "Package outline and pin spacing follow KiCad's DIP-8 footprint; pin names follow the datasheet. Marking text is illustrative.",
+  "code": {
+   "title": "Write and read back a byte",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/eeprom64_rw/eeprom64_rw.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/24lc64/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/24lc64/model.glb"
+ }
+}

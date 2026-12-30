@@ -1,0 +1,127 @@
+{
+ "id": "seeed-grove-lcd-rgb-backlight",
+ "name": "Grove LCD RGB backlight (16x2)",
+ "category": "display",
+ "summary": "A 16 x 2 character LCD with a backlight whose red, green and blue levels are set over I2C. The text and the colour use two I2C addresses.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Input voltage",
+   "5 V (wiki specification table)"
+  ],
+  [
+   "Working current",
+   "less than 60 mA (wiki specification table)"
+  ],
+  [
+   "LCD I2C address",
+   "0x3E (wiki specification table)"
+  ],
+  [
+   "RGB backlight I2C address",
+   "0x62 in the table; V5.0 changed it to 0x30 (wiki changelog)"
+  ],
+  [
+   "CGROM",
+   "10880 bit (wiki specification table)"
+  ],
+  [
+   "CGRAM",
+   "64 x 8 bit (wiki specification table)"
+  ],
+  [
+   "Display",
+   "16 x 2 characters (wiki features)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Input voltage 5 V (wiki specification table). The wiki wires it to the Uno's 5 V pin.",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (white lead in the wiki's wiring table). Connect to the board's SDA pin.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (yellow lead in the wiki's wiring table). Connect to the board's SCL pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "lcd",
+   "name": "16 x 2 character LCD",
+   "text": "A 16 by 2 character LCD module with a backlight that changes colour over I2C."
+  },
+  {
+   "id": "rgb",
+   "name": "RGB backlight controller",
+   "text": "The backlight driver that sets the red, green and blue levels over its own I2C address."
+  }
+ ],
+ "gotchas": [
+  "The text controller and the RGB backlight have different I2C addresses: 0x3E for the text, and 0x62 (or 0x30 on V5.0) for the colour (wiki).",
+  "The wiki's changelog moves the RGB address from 0x62 to 0x30 in V5.0. Check the scan result against the board version.",
+  "The wiki gives 5 V as the input voltage. Feeding it 3.3 V is not in the wiki's table, so do not assume it works."
+ ],
+ "model_notes": "The wiki gives no physical size, so the 80 x 36 mm outline is approximate (a common 16 x 2 module size). The socket order follows the wiki's colour map (5V red, GND black, SDA white, SCL yellow). [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove LCD RGB Backlight",
+   "url": "https://wiki.seeedstudio.com/Grove-LCD_RGB_Backlight/",
+   "used_for": "input 5 V, current under 60 mA, LCD I2C 0x3E, RGB I2C 0x62 (V5.0 changed to 0x30), CGROM 10880 bit, CGRAM 64x8 bit, 16x2 display, wiring table 5V red, GND black, SDA white, SCL yellow"
+  }
+ ],
+ "code": {
+  "title": "Scan the LCD and RGB backlight on I2C",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_lcd_rgb/scan_lcd_rgb.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

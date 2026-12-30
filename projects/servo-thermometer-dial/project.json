@@ -1,0 +1,58 @@
+{
+  "id": "servo-thermometer-dial",
+  "title": "Servo thermometer dial",
+  "summary": "A TMP36 turns a servo arm to point at the temperature: 10 C at the left stop, 40 C at the right.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "temp",
+      "id": "tmp36"
+    },
+    {
+      "ref": "dial",
+      "id": "servo-sg90"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "temp:VS",
+      "to": "5V"
+    },
+    {
+      "from": "temp:VOUT",
+      "to": "A0"
+    },
+    {
+      "from": "temp:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "dial:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "dial:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "dial:SIG",
+      "to": "D9"
+    }
+  ],
+  "steps": [
+    "Wire the TMP36: flat face toward you, +Vs to 5V, VOUT to A0, GND to GND_1.",
+    "Wire the servo: VCC to 5V, GND to GND_2, SIG to D9.",
+    "Install 'Servo' from the Library Manager, then upload servo_thermometer.ino.",
+    "Watch the Serial Monitor and the arm: warm the sensor with your fingers and the arm moves toward the right.",
+    "Make a paper scale from 10 to 40 C and tape it behind the arm.",
+    "Try: change the 100 and 400 in the map() call to change the range shown on the dial."
+  ],
+  "code": {
+    "file": "code/servo_thermometer_dial/servo_thermometer_dial.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Servo"
+    ]
+  }
+}

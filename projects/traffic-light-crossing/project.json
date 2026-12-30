@@ -1,0 +1,91 @@
+{
+  "id": "traffic-light-crossing",
+  "title": "Traffic light with a walk button",
+  "summary": "Red, amber and green LEDs cycle like a real crossing, and a pedestrian button makes the buzzer beep during the red phase.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "red",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "amber",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "green",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "walk",
+      "id": "push-button"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "red:A",
+      "to": "D2",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "red:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "amber:A",
+      "to": "D3",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "amber:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "green:A",
+      "to": "D4",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "green:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "walk:1a",
+      "to": "D5"
+    },
+    {
+      "from": "walk:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_3"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D6"
+    }
+  ],
+  "steps": [
+    "Wire the three LEDs: each anode through a 220 Ohm resistor to its pin (red D2, amber D3, green D4), each cathode to GND_1.",
+    "Wire the walk button: one leg to D5, the diagonal leg to GND_2. The sketch uses the built-in pull-up, so a press reads LOW.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_3, SIG to D6.",
+    "Upload traffic_light_crossing.ino. No library is needed. The green light stays on for 5 seconds, then amber for 2, then red for 4.",
+    "Press the walk button while the light is green or amber. On the next red phase the buzzer beeps six times.",
+    "Try: make the red phase longer for a slow crossing, or add a second beep pattern for the walk signal."
+  ],
+  "code": {
+    "file": "code/traffic_light_crossing/traffic_light_crossing.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "water-leak-alarm",
+  "title": "Water leak alarm",
+  "summary": "Bare wires on a Grove water sensor sit under a leak; when water bridges them, the buzzer beeps until the floor is dry.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "water",
+      "id": "seeed-grove-water-sensor"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "water:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "water:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "water:SIG",
+      "to": "D2"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D6"
+    }
+  ],
+  "steps": [
+    "Wire the Grove water sensor: VCC to 5V, GND to GND_1, SIG to D2. Its NC pin stays empty.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_2, SIG to D6.",
+    "Upload water_leak_alarm.ino and open the Serial Monitor. It prints 'dry' while the sensor is in air.",
+    "Put a few drops of water across the bare wires: the output goes LOW, the Monitor prints 'LEAK' and the buzzer beeps.",
+    "Dry the wires and the beeping stops.",
+    "Try: add a second water sensor on D3 and print which one is wet."
+  ],
+  "code": {
+    "file": "code/water_leak_alarm/water_leak_alarm.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

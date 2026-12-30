@@ -1,0 +1,150 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp602",
+  "name": "MCP602 dual 2.8 MHz CMOS op amp",
+  "category": "ic",
+  "summary": "Two low-power CMOS op amps with a 2.8 MHz gain-bandwidth, rail-to-rail output and an input range that includes ground.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "2.7 V to 6.0 V (datasheet features)"
+   ],
+   [
+    "Gain bandwidth",
+    "2.8 MHz typical (datasheet features)"
+   ],
+   [
+    "Quiescent current",
+    "230 uA per amplifier typical (datasheet features)"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VOUTA",
+    "name": "VOUTA",
+    "kind": "sig_out",
+    "text": "Output of op amp A.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VINAN",
+    "name": "VINA-",
+    "kind": "sig_in",
+    "text": "Inverting input of op amp A.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "VINAP",
+    "name": "VINA+",
+    "kind": "sig_in",
+    "text": "Non-inverting input of op amp A.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Negative supply. Ground for a single supply.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "VINBP",
+    "name": "VINB+",
+    "kind": "sig_in",
+    "text": "Non-inverting input of op amp B.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "VINBN",
+    "name": "VINB-",
+    "kind": "sig_in",
+    "text": "Inverting input of op amp B.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "VOUTB",
+    "name": "VOUTB",
+    "kind": "sig_out",
+    "text": "Output of op amp B.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Positive supply, 2.7 V to 6.0 V (datasheet features).",
+    "tags": [
+     "pin 8",
+     "2.7-6.0 V"
+    ],
+    "accepts": [
+     2.7,
+     6.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two CMOS op amps sharing one supply (Microchip datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The two amplifiers share the supply. Tie unused inputs to a voltage inside the supply range.",
+   "Compared with the MCP6002, the MCP602 has a higher gain-bandwidth (2.8 MHz) but needs at least 2.7 V.",
+   "Input range includes ground but not the positive rail: keep the inputs lower than VDD for linear operation."
+  ],
+  "sources": [
+   {
+    "label": "Microchip MCP601/1R/2/3/4 datasheet DS21314G (PDF)",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21314g.pdf",
+    "used_for": "Package Types drawing on page 1 (MCP602 PDIP: 1 VOUTA, 2 VINA-, 3 VINA+, 4 VSS, 5 VINB+, 6 VINB-, 7 VOUTB, 8 VDD) and supply range in the features list"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the Microchip datasheet.",
+  "code": {
+   "title": "Op amp, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mcp602_note/mcp602_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp602/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp602/model.glb"
+ }
+}

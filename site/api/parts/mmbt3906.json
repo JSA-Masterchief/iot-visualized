@@ -1,0 +1,90 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mmbt3906",
+  "name": "MMBT3906 PNP transistor (SOT-23)",
+  "category": "basic",
+  "summary": "The surface-mount PNP partner of the MMBT3904 in SOT-23: a general-purpose part for small high-side switches. Its pin order is B-E-C.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP, SOT-23 (TO-236)"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "-40 V (datasheet, maximum ratings)"
+   ],
+   [
+    "Package",
+    "SOT-23 (TO-236), 3 leads"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 1. Pull it toward ground through a resistor to switch on.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 2. To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 3. The load's high side goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The PNP chip in the SOT-23 body. Pin 1 is the base, at the lower left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is B-E-C on the SOT-23, the same as the MMBT3904 and different from the TO-92 2N3906.",
+   "A PNP is a high-side switch: the base must be pulled toward ground to turn it on.",
+   "Use a base resistor; keep the load current small, as for any small-signal part."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi MMBT3906LT1 datasheet (PDF, MMBT3906LT1/D)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt3906lt1-d.pdf",
+    "used_for": "pin order (1 BASE, 2 EMITTER, 3 COLLECTOR), VCEO -40 V"
+   }
+  ],
+  "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+  "code": {
+   "title": "High-side switch",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_mmbt3906/highside_mmbt3906.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mmbt3906/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mmbt3906/model.glb"
+ }
+}

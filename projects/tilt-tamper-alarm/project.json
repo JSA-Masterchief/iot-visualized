@@ -1,0 +1,69 @@
+{
+  "id": "tilt-tamper-alarm",
+  "title": "Tilt tamper alarm",
+  "summary": "Arm the sensor upright. If it is tipped or moved, the buzzer and LED alarm until it stands upright again.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "tilt",
+      "id": "seeed-grove-tilt-switch"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "light",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "tilt:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "tilt:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "tilt:SIG",
+      "to": "D2"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D6"
+    },
+    {
+      "from": "light:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "light:K",
+      "to": "GND_3"
+    }
+  ],
+  "steps": [
+    "Wire the Grove tilt switch: VCC to 5V, GND to GND_1, SIG to D2.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_2, SIG to D6.",
+    "Wire the LED: anode through 220 Ohm to D9, cathode to GND_3.",
+    "Upload tilt_tamper_alarm.ino, then stand the sensor upright on the table within 3 seconds. The sketch records that position.",
+    "Tip the sensor over: the alarm sounds and the LED blinks. Set it upright again and the alarm stops.",
+    "Try: change the sketch to alarm only if the sensor stays tipped for two seconds, to ignore a bump."
+  ],
+  "code": {
+    "file": "code/tilt_tamper_alarm/tilt_tamper_alarm.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

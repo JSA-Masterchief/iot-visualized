@@ -1,0 +1,192 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "23lc1024",
+  "name": "23LC1024 SPI SRAM",
+  "category": "ic",
+  "summary": "1 Mbit (128 KB) of fast RAM on SPI. It forgets everything when power is removed. Use it when a sketch needs far more RAM than the Uno's 2 KB.",
+  "interfaces": [
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "2.5 V to 5.5 V (datasheet recommended range)"
+   ],
+   [
+    "Size",
+    "1 Mbit = 128 KB (128K x 8)"
+   ],
+   [
+    "SPI clock",
+    "20 MHz (datasheet, Features)"
+   ],
+   [
+    "Read Mode Register",
+    "instruction 0x05 (RDMR, datasheet instruction set)"
+   ],
+   [
+    "Temperature",
+    "industrial -40 to +85 C"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select, active low. Pull high when another SPI device is on the bus.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "SO",
+    "name": "SO_SIO1",
+    "kind": "sig_out",
+    "text": "Serial data out (SO). Tristates when CS is high.",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SIO2",
+    "name": "SIO2",
+    "kind": "sig_in",
+    "text": "Used only in quad (SQI) mode. In SPI mode do not leave it floating: tie it to VCC or GND.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "SI",
+    "name": "SI_SIO0",
+    "kind": "sig_in",
+    "text": "Serial data in (SI) from the Uno's MOSI pin.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "SCK",
+    "name": "SCK",
+    "kind": "sig_in",
+    "text": "Serial clock from the Uno's SCK pin.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "HOLD",
+    "name": "HOLD_SIO3",
+    "kind": "sig_in",
+    "text": "Hold pauses the SPI transfer when low. Tie it high in the example wiring.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 2.5 V to 5.5 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND.",
+    "tags": [
+     "pin 8"
+    ],
+    "accepts": [
+     2.5,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A 1-Mbit SRAM array with a serial SPI interface and a mode register that selects byte, page or sequential access."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "It is RAM, not storage: the contents are lost when the power goes off.",
+   "A 2.5 V to 5.5 V part. The 23A1024 (1.7 V to 2.2 V) is a different part and cannot be run from 5 V.",
+   "Hold (pin 7) and CS must be held in the right state. Floating them makes the chip ignore or misread commands."
+  ],
+  "wiring": [
+   {
+    "pin": "CS",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "SI",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "SO",
+    "to": "arduino-uno-r3:D12"
+   },
+   {
+    "pin": "SCK",
+    "to": "arduino-uno-r3:D13"
+   },
+   {
+    "pin": "HOLD",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "SIO2",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Microchip 23A1024/23LC1024 datasheet (DS20005142E, copy hosted by Farnell)",
+    "url": "https://www.farnell.com/datasheets/4009232.pdf",
+    "used_for": "pin table, supply range (device selection table), SPI clock, RDMR instruction"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "package outline, pin spacing"
+   }
+  ],
+  "model_notes": "Package outline and pin spacing follow KiCad's DIP-8 footprint; pin names follow the datasheet. Marking text is illustrative.",
+  "code": {
+   "title": "Read the mode register over SPI",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/sram_rdmr/sram_rdmr.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/23lc1024/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/23lc1024/model.glb"
+ }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "speed-trap",
+  "title": "Toy car speed trap",
+  "summary": "Two IR gates 20 cm apart time a toy car between them and show its speed on a 16x2 LCD.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "gate1",
+      "id": "dfrobot-ir-obstacle"
+    },
+    {
+      "ref": "gate2",
+      "id": "dfrobot-ir-obstacle"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "contrast",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "gate1:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "gate1:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "gate1:OUT",
+      "to": "D6"
+    },
+    {
+      "from": "gate1:OUT",
+      "to": "5V",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "gate2:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "gate2:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "gate2:OUT",
+      "to": "A0"
+    },
+    {
+      "from": "gate2:OUT",
+      "to": "5V",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "contrast:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "contrast:CW",
+      "to": "5V"
+    },
+    {
+      "from": "contrast:WIPER",
+      "to": "lcd:V0"
+    }
+  ],
+  "steps": [
+    "Wire the first gate: VCC to 5V, GND to GND_1, OUT to D6, and OUT up to 5V through 10 kOhm.",
+    "Wire the second gate the same way, with its OUT on A0.",
+    "Mount the two gates 20 cm apart along a straight track, both pointing across it. Set GATE_CM in the sketch to the real distance.",
+    "Wire and set up the LCD as in the squeeze meter project, then upload speed_trap.ino.",
+    "Roll a toy car through: the LCD shows its speed in cm per second and km per hour.",
+    "The gates trip on a LOW output. Make sure the car is wider than the gap, or it may not trip them."
+  ],
+  "code": {
+    "file": "code/speed_trap/speed_trap.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "LiquidCrystal"
+    ]
+  }
+}

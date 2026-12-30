@@ -1,0 +1,97 @@
+{
+ "id": "bc636",
+ "name": "BC636 PNP transistor",
+ "category": "basic",
+ "summary": "A PNP for switching the supply side of a load up to 1 A. Its pin order is different from the NPN BC546: E-C-B.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "PNP, TO-92"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "-45 V (datasheet, absolute maximum ratings)"
+  ],
+  [
+   "Collector current",
+   "-1 A (datasheet, absolute maximum ratings); -1.5 A peak"
+  ],
+  [
+   "Power",
+   "1 W (datasheet, thermal characteristics, with the stated PCB)"
+  ],
+  [
+   "Package",
+   "TO-92-3"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 1. To the positive supply in a high-side switch.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 2. The load's high side goes here.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 3. Pull it toward ground through a resistor to switch on.",
+   "tags": [
+    "pin 3"
+   ],
+   "warn": true
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: pin 1 is on the left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is E-C-B, not the C-B-E of the BC546. Check the pin order before you copy a wiring from another part.",
+  "A PNP is a high-side switch: a base held near the emitter keeps it off, so pull the base low to turn the load on.",
+  "Always use a base resistor."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+ "sources": [
+  {
+   "label": "onsemi BC636 datasheet (PDF, BC636/D)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/bc636-d.pdf",
+   "used_for": "pin order (figure: 1 Emitter, 2 Collector, 3 Base), VCEO -45 V, IC -1 A, IC peak -1.5 A, PD 1 W"
+  }
+ ],
+ "code": {
+  "title": "High-side switch",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/highside_bc636/highside_bc636.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "4.7 kOhm"
+  }
+ ]
+}

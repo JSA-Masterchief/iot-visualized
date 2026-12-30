@@ -1,0 +1,198 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm2901",
+  "name": "LM2901 quad comparator (open collector)",
+  "category": "ic",
+  "summary": "Four independent comparators with open-collector outputs. They run from a single supply of 2 V to 30 V and can drive a LED or a logic input through a pull-up resistor.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "2 V to 30 V, non-V devices (datasheet table 6.5)"
+   ],
+   [
+    "Input range",
+    "(V-) - 0.1 V to (V+) - 2 V (datasheet table 6.4, LM2901B)"
+   ],
+   [
+    "Package",
+    "PDIP-14 (N, table 5-1)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUT1",
+    "name": "1OUT",
+    "kind": "sig_out",
+    "text": "Output of comparator 1. Open collector: it can only pull LOW; a pull-up resistor to a supply holds it HIGH (datasheet table 5-1).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "OUT2",
+    "name": "2OUT",
+    "kind": "sig_out",
+    "text": "Output of comparator 2. Open collector: pull-up needed (datasheet table 5-1).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Positive supply. 2 V to 30 V for the non-V device (datasheet table 6.5).",
+    "tags": [
+     "pin 3",
+     "2-30 V"
+    ],
+    "accepts": [
+     2.0,
+     30.0
+    ]
+   },
+   {
+    "id": "IN2N",
+    "name": "2IN-",
+    "kind": "sig_in",
+    "text": "Inverting input of comparator 2 (datasheet table 5-1).",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "IN2P",
+    "name": "2IN+",
+    "kind": "sig_in",
+    "text": "Non-inverting input of comparator 2 (datasheet table 5-1).",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "IN1N",
+    "name": "1IN-",
+    "kind": "sig_in",
+    "text": "Inverting input of comparator 1 (datasheet table 5-1).",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "IN1P",
+    "name": "1IN+",
+    "kind": "sig_in",
+    "text": "Non-inverting input of comparator 1 (datasheet table 5-1).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "IN3N",
+    "name": "3IN-",
+    "kind": "sig_in",
+    "text": "Inverting input of comparator 3 (datasheet table 5-1).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "IN3P",
+    "name": "3IN+",
+    "kind": "sig_in",
+    "text": "Non-inverting input of comparator 3 (datasheet table 5-1).",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "IN4N",
+    "name": "4IN-",
+    "kind": "sig_in",
+    "text": "Inverting input of comparator 4 (datasheet table 5-1).",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "IN4P",
+    "name": "4IN+",
+    "kind": "sig_in",
+    "text": "Non-inverting input of comparator 4 (datasheet table 5-1).",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Negative supply, or ground for a single supply (datasheet table 5-1).",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "OUT4",
+    "name": "4OUT",
+    "kind": "sig_out",
+    "text": "Output of comparator 4. Open collector: pull-up needed (datasheet table 5-1).",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "OUT3",
+    "name": "3OUT",
+    "kind": "sig_out",
+    "text": "Output of comparator 3. Open collector: pull-up needed (datasheet table 5-1).",
+    "tags": [
+     "pin 14"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Quad open-collector comparator in a 14-pin DIP. Single-supply use from 2 V to 30 V (datasheet table 6.5)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The outputs are open collector. Without a pull-up resistor to a supply, the output never goes high.",
+   "Comparators are not op amps: they switch between the rails and have no feedback. Add hysteresis with a resistor from the output to the + input if the output chatters.",
+   "Pin order from table 5-1 (D/N package). Pins 13 and 14 are OUT4 and OUT3, not in numeric order with the inputs."
+  ],
+  "sources": [
+   {
+    "label": "TI LM2901 / LM339 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm2901.pdf",
+    "used_for": "Table 5-1 pin functions (N PDIP: 1 OUT1, 2 OUT2, 3 VCC, 4 IN2-, 5 IN2+, 6 IN1-, 7 IN1+, 8 IN3-, 9 IN3+, 10 IN4-, 11 IN4+, 12 GND, 13 OUT4, 14 OUT3), supply range table 6.5"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet.",
+  "code": {
+   "title": "Comparator, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/lm2901_note/lm2901_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm2901/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm2901/model.glb"
+ }
+}

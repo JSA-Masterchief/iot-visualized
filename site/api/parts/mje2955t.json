@@ -1,0 +1,104 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mje2955t",
+  "name": "MJE2955T PNP power transistor (TO-220)",
+  "category": "basic",
+  "summary": "A 60 V, 10 A PNP power transistor in a TO-220 case: the complement of the MJE3055T. Pin order is B-C-E, with the collector also on the tab.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "PNP, TO-220 (case 221A-09)"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "60 V (datasheet, maximum ratings)"
+   ],
+   [
+    "Collector current",
+    "10 A (datasheet, maximum ratings)"
+   ],
+   [
+    "Base current",
+    "6 A (datasheet, maximum ratings)"
+   ],
+   [
+    "Total device dissipation at TC = 25 C",
+    "75 W (datasheet, maximum ratings)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 1. Pull it toward ground through a base resistor to switch on.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 2, and also the metal tab (the collector). The load's high side goes here in a high-side switch.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 3. To the positive supply in a high-side switch.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Tab (collector)",
+    "text": "Electrically the collector. Insulate it if it touches a grounded heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The PNP power transistor die. Collector on the back, connected to the tab."
+   }
+  ],
+  "gotchas": [
+   "Pin order is B, C, E (1, 2, 3); pin 4 is the tab, also the collector. The datasheet's figure marks COLLECTOR 2, 4.",
+   "A PNP is a high-side switch: a base held near the emitter keeps it off.",
+   "The tab is the collector: insulate it from any grounded heatsink."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi MJE2955T datasheet (PDF, MJE2955T/D Rev 13)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/mje2955t-d.pdf",
+    "used_for": "pin figure (1 BASE, COLLECTOR 2 and 4, EMITTER 3), VCEO 60 V, IC 10 A, PD 75 W"
+   }
+  ],
+  "model_notes": "Outline and lead spacing follow KiCad's TO-220-3 footprint; pin order follows the datasheet named in sources. Tab height and marking are approximate.",
+  "code": {
+   "title": "High-side switch",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/highside_mje2955t/highside_mje2955t.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mje2955t/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mje2955t/model.glb"
+ }
+}

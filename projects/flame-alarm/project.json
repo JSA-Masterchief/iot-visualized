@@ -1,0 +1,69 @@
+{
+  "id": "flame-alarm",
+  "title": "Flame detector alarm",
+  "summary": "A flame sensor watches for the infrared of a flame; when it sees one, the LED flashes and the buzzer sounds.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "flame",
+      "id": "seeed-grove-flame-sensor"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "light",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "flame:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "flame:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "flame:SIG",
+      "to": "D2"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D6"
+    },
+    {
+      "from": "light:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "light:K",
+      "to": "GND_3"
+    }
+  ],
+  "steps": [
+    "Wire the Grove flame sensor: VCC to 5V, GND to GND_1, SIG to D2.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_2, SIG to D6.",
+    "Wire the LED: anode through 220 Ohm to D9, cathode to GND_3.",
+    "Upload flame_alarm.ino and open the Serial Monitor. It prints 'clear' while nothing is seen.",
+    "Hold a lighter at a safe distance from the sensor's front: the output goes LOW, the LED flashes and the buzzer sounds.",
+    "This is a learning build, not a fire alarm. Sunlight and lamps also give infrared, and the wiki gives only a 0 to 1 m range."
+  ],
+  "code": {
+    "file": "code/flame_alarm/flame_alarm.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

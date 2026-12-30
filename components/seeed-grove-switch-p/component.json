@@ -1,0 +1,115 @@
+{
+ "id": "seeed-grove-switch-p",
+ "name": "Grove switch (P)",
+ "category": "basic",
+ "summary": "A 20 x 20 mm momentary push switch on a Grove board. It gives a digital HIGH or LOW on SIG as you press it.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V / 5 V (wiki specification table)"
+  ],
+  [
+   "Electrical life",
+   "10,000 cycles (wiki specification table)"
+  ],
+  [
+   "Operation force",
+   "200 ± 50 gf (wiki specification table)"
+  ],
+  [
+   "Operation temperature",
+   "-20 °C to +80 °C (wiki specification table)"
+  ],
+  [
+   "Size",
+   "20 x 20 mm (wiki specification table)"
+  ],
+  [
+   "Wiring (wiki table)",
+   "5V red, GND black, NC white, D2 yellow"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 3.3 V or 5 V (wiki specification table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected (white lead, per the wiki's wiring table).",
+   "tags": []
+  },
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "sig_out",
+   "text": "Switch output on the yellow lead, wired to D2 in the wiki. Reads HIGH or LOW with the button state.",
+   "tags": [],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "switch",
+   "name": "Momentary push switch",
+   "text": "A momentary push switch rated for 10,000 cycles and 200 ± 50 gf (wiki)."
+  }
+ ],
+ "gotchas": [
+  "The wiki rates the switch at 10,000 cycles (wiki). Expect it to wear out in a heavily used project.",
+  "The wiki's table does not label SIG. Its GrovePi example comments the socket as 'SIG, NC, VCC, GND', so the yellow lead is the signal.",
+  "The operation force is 200 ± 50 gf (wiki). Very light touches may not register."
+ ],
+ "model_notes": "Outline is the wiki's size (20 x 20 mm). The cap is a simplified cylinder. The socket follows the wiki's colour map (5V red, GND black, NC white, D2 yellow). [W9 review] The 20 x 20 mm board now has Seeed's Grove outline: R0.8 corners, two R2.0 ears around 2.2 mm mounting holes (left and right edge, as the drawing rotated to put the socket at the bottom) and the 1.7 mm radius notch on the opposite edge from the socket. The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove Switch P",
+   "url": "https://wiki.seeedstudio.com/Grove-Switch-P/",
+   "used_for": "operating voltage 3.3/5 V, electrical life 10,000 cycles, operation force 200 +/- 50 gf, -20 to 80 C, 20x20 mm, wiring table 5V red GND black NC white D2 yellow, GrovePi comment SIG,NC,VCC,GND"
+  }
+ ],
+ "code": {
+  "title": "Print the switch state on D2",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_d2/switch_d2.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

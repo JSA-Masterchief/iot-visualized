@@ -1,0 +1,123 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-oxygen-sensor-me2o2",
+  "name": "Grove oxygen sensor (ME2-O2)",
+  "category": "sensor",
+  "summary": "An electrochemical oxygen cell (ME2-O2) on a Grove board. It gives an analog voltage that rises with the oxygen level in air.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Measurement range",
+    "0 % to 25 % O2 (wiki table)"
+   ],
+   [
+    "Sensitivity",
+    "0.05 mA to 0.15 mA in air (wiki table)"
+   ],
+   [
+    "Detect life",
+    "two years (wiki table)"
+   ],
+   [
+    "Temperature range",
+    "-20 °C to 50 °C (wiki table)"
+   ],
+   [
+    "Preheat time",
+    "20 minutes (wiki table)"
+   ],
+   [
+    "Input voltage",
+    "3.3 V or 5 V (wiki table)"
+   ],
+   [
+    "Amplifier gain",
+    "121 (wiki text)"
+   ],
+   [
+    "Sensor cell",
+    "ME2-O2, 20 mm diameter (wiki: 'ME2-O2-Ф20')"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (black lead).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 3.3 V or 5 V (wiki table).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "analog",
+    "text": "Analog output (SIGA, yellow lead). The wiki says connect it to an ADC input. Output = 121 x the cell current x R7 (wiki).",
+    "tags": []
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not connected (the white lead of the Grove socket).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "cell",
+    "name": "ME2-O2 electrochemical cell",
+    "text": "A current-source oxygen cell (ME2-O2), 20 mm, feeding an amplifier on the Grove board."
+   }
+  ],
+  "gotchas": [
+   "Preheat for 20 minutes (wiki table) before trusting a reading.",
+   "The cell current is 80 uA to 160 uA between units (wiki). Calibrate the reading against fresh air at start-up, as the wiki says.",
+   "Do not read the cell as a precise O2 meter: the wiki gives 0 to 25 % as the range, with no accuracy figure."
+  ],
+  "wiring": [
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove Gas Sensor O2",
+    "url": "https://wiki.seeedstudio.com/Grove-Gas_Sensor-O2/",
+    "used_for": "ME2-O2, 0-25 % range, 0.05-0.15 mA sensitivity, two-year life, -20 to 50 C, 20 min preheat, 3.3/5 V input, gain 121, SIGA on the yellow lead, ADC connection note"
+   }
+  ],
+  "model_notes": "The wiki gives no board size, so the 40 x 40 mm outline is approximate. The cell is a 20 mm cylinder (wiki: Ф20). The Grove socket follows the wiki's Grove socket order. [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+  "code": {
+   "title": "Read the oxygen sensor on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_o2_a0/read_o2_a0.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-oxygen-sensor-me2o2/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-oxygen-sensor-me2o2/model.glb"
+ }
+}

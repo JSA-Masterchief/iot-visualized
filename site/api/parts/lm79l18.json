@@ -1,0 +1,96 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm79l18",
+  "name": "LM79L18 -18 V regulator (100 mA)",
+  "category": "power",
+  "summary": "A 100 mA regulator that makes -18 V from a negative supply.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "-18 V (fixed, negative)"
+   ],
+   [
+    "Output current",
+    "100 mA"
+   ],
+   [
+    "Input",
+    "-20.7 V to -33 V (negative, relative to GND)"
+   ],
+   [
+    "Package",
+    "TO-92"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "Ground",
+    "kind": "gnd",
+    "text": "Common ground. It goes to the board's GND, not to a positive rail.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "IN",
+    "name": "Input",
+    "kind": "power",
+    "text": "Negative input, -20.7 V to -33 V relative to GND (datasheet input regulation row).",
+    "tags": [
+     "pin 2"
+    ],
+    "accepts": [
+     -33.0,
+     -20.7
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "Output",
+    "kind": "power",
+    "text": "Regulated -18 V output, 100 mA maximum, measured against GND. An Uno analog pin reads only 0 V to 5 V, so it cannot read this rail directly.",
+    "tags": [
+     "pin 3"
+    ],
+    "volts": -18.0
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Regulator chip",
+    "text": "A negative regulator with internal current limiting and thermal shutdown."
+   }
+  ],
+  "gotchas": [
+   "Pin order on the TO-92 is Ground 1, Input 2, Output 3.",
+   "The negative input must be between -20.7 V and -33 V (datasheet input regulation row, first grade). A 24 V supply cannot make -18 V.",
+   "Its output is negative with respect to GND, so an Uno analog pin cannot read it directly."
+  ],
+  "sources": [
+   {
+    "label": "onsemi MC79L00A datasheet (PDF)",
+    "url": "https://www.onsemi.com/pdf/datasheet/mc79l00-d.pdf",
+    "used_for": "TO-92 pin drawing (1 Ground, 2 Input, 3 Output), -18 V output, input window -20.7 to -33 V"
+   },
+   {
+    "label": "KiCad footprint TO-92_Inline",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+    "used_for": "lead spacing"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92_Inline footprint (exact for the pads). The pin order (Ground 1, Input 2, Output 3) follows the drawing on page 1 of the onsemi MC79L00A datasheet. The body outline is approximate.",
+  "code": {
+   "title": "Negative rail is powered",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/blink_79l/blink_79l.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm79l18/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm79l18/model.glb"
+ }
+}

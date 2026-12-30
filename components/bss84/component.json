@@ -1,0 +1,97 @@
+{
+ "id": "bss84",
+ "name": "BSS84 P-channel MOSFET (SOT-23)",
+ "category": "basic",
+ "summary": "A small P-channel MOSFET in a SOT-23 package: -50 V and -0.13 A. Used as a high-side switch for low-current loads.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "P-channel enhancement MOSFET, SOT-23"
+  ],
+  [
+   "Drain-source voltage",
+   "-50 V (datasheet, features)"
+  ],
+  [
+   "Drain current",
+   "-0.13 A (datasheet, features)"
+  ],
+  [
+   "RDS(on)",
+   "10 Ohm at VGS = -5 V (datasheet, features)"
+  ],
+  [
+   "Package",
+   "SOT-23-3 (case 318-08)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Pin 1. Pull it toward ground through a resistor to turn the high-side switch on.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "Pin 2. To the positive supply in a high-side switch.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "Pin 3. The load's high side goes here.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "The P-channel MOSFET chip. Pin 1 is the gate, at the lower left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is G (1), S (2), D (3), from the datasheet's pin assignment: the drain is the pin at the top of the drawing.",
+  "A P-channel switches high: pull the gate toward ground to turn it on. RDS(on) is specified at VGS = -5 V (datasheet, features): check that your drive reaches it.",
+  "At 0.13 A it is for small loads only."
+ ],
+ "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+ "sources": [
+  {
+   "label": "onsemi BSS84 datasheet (PDF, BSS84/D Rev 5)",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/bss84-d.pdf",
+   "used_for": "pin assignment (1 Gate, 2 Source, 3 Drain), VDS -50 V, ID -0.13 A, RDS(on) 10 Ohm at -5 V"
+  }
+ ],
+ "code": {
+  "title": "High-side switch",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/highside_bss84/highside_bss84.ino"
+ },
+ "wiring": [
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D7",
+   "via": "220 Ohm"
+  }
+ ]
+}

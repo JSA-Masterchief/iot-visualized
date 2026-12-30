@@ -1,0 +1,105 @@
+{
+ "id": "irlml2502",
+ "name": "IRLML2502 N-channel MOSFET (SOT-23)",
+ "category": "basic",
+ "summary": "A 20 V, 4.2 A logic-level N-channel MOSFET in a SOT-23 (Micro3) package. Low on-resistance for battery and load switching.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "N-channel HEXFET, SOT-23 (Micro3)"
+  ],
+  [
+   "Drain-source voltage (VDSS)",
+   "20 V (datasheet, absolute maximum ratings)"
+  ],
+  [
+   "Continuous drain current at TA = 25 C, VGS = 4.5 V",
+   "4.2 A (datasheet, absolute maximum ratings)"
+  ],
+  [
+   "Gate-source voltage",
+   "+/-12 V (datasheet, absolute maximum ratings)"
+  ],
+  [
+   "RDS(on)",
+   "0.045 Ohm (datasheet, front page)"
+  ],
+  [
+   "Package",
+   "SOT-23 (Micro3)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Pin 1. Insulated gate. Put a series resistor in the gate lead.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "Pin 2. To GND in a low-side switch.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "Pin 3. The low side of the load goes here.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "The N-channel HEXFET chip. Pin 1 is the gate, at the lower left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is G-S-D (1, 2, 3), as printed in the datasheet's pin drawing. This is not the drain-first order of the BSS138.",
+  "The gate is rated for +/-12 V: never drive it above 12 V.",
+  "The datasheet's 4.2 A is at 25 C on the specified board; the 70 C figure is lower (3.4 A)."
+ ],
+ "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+ "sources": [
+  {
+   "label": "Infineon IRLML2502PbF datasheet (PDF)",
+   "url": "https://www.infineon.com/dgdl/irlml2502pbf.pdf",
+   "used_for": "pin drawing (1 G, 2 S, 3 D), VDSS 20 V, ID 4.2 A at TA 25 C, VGS +/-12 V, RDS(on) 0.045 Ohm"
+  }
+ ],
+ "code": {
+  "title": "Switch a small load",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_irlml2502/switch_irlml2502.ino"
+ },
+ "wiring": [
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D7",
+   "via": "100 Ohm"
+  },
+  {
+   "pin": "S",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

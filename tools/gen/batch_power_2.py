@@ -42,8 +42,7 @@ def make78l(volts, vin_lo, vin_hi, summary, gotchas, sketch_name, sketch_text, t
                ["Input", f"{vin_lo:g} V to {vin_hi:g} V"], ["Dropout", "1.7 V (datasheet electrical table, 5 V version)"],
                ["Package", "TO-92"]],
         pins=pins,
-        parts=[part("die", "Regulator chip", "A regulator with internal current limiting and thermal shutdown. It needs no external parts for basic use."),
-               part("case", "Plastic body", "The flat face of the TO-92 case marks the front; the three leads come out of the bottom.")],
+        parts=[part("die", "Regulator chip", "A regulator with internal current limiting and thermal shutdown. It needs no external parts for basic use.")],
         gotchas=gotchas,
         model_notes=("Lead spacing follows KiCad's TO-92_Inline footprint (exact for the pads). The pin order (Output 1, Ground 2, Input 3) "
                      "follows the drawing on page 1 of the onsemi MC78L00A datasheet. The body outline is approximate."),
@@ -75,8 +74,7 @@ def make79l(volts, vin_hi, vin_lo, summary, gotchas):
         specs=[["Output", f"-{v} V (fixed, negative)"], ["Output current", "100 mA"],
                ["Input", f"{vin_hi:g} V to {vin_lo:g} V (negative, relative to GND)"], ["Package", "TO-92"]],
         pins=pins,
-        parts=[part("die", "Regulator chip", "A negative regulator with internal current limiting and thermal shutdown."),
-               part("case", "Plastic body", "The flat face of the TO-92 case marks the front; the three leads come out of the bottom.")],
+        parts=[part("die", "Regulator chip", "A negative regulator with internal current limiting and thermal shutdown.")],
         gotchas=gotchas,
         model_notes=("Lead spacing follows KiCad's TO-92_Inline footprint (exact for the pads). The pin order (Ground 1, Input 2, Output 3) "
                      "follows the drawing on page 1 of the onsemi MC79L00A datasheet. The body outline is approximate."),

@@ -1,0 +1,148 @@
+{
+ "id": "mcp601",
+ "name": "MCP601 2.8 MHz CMOS op amp",
+ "category": "ic",
+ "summary": "A single low-power CMOS op amp with a 2.8 MHz gain-bandwidth, rail-to-rail output and an input range that includes ground.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.7 V to 6.0 V (datasheet features)"
+  ],
+  [
+   "Gain bandwidth",
+   "2.8 MHz typical (datasheet features)"
+  ],
+  [
+   "Quiescent current",
+   "230 uA per amplifier typical (datasheet features)"
+  ],
+  [
+   "Package",
+   "DIP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "NC1",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection (datasheet pin function table).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "VINN",
+   "name": "VIN-",
+   "kind": "sig_in",
+   "text": "Inverting input.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "VINP",
+   "name": "VIN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input. The input range includes ground and goes 0.3 V below it.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Negative supply. Ground for a single supply.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "NC2",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection (datasheet pin function table).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "VOUT",
+   "name": "VOUT",
+   "kind": "sig_out",
+   "text": "Output. Rail-to-rail output swing.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Positive supply, 2.7 V to 6.0 V (datasheet features).",
+   "tags": [
+    "pin 7",
+    "2.7-6.0 V"
+   ],
+   "accepts": [
+    2.7,
+    6.0
+   ]
+  },
+  {
+   "id": "NC3",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection (datasheet pin function table).",
+   "tags": [
+    "pin 8"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Single CMOS op amp (Microchip datasheet)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The input range includes ground but is not rail-to-rail at the top: keep the inputs below about VDD minus 1.2 V (see the common-mode specification) for full accuracy.",
+  "Pins 1, 5 and 8 are NC. Do not use pin 8 as a supply pin: VDD is pin 7.",
+  "Minimum supply is 2.7 V. It does not work from a single 1.8 V cell (use the MCP6001 for that)."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the Microchip datasheet.",
+ "sources": [
+  {
+   "label": "Microchip MCP601/1R/2/3/4 datasheet DS21314G (PDF)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21314g.pdf",
+   "used_for": "Package Types drawing on page 1 (MCP601 PDIP: 1 NC, 2 VIN-, 3 VIN+, 4 VSS, 5 NC, 6 VOUT, 7 VDD, 8 NC) and supply range in the features list"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Op amp, not wired",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/mcp601_note/mcp601_note.ino"
+ }
+}

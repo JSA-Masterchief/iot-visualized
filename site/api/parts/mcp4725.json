@@ -1,0 +1,160 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp4725",
+  "name": "MCP4725 12-bit I2C DAC (SOT-23-6 chip)",
+  "category": "ic",
+  "summary": "A 12-bit voltage-output DAC with an EEPROM that remembers the output code across power cycles. The bare chip is a 6-pin SOT-23; the popular breakout boards carry this chip.",
+  "interfaces": [
+   "I2C",
+   "Analog"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "2.7 V to 5.5 V (datasheet features)"
+   ],
+   [
+    "Resolution",
+    "12 bit"
+   ],
+   [
+    "Settling time",
+    "6 us typical (datasheet features)"
+   ],
+   [
+    "Interface",
+    "I2C: 100 kbps, 400 kbps, 3.4 Mbps (datasheet features)"
+   ],
+   [
+    "Package",
+    "SOT-23-6"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "sig_out",
+    "text": "Analog output, 0 V up to VDD (rail-to-rail). VDD is the reference.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 2.7 V to 5.5 V (datasheet features). It is also the DAC reference.",
+    "tags": [
+     "pin 3",
+     "2.7-5.5 V"
+    ],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. Needs a pull-up resistor on the bus.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock. Needs a pull-up resistor on the bus.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "sig_in",
+    "text": "Address bit 0. Connect to VDD or VSS to choose between two addresses (datasheet block diagram and section 6).",
+    "tags": [
+     "pin 6"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "12-bit DAC with an output buffer amplifier and an EEPROM (Microchip datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The reference is VDD, so the output range is 0 V to the supply voltage. A noisy supply means a noisy output.",
+   "The address is 1100 plus A2 A1 A0: A2 and A1 are set at the factory (parts are sold as MCP4725A0, A1, A2), and only A0 is on a pin.",
+   "Writing to the EEPROM takes about 50 ms and wears it out: use the fast-mode register write in loops, not the EEPROM write."
+  ],
+  "wiring": [
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "A0",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "Microchip MCP4725 datasheet DS22039D (PDF)",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf",
+    "used_for": "Package Type drawing on page 1 (SOT-23-6: 1 VOUT, 2 VSS, 3 VDD, 4 SDA, 5 SCL, 6 A0), features list, I2C address section 6"
+   },
+   {
+    "label": "KiCad footprint SOT-23-6",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-6.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOT-23-6 footprint (exact pad geometry). The body is the nominal SOT-23-6 outline; the marking is illustrative. Pin numbers and names follow the Microchip datasheet.",
+  "code": {
+   "title": "Output a ramp",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mcp4725_ramp/mcp4725_ramp.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp4725/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp4725/model.glb"
+ }
+}

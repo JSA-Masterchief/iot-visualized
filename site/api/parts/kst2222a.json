@@ -1,0 +1,93 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "kst2222a",
+  "name": "KST2222A NPN transistor (SOT-23)",
+  "category": "basic",
+  "summary": "A 40 V, 600 mA NPN in a SOT-23 package: the surface-mount 2N2222A-type switch. Pin order is B-E-C.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN, SOT-23"
+   ],
+   [
+    "Collector-emitter voltage",
+    "40 V (datasheet, maximum ratings)"
+   ],
+   [
+    "Collector current",
+    "600 mA (datasheet, maximum ratings)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 1. The control input, through a resistor (1 kOhm from a 5 V pin is typical).",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 2. To GND in a low-side switch.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 3. The low side of the load goes here.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The NPN chip in the SOT-23 body. Pin 1 is the base, at the lower left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is B-E-C on the SOT-23. The TO-92 2N2222A is E-B-C: do not copy a wiring between the two packages.",
+   "Keep the load within the power limit of the small SOT-23 package."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi KST2222A datasheet (PDF, KST2222A/D)",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/kst2222a-d.pdf",
+    "used_for": "pin list (1 Base, 2 Emitter, 3 Collector), VCEO 40 V, IC 600 mA"
+   }
+  ],
+  "model_notes": "Body and lead layout is a simplified SOT-23 (3 leads: two on one side, one on the other), not a KiCad footprint. Pin order follows the datasheet named in sources; the body size is approximate.",
+  "code": {
+   "title": "Switch an LED",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_kst2222a/switch_kst2222a.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/kst2222a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/kst2222a/model.glb"
+ }
+}

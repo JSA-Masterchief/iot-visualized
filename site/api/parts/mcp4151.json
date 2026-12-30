@@ -1,0 +1,177 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp4151",
+  "name": "MCP4151 8-bit SPI digital potentiometer",
+  "category": "ic",
+  "summary": "A digital potentiometer with 256 resistors (257 steps) controlled over SPI. It is the 8-bit version of the MCP4131.",
+  "interfaces": [
+   "SPI",
+   "Analog"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "2.7 V to 5.5 V specified, 1.8 V to 5.5 V operation (datasheet features)"
+   ],
+   [
+    "Steps",
+    "257 (8-bit, 256 resistors)"
+   ],
+   [
+    "Wiper resistance",
+    "75 ohm typical (datasheet features)"
+   ],
+   [
+    "Interface",
+    "SPI modes 0,0 and 1,1, up to 10 MHz"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select, active low. Pull it low for the duration of each command.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "SCK",
+    "name": "SCK",
+    "kind": "sig_in",
+    "text": "SPI clock (modes 0,0 and 1,1, up to 10 MHz).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "SDISDO",
+    "name": "SDI/SDO",
+    "kind": "io",
+    "text": "Serial data in and out on one pin (the MCP41X1 multiplexes them).",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "P0A",
+    "name": "P0A",
+    "kind": "analog",
+    "text": "Terminal A of the potentiometer.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "P0W",
+    "name": "P0W",
+    "kind": "analog",
+    "text": "Wiper. Its position is set by the 8-bit wiper register (0..256).",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "P0B",
+    "name": "P0B",
+    "kind": "analog",
+    "text": "Terminal B of the potentiometer.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 2.7 V to 5.5 V specified; operation down to 1.8 V (datasheet features).",
+    "tags": [
+     "pin 8",
+     "2.7-5.5 V"
+    ],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Resistor ladder with a wiper switch network and an SPI register (Microchip datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The wiper register is volatile: it resets to mid-scale at power-up.",
+   "The value runs 0 to 256 (257 steps), so a write needs 9 data bits: the top bit goes in the first command byte.",
+   "The suffix of the part number sets the resistance: -502 5k, -103 10k, -503 50k, -104 100k."
+  ],
+  "wiring": [
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "CS",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "SCK",
+    "to": "arduino-uno-r3:D13"
+   },
+   {
+    "pin": "SDISDO",
+    "to": "arduino-uno-r3:D11"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Microchip MCP413X/415X/423X/425X datasheet DS22060B (PDF)",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22060b.pdf",
+    "used_for": "Package Types drawing on page 1 (MCP41X1 single potentiometer PDIP/SOIC/MSOP: 1 CS, 2 SCK, 3 SDI/SDO, 4 VSS, 5 P0A, 6 P0W, 7 P0B, 8 VDD), features list for 8-bit resolution"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the Microchip datasheet.",
+  "code": {
+   "title": "Set the wiper over SPI",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mcp4151_wiper/mcp4151_wiper.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp4151/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp4151/model.glb"
+ }
+}

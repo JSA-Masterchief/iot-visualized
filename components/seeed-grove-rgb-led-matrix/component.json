@@ -1,0 +1,127 @@
+{
+ "id": "seeed-grove-rgb-led-matrix",
+ "name": "Grove RGB LED matrix (8 x 8)",
+ "category": "display",
+ "summary": "An 8 x 8 full-colour LED matrix on a Grove board. A MY9221 driver sets each dot's red, green and blue over I2C.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Matrix",
+   "8 x 8 dots, RGB, 255 colours (wiki features)"
+  ],
+  [
+   "LED driver",
+   "MY9221 12-channel constant-current driver (wiki)"
+  ],
+  [
+   "Operating voltage",
+   "3.3 V / 5 V (wiki specification table)"
+  ],
+  [
+   "I2C address",
+   "0x65 (wiki specification table)"
+  ],
+  [
+   "Interface",
+   "I2C (wiki specification table)"
+  ],
+  [
+   "Operating temperature",
+   "-40 °C to +85 °C (wiki specification table)"
+  ],
+  [
+   "Size",
+   "40 x 40 x 21 mm (wiki specification table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 3.3 V or 5 V (wiki: 'VCC: you can use 5V for this module' and the spec table: 3.3 V / 5 V).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (white lead in the wiki's wiring table). Connect to the board's SDA pin.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (yellow lead in the wiki's wiring table). Connect to the board's SCL pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "matrix",
+   "name": "8 x 8 RGB LED matrix",
+   "text": "An 8 by 8 matrix of RGB LEDs driven by a MY9221 constant-current driver."
+  },
+  {
+   "id": "my9221",
+   "name": "MY9221 LED driver",
+   "text": "A 12-channel constant-current LED driver (wiki) that sets each colour channel."
+  }
+ ],
+ "gotchas": [
+  "The wiki's pin list is GND, VCC, SDA, SCL. The colour map is not given, so check the socket order against your board.",
+  "The I2C address is 0x65 (wiki). Two matrices on one bus need different addresses.",
+  "The wiki gives no supply current figure. Check the supply budget before you light many dots at once."
+ ],
+ "model_notes": "Size from the wiki's specification table (40 x 40 x 21 mm). The socket order is the wiki's pin list (GND, VCC, SDA, SCL) on the standard Grove positions. [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove RGB LED Matrix w Driver",
+   "url": "https://wiki.seeedstudio.com/Grove-RGB_LED_Matrix_w-Driver/",
+   "used_for": "8x8 RGB, 255 colours, MY9221 driver, I2C 0x65, 3.3/5 V, -40 to 85 C, 40x40x21 mm, pin list GND/VCC/SDA/SCL"
+  }
+ ],
+ "code": {
+  "title": "Scan the RGB matrix on I2C",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_rgb_matrix/scan_rgb_matrix.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

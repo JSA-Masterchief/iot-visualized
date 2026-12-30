@@ -1,0 +1,246 @@
+{
+ "id": "pcf8591",
+ "name": "PCF8591 ADC and DAC (I2C)",
+ "category": "ic",
+ "summary": "Four 8-bit analog inputs, one 8-bit analog output and an I2C interface in one chip. Reads a few sensors and sets one voltage over two wires.",
+ "interfaces": [
+  "I2C",
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.5 V to 6.0 V (NXP datasheet features)"
+  ],
+  [
+   "Interface",
+   "I2C-bus, 3 hardware address pins"
+  ],
+  [
+   "Inputs",
+   "4 analog inputs, 8-bit"
+  ],
+  [
+   "Output",
+   "1 analog output, 8-bit"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "AIN0",
+   "name": "AIN0",
+   "kind": "analog",
+   "text": "Analog input 0 (A/D converter).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "AIN1",
+   "name": "AIN1",
+   "kind": "analog",
+   "text": "Analog input 1.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "AIN2",
+   "name": "AIN2",
+   "kind": "analog",
+   "text": "Analog input 2.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "AIN3",
+   "name": "AIN3",
+   "kind": "analog",
+   "text": "Analog input 3.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "input",
+   "text": "Hardware address bit 0. Tie to GND or VDD to set the I2C address (datasheet).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "input",
+   "text": "Hardware address bit 1.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "input",
+   "text": "Hardware address bit 2.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground supply.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C serial data. Needs a pull-up resistor to VDD on the bus.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C serial clock. Needs a pull-up resistor to VDD.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "OSC",
+   "name": "OSC",
+   "kind": "analog",
+   "text": "Oscillator input/output for the conversion clock (datasheet).",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "EXT",
+   "name": "EXT",
+   "kind": "strap",
+   "text": "Selects the internal or external oscillator (datasheet).",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "AGND",
+   "name": "AGND",
+   "kind": "gnd",
+   "text": "Analog ground supply.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "VREF",
+   "name": "VREF",
+   "kind": "analog",
+   "text": "Voltage reference input. Sets the full-scale input range (datasheet).",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "AOUT",
+   "name": "AOUT",
+   "kind": "analog",
+   "text": "Analog output (D/A converter).",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply voltage, 2.5 V to 6.0 V (datasheet features).",
+   "tags": [
+    "pin 16",
+    "2.5-6.0 V"
+   ],
+   "accepts": [
+    2.5,
+    6.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four 8-bit analog inputs, one 8-bit analog output, and an I2C interface. Single supply, 2.5 V to 6.0 V."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "NXP lists the PCF8591 as no longer manufactured. Check stock before you design it in.",
+  "The I2C address depends on A0 to A2. Two PCF8591s with the same address pins will clash on the bus.",
+  "The analog output (AOUT) needs an external load or buffer to drive a voltage; check the datasheet output limits before loading it."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the NXP datasheet pin table.",
+ "sources": [
+  {
+   "label": "NXP PCF8591 datasheet Rev. 7 (PDF, copy hosted by York University)",
+   "url": "https://www-users.york.ac.uk/~mjf5/shed_cam/Docs/PCF8591.pdf",
+   "used_for": "pin table (table 4, pin 1 to 16), supply range 2.5 V to 6.0 V, I2C address pins"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Read ADC and set DAC",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/pcf8591_read/pcf8591_read.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "AGND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

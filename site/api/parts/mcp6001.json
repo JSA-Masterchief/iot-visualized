@@ -1,0 +1,122 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp6001",
+  "name": "MCP6001 1 MHz rail-to-rail op amp (SOT-23-5)",
+  "category": "ic",
+  "summary": "A general-purpose CMOS op amp with rail-to-rail input and output. It runs from 1.8 V to 6 V, so one 3.3 V or 5 V supply is enough.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "1.8 V to 6.0 V (datasheet features)"
+   ],
+   [
+    "Gain bandwidth",
+    "1 MHz typical (datasheet features)"
+   ],
+   [
+    "Quiescent current",
+    "100 uA typical (datasheet features)"
+   ],
+   [
+    "Package",
+    "SOT-23-5"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "sig_out",
+    "text": "Op amp output. It swings to within a few millivolts of VSS and VDD (rail-to-rail output).",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Negative supply. Ground for a single supply.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "INP",
+    "name": "VIN+",
+    "kind": "sig_in",
+    "text": "Non-inverting input. The common-mode range reaches 300 mV beyond both supplies.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "INN",
+    "name": "VIN-",
+    "kind": "sig_in",
+    "text": "Inverting input.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Positive supply, 1.8 V to 6.0 V (datasheet features). Put a 100 nF capacitor from VDD to VSS.",
+    "tags": [
+     "pin 5",
+     "1.8-6.0 V"
+    ],
+    "accepts": [
+     1.8,
+     6.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Single CMOS op amp (Microchip datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "Pin order in the SOT-23-5 / SC-70-5 package of the plain MCP6001 is VOUT, VSS, VIN+, VIN-, VDD. The MCP6001R and MCP6001U variants swap pins, so do not use another MCP6001 variant's drawing.",
+   "Rail-to-rail does not mean it can drive heavy loads: use it with load resistors of a few kohm or more.",
+   "VDD has no low-side check: the common-mode input may go 300 mV outside the rails, but a signal beyond that can latch up the input stage."
+  ],
+  "sources": [
+   {
+    "label": "Microchip MCP6001/1R/1U/2/4 datasheet DS20001733L (PDF)",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf",
+    "used_for": "Package Types drawing on page 1 (MCP6001, 5-lead SC70 and SOT-23: 1 VOUT, 2 VSS, 3 VIN+, 4 VIN-, 5 VDD) and the pin function table 3-1; supply range in the features list"
+   },
+   {
+    "label": "KiCad footprint SOT-23-5",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOT-23-5 footprint (exact pad geometry). The body is the nominal SOT-23-5 outline; the marking is illustrative. Pin numbers and names follow the Microchip datasheet. Pin order is from the Package Types drawing (rendered and read); the MCP6001R and MCP6001U have different drawings.",
+  "code": {
+   "title": "Op amp, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mcp6001_note/mcp6001_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp6001/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp6001/model.glb"
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tda2050",
+  "name": "TDA2050 audio power amplifier",
+  "category": "power",
+  "summary": "A 32 W hi-fi audio power amplifier in a Multiwatt package with short-circuit and thermal protection. ST marks it obsolete. Needs a split or single supply and a heatsink.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "+/-4.5 V to +/-25 V (datasheet table 4, Vs supply voltage range)"
+   ],
+   [
+    "Output",
+    "32 W hi-fi (datasheet features)"
+   ],
+   [
+    "Package",
+    "Multiwatt, five leads in the datasheet figure 2"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "INP",
+    "name": "Non-inverting input",
+    "kind": "analog",
+    "text": "Non-inverting input (pin 1 in the datasheet figure 2).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "INN",
+    "name": "Inverting input",
+    "kind": "analog",
+    "text": "Inverting input (pin 2).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "VNEG",
+    "name": "-Vs",
+    "kind": "power",
+    "text": "Negative supply (pin 3). Supply range +/-4.5 V to +/-25 V (datasheet electrical characteristics table 4). The tab is connected to this pin.",
+    "tags": [
+     "pin 3",
+     "-25 to -4.5 V"
+    ],
+    "accepts": [
+     -25.0,
+     -4.5
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "Output",
+    "kind": "analog",
+    "text": "Amplifier output (pin 4). Drives the speaker through a coupling network.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "VPOS",
+    "name": "+Vs",
+    "kind": "power",
+    "text": "Positive supply (pin 5). Supply range +/-4.5 V to +/-25 V (datasheet table 4).",
+    "tags": [
+     "pin 5",
+     "+4.5 to +25 V"
+    ],
+    "accepts": [
+     4.5,
+     25.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Metal tab",
+    "text": "Connected to pin 3 (-Vs). Mounts on a heatsink, which must be insulated from ground."
+   },
+   {
+    "id": "die",
+    "name": "Amplifier chip",
+    "text": "32 W hi-fi audio power amplifier chip (ST datasheet)."
+   }
+  ],
+  "gotchas": [
+   "Obsolete product: the datasheet carries an 'Obsolete Product(s)' watermark. Check ST's status before using it in a new design.",
+   "The tab is connected to pin 3 (-Vs), not to ground. Insulate the heatsink from ground or use a mica washer.",
+   "Single-supply use is possible, but the datasheet gives split-supply figures. Use the table 4 range only."
+  ],
+  "sources": [
+   {
+    "label": "ST TDA2050 datasheet, Doc ID 1461 Rev 3 (PDF)",
+    "url": "https://www.st.com/resource/en/datasheet/tda2050.pdf",
+    "used_for": "Figure 2 pin connections (top view: 1 non-inverting input, 2 inverting input, 3 -Vs with tab, 4 output, 5 +Vs), table 4 supply voltage range, obsolete notice on page 2"
+   },
+   {
+    "label": "KiCad footprint TO-220-5_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-5_Vertical.kicad_mod",
+    "used_for": "5-lead spacing (1.7 mm pitch), body outline"
+   }
+  ],
+  "model_notes": "Lead spacing and body outline follow KiCad's TO-220-5 footprint (1.7 mm pitch); the 5-lead package is the one the STMicroelectronics datasheet draws. The tab height and mounting hole are approximate. Pin order and tab connection are from figure 2 of the ST datasheet (rendered and read). The package outline is the TO-220-5 stand-in; the real package is a Multiwatt.",
+  "code": {
+   "title": "Audio amp, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tda2050_note/tda2050_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tda2050/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tda2050/model.glb"
+ }
+}

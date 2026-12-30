@@ -1,0 +1,158 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74lvc1t45",
+  "name": "SN74LVC1T45 1-bit level translator (SOT-23-6, DBV)",
+  "category": "ic",
+  "summary": "One-bit bus translator between two supplies from 1.65 V to 5.5 V. Here A runs at 5 V (the Uno side) and B at 3.3 V.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Supply",
+    "1.65 V to 5.5 V (datasheet recommended range)"
+   ],
+   [
+    "Supplies",
+    "VCCA and VCCB each 1.65 V to 5.5 V (datasheet Recommended Operating Conditions)"
+   ],
+   [
+    "Package",
+    "SOT-23-6"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCCA",
+    "name": "VCCA",
+    "kind": "power",
+    "text": "Supply, 1.65 V to 5.5 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND, close to the chip.",
+    "tags": [
+     "pin 1"
+    ],
+    "accepts": [
+     1.65,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "io",
+    "text": "A port, referenced to VCCA (5 V in this wiring).",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": 5.0
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "io",
+    "text": "B port, referenced to VCCB (3.3 V in this wiring).",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": 3.3
+   },
+   {
+    "id": "DIR",
+    "name": "DIR",
+    "kind": "sig_in",
+    "text": "Direction. HIGH: A drives B. LOW: B drives A.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "VCCB",
+    "name": "VCCB",
+    "kind": "power",
+    "text": "Supply, 1.65 V to 5.5 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND, close to the chip.",
+    "tags": [
+     "pin 6"
+    ],
+    "accepts": [
+     1.65,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A two-supply bus transceiver with direction control."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "DIR HIGH sends A to B. DIR LOW sends B to A. Tie it to one rail; do not leave it floating.",
+   "The translator follows the supply on each side: if VCCB is 3.3 V, B only swings to 3.3 V."
+  ],
+  "wiring": [
+   {
+    "pin": "VCCA",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "DIR",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "VCCB",
+    "to": "arduino-uno-r3:3V3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI SN74LVC1T45 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf",
+    "used_for": "pin table (Pin Functions, DBV column), Recommended Operating Conditions (VCCA and VCCB)"
+   },
+   {
+    "label": "KiCad footprint SOT-23-6",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-6.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOT-23-6 footprint (exact pad geometry). The body is the nominal SOT-23-6 outline; the marking and the exact lead shape are approximate. Pin numbers and names follow the TI datasheet's Pin Functions table.",
+  "code": {
+   "title": "Shift a 5 V signal down to 3.3 V",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/test_74lvc1t45/test_74lvc1t45.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74lvc1t45/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74lvc1t45/model.glb"
+ }
+}

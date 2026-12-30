@@ -1,0 +1,118 @@
+{
+  "id": "tcrt-stripe-counter",
+  "title": "Stripe counter for a belt",
+  "summary": "A reflective sensor watches a white belt and counts each dark stripe that passes under it, shown on a 16x2 LCD.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "eye",
+      "id": "tcrt5000"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "contrast",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "eye:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "eye:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "eye:C",
+      "to": "5V",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "eye:C",
+      "to": "A0"
+    },
+    {
+      "from": "eye:E",
+      "to": "GND_2"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "contrast:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "contrast:CW",
+      "to": "5V"
+    },
+    {
+      "from": "contrast:WIPER",
+      "to": "lcd:V0"
+    }
+  ],
+  "steps": [
+    "Wire the TCRT5000: its IR LED anode through 220 Ohm to 5V, cathode to GND_1. Its phototransistor collector goes to A0, and through 10 kOhm up to 5V; its emitter goes to GND_2.",
+    "Wire the LCD and its contrast pot as in the squeeze meter project. The LCD uses D2 to D5, D11 and D12, so the sensor stays on A0.",
+    "Upload stripe_counter.ino and open the Serial Monitor. Hold the sensor 3 to 5 mm above white paper, then over black tape.",
+    "Note the two readings. A black stripe reads higher, so set DARK_AT halfway between them and upload again.",
+    "Run a strip of paper with black stripes under the sensor: the count goes up once for each stripe.",
+    "Try: count only stripes that stay dark for a set time, to reject smudges."
+  ],
+  "code": {
+    "file": "code/tcrt_stripe_counter/tcrt_stripe_counter.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "LiquidCrystal"
+    ]
+  }
+}

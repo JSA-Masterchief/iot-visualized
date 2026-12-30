@@ -1,0 +1,153 @@
+{
+ "id": "mcp4017",
+ "name": "MCP4017 7-bit I2C digital rheostat (SC-70-6)",
+ "category": "ic",
+ "summary": "A tiny 7-bit digital rheostat (variable resistor) controlled over I2C. It has no address pins: one chip per bus unless you use a multiplexer.",
+ "interfaces": [
+  "I2C",
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.7 V to 5.5 V specified, 1.8 V to 5.5 V operation (datasheet features)"
+  ],
+  [
+   "Steps",
+   "128 (7-bit, 127 resistors)"
+  ],
+  [
+   "Resistance options",
+   "5, 10, 50 or 100 kohm (datasheet device table)"
+  ],
+  [
+   "Wiper resistance",
+   "75 ohm typical (datasheet device table)"
+  ],
+  [
+   "Package",
+   "SC-70-6"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 2.7 V to 5.5 V specified; operation down to 1.8 V (datasheet features and device table).",
+   "tags": [
+    "pin 1",
+    "2.7-5.5 V"
+   ],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock. Needs a pull-up resistor on the bus.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Needs a pull-up resistor on the bus.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "analog",
+   "text": "Terminal B of the rheostat (resistor end).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "W",
+   "name": "W",
+   "kind": "analog",
+   "text": "Wiper. The rheostat resistance is measured between W and B.",
+   "tags": [
+    "pin 6"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Resistor ladder with a wiper switch network and an I2C register (Microchip datasheet)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "The MCP4017 is a rheostat: only W and B are brought out. The MCP4018 is the potentiometer version with A, W and B.",
+  "There are no hardware address pins (datasheet section 5.2.9), so two MCP4017 on one I2C bus collide.",
+  "The wiper register is RAM: it returns to mid-scale at power-up."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOT-363_SC-70-6 footprint (exact pad geometry). The body is the nominal SC-70-6 outline; the marking is illustrative. Pin numbers and names follow the Microchip datasheet. Pin order is from the Package Types drawing (rendered and read).",
+ "sources": [
+  {
+   "label": "Microchip MCP4017/18/19 datasheet DS22147A (PDF)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22147a.pdf",
+   "used_for": "Package Types drawing on page 1 (MCP4017 SC70-6: 1 VDD, 2 VSS, 3 SCL, 4 SDA, 5 B, 6 W) and device features table"
+  },
+  {
+   "label": "KiCad footprint SOT-363_SC-70-6",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-363_SC-70-6.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Scan for the I2C chip",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/mcp4017_scan/mcp4017_scan.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

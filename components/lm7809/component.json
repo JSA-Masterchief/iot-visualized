@@ -1,0 +1,105 @@
+{
+ "id": "lm7809",
+ "name": "LM7809 9 V regulator",
+ "category": "power",
+ "summary": "Turns a 11.5 V to 24 V supply into a steady 9 V.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Output",
+   "9 V (fixed)"
+  ],
+  [
+   "Output current",
+   "1.0 A (datasheet features; more with a heatsink)"
+  ],
+  [
+   "Input",
+   "11.5 V to 24 V (MC7800 datasheet, output voltage row)"
+  ],
+  [
+   "Dropout",
+   "2.0 V at 1.0 A (datasheet electrical table)"
+  ],
+  [
+   "Package",
+   "TO-220"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "IN",
+   "name": "Input",
+   "kind": "power",
+   "text": "Unregulated input, 11.5 V to 24 V (MC7800 datasheet, output voltage row). Add a 0.33 uF capacitor here if the supply is far away.",
+   "tags": [
+    "pin 1"
+   ],
+   "accepts": [
+    11.5,
+    24.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "Ground",
+   "kind": "gnd",
+   "text": "Common ground for input and output. The metal tab is connected to it.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "Output",
+   "kind": "power",
+   "text": "Regulated 9 V output. A 0.1 uF capacitor here improves response to sudden load changes. The datasheet calls it optional; values below 0.1 uF can cause instability.",
+   "tags": [
+    "pin 3"
+   ],
+   "volts": 9.0
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Metal tab",
+   "text": "Connected to GND. It bolts to a heatsink and is at ground potential."
+  },
+  {
+   "id": "die",
+   "name": "Regulator chip",
+   "text": "A reference, an error amplifier and a pass transistor that drops the extra voltage as heat."
+  }
+ ],
+ "gotchas": [
+  "The 11.5 V minimum input is the output voltage row of the 1.0 A table (MC7800 datasheet). Keep 2 V above 9 V.",
+  "Heat: (input - 9 V) x current. 15 V in at 0.5 A burns (15 - 9) x 0.5 = 3 W, so it needs a heatsink.",
+  "The 9 V output is fixed by the part number. It is not adjustable."
+ ],
+ "model_notes": "Lead spacing and body outline follow KiCad's TO-220-3_Vertical footprint. The pinout (Input 1, Ground 2, Output 3) follows the onsemi MC7800 datasheet's pin list. Tab height and the hole are approximate.",
+ "sources": [
+  {
+   "label": "onsemi MC7800 / MC7800A datasheet (PDF)",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf",
+   "used_for": "pin list (1 Input, 2 Ground, 3 Output), 9 V output, input window 11.5 to 24 V, 2.0 V dropout"
+  },
+  {
+   "label": "KiCad footprint TO-220-3_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+   "used_for": "lead spacing, body outline"
+  }
+ ],
+ "code": {
+  "title": "Check the 9 V rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_9v_rail/check_9v_rail.ino"
+ }
+}

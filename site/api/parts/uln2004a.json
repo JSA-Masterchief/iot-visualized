@@ -1,0 +1,218 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "uln2004a",
+  "name": "ULN2004A Darlington array",
+  "category": "ic",
+  "summary": "Seven Darlington transistors in one chip, each able to sink 500 mA. It lets a microcontroller pin switch a relay, a stepper coil or a lamp that needs more current than the pin can give.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Output current",
+    "500 mA per channel, single output (datasheet features)"
+   ],
+   [
+    "Output voltage",
+    "50 V (datasheet features)"
+   ],
+   [
+    "Input",
+    "logic-compatible Darlington base inputs (datasheet)"
+   ],
+   [
+    "Package",
+    "DIP-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "IN1",
+    "name": "1B",
+    "kind": "gpio",
+    "text": "Input for channel 1 (base). Logic-level input; a microcontroller pin drives it through the datasheet input circuit.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "IN2",
+    "name": "2B",
+    "kind": "gpio",
+    "text": "Input for channel 2.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "IN3",
+    "name": "3B",
+    "kind": "gpio",
+    "text": "Input for channel 3.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "IN4",
+    "name": "4B",
+    "kind": "gpio",
+    "text": "Input for channel 4.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "IN5",
+    "name": "5B",
+    "kind": "gpio",
+    "text": "Input for channel 5.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "IN6",
+    "name": "6B",
+    "kind": "gpio",
+    "text": "Input for channel 6.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "IN7",
+    "name": "7B",
+    "kind": "gpio",
+    "text": "Input for channel 7.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "EMIT",
+    "name": "E",
+    "kind": "gnd",
+    "text": "Common emitter, shared by all channels. Tie it to ground (datasheet).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "COM",
+    "name": "COM",
+    "kind": "io",
+    "text": "Common cathode of the clamp diodes. Connect it to the load supply when the outputs drive inductive loads (relay or motor coils), so the flyback diodes work.",
+    "tags": [
+     "pin 9",
+     "flyback"
+    ]
+   },
+   {
+    "id": "OUT7",
+    "name": "7C",
+    "kind": "sig_out",
+    "text": "Collector output of channel 7. Sinks up to 500 mA when on (datasheet); outputs are rated 50 V.",
+    "tags": [
+     "pin 10",
+     "500 mA",
+     "50 V"
+    ]
+   },
+   {
+    "id": "OUT6",
+    "name": "6C",
+    "kind": "sig_out",
+    "text": "Collector output of channel 6.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "OUT5",
+    "name": "5C",
+    "kind": "sig_out",
+    "text": "Collector output of channel 5.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "OUT4",
+    "name": "4C",
+    "kind": "sig_out",
+    "text": "Collector output of channel 4.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "OUT3",
+    "name": "3C",
+    "kind": "sig_out",
+    "text": "Collector output of channel 3.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "OUT2",
+    "name": "2C",
+    "kind": "sig_out",
+    "text": "Collector output of channel 2.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "OUT1",
+    "name": "1C",
+    "kind": "sig_out",
+    "text": "Collector output of channel 1.",
+    "tags": [
+     "pin 16"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Seven-channel Darlington driver with clamp diodes, for relays, stepper coils and lamps. Each output sinks 500 mA."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The outputs are open collectors: they can only pull a load to ground. The load goes between a supply and the output pin.",
+   "Connect COM to the load supply when the load is a relay or motor coil. Without it the flyback diodes cannot clamp the spike.",
+   "Several channels on at once share the package heat. Check the current against the datasheet thermal limits."
+  ],
+  "sources": [
+   {
+    "label": "TI ULN2002A/ULN2003A/ULN2004A datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+    "used_for": "pin table (DIP-16 top view: channels 1B-7B, 1C-7C, COM, E), 500 mA per output, 50 V outputs"
+   },
+   {
+    "label": "KiCad footprint DIP-16_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet pin table.",
+  "code": {
+   "title": "Switch a relay with ULN2004A",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/uln2004a_switch/uln2004a_switch.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/uln2004a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/uln2004a/model.glb"
+ }
+}

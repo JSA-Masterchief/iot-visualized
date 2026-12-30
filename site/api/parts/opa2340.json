@@ -1,0 +1,154 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "opa2340",
+  "name": "OPA2340 dual 5.5 MHz rail-to-rail CMOS op amp",
+  "category": "ic",
+  "summary": "Two OPA340 amplifiers in one 8-pin DIP: rail-to-rail input and output, 5.5 MHz gain-bandwidth.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "2.7 V to 5.5 V (datasheet table 6.3)"
+   ],
+   [
+    "Gain bandwidth",
+    "5.5 MHz (datasheet features)"
+   ],
+   [
+    "Slew rate",
+    "6 V/us (datasheet features)"
+   ],
+   [
+    "Quiescent current",
+    "750 uA per channel (datasheet features)"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUTA",
+    "name": "OUT A",
+    "kind": "sig_out",
+    "text": "Output of channel A.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "INAN",
+    "name": "-IN A",
+    "kind": "sig_in",
+    "text": "Inverting input of channel A.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "INAP",
+    "name": "+IN A",
+    "kind": "sig_in",
+    "text": "Non-inverting input of channel A.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VNEG",
+    "name": "V-",
+    "kind": "gnd",
+    "text": "Negative supply. Ground for a single supply.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "INBP",
+    "name": "+IN B",
+    "kind": "sig_in",
+    "text": "Non-inverting input of channel B.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "INBN",
+    "name": "-IN B",
+    "kind": "sig_in",
+    "text": "Inverting input of channel B.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "OUTB",
+    "name": "OUT B",
+    "kind": "sig_out",
+    "text": "Output of channel B.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VPOS",
+    "name": "V+",
+    "kind": "power",
+    "text": "Positive supply, 2.7 V to 5.5 V (datasheet 6.3).",
+    "tags": [
+     "pin 8",
+     "2.7-5.5 V"
+    ],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two CMOS op amps with rail-to-rail input and output (TI datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The pin order is the usual dual op amp order (OUT A, -IN A, +IN A, V-, +IN B, -IN B, OUT B, V+), unlike the single OPA340 which has NC pins.",
+   "Maximum supply 5.5 V. Do not use it on a 9 V or 12 V rail.",
+   "Tie the inputs of an unused channel to mid-supply and its output to its inverting input."
+  ],
+  "sources": [
+   {
+    "label": "TI OPA340/OPA2340/OPA4340 datasheet SBOS073C (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/opa340.pdf",
+    "used_for": "Pin Functions: OPA2340 (P/D/DGK 8-pin: OUT A 1, -IN A 2, +IN A 3, V- 4, +IN B 5, -IN B 6, OUT B 7, V+ 8), table 6.3 supply"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet.",
+  "code": {
+   "title": "Op amp, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/opa2340_note/opa2340_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/opa2340/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/opa2340/model.glb"
+ }
+}

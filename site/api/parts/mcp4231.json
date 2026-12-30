@@ -1,0 +1,245 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp4231",
+  "name": "MCP4231 dual 7-bit SPI digital potentiometer",
+  "category": "ic",
+  "summary": "Two 7-bit digital potentiometers in one chip, controlled over SPI. Each has its own wiper, and a shutdown pin disconnects both resistor networks.",
+  "interfaces": [
+   "SPI",
+   "Analog"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "2.7 V to 5.5 V specified, 1.8 V to 5.5 V operation (datasheet features)"
+   ],
+   [
+    "Steps",
+    "129 per pot (7-bit)"
+   ],
+   [
+    "Wiper resistance",
+    "75 ohm typical (datasheet features)"
+   ],
+   [
+    "Interface",
+    "SPI modes 0,0 and 1,1, up to 10 MHz"
+   ],
+   [
+    "Package",
+    "DIP-14"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select, active low.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "SCK",
+    "name": "SCK",
+    "kind": "sig_in",
+    "text": "SPI clock (modes 0,0 and 1,1, up to 10 MHz).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "SDI",
+    "name": "SDI",
+    "kind": "sig_in",
+    "text": "SPI data in.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "P1B",
+    "name": "P1B",
+    "kind": "analog",
+    "text": "Terminal B of potentiometer 1.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "P1W",
+    "name": "P1W",
+    "kind": "analog",
+    "text": "Wiper of potentiometer 1.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "P1A",
+    "name": "P1A",
+    "kind": "analog",
+    "text": "Terminal A of potentiometer 1.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "P0A",
+    "name": "P0A",
+    "kind": "analog",
+    "text": "Terminal A of potentiometer 0.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "P0W",
+    "name": "P0W",
+    "kind": "analog",
+    "text": "Wiper of potentiometer 0.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "P0B",
+    "name": "P0B",
+    "kind": "analog",
+    "text": "Terminal B of potentiometer 0.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "WP",
+    "name": "WP",
+    "kind": "sig_in",
+    "text": "Write protect input (datasheet package drawing, MCP42X1).",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "SHDN",
+    "name": "SHDN",
+    "kind": "sig_in",
+    "text": "Shutdown input, active low. It disconnects the resistor network terminals when pulled low (datasheet features).",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "SDO",
+    "name": "SDO",
+    "kind": "sig_out",
+    "text": "SPI data out.",
+    "tags": [
+     "pin 13"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 2.7 V to 5.5 V specified; operation down to 1.8 V (datasheet features).",
+    "tags": [
+     "pin 14",
+     "2.7-5.5 V"
+    ],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two resistor ladders with wiper switches and an SPI register (Microchip datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Pins WP and SHDN are inputs with internal weak pull-ups, but tie them on purpose: SHDN low opens both resistor networks.",
+   "Wiper 0 is address 0x00 and wiper 1 is address 0x10 (high nibble of the command byte).",
+   "Unlike the single MCP4131, SDI and SDO are separate pins on the dual (pins 3 and 13)."
+  ],
+  "wiring": [
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "CS",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "SCK",
+    "to": "arduino-uno-r3:D13"
+   },
+   {
+    "pin": "SDI",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "SDO",
+    "to": "arduino-uno-r3:D12"
+   },
+   {
+    "pin": "WP",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "SHDN",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "Microchip MCP413X/415X/423X/425X datasheet DS22060B (PDF)",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22060b.pdf",
+    "used_for": "Package Types drawing on page 1 (MCP42X1 dual potentiometers PDIP/SOIC/TSSOP 14-pin: 1 CS, 2 SCK, 3 SDI, 4 VSS, 5 P1B, 6 P1W, 7 P1A, 8 P0A, 9 P0W, 10 P0B, 11 WP, 12 SHDN, 13 SDO, 14 VDD)"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the Microchip datasheet.",
+  "code": {
+   "title": "Set both wipers over SPI",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mcp4231_wipers/mcp4231_wipers.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp4231/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp4231/model.glb"
+ }
+}

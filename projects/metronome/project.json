@@ -1,0 +1,81 @@
+{
+  "id": "metronome",
+  "title": "Metronome with a flashing light",
+  "summary": "A pot sets the tempo from 40 to 200 beats per minute; each beat flashes an LED and clicks the buzzer.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "tempo",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "start",
+      "id": "push-button"
+    },
+    {
+      "ref": "flash",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "tempo:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "tempo:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "tempo:CW",
+      "to": "5V"
+    },
+    {
+      "from": "start:1a",
+      "to": "D2"
+    },
+    {
+      "from": "start:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "flash:A",
+      "to": "D3",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "flash:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_3"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D6"
+    }
+  ],
+  "steps": [
+    "Wire the tempo pot: CCW leg to GND_1, wiper to A0, CW leg to 5V.",
+    "Wire the start button: one leg to D2, diagonal leg to GND_1.",
+    "Wire the flash LED: anode through 220 Ohm to D3, cathode to GND_2.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_3, SIG to D6.",
+    "Upload metronome.ino and open the Serial Monitor at 9600 baud. Press the button to start: each beat prints the tempo.",
+    "Turn the pot and listen: the beat speeds up and slows down. Press the button again to stop."
+  ],
+  "code": {
+    "file": "code/metronome/metronome.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

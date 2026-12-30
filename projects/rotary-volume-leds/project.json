@@ -1,0 +1,112 @@
+{
+  "id": "rotary-volume-leds",
+  "title": "Rotary knob with an LED level bar",
+  "summary": "Turn a rotary encoder to raise a level from 0 to 5; five LEDs show it, and pressing the knob sets it back to zero.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "knob",
+      "id": "rotary-encoder"
+    },
+    {
+      "ref": "l1",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l2",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l3",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l4",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l5",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "knob:A",
+      "to": "D2"
+    },
+    {
+      "from": "knob:B",
+      "to": "D3"
+    },
+    {
+      "from": "knob:C",
+      "to": "GND_1"
+    },
+    {
+      "from": "knob:SW1",
+      "to": "D4"
+    },
+    {
+      "from": "knob:SW2",
+      "to": "GND_2"
+    },
+    {
+      "from": "l1:A",
+      "to": "D5",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l1:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "l2:A",
+      "to": "D6",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l2:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "l3:A",
+      "to": "D7",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l3:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "l4:A",
+      "to": "D8",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l4:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "l5:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l5:K",
+      "to": "GND_3"
+    }
+  ],
+  "steps": [
+    "Wire the rotary encoder: A to D2, B to D3, C to GND_1, SW1 to D4 (the knob press), SW2 to GND_2.",
+    "Wire five LEDs: each anode through 220 Ohm to D5, D6, D7, D8, D9; all cathodes to GND_3.",
+    "Upload rotary_volume.ino and turn the knob: one click raises the level by one LED.",
+    "Press the knob to set the level back to zero.",
+    "The encoder's contacts bounce, which the sketch handles with a short debounce. If it jumps, increase the delay in the sketch."
+  ],
+  "code": {
+    "file": "code/rotary_volume_leds/rotary_volume_leds.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

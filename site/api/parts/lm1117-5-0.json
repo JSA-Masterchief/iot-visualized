@@ -1,0 +1,103 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm1117-5-0",
+  "name": "LM1117-5.0 regulator (800 mA)",
+  "category": "power",
+  "summary": "A 5 V linear regulator for 800 mA, in a TO-220 package. Pin order differs from the LM7805: ADJ/GND, VOUT, VIN.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "5.0 V (fixed)"
+   ],
+   [
+    "Output current",
+    "800 mA"
+   ],
+   [
+    "Input",
+    "6.5 V to 12 V for full regulation (datasheet electrical table, 0 to 800 mA row)"
+   ],
+   [
+    "Package",
+    "TO-220"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "ADJ/GND",
+    "kind": "gnd",
+    "text": "Ground pin. On the fixed 5 V version this pin is GND (the ADJ function exists only on the adjustable part).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Regulated 5 V output. The metal tab is connected to it, so insulate the tab from a grounded heatsink.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ],
+    "volts": 5.0
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Raw input, 6.5 V to 12 V for full 800 mA regulation (datasheet electrical table). Keep it at least a little above 5 V plus the dropout.",
+    "tags": [
+     "pin 3"
+    ],
+    "accepts": [
+     6.5,
+     12.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Metal tab (VOUT)",
+    "text": "The tab is the output, not ground. Insulate it from a grounded heatsink with a mica or silicone washer."
+   },
+   {
+    "id": "die",
+    "name": "Regulator chip",
+    "text": "A bandgap reference, an error amplifier and a pass transistor. It holds the output at 5 V relative to GND."
+   }
+  ],
+  "gotchas": [
+   "The pin order is GND/ADJ, VOUT, VIN. An LM7805 wired into the same holes has its input and output swapped, so check the number, not the look of the part.",
+   "The tab is VOUT. Bolting it to a grounded heatsink shorts the output to ground: insulate it.",
+   "The TI drawing lists the TO-220 leads as INPUT, OUTPUT, ADJ/GND from top to bottom, which reads in reverse of the pin table. The pin table (pin 1 ADJ/GND) is the one modeled.",
+   "Heat: (VIN - 5 V) x current. 12 V in at 0.5 A burns (12 - 5) x 0.5 = 3.5 W, so it needs a heatsink."
+  ],
+  "sources": [
+   {
+    "label": "TI LM1117 datasheet (PDF, SNOS412Q)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm1117.pdf",
+    "used_for": "pin table (TO-220: ADJ/GND 1, VIN 3, VOUT 2 + TAB), 5.0 V output, 6.5 V to 12 V input window at 800 mA"
+   },
+   {
+    "label": "KiCad footprint TO-220-3_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+    "used_for": "lead spacing, body outline"
+   }
+  ],
+  "model_notes": "Lead spacing and body outline follow KiCad's TO-220-3_Vertical footprint (exact for the pads). The pin order (ADJ/GND 1, VOUT 2, VIN 3) follows the TI LM1117 pin table; the TO-220 drawing has no numbers. Tab height and hole are approximate.",
+  "code": {
+   "title": "Check the 5 V rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_lm1117_5v/check_lm1117_5v.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm1117-5-0/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm1117-5-0/model.glb"
+ }
+}
