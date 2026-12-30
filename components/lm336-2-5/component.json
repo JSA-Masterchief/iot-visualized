@@ -1,0 +1,157 @@
+{
+ "id": "lm336-2-5",
+ "name": "LM336-2.5 2.5 V shunt reference (SOIC-8, D)",
+ "category": "power",
+ "summary": "A precision 2.5 V shunt reference (zener-like, 0.2 ohm dynamic impedance) with a trim pin, 0 C to 70 C.",
+ "interfaces": [],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Reference voltage",
+   "2.49 V typ (2.39 V to 2.59 V at IZ = 1 mA, 25 C, LM336)"
+  ],
+  [
+   "Operating current",
+   "400 uA to 10 mA (datasheet features)"
+  ],
+  [
+   "Dynamic impedance",
+   "0.2 ohm (datasheet description)"
+  ],
+  [
+   "Temperature",
+   "0 C to 70 C (LM336)"
+  ],
+  [
+   "Package",
+   "SOIC-8 (D)"
+  ],
+  [
+   "Package",
+   "SOIC-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "NC1",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection.",
+   "tags": [
+    "pin 1",
+    "pin 1"
+   ]
+  },
+  {
+   "id": "NC2",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection.",
+   "tags": [
+    "pin 2",
+    "pin 2"
+   ]
+  },
+  {
+   "id": "NC3",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection.",
+   "tags": [
+    "pin 3",
+    "pin 3"
+   ]
+  },
+  {
+   "id": "ANODE",
+   "name": "ANODE",
+   "kind": "anode",
+   "text": "Anode: the low side of the reference (ground side), D package pin 4.",
+   "tags": [
+    "pin 4",
+    "pin 4"
+   ]
+  },
+  {
+   "id": "ADJ",
+   "name": "ADJ",
+   "kind": "analog",
+   "text": "Adjust: a trimmer here sets the reference voltage and temperature coefficient. Leave open if unused.",
+   "tags": [
+    "pin 5",
+    "pin 5"
+   ]
+  },
+  {
+   "id": "NC6",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection.",
+   "tags": [
+    "pin 6",
+    "pin 6"
+   ]
+  },
+  {
+   "id": "NC7",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection.",
+   "tags": [
+    "pin 7",
+    "pin 7"
+   ]
+  },
+  {
+   "id": "CATHODE",
+   "name": "CATHODE",
+   "kind": "cathode",
+   "text": "Cathode: the 2.5 V reference voltage appears here relative to the anode. Feed it through a resistor from a supply.",
+   "tags": [
+    "pin 8",
+    "pin 8"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A bandgap shunt reference that clamps its cathode at 2.5 V."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "Run it like a zener: a series resistor from the supply sets the current, between 400 uA and 10 mA. Without the resistor it burns out.",
+  "SOIC-8 has only anode (4), adjust (5) and cathode (8); the other five pins are NC.",
+  "The LM336 is 2.5 V only; the LM336-5.0 is a different part with a different datasheet.",
+  "Tolerance is about +/-4% unless the adjust pin is trimmed (the B version is +/-2%)."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOIC-8_3.9x4.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-8 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet.",
+ "sources": [
+  {
+   "label": "TI LM236-2.5 / LM336-2.5 datasheet SLVS063E (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm336-2.5.pdf",
+   "used_for": "D package top view (1-3 NC, 4 ANODE, 5 ADJ, 6-7 NC, 8 CATHODE), electrical characteristics (VZ 2.39 V-2.59 V), features: 400 uA to 10 mA"
+  },
+  {
+   "label": "KiCad footprint SOIC-8_3.9x4.9mm_P1.27mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Check the output rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_lm336/check_lm336.ino"
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "id": "drv8833",
+ "name": "DRV8833 dual H-bridge motor driver (HTSSOP-16 chip)",
+ "category": "ic",
+ "summary": "A dual H-bridge driver for two brushed DC motors or one bipolar stepper from 2.7 V to 10.8 V. Each bridge handles 1.5 A RMS. The chip on the common DRV8833 breakout boards.",
+ "interfaces": [
+  "PWM",
+  "Motor"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Motor supply (VM)",
+   "2.7 V to 10.8 V (datasheet recommended operating conditions)"
+  ],
+  [
+   "Output current",
+   "1.5 A per bridge (datasheet)"
+  ],
+  [
+   "Control",
+   "Two inputs per bridge: IN1 and IN2 (PWM on either)"
+  ],
+  [
+   "Package",
+   "HTSSOP-16 (PWP) with PowerPAD"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "NSLEEP",
+   "name": "nSLEEP",
+   "kind": "sig_in",
+   "text": "Sleep input. Logic high enables the device; logic low enters sleep and resets the logic. Internal pulldown (datasheet pin functions).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "AOUT1",
+   "name": "AOUT1",
+   "kind": "analog",
+   "text": "Bridge A output 1. Connect to motor winding A.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "AISEN",
+   "name": "AISEN",
+   "kind": "analog",
+   "text": "Bridge A ground / current sense. Connect to a sense resistor, or to GND if current control is not needed.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "AOUT2",
+   "name": "AOUT2",
+   "kind": "analog",
+   "text": "Bridge A output 2.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "BOUT2",
+   "name": "BOUT2",
+   "kind": "analog",
+   "text": "Bridge B output 2.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "BISEN",
+   "name": "BISEN",
+   "kind": "analog",
+   "text": "Bridge B ground / current sense. Connect to a sense resistor, or to GND.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "BOUT1",
+   "name": "BOUT1",
+   "kind": "analog",
+   "text": "Bridge B output 1. Connect to motor winding B.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "NFAULT",
+   "name": "nFAULT",
+   "kind": "sig_out",
+   "text": "Fault output, open drain. Low during an overtemperature or overcurrent fault. Needs a pull-up.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "BIN1",
+   "name": "BIN1",
+   "kind": "sig_in",
+   "text": "Bridge B input 1: controls BOUT1. Internal pulldown.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "BIN2",
+   "name": "BIN2",
+   "kind": "sig_in",
+   "text": "Bridge B input 2: controls BOUT2. Internal pulldown.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "VCP",
+   "name": "VCP",
+   "kind": "analog",
+   "text": "High-side gate drive voltage. Connect a 0.01 uF, 16 V capacitor to VM.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "VM",
+   "name": "VM",
+   "kind": "power",
+   "text": "Motor power supply, 2.7 V to 10.8 V (datasheet recommended operating conditions). Bypass with a 10 uF ceramic capacitor to GND.",
+   "tags": [
+    "pin 12",
+    "2.7-10.8 V"
+   ],
+   "accepts": [
+    2.7,
+    10.8
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Device ground. The PowerPAD must also go to ground.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "VINT",
+   "name": "VINT",
+   "kind": "analog",
+   "text": "Internal supply bypass. Connect a 2.2 uF, 6.3 V capacitor to GND.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "AIN2",
+   "name": "AIN2",
+   "kind": "sig_in",
+   "text": "Bridge A input 2: controls AOUT2. Internal pulldown.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "AIN1",
+   "name": "AIN1",
+   "kind": "sig_in",
+   "text": "Bridge A input 1: controls AOUT1. Internal pulldown.",
+   "tags": [
+    "pin 16"
+   ]
+  },
+  {
+   "id": "PPAD",
+   "name": "PowerPAD",
+   "kind": "gnd",
+   "text": "Exposed thermal pad under the package. Connect it to ground (datasheet pin functions).",
+   "tags": [
+    "pin 17"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Two H-bridges built from power MOSFETs with a current regulator (TI datasheet)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "There is no enable or PWM pin: you drive both inputs of a bridge. A PWM on one input and low on the other controls speed.",
+  "nSLEEP is active high and has an internal pulldown, so the chip stays asleep until you pull it high.",
+  "The maximum supply is 10.8 V. A 12 V motor supply will damage it, and the common DRV8833 boards carry the same limit.",
+  "The pin order is for the HTSSOP-16 (PWP) package; the WQFN version of the chip numbers its pins differently."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm_ThermalVias footprint (exact pad geometry). The body is the nominal HTSSOP-16 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet. The exposed pad (pad 17) is drawn from the KiCad footprint and counted as pin 17.",
+ "sources": [
+  {
+   "label": "TI DRV8833 datasheet SLVSAR1E (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8833.pdf",
+   "used_for": "Pin Configuration and Functions figure (PWP 16-pin HTSSOP, rendered: 1 nSLEEP, 2 AOUT1, 3 AISEN, 4 AOUT2, 5 BOUT2, 6 BISEN, 7 BOUT1, 8 nFAULT, 9 BIN1, 10 BIN2, 11 VCP, 12 VM, 13 GND, 14 VINT, 15 AIN2, 16 AIN1, PowerPAD), recommended operating conditions VM 2.7 V to 10.8 V"
+  },
+  {
+   "label": "KiCad footprint HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm_ThermalVias",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm_ThermalVias.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Spin one motor",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/drv8833_motor/drv8833_motor.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VM",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "PPAD",
+   "to": "arduino-uno-r3:GND_2"
+  },
+  {
+   "pin": "NSLEEP",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "AIN1",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "AIN2",
+   "to": "arduino-uno-r3:D6"
+  }
+ ]
+}

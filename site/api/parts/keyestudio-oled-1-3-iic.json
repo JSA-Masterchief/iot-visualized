@@ -1,0 +1,124 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "keyestudio-oled-1-3-iic",
+  "name": "Keyestudio 1.3 inch OLED 128x64 I2C (KS0532)",
+  "category": "display",
+  "summary": "A 1.3 inch monochrome OLED with 128 x 64 pixels, driven over I2C. Blue pixels on black, and it needs only two signal pins.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Working voltage",
+    "3.3 V to 5 V (wiki)"
+   ],
+   [
+    "Working current",
+    "30 mA (wiki)"
+   ],
+   [
+    "Resolution",
+    "128 x 64 pixels (wiki)"
+   ],
+   [
+    "Communication",
+    "I2C (wiki)"
+   ],
+   [
+    "Size",
+    "33 x 35 x 3 mm (wiki)"
+   ],
+   [
+    "Interface",
+    "pin header, 2.54 mm pitch (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power, 3.3 V to 5 V (wiki: working voltage DC 3.3V-5V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock (photo label SCL; the wiki says the module uses I2C communication).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (photo label SDA).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "oled_panel",
+    "name": "1.3 inch OLED panel",
+    "text": "The 128 x 64 monochrome OLED glass (wiki: 128 x 64, monochrome blue)."
+   },
+   {
+    "id": "oled_driver",
+    "name": "OLED driver chip",
+    "text": "The controller on the back that holds the frame buffer and talks I2C. Drawn as a simple chip."
+   }
+  ],
+  "gotchas": [
+   "The wiki's working voltage is 3.3 V to 5 V, so this module runs from the Uno's 5 V pin without a level shifter.",
+   "The photo labels the pins VCC, GND, SCL, SDA from left to right. The wiki gives no I2C address; the scan sketch shows it.",
+   "The wiki gives a current of 30 mA. Power it from the Uno's 5 V pin, not from a signal pin."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Keyestudio wiki: KS0532 1.3 inch 128x64 OLED",
+    "url": "https://wiki.keyestudio.com/Ks0532_Keyestudio_1.3_128x64_OLED_Display_with_IIC_Ports",
+    "used_for": "specs (3.3 V to 5 V, 30 mA, 128 x 64, I2C, 33*35*3 mm, 2.54 mm pitch), photo labels (VCC GND SCL SDA)"
+   }
+  ],
+  "model_notes": "Pin names and order are the labels printed under the module on the wiki photo. The working voltage, current, resolution, I2C interface and the 33 x 35 x 3 mm size are from the wiki specification. The OLED glass and driver are placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus for the OLED",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_i2c/scan_i2c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/keyestudio-oled-1-3-iic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/keyestudio-oled-1-3-iic/model.glb"
+ }
+}

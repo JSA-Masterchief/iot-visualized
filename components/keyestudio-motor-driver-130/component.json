@@ -1,0 +1,124 @@
+{
+ "id": "keyestudio-motor-driver-130",
+ "name": "Keyestudio 130 DC motor driver module (KS0347)",
+ "category": "output",
+ "summary": "A small driver board for a 130-size DC motor. It takes two inputs, IN+ and IN-, so you can run the motor both ways and control its speed with PWM.",
+ "interfaces": [
+  "Digital",
+  "PWM"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Rated voltage",
+   "1.8 V to 6.8 V (wiki)"
+  ],
+  [
+   "Continuous output current",
+   "1.2 A (wiki)"
+  ],
+  [
+   "Standby current",
+   "0.01 uA (wiki: low standby current)"
+  ],
+  [
+   "Quiescent working current",
+   "0.2 mA (wiki)"
+  ],
+  [
+   "Dimensions",
+   "31.6 x 23.7 mm (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "1 C to 50 C (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "INA",
+   "name": "IN+",
+   "kind": "sig_in",
+   "text": "Input A (photo label IN+; the wiki calls it INA). INA high and INB low runs the motor clockwise. PWM on INA sets the speed.",
+   "tags": []
+  },
+  {
+   "id": "INB",
+   "name": "IN-",
+   "kind": "sig_in",
+   "text": "Input B (photo label IN-; the wiki calls it INB). INB high and INA low runs the motor the other way. Hold it LOW for one direction.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "V",
+   "kind": "power",
+   "text": "Supply (photo label V). Rated voltage 1.8 V to 6.8 V (wiki).",
+   "tags": [],
+   "accepts": [
+    1.8,
+    6.8
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "G",
+   "kind": "gnd",
+   "text": "Ground (photo label G).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "driver_ic",
+   "name": "Motor driver IC",
+   "text": "The motor driver chip on the board. Drawn as a simple chip."
+  },
+  {
+   "id": "motor_plug",
+   "name": "Motor connector",
+   "text": "The white connector for the motor leads. Drawn as a simple plug."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 1.2 A as the continuous output current. A stalled motor draws more, so do not run it stalled for long.",
+  "The wiki's logic table says INA and INB must not both be high. Keep one of them LOW.",
+  "The rated supply is 1.8 V to 6.8 V. The wiki's title says DC 3-5 V, so 5 V from the Uno is inside both."
+ ],
+ "model_notes": "The pin labels are the photo labels (IN+, IN-, V, G); the wiki text calls the inputs INA and INB, so the model uses INA and INB as the pin ids. The rated voltage, continuous current, standby and quiescent current, size and temperature range are from the wiki specification. The motor connector and driver chip are placed by eye.",
+ "sources": [
+  {
+   "label": "Keyestudio wiki: KS0347 130 motor driving module",
+   "url": "https://wiki.keyestudio.com/KS0347_Keyestudio_130_Motor_DC3-5V_Driving_Module",
+   "used_for": "specs (1.8V-6.8V rated, 0.01uA standby, 0.2mA quiescent, 1.2A continuous, 31.6mmx23.7mm, 1 to 50 C), logic text (INA high INB low clockwise, PWM on INA), photo labels (IN+, IN-, V, G)"
+  }
+ ],
+ "code": {
+  "title": "Run the 130 motor with PWM on INA",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/run_motor/run_motor.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "INA",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "INB",
+   "to": "arduino-uno-r3:D6"
+  }
+ ]
+}

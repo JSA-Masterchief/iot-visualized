@@ -1,0 +1,76 @@
+{
+  "id": "bmp388-storm-alarm",
+  "title": "Storm alarm from air pressure",
+  "summary": "A BMP388 reads air pressure every 10 seconds. If the pressure falls 1.5 hPa within 30 minutes, a buzzer and an LED go on.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "bmp",
+      "id": "bmp388"
+    },
+    {
+      "ref": "buz",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "bmp:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "bmp:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "bmp:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "bmp:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "buz:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buz:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "buz:SIG",
+      "to": "D6"
+    },
+    {
+      "from": "led:A",
+      "to": "D8",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the BMP388 breakout: VIN to 5V, GND to GND_1, SCL to SCL and SDA to SDA. Leave CS and SDO empty so it uses I2C.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_1, SIG to D6. Wire the LED from D8 through a 220 Ohm resistor to its cathode at GND_2.",
+    "Install Adafruit BMP3XX Library from the Library Manager. It pulls in Adafruit BusIO on its own.",
+    "Upload bmp388_storm_alarm.ino and open the Serial Monitor at 9600 baud. It prints the pressure every 10 seconds.",
+    "After the first 30 minutes of readings, the sketch compares each new reading with the one from 30 minutes earlier. Until then it prints 'collecting' and stays quiet.",
+    "Test it safely: the pressure numbers move with the weather and with the height of the sensor. Lift the board onto a chair and the reading falls a little, which shows the sensor works.",
+    "Try: change DROP_HPA to 1.0 for a more sensitive alarm. The 1.5 hPa value is a starting point, not a forecast."
+  ],
+  "code": {
+    "file": "code/bmp388_storm_alarm/bmp388_storm_alarm.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit BMP3XX Library"
+    ]
+  }
+}

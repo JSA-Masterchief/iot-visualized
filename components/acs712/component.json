@@ -1,0 +1,171 @@
+{
+ "id": "acs712",
+ "name": "ACS712 Hall-effect current sensor (SOIC-8 chip)",
+ "category": "ic",
+ "summary": "A Hall-effect current sensor with a 1.2 milliohm copper conductor inside the chip. The current flows through pins 1-2 and 3-4, and the output is a voltage proportional to it. The chip on the common ACS712 breakout boards.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "5 V single supply, 4.5 V to 5.5 V (datasheet electrical characteristics)"
+  ],
+  [
+   "Conductor resistance",
+   "1.2 milliohm (datasheet features)"
+  ],
+  [
+   "Isolation",
+   "2.4 kVRMS minimum from pins 1-4 to pins 5-8 (datasheet features, this revision)"
+  ],
+  [
+   "Sensitivity",
+   "185 mV/A (+/-5 A), 100 mV/A (+/-20 A) or 66 mV/A (+/-30 A) depending on the variant (datasheet selection guide)"
+  ],
+  [
+   "Bandwidth",
+   "80 kHz, set by the FILTER pin (datasheet features)"
+  ],
+  [
+   "Package",
+   "SOIC-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "IP1P",
+   "name": "IP+",
+   "kind": "lead",
+   "text": "Current path terminal, pins 1 and 2 are joined inside. The sampled current enters here (datasheet terminal list).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "IP2P",
+   "name": "IP+",
+   "kind": "lead",
+   "text": "Current path terminal, joined with pin 1.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "IP1N",
+   "name": "IP-",
+   "kind": "lead",
+   "text": "Current path terminal, pins 3 and 4 are joined inside. The sampled current leaves here.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "IP2N",
+   "name": "IP-",
+   "kind": "lead",
+   "text": "Current path terminal, joined with pin 3.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Signal ground terminal.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "FILTER",
+   "name": "FILTER",
+   "kind": "analog",
+   "text": "A capacitor to ground here sets the bandwidth (1 nF in the datasheet circuit).",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "VIOUT",
+   "name": "VIOUT",
+   "kind": "analog",
+   "text": "Analog output. It sits at half of VCC with no current and moves with the sampled current.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 4.5 V to 5.5 V (datasheet electrical characteristics). Put 0.1 uF to GND.",
+   "tags": [
+    "pin 8",
+    "4.5-5.5 V"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Hall element above a copper conductor, with a chopper-stabilized amplifier (Allegro datasheet)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "The sensitivity depends on the variant of the chip: the ACS712-05B gives 185 mV/A, the -20A gives 100 mV/A and the -30A gives 66 mV/A. Use the value for the part you have.",
+  "The output is ratiometric: zero current gives about half of VCC and the sensitivity scales with VCC. If you read it with the Uno ADC, power the chip from the same 5 V as the ADC reference.",
+  "This is not a shunt: the current flows through the pins 1-2 to 3-4 inside the chip. Do not connect those pins to the logic side.",
+  "Offset and noise are large for small currents: below about 100 mA you need heavy averaging."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOIC-8_3.9x4.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-8 outline; the marking is illustrative. Pin numbers and names follow the Allegro datasheet.",
+ "sources": [
+  {
+   "label": "Allegro ACS712 datasheet (PDF)",
+   "url": "https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.ashx",
+   "used_for": "Terminal List and pinout diagram on page 4 (SOIC-8: 1 and 2 IP+, 3 and 4 IP-, 5 GND, 6 FILTER, 7 VIOUT, 8 VCC), features list, common operating characteristics (VCC 4.5 V to 5.5 V), selection guide"
+  },
+  {
+   "label": "KiCad footprint SOIC-8_3.9x4.9mm_P1.27mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Read the current",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/acs712_read/acs712_read.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "VIOUT",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

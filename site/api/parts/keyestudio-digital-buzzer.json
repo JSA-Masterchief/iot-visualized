@@ -1,0 +1,92 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "keyestudio-digital-buzzer",
+  "name": "Keyestudio digital buzzer module (Ks0018)",
+  "category": "output",
+  "summary": "A small buzzer on a board with three pins. High and low levels drive it, so a digital pin can beep it with no extra driver.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Working voltage",
+    "3.3 V to 5 V (wiki: 3.3-5v)"
+   ],
+   [
+    "Interface type",
+    "digital (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SIG",
+    "name": "S",
+    "kind": "sig_in",
+    "text": "Signal input (photo label 'S'). A high level sounds the buzzer, a low level stops it (wiki: driven by high and low levels).",
+    "tags": []
+   },
+   {
+    "id": "POS",
+    "name": "+",
+    "kind": "power",
+    "text": "Positive supply, 3.3 V to 5 V (photo label '+'; wiki: working voltage 3.3-5v).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "NEG",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Negative supply (photo label '-').",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "buzzer",
+    "name": "Buzzer capsule",
+    "text": "The round buzzer. It makes a tone when the signal pin is driven."
+   }
+  ],
+  "gotchas": [
+   "The wiki says the module is driven by high and low levels, so it makes a sound from a digital pin with no tone() call. A continuous high makes a steady tone.",
+   "This is the module's own driver: the buzzer is not a passive piezo, so the frequency is fixed and you cannot pick the pitch by changing the frequency.",
+   "The supply is 3.3 V to 5 V. The Uno's 5 V pin is in range."
+  ],
+  "wiring": [
+   {
+    "pin": "POS",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "NEG",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D8"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Keyestudio wiki: Ks0018 digital buzzer module",
+    "url": "https://wiki.keyestudio.com/Ks0018_keyestudio_Digital_Buzzer_Module",
+    "used_for": "specs (working voltage 3.3-5v, interface digital, high/low drive), photo labels (S, +, -)"
+   }
+  ],
+  "model_notes": "The three pin labels (S, +, -) are the labels on the wiki photo. The working voltage and digital interface are from the wiki specification. The 26 x 20 mm board and the buzzer capsule are placed by eye.",
+  "code": {
+   "title": "Beep the buzzer on D8",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/beep/beep.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/keyestudio-digital-buzzer/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/keyestudio-digital-buzzer/model.glb"
+ }
+}

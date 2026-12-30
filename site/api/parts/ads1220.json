@@ -1,0 +1,273 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ads1220",
+  "name": "ADS1220 4-channel 24-bit SPI ADC (TSSOP-16 chip)",
+  "category": "ic",
+  "summary": "A 24-bit delta-sigma ADC with four inputs, a programmable gain amplifier, a 2.048 V reference, two current sources and a temperature sensor, over SPI. Up to 2000 samples per second.",
+  "interfaces": [
+   "SPI",
+   "Analog"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "AVDD and DVDD 2.3 V to 5.5 V (datasheet recommended operating conditions)"
+   ],
+   [
+    "Resolution",
+    "24 bit"
+   ],
+   [
+    "Data rate",
+    "Up to 2 kSPS (datasheet title)"
+   ],
+   [
+    "Interface",
+    "SPI mode 1"
+   ],
+   [
+    "Package",
+    "TSSOP-16 (PW)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SCLK",
+    "name": "SCLK",
+    "kind": "sig_in",
+    "text": "SPI clock input.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "NCS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select, active low. Connect to DGND if not used.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "CLK",
+    "name": "CLK",
+    "kind": "sig_in",
+    "text": "External clock source pin. Connect to DGND if not used.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "DGND",
+    "name": "DGND",
+    "kind": "gnd",
+    "text": "Digital ground.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "AVSS",
+    "name": "AVSS",
+    "kind": "gnd",
+    "text": "Negative analog supply (ground for a single supply).",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "AIN3",
+    "name": "AIN3/REFN1",
+    "kind": "analog",
+    "text": "Analog input 3, also negative reference input 1. It has an internal low-side power switch to AVSS.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "AIN2",
+    "name": "AIN2",
+    "kind": "analog",
+    "text": "Analog input 2.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "REFN0",
+    "name": "REFN0",
+    "kind": "analog",
+    "text": "Negative reference input 0.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "REFP0",
+    "name": "REFP0",
+    "kind": "analog",
+    "text": "Positive reference input 0.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "AIN1",
+    "name": "AIN1",
+    "kind": "analog",
+    "text": "Analog input 1.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "AIN0",
+    "name": "AIN0/REFP1",
+    "kind": "analog",
+    "text": "Analog input 0, also positive reference input 1.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "AVDD",
+    "name": "AVDD",
+    "kind": "power",
+    "text": "Positive analog supply, 2.3 V to 5.5 V (datasheet recommended operating conditions). Put 100 nF to AVSS.",
+    "tags": [
+     "pin 12",
+     "2.3-5.5 V"
+    ],
+    "accepts": [
+     2.3,
+     5.5
+    ]
+   },
+   {
+    "id": "DVDD",
+    "name": "DVDD",
+    "kind": "power",
+    "text": "Digital supply, 2.3 V to 5.5 V (datasheet recommended operating conditions).",
+    "tags": [
+     "pin 13",
+     "2.3-5.5 V"
+    ],
+    "accepts": [
+     2.3,
+     5.5
+    ]
+   },
+   {
+    "id": "NDRDY",
+    "name": "DRDY",
+    "kind": "sig_out",
+    "text": "Data ready, active low. Leave it open or pull it up if not used.",
+    "tags": [
+     "pin 14"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "DOUT",
+    "name": "DOUT/DRDY",
+    "kind": "sig_out",
+    "text": "SPI data out, combined with data ready (active low).",
+    "tags": [
+     "pin 15"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "DIN",
+    "name": "DIN",
+    "kind": "sig_in",
+    "text": "SPI data in.",
+    "tags": [
+     "pin 16"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Delta-sigma modulator with a programmable-gain amplifier and an SPI interface (TI datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The DOUT pin doubles as DRDY: it falls when a conversion is ready, and then clocking SCLK shifts the data out.",
+   "Unused CLK and CS pins should be tied to DGND, as the datasheet pin table says.",
+   "This is the PW (TSSOP-16) pin order; the RVA VQFN version numbers the pins differently.",
+   "Run it in SPI mode 1: clock idles low and data is sampled on the falling edge."
+  ],
+  "wiring": [
+   {
+    "pin": "AVDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "DVDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "AVSS",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "DGND",
+    "to": "arduino-uno-r3:GND_2"
+   },
+   {
+    "pin": "NCS",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "DIN",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "DOUT",
+    "to": "arduino-uno-r3:D12"
+   },
+   {
+    "pin": "SCLK",
+    "to": "arduino-uno-r3:D13"
+   },
+   {
+    "pin": "CLK",
+    "to": "arduino-uno-r3:GND_3",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI ADS1220 datasheet SBAS501D (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/ads1220.pdf",
+    "used_for": "Figure 5-2 and Table 5-1 pin functions (PW 16-pin TSSOP, rendered: 1 SCLK, 2 CS, 3 CLK, 4 DGND, 5 AVSS, 6 AIN3/REFN1, 7 AIN2, 8 REFN0, 9 REFP0, 10 AIN1, 11 AIN0/REFP1, 12 AVDD, 13 DVDD, 14 DRDY, 15 DOUT/DRDY, 16 DIN), recommended operating conditions"
+   },
+   {
+    "label": "KiCad footprint TSSOP-16_4.4x5mm_P0.65mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/TSSOP-16_4.4x5mm_P0.65mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's TSSOP-16_4.4x5mm_P0.65mm footprint (exact pad geometry). The body is the nominal TSSOP-16 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet.",
+  "code": {
+   "title": "Reset and read the ID bytes",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ads1220_reset/ads1220_reset.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ads1220/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ads1220/model.glb"
+ }
+}

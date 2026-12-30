@@ -1,0 +1,137 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-nema17-stepper",
+  "name": "Adafruit NEMA 17 bipolar stepper 200 steps/rev (324)",
+  "category": "output",
+  "summary": "A 42 mm square, 4-wire bipolar stepper: 1.8 degrees per step, 12 V and 350 mA per winding. Needs two H-bridges, so use a stepper driver board.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Steps per revolution",
+    "200 steps per revolution, 1.8 degrees (page)"
+   ],
+   [
+    "Coil 1",
+    "Red & Yellow wire pair (page)"
+   ],
+   [
+    "Coil 2",
+    "Green & Brown/Gray wire pair (page)"
+   ],
+   [
+    "Leads",
+    "4-wire, 8 inch leads (page)"
+   ],
+   [
+    "Body",
+    "42mm/1.65\" square body (page)"
+   ],
+   [
+    "Mounting holes",
+    "31mm/1.22\" square mounting holes, 3mm metric screws (M3) (page)"
+   ],
+   [
+    "Shaft",
+    "5mm diameter drive shaft, 24mm long, with a machined flat (page)"
+   ],
+   [
+    "Rated",
+    "12V rated voltage at 350mA max current (page)"
+   ],
+   [
+    "Holding torque",
+    "28 oz*in, 20 N*cm, 2 Kg*cm holding torque per phase (page)"
+   ],
+   [
+    "Winding resistance",
+    "35 ohms per winding (page; datasheet table: 34)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A1_RED",
+    "name": "Coil 1 - Red",
+    "kind": "lead",
+    "text": "One end of winding 1 (the red/yellow pair, about 35 ohm). Swapping the two wires of one coil reverses the direction.",
+    "tags": [
+     "coil 1"
+    ]
+   },
+   {
+    "id": "A2_YELLOW",
+    "name": "Coil 1 - Yellow",
+    "kind": "lead",
+    "text": "The other end of winding 1.",
+    "tags": [
+     "coil 1"
+    ]
+   },
+   {
+    "id": "B1_GREEN",
+    "name": "Coil 2 - Green",
+    "kind": "lead",
+    "text": "One end of winding 2 (the green/gray pair).",
+    "tags": [
+     "coil 2"
+    ]
+   },
+   {
+    "id": "B2_GRAY",
+    "name": "Coil 2 - Gray/Brown",
+    "kind": "lead",
+    "text": "The other end of winding 2. Adafruit's page says Brown/Gray depending on the batch.",
+    "tags": [
+     "coil 2"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "shaft",
+    "name": "5 mm drive shaft",
+    "text": "24 mm long with a machined flat for a set screw."
+   },
+   {
+    "id": "coils",
+    "name": "Two windings",
+    "text": "Four wires = two separate coils; each needs a full H-bridge to reverse its current."
+   },
+   {
+    "id": "mount",
+    "name": "M3 mounting holes",
+    "text": "31 mm square spacing, 3 mm metric screws."
+   }
+  ],
+  "gotchas": [
+   "A bipolar stepper needs two full H-bridges. Use the a4988 or drv8825 (STEP/DIR), or the tb6612fng/drv8833 on this site; the uln2003a is for unipolar motors like the 28BYJ-48 and will not drive this one.",
+   "Pair the wires with a multimeter if the colours are unclear: the two wires of one coil read about 35 ohms, wires from different coils read open. Wrong pairing only makes it shake.",
+   "Do not unplug or plug the motor while the driver is powered: the inductive spike can kill the driver.",
+   "The page says it can be driven at a lower voltage, but the torque will drop; with a current-limited driver (A4988/DRV8825) set the limit to about 350mA per coil.",
+   "The datasheet image is for a 34 mm-long XY42STH34-0354A and lists 34 ohm; the product page says 35 ohms per winding."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "Adafruit product page 324",
+    "url": "https://www.adafruit.com/product/324",
+    "used_for": "steps, coil wire pairs, size, shaft, voltage, current, torque, resistance"
+   },
+   {
+    "label": "Adafruit 324 datasheet (JPG)",
+    "url": "https://cdn-shop.adafruit.com/product-files/324/P324+C140-A+datasheet.jpg",
+    "used_for": "wiring diagram (A red, C yellow, B gray, D green), body length"
+   }
+  ],
+  "model_notes": "Body width, shaft length and hole spacing follow the product page; body length is from the datasheet drawing; the wire exit is approximate.",
+  "code": {
+   "title": "Step with an A4988 driver",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/nema17_step/nema17_step.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-nema17-stepper/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-nema17-stepper/model.glb"
+ }
+}

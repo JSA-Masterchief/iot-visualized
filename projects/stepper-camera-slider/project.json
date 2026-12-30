@@ -1,0 +1,169 @@
+{
+  "id": "stepper-camera-slider",
+  "title": "Stepper camera slider with an encoder menu",
+  "summary": "A rotary encoder sets how many shots and how long between them, then a stepper slides the camera along a rail, pausing at each mark for the shot. Pressing the knob during a run stops it.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "knob",
+      "id": "rotary-encoder"
+    },
+    {
+      "ref": "motor",
+      "id": "stepper-28byj48"
+    },
+    {
+      "ref": "drv",
+      "id": "uln2003a"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "knob:A",
+      "to": "D6"
+    },
+    {
+      "from": "knob:B",
+      "to": "D7"
+    },
+    {
+      "from": "knob:C",
+      "to": "GND_1"
+    },
+    {
+      "from": "knob:SW1",
+      "to": "D8"
+    },
+    {
+      "from": "knob:SW2",
+      "to": "GND_2"
+    },
+    {
+      "from": "motor:RED",
+      "to": "5V"
+    },
+    {
+      "from": "motor:BLUE",
+      "to": "drv:OUT1"
+    },
+    {
+      "from": "motor:PINK",
+      "to": "drv:OUT2"
+    },
+    {
+      "from": "motor:YELLOW",
+      "to": "drv:OUT3"
+    },
+    {
+      "from": "motor:ORANGE",
+      "to": "drv:OUT4"
+    },
+    {
+      "from": "drv:IN1",
+      "to": "A0"
+    },
+    {
+      "from": "drv:IN2",
+      "to": "A1"
+    },
+    {
+      "from": "drv:IN3",
+      "to": "A2"
+    },
+    {
+      "from": "drv:IN4",
+      "to": "A3"
+    },
+    {
+      "from": "drv:COM",
+      "to": "5V"
+    },
+    {
+      "from": "drv:E",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Stage 1, the screen: wire the 16x2 LCD and its contrast pot as in the other LCD projects.",
+    "Stage 2, the menu: wire the rotary encoder: A to D6, B to D7, C to GND_1, SW1 (the press switch) to D8, SW2 to GND_2. Upload a test that prints each turn, and check that it counts up one way and down the other.",
+    "Stage 3, the slider: wire the ULN2003A: IN1 to A0, IN2 to A1, IN3 to A2, IN4 to A3, E to GND_1, COM to 5V. Motor coils to OUT1 to OUT4 in colour order, red to 5V.",
+    "Stage 4, the rail: the sketch moves the carriage a set number of steps for the whole run. Measure your rail's travel once, then set RUN_STEPS to match. The sketch does not know the travel by itself.",
+    "Stage 5, set and run: turn the knob to choose SHOTS and INTERVAL. Press the knob to move to the next line, then on START press to begin. The LCD shows the shot number as it goes.",
+    "Stage 6, stop: pressing the knob during a run stops it at once. The carriage then runs back to the start at the slow motor speed.",
+    "The motor is slow, so a 200-shot run takes a long time. Shorten the run to test."
+  ],
+  "code": {
+    "file": "code/stepper_camera_slider/stepper_camera_slider.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "LiquidCrystal"
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "id": "tank-pump-controller",
+  "title": "Tank pump controller with dry-run protection",
+  "summary": "An HC-SR04 reads the water level in a tank and a relay runs the pump with hysteresis. A menu sets the low and high levels, and if the pump runs too long without the level rising, it stops and raises a fault.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "sonar",
+      "id": "hc-sr04"
+    },
+    {
+      "ref": "pump",
+      "id": "dfrobot-gravity-digital-relay"
+    },
+    {
+      "ref": "setb",
+      "id": "push-button"
+    },
+    {
+      "ref": "upb",
+      "id": "push-button"
+    },
+    {
+      "ref": "fault",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "sonar:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "sonar:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "sonar:TRIG",
+      "to": "D6"
+    },
+    {
+      "from": "sonar:ECHO",
+      "to": "D7"
+    },
+    {
+      "from": "pump:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pump:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "pump:D",
+      "to": "D10"
+    },
+    {
+      "from": "fault:A",
+      "to": "D13",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "fault:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "setb:1a",
+      "to": "D8"
+    },
+    {
+      "from": "setb:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "upb:1a",
+      "to": "D9"
+    },
+    {
+      "from": "upb:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Stage 1, the screen: wire the 16x2 LCD and its contrast pot as in the other LCD projects.",
+    "Stage 2, the level sensor: mount the HC-SR04 on the lid, facing down into the tank. Wire VCC to 5V, GND to GND_1, TRIG to D6, ECHO to D7. Measure the distance when the tank is empty and when it is full, and set EMPTY_CM and FULL_CM in the sketch.",
+    "Stage 3, the pump: wire the relay module (VCC 5V, GND GND_2, D to D10). Its wiki does not give the control's active level, so the sketch assumes HIGH turns it on. Test with the fault LED before you connect any pump. Keep the pump on low voltage, with the water kept away from the electronics.",
+    "Stage 4, the fault LED: its anode goes to D13 through 220 Ohm, cathode to GND_2. It blinks on a fault.",
+    "Stage 5, buttons: SET on D8 cycles the screens, and UP on D9 raises the low or high level by 5 % on the set screens.",
+    "Stage 6, upload tank_pump_controller.ino. The pump starts when the level falls below the low limit and stops at the high limit. Both limits are saved in EEPROM.",
+    "Stage 7, check the dry-run guard: if the pump has run for 60 seconds and the level has risen less than 5 %, it stops and the fault LED blinks. Press SET on the status screen to clear the fault once the tank is refilled."
+  ],
+  "code": {
+    "file": "code/tank_pump_controller/tank_pump_controller.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "LiquidCrystal"
+    ]
+  }
+}

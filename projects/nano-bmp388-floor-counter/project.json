@@ -1,0 +1,63 @@
+{
+  "id": "nano-bmp388-floor-counter",
+  "title": "Floor counter by air pressure",
+  "summary": "A BMP388 notices each 3 m of height change, so it counts floors on the stairs and beeps at each one.",
+  "level": "intermediate",
+  "board": "arduino-nano",
+  "parts": [
+    {
+      "ref": "bmp",
+      "id": "bmp388"
+    },
+    {
+      "ref": "buz",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "bmp:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "bmp:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "bmp:SCL",
+      "to": "A5"
+    },
+    {
+      "from": "bmp:SDA",
+      "to": "A4"
+    },
+    {
+      "from": "buz:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buz:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "buz:SIG",
+      "to": "D7"
+    }
+  ],
+  "steps": [
+    "Wire the BMP388: VIN to 5V, GND to GND_1, SCL to A5, SDA to A4. Leave CS and SDO empty.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_2, SIG to D7.",
+    "Install Adafruit BMP3XX Library. Upload nano_bmp388_floor_counter.ino.",
+    "Start the board on the ground floor. The sketch takes that height as zero after a few seconds of readings.",
+    "Carry it up one flight of stairs (about 3 m): the count goes to 1 and the buzzer beeps. Walk back down and the count drops.",
+    "Air pressure also changes with the weather and with doors opening, so the counter drifts. Reset it by pressing the reset button on the Nano.",
+    "Try: change FLOOR_M to match the height of your storey."
+  ],
+  "code": {
+    "file": "code/nano_bmp388_floor_counter/nano_bmp388_floor_counter.ino",
+    "fqbn": "arduino:avr:nano",
+    "libraries": [
+      "Adafruit BMP3XX Library"
+    ]
+  }
+}

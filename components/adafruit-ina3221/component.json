@@ -1,0 +1,215 @@
+{
+ "id": "adafruit-ina3221",
+ "name": "INA3221 triple 26V power monitor (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "A TI INA3221 that monitors the voltage and current of three supplies up to 26V over I2C, with three 0.05 ohm shunts on board.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "Channels",
+   "3 power supplies, bus voltages from 0 V to 26 V, up to +-3.2 Amp (product page)"
+  ],
+  [
+   "Accuracy",
+   "+-1% precision; offset voltage +-80 uV (max), gain error 0.25% (max) (product page)"
+  ],
+  [
+   "Shunts",
+   "0.05 ohm, 1% sense resistors on board (guide)"
+  ],
+  [
+   "Supply",
+   "2.7 V to 5.5 V (product page, guide)"
+  ],
+  [
+   "I2C address",
+   "0x40 default, 0x41 by closing a solder jumper (product page)"
+  ],
+  [
+   "Board",
+   "38.6mm x 22.9mm x 10.5mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power in, 2.7 V to 5.5 V. Give it the same voltage as your microcontroller's logic (guide).",
+   "tags": [],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock. Can use 3-5V logic, 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Can use 3-5V logic, 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "VIN1P",
+   "name": "VIN+1",
+   "kind": "analog",
+   "text": "Channel 1 positive input: connect the supply here (guide).",
+   "tags": []
+  },
+  {
+   "id": "VIN1N",
+   "name": "VIN-1",
+   "kind": "analog",
+   "text": "Channel 1 negative input: connect the load here (guide).",
+   "tags": []
+  },
+  {
+   "id": "VIN2P",
+   "name": "VIN+2",
+   "kind": "analog",
+   "text": "Channel 2 positive input: connect the supply here (guide).",
+   "tags": []
+  },
+  {
+   "id": "VIN2N",
+   "name": "VIN-2",
+   "kind": "analog",
+   "text": "Channel 2 negative input: connect the load here (guide).",
+   "tags": []
+  },
+  {
+   "id": "VIN3P",
+   "name": "VIN+3",
+   "kind": "analog",
+   "text": "Channel 3 positive input: connect the supply here (guide).",
+   "tags": []
+  },
+  {
+   "id": "VIN3N",
+   "name": "VIN-3",
+   "kind": "analog",
+   "text": "Channel 3 negative input: connect the load here (guide).",
+   "tags": []
+  },
+  {
+   "id": "WRN",
+   "name": "WRN",
+   "kind": "sig_out",
+   "text": "Warning alert: goes low when an averaged current reading on any channel exceeds a threshold (guide).",
+   "tags": []
+  },
+  {
+   "id": "CRI",
+   "name": "CRI",
+   "kind": "sig_out",
+   "text": "Critical alert: goes low on overcurrent on any channel (guide).",
+   "tags": []
+  },
+  {
+   "id": "TC",
+   "name": "TC",
+   "kind": "sig_out",
+   "text": "Timing-control alert: goes low if the supplies do not power up in the right order (guide).",
+   "tags": []
+  },
+  {
+   "id": "VALID",
+   "name": "VALID",
+   "kind": "sig_out",
+   "text": "Power-valid alert interrupt, biased from VPU (guide).",
+   "tags": []
+  },
+  {
+   "id": "VPU",
+   "name": "VPU",
+   "kind": "power",
+   "text": "Pull-up supply for the VALID pin. Connect it to VCC to match your logic level (guide).",
+   "tags": [],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "INA3221 chip (Eagle file IC1, 16-pin QFN)",
+   "text": "The INA3221 chip (Eagle file IC1, 16-pin PVQFN)."
+  },
+  {
+   "id": "shunt",
+   "name": "0.05 ohm shunt (Eagle file R1)",
+   "text": "One of the three 0.05 ohm shunts (Eagle file R1, 1206)."
+  }
+ ],
+ "gotchas": [
+  "Connect the supply to VINn+ and the load to VINn-: the measurement is on the high side and the shunt sits between them (guide).",
+  "VPU biases the open-drain VALID interrupt: connect it to VCC to match your logic level (guide).",
+  "WRN, CRI, TC and VALID are alert outputs that go low when triggered (guide).",
+  "SCL and SDA can use 3-5V logic (guide); there is a 10K pullup on each."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-INA3221-Breakout-PCB (Adafruit INA3221 Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The three input terminal blocks and the 15-pin header pads are drawn; the header's thermal-pad vias of the chip may appear as extra pads. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): TERMBLOCK_1X2-3.5MM (top layer): 3.5 mm pitch PCB screw terminal ~8.5 mm: typical.",
+ "sources": [
+  {
+   "label": "Adafruit product 6062: Adafruit INA3221 - Triple 0-26 VDC, +-3.2 Amp Power Monitor - STEMMA QT / Qwiic",
+   "url": "https://www.adafruit.com/product/6062",
+   "used_for": "three channels, 0-26V, +-3.2A, accuracy list, 2.7-5.5V supply, 0x40/0x41 address, dimensions"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit INA3221 Breakout: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-ina3221-breakout/pinouts",
+   "used_for": "VCC (2.7-5.5V), GND, VPU, SCL, SDA, VIN1/2/3+ and -, WRN, CRI, TC, VALID, 0.05 ohm shunts"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-INA3221-Breakout-PCB, Adafruit INA3221 Breakout.brd)",
+   "url": "https://github.com/adafruit/Adafruit-INA3221-Breakout-PCB",
+   "used_for": "board outline, holes, the 15-pin header (labels from Eagle net names), shunt and IC positions"
+  }
+ ],
+ "code": {
+  "title": "Find the INA3221 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_ina3221/find_ina3221.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

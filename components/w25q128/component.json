@@ -1,0 +1,161 @@
+{
+ "id": "w25q128",
+ "name": "W25Q128JV serial NOR flash (128M-bit)",
+ "category": "ic",
+ "summary": "128M-bit of Winbond SPI NOR flash: 16 MB for code and data that stays put with the power off. A 3.3 V part.",
+ "interfaces": [
+  "SPI"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.7 V to 3.6 V (datasheet recommended range)"
+  ],
+  [
+   "Size",
+   "128M-bit = 16 MB (datasheet, General Description)"
+  ],
+  [
+   "Array",
+   "65,536 programmable pages of 256-bytes each (datasheet, General Description)"
+  ],
+  [
+   "SPI clock",
+   "133MHz (datasheet, Features)"
+  ],
+  [
+   "JEDEC ID",
+   "EFh, device 4018h (datasheet, Device ID table)"
+  ],
+  [
+   "Page program",
+   "256 bytes (datasheet, General Description)"
+  ],
+  [
+   "Package",
+   "SOIC-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CS",
+   "name": "/CS",
+   "kind": "sig_in",
+   "text": "Chip select, active low. Pull high when another SPI device is on the bus.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "DO",
+   "name": "DO (IO1)",
+   "kind": "io",
+   "text": "Data out in standard SPI (IO1 in dual and quad modes).",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "WP",
+   "name": "/WP (IO2)",
+   "kind": "io",
+   "text": "Write protect, active low (IO2 in quad mode). Tie it high (to VCC) when not used.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "DI",
+   "name": "DI (IO0)",
+   "kind": "sig_in",
+   "text": "Data in from the host's MOSI pin (IO0 in dual and quad modes).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "CLK",
+   "name": "CLK",
+   "kind": "sig_in",
+   "text": "Serial clock from the host's SCK pin.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "HOLD",
+   "name": "/HOLD or /RESET (IO3)",
+   "kind": "sig_in",
+   "text": "Hold pauses the SPI transfer when low (or reset in some modes). Tie it high (to VCC) when not used.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2.7 V to 3.6 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND.",
+   "tags": [
+    "pin 8"
+   ],
+   "accepts": [
+    2.7,
+    3.6
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "The logic, the port registers and the I2C interface sit on this die."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot near pin 1 marks the top left corner. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "Erase before write: a page can only be programmed from 1 to 0. Erase a sector (4 KB) or a block first.",
+  "It is 2.7 V to 3.6 V only. The chip is 3.3 V only. Its signals must stay at 3.3 V, so it is not wired to the Uno (5 V logic). Use a 3.3 V board.",
+  "/WP and /HOLD (pins 3 and 7) float to the wrong state if left open on some boards: tie them high in normal use."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOIC-8_3.9x4.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-8 outline; the marking and the exact lead shape are approximate. Pin numbers and names follow the datasheet's pin table. W25Q128JV: 8-pin SOIC 208-mil. Pin 1 is /CS, with the pins counting down the left side (DO, /WP, GND), and back up the right side (VCC, /HOLD, CLK, DI).",
+ "sources": [
+  {
+   "label": "Winbond W25Q128JV datasheet, Revision F, March 2018 (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/7/2/4/9/e/w25q128jv.pdf",
+   "used_for": "pin assignments (Figure 1a), pin description table, supply range, JEDEC ID table"
+  },
+  {
+   "label": "KiCad footprint SOIC-8_3.9x4.9mm_P1.27mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Read the JEDEC ID",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/w25q128_id/w25q128_id.ino"
+ },
+ "wiring": []
+}

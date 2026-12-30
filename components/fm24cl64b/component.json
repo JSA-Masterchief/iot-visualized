@@ -1,0 +1,156 @@
+{
+ "id": "fm24cl64b",
+ "name": "FM24CL64B F-RAM (64 Kbit, I2C)",
+ "category": "ic",
+ "summary": "64 Kbit of nonvolatile F-RAM over I2C. It writes at bus speed with no write delay, and it is a 3.3 V part.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.7 V to 3.6 V (datasheet recommended range)"
+  ],
+  [
+   "Size",
+   "64 Kbit = 8,192 x 8 (datasheet, Features)"
+  ],
+  [
+   "Bus",
+   "I2C, up to 1 MHz (datasheet, Features)"
+  ],
+  [
+   "Endurance",
+   "1014 read/write cycles (datasheet, Features)"
+  ],
+  [
+   "Standby current",
+   "3 µA (typ.) (datasheet, Features)"
+  ],
+  [
+   "Package",
+   "SOIC-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "sig_in",
+   "text": "Device select address bit 0. Tie it to VDD or VSS.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "sig_in",
+   "text": "Device select address bit 1.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "sig_in",
+   "text": "Device select address bit 2.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "Serial data/address, open drain. Needs a pull-up to VDD.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "Serial clock. Needs a pull-up to VDD.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "WP",
+   "name": "WP",
+   "kind": "sig_in",
+   "text": "Write protect. High protects the whole memory; low allows writes. Pulled down inside the chip when open.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 2.7 V to 3.6 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND.",
+   "tags": [
+    "pin 8"
+   ],
+   "accepts": [
+    2.7,
+    3.6
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "The logic, the port registers and the I2C interface sit on this die."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot near pin 1 marks the top left corner. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "It is 2.7 V to 3.6 V only. The chip is 3.3 V only. Its signals must stay at 3.3 V, so it is not wired to the Uno (5 V logic). Use a 3.3 V board.",
+  "There is no write delay: each write is done at bus speed, so there is no need to poll for an ACK after a write.",
+  "The 'G' and 'DG' suffixes are different packages (SOIC-8 and TDFN-8). The pins are the same."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOIC-8_3.9x4.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-8 outline; the marking and the exact lead shape are approximate. Pin numbers and names follow the datasheet's pin table. Pin 1 is A0, then A1, A2, VSS and SDA, SCL, WP and VDD down the right side (top view).",
+ "sources": [
+  {
+   "label": "Ramtron (Infineon) FM24CL64B datasheet Rev. 1.2, Feb 2011 (Waveshare copy)",
+   "url": "https://www.waveshare.com/w/upload/0/08/FM24CL64B.pdf",
+   "used_for": "pin configuration (SOIC-8), pin names, VDD range (Features and DC characteristics)"
+  },
+  {
+   "label": "KiCad footprint SOIC-8_3.9x4.9mm_P1.27mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Scan the bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/fm24cl64b_scan/fm24cl64b_scan.ino"
+ },
+ "wiring": []
+}

@@ -1,0 +1,144 @@
+{
+ "id": "adafruit-as5600",
+ "name": "AS5600 magnetic angle sensor (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "An ams AS5600 contactless rotation sensor that reports the angle of a magnet turning above it, on a STEMMA QT breakout.",
+ "interfaces": [
+  "I2C",
+  "analog",
+  "PWM"
+ ],
+ "specs": [
+  [
+   "Sensor",
+   "ams AS5600, senses a rotating N/S magnetic field up to 3mm away (product page)"
+  ],
+  [
+   "Angle",
+   "0 to 359 degrees with 0.1 degree precision and 0.4 degree accuracy (product page)"
+  ],
+  [
+   "I2C address",
+   "0x36 (guide)"
+  ],
+  [
+   "Supply",
+   "3V or 5V on VIN, 3.3V out up to 100mA (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3V or 5V. Give it the same voltage as your microcontroller's logic (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "3Vo",
+   "name": "3Vo",
+   "kind": "power",
+   "text": "3.3 V output of the onboard regulator, up to 100mA (guide). Do not feed power into it.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock. Can use 3-5V logic, 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Can use 3-5V logic, 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "OUT",
+   "name": "OUT",
+   "kind": "sig_out",
+   "text": "Analog or PWM output of the angle. Analog mode: 0V is 0 degrees and VDD is 360 degrees; PWM mode: 0% duty is 0 degrees and 100% is 360 (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "AS5600 sensor (Eagle file X1, SOIC-8)",
+   "text": "The AS5600 angle sensor chip (Eagle file X1, 8-pin SOIC). The magnet goes above this."
+  },
+  {
+   "id": "regulator",
+   "name": "3.3V regulator (Eagle file U2)",
+   "text": "The 3.3V regulator (Eagle file U2) that makes 3Vo from VIN."
+  }
+ ],
+ "gotchas": [
+  "You need a diametrically magnetised magnet with N and S on opposite halves. The product page warns that many round magnets have N/S on the two coin faces; rotate it on its edge.",
+  "Put the magnet near the middle of the chip and rotate it in place (product page).",
+  "The DIR jumper on the back is tied to ground (clockwise). Cut it to pull the pin high for counter-clockwise (guide).",
+  "The PGO pad is the program option pin for calibration and programming: it changes the chip's programming, so leave it alone (guide)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-AS5600-Magnetic-Angle-Sensor-PCB (Adafruit AS5600 Magnetic Angle Sensor.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The OUT pad is named from the Eagle net PWMOUT, and the guide calls it OUT.",
+ "sources": [
+  {
+   "label": "Adafruit product 6357: Adafruit AS5600 Magnetic Angle Sensor - STEMMA QT",
+   "url": "https://www.adafruit.com/product/6357",
+   "used_for": "ams AS5600, 3mm sensing distance, 0.1 degree precision, 0.4 degree accuracy, STEMMA QT"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit AS5600 Magnetic Angle Sensor: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-as5600-magnetic-angle-sensor/pinouts",
+   "used_for": "address 0x36, VIN (3V or 5V), 3Vo (100mA), GND, SCL, SDA, OUT analog/PWM, DIR jumper, PGO pad"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-AS5600-Magnetic-Angle-Sensor-PCB, Adafruit AS5600 Magnetic Angle Sensor.brd)",
+   "url": "https://github.com/adafruit/Adafruit-AS5600-Magnetic-Angle-Sensor-PCB",
+   "used_for": "board outline, holes, the 6-pin header (labels from Eagle net names), the IC and regulator positions"
+  }
+ ],
+ "code": {
+  "title": "Find the AS5600 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_as5600/find_as5600.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

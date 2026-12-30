@@ -1,0 +1,114 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp1825s-3302",
+  "name": "MCP1825S-3302 3.3 V 500 mA LDO (SOT-223-3)",
+  "category": "power",
+  "summary": "A 500 mA, low-dropout (210 mV typ) 3.3 V LDO in 3-pin SOT-223. Pins: VIN, GND, VOUT, tab = GND.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "3.3 V fixed, 0.5% typ (datasheet features)"
+   ],
+   [
+    "Output current",
+    "500 mA (datasheet features)"
+   ],
+   [
+    "Input",
+    "2.1 V to 6.0 V (datasheet features)"
+   ],
+   [
+    "Dropout",
+    "210 mV typ at 500 mA"
+   ],
+   [
+    "Supply current",
+    "120 uA typ"
+   ],
+   [
+    "Package",
+    "SOT-223"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "IN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input, 2.1 V to 6.0 V (Input Operating Voltage row). A 3.3 V output needs about 3.5 V in (dropout 210 mV typ at 500 mA).",
+    "tags": [
+     "pin 1",
+     "pin 1"
+    ],
+    "accepts": [
+     2.1,
+     6.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND (TAB)",
+    "kind": "gnd",
+    "text": "Ground. The tab (pins 2 and 4 in the datasheet) is ground.",
+    "tags": [
+     "pin 2",
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Regulated 3.3 V output. At least 1.0 uF is required for stability.",
+    "tags": [
+     "pin 3",
+     "pin 3"
+    ],
+    "volts": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Reference, error amplifier and pass transistor."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "Input maximum is 6.0 V: a 9 V or 12 V supply destroys it. Use the MCP1703A or AMS1117 for higher inputs.",
+   "The tab is GND (pin 4 in the SOT-223 drawing), the opposite of an AMS1117 where the tab is VOUT.",
+   "Minimum 1.0 uF on VOUT; the MCP1825S has no shutdown or power-good pin (those are on the 5-pin MCP1825).",
+   "At 500 mA with 5 V in, 0.85 W is dissipated: use a copper pad."
+  ],
+  "sources": [
+   {
+    "label": "Microchip MCP1825/MCP1825S datasheet DS22056B (PDF)",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22056b.pdf",
+    "used_for": "Package Types p.1 (MCP1825S SOT-223-3: 1 VIN, 2 GND (TAB), 3 VOUT, 4 GND (TAB)), AC/DC characteristics: input 2.1 V to 6.0 V, dropout 210 mV typ, 500 mA"
+   },
+   {
+    "label": "KiCad footprint SOT-223-3_TabPin2",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-223-3_TabPin2.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOT-223-3_TabPin2 footprint (exact pad geometry). The body is the nominal SOT-223 outline; the marking is illustrative. Pin numbers and names follow the Microchip datasheet.",
+  "code": {
+   "title": "Check the output rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_mcp1825s_3302/check_mcp1825s_3302.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp1825s-3302/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp1825s-3302/model.glb"
+ }
+}

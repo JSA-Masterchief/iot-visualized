@@ -1,0 +1,146 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-ltr303",
+  "name": "LTR-303 ambient light sensor (Adafruit, STEMMA QT)",
+  "category": "sensor",
+  "summary": "A Lite-On LTR-303 digital ambient light sensor with 16-bit infrared and visible+IR channels on a STEMMA QT breakout.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Sensor",
+    "LTR-303ALS-01 digital ambient light sensor (product page)"
+   ],
+   [
+    "Range",
+    "6 dynamic ranges from 0.01 lux to 64k lux, 16-bit effective resolution (product page)"
+   ],
+   [
+    "Interface",
+    "I2C up to Fast Mode @ 400kbit/s, address 0x29 that cannot be changed (product page)"
+   ],
+   [
+    "Operating temperature",
+    "-30 C to +70 C (product page)"
+   ],
+   [
+    "Supply",
+    "3-5V on VIN via the board regulator, 3.3V out up to 100mA (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in. Give it the same voltage as your microcontroller's logic: 5V for an Arduino (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "3Vo",
+    "name": "3Vo",
+    "kind": "power",
+    "text": "3.3V output from the regulator, up to 100mA (guide; the guide calls it 3V). Do not feed power into it.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt pin, only on the LTR-303: you can have it trigger when the reading goes above or below threshold values (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "LTR-303 sensor (Eagle file U1)",
+    "text": "The LTR-303 light sensor (Eagle file U1), a small ChipLED package. Drawn as a box."
+   },
+   {
+    "id": "regulator",
+    "name": "3.3V regulator (Eagle file U2)",
+    "text": "The 3.3V regulator (Eagle file U2) that makes 3Vo from VIN."
+   }
+  ],
+  "gotchas": [
+   "The address is 0x29 and cannot be changed: use a multiplexer for two boards (product page).",
+   "The chip gives two channels, Infrared and Visible+IR; subtract one from the other to get human-visible light (product page).",
+   "Gain and integration time are configurable; the product page says it can measure from 0 to 65K+ lux.",
+   "The LTR-303 differs from the LTR-329 only in having the interrupt output (product page)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5610: Adafruit LTR-303 Light Sensor - STEMMA QT / Qwiic",
+    "url": "https://www.adafruit.com/product/5610",
+    "used_for": "LTR-303 specs: ranges, 16-bit resolution, 0x29 fixed address, operating temperature"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit LTR-329 and LTR-303 Light Sensors: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-ltr-329-ltr-303/pinouts",
+    "used_for": "VIN, 3V (100mA), GND, SCL, SDA, address 0x29, INT only on the LTR-303"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-LTR-329-LTR-303-PCB, Adafruit LTR-303.brd)",
+    "url": "https://github.com/adafruit/Adafruit-LTR-329-LTR-303-PCB",
+    "used_for": "board outline, holes, the header and its silkscreen labels, the IC and regulator positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-LTR-329-LTR-303-PCB (Adafruit LTR-303.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). ",
+  "code": {
+   "title": "Find the LTR-303 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_ltr303/find_ltr303.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-ltr303/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-ltr303/model.glb"
+ }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "mcp4725-dac-pot",
+  "title": "Real voltage from a DAC",
+  "summary": "A pot sets a number, an MCP4725 turns it into a steady voltage, and an LED glows brighter as that voltage rises.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "dac",
+      "id": "sparkfun-mcp4725"
+    },
+    {
+      "ref": "pot",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "dac:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "dac:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "dac:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "dac:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "pot:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "pot:CW",
+      "to": "5V"
+    },
+    {
+      "from": "pot:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "led:A",
+      "to": "dac:OUT",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the MCP4725 DAC: VCC to 5V, GND to GND_1, SDA to SDA, SCL to SCL. Its address is 0x60 with the A0 jumper as shipped.",
+    "Wire the pot: one end to GND_1, the other to 5V, and the middle pin to A0.",
+    "Wire the LED from the DAC's OUT pin through 220 Ohm: anode to OUT, cathode to GND_1. No library is needed: the sketch writes the DAC over I2C.",
+    "Upload mcp4725_dac_pot.ino and open the Serial Monitor at 9600 baud. It prints the voltage the DAC is set to.",
+    "Turn the pot: the Serial Monitor climbs from 0 V to about 5 V. Check the voltage on OUT with a meter if you have one.",
+    "An LED does not light below about 1.8 V, so most of the knob does nothing to it. Above that the LED gets brighter quickly. That is the LED, not the DAC.",
+    "Try: change the pot to a 16-step set of values, or use the DAC to make a slow sine wave by writing a new value every 20 ms."
+  ],
+  "code": {
+    "file": "code/mcp4725_dac_pot/mcp4725_dac_pot.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

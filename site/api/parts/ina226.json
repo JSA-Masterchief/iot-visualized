@@ -1,0 +1,200 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ina226",
+  "name": "INA226 36 V I2C current and power monitor (VSSOP-10 chip)",
+  "category": "ic",
+  "summary": "A 16-bit I2C monitor for current, bus voltage and power. It senses a shunt resistor on a bus from 0 V to 36 V and reports over I2C. The chip behind the common INA226 breakout boards.",
+  "interfaces": [
+   "I2C",
+   "Analog"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply (VS)",
+    "2.7 V to 5.5 V (datasheet table 4-1)"
+   ],
+   [
+    "Bus voltage",
+    "0 V to 36 V (datasheet features)"
+   ],
+   [
+    "Resolution",
+    "16-bit ADC (datasheet title)"
+   ],
+   [
+    "Interface",
+    "I2C / SMBus compatible"
+   ],
+   [
+    "Package",
+    "VSSOP-10 (DGS)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "sig_in",
+    "text": "Address pin. Connect to GND, VS, SDA or SCL (datasheet table 4-1 and 6-2).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "sig_in",
+    "text": "Address pin. Connect to GND, VS, SDA or SCL; GND and GND gives address 1000000 (datasheet table 6-2).",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "ALERT",
+    "name": "Alert",
+    "kind": "sig_out",
+    "text": "Multi-function alert output, open drain. It needs a pull-up resistor (datasheet table 4-1).",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, open-drain input/output. Needs a pull-up resistor.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock, open-drain input. Needs a pull-up resistor.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "VS",
+    "name": "VS",
+    "kind": "power",
+    "text": "Power supply, 2.7 V to 5.5 V (datasheet table 4-1).",
+    "tags": [
+     "pin 6",
+     "2.7-5.5 V"
+    ],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VBUS",
+    "name": "VBUS",
+    "kind": "analog",
+    "text": "Bus voltage input. It measures the bus voltage up to 36 V (datasheet features).",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "INN",
+    "name": "IN-",
+    "kind": "analog",
+    "text": "Connect to the load side of the shunt resistor.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "INP",
+    "name": "IN+",
+    "kind": "analog",
+    "text": "Connect to the supply side of the shunt resistor.",
+    "tags": [
+     "pin 10"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Delta-sigma ADC with a shunt amplifier and calculation registers (TI datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The chip does not know the shunt value. You must write a calibration register so the current and power registers make sense.",
+   "IN+ and IN- are the two ends of the shunt: IN+ on the supply side, IN- on the load side. Swapping them gives negative readings.",
+   "The address pins can go to GND, VS, SDA or SCL: 16 addresses. A0 and A1 both on GND gives 0x40."
+  ],
+  "wiring": [
+   {
+    "pin": "VS",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "A0",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "A1",
+    "to": "arduino-uno-r3:GND_3",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI INA226 datasheet SBOS547C (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/ina226.pdf",
+    "used_for": "Figure 4-1 and Table 4-1 pin functions (DGS 10-pin VSSOP: 1 A1, 2 A0, 3 Alert, 4 SDA, 5 SCL, 6 VS, 7 GND, 8 VBUS, 9 IN-, 10 IN+), table 6-2 addresses, manufacturer ID register FEh = 5449h, features list"
+   },
+   {
+    "label": "KiCad footprint MSOP-10_3x3mm_P0.5mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/MSOP-10_3x3mm_P0.5mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's MSOP-10_3x3mm_P0.5mm footprint (exact pad geometry). The body is the nominal MSOP-10 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet. The KiCad MSOP-10 3 x 3 mm, 0.5 mm pitch footprint is used for the VSSOP-10 (DGS) package, which has the same outline.",
+  "code": {
+   "title": "Read the manufacturer ID",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ina226_id/ina226_id.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ina226/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ina226/model.glb"
+ }
+}

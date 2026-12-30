@@ -1,0 +1,16 @@
+"""Adafruit 3777 TT DC gearbox motor. Units: mm. Body 70 x 22 x 18 mm and 200 mm leads from the product page; shaft, holes and colours approximate."""
+import kit
+kit.start()
+P = kit.palette()
+yellow = kit.mat("tt_yellow", (0.95, 0.72, 0.05), 0, .45)
+kit.box("gearbox", 37.0, 22.0, 18.0, -16.0, 0, 0, yellow, 1.0)
+kit.box("motor", 33.0, 22.0, 18.0, 18.0, 0, 0, kit.mat("tt_can", (0.7, 0.7, 0.72), 0.8, .4), 2.5)
+kit.cyl("shaft", 2.7, 26.0, -29.0, 0, 9.0, P["tin"], 24, axis="Y")
+kit.part_anchor("gearbox", -16.0, 0, 18.5)
+kit.part_anchor("shaft", -29.0, 14.0, 9.0)
+kit.part_anchor("motor", 18.0, 0, 18.5)
+kit.cyl("wire_A", 0.6, 30.0, 49.0, -1.27, 6.0, kit.mat("w_a", (0.85, 0.08, 0.05), 0, .5), 12, axis="X")
+kit.cyl("wire_B", 0.6, 30.0, 49.0, 1.27, 6.0, kit.mat("w_b", (0.05, 0.05, 0.05), 0, .5), 12, axis="X")
+kit.pin_anchor("LEAD_A", 65.0, -1.27, 6.0)
+kit.pin_anchor("LEAD_B", 65.0, 1.27, 6.0)
+kit.export()

@@ -1,0 +1,184 @@
+{
+  "id": "74hc138-pot-selector",
+  "title": "Pot picks one of eight LEDs",
+  "summary": "A pot sets a number from 0 to 7, and a 74HC138 decoder lights the one matching LED out of eight.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "dec",
+      "id": "74hc138"
+    },
+    {
+      "ref": "pot",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "l0",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l1",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l2",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l3",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l4",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l5",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l6",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l7",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "dec:A",
+      "to": "D2"
+    },
+    {
+      "from": "dec:B",
+      "to": "D3"
+    },
+    {
+      "from": "dec:C",
+      "to": "D4"
+    },
+    {
+      "from": "dec:G1",
+      "to": "5V",
+      "tie": true
+    },
+    {
+      "from": "dec:G2A",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "dec:G2B",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "dec:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "dec:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "pot:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "pot:CW",
+      "to": "5V"
+    },
+    {
+      "from": "pot:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "l0:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l1:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l2:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l3:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l4:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l5:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l6:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l7:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l0:K",
+      "to": "dec:Y0"
+    },
+    {
+      "from": "l1:K",
+      "to": "dec:Y1"
+    },
+    {
+      "from": "l2:K",
+      "to": "dec:Y2"
+    },
+    {
+      "from": "l3:K",
+      "to": "dec:Y3"
+    },
+    {
+      "from": "l4:K",
+      "to": "dec:Y4"
+    },
+    {
+      "from": "l5:K",
+      "to": "dec:Y5"
+    },
+    {
+      "from": "l6:K",
+      "to": "dec:Y6"
+    },
+    {
+      "from": "l7:K",
+      "to": "dec:Y7"
+    }
+  ],
+  "steps": [
+    "Wire the 74HC138: A to D2, B to D3, C to D4. Tie G1 to 5V, and G2A and G2B to GND_1 (they must be low and high for the chip to work). VCC to 5V, GND to GND_2.",
+    "Wire the eight LEDs: each anode to 5V through 220 Ohm, and each cathode to the decoder output Y0 to Y7 in order.",
+    "Wire the pot: one end to GND_1, the other to 5V, and the middle pin to A0.",
+    "Upload pot_selector_74hc138.ino. No library is needed.",
+    "Turn the pot slowly: one LED lights at a time, and the next one lights as you pass its step.",
+    "The decoder outputs are active low: the chosen output sinks current and its LED lights, while the other seven stay high.",
+    "Try: change the sketch to step through the outputs by itself, so the decoder works like a slow LED chaser."
+  ],
+  "code": {
+    "file": "code/74hc138_pot_selector/74hc138_pot_selector.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

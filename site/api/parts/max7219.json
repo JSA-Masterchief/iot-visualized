@@ -1,0 +1,341 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "max7219",
+  "name": "MAX7219 8-digit LED display driver (DIP-24)",
+  "category": "ic",
+  "summary": "A serial LED driver for eight 7-segment digits or a 64-LED 8x8 matrix. It scans the display itself, with a code-B decoder, brightness control and a single resistor for the current.",
+  "interfaces": [
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "4.0 V to 5.5 V (datasheet electrical characteristics)"
+   ],
+   [
+    "Serial clock",
+    "10 MHz maximum (datasheet features)"
+   ],
+   [
+    "Outputs",
+    "8 digit lines and 8 segment lines (datasheet pin description)"
+   ],
+   [
+    "Package",
+    "DIP-24"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "DIN",
+    "name": "DIN",
+    "kind": "sig_in",
+    "text": "Serial data input. Data are loaded into the 16-bit shift register on the rising edge of CLK.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "DIG0",
+    "name": "DIG0",
+    "kind": "sig_out",
+    "text": "Digit 0 drive line: sinks the common-cathode current of that digit. Pulled to V+ when off.",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "DIG4",
+    "name": "DIG4",
+    "kind": "sig_out",
+    "text": "Digit 4 drive line (note: pin 3 is DIG4, not DIG1).",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "GND_A",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. Both GND pins (4 and 9) must be connected.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "DIG6",
+    "name": "DIG6",
+    "kind": "sig_out",
+    "text": "Digit 6 drive line.",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "DIG2",
+    "name": "DIG2",
+    "kind": "sig_out",
+    "text": "Digit 2 drive line.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "DIG3",
+    "name": "DIG3",
+    "kind": "sig_out",
+    "text": "Digit 3 drive line.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "DIG7",
+    "name": "DIG7",
+    "kind": "sig_out",
+    "text": "Digit 7 drive line.",
+    "tags": [
+     "pin 8"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "GND_B",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (second ground pin).",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "DIG5",
+    "name": "DIG5",
+    "kind": "sig_out",
+    "text": "Digit 5 drive line.",
+    "tags": [
+     "pin 10"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "DIG1",
+    "name": "DIG1",
+    "kind": "sig_out",
+    "text": "Digit 1 drive line.",
+    "tags": [
+     "pin 11"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "LOAD",
+    "name": "LOAD",
+    "kind": "sig_in",
+    "text": "Load: the last 16 bits shifted in are latched on the rising edge of LOAD. This is the chip select of a normal SPI wiring.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "CLK",
+    "name": "CLK",
+    "kind": "sig_in",
+    "text": "Serial clock, 10 MHz maximum.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "SEGA",
+    "name": "SEG A",
+    "kind": "sig_out",
+    "text": "Segment A drive: sources current to the display; pulled to GND when off.",
+    "tags": [
+     "pin 14"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SEGF",
+    "name": "SEG F",
+    "kind": "sig_out",
+    "text": "Segment F drive.",
+    "tags": [
+     "pin 15"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SEGB",
+    "name": "SEG B",
+    "kind": "sig_out",
+    "text": "Segment B drive.",
+    "tags": [
+     "pin 16"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SEGG",
+    "name": "SEG G",
+    "kind": "sig_out",
+    "text": "Segment G drive.",
+    "tags": [
+     "pin 17"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "ISET",
+    "name": "ISET",
+    "kind": "analog",
+    "text": "Connect to V+ through a resistor R_SET to set the peak segment current (9.53 kOhm in the datasheet circuit).",
+    "tags": [
+     "pin 18"
+    ]
+   },
+   {
+    "id": "VPLUS",
+    "name": "V+",
+    "kind": "power",
+    "text": "Positive supply, 4.0 V to 5.5 V (datasheet electrical characteristics).",
+    "tags": [
+     "pin 19"
+    ],
+    "accepts": [
+     4.0,
+     5.5
+    ]
+   },
+   {
+    "id": "SEGC",
+    "name": "SEG C",
+    "kind": "sig_out",
+    "text": "Segment C drive.",
+    "tags": [
+     "pin 20"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SEGE",
+    "name": "SEG E",
+    "kind": "sig_out",
+    "text": "Segment E drive.",
+    "tags": [
+     "pin 21"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SEGDP",
+    "name": "SEG DP",
+    "kind": "sig_out",
+    "text": "Decimal point drive.",
+    "tags": [
+     "pin 22"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SEGD",
+    "name": "SEG D",
+    "kind": "sig_out",
+    "text": "Segment D drive.",
+    "tags": [
+     "pin 23"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "DOUT",
+    "name": "DOUT",
+    "kind": "sig_out",
+    "text": "Serial data out for daisy chaining; data appear 16.5 clocks after DIN. Never high impedance.",
+    "tags": [
+     "pin 24"
+    ],
+    "drives_v": "vcc"
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A shift register, eight registers, an 8x8 dual-port RAM, a multiplex scanner and the segment and digit drivers."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The wide-looking order of the digit pins is real: pin 2 is DIG0, pin 3 is DIG4, pin 5 DIG6, pin 6 DIG2, pin 7 DIG3, pin 8 DIG7, pin 10 DIG5, pin 11 DIG1. Do not wire a display by pin order.",
+   "Both GND pins (4 and 9) must be connected. Only one resistor, from ISET to V+, sets the segment current: too small a value overdrives the LEDs.",
+   "LOAD works as chip select: the data latch only on the rising edge of LOAD, so send the whole 16 bits with LOAD low.",
+   "The chip starts in shutdown with the display blank and in test-off state: write the shutdown register (0x0C = 1) before expecting a picture.",
+   "A MAX7221 (SPI compatible, low-EMI segments) has the same pins; pin 12 is called CS."
+  ],
+  "wiring": [
+   {
+    "pin": "DIN",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "CLK",
+    "to": "arduino-uno-r3:D13"
+   },
+   {
+    "pin": "LOAD",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "VPLUS",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND_A",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "GND_B",
+    "to": "arduino-uno-r3:GND_2"
+   },
+   {
+    "pin": "ISET",
+    "to": "arduino-uno-r3:5V",
+    "via": "9.53 kOhm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Maxim MAX7219/MAX7221 datasheet 19-4452 Rev 4 (Adafruit copy)",
+    "url": "https://cdn-shop.adafruit.com/datasheets/MAX7219.pdf",
+    "used_for": "pin configuration (DIP/SO, page 1), pin description (page 5), operating supply voltage (page 2, 4.0 V to 5.5 V), 10 MHz"
+   },
+   {
+    "label": "KiCad footprint DIP-24_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-24_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-24 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the Maxim datasheet. DIP-24 narrow (0.3 inch) is used. Pin order from the datasheet pin configuration and pin description table.",
+  "code": {
+   "title": "Show the digits 1 to 8",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/max7219_digits/max7219_digits.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/max7219/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/max7219/model.glb"
+ }
+}

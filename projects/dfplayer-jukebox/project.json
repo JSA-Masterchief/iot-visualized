@@ -1,0 +1,100 @@
+{
+  "id": "dfplayer-jukebox",
+  "title": "Two-button MP3 jukebox",
+  "summary": "A DFPlayer Mini plays MP3s from a microSD card. One button plays or pauses, the other skips to the next track, and a pot sets the volume.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "dfp",
+      "id": "dfrobot-dfplayer-mini"
+    },
+    {
+      "ref": "spk",
+      "id": "speaker-40mm-8ohm"
+    },
+    {
+      "ref": "pot",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "play",
+      "id": "push-button"
+    },
+    {
+      "ref": "skip",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "dfp:P1",
+      "to": "5V"
+    },
+    {
+      "from": "dfp:P7",
+      "to": "GND_1"
+    },
+    {
+      "from": "dfp:P2",
+      "to": "D11",
+      "via": "1 kOhm"
+    },
+    {
+      "from": "dfp:P3",
+      "to": "D10"
+    },
+    {
+      "from": "dfp:P8",
+      "to": "spk:T1"
+    },
+    {
+      "from": "dfp:P6",
+      "to": "spk:T2"
+    },
+    {
+      "from": "pot:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "pot:CW",
+      "to": "5V"
+    },
+    {
+      "from": "pot:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "play:1a",
+      "to": "D6"
+    },
+    {
+      "from": "play:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "skip:1a",
+      "to": "D7"
+    },
+    {
+      "from": "skip:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Put three MP3 files in a microSD card folder named 01, named 001.mp3, 002.mp3 and 003.mp3, and insert the card into the DFPlayer Mini.",
+    "Wire the DFPlayer: P1 to 5V, P7 to GND_1, P2 (RX) to D11 through 1 kOhm, P3 (TX) to D10, and the speaker to P8 and P6.",
+    "Wire the play button: leg 1a to D6, the diagonal leg 2b to GND_1. Wire the skip button the same way on D7.",
+    "Wire the volume pot: one end to GND_1, the other to 5V, and the middle pin to A0.",
+    "Install DFRobotDFPlayerMini. Upload dfplayer_jukebox.ino.",
+    "Press play: track 001 starts. Press play again to pause, and again to carry on from the same place.",
+    "Press skip: the next track starts. Turning the pot changes the volume between 0 and 30 while music plays."
+  ],
+  "code": {
+    "file": "code/dfplayer_jukebox/dfplayer_jukebox.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "DFRobotDFPlayerMini"
+    ]
+  }
+}

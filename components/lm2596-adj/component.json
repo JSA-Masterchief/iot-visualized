@@ -1,0 +1,131 @@
+{
+ "id": "lm2596-adj",
+ "name": "LM2596-ADJ adjustable 3 A buck regulator (TO-220-5)",
+ "category": "power",
+ "summary": "A 3 A, 150 kHz step-down switching regulator with a 1.2 V to 37 V adjustable output, set by two resistors on the FB pin.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Output range",
+   "1.2 V to 37 V, +/-4% max (datasheet features)"
+  ],
+  [
+   "Feedback voltage",
+   "1.23 V typ (adjustable table)"
+  ],
+  [
+   "Output current",
+   "3 A (datasheet features)"
+  ],
+  [
+   "Input",
+   "4.5 V to 40 V (adjustable table)"
+  ],
+  [
+   "Switching frequency",
+   "150 kHz"
+  ],
+  [
+   "Package",
+   "TO-220-5"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Input, 4.5 V to 40 V (adjustable-version table: 4.5 V <= VIN <= 40 V, 0.2 A to 3 A).",
+   "tags": [
+    "pin 1",
+    "pin 1"
+   ],
+   "accepts": [
+    4.5,
+    40.0
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "OUTPUT",
+   "kind": "analog",
+   "text": "Switch node, not a regulated rail: it swings between about VIN and -0.5 V. The inductor goes here and a Schottky catch diode goes from here to ground. Keep the copper small.",
+   "tags": [
+    "pin 2",
+    "pin 2"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GROUND",
+   "kind": "gnd",
+   "text": "Circuit ground.",
+   "tags": [
+    "pin 3",
+    "pin 3"
+   ]
+  },
+  {
+   "id": "FB",
+   "name": "FEEDBACK",
+   "kind": "sig_in",
+   "text": "Feedback input, regulated to 1.23 V: connect the midpoint of a divider from the output to ground. VOUT = 1.23 V x (1 + R2/R1).",
+   "tags": [
+    "pin 4",
+    "pin 4"
+   ]
+  },
+  {
+   "id": "ON_OFF",
+   "name": "ON/OFF",
+   "kind": "sig_in",
+   "text": "Shutdown: above about 1.3 V (up to 25 V) shuts the regulator down (about 80 uA input). Below 1.3 V, tied to GND, or open, it runs.",
+   "tags": [
+    "pin 5",
+    "pin 5"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Metal tab",
+   "text": "Metal tab of the TO-220 package. The LM2596 datasheet does not state its net here; treat it as unspecified and keep it isolated."
+  },
+  {
+   "id": "die",
+   "name": "Regulator chip",
+   "text": "A reference, an oscillator, an error amplifier and a power switch: a buck converter chip."
+  }
+ ],
+ "gotchas": [
+  "The output is set only by the divider on FB (pin 4). A wrong resistor ratio gives the wrong voltage and the datasheet limits FB voltage to 25 V maximum.",
+  "A buck converter only steps down: VIN has to stay above the set output voltage.",
+  "Pin 2 is the switch node, not the output rail.",
+  "Add the inductor, catch diode, input and output capacitors: the part cannot work alone."
+ ],
+ "model_notes": "Lead pitch (1.7 mm) and body outline follow KiCad's TO-220-5_Vertical footprint; tab height and hole are approximate. Pin numbers and names follow the datasheet pin table.",
+ "sources": [
+  {
+   "label": "TI LM2596 datasheet SNVS124G (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2596.pdf",
+   "used_for": "Table 6-1 pin functions (TO-220 NDH and TO-263 KTT: 1 VIN, 2 Output, 3 Ground, 4 Feedback, 5 ON/OFF), 7.3 operating conditions 4.5 V to 40 V, electrical characteristics 5-V and adjustable versions"
+  },
+  {
+   "label": "KiCad footprint TO-220-5_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-5_Vertical.kicad_mod",
+   "used_for": "5-lead spacing (1.7 mm pitch), body outline"
+  }
+ ],
+ "code": {
+  "title": "Check the output rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_lm2596_adj/check_lm2596_adj.ino"
+ }
+}

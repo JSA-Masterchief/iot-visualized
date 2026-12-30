@@ -1,0 +1,112 @@
+{
+ "id": "mcp1702-3302",
+ "name": "MCP1702-3302 3.3 V LDO (SOT-23A)",
+ "category": "power",
+ "summary": "A 250 mA, 2 uA quiescent LDO with a 13.2 V input range, 3.3 V, SOT-23A. Pins: GND, VOUT, VIN.",
+ "interfaces": [],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Output",
+   "3.3 V fixed, 0.4% typ (datasheet features)"
+  ],
+  [
+   "Output current",
+   "250 mA for VOUT >= 2.5 V"
+  ],
+  [
+   "Input",
+   "2.7 V to 13.2 V (DC characteristics)"
+  ],
+  [
+   "Quiescent current",
+   "2.0 uA typ"
+  ],
+  [
+   "Dropout",
+   "625 mV typ at 250 mA (VOUT = 2.8 V)"
+  ],
+  [
+   "Package",
+   "SOT-23-3"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Tie it to the negative side of the input, the output capacitor and the load.",
+   "tags": [
+    "pin 1",
+    "pin 1"
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "VOUT",
+   "kind": "power",
+   "text": "Regulated 3.3 V output, 250 mA. Use 1 uF to 22 uF (datasheet features).",
+   "tags": [
+    "pin 2",
+    "pin 2"
+   ],
+   "volts": 3.3
+  },
+  {
+   "id": "IN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Input, 2.7 V to 13.2 V (Input Operating Voltage row of the DC characteristics).",
+   "tags": [
+    "pin 3",
+    "pin 3"
+   ],
+   "accepts": [
+    2.7,
+    13.2
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Reference, error amplifier and a P-channel pass transistor."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "SOT-23A order is GND, VOUT, VIN; the TO-92 order of the same chip is GND, VIN, VOUT. Check pin 3 is VIN.",
+  "Input maximum is 13.2 V (14.5 V absolute): fine for 9 V batteries, not for 12 V car supplies.",
+  "Ground-pin current is only 2 uA, so it suits battery nodes.",
+  "Output is stable with 1.0 uF to 22 uF ceramic, tantalum or aluminium."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOT-23-3 footprint (exact pad geometry). The body is the nominal SOT-23-3 outline; the marking is illustrative. Pin numbers and names follow the Microchip datasheet.",
+ "sources": [
+  {
+   "label": "Microchip MCP1702 datasheet DS22008E (PDF)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22008E.pdf",
+   "used_for": "Package Types p.1 and Table 3-1 pin function table (SOT-23A: 1 GND, 2 VOUT, 3 VIN), DC characteristics p.3 (input 2.7 V to 13.2 V, 250 mA), features"
+  },
+  {
+   "label": "KiCad footprint SOT-23-3",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-3.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Check the output rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_mcp1702_3302/check_mcp1702_3302.ino"
+ }
+}

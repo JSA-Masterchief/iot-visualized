@@ -1,0 +1,113 @@
+{
+  "id": "tcs34725-colour-namer",
+  "title": "Colour namer on an LCD",
+  "summary": "A TCS34725 looks at a coloured card and the LCD names the colour: red, green, blue, white or too dark.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "col",
+      "id": "tcs34725"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "col:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "col:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "col:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "col:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the TCS34725: VIN to 5V, GND to GND_1, SCL to SCL, SDA to SDA. Leave its LED and INT pins empty.",
+    "Wire the 16x2 LCD in 4-bit mode and its contrast pot exactly as in the other LCD projects: RS D12, E D11, D4 D5, D5 D4, D6 D3, D7 D2, backlight through 220 Ohm.",
+    "Install Adafruit TCS34725 and LiquidCrystal (LiquidCrystal ships with the IDE; list it if your IDE asks). Upload tcs34725_colour_namer.ino.",
+    "Hold a red card in front of the sensor, 1 to 2 cm away. The top row shows the name, and the second row shows the clear light level.",
+    "Try a green, a blue and a white card. A card that is too dark, or too far away, shows 'too dark'.",
+    "The names come from which colour channel is strongest compared with the others. It is a simple rule, not a calibrated colour match."
+  ],
+  "code": {
+    "file": "code/tcs34725_colour_namer/tcs34725_colour_namer.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit TCS34725",
+      "LiquidCrystal"
+    ]
+  }
+}

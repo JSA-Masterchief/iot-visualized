@@ -1,0 +1,172 @@
+{
+  "id": "dfplayer-alarm-clock",
+  "title": "MP3 alarm clock with snooze",
+  "summary": "A DS1307 clock wakes you with an MP3 from a microSD card through a DFPlayer Mini. Buttons set the alarm, which is saved to EEPROM; UP snoozes for five minutes and SET stops the music.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "clock",
+      "id": "ds1307"
+    },
+    {
+      "ref": "dfp",
+      "id": "dfrobot-dfplayer-mini"
+    },
+    {
+      "ref": "spk",
+      "id": "speaker-40mm-8ohm"
+    },
+    {
+      "ref": "setb",
+      "id": "push-button"
+    },
+    {
+      "ref": "upb",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "clock:5V",
+      "to": "5V"
+    },
+    {
+      "from": "clock:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "clock:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "clock:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "dfp:P1",
+      "to": "5V"
+    },
+    {
+      "from": "dfp:P7",
+      "to": "GND_1"
+    },
+    {
+      "from": "dfp:P2",
+      "to": "A3",
+      "via": "1 kOhm"
+    },
+    {
+      "from": "dfp:P3",
+      "to": "A2"
+    },
+    {
+      "from": "dfp:P8",
+      "to": "spk:T1"
+    },
+    {
+      "from": "dfp:P6",
+      "to": "spk:T2"
+    },
+    {
+      "from": "setb:1a",
+      "to": "D6"
+    },
+    {
+      "from": "setb:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "upb:1a",
+      "to": "D7"
+    },
+    {
+      "from": "upb:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Stage 1, the screen: wire the 16x2 LCD and its contrast pot as in the other LCD projects.",
+    "Stage 2, the clock: put a CR1220 coin cell in the DS1307 breakout and wire it to 5V, GND_1, SCL and SDA. Install RTClib. The first upload sets the clock.",
+    "Stage 3, the sound: format a microSD card as FAT32, make a folder named 01 with an MP3 named 001.mp3, and put the card in the DFPlayer Mini. Wire P1 to 5V, P7 to GND_1, P2 (RX) to A3 through 1 kOhm, P3 (TX) to A2, and the speaker to P8 and P6. The sketch uses SoftwareSerial on A2 and A3, so D10 and D11 stay free.",
+    "Stage 4, the buttons: SET on D6 cycles the screens and stops the alarm; UP on D7 changes the value on the set screens, and snoozes while the alarm rings.",
+    "Stage 5, install DFRobotDFPlayerMini and upload dfplayer_alarm_clock.ino. Set the alarm a minute ahead on the set screens.",
+    "Stage 6, check: when the clock reaches the alarm time the speaker plays 001.mp3. Press UP to snooze for five minutes, and SET to stop.",
+    "Stage 7, check the memory: unplug the Uno and plug it back in. The alarm time is still there because it is stored in EEPROM."
+  ],
+  "code": {
+    "file": "code/dfplayer_alarm_clock/dfplayer_alarm_clock.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "RTClib",
+      "DFRobotDFPlayerMini",
+      "LiquidCrystal"
+    ]
+  }
+}

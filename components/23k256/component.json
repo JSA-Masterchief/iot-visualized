@@ -1,0 +1,156 @@
+{
+ "id": "23k256",
+ "name": "23K256 SPI SRAM",
+ "category": "ic",
+ "summary": "32 KB (256 Kbit) of fast RAM on SPI. It forgets everything when power is removed. A 3.3 V part: use it with a 3.3 V board.",
+ "interfaces": [
+  "SPI"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.7 V to 3.6 V (datasheet recommended range)"
+  ],
+  [
+   "Size",
+   "256 Kbit = 32 KB (32,768 x 8) (datasheet, Features)"
+  ],
+  [
+   "SPI clock",
+   "20 MHz max (datasheet, Features)"
+  ],
+  [
+   "STATUS register",
+   "read with 0x05 (RDSR), Table 2-1 instruction set"
+  ],
+  [
+   "Temperature",
+   "I: -40 to +85 C, E: -40 to +125 C (Device Selection Table)"
+  ],
+  [
+   "Package",
+   "DIP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "Chip select, active low. Pull high when another SPI device is on the bus.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "SO",
+   "name": "SO",
+   "kind": "sig_out",
+   "text": "Serial data out. Tristates when CS is high.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connect. Leave it open.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "SI",
+   "name": "SI",
+   "kind": "sig_in",
+   "text": "Serial data in from the host's MOSI pin.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "sig_in",
+   "text": "Serial clock from the host's SCK pin.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "HOLD",
+   "name": "HOLD",
+   "kind": "sig_in",
+   "text": "Hold pauses the SPI transfer when low. Tie it high (to VCC) when not used.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2.7 V to 3.6 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND.",
+   "tags": [
+    "pin 8"
+   ],
+   "accepts": [
+    2.7,
+    3.6
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A 256-Kbit SRAM array with a serial SPI interface and a STATUS register that selects byte, page or sequential access."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "It is RAM, not storage: the contents are lost when the power goes off.",
+  "2.7 V to 3.6 V only. The 23A256 is 1.5 V to 1.95 V, a different part. The chip is 3.3 V only. Its signals must stay at 3.3 V, so it is not wired to the Uno (5 V logic). Use a 3.3 V board.",
+  "CS and HOLD must be held in the right state. A floating CS makes the chip ignore or misread commands."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-8 footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "Microchip 23A256/23K256 datasheet DS20002100H (bundled with the 2023 PCN, Farnell copy)",
+   "url": "https://www.farnell.com/datasheets/4016863.pdf",
+   "used_for": "pin table (PDIP/SOIC/TSSOP), supply range (Device Selection Table), RDSR 0x05 (Table 2-1), 20 MHz"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Read the status register over SPI",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/sram23k256_rdsr/sram23k256_rdsr.ino"
+ },
+ "wiring": []
+}

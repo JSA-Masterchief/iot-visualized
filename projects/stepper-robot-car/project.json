@@ -1,0 +1,168 @@
+{
+  "id": "stepper-robot-car",
+  "title": "Stepper robot with sonar scanning",
+  "summary": "Two 28BYJ-48 steppers drive a two-wheel robot. An HC-SR04 on a sweeping servo looks left and right, and the robot backs up and turns toward the side with more room.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "wl",
+      "id": "stepper-28byj48"
+    },
+    {
+      "ref": "wr",
+      "id": "stepper-28byj48"
+    },
+    {
+      "ref": "dl",
+      "id": "uln2003a"
+    },
+    {
+      "ref": "dr",
+      "id": "uln2003a"
+    },
+    {
+      "ref": "sonar",
+      "id": "hc-sr04"
+    },
+    {
+      "ref": "neck",
+      "id": "servo-sg90"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "wl:RED",
+      "to": "5V"
+    },
+    {
+      "from": "wl:BLUE",
+      "to": "dl:OUT1"
+    },
+    {
+      "from": "wl:PINK",
+      "to": "dl:OUT2"
+    },
+    {
+      "from": "wl:YELLOW",
+      "to": "dl:OUT3"
+    },
+    {
+      "from": "wl:ORANGE",
+      "to": "dl:OUT4"
+    },
+    {
+      "from": "dl:IN1",
+      "to": "A0"
+    },
+    {
+      "from": "dl:IN2",
+      "to": "A1"
+    },
+    {
+      "from": "dl:IN3",
+      "to": "A2"
+    },
+    {
+      "from": "dl:IN4",
+      "to": "A3"
+    },
+    {
+      "from": "dl:COM",
+      "to": "5V"
+    },
+    {
+      "from": "dl:E",
+      "to": "GND_1"
+    },
+    {
+      "from": "wr:RED",
+      "to": "5V"
+    },
+    {
+      "from": "wr:BLUE",
+      "to": "dr:OUT1"
+    },
+    {
+      "from": "wr:PINK",
+      "to": "dr:OUT2"
+    },
+    {
+      "from": "wr:YELLOW",
+      "to": "dr:OUT3"
+    },
+    {
+      "from": "wr:ORANGE",
+      "to": "dr:OUT4"
+    },
+    {
+      "from": "dr:IN1",
+      "to": "D8"
+    },
+    {
+      "from": "dr:IN2",
+      "to": "D9"
+    },
+    {
+      "from": "dr:IN3",
+      "to": "D10"
+    },
+    {
+      "from": "dr:IN4",
+      "to": "D11"
+    },
+    {
+      "from": "dr:COM",
+      "to": "5V"
+    },
+    {
+      "from": "dr:E",
+      "to": "GND_1"
+    },
+    {
+      "from": "sonar:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "sonar:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "sonar:TRIG",
+      "to": "D6"
+    },
+    {
+      "from": "sonar:ECHO",
+      "to": "D7"
+    },
+    {
+      "from": "neck:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "neck:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "neck:SIG",
+      "to": "D5"
+    }
+  ],
+  "steps": [
+    "Stage 1, one wheel: mount the left 28BYJ-48 on the chassis with a wheel on its shaft. Wire its ULN2003A (dl): IN1 to A0, IN2 to A1, IN3 to A2, IN4 to A3, E to GND_1, COM to 5V. Motor coils to OUT1 to OUT4 in colour order, red to 5V.",
+    "Stage 2, test the wheel: upload a small test that turns the left wheel 500 steps forward and back. The sketch steps the motor by hand with a half-step table, so no library is needed.",
+    "Stage 3, the second wheel: wire the right motor and its ULN2003A (dr) to D8, D9, D10 and D11, with COM to 5V and E to GND_1. Mount it facing the other way round. Test it the same way.",
+    "Stage 4, straight: when both wheels turn the same way the robot moves straight. The sketch drives the wheels in opposite directions, because the motors face opposite ways. If it goes backwards, change the signs in drive().",
+    "Stage 5, the sonar: put the HC-SR04 on the servo's horn. Wire the servo SIG to D5, the sonar TRIG to D6 and ECHO to D7. Test the distance by moving a hand in front.",
+    "Stage 6, power: the two steppers draw more current than the Uno's USB port gives. Power the Uno from a 9 V battery or adapter on its barrel jack (not modelled on the wiring diagram), and keep the USB cable for uploads only.",
+    "Stage 7, run it: upload robot_stepper_sonar.ino. The robot drives until something is within 25 cm, then backs up, looks left and right, and turns toward the open side.",
+    "Stage 8, tune: change STOP_CM or the turn length. The motors are slow, about 10 RPM, so the robot crawls."
+  ],
+  "code": {
+    "file": "code/stepper_robot_car/stepper_robot_car.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Servo"
+    ]
+  }
+}

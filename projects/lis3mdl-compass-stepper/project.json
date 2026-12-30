@@ -1,0 +1,101 @@
+{
+  "id": "lis3mdl-compass-stepper",
+  "title": "Compass needle",
+  "summary": "A LIS3MDL compass chip reads the heading, and a stepper turns a needle through the same angle the board turns.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "mag",
+      "id": "lis3mdl"
+    },
+    {
+      "ref": "motor",
+      "id": "stepper-28byj48"
+    },
+    {
+      "ref": "drv",
+      "id": "uln2003a"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "mag:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "mag:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "mag:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "mag:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "drv:IN1",
+      "to": "D8"
+    },
+    {
+      "from": "drv:IN2",
+      "to": "D9"
+    },
+    {
+      "from": "drv:IN3",
+      "to": "D10"
+    },
+    {
+      "from": "drv:IN4",
+      "to": "D11"
+    },
+    {
+      "from": "drv:E",
+      "to": "GND_1"
+    },
+    {
+      "from": "drv:COM",
+      "to": "5V"
+    },
+    {
+      "from": "motor:RED",
+      "to": "5V"
+    },
+    {
+      "from": "motor:BLUE",
+      "to": "drv:OUT1"
+    },
+    {
+      "from": "motor:PINK",
+      "to": "drv:OUT2"
+    },
+    {
+      "from": "motor:YELLOW",
+      "to": "drv:OUT3"
+    },
+    {
+      "from": "motor:ORANGE",
+      "to": "drv:OUT4"
+    }
+  ],
+  "steps": [
+    "Wire the LIS3MDL: VIN to 5V, GND to GND_1, SCL to SCL, SDA to SDA. Leave the chip's other pins empty.",
+    "Wire the ULN2003A: IN1 to D8, IN2 to D9, IN3 to D10, IN4 to D11, E to GND_1, COM to 5V. Motor coils to OUT1 to OUT4 in colour order, red to 5V.",
+    "Install Adafruit LIS3MDL and Adafruit Unified Sensor. The Stepper library ships with the IDE. Upload lis3mdl_compass_stepper.ino.",
+    "Keep the board flat, away from magnets, speakers and the motor. Power it up with the needle at its start position: the sketch treats that heading as zero.",
+    "Turn the whole board slowly: the needle turns the same angle in the same direction. Turn it 90 degrees and the needle turns 90 degrees.",
+    "A compass chip without calibration is off by a fixed angle and gets confused near iron and steel. The sketch uses the raw heading, so treat the needle as a rough pointer.",
+    "Try: add a calibration step that spins the board in a circle at start-up and records the largest and smallest x and y values."
+  ],
+  "code": {
+    "file": "code/lis3mdl_compass_stepper/lis3mdl_compass_stepper.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit LIS3MDL",
+      "Adafruit Unified Sensor",
+      "Stepper"
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+ "id": "attiny412",
+ "name": "ATtiny412 (SOIC-8)",
+ "category": "ic",
+ "summary": "A tinyAVR 1-series chip in 8 pins: 4 KB of flash, six I/O lines and UPDI programming. It is the modern replacement for the ATtiny85 on small jobs.",
+ "interfaces": [
+  "I2C",
+  "SPI",
+  "ADC",
+  "PWM"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Flash / SRAM",
+   "4 KB / 256 bytes (datasheet introduction lists 2/4 KB and 128/256 bytes for the 212/412 pair)"
+  ],
+  [
+   "Supply",
+   "1.8 V to 5.5 V (datasheet)"
+  ],
+  [
+   "Clock",
+   "up to 20 MHz (datasheet introduction)"
+  ],
+  [
+   "Programming",
+   "UPDI single pin (datasheet)"
+  ],
+  [
+   "Package",
+   "SOIC-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 1.8 V to 5.5 V (datasheet). Put 100 nF at the pin.",
+   "tags": [
+    "pin 1"
+   ],
+   "accepts": [
+    1.8,
+    5.5
+   ]
+  },
+  {
+   "id": "PA6",
+   "name": "PA6",
+   "kind": "io",
+   "text": "Port pin PA6. Alternate functions: AIN6, DAC out.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PA7",
+   "name": "PA7",
+   "kind": "io",
+   "text": "Port pin PA7. Alternate functions: AIN7.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PA1",
+   "name": "PA1",
+   "kind": "io",
+   "text": "Port pin PA1. Alternate functions: AIN1, MOSI, SDA.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PA2",
+   "name": "PA2",
+   "kind": "io",
+   "text": "Port pin PA2. Alternate functions: AIN2, MISO, SCL.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PA0",
+   "name": "PA0 / RESET / UPDI",
+   "kind": "ctl",
+   "text": "UPDI programming and debug pin, also reset when the fuse is set.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "PA3",
+   "name": "PA3 / EXTCLK",
+   "kind": "io",
+   "text": "Port pin PA3. Alternate functions: AIN3, SCK, external clock input.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "An AVR CPU with ADC, timers and a UPDI interface."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "Pin 6 is UPDI (and RESET): you program the chip over that one wire, not over the six-pin ISP header.",
+  "Only six pins are usable as I/O and PA0 is shared with UPDI, so you have five free pins in practice.",
+  "The datasheet covers the 212, 214, 412, 414 and 416: this model is the 8-pin 412 (4 KB). The 212 has half the flash.",
+  "Use megaTinyCore in the Arduino IDE."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOIC-8_3.9x4.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-8 outline; the marking is illustrative. Pin numbers and names follow the Microchip datasheet. Pin numbers from the 8-pin SOIC figure of the datasheet (rendered).",
+ "sources": [
+  {
+   "label": "Microchip ATtiny212/214/412/414/416 datasheet DS40002287A (PDF)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny212-214-412-414-416-DataSheet-DS40002287A.pdf",
+   "used_for": "pinout figure (8-pin SOIC, page 14, rendered), introduction (memory)"
+  },
+  {
+   "label": "KiCad footprint SOIC-8_3.9x4.9mm_P1.27mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Not built here (needs megaTinyCore)",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/attiny412_note/attiny412_note.ino"
+ },
+ "logic_v": 5.0
+}

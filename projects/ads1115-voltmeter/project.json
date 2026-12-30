@@ -1,0 +1,130 @@
+{
+  "id": "ads1115-voltmeter",
+  "title": "16-bit voltmeter",
+  "summary": "An ADS1115 reads the voltage at a pot's wiper with much finer steps than the Uno, and the LCD shows it to three decimal places.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "ads",
+      "id": "ads1115"
+    },
+    {
+      "ref": "pot",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "ads:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "ads:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "ads:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "ads:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "pot:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "pot:CW",
+      "to": "5V"
+    },
+    {
+      "from": "pot:WIPER",
+      "to": "ads:A0"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the ADS1115: VIN to 5V, GND to GND_1, SCL to SCL, SDA to SDA. Leave ADDR empty so it uses address 0x48.",
+    "Wire the potentiometer as a voltage divider: one end to GND_1, the other to 5V, and the middle pin (wiper) to the ADS1115's A0.",
+    "Wire the 16x2 LCD in 4-bit mode with its contrast pot, as in the other LCD projects.",
+    "Install Adafruit ADS1X15 and upload ads1115_voltmeter.ino.",
+    "Turn the pot slowly: the LCD shows the wiper voltage from 0 V to just under 5 V, with three decimals.",
+    "Compare the raw counts with the Uno's own 10-bit ADC: the ADS1115 has 16 bits, so its steps are much smaller.",
+    "Try: change the gain to GAIN_ONE for a range of plus or minus 4.096 V, which gives finer steps."
+  ],
+  "code": {
+    "file": "code/ads1115_voltmeter/ads1115_voltmeter.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit ADS1X15",
+      "LiquidCrystal"
+    ]
+  }
+}

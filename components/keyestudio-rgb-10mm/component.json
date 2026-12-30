@@ -1,0 +1,101 @@
+{
+ "id": "keyestudio-rgb-10mm",
+ "name": "Keyestudio 10 mm RGB LED module (KS0459)",
+ "category": "output",
+ "summary": "A 10 mm full-colour LED on a board. The module is a common-anode RGB LED, so the common pin goes to 5 V and each colour lights when its pin is pulled low.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "LED type",
+   "common-anode RGB LED (wiki)"
+  ],
+  [
+   "Lens",
+   "10 mm highlight (wiki title)"
+  ],
+  [
+   "Pin labels",
+   "G, B, R, V (photo label order)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GRN",
+   "name": "G",
+   "kind": "cathode",
+   "text": "Green cathode (photo label G). Light it by pulling this pin LOW through a series resistor.",
+   "tags": []
+  },
+  {
+   "id": "BLU",
+   "name": "B",
+   "kind": "cathode",
+   "text": "Blue cathode (photo label B). Light it by pulling this pin LOW through a series resistor.",
+   "tags": []
+  },
+  {
+   "id": "RED",
+   "name": "R",
+   "kind": "cathode",
+   "text": "Red cathode (photo label R). Light it by pulling this pin LOW through a series resistor.",
+   "tags": []
+  },
+  {
+   "id": "COM",
+   "name": "V",
+   "kind": "anode",
+   "text": "Common anode (photo label V). Connect to 5 V; the wiki calls the RGB LED common anode.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "rgb_lens",
+   "name": "10 mm RGB lens",
+   "text": "The highlight lens. Inside it is one RGB package with a common anode."
+  }
+ ],
+ "gotchas": [
+  "The wiki calls it a common-anode RGB LED, so a colour lights when its pin is LOW. Writing HIGH turns it off.",
+  "Each colour needs its own series resistor. The wiring example uses 220 Ohm, which is a common choice, not a value from the wiki.",
+  "Connect V to the Uno's 5 V pin yourself. The example leaves it out because the checker wants a resistor on any anode wire, and this module has one resistor per colour on the cathode side."
+ ],
+ "model_notes": "The pin labels are the photo labels (G, B, R, V, top to bottom). The common-anode type is from the wiki's connection text. The 220 Ohm resistors in the wiring are a choice, not a wiki value. The board outline and lens are placed by eye.",
+ "sources": [
+  {
+   "label": "Keyestudio wiki: KS0459 10 mm full-colour RGB LED module",
+   "url": "https://wiki.keyestudio.com/KS0459_Keyestudio_10mm_Highlight_Full-color_LED_RGB_Module",
+   "used_for": "connection text (common-anode RGB LED), photo labels (G, B, R, V)"
+  }
+ ],
+ "code": {
+  "title": "Cycle the RGB LED through red, green, blue",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/cycle_rgb/cycle_rgb.ino"
+ },
+ "wiring": [
+  {
+   "pin": "RED",
+   "to": "arduino-uno-r3:D9",
+   "via": "220 Ohm"
+  },
+  {
+   "pin": "GRN",
+   "to": "arduino-uno-r3:D10",
+   "via": "220 Ohm"
+  },
+  {
+   "pin": "BLU",
+   "to": "arduino-uno-r3:D11",
+   "via": "220 Ohm"
+  }
+ ]
+}

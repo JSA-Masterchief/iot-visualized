@@ -1,0 +1,196 @@
+{
+ "id": "pca9306",
+ "name": "PCA9306 I2C level translator (VSSOP-8)",
+ "category": "ic",
+ "summary": "A two-channel bidirectional I2C and SMBus level translator. Put a 3.3 V sensor on a 5 V Uno's bus with it. No direction pin: it works by a pass transistor.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "VREF1 (low side)",
+   "0 V to 5.5 V; 1.2 V to VREF2 - 0.6 V for translation (datasheet 6.3)"
+  ],
+  [
+   "VREF2 (high side)",
+   "VREF1 + 0.6 V up to 5.5 V (datasheet 6.3)"
+  ],
+  [
+   "Pass switch current",
+   "64 mA max (datasheet 6.3)"
+  ],
+  [
+   "Channels",
+   "2: SCL and SDA (datasheet features)"
+  ],
+  [
+   "Package",
+   "VSSOP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, 0 V.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "VREF1",
+   "name": "VREF1",
+   "kind": "power",
+   "text": "Low-voltage side reference supply for SCL1 and SDA1: 1.2 V up to VREF2 - 0.6 V (datasheet 6.3 note).",
+   "tags": [
+    "pin 2"
+   ],
+   "accepts": [
+    1.2,
+    5.5
+   ]
+  },
+  {
+   "id": "SCL1",
+   "name": "SCL1",
+   "kind": "io",
+   "text": "I2C clock, low-voltage side. Needs a pull-up to VREF1.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SDA1",
+   "name": "SDA1",
+   "kind": "io",
+   "text": "I2C data, low-voltage side. Needs a pull-up to VREF1.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SDA2",
+   "name": "SDA2",
+   "kind": "io",
+   "text": "I2C data, high-voltage side. Needs a pull-up to VREF2.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL2",
+   "name": "SCL2",
+   "kind": "io",
+   "text": "I2C clock, high-voltage side. Needs a pull-up to VREF2.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "VREF2",
+   "name": "VREF2",
+   "kind": "power",
+   "text": "High-voltage side reference supply for SCL2 and SDA2: VREF1 + 0.6 V up to 5.5 V (datasheet 6.3 note).",
+   "tags": [
+    "pin 7"
+   ],
+   "accepts": [
+    1.8,
+    5.5
+   ]
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Switch enable. Tie it to VREF2 (through a 200 kOhm resistor in the datasheet circuit) to turn the translator on.",
+   "tags": [
+    "pin 8"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A pass transistor per line, with a bias network from the reference pins."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "Both sides need their own pull-ups: one to VREF1 on SCL1/SDA1 and one to VREF2 on SCL2/SDA2. Without them the bus floats.",
+  "EN must be high for the switch to pass signals. In the datasheet circuit it is tied to VREF2 through 200 kOhm.",
+  "The high side (VREF2) must be at least 0.6 V above VREF1: 3.3 V and 5 V works, but 3.3 V to 3.3 V does not.",
+  "The chip is a pass gate, not an amplifier: the lowest I2C voltage can be pulled only as low as the weaker side allows."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's VSSOP-8_2.3x2mm_P0.5mm footprint (exact pad geometry). The body is the nominal VSSOP-8 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet. DCU (VSSOP-8) footprint used. The DCT (SSOP-8) and DQE (X2SON) packages have the same pin numbers.",
+ "sources": [
+  {
+   "label": "TI PCA9306 datasheet SCPS113O (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/pca9306.pdf",
+   "used_for": "pin configuration and functions (DCT/DCU 8-pin, page 4), recommended operating conditions (6.3, page 5)"
+  },
+  {
+   "label": "KiCad footprint VSSOP-8_2.3x2mm_P0.5mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/VSSOP-8_2.3x2mm_P0.5mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Scan the 3.3 V side from the Uno",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/pca9306_scan/pca9306_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VREF1",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "VREF2",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "EN",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA2",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL2",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA2",
+   "to": "arduino-uno-r3:5V",
+   "via": "10 kOhm"
+  },
+  {
+   "pin": "SCL2",
+   "to": "arduino-uno-r3:5V",
+   "via": "10 kOhm"
+  }
+ ]
+}

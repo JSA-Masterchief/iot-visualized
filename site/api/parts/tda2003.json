@@ -1,0 +1,118 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tda2003",
+  "name": "TDA2003 10 W car radio audio amplifier",
+  "category": "power",
+  "summary": "A 10 W audio power amplifier made for car radios. It runs from a single 8 V to 18 V supply, with short-circuit and thermal protection, in a 5-lead Pentawatt package.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "8 V to 18 V (datasheet DC characteristics); operating supply voltage 18 V maximum"
+   ],
+   [
+    "Output current",
+    "3.5 A repetitive peak (datasheet absolute maximum ratings)"
+   ],
+   [
+    "Package",
+    "Pentawatt, 5 leads"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "INP",
+    "name": "Non-inverting input",
+    "kind": "analog",
+    "text": "Non-inverting input (datasheet pin connection figure).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "INN",
+    "name": "Inverting input",
+    "kind": "analog",
+    "text": "Inverting input.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "Ground",
+    "kind": "gnd",
+    "text": "Ground. The metal tab is connected to this pin.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "Output",
+    "kind": "analog",
+    "text": "Amplifier output. Drives the speaker through a coupling capacitor.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "VS",
+    "name": "Supply voltage",
+    "kind": "power",
+    "text": "Supply, 8 V to 18 V (datasheet DC characteristics). Absolute maximum 28 V DC.",
+    "tags": [
+     "pin 5",
+     "8-18 V"
+    ],
+    "accepts": [
+     8.0,
+     18.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Metal tab",
+    "text": "Connected to pin 3 (ground). Bolts to a heatsink."
+   },
+   {
+    "id": "die",
+    "name": "Amplifier chip",
+    "text": "10 W audio power amplifier chip (ST datasheet)."
+   }
+  ],
+  "gotchas": [
+   "The tab is ground (pin 3), so it can sit on a grounded heatsink without an insulator, unlike the TDA2030.",
+   "Single supply only: it needs a coupling capacitor on the output and a bias network on the inputs. It does not run from split supplies.",
+   "It needs a heatsink at anything above a watt or two: the power dissipation rating is quoted at a case temperature of 90 degrees C.",
+   "Do not exceed 18 V in normal use (the datasheet notes the maximum operating supply voltage is 18 V)."
+  ],
+  "sources": [
+   {
+    "label": "ST TDA2003 datasheet, October 1998 (PDF, copy hosted by the University of Valencia)",
+    "url": "https://www.uv.es/~esanchis/cef/Caracteristicas/TDA2003.pdf",
+    "used_for": "PIN CONNECTION figure on page 2 (top view, rendered: 1 non-inverting input, 2 inverting input, 3 ground with the tab, 4 output, 5 supply voltage), DC characteristics Vs 8 V to 18 V, absolute maximum ratings"
+   },
+   {
+    "label": "KiCad footprint TO-220-5_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-5_Vertical.kicad_mod",
+    "used_for": "5-lead spacing (1.7 mm pitch), body outline"
+   }
+  ],
+  "model_notes": "Lead spacing and body outline follow KiCad's TO-220-5 footprint (1.7 mm pitch); the 5-lead package is the one the STMicroelectronics datasheet draws (Pentawatt). The tab height and mounting hole are approximate. Pin order and tab connection are from the pin connection figure (rendered and read). The package outline is the TO-220-5 stand-in; the real package is a Pentawatt.",
+  "code": {
+   "title": "Audio amp, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tda2003_note/tda2003_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tda2003/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tda2003/model.glb"
+ }
+}

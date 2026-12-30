@@ -1,0 +1,176 @@
+{
+  "id": "pomodoro-desk-timer",
+  "title": "Pomodoro desk timer that pauses when you leave",
+  "summary": "A rotary encoder sets the work time. The timer counts work and break periods, beeps at each change, and pauses when a PIR sees nobody at the desk for a minute.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "knob",
+      "id": "rotary-encoder"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "workled",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "breakled",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "pir",
+      "id": "seeed-grove-pir-motion"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "knob:A",
+      "to": "D6"
+    },
+    {
+      "from": "knob:B",
+      "to": "D7"
+    },
+    {
+      "from": "knob:C",
+      "to": "GND_1"
+    },
+    {
+      "from": "knob:SW1",
+      "to": "D8"
+    },
+    {
+      "from": "knob:SW2",
+      "to": "GND_2"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D9"
+    },
+    {
+      "from": "workled:A",
+      "to": "D10",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "workled:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "breakled:A",
+      "to": "A0",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "breakled:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "pir:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pir:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "pir:SIG",
+      "to": "A1"
+    }
+  ],
+  "steps": [
+    "Stage 1, the screen: wire the 16x2 LCD and its contrast pot as in the other LCD projects.",
+    "Stage 2, the dial: wire the rotary encoder: A to D6, B to D7, C to GND_1, SW1 (the press switch) to D8, SW2 to GND_2. The encoder sets the work time from 1 to 60 minutes.",
+    "Stage 3, the sounds and lights: the Grove buzzer on D9 (VCC 5V, GND GND_2). The work LED on D10 and the break LED on A0, each through 220 Ohm to GND_2.",
+    "Stage 4, the presence sensor: wire the PIR: VCC to 5V, GND to GND_2, SIG to A1. A PIR sees movement, not a person sitting still, so it is an approximate presence check.",
+    "Stage 5, upload pomodoro_desk_timer.ino. Turn the knob to set the work time, press to start. Press again to pause.",
+    "Stage 6, the cycle: when the work time ends, the buzzer beeps three times and a 5-minute break starts. When the break ends, the next work period starts.",
+    "Stage 7, the absence rule: leave the desk during work. After a minute with no movement the timer pauses by itself and the LED blinks. Walk back and it carries on.",
+    "Hold the press for about 2 seconds to reset to the setting screen."
+  ],
+  "code": {
+    "file": "code/pomodoro_desk_timer/pomodoro_desk_timer.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "LiquidCrystal"
+    ]
+  }
+}

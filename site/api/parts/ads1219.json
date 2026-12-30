@@ -1,0 +1,273 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ads1219",
+  "name": "ADS1219 4-channel 24-bit I2C ADC (TSSOP-16 chip)",
+  "category": "ic",
+  "summary": "A 24-bit delta-sigma ADC with four single-ended or two differential inputs, an I2C interface and a built-in 2.048 V reference. Up to 1000 samples per second.",
+  "interfaces": [
+   "I2C",
+   "Analog"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "AVDD and DVDD 2.3 V to 5.5 V (datasheet recommended operating conditions)"
+   ],
+   [
+    "Resolution",
+    "24 bit"
+   ],
+   [
+    "Data rate",
+    "Up to 1 kSPS (datasheet title)"
+   ],
+   [
+    "Interface",
+    "I2C, 16 addresses from two pins"
+   ],
+   [
+    "Package",
+    "TSSOP-16 (PW)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "sig_in",
+    "text": "I2C address select 0. Connect to DGND, DVDD, SDA or SCL (datasheet table 5).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "sig_in",
+    "text": "I2C address select 1. Connect to DGND, DVDD, SDA or SCL.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "NRESET",
+    "name": "RESET",
+    "kind": "sig_in",
+    "text": "Reset input, active low.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "DGND",
+    "name": "DGND",
+    "kind": "gnd",
+    "text": "Digital ground.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "AGND",
+    "name": "AGND",
+    "kind": "gnd",
+    "text": "Negative analog supply (ground).",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "AIN3",
+    "name": "AIN3",
+    "kind": "analog",
+    "text": "Analog input 3.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "AIN2",
+    "name": "AIN2",
+    "kind": "analog",
+    "text": "Analog input 2.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "REFN",
+    "name": "REFN",
+    "kind": "analog",
+    "text": "Negative reference input.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "REFP",
+    "name": "REFP",
+    "kind": "analog",
+    "text": "Positive reference input.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "AIN1",
+    "name": "AIN1",
+    "kind": "analog",
+    "text": "Analog input 1.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "AIN0",
+    "name": "AIN0",
+    "kind": "analog",
+    "text": "Analog input 0.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "AVDD",
+    "name": "AVDD",
+    "kind": "power",
+    "text": "Positive analog supply, 2.3 V to 5.5 V (datasheet recommended operating conditions). Put 100 nF to AGND.",
+    "tags": [
+     "pin 12",
+     "2.3-5.5 V"
+    ],
+    "accepts": [
+     2.3,
+     5.5
+    ]
+   },
+   {
+    "id": "DVDD",
+    "name": "DVDD",
+    "kind": "power",
+    "text": "Digital supply, 2.3 V to 5.5 V (datasheet recommended operating conditions).",
+    "tags": [
+     "pin 13",
+     "2.3-5.5 V"
+    ],
+    "accepts": [
+     2.3,
+     5.5
+    ]
+   },
+   {
+    "id": "NDRDY",
+    "name": "DRDY",
+    "kind": "sig_out",
+    "text": "Data ready, active low, open drain. Connect it to DVDD with a pull-up resistor.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. Needs a pull-up resistor.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock. Needs a pull-up resistor.",
+    "tags": [
+     "pin 16"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Delta-sigma modulator with a digital filter and an I2C interface (TI datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "DRDY is open drain: without a pull-up resistor it never reads high.",
+   "The two address pins accept GND, DVDD, SDA or SCL, so a single chip can sit at 16 different addresses. With A0 and A1 both on DGND the address is 0x40.",
+   "This is the TSSOP-16 (PW) pin order. The WQFN-16 (RTE) version numbers the same signals differently.",
+   "There are no registers to read in single-shot mode until you send START/SYNC (0x08). RDATA (0x10) reads 3 bytes of data."
+  ],
+  "wiring": [
+   {
+    "pin": "AVDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "DVDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "AGND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "DGND",
+    "to": "arduino-uno-r3:GND_2"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "A0",
+    "to": "arduino-uno-r3:GND_3",
+    "tie": true
+   },
+   {
+    "pin": "A1",
+    "to": "arduino-uno-r3:GND_3",
+    "tie": true
+   },
+   {
+    "pin": "NRESET",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI ADS1219 datasheet SBAS924A (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/ads1219.pdf",
+    "used_for": "Pin Configuration and Functions figure (PW 16-pin TSSOP, rendered: 1 A0, 2 A1, 3 RESET, 4 DGND, 5 AGND, 6 AIN3, 7 AIN2, 8 REFN, 9 REFP, 10 AIN1, 11 AIN0, 12 AVDD, 13 DVDD, 14 DRDY, 15 SDA, 16 SCL), recommended operating conditions, I2C address table 5, commands (RESET 06h, START/SYNC 08h, RDATA 10h)"
+   },
+   {
+    "label": "KiCad footprint TSSOP-16_4.4x5mm_P0.65mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/TSSOP-16_4.4x5mm_P0.65mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's TSSOP-16_4.4x5mm_P0.65mm footprint (exact pad geometry). The body is the nominal TSSOP-16 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet.",
+  "code": {
+   "title": "Read one conversion",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ads1219_read/ads1219_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ads1219/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ads1219/model.glb"
+ }
+}

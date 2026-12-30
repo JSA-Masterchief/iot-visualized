@@ -1,0 +1,179 @@
+{
+  "id": "ina219-load-tester",
+  "title": "Constant-current LED load tester",
+  "summary": "An INA219 measures the current through an LED that a MOSFET switches with PWM. A pot sets the target current, and the Uno adjusts the PWM duty cycle until the measured current matches it, with a hard cut-off above 25 mA.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "ina",
+      "id": "ina219"
+    },
+    {
+      "ref": "fet",
+      "id": "seeed-grove-mosfet"
+    },
+    {
+      "ref": "lamp",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "pot",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "setb",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "ina:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "ina:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "ina:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "ina:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "ina:VINP",
+      "to": "5V"
+    },
+    {
+      "from": "ina:VINM",
+      "to": "fet:VIN"
+    },
+    {
+      "from": "fet:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "fet:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "fet:SIG",
+      "to": "D9"
+    },
+    {
+      "from": "fet:VOUT",
+      "to": "lamp:A",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lamp:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "pot:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "pot:CW",
+      "to": "5V"
+    },
+    {
+      "from": "pot:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "setb:1a",
+      "to": "D6"
+    },
+    {
+      "from": "setb:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Stage 1, the screen: wire the 16x2 LCD and its contrast pot as in the other LCD projects.",
+    "Stage 2, the current meter: wire the INA219 power and I2C: VIN to 5V, GND to GND_1, SCL to SCL, SDA to SDA. Then put it in series on the supply: VIN+ (VINP) to 5V, and VIN- (VINM) to the MOSFET board's VIN terminal. Install Adafruit INA219.",
+    "Stage 3, the switch: wire the Grove MOSFET board: VCC to 5V, GND to GND_2, SIG to D9 (PWM). Its VOUT goes to the LED's anode through 220 Ohm, and the LED's cathode to GND_1. The MOSFET board has no flyback diode, which an LED load does not need.",
+    "Stage 4, the target: wire the pot on A0 (ends to GND_1 and 5V). It sets the target current from 0 to 25 mA.",
+    "Stage 5, the start button: wire it on D6 (leg 1a to D6, diagonal leg 2b to GND_1). SET starts or stops the regulator.",
+    "Stage 6, upload ina219_load_tester.ino. Turn the pot, press SET, and watch the measured current follow the target on the LCD.",
+    "Stage 7, the cut-off: the sketch stops the load and shows FAULT above 25 mA. Press SET to clear it. The INA219 reads an average, so the loop settles over a few seconds."
+  ],
+  "code": {
+    "file": "code/ina219_load_tester/ina219_load_tester.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit INA219",
+      "LiquidCrystal"
+    ]
+  }
+}

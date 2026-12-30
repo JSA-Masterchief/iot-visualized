@@ -1,0 +1,113 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tps3839k33",
+  "name": "TPS3839K33 2.93 V supply monitor (SOT-23-3)",
+  "category": "power",
+  "summary": "A 150 nA, ultralow-power supply monitor in SOT-23-3: resets a 3.3 V processor below 2.93 V.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Threshold",
+    "2.93 V (TPS3839K33, device options table)"
+   ],
+   [
+    "Supply current",
+    "150 nA typ (datasheet features)"
+   ],
+   [
+    "Operating supply",
+    "0.9 V to 6.5 V (datasheet features and Recommended Operating Conditions)"
+   ],
+   [
+    "Reset delay",
+    "200 ms typ (datasheet description)"
+   ],
+   [
+    "Output",
+    "push-pull active-low RESET"
+   ],
+   [
+    "Package",
+    "SOT-23-3"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. Tie it to the negative side of the input, the output capacitor and the load.",
+    "tags": [
+     "pin 1",
+     "pin 1"
+    ]
+   },
+   {
+    "id": "RESET",
+    "name": "RESET",
+    "kind": "sig_out",
+    "text": "Active-low push-pull reset output: low while VDD is below the 2.93 V threshold and until the delay (200 ms typ) elapses after it recovers.",
+    "tags": [
+     "pin 2",
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply voltage being monitored, 0.9 V to 6.5 V (Recommended Operating Conditions).",
+    "tags": [
+     "pin 3",
+     "pin 3"
+    ],
+    "accepts": [
+     0.9,
+     6.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A voltage comparator with a trimmed threshold and a delay counter."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "SOT-23-3 order is GND 1, RESET 2, VDD 3. The X2SON version numbers the pins differently.",
+   "The reset is push-pull: it can directly drive a processor's reset pin but cannot be wire-ORed.",
+   "Threshold letter codes: K33 is 2.93 V, G33 is 3.08 V, L30 is 2.63 V; choose by the rail.",
+   "The TPS3831 has the same family but a manual reset pin."
+  ],
+  "sources": [
+   {
+    "label": "TI TPS3831 / TPS3839 datasheet SBVS193D (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/tps3839.pdf",
+    "used_for": "Pin Configuration and Functions figure and table (TPS3839 DBZ SOT23-3: 1 GND, 2 RESET, 3 VDD, rendered), device options (TPS3839K33 2.93 V), Recommended Operating Conditions"
+   },
+   {
+    "label": "KiCad footprint SOT-23-3",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-3.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOT-23-3 footprint (exact pad geometry). The body is the nominal SOT-23-3 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet.",
+  "code": {
+   "title": "Check the output rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_tps3839/check_tps3839.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tps3839k33/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tps3839k33/model.glb"
+ }
+}

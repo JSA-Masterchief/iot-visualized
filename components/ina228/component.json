@@ -1,0 +1,199 @@
+{
+ "id": "ina228",
+ "name": "INA228 85 V 20-bit I2C power monitor (VSSOP-10 chip)",
+ "category": "ic",
+ "summary": "A 20-bit I2C monitor for current, voltage, power, energy and charge. It handles a bus voltage up to 85 V with 1 uV maximum offset.",
+ "interfaces": [
+  "I2C",
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply (VS)",
+   "2.7 V to 5.5 V (datasheet table 6.3)"
+  ],
+  [
+   "Common-mode range",
+   "-0.3 V to 85 V (datasheet table 6.3)"
+  ],
+  [
+   "Resolution",
+   "20-bit delta-sigma ADC (datasheet features)"
+  ],
+  [
+   "Interface",
+   "I2C"
+  ],
+  [
+   "Package",
+   "VSSOP-10 (DGS)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "sig_in",
+   "text": "I2C address pin. Connect to GND, SCL, SDA or VS (datasheet table 5-1).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "sig_in",
+   "text": "I2C address pin. Connect to GND, SCL, SDA or VS.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "ALERT",
+   "name": "ALERT",
+   "kind": "sig_out",
+   "text": "Open-drain alert output, active low by default. Needs a pull-up resistor.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "Open-drain bidirectional I2C data. Needs a pull-up resistor.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock input. Needs a pull-up resistor.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "VS",
+   "name": "VS",
+   "kind": "power",
+   "text": "Power supply, 2.7 V to 5.5 V (datasheet table 5-1 and 6.3).",
+   "tags": [
+    "pin 6",
+    "2.7-5.5 V"
+   ],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VBUS",
+   "name": "VBUS",
+   "kind": "analog",
+   "text": "Bus voltage input.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "INN",
+   "name": "IN-",
+   "kind": "analog",
+   "text": "Negative input. For high-side sensing connect it to the load side of the sense resistor.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "INP",
+   "name": "IN+",
+   "kind": "analog",
+   "text": "Positive input. For high-side sensing connect it to the power-supply side of the sense resistor.",
+   "tags": [
+    "pin 10"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Delta-sigma ADC with a shunt amplifier and energy accumulators (TI datasheet)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "Common-mode input goes up to 85 V, but VS is only 2.7 V to 5.5 V. The logic and supply side must be kept at 5.5 V at most.",
+  "A shunt calibration register must be set before the current and power registers are valid.",
+  "The pin order of the INA228 matches the INA226 (A1, A0, ALERT, SDA, SCL, VS, GND, VBUS, IN-, IN+)."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's MSOP-10_3x3mm_P0.5mm footprint (exact pad geometry). The body is the nominal MSOP-10 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet. The KiCad MSOP-10 3 x 3 mm, 0.5 mm pitch footprint is used for the VSSOP-10 (DGS) package, which has the same outline.",
+ "sources": [
+  {
+   "label": "TI INA228 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/ina228.pdf",
+   "used_for": "Figure 5-1 and Table 5-1 pin functions (DGS 10-pin VSSOP: 1 A1, 2 A0, 3 ALERT, 4 SDA, 5 SCL, 6 VS, 7 GND, 8 VBUS, 9 IN-, 10 IN+), table 6.3 supply and common-mode range, MANUFACTURER_ID register 3Eh = 5449h"
+  },
+  {
+   "label": "KiCad footprint MSOP-10_3x3mm_P0.5mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/MSOP-10_3x3mm_P0.5mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Read the manufacturer ID",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ina228_id/ina228_id.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VS",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "A0",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "A1",
+   "to": "arduino-uno-r3:GND_3",
+   "tie": true
+  }
+ ]
+}

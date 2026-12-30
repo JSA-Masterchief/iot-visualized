@@ -1,0 +1,116 @@
+{
+ "id": "adafruit-toggle-switch-spdt",
+ "name": "Adafruit mini panel-mount SPDT toggle switch (3221)",
+ "category": "basic",
+ "summary": "A blue ON-ON toggle for a 6 mm panel hole: three solder lugs, the middle one is the common, the lever swings it to one outer lug or the other.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  40,
+  40,
+  40
+ ],
+ "specs": [
+  [
+   "Type",
+   "SPDT 3 Terminal ON-ON 2 - Position Latching Toggle Switch (page)"
+  ],
+  [
+   "Mounting hole",
+   "fits into any 6mm hole (page)"
+  ],
+  [
+   "Dimensions",
+   "32.9mm x 13.1mm x 12.0mm (page)"
+  ],
+  [
+   "Weight",
+   "5.0g (page)"
+  ],
+  [
+   "Recommended limit",
+   "no more than 1A at 24V (page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "LUG_A",
+   "name": "Outer lug A",
+   "kind": "lead",
+   "text": "Joined to the common lug when the lever is on one side.",
+   "tags": [
+    "throw"
+   ]
+  },
+  {
+   "id": "COMMON",
+   "name": "Common (middle lug)",
+   "kind": "lead",
+   "text": "The middle lug of the three (centre of the circuit drawing): the lever connects it to lug A or lug B.",
+   "tags": [
+    "common"
+   ]
+  },
+  {
+   "id": "LUG_B",
+   "name": "Outer lug B",
+   "kind": "lead",
+   "text": "Joined to the common lug when the lever is on the other side.",
+   "tags": [
+    "throw"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "lever",
+   "name": "Lever",
+   "text": "A 2-position latching toggle: it stays where you leave it."
+  },
+  {
+   "id": "body",
+   "name": "Body",
+   "text": "SPDT, 3 terminals, ON-ON."
+  }
+ ],
+ "gotchas": [
+  "The case is marked 6A 125VAC, but Adafruit says they haven't tested it at that level and do not recommend more than 1A at 24V.",
+  "ON-ON means there is no centre off position: the common is always connected to one of the two outer lugs.",
+  "Pin spacing is 4.7 mm (drawing), not 0.1 inch: it does not fit a breadboard. Solder wires to the lugs.",
+  "It comes with two hex nuts, a flat and a locking washer for a panel."
+ ],
+ "model_notes": "Overall height and body width follow the product page and drawing; the lever length and thread are approximate.",
+ "sources": [
+  {
+   "label": "Adafruit product page 3221",
+   "url": "https://www.adafruit.com/product/3221",
+   "used_for": "type, mounting hole, dimensions, current advice"
+  },
+  {
+   "label": "Adafruit 3221 switch drawing (JPG)",
+   "url": "https://cdn-shop.adafruit.com/product-files/3221/singe_blue_switch_diagram.jpg",
+   "used_for": "outline, 4.7 mm lug spacing, ON-ON circuit"
+  }
+ ],
+ "code": {
+  "title": "Read the toggle",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/toggle_switch/toggle_switch.ino"
+ },
+ "wiring": [
+  {
+   "pin": "COMMON",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "LUG_A",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "LUG_B",
+   "to": "arduino-uno-r3:5V"
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-fs5103r-servo",
+  "name": "Adafruit continuous rotation servo FS5103R (154)",
+  "category": "output",
+  "summary": "A standard-size continuous rotation servo: 4.8 to 6 V, about 3 kg.cm of torque, 500 to 2500 us pulses, 90 means stop.",
+  "interfaces": [
+   "PWM (servo pulse)"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "4.8V~6V (5V works best) (page)"
+   ],
+   [
+    "Average speed",
+    "~0.18sec/60° (page)"
+   ],
+   [
+    "Stall torque (4.8V)",
+    "3kg.cm/41.74oz.in (page)"
+   ],
+   [
+    "Stall torque (6V)",
+    "3.2kg.com/44.52oz.in (page)"
+   ],
+   [
+    "Required pulse",
+    "500us-2500us (page)"
+   ],
+   [
+    "Connector wire length",
+    "30cm / 11.8\" (page)"
+   ],
+   [
+    "Dimensions",
+    "37mm x 54mm x 20mm (page)"
+   ],
+   [
+    "Weight (no horns)",
+    "40g (page)"
+   ],
+   [
+    "Spline count",
+    "25 (page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground, shared with the board sending the signal (FeeTech interface diagram: S, +, -).",
+    "tags": [
+     "wire"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "4.8V~6V, 5V works best (page).",
+    "tags": [
+     "wire"
+    ],
+    "accepts": [
+     4.8,
+     6
+    ]
+   },
+   {
+    "id": "SIG",
+    "name": "S (signal)",
+    "kind": "sig_in",
+    "text": "Control pulse: 2V-5V high, 20ms period, 500us-2500us (FeeTech spec).",
+    "tags": [
+     "signal"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "shaft",
+    "name": "Output shaft (25 teeth)",
+    "text": "Spline count 25 per the page."
+   },
+   {
+    "id": "gears",
+    "name": "Plastic gears",
+    "text": "Plastic gears and plastic case (FeeTech spec title)."
+   },
+   {
+    "id": "plug",
+    "name": "Connector",
+    "text": "30 cm cable ending in a three-pin servo plug."
+   }
+  ],
+  "gotchas": [
+   "It is not a position servo: write(90) (1500 us) is stop, higher numbers spin one way and lower ones the other, with speed set by distance from 90. You cannot ask for an angle.",
+   "If it creeps at 'stop', trim in software with writeMicroseconds(1500) or the small adjustment hole if your unit has one.",
+   "A loaded motor draws far more than at idle; power it from a separate 5 V supply and join the grounds, not from an Arduino pin.",
+   "Adafruit notes this revision no longer has the hole to adjust the zero point, so fix creep in software."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product page 154",
+    "url": "https://www.adafruit.com/product/154",
+    "used_for": "voltage, speed, torque, pulse, size, wire length, spline count"
+   },
+   {
+    "label": "FeeTech FS5103R specification (PDF)",
+    "url": "https://cdn-shop.adafruit.com/product-files/154/P154+C50-003+FS5103R+SPEC.pdf",
+    "used_for": "interface definition (S, +, -), signal voltage, pulse width"
+   }
+  ],
+  "model_notes": "Overall size follows the product page; the case/tab split, horn and cable are approximate. Wire colours are not stated by the source (the model shows the usual brown/red/orange).",
+  "code": {
+   "title": "Spin, stop, spin back",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Servo"
+   ],
+   "file": "code/fs5103r/fs5103r.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-fs5103r-servo/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-fs5103r-servo/model.glb"
+ }
+}

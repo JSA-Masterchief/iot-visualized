@@ -1,0 +1,17 @@
+"""Adafruit 3910 peristaltic pump. Units: mm. 27.8 mm motor diameter, 66.8 mm total length, 3.7 mm mounting holes 50 mm apart from the page; the rest approximate."""
+import kit
+kit.start()
+P = kit.palette()
+kit.cyl("motor", 13.9, 30.0, 0, -15.0, 13.9, P["steel"], 64, axis="Y")
+kit.box("head", 50.0, 36.8, 27.8, 0, 18.4, 0, kit.mat("pump_white", (0.88, 0.88, 0.85), 0, .5), 2.0)
+kit.cyl("rotor", 11.0, 2.0, 0, 18.4, 27.8, P["steel"], 48)
+kit.cyl("tube_in", 2.5, 25.0, -20.0, 52.0, 10.0, kit.mat("silicone", (0.8, 0.8, 0.78), 0, .4), 20, axis="Y")
+kit.cyl("tube_out", 2.5, 25.0, 20.0, 52.0, 10.0, kit.mat("silicone", (0.8, 0.8, 0.78), 0, .4), 20, axis="Y")
+kit.part_anchor("head", 0, 18.4, 30.5)
+kit.part_anchor("tube_in", -20.0, 65.0, 10.0)
+kit.part_anchor("tube_out", 20.0, 65.0, 10.0)
+kit.cyl("wire_A", 0.6, 25.0, -1.27, -42.5, 13.9, kit.mat("w_a", (0.85, 0.08, 0.05), 0, .5), 12, axis="Y")
+kit.cyl("wire_B", 0.6, 25.0, 1.27, -42.5, 13.9, kit.mat("w_b", (0.05, 0.05, 0.05), 0, .5), 12, axis="Y")
+kit.pin_anchor("LEAD_A", -1.27, -56.0, 13.9)
+kit.pin_anchor("LEAD_B", 1.27, -56.0, 13.9)
+kit.export()

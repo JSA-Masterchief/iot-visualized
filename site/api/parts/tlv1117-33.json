@@ -1,0 +1,125 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tlv1117-33",
+  "name": "TLV1117-33 3.3 V LDO (SOT-223, DCY)",
+  "category": "power",
+  "summary": "TI's 800 mA, 3.3 V LDO in the 4-pin SOT-223 (DCY). Same pin order as AMS1117: ADJ/GND, OUTPUT, INPUT.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "3.3 V fixed, +/-1.0% at 25 C (new chip, datasheet features)"
+   ],
+   [
+    "Output current",
+    "800 mA (datasheet)"
+   ],
+   [
+    "Input",
+    "4.7 V to 15 V (Recommended Operating Conditions, TLV1117-33 row)"
+   ],
+   [
+    "Quiescent current",
+    "60 uA typ (new chip, fixed)"
+   ],
+   [
+    "Package",
+    "SOT-223 (DCY), 4-pin"
+   ],
+   [
+    "Package",
+    "SOT-223"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "ADJ/GND",
+    "kind": "gnd",
+    "text": "Ground on the fixed 3.3 V option (adjust pin on the adjustable TLV1117).",
+    "tags": [
+     "pin 1",
+     "pin 1"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUTPUT",
+    "kind": "power",
+    "text": "Regulated 3.3 V output. Output capacitor ESR 2 mOhm to 500 mOhm (recommended conditions, new chip).",
+    "tags": [
+     "pin 2",
+     "pin 2"
+    ],
+    "volts": 3.3
+   },
+   {
+    "id": "IN",
+    "name": "INPUT",
+    "kind": "power",
+    "text": "Input, 4.7 V to 15 V for the TLV1117-33 (Recommended Operating Conditions).",
+    "tags": [
+     "pin 3",
+     "pin 3"
+    ],
+    "accepts": [
+     4.7,
+     15.0
+    ]
+   },
+   {
+    "id": "TAB",
+    "name": "TAB (OUTPUT)",
+    "kind": "power",
+    "text": "Pin 4 is the metal tab and is the OUTPUT net (datasheet figure 4-1).",
+    "tags": [
+     "pin 4",
+     "pin 4",
+     "tab"
+    ],
+    "volts": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Reference, error amplifier and a pass transistor (new fixed chip with soft start)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "Pin 4 is the tab and is tied to OUTPUT; a grounded heatsink shorts the rail.",
+   "The 3.3 V version needs VIN of at least 4.7 V (recommended conditions). 4.5 V from a USB hub will droop.",
+   "The new-chip fixed parts have no minimum load, unlike the AMS1117 (10 mA).",
+   "Pin 1 is GND on this fixed part but ADJ on the adjustable one: check the suffix."
+  ],
+  "sources": [
+   {
+    "label": "TI TLV1117 datasheet SLVS561O (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/tlv1117.pdf",
+    "used_for": "Figure 4-1 DCY package 4-pin SOT (1 ADJ/GND, 2 OUTPUT, 3 INPUT, 4 OUTPUT tab), Table 4-1, 5.3 Recommended Operating Conditions (TLV1117-33: 4.7 V to 15 V), features 800 mA"
+   },
+   {
+    "label": "KiCad footprint SOT-223-3_TabPin2",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-223-3_TabPin2.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOT-223-3_TabPin2 footprint (exact pad geometry). The body is the nominal SOT-223 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet. Tab modeled as pin 4.",
+  "code": {
+   "title": "Check the output rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_tlv1117_33/check_tlv1117_33.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tlv1117-33/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tlv1117-33/model.glb"
+ }
+}

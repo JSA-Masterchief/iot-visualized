@@ -1,0 +1,76 @@
+{
+  "id": "si7021-dehumidifier",
+  "title": "Dehumidifier with a switch-on band",
+  "summary": "An Si7021 reads the humidity, and a relay switches a dehumidifier on above 60 % and off below 50 %, so it does not chatter.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "si",
+      "id": "si7021"
+    },
+    {
+      "ref": "relay",
+      "id": "dfrobot-gravity-digital-relay"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "si:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "si:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "si:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "si:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "relay:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "relay:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "relay:D",
+      "to": "D7"
+    },
+    {
+      "from": "led:A",
+      "to": "D8",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the Si7021: VIN to 5V, GND to GND_1, SCL to SCL, SDA to SDA.",
+    "Wire the relay: VCC to 5V, GND to GND_2, D to D7. The dehumidifier's plug goes through the relay's COM and NO terminals. Mains voltage must be wired by a qualified person; test with a low-voltage load first.",
+    "Wire the status LED from D8 through 220 Ohm to GND_2. It shows the relay state.",
+    "Install Adafruit Si7021 Library. Upload si7021_dehumidifier.ino.",
+    "Watch the Serial Monitor: the relay turns on once the humidity passes 60 %, and off again after it falls below 50 %.",
+    "The gap between 50 and 60 % is the hysteresis band. Without it the relay would switch on and off every few seconds near one limit.",
+    "The wiki for this relay does not give its control's active level. The sketch assumes HIGH turns it on: confirm with the LED before you connect anything else."
+  ],
+  "code": {
+    "file": "code/si7021_dehumidifier/si7021_dehumidifier.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit Si7021 Library"
+    ]
+  }
+}

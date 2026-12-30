@@ -1,0 +1,140 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-neoslider",
+  "name": "NeoSlider I2C QT slide potentiometer with 4 NeoPixels (Adafruit)",
+  "category": "module",
+  "summary": "A 75mm slide potentiometer with four under-lighting NeoPixels, read and driven over I2C by an ATtiny817 running seesaw.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Slider",
+    "75mm long linear slide potentiometer on the ATtiny's pin 18 (product page, guide)"
+   ],
+   [
+    "LEDs",
+    "four reverse-mounted NeoPixels on the ATtiny's pin 14 (guide)"
+   ],
+   [
+    "I2C address",
+    "0x30 default; four jumpers can be cut for up to 0x3F, 16 boards (product page, guide)"
+   ],
+   [
+    "Board",
+    "76.2mm x 29.8mm x 21.5mm (product page)"
+   ],
+   [
+    "Supply",
+    "3 or 5 VDC on VIN (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3 or 5 VDC. Give it the same voltage as your microcontroller's logic (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock. 3-5V logic, 10K pullup to VIN (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. 3-5V logic, 10K pullup to VIN (guide).",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt pin: seesaw can set GPIO interrupts; the pin goes low when a button is pressed (guide).",
+    "tags": []
+   },
+   {
+    "id": "UPDI",
+    "name": "UPDI",
+    "kind": "io",
+    "text": "Single-pin programming and debug interface for the ATtiny817 (guide). Leave it unconnected.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "ATtiny817 seesaw chip (Eagle file IC1, QFN-24)",
+    "text": "The ATtiny817 running seesaw (Eagle file IC1, 24-pin QFN)."
+   }
+  ],
+  "gotchas": [
+   "Cut the address jumpers on the back to change the address: A0 adds 1, A1 adds 2, A2 adds 4, A3 adds 8 to 0x30 (guide).",
+   "The six through-hole pads on each long edge are labelled on the top and bottom of the board; each edge carries the same VIN, GND, SCL, SDA, INT and UPDI (guide).",
+   "SCL and SDA can use 3-5V logic and have a 10K pullup to VIN (guide).",
+   "The NeoPixels are under the potentiometer and shine up through the board (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5295: Adafruit NeoSlider I2C QT Slide Potentiometer with 4 NeoPixels - STEMMA QT / Qwiic",
+    "url": "https://www.adafruit.com/product/5295",
+    "used_for": "75mm slide pot, four NeoPixels, 0x30 to 0x3F addresses, board dimensions"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit NeoSlider: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-neoslider/pinouts",
+    "used_for": "through-hole pads VIN, GND, SCL, SDA, INT, UPDI; address jumpers A0-A3 from 0x30; ATtiny817 pins"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-NeoSlider-PCB, Adafruit NeoSlider.brd)",
+    "url": "https://github.com/adafruit/Adafruit-NeoSlider-PCB",
+    "used_for": "board outline, holes, the 6-pin header (silkscreen labels; the opposite header repeats the same nets), the ATtiny and NeoPixel positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-NeoSlider-PCB (Adafruit NeoSlider.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (JP5_1, JP5_2, JP5_3, JP5_4, JP5_5, JP5_6). The slide potentiometer's 75mm pad row is drawn but not listed as pins.",
+  "code": {
+   "title": "Find the NeoSlider on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_neoslider/find_neoslider.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-neoslider/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-neoslider/model.glb"
+ }
+}

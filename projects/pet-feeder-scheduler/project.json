@@ -1,0 +1,171 @@
+{
+  "id": "pet-feeder-scheduler",
+  "title": "Pet feeder with two daily meals",
+  "summary": "A DS1307 clock opens a servo hatch at two set times each day, a buzzer chirps, and the meal count is kept. Buttons set the two meal hours, and UP feeds by hand.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "clock",
+      "id": "ds1307"
+    },
+    {
+      "ref": "hatch",
+      "id": "servo-sg90"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "setb",
+      "id": "push-button"
+    },
+    {
+      "ref": "upb",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "clock:5V",
+      "to": "5V"
+    },
+    {
+      "from": "clock:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "clock:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "clock:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "hatch:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "hatch:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "hatch:SIG",
+      "to": "D9"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D8"
+    },
+    {
+      "from": "setb:1a",
+      "to": "D6"
+    },
+    {
+      "from": "setb:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "upb:1a",
+      "to": "D7"
+    },
+    {
+      "from": "upb:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Stage 1, the screen: wire the 16x2 LCD and its contrast pot as in the other LCD projects.",
+    "Stage 2, the clock: put a CR1220 coin cell in the DS1307 breakout and wire it to 5V, GND_1, SCL and SDA. Install RTClib. The first upload sets the clock.",
+    "Stage 3, the hatch: wire the SG90 servo: red to 5V, brown to GND_1, orange SIG to D9. Fit a flap to the servo horn so that a swing to 90 degrees and back drops a few pellets. Test the flap with an empty bowl first.",
+    "Stage 4, the chirp: the Grove buzzer on D8 (VCC 5V, GND GND_2) chirps at each meal.",
+    "Stage 5, the buttons: SET on D6 cycles the status and the two meal-hour screens; UP on D7 changes the hour on the set screens, and on the status screen it feeds now.",
+    "Stage 6, upload pet_feeder_scheduler.ino. The default meals are 07:00 and 18:00, and they are saved in EEPROM.",
+    "Stage 7, check: press UP on the status screen to feed now. The serial log prints each meal with its time. At each meal hour the hatch opens once."
+  ],
+  "code": {
+    "file": "code/pet_feeder_scheduler/pet_feeder_scheduler.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "RTClib",
+      "Servo",
+      "LiquidCrystal"
+    ]
+  }
+}

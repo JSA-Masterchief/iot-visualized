@@ -1,0 +1,131 @@
+{
+  "id": "ina219-led-current",
+  "title": "LED current meter",
+  "summary": "An INA219 sits in the power wire of an LED, and the LCD shows the current in milliamps and the supply voltage.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "ina",
+      "id": "ina219"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "ina:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "ina:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "ina:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "ina:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "ina:VINP",
+      "to": "5V"
+    },
+    {
+      "from": "ina:VINM",
+      "to": "led:A",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the INA219 power and I2C: VIN to 5V, GND to GND_1, SCL to SCL, SDA to SDA.",
+    "Put the INA219 in series with the LED: VIN+ (VINP) to 5V, VIN- (VINM) to the LED's anode through 220 Ohm, and the LED's cathode to GND_1. All the LED current now passes through the INA219's shunt.",
+    "Wire the 16x2 LCD in 4-bit mode with its contrast pot, as in the other LCD projects.",
+    "Install Adafruit INA219 and upload ina219_led_current.ino.",
+    "The LCD shows about 15 to 20 mA for a standard red LED through 220 Ohm. Change the resistor and the reading changes with it.",
+    "Unplug the 5V wire and the reading falls to zero: the INA219 only measures current that passes through it.",
+    "Try: add a second LED in parallel with the first. The current roughly doubles."
+  ],
+  "code": {
+    "file": "code/ina219_led_current/ina219_led_current.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit INA219",
+      "LiquidCrystal"
+    ]
+  }
+}

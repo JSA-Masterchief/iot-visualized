@@ -1,0 +1,340 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ch9102f",
+  "name": "CH9102F USB to serial bridge (QFN-24)",
+  "category": "ic",
+  "summary": "A USB to UART bridge with an internal clock, 4 Mbaud serial and a separate I/O supply (1.8 V to 5 V), in a 4 x 4 mm package. It is the chip on newer ESP32 boards and on Adafruit's CH9102F friend.",
+  "interfaces": [
+   "UART",
+   "USB"
+  ],
+  "specs": [
+   [
+    "Baud rate",
+    "50 bps to 4 Mbps (datasheet features)"
+   ],
+   [
+    "Supply (VDD5)",
+    "4.0 V to 5.5 V, or 3.0 V to 3.6 V with V3 tied to it (datasheet 6.2)"
+   ],
+   [
+    "I/O supply (VIO)",
+    "1.7 V to 5.5 V (datasheet 6.2)"
+   ],
+   [
+    "Clock",
+    "internal, no crystal (datasheet features)"
+   ],
+   [
+    "Package",
+    "QFN24, 4 x 4 mm, 0.5 mm pitch (datasheet section 3)"
+   ],
+   [
+    "Package",
+    "QFN-24"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "RI",
+    "name": "RI#",
+    "kind": "sig_in",
+    "text": "MODEM input, ring indicator, active low.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, connected to the ground of the USB bus.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "UDP",
+    "name": "UD+",
+    "kind": "io",
+    "text": "USB D+: connect directly to the USB socket, with no series resistor.",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": 3.3
+   },
+   {
+    "id": "UDM",
+    "name": "UD-",
+    "kind": "io",
+    "text": "USB D-: connect directly to the USB socket, with no series resistor.",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": 3.3
+   },
+   {
+    "id": "VIO",
+    "name": "VIO",
+    "kind": "power",
+    "text": "Power for the serial port I/O and the RST pin, 1.7 V to 5.5 V (datasheet 6.2). Use the same supply as the MCU. Needs a decoupling capacitor.",
+    "tags": [
+     "pin 5"
+    ],
+    "accepts": [
+     1.7,
+     5.5
+    ]
+   },
+   {
+    "id": "V3",
+    "name": "V3",
+    "kind": "analog",
+    "text": "Internal 3.3 V regulator output and core/USB supply input. With VDD5 above 3.6 V connect a 0.1 uF capacitor; below 3.6 V connect it to VDD5.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "VDD5",
+    "name": "VDD5",
+    "kind": "power",
+    "text": "Supply input: 4.0 V to 5.5 V with V3 on a capacitor, or 3.0 V to 3.6 V with V3 tied to it (datasheet 6.2). Needs a decoupling capacitor.",
+    "tags": [
+     "pin 7"
+    ],
+    "accepts": [
+     3.0,
+     5.5
+    ]
+   },
+   {
+    "id": "VBUS",
+    "name": "VBUS",
+    "kind": "sig_in",
+    "text": "USB VBUS status detection input, with a built-in pull-down.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "RST",
+    "name": "RST#",
+    "kind": "sig_in",
+    "text": "External reset input, active low, built-in pull-up.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "ACT",
+    "name": "ACT#",
+    "kind": "sig_out",
+    "text": "USB configuration complete status output, active low.",
+    "tags": [
+     "pin 10"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "WAKEUP",
+    "name": "WAKEUP / GPIO3",
+    "kind": "io",
+    "text": "USB wake-up event input (active low, built-in pull-up) or GPIO3 set by the driver.",
+    "tags": [
+     "pin 11"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "TNOW",
+    "name": "TNOW / GPIO2",
+    "kind": "io",
+    "text": "Serial transmit in progress (active high): the RS-485 direction signal. Or GPIO2.",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RXS",
+    "name": "RXS / GPIO1",
+    "kind": "io",
+    "text": "RXD receive status output, or GPIO1.",
+    "tags": [
+     "pin 13"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "TXS",
+    "name": "TXS / GPIO0",
+    "kind": "io",
+    "text": "TXD transmit status output, or GPIO0.",
+    "tags": [
+     "pin 14"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SUSPENDN",
+    "name": "SUSPEND#",
+    "kind": "sig_out",
+    "text": "USB suspend state output, active low: high in normal operation.",
+    "tags": [
+     "pin 15"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "GPIO4",
+    "name": "GPIO4",
+    "kind": "io",
+    "text": "General purpose I/O set by the driver software.",
+    "tags": [
+     "pin 16"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "SUSPEND",
+    "name": "SUSPEND",
+    "kind": "sig_out",
+    "text": "USB suspend state output, active high: low in normal operation.",
+    "tags": [
+     "pin 17"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "CTS",
+    "name": "CTS#",
+    "kind": "sig_in",
+    "text": "MODEM input, clear to send, active low.",
+    "tags": [
+     "pin 18"
+    ]
+   },
+   {
+    "id": "RTS",
+    "name": "RTS#",
+    "kind": "sig_out",
+    "text": "MODEM output, request to send, active low.",
+    "tags": [
+     "pin 19"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RXD",
+    "name": "RXD",
+    "kind": "sig_in",
+    "text": "UART receive data input, with an internal pull-up. Goes to the TX pin of the target.",
+    "tags": [
+     "pin 20"
+    ]
+   },
+   {
+    "id": "TXD",
+    "name": "TXD",
+    "kind": "sig_out",
+    "text": "UART transmit data output, idle high. Goes to the RX pin of the target.",
+    "tags": [
+     "pin 21"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "DSR",
+    "name": "DSR#",
+    "kind": "sig_in",
+    "text": "MODEM input, data set ready, active low.",
+    "tags": [
+     "pin 22"
+    ]
+   },
+   {
+    "id": "DTR",
+    "name": "DTR#",
+    "kind": "sig_out",
+    "text": "MODEM output, data terminal ready, active low.",
+    "tags": [
+     "pin 23"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "DCD",
+    "name": "DCD#",
+    "kind": "sig_in",
+    "text": "MODEM input, data carrier detect, active low.",
+    "tags": [
+     "pin 24"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A USB full-speed device engine, a UART with flow control and an EEPROM for the USB descriptors."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The serial I/O voltage comes from VIO, not VDD5: connect VIO to the same supply as your MCU (1.8 V to 5 V) and the signals match it. UD+, UD- and VBUS use the internal V3 supply instead.",
+   "V3 needs a 0.1 uF capacitor when VDD5 is 5 V, and is tied to VDD5 when VDD5 is 3.3 V.",
+   "The pad under the package is GND (pin 0 in the datasheet): optional but recommended. The other GND pin is required.",
+   "TXD and RXD cross: TXD goes to the target's RX pin and RXD to its TX pin. TNOW can drive an RS-485 direction pin."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VDD5",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VIO",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "TXD",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "RXD",
+    "to": "arduino-uno-r3:D11"
+   }
+  ],
+  "sources": [
+   {
+    "label": "WCH CH9102 datasheet V1C (Akizuki Denshi copy)",
+    "url": "https://akizukidenshi.com/goodsaffix/ch9102.pdf",
+    "used_for": "pin definitions (section 4, QFN24 column, pages 2 to 4), features and packages (pages 1 and 2), electrical parameters (table 6.2, page 8)"
+   },
+   {
+    "label": "KiCad footprint QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DFN_QFN.pretty/QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm footprint (exact pad geometry). The body is the nominal QFN-24 outline; the marking is illustrative. Pin numbers and names follow the WCH datasheet. QFN24 numbering from the datasheet's pin definition table; the exposed pad (pin 0) is GND. Pin 1 is at the top left of the footprint.",
+  "code": {
+   "title": "Echo bytes from the chip",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ch9102f_echo/ch9102f_echo.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ch9102f/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ch9102f/model.glb"
+ }
+}

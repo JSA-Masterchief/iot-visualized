@@ -1,0 +1,60 @@
+{
+  "id": "nano-ds1307-clock-lamp",
+  "title": "Night lamp on a clock",
+  "summary": "A DS1307 clock switches an LED lamp on from 22:00 to 06:00 each night, with no sensor needed.",
+  "level": "beginner",
+  "board": "arduino-nano",
+  "parts": [
+    {
+      "ref": "rtc",
+      "id": "ds1307"
+    },
+    {
+      "ref": "lamp",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "rtc:5V",
+      "to": "5V"
+    },
+    {
+      "from": "rtc:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "rtc:SCL",
+      "to": "A5"
+    },
+    {
+      "from": "rtc:SDA",
+      "to": "A4"
+    },
+    {
+      "from": "lamp:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lamp:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the DS1307 breakout: 5V to 5V, GND to GND_1, SCL to A5, SDA to A4. Put a CR1220 coin cell in it so the time is kept.",
+    "Wire the LED: anode to D9 through 220 Ohm, cathode to GND_2.",
+    "Install RTClib. Upload nano_ds1307_clock_lamp.ino. The first upload sets the clock to your computer's time.",
+    "Open the Serial Monitor at 9600 baud. It prints the time each second and says whether the lamp is on.",
+    "The lamp is on between 22:00 and 06:00. To test it now, change LAMP_ON_HOUR and LAMP_OFF_HOUR to the current hour.",
+    "The DS1307 can gain or lose up to 2 seconds a day, so check it against a phone clock now and then.",
+    "Try: a second LED on D10 that comes on for the morning from 06:00 to 07:00."
+  ],
+  "code": {
+    "file": "code/nano_ds1307_clock_lamp/nano_ds1307_clock_lamp.ino",
+    "fqbn": "arduino:avr:nano",
+    "libraries": [
+      "RTClib"
+    ]
+  }
+}

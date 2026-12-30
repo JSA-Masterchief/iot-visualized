@@ -1,0 +1,125 @@
+{
+ "id": "tlv9061",
+ "name": "TLV9061 10 MHz rail-to-rail op amp (SOT-23-5)",
+ "category": "ic",
+ "summary": "A low-cost 10 MHz CMOS op amp with rail-to-rail input and output that runs from 1.8 V to 5.5 V.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "1.8 V to 5.5 V (datasheet table 6.3)"
+  ],
+  [
+   "Gain bandwidth",
+   "10 MHz (datasheet features)"
+  ],
+  [
+   "Quiescent current",
+   "538 uA (datasheet features)"
+  ],
+  [
+   "Input bias current",
+   "0.5 pA (datasheet features)"
+  ],
+  [
+   "Package",
+   "SOT-23-5"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OUT",
+   "name": "OUT",
+   "kind": "sig_out",
+   "text": "Output. Rail-to-rail swing.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VNEG",
+   "name": "V-",
+   "kind": "gnd",
+   "text": "Negative supply, or ground for single-supply operation.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "INP",
+   "name": "IN+",
+   "kind": "sig_in",
+   "text": "Non-inverting input. Rail-to-rail input range.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "INN",
+   "name": "IN-",
+   "kind": "sig_in",
+   "text": "Inverting input.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "VPOS",
+   "name": "V+",
+   "kind": "power",
+   "text": "Positive supply, 1.8 V to 5.5 V (datasheet 6.3).",
+   "tags": [
+    "pin 5",
+    "1.8-5.5 V"
+   ],
+   "accepts": [
+    1.8,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Single CMOS op amp with rail-to-rail input and output (TI datasheet)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "The DBV SOT-23-5 order is OUT, V-, IN+, IN-, V+. The SC70 (DCK) package of the same part uses a different order (IN+, V-, IN-, OUT, V+): check the package.",
+  "The TLV9061S in the same family has a shutdown pin in a 6-pin package; this model is the plain 5-pin TLV9061.",
+  "Maximum supply 5.5 V. Do not use it at 9 V or 12 V."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOT-23-5 footprint (exact pad geometry). The body is the nominal SOT-23-5 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet. Pin order is for the DBV package (figure 5-1); the SC70 package of the same part has a different order.",
+ "sources": [
+  {
+   "label": "TI TLV9061/TLV9062/TLV9064 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv9061.pdf",
+   "used_for": "Figure 5-1 and Table 5-1 TLV9061 pin functions (DBV/DRL 5-pin SOT-23: 1 OUT, 2 V-, 3 IN+, 4 IN-, 5 V+), table 6.3 supply range 1.8 V to 5.5 V, features list"
+  },
+  {
+   "label": "KiCad footprint SOT-23-5",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Op amp, not wired",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/tlv9061_note/tlv9061_note.ino"
+ }
+}

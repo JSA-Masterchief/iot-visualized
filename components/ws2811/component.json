@@ -1,0 +1,169 @@
+{
+ "id": "ws2811",
+ "name": "WS2811 3-channel LED driver (DIP-8)",
+ "category": "ic",
+ "summary": "A one-wire LED driver with three constant-current outputs and 256 gray levels each. It is the chip inside many 12 V pixel strings and in the common 5 V pixel nodes.",
+ "interfaces": [
+  "Serial",
+  "PWM"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.5 V to 5.5 V (datasheet electrical characteristics)"
+  ],
+  [
+   "Output voltage",
+   "up to 12 V on the outputs (datasheet features)"
+  ],
+  [
+   "Data rate",
+   "400 kbps and 800 kbps (datasheet features)"
+  ],
+  [
+   "Reset",
+   "low for more than 50 us (datasheet)"
+  ],
+  [
+   "Package",
+   "DIP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OUTR",
+   "name": "OUTR",
+   "kind": "analog",
+   "text": "Red output: a constant-current sink (about 18.5 mA) with PWM. The LED cathode goes here.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "OUTG",
+   "name": "OUTG",
+   "kind": "analog",
+   "text": "Green output, constant-current sink.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "OUTB",
+   "name": "OUTB",
+   "kind": "analog",
+   "text": "Blue output, constant-current sink.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "DOUT",
+   "name": "DOUT",
+   "kind": "sig_out",
+   "text": "Data out to the next WS2811 in the chain (re-shaped).",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "DIN",
+   "name": "DIN",
+   "kind": "sig_in",
+   "text": "Data input, one-wire NRZ at 400 kHz or 800 kHz.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "SET",
+   "name": "SET",
+   "kind": "sig_in",
+   "text": "Speed select: connect to VDD for the low-speed (400 kHz) mode, leave it open for the high-speed mode (800 kHz).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 4.5 V to 5.5 V (datasheet electrical characteristics).",
+   "tags": [
+    "pin 8"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A signal re-shaping stage, a 24-bit shift register and three PWM constant-current drivers."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The outputs sink current to ground: connect the LED anodes to the LED supply (up to 12 V) and the cathodes to OUTR, OUTG, OUTB.",
+  "The input threshold is 0.7 x VDD, which is 3.5 V at 5 V: a 3.3 V board needs a level shifter.",
+  "The colour order of the 24-bit data is R, G, B for the chip, but the wiring on a strip (which LED is on which output) decides the real order.",
+  "This is only the driver. On a pixel strip, the 12 V versions have a resistor in series with the VDD pin so the chip runs from 12 V; do not feed the bare chip 12 V."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the Worldsemi datasheet. DIP-8 outline. Pin function table from the datasheet; the SOP8 package has the same numbers.",
+ "sources": [
+  {
+   "label": "Worldsemi WS2811 datasheet (Adafruit copy)",
+   "url": "https://cdn-shop.adafruit.com/datasheets/WS2811.pdf",
+   "used_for": "pin function table (DIP8/SOP8, page 2), electrical characteristics (4.5 V to 5.5 V, VIH 0.7 VDD, 18.5 mA), data rate and timing (page 3)"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Drive one pixel (Adafruit NeoPixel)",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "Adafruit NeoPixel"
+  ],
+  "file": "code/ws2811_pixel/ws2811_pixel.ino"
+ },
+ "wiring": [
+  {
+   "pin": "DIN",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

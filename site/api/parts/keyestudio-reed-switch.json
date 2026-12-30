@@ -1,0 +1,104 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "keyestudio-reed-switch",
+  "name": "Keyestudio reed switch module (Ks0038)",
+  "category": "sensor",
+  "summary": "A glass reed switch on a board, with a three-wire interface. It closes when a magnet comes near, so it works for doors, counters and limit stops.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Working voltage",
+    "3.3 V to 5 V (wiki)"
+   ],
+   [
+    "Working current",
+    "20 mA or more (wiki: 20mA)"
+   ],
+   [
+    "Working temperature",
+    "-10 C to +50 C (wiki)"
+   ],
+   [
+    "Detection distance",
+    "10 mm or less (wiki)"
+   ],
+   [
+    "IO interface",
+    "3 wires, -/+/S (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "NEG",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Negative supply (wiki: the three-wire interface is -/+/S; the wiki text does not give pin numbers).",
+    "tags": []
+   },
+   {
+    "id": "POS",
+    "name": "+",
+    "kind": "power",
+    "text": "Positive supply, 3.3 V to 5 V (wiki: working voltage DC 3.3V-5V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "SIG",
+    "name": "S",
+    "kind": "sig_out",
+    "text": "Signal from the reed contact (wiki: S). The wiki gives no output level, so the drive level is not stated.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "reed_capsule",
+    "name": "Reed switch capsule",
+    "text": "The glass reed contact. It closes when a magnet is within about 10 mm (wiki: detection distance 10 mm or less)."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives no pin numbers and no output level. Check the signal with a meter before you rely on HIGH or LOW for one state.",
+   "The reed contact is inside a glass tube. A magnet of the wrong size or orientation may not close it, even inside the 10 mm the wiki gives.",
+   "Do not connect the module to a supply above 5 V. The wiki's working range is 3.3 V to 5 V."
+  ],
+  "wiring": [
+   {
+    "pin": "POS",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "NEG",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Keyestudio wiki: Ks0038 reed switch module",
+    "url": "https://wiki.keyestudio.com/Ks0038_keyestudio_Reed_Switch_Module",
+    "used_for": "specs (DC 3.3V-5V, 20mA or more, -10 to +50 C, 10 mm or less, 3 wire -/+/S)"
+   }
+  ],
+  "model_notes": "The three pin names are the wiki's -/+/S text; the header order follows that text because the wiki gives no pin numbers and the photo labels are not legible. The supply range, current, temperature and detection distance are from the wiki's specification. The capsule and outline are placed by eye.",
+  "code": {
+   "title": "Print the reed switch signal on D2",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_reed/read_reed.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/keyestudio-reed-switch/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/keyestudio-reed-switch/model.glb"
+ }
+}

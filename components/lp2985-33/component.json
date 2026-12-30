@@ -1,0 +1,132 @@
+{
+ "id": "lp2985-33",
+ "name": "LP2985-33 3.3 V low-noise LDO (SOT-23-5)",
+ "category": "power",
+ "summary": "A 150 mA, 3.3 V low-noise LDO in SOT-23-5 with shutdown and a noise-bypass pin.",
+ "interfaces": [],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Output",
+   "3.3 V fixed (LP2985-33)"
+  ],
+  [
+   "Output current",
+   "150 mA (datasheet features)"
+  ],
+  [
+   "Input",
+   "2.5 V to 16 V new chip; 2.2 V legacy (Recommended Operating Conditions)"
+  ],
+  [
+   "Noise",
+   "30 uVrms with 10 nF bypass (datasheet features)"
+  ],
+  [
+   "Quiescent current",
+   "71 uA at no load, new chip (datasheet features)"
+  ],
+  [
+   "Package",
+   "SOT-23-5"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "IN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Input. Recommended: 2.5 V to 16 V for the new chip (2.2 V to 16 V for the legacy chip). Use 1 uF or more.",
+   "tags": [
+    "pin 1",
+    "pin 1"
+   ],
+   "accepts": [
+    2.5,
+    16.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Tie it to the negative side of the input, the output capacitor and the load.",
+   "tags": [
+    "pin 2",
+    "pin 2"
+   ]
+  },
+  {
+   "id": "ON_OFF",
+   "name": "ON/OFF",
+   "kind": "sig_in",
+   "text": "Enable: high turns the LDO on, low turns it off. Tie to VIN if unused.",
+   "tags": [
+    "pin 3",
+    "pin 3"
+   ]
+  },
+  {
+   "id": "BYPASS",
+   "name": "BYPASS",
+   "kind": "analog",
+   "text": "Bypass pin: a 10 nF capacitor to ground gives the low-noise figure (30 uVrms).",
+   "tags": [
+    "pin 4",
+    "pin 4"
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "VOUT",
+   "kind": "power",
+   "text": "Regulated 3.3 V output. 2.2 uF or more to ground.",
+   "tags": [
+    "pin 5",
+    "pin 5"
+   ],
+   "volts": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Reference, error amplifier and pass transistor with a bypass node."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "ON/OFF is pin 3 and must not float: tie it to VIN to keep the part on.",
+  "Pin 4 is BYPASS (a capacitor to ground), not NC.",
+  "The output needs 2.2 uF or more (pin table); an output capacitor of 1 uF effective is the floor.",
+  "Newer TI silicon and the legacy die differ in input minimum (2.5 V vs 2.2 V)."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOT-23-5 footprint (exact pad geometry). The body is the nominal SOT-23-5 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet.",
+ "sources": [
+  {
+   "label": "TI LP2985 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lp2985.pdf",
+   "used_for": "Figure 4-1 / Table 4-1 DBV 5-pin SOT-23 (1 VIN, 2 GND, 3 ON/OFF, 4 BYPASS, 5 VOUT), 5.3 Recommended Operating Conditions, features"
+  },
+  {
+   "label": "KiCad footprint SOT-23-5",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Check the output rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_lp2985_33/check_lp2985_33.ino"
+ }
+}

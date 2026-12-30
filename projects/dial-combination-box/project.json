@@ -1,0 +1,163 @@
+{
+  "id": "dial-combination-box",
+  "title": "Dial combination lock box",
+  "summary": "A rotary encoder dials a three-digit combination. A correct code turns a servo latch and lights a green LED for 10 seconds, three wrong codes lock the dial for 30 seconds, and a long press opens a code-change mode.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "knob",
+      "id": "rotary-encoder"
+    },
+    {
+      "ref": "latch",
+      "id": "servo-sg90"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "ok",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "knob:A",
+      "to": "D6"
+    },
+    {
+      "from": "knob:B",
+      "to": "D7"
+    },
+    {
+      "from": "knob:C",
+      "to": "GND_1"
+    },
+    {
+      "from": "knob:SW1",
+      "to": "D8"
+    },
+    {
+      "from": "knob:SW2",
+      "to": "GND_2"
+    },
+    {
+      "from": "latch:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "latch:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "latch:SIG",
+      "to": "D9"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D10"
+    },
+    {
+      "from": "ok:A",
+      "to": "D13",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "ok:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Stage 1, the screen: wire the 16x2 LCD and its contrast pot as in the other LCD projects.",
+    "Stage 2, the dial: wire the rotary encoder: A to D6, B to D7, C to GND_1, SW1 (the press switch) to D8, SW2 to GND_2. Check that turning it counts digits up and down.",
+    "Stage 3, the latch: wire the SG90 servo: red to 5V, brown to GND_1, orange SIG to D9. Mount a small arm on the servo that drops into a catch on the box. The sketch uses 0 degrees for locked and 90 for open; adjust LOCKED_ANGLE and OPEN_ANGLE to your catch.",
+    "Stage 4, the sounds and light: the Grove buzzer on D10 (VCC 5V, GND GND_2) and the green LED on D13 through 220 Ohm, cathode to GND_2.",
+    "Stage 5, upload dial_combination_box.ino. Install Servo. The first code is 1-2-3; it is saved in EEPROM after you change it.",
+    "Stage 6, use it: turn to each digit and press to accept it. After three digits the box checks them. Right: the latch opens and the LED lights. Wrong: a buzz, and three wrong codes lock the dial for 30 seconds.",
+    "Stage 7, change the code: while the box is open, hold the press for about 2 seconds. Enter the new three digits. The new code is saved."
+  ],
+  "code": {
+    "file": "code/dial_combination_box/dial_combination_box.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Servo",
+      "LiquidCrystal"
+    ]
+  }
+}

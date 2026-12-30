@@ -1,0 +1,126 @@
+{
+  "id": "74hc4051-four-knob-scanner",
+  "title": "Four knobs, one analog pin",
+  "summary": "A 74HC4051 multiplexer connects four pots to the Uno's A0 one at a time, and the Serial Monitor prints all four values.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "mux",
+      "id": "cd74hc4051"
+    },
+    {
+      "ref": "p0",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "p1",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "p2",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "p3",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "mux:S0",
+      "to": "D2"
+    },
+    {
+      "from": "mux:S1",
+      "to": "D3"
+    },
+    {
+      "from": "mux:S2",
+      "to": "D4"
+    },
+    {
+      "from": "mux:EN",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "mux:COM",
+      "to": "A0"
+    },
+    {
+      "from": "mux:VEE",
+      "to": "GND_1"
+    },
+    {
+      "from": "mux:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "mux:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "p0:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "p0:CW",
+      "to": "5V"
+    },
+    {
+      "from": "p0:WIPER",
+      "to": "mux:CH0"
+    },
+    {
+      "from": "p1:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "p1:CW",
+      "to": "5V"
+    },
+    {
+      "from": "p1:WIPER",
+      "to": "mux:CH1"
+    },
+    {
+      "from": "p2:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "p2:CW",
+      "to": "5V"
+    },
+    {
+      "from": "p2:WIPER",
+      "to": "mux:CH2"
+    },
+    {
+      "from": "p3:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "p3:CW",
+      "to": "5V"
+    },
+    {
+      "from": "p3:WIPER",
+      "to": "mux:CH3"
+    }
+  ],
+  "steps": [
+    "Wire the 74HC4051: S0 to D2, S1 to D3, S2 to D4, COM to A0. Tie EN to GND_1 (it is active low, so this keeps the switch on). VEE to GND_1, GND to GND_2, VCC to 5V.",
+    "Wire the four pots: each one has its ends on GND_1 and 5V, and its middle pin on channels CH0, CH1, CH2 and CH3.",
+    "Upload knob_scanner_74hc4051.ino and open the Serial Monitor at 9600 baud.",
+    "Turn one knob at a time: only its number changes. The four numbers print on one line every half second.",
+    "The sketch waits a few microseconds after each channel change before it reads A0, so the value settles.",
+    "A closed channel has some resistance, so readings are good for a knob or a slow sensor but not for precise measurement.",
+    "Try: add a fifth pot on CH4 and read five values."
+  ],
+  "code": {
+    "file": "code/74hc4051_four_knob_scanner/74hc4051_four_knob_scanner.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

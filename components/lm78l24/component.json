@@ -1,0 +1,100 @@
+{
+ "id": "lm78l24",
+ "name": "LM78L24 24 V regulator (100 mA)",
+ "category": "power",
+ "summary": "A 100 mA regulator that makes 24 V from about 27 V to 38 V in, in a TO-92.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Output",
+   "24 V (fixed)"
+  ],
+  [
+   "Output current",
+   "100 mA (datasheet title/features)"
+  ],
+  [
+   "Input",
+   "27 V to 38 V (27 V to 38 V Output Voltage row, MC78L24AC p.6)"
+  ],
+  [
+   "Dropout",
+   "1.7 V typ (MC78L00A electrical table)"
+  ],
+  [
+   "Package",
+   "TO-92"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OUT",
+   "name": "Output",
+   "kind": "power",
+   "text": "Regulated 24 V output, 100 mA maximum. The datasheet test circuit uses a 0.1 uF output capacitor and a 0.33 uF input capacitor.",
+   "tags": [
+    "pin 1"
+   ],
+   "volts": 24.0
+  },
+  {
+   "id": "GND",
+   "name": "Ground",
+   "kind": "gnd",
+   "text": "Common ground for input and output.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "IN",
+   "name": "Input",
+   "kind": "power",
+   "text": "Unregulated input, 27 V to 38 V (27 V to 38 V Output Voltage row, MC78L24AC p.6). Add a 0.33 uF capacitor here if the supply is far away.",
+   "tags": [
+    "pin 3"
+   ],
+   "accepts": [
+    27.0,
+    38.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Regulator chip",
+   "text": "A regulator with internal current limiting and thermal shutdown. It needs no external parts for basic use."
+  }
+ ],
+ "gotchas": [
+  "Pin order on the TO-92 is Output 1, Ground 2, Input 3. It is the reverse of the 79L order and not the 78xx TO-220 order: check the flat face and numbers before wiring.",
+  "Heat: (input - 24 V) x 0.1 A is wasted as heat; at the top of the input range it is far above what a TO-92 can shed without derating.",
+  "The input must stay inside the window (27 V to 38 V, 27 V to 38 V Output Voltage row, MC78L24AC p.6) for the output to hold 24 V.",
+  "Several grades exist (AC/AB): the limits in the datasheet table can differ by grade."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92_Inline footprint (exact for the pads). The pin order (Output 1, Ground 2, Input 3) follows the drawing on page 1 of the onsemi MC78L00A datasheet. The body outline is approximate.",
+ "sources": [
+  {
+   "label": "onsemi MC78L00A / NCV78L00A datasheet (PDF)",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc78l00a-d.pdf",
+   "used_for": "TO-92 pin drawing p.1 (1 Output, 2 Ground, 3 Input), 24 V output, input window 27 to 38 V (27 V to 38 V Output Voltage row, MC78L24AC p.6), dropout 1.7 V"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Check the 24 V rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_78l24_rail/check_78l24_rail.ino"
+ }
+}

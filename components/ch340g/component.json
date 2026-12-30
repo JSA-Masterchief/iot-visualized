@@ -1,0 +1,251 @@
+{
+ "id": "ch340g",
+ "name": "CH340G USB to serial bridge (SOP-16)",
+ "category": "ic",
+ "summary": "A USB to serial UART bridge in the 16-pin SOP package. It needs a 12 MHz crystal, and it is the chip on most cheap Nano clones and USB-serial adapters.",
+ "interfaces": [
+  "UART",
+  "USB"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply 5 V mode",
+   "VCC 4.0 V to 5.3 V (datasheet table 6.2)"
+  ],
+  [
+   "Supply 3.3 V mode",
+   "2.9 V to 3.6 V (CH340G), V3 tied to VCC (datasheet table 6.3)"
+  ],
+  [
+   "Baud rate",
+   "50 bps to 2 Mbps (datasheet features)"
+  ],
+  [
+   "Clock",
+   "external 12 MHz crystal on XI and XO (datasheet 5.1)"
+  ],
+  [
+   "Operating temperature",
+   "-40 to 85 C (CH340G) (datasheet table 6.1)"
+  ],
+  [
+   "Package",
+   "SOIC-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, connected to the ground of the USB bus.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "TXD",
+   "name": "TXD",
+   "kind": "sig_out",
+   "text": "Serial data output. Goes to the RX pin of the board you talk to.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "RXD",
+   "name": "RXD",
+   "kind": "sig_in",
+   "text": "Serial data input, with built-in controllable pull-up and pull-down. Goes to the TX pin of the board.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "V3",
+   "name": "V3",
+   "kind": "analog",
+   "text": "At 5 V supply: connect a 0.1 uF capacitor from V3 to ground. At 3.3 V supply: connect V3 directly to VCC.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "UDP",
+   "name": "UD+",
+   "kind": "io",
+   "text": "USB D+: connect directly to the D+ wire of the USB socket, no series resistor.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "UDM",
+   "name": "UD-",
+   "kind": "io",
+   "text": "USB D-: connect directly to the D- wire of the USB socket, no series resistor.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "XI",
+   "name": "XI",
+   "kind": "analog",
+   "text": "Crystal oscillator input: connect a 12 MHz crystal between XI and XO, with a load capacitor from each pin to ground (datasheet 5.1).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "XO",
+   "name": "XO",
+   "kind": "analog",
+   "text": "Crystal oscillator output: the other side of the 12 MHz crystal.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "CTS",
+   "name": "CTS#",
+   "kind": "sig_in",
+   "text": "MODEM input, clear to send, active low.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "DSR",
+   "name": "DSR#",
+   "kind": "sig_in",
+   "text": "MODEM input, data set ready, active low.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "RI",
+   "name": "RI#",
+   "kind": "sig_in",
+   "text": "MODEM input, ring indicator, active low.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "DCD",
+   "name": "DCD#",
+   "kind": "sig_in",
+   "text": "MODEM input, carrier detect, active low.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "DTR",
+   "name": "DTR#",
+   "kind": "sig_out",
+   "text": "MODEM output, data terminal ready, active low. Through a 100 nF capacitor to a board's RESET pin it gives auto-reset for programming.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "RTS",
+   "name": "RTS#",
+   "kind": "sig_out",
+   "text": "MODEM output, request to send, active low.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "R232",
+   "name": "R232",
+   "kind": "sig_in",
+   "text": "Auxiliary RS232 enable, active high, built-in pull-down. Leave open or low for 3.3 V/5 V UART levels.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply: 4.0 V to 5.3 V in 5 V mode, 2.9 V to 3.6 V in 3.3 V mode (datasheet 6.2 and 6.3). Needs a 0.1 uF decoupling capacitor.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    2.9,
+    5.3
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A full-speed USB device engine, a UART and a MODEM-signal block."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "The CH340G needs a 12 MHz crystal with two 22 pF load capacitors on pins 7 and 8. The CH340C does not.",
+  "Pin 4 (V3) is a capacitor pin at 5 V and a supply input at 3.3 V: at 5 V connect 0.1 uF to ground; at 3.3 V connect it to VCC.",
+  "TXD and RXD are the chip's own signals: TXD goes to the RX pin of the target and RXD to its TX pin.",
+  "The DTR# pin through a 100 nF capacitor to RESET gives the auto-reset that Arduino IDE upload expects."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOIC-16_3.9x9.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-16 outline; the marking is illustrative. Pin numbers and names follow the WCH datasheet. Pin numbers are the SOP16 column of the datasheet's pin table.",
+ "sources": [
+  {
+   "label": "WCH CH340 datasheet V3D",
+   "url": "https://www.wch-ic.com/download/file?id=79",
+   "used_for": "SOP-16 pin numbers (pin table, section 4), supply and electrical parameters (tables 6.1 to 6.3), package list (section 3), clock (section 5.1)"
+  },
+  {
+   "label": "KiCad footprint SOIC-16_3.9x9.9mm_P1.27mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-16_3.9x9.9mm_P1.27mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Echo bytes from the chip",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ch340g_echo/ch340g_echo.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "TXD",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "RXD",
+   "to": "arduino-uno-r3:D11"
+  }
+ ]
+}

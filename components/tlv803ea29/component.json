@@ -1,0 +1,111 @@
+{
+ "id": "tlv803ea29",
+ "name": "TLV803EA29 2.93 V supervisor (SOT-23-3, DBZ)",
+ "category": "power",
+ "summary": "A 250 nA open-drain supervisor in SOT-23-3: 2.93 V threshold, 200 ms reset delay, pin 1 = GND.",
+ "interfaces": [],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Threshold",
+   "2.93 V (suffix 29)"
+  ],
+  [
+   "Reset delay",
+   "200 ms (suffix A)"
+  ],
+  [
+   "Supply current",
+   "250 nA typ (datasheet features)"
+  ],
+  [
+   "Supply",
+   "0.9 V to 6.5 V (Recommended Operating Conditions)"
+  ],
+  [
+   "Output",
+   "open-drain, active-low (TLV803E)"
+  ],
+  [
+   "Package",
+   "SOT-23-3"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Tie it to the negative side of the input, the output capacitor and the load.",
+   "tags": [
+    "pin 1",
+    "pin 1"
+   ]
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "sig_out",
+   "text": "Active-low open-drain reset: it pulls low when VDD falls below 2.93 V and stays low for 200 ms after it recovers. It needs a pull-up resistor.",
+   "tags": [
+    "pin 2",
+    "pin 2"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply voltage being monitored, 0.9 V to 6.5 V (Recommended Operating Conditions).",
+   "tags": [
+    "pin 3",
+    "pin 3"
+   ],
+   "accepts": [
+    0.9,
+    6.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A voltage comparator with a trimmed threshold, an open-drain output and a delay timer."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "The DBZ package has three pinouts (Pin 1 = GND, R, V): this model is the default one, TLV803EA29DBZR, pin 1 = GND, 2 = RESET, 3 = VDD. The R and V variants swap pins.",
+  "RESET is open-drain: add a pull-up (about 10 kOhm) or it will never go high.",
+  "The TLV809E is the push-pull version and the TLV810E has an active-high output.",
+  "Check the pinout letter in the part number before soldering."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOT-23-3 footprint (exact pad geometry). The body is the nominal SOT-23-3 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet.",
+ "sources": [
+  {
+   "label": "TI TLV803E / TLV809E / TLV810E datasheet SLVSES2J (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv803e.pdf",
+   "used_for": "Figure 6-1 (DBZ, Pin 1 = GND) and Table 6-1 pin functions (GND 1, RESET 2, VDD 3), device nomenclature (A = 200 ms, 29 = 2.93 V), 7.3 Recommended Operating Conditions, features"
+  },
+  {
+   "label": "KiCad footprint SOT-23-3",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-3.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Check the output rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_tlv803/check_tlv803.ino"
+ }
+}

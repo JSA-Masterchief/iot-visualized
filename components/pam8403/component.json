@@ -1,0 +1,230 @@
+{
+ "id": "pam8403",
+ "name": "PAM8403 3 W stereo class-D amplifier (SOP-16 chip)",
+ "category": "ic",
+ "summary": "A filterless class-D stereo amplifier: 3 W per channel into 4 ohm at 5 V. The speakers connect directly, with no output filter. The chip on the tiny PAM8403 amplifier boards.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.5 V to 5.5 V (datasheet)"
+  ],
+  [
+   "Output power",
+   "3 W at 10% THD into 4 ohm at 5 V (datasheet features)"
+  ],
+  [
+   "Efficiency",
+   "Up to 90% (datasheet features)"
+  ],
+  [
+   "Package",
+   "SOP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OUTLP",
+   "name": "+OUT_L",
+   "kind": "analog",
+   "text": "Left channel positive output. The speaker goes between +OUT_L and -OUT_L.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "PGND1",
+   "name": "PGND",
+   "kind": "gnd",
+   "text": "Power ground.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "OUTLN",
+   "name": "-OUT_L",
+   "kind": "analog",
+   "text": "Left channel negative output.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "PVDD1",
+   "name": "PVDD",
+   "kind": "power",
+   "text": "Power supply for the output stage, 2.5 V to 5.5 V (datasheet).",
+   "tags": [
+    "pin 4",
+    "2.5-5.5 V"
+   ],
+   "accepts": [
+    2.5,
+    5.5
+   ]
+  },
+  {
+   "id": "NMUTE",
+   "name": "MUTE",
+   "kind": "sig_in",
+   "text": "Mute control input, active low.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Analog supply, 2.5 V to 5.5 V (datasheet).",
+   "tags": [
+    "pin 6",
+    "2.5-5.5 V"
+   ],
+   "accepts": [
+    2.5,
+    5.5
+   ]
+  },
+  {
+   "id": "INL",
+   "name": "INL",
+   "kind": "analog",
+   "text": "Left channel audio input (through a coupling capacitor and input resistor).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VREF",
+   "name": "VREF",
+   "kind": "analog",
+   "text": "Internal analog reference. Connect a bypass capacitor to GND.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "INR",
+   "name": "INR",
+   "kind": "analog",
+   "text": "Right channel audio input.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Analog ground.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "NSHDN",
+   "name": "SHDN",
+   "kind": "sig_in",
+   "text": "Shutdown control input, active low.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "PVDD2",
+   "name": "PVDD",
+   "kind": "power",
+   "text": "Power supply for the output stage, 2.5 V to 5.5 V (datasheet).",
+   "tags": [
+    "pin 13",
+    "2.5-5.5 V"
+   ],
+   "accepts": [
+    2.5,
+    5.5
+   ]
+  },
+  {
+   "id": "OUTRN",
+   "name": "-OUT_R",
+   "kind": "analog",
+   "text": "Right channel negative output.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "PGND2",
+   "name": "PGND",
+   "kind": "gnd",
+   "text": "Power ground.",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "OUTRP",
+   "name": "+OUT_R",
+   "kind": "analog",
+   "text": "Right channel positive output.",
+   "tags": [
+    "pin 16"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Stereo class-D amplifier chip with PWM output stages (Diodes Inc. datasheet)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "The outputs are bridge-tied: each speaker goes between its + and - output pins. Do not connect either speaker wire to ground.",
+  "The datasheet says the recommended operating voltage is 5.5 V maximum. Four fresh AA cells (6 V) are too much for it.",
+  "The datasheet marks the part 'not recommended for new design', but the chip is everywhere on cheap boards.",
+  "Both PVDD pins (4 and 13), VDD (6) and the grounds (2, 11, 15) must all be connected."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOIC-16_3.9x9.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-16 outline; the marking is illustrative. Pin numbers and names follow the Diodes Inc. datasheet. The KiCad SOIC-16 3.9 x 9.9 mm footprint is used for the SOP-16 package (narrow-body, 1.27 mm pitch).",
+ "sources": [
+  {
+   "label": "Diodes PAM8403 datasheet DS36439 Rev 2-3 (PDF)",
+   "url": "https://www.diodes.com/assets/Datasheets/PAM8403.pdf",
+   "used_for": "Pin Descriptions table and typical application circuit (SOP-16: 1 +OUT_L, 2 PGND, 3 -OUT_L, 4 PVDD, 5 MUTE, 6 VDD, 7 INL, 8 VREF, 9 NC, 10 INR, 11 GND, 12 SHDN, 13 PVDD, 14 -OUT_R, 15 PGND, 16 +OUT_R), features list, supply range 2.5 V to 5.5 V"
+  },
+  {
+   "label": "KiCad footprint SOIC-16_3.9x9.9mm_P1.27mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-16_3.9x9.9mm_P1.27mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Audio amp, not wired",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/pam8403_note/pam8403_note.ino"
+ }
+}

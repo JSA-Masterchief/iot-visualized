@@ -1,0 +1,158 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mc34063a",
+  "name": "MC34063A DC-DC converter controller (DIP-8)",
+  "category": "power",
+  "summary": "A 1.5 A switching regulator controller that builds step-down, step-up or inverting converters with an inductor, a diode and a few parts.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Input",
+    "3.0 V to 40 V (datasheet features)"
+   ],
+   [
+    "Output switch current",
+    "up to 1.5 A (features)"
+   ],
+   [
+    "Reference",
+    "1.25 V, 2% (features and figure 1)"
+   ],
+   [
+    "Switching frequency",
+    "up to 100 kHz (features)"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SWC",
+    "name": "Switch Collector",
+    "kind": "analog",
+    "text": "Collector of the internal output switch (Q1). Up to 1.5 A.",
+    "tags": [
+     "pin 1",
+     "pin 1"
+    ]
+   },
+   {
+    "id": "SWE",
+    "name": "Switch Emitter",
+    "kind": "analog",
+    "text": "Emitter of the output switch.",
+    "tags": [
+     "pin 2",
+     "pin 2"
+    ]
+   },
+   {
+    "id": "CT",
+    "name": "Timing Capacitor",
+    "kind": "analog",
+    "text": "Timing capacitor to ground sets the switching frequency (up to 100 kHz).",
+    "tags": [
+     "pin 3",
+     "pin 3"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. Tie it to the negative side of the input, the output capacitor and the load.",
+    "tags": [
+     "pin 4",
+     "pin 4"
+    ]
+   },
+   {
+    "id": "CINV",
+    "name": "Comparator Inverting Input",
+    "kind": "sig_in",
+    "text": "Feedback input to the comparator; regulates to the internal 1.25 V reference through a divider from the output.",
+    "tags": [
+     "pin 5",
+     "pin 5"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 3.0 V to 40 V (datasheet features: operation from 3.0 V to 40 V input).",
+    "tags": [
+     "pin 6",
+     "pin 6"
+    ],
+    "accepts": [
+     3.0,
+     40.0
+    ]
+   },
+   {
+    "id": "IPK",
+    "name": "Ipk Sense",
+    "kind": "sig_in",
+    "text": "Peak current sense: a resistor from VCC to this pin sets the current limit.",
+    "tags": [
+     "pin 7",
+     "pin 7"
+    ]
+   },
+   {
+    "id": "DRVC",
+    "name": "Drive Collector",
+    "kind": "analog",
+    "text": "Collector of the driver transistor Q2 that drives the switch.",
+    "tags": [
+     "pin 8",
+     "pin 8"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Oscillator, comparator with 1.25 V reference, current limiter and a driver plus output switch."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The pins are not a regulator's IN, OUT, GND: it is a controller, the switch collector and emitter are pins 1 and 2 and the topology decides how they connect.",
+   "Pin 7 sense resistor sets the peak current: the datasheet's current-limit circuit trips on the voltage across it.",
+   "The datasheet's representative schematic prints the pin numbers in a bottom view; the numbers themselves are unchanged on the DIP-8 (pin 1 is next to the notch dot).",
+   "Frequency is 100 kHz at best, so inductors must be larger than for modern converters."
+  ],
+  "sources": [
+   {
+    "label": "onsemi MC34063A datasheet (PDF)",
+    "url": "https://www.onsemi.com/pdf/datasheet/mc34063a-d.pdf",
+    "used_for": "page 1 representative schematic and pin labels (1 Switch Collector, 2 Switch Emitter, 3 Timing Capacitor, 4 GND, 5 Comparator Inverting Input, 6 VCC, 7 Ipk Sense, 8 Drive Collector), features"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the onsemi datasheet. The 3.0 V to 40 V window is the features-list input range.",
+  "code": {
+   "title": "Check the output rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_mc34063a/check_mc34063a.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mc34063a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mc34063a/model.glb"
+ }
+}

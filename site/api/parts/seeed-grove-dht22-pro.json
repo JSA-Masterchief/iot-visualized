@@ -1,0 +1,129 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-dht22-pro",
+  "name": "Grove temperature and humidity sensor Pro (DHT22)",
+  "category": "sensor",
+  "summary": "A Grove board with a DHT22 that reads temperature and humidity on one digital line, D2 in the wiki. It reads a wider range than the DHT11.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Input voltage",
+    "3.3 V to 6 V (wiki electrical table)"
+   ],
+   [
+    "Measuring current",
+    "1 mA to 1.5 mA (wiki electrical table)"
+   ],
+   [
+    "Standby current",
+    "40 µA to 50 µA (wiki electrical table)"
+   ],
+   [
+    "Humidity measuring range",
+    "5 % to 99 % RH (wiki electrical table)"
+   ],
+   [
+    "Temperature measuring range",
+    "-40 °C to 80 °C (wiki electrical table)"
+   ],
+   [
+    "Humidity accuracy",
+    "±2 % RH (wiki electrical table)"
+   ],
+   [
+    "Temperature accuracy",
+    "±0.5 °C (wiki electrical table)"
+   ],
+   [
+    "Signal collecting period",
+    "2 s (wiki electrical table)"
+   ],
+   [
+    "Interface",
+    "digital (wiki electrical table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (black lead).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 3.3 V to 6 V (wiki electrical table).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     6.0
+    ]
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not connected (white lead, per the wiki's wiring table).",
+    "tags": []
+   },
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "io",
+    "text": "One-wire data on the yellow lead, wired to D2 in the wiki (DHT one-wire protocol).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "dht22",
+    "name": "DHT22 sensor",
+    "text": "DHT22 temperature and humidity sensor on a Grove board. Uses one data line."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives one reading every 2 seconds (signal collecting period 2 s). Do not poll faster.",
+   "The wiki gives 3.3 V to 6 V as the input range. Use the Uno's 5 V pin, as its wiring table does.",
+   "The wiki's measuring ranges are wider than the DHT11's: -40 to 80 °C and 5 to 99 % RH. The sketch's DHT22 type is needed for them."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove Temperature and Humidity Sensor Pro",
+    "url": "https://wiki.seeedstudio.com/Grove-Temperature_and_Humidity_Sensor_Pro/",
+    "used_for": "input 3.3-6 V, measuring 1-1.5 mA, standby 40-50 uA, RH 5-99 %, temperature -40 to 80 C, RH ±2 %, temperature ±0.5 C, 2 s period, digital signal, wiring table 5V red GND black NC white D2 yellow"
+   }
+  ],
+  "model_notes": "The wiki gives no board size, so the 20 x 40 mm outline is approximate. The socket order follows the wiki's wiring table (5V red, GND black, NC white, D2 yellow). The sketch uses the common DHT sensor library with the DHT22 type. [W9 review] The 20 x 40 mm board has Seeed's Grove outline from the 40.0 x 20.0 mm drawing rotated to put the socket at the bottom: R0.8 corners, three R2.0 ears round 2.2 mm holes and two 1.7 mm notches. The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+  "code": {
+   "title": "Read the DHT22 on D2",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "DHT sensor library"
+   ],
+   "file": "code/read_dht22_d2/read_dht22_d2.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-dht22-pro/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-dht22-pro/model.glb"
+ }
+}

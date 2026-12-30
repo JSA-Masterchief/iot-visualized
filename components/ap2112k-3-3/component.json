@@ -1,0 +1,136 @@
+{
+ "id": "ap2112k-3-3",
+ "name": "AP2112K-3.3 3.3 V LDO (SOT-23-5)",
+ "category": "power",
+ "summary": "A 600 mA, 3.3 V CMOS LDO with an enable pin in SOT-23-5, the regulator on many ESP8266/ESP32 boards.",
+ "interfaces": [],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Output",
+   "3.3 V, +/-1.5% (datasheet AP2112-3.3 table)"
+  ],
+  [
+   "Output current",
+   "600 mA min (datasheet features)"
+  ],
+  [
+   "Input",
+   "2.5 V to 6.0 V (Recommended Operating Conditions)"
+  ],
+  [
+   "Dropout",
+   "250 mV typ, 400 mV max at 600 mA (3.3 V table)"
+  ],
+  [
+   "Quiescent current",
+   "55 uA typ (datasheet features)"
+  ],
+  [
+   "Enable",
+   "VIH 1.5 V min, VIL 0.4 V max (3.3 V table)"
+  ],
+  [
+   "Package",
+   "SOT-23-5"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "IN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Input. Recommended operating supply 2.5 V to 6.0 V (datasheet Recommended Operating Conditions). For a 3.3 V output keep VIN at 3.6 V or more (dropout 250 mV typ at 600 mA).",
+   "tags": [
+    "pin 1",
+    "pin 1"
+   ],
+   "accepts": [
+    2.5,
+    6.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Tie it to the negative side of the input, the output capacitor and the load.",
+   "tags": [
+    "pin 2",
+    "pin 2"
+   ]
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Enable: high (1.5 V or more, up to 6.0 V) turns the output on, low (0.4 V or less) turns it off. There is a 3 MOhm pull-down inside, so a floating EN means off.",
+   "tags": [
+    "pin 3",
+    "pin 3"
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection (SOT25 pin table).",
+   "tags": [
+    "pin 4",
+    "pin 4"
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "VOUT",
+   "kind": "power",
+   "text": "Regulated 3.3 V output, 600 mA minimum. Use 1.0 uF ceramic or larger. When disabled the output is pulled to ground through about 60 ohm.",
+   "tags": [
+    "pin 5",
+    "pin 5"
+   ],
+   "volts": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Reference, error amplifier, pass transistor and an enable switch with output discharge."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "Pin 3 is EN, not NC: the SOT25 order is VIN, GND, EN, NC, VOUT. The SOT-89-5 and SO-8 versions number the pins differently.",
+  "EN has an internal pull-down (3 MOhm), so leave it floating and the output stays off. Tie EN to VIN to run always.",
+  "VIN cannot exceed 6.0 V (recommended operating range): this is not a 9 V or 12 V regulator.",
+  "Output current limit foldbacks to 50 mA on a short, so a load with big inrush can start badly."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOT-23-5 footprint (exact pad geometry). The body is the nominal SOT-23-5 outline; the marking is illustrative. Pin numbers and names follow the Diodes Inc. datasheet.",
+ "sources": [
+  {
+   "label": "Diodes Inc. AP2112 datasheet DS39724 (PDF)",
+   "url": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
+   "used_for": "pin assignments and pin descriptions (SOT25: 1 VIN, 2 GND, 3 EN, 4 NC, 5 VOUT), recommended operating conditions VIN 2.5 V to 6.0 V, AP2112-3.3 electrical table"
+  },
+  {
+   "label": "KiCad footprint SOT-23-5",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Check the output rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_ap2112k_33/check_ap2112k_33.ino"
+ }
+}

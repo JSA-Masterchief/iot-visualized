@@ -1,0 +1,133 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "xl6009",
+  "name": "XL6009 4 A boost/buck-boost converter (TO-263-5)",
+  "category": "power",
+  "summary": "The chip on the common 'XL6009 4 A boost' modules: 5 V to 32 V in, 400 kHz, 4 A switch, boost, buck-boost or inverting.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Input",
+    "5 V to 32 V (datasheet features and electrical table)"
+   ],
+   [
+    "Switch current limit",
+    "4 A (electrical table)"
+   ],
+   [
+    "Switching frequency",
+    "400 kHz (320 to 480 kHz, electrical table)"
+   ],
+   [
+    "Feedback",
+    "1.25 V (1.213 V to 1.287 V)"
+   ],
+   [
+    "Absolute maximum",
+    "VIN 36 V, switch pin 60 V"
+   ],
+   [
+    "Package",
+    "TO-263-5"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. Tie it to the negative side of the input, the output capacitor and the load.",
+    "tags": [
+     "pin 1",
+     "pin 1"
+    ]
+   },
+   {
+    "id": "EN",
+    "name": "EN",
+    "kind": "sig_in",
+    "text": "Enable: low turns the device off, high turns it on, floating defaults to high (datasheet). About 1.4 V on, 0.8 V off.",
+    "tags": [
+     "pin 2",
+     "pin 2"
+    ]
+   },
+   {
+    "id": "SW",
+    "name": "SW",
+    "kind": "analog",
+    "text": "Power switch output: the inductor and diode connect here. The metal tab is this same net and is at the switching voltage (up to 60 V).",
+    "tags": [
+     "pin 3",
+     "pin 3",
+     "tab"
+    ]
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Supply input, 5 V to 32 V (pin description and input operation voltage row). Bypass to GND with a large capacitor.",
+    "tags": [
+     "pin 4",
+     "pin 4"
+    ],
+    "accepts": [
+     5.0,
+     32.0
+    ]
+   },
+   {
+    "id": "FB",
+    "name": "FB",
+    "kind": "sig_in",
+    "text": "Feedback: a divider from the output sets VOUT against the 1.25 V feedback threshold.",
+    "tags": [
+     "pin 5",
+     "pin 5"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A current-mode DC-DC converter with an internal N-channel power MOSFET and fixed-frequency oscillator."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The metal tab is the SW node, not ground: bolting it to a grounded heatsink shorts the switch.",
+   "Pin order is GND, EN, SW, VIN, FB: VIN is pin 4 and FB pin 5.",
+   "Input maximum is 32 V in the electrical table (36 V absolute): not for 48 V.",
+   "Some modules sold as XL6009 are clones with different limits; this model follows XLSEMI's Rev 1.1 datasheet."
+  ],
+  "sources": [
+   {
+    "label": "XLSEMI XL6009 datasheet Rev 1.1 (PDF, Makerfabs-hosted copy)",
+    "url": "https://www.makerfabs.com/desfile/files/Makerfabs-XL6009.pdf",
+    "used_for": "Figure 2 pin configuration TO263-5L (1 GND, 2 EN, 3 SW, 4 VIN, 5 FB, metal tab SW) and Table 1, electrical characteristics: input 5 V to 32 V, 4 A, 400 kHz, VFB 1.25 V"
+   },
+   {
+    "label": "KiCad footprint TO-263-5_TabPin3",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/TO-263-5_TabPin3.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's TO-263-5_TabPin3 footprint (exact pad geometry). The body is the nominal TO-263-5 outline; the marking is illustrative. Pin numbers and names follow the XLSEMI datasheet.",
+  "code": {
+   "title": "Check the output rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_xl6009/check_xl6009.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/xl6009/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/xl6009/model.glb"
+ }
+}

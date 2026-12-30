@@ -1,0 +1,162 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "opa2140",
+  "name": "OPA2140 dual precision JFET op amp (SOIC-8)",
+  "category": "ic",
+  "summary": "Two high-precision JFET-input op amps: 120 uV offset, 11 MHz bandwidth, 20 V/us slew rate and low noise. Single supply 4.5 V to 36 V or dual +/-2.25 V to +/-18 V.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "4.5 V to 36 V single, or +/-2.25 V to +/-18 V dual (datasheet table 6.3)"
+   ],
+   [
+    "Gain bandwidth",
+    "11 MHz (datasheet description)"
+   ],
+   [
+    "Slew rate",
+    "20 V/us (datasheet features)"
+   ],
+   [
+    "Offset",
+    "120 uV (datasheet features)"
+   ],
+   [
+    "Noise",
+    "5.1 nV/rtHz (datasheet features)"
+   ],
+   [
+    "Package",
+    "SOIC-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUTA",
+    "name": "OUT A",
+    "kind": "sig_out",
+    "text": "Output of channel A. Rail-to-rail output.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "INAN",
+    "name": "-IN A",
+    "kind": "sig_in",
+    "text": "Inverting input of channel A.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "INAP",
+    "name": "+IN A",
+    "kind": "sig_in",
+    "text": "Non-inverting input of channel A.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VNEG",
+    "name": "V-",
+    "kind": "power",
+    "text": "Negative supply. Ground for a single supply; down to -18 V for a dual supply (datasheet 6.3).",
+    "tags": [
+     "pin 4",
+     "-18 to 0 V"
+    ],
+    "accepts": [
+     -18.0,
+     0.0
+    ]
+   },
+   {
+    "id": "INBP",
+    "name": "+IN B",
+    "kind": "sig_in",
+    "text": "Non-inverting input of channel B.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "INBN",
+    "name": "-IN B",
+    "kind": "sig_in",
+    "text": "Inverting input of channel B.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "OUTB",
+    "name": "OUT B",
+    "kind": "sig_out",
+    "text": "Output of channel B.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VPOS",
+    "name": "V+",
+    "kind": "power",
+    "text": "Positive supply: +2.25 V to +18 V for a dual supply, or 4.5 V to 36 V total for a single supply (datasheet 6.3).",
+    "tags": [
+     "pin 8",
+     "2.25-36 V"
+    ],
+    "accepts": [
+     2.25,
+     36.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two JFET-input precision op amps (TI datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The V- pin is not ground in a dual-supply design. Check which supply you use before connecting pin 4 to 0 V.",
+   "The pin order is the standard dual op amp order (OUT A, -IN A, +IN A, V-, +IN B, -IN B, OUT B, V+).",
+   "A low input bias current needs clean boards: leakage across a dirty PCB can swamp it.",
+   "Use the OPA140 if you only need one amplifier: it has the NC pins of a single-channel part."
+  ],
+  "sources": [
+   {
+    "label": "TI OPA140/OPA2140/OPA4140 datasheet SBOS498F (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/opa2140.pdf",
+    "used_for": "Table 5-2 pin functions: OPA2140 (D, DGK, DRG: OUT A 1, -IN A 2, +IN A 3, V- 4, +IN B 5, -IN B 6, OUT B 7, V+ 8), table 6.3 supply voltage, features list"
+   },
+   {
+    "label": "KiCad footprint SOIC-8_3.9x4.9mm_P1.27mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOIC-8_3.9x4.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-8 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet.",
+  "code": {
+   "title": "Op amp, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/opa2140_note/opa2140_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/opa2140/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/opa2140/model.glb"
+ }
+}

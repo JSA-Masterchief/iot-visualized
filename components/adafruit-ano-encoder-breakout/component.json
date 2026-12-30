@@ -1,0 +1,162 @@
+{
+ "id": "adafruit-ano-encoder-breakout",
+ "name": "ANO rotary navigation encoder breakout PCB (Adafruit)",
+ "category": "module",
+ "summary": "A breakout PCB that turns the ANO directional-navigation scroll-wheel encoder's odd pin set into a 9-pin breadboard header (the encoder is not included).",
+ "interfaces": [
+  "GPIO"
+ ],
+ "specs": [
+  [
+   "Pins",
+   "9: 2 encoder pins, 5 button pins and 2 common pins (guide)"
+  ],
+  [
+   "GPIO needed",
+   "7 in total: 5 buttons and 2 rotary encoder pins (product page)"
+  ],
+  [
+   "Board",
+   "38.0mm x 35.6mm x 1.6mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "ENCA",
+   "name": "ENCA",
+   "kind": "io",
+   "text": "Rotary encoder A pin (guide).",
+   "tags": []
+  },
+  {
+   "id": "ENCB",
+   "name": "ENCB",
+   "kind": "io",
+   "text": "Rotary encoder B pin (guide).",
+   "tags": []
+  },
+  {
+   "id": "COMA",
+   "name": "COMA",
+   "kind": "gnd",
+   "text": "Common pin A for SW1, ENCA and ENCB. Set it to ground (usually) or VCC (guide); here wired to GND.",
+   "tags": []
+  },
+  {
+   "id": "SW1",
+   "name": "SW1",
+   "kind": "io",
+   "text": "Centre button (guide).",
+   "tags": []
+  },
+  {
+   "id": "SW2",
+   "name": "SW2",
+   "kind": "io",
+   "text": "Down button (guide).",
+   "tags": []
+  },
+  {
+   "id": "SW3",
+   "name": "SW3",
+   "kind": "io",
+   "text": "Right button (guide).",
+   "tags": []
+  },
+  {
+   "id": "SW4",
+   "name": "SW4",
+   "kind": "io",
+   "text": "Up button (guide).",
+   "tags": []
+  },
+  {
+   "id": "SW5",
+   "name": "SW5",
+   "kind": "io",
+   "text": "Left button (guide).",
+   "tags": []
+  },
+  {
+   "id": "COMB",
+   "name": "COMB",
+   "kind": "gnd",
+   "text": "Common pin B for SW2, SW3, SW4 and SW5. Set it to ground (usually) or VCC (guide); here wired to GND.",
+   "tags": []
+  }
+ ],
+ "parts": [],
+ "gotchas": [
+  "The encoder is NOT included: this is only the PCB, and you solder the encoder onto it (product page).",
+  "There are no pull-up or pull-down resistors on the board. Set COMA and COMB to ground and use the microcontroller's internal pull-ups (guide).",
+  "COMA and COMB are separate: COMA is common to SW1, ENCA and ENCB, COMB is common to SW2 to SW5. Wire both or the buttons will not read (guide).",
+  "The five buttons are SW1 centre, SW2 down, SW3 right, SW4 up, SW5 left (guide)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-ANO-Rotary-Navigation-Encoder-Breakout-PCB (Adafruit ANO Rotary Encoder Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The encoder itself is not part of the PCB file and is not drawn.",
+ "sources": [
+  {
+   "label": "Adafruit product 5221: Adafruit ANO Rotary Navigation Encoder Breakout PCB",
+   "url": "https://www.adafruit.com/product/5221",
+   "used_for": "PCB only, no pull resistors, 7 GPIO, two COM pins, board dimensions"
+  },
+  {
+   "label": "Adafruit learn guide, ANO Directional Navigation and Scroll Wheel Rotary Encoder: pinouts",
+   "url": "https://learn.adafruit.com/ano-rotary-encoder/pinouts",
+   "used_for": "ENCA, ENCB, SW1-SW5 (centre, down, right, up, left), COMA, COMB meanings"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-ANO-Rotary-Navigation-Encoder-Breakout-PCB, Adafruit ANO Rotary Encoder Breakout.brd)",
+   "url": "https://github.com/adafruit/Adafruit-ANO-Rotary-Navigation-Encoder-Breakout-PCB",
+   "used_for": "board outline, holes, the 9-pin header and its silkscreen labels"
+  }
+ ],
+ "code": {
+  "title": "Read the five buttons and the wheel",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_ano/read_ano.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "ENCA",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "ENCB",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "SW1",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "SW2",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "SW3",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "SW4",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "SW5",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "COMA",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "COMB",
+   "to": "arduino-uno-r3:GND_2"
+  }
+ ]
+}

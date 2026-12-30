@@ -1,0 +1,295 @@
+{
+ "id": "mcp23s08",
+ "name": "MCP23S08 I/O expander (SPI)",
+ "category": "ic",
+ "summary": "Eight more I/O pins on SPI. The SPI sibling of the MCP23008, for when the bus is SPI and the Uno's I2C pins are busy.",
+ "interfaces": [
+  "SPI"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "1.8 V to 5.5 V (datasheet recommended range)"
+  ],
+  [
+   "Interface",
+   "SPI, mode 0 and mode 3 (datasheet, Features)"
+  ],
+  [
+   "Supply",
+   "1.8 V to 5.5 V (SPI at 5 MHz); 2.7 V to 5.5 V (SPI at 10 MHz) (datasheet, Features)"
+  ],
+  [
+   "IODIR register",
+   "address 0x00 (datasheet register map)"
+  ],
+  [
+   "Opcode",
+   "0100 A1 A0 R/W (SPI write 0x40, read 0x41 with A1 = A0 = 0)"
+  ],
+  [
+   "Package",
+   "DIP-18"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "sig_in",
+   "text": "SPI clock from the host's SCK pin.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "SI",
+   "name": "SI",
+   "kind": "sig_in",
+   "text": "SPI data in from the host's MOSI pin.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "SO",
+   "name": "SO",
+   "kind": "sig_out",
+   "text": "SPI data out to the host's MISO pin. Tristates when CS is high.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "sig_in",
+   "text": "Hardware address bit 1. Tie it to VDD or VSS.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "sig_in",
+   "text": "Hardware address bit 0. Tie it to VDD or VSS.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "sig_in",
+   "text": "Active-low reset. Tie it high (to VDD) for normal use.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "Chip select, active low. Pull it high when another SPI device uses the bus.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt output, active high or active low or open drain (set in the chip's registers). Leave open if not used.",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "GP0",
+   "name": "GP0",
+   "kind": "io",
+   "text": "Bidirectional I/O. Set it as an input or output with IODIR.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GP1",
+   "name": "GP1",
+   "kind": "io",
+   "text": "Bidirectional I/O.",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GP2",
+   "name": "GP2",
+   "kind": "io",
+   "text": "Bidirectional I/O.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GP3",
+   "name": "GP3",
+   "kind": "io",
+   "text": "Bidirectional I/O.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GP4",
+   "name": "GP4",
+   "kind": "io",
+   "text": "Bidirectional I/O.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GP5",
+   "name": "GP5",
+   "kind": "io",
+   "text": "Bidirectional I/O.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GP6",
+   "name": "GP6",
+   "kind": "io",
+   "text": "Bidirectional I/O.",
+   "tags": [
+    "pin 16"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GP7",
+   "name": "GP7",
+   "kind": "io",
+   "text": "Bidirectional I/O.",
+   "tags": [
+    "pin 17"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 1.8 V to 5.5 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND.",
+   "tags": [
+    "pin 18"
+   ],
+   "accepts": [
+    1.8,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Pin 1 is SCK, then SI, SO, A1, A0, RESET, CS and INT down the left side; VSS is pin 9, and the right side counts up from GP0 (pin 10) to GP7 (17) and VDD (18)."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "It is a register setting: at power-up every GP pin is an input. Set IODIR before you use the pins as outputs.",
+  "A1 and A0 must be tied to VDD or VSS. With the hardware address enable off, the chip answers to address 0.",
+  "The Uno's 5 V SPI signals are fine: the chip accepts 1.8 V to 5.5 V on VDD."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-18 footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "Microchip MCP23008/MCP23S08 datasheet DS20001919G (Farnell copy)",
+   "url": "https://www.farnell.com/datasheets/3760863.pdf",
+   "used_for": "Package Types (PDIP/SOIC pin drawing), supply range (Features), SPI speeds, IODIR address 0x00"
+  },
+  {
+   "label": "KiCad footprint DIP-18_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-18_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Set IODIR over SPI",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/mcp23s08_iodir/mcp23s08_iodir.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SCK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "SI",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "SO",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "RESET",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "A0",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "A1",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

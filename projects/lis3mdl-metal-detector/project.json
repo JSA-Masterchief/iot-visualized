@@ -1,0 +1,64 @@
+{
+  "id": "lis3mdl-metal-detector",
+  "title": "Magnetic field detector",
+  "summary": "A LIS3MDL measures the magnetic field around it. The buzzer beeps faster as the field changes, so it finds magnets and steel.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "mag",
+      "id": "lis3mdl"
+    },
+    {
+      "ref": "buz",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "mag:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "mag:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "mag:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "mag:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "buz:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buz:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "buz:SIG",
+      "to": "D6"
+    }
+  ],
+  "steps": [
+    "Wire the LIS3MDL: VIN to 5V, GND to GND_1, SCL to SCL, SDA to SDA.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_2, SIG to D6.",
+    "Install Adafruit LIS3MDL and Adafruit Unified Sensor. Upload magnetic_field_detector.ino.",
+    "Keep the board away from steel and magnets for the first 3 seconds: the sketch measures the background field then.",
+    "Bring a magnet or a steel tool close: the beeps speed up as the field changes. Move it away and they slow down.",
+    "The magnetometer senses magnetic fields, so it finds iron, steel and magnets. It does not find copper or aluminium.",
+    "Try: print the change in the Serial Monitor and set the beep speed from that number instead of the sketch's fixed scale."
+  ],
+  "code": {
+    "file": "code/lis3mdl_metal_detector/lis3mdl_metal_detector.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit LIS3MDL",
+      "Adafruit Unified Sensor"
+    ]
+  }
+}

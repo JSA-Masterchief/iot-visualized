@@ -1,0 +1,135 @@
+{
+  "id": "sht31-sgp30-air-station",
+  "title": "Two-sensor air station",
+  "summary": "An SHT31 and an SGP30 share one I2C bus, and an LCD shows the temperature, humidity and TVOC in turn.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "sht",
+      "id": "sht31"
+    },
+    {
+      "ref": "voc",
+      "id": "seeed-grove-sgp30"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "sht:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "sht:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "sht:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "sht:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "voc:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "voc:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "voc:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "voc:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the SHT31: VIN to 5V, GND to GND_1, SCL to SCL, SDA to SDA. The two sensors use different addresses, so both can share the same two wires.",
+    "Wire the SGP30 Grove module: VCC to 5V, GND to GND_1, SDA to SDA, SCL to SCL.",
+    "Wire the 16x2 LCD in 4-bit mode with its contrast pot, as in the other LCD projects.",
+    "Install Adafruit SHT31 Library and Adafruit SGP30 Sensor. Upload air_station.ino.",
+    "Wait about 15 seconds for the SGP30 to warm up. The first row shows temperature and humidity; the second row shows TVOC in ppb.",
+    "Breathe on the SHT31 and the humidity rises. Use a damp cloth near the SGP30 and the TVOC number changes too.",
+    "Try: add a third screen that shows the time from an RTC on a spare pin, and switch screens with a button."
+  ],
+  "code": {
+    "file": "code/sht31_sgp30_air_station/sht31_sgp30_air_station.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit SHT31 Library",
+      "Adafruit SGP30 Sensor",
+      "LiquidCrystal"
+    ]
+  }
+}

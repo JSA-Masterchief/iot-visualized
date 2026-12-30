@@ -1,0 +1,127 @@
+{
+ "id": "sk6812",
+ "name": "SK6812 addressable RGB LED (5050, 4-pin)",
+ "category": "output",
+ "summary": "A 5 x 5 mm RGB LED with a one-wire driver chip inside. Chain many of them on one data line and set each colour with a 24-bit frame.",
+ "interfaces": [
+  "Serial"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.5 V to 5.5 V (datasheet electrical parameters)"
+  ],
+  [
+   "Data rate",
+   "800 kHz (datasheet dynamic parameters)"
+  ],
+  [
+   "Input threshold",
+   "VIH 3.4 V, VIL 1.6 V at VDD = 5.0 V (datasheet electrical parameters)"
+  ],
+  [
+   "Reset",
+   "low for 80 us (datasheet data transmission time)"
+  ],
+  [
+   "Package",
+   "SMD 5050 (5.0 mm), 4 pins"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground for signal and power (datasheet pin function table).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "DIN",
+   "name": "DIN",
+   "kind": "sig_in",
+   "text": "Control signal data input, one-wire NRZ at up to 800 kHz.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Power supply. The datasheet's electrical table is for VDD 4.5 V to 5.5 V.",
+   "tags": [
+    "pin 3"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  },
+  {
+   "id": "DOUT",
+   "name": "DOUT",
+   "kind": "sig_out",
+   "text": "Data output to the next pixel (re-shaped).",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A built-in constant-current driver and three LED dies in a 5050 package."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The mark at one corner shows pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "Pin 1 is the cut corner and is GND, not the data pin: bottom right in the datasheet's top-view drawing. DIN is pin 2 (top right), VDD pin 3 (top left), DOUT pin 4 (bottom left).",
+  "With VDD at 5 V the input is high above 3.4 V, so a 3.3 V board must be level-shifted or the first pixel gets power from 4.5 V or below.",
+  "Put a 100 nF capacitor across each pixel's VDD and GND on long chains and a 300 to 500 ohm resistor in series with DIN of the first pixel.",
+  "This datasheet shows the four-pin 5.0 mm part. Other SK6812 variants (RGBW, 3535, six-pin) have a different pinout."
+ ],
+ "model_notes": "Pad positions and sizes are read from the datasheet's top-view drawing (page 3): a 5.0 mm body with two pads on each side; the pad size and spacing are estimated from the drawing's proportions and are approximate. The body is the nominal outline and the marking is illustrative. Pin numbers and names follow the LED COLOR (Opsco SK6812) datasheet.",
+ "sources": [
+  {
+   "label": "LED COLOR SK6812 Technical Data Sheet Rev. 01 (Adafruit copy)",
+   "url": "https://cdn-shop.adafruit.com/product-files/1138/SK6812+LED+datasheet+.pdf",
+   "used_for": "mechanical size and pin map (page 3), pin function table, electrical and dynamic parameters (pages 4, 5)"
+  }
+ ],
+ "code": {
+  "title": "Cycle one pixel (Adafruit NeoPixel)",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "Adafruit NeoPixel"
+  ],
+  "file": "code/sk6812_pixel/sk6812_pixel.ino"
+ },
+ "wiring": [
+  {
+   "pin": "DIN",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

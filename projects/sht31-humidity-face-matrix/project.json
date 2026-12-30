@@ -1,0 +1,69 @@
+{
+  "id": "sht31-humidity-face-matrix",
+  "title": "Humidity face on a red matrix",
+  "summary": "An SHT31 reads the humidity, and a red 8x8 LED matrix shows a smiling face when the air is comfortable and a sad face when it is not.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "sht",
+      "id": "sht31"
+    },
+    {
+      "ref": "mx",
+      "id": "seeed-grove-red-led-matrix"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "sht:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "sht:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "sht:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "sht:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "mx:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "mx:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "mx:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "mx:SCL",
+      "to": "SCL"
+    }
+  ],
+  "steps": [
+    "Wire the SHT31: VIN to 5V, GND to GND_1, SCL to SCL, SDA to SDA.",
+    "Wire the Grove red LED matrix: VCC to 5V, GND to GND_1, SDA to SDA, SCL to SCL. Its default address is 0x70.",
+    "Install Adafruit LED Backpack Library and Adafruit GFX Library. Upload humidity_face_matrix.ino.",
+    "The matrix shows a smile when the humidity is between 30 and 60 %. Otherwise it shows a frown.",
+    "Breathe on the SHT31 to push the humidity up and the frown appears. Wait for the air to dry, and the smile returns.",
+    "If the face looks sideways, change the rotation in setup(): the matrix can be mounted in four positions.",
+    "Try: draw a third face, a flat line, for the 'dry' band below 30 %."
+  ],
+  "code": {
+    "file": "code/sht31_humidity_face_matrix/sht31_humidity_face_matrix.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit LED Backpack Library",
+      "Adafruit GFX Library",
+      "Adafruit SHT31 Library"
+    ]
+  }
+}

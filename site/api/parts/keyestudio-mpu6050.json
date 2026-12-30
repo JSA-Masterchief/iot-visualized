@@ -1,0 +1,151 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "keyestudio-mpu6050",
+  "name": "Keyestudio MPU-6050 gyro and accelerometer (Ks0170)",
+  "category": "sensor",
+  "summary": "A six-axis motion sensor module: a three-axis gyroscope and a three-axis accelerometer on an MPU-6050 chip, read over I2C.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Chip",
+    "MPU-6050 (wiki)"
+   ],
+   [
+    "Power supply",
+    "3 to 5 V (wiki)"
+   ],
+   [
+    "Communication",
+    "standard I2C (wiki)"
+   ],
+   [
+    "ADC",
+    "built-in 16-bit analog-to-digital converter, 16-bit data output (wiki)"
+   ],
+   [
+    "Gyroscope range",
+    "+/-250, 500, 1000, 2000 degrees per second (wiki)"
+   ],
+   [
+    "Accelerometer range",
+    "+/-2, 4, 8, 16 g (wiki)"
+   ],
+   [
+    "Pin pitch",
+    "2.54 mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power, 3 V to 5 V (wiki: power supply 3-5V).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock (photo label SCL).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (photo label SDA).",
+    "tags": []
+   },
+   {
+    "id": "XDA",
+    "name": "XDA",
+    "kind": "io",
+    "text": "Auxiliary I2C data for an external sensor (photo label XDA). Leave it unconnected unless you add a second sensor.",
+    "tags": []
+   },
+   {
+    "id": "XCL",
+    "name": "XCL",
+    "kind": "io",
+    "text": "Auxiliary I2C clock for an external sensor (photo label XCL). Leave it unconnected unless you add a second sensor.",
+    "tags": []
+   },
+   {
+    "id": "AD0",
+    "name": "AD0",
+    "kind": "lead",
+    "text": "Address select (photo label AD0). The wiki gives no level for it, so this model does not wire it.",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "lead",
+    "text": "Interrupt output (photo label INT). The wiki gives no level for it, so this model does not wire it.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "mpu_chip",
+    "name": "MPU-6050 chip",
+    "text": "The six-axis motion sensor chip in the middle of the board (wiki: MPU-6050)."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives the supply as 3 to 5 V, so the 5 V pin on an Uno is in range.",
+   "The gyro and accelerometer ranges are set in software. Pick a range before you read the values, or the scale is wrong.",
+   "The AD0 pin sets the I2C address. The wiki gives no address, so run the scan sketch rather than assume one."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Keyestudio wiki: Ks0170 MPU-6050 module",
+    "url": "https://wiki.keyestudio.com/Ks0170_keyestudio_MPU6050_Gyroscope_and_Accelerometer_module",
+    "used_for": "specs (MPU-6050, 3-5V, IIC, 16-bit, +/-250 500 1000 2000 deg/s, +/-2 4 8 16 g, 2.54mm), photo labels"
+   }
+  ],
+  "model_notes": "Pin labels and order come from the wiki photo (VCC, GND, SCL, SDA, XDA, XCL, AD0, INT, top to bottom). The chip, supply range, ADC, gyro and accelerometer ranges and pin pitch are from the wiki specification. The board outline and chip are placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus for the MPU-6050",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_i2c/scan_i2c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/keyestudio-mpu6050/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/keyestudio-mpu6050/model.glb"
+ }
+}

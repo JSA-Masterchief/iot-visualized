@@ -1,0 +1,183 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-lsm6dsox",
+  "name": "LSM6DSOX 6-DoF accelerometer and gyroscope (Adafruit, STEMMA QT)",
+  "category": "sensor",
+  "summary": "An ST LSM6DSOX accelerometer plus gyroscope on a breakout with a 3.3V regulator, level-shifted pins and STEMMA QT connectors.",
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Sensor",
+    "ST LSM6DSOX, 3-axis accelerometer plus 3-axis gyroscope (product page)"
+   ],
+   [
+    "Accelerometer",
+    "+-2/+-4/+-8/+-16 g at 1.6 Hz to 6.7KHz update rate (product page)"
+   ],
+   [
+    "Gyroscope",
+    "+-125/+-250/+-500/+-1000/+-2000 dps at 12.5 Hz to 6.7 KHz (product page)"
+   ],
+   [
+    "Default I2C address",
+    "0x6A; 0x6B when D0 is pulled high or the solder jumper is bridged (guide)"
+   ],
+   [
+    "Supply",
+    "3-5VDC in on VIN, 3.3V out on 3Vo up to 100mA (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3-5VDC. The regulator makes 3.3V for the chip; give it the same voltage as your microcontroller's logic: 5V for an Arduino (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "3Vo",
+    "name": "3Vo",
+    "kind": "power",
+    "text": "3.3 V output of the onboard regulator, up to 100mA (guide). Do not feed power into it.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock. Also the SPI clock (SCK). Level shifted, with a 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. Also the SPI data in (SDI). Level shifted, with a 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "DO",
+    "name": "DO",
+    "kind": "sig_out",
+    "text": "SPI data out from the sensor. The guide says the D0 pin pulled high (or the jumper) changes the I2C address from 0x6A to 0x6B.",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "SPI chip select: drop it low to start an SPI transaction (guide).",
+    "tags": []
+   },
+   {
+    "id": "INT1",
+    "name": "I1",
+    "kind": "sig_out",
+    "text": "Interrupt 1. You can set the chip to pull it low on events such as new data (guide).",
+    "tags": []
+   },
+   {
+    "id": "INT2",
+    "name": "I2",
+    "kind": "sig_out",
+    "text": "Interrupt 2. You can set the chip to pull it low on events such as new data (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCX",
+    "name": "SCX",
+    "kind": "io",
+    "text": "Extra-port clock, for advanced users who attach a second sensor to this IMU (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDX",
+    "name": "SDX",
+    "kind": "io",
+    "text": "Extra-port data, for the same optional second sensor (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "LSM6DSOX sensor (Eagle file U$2, LGA-14)",
+    "text": "The LSM6DSOX IMU chip (Eagle file U$2, 14-pin LGA). The package is drawn as a box."
+   },
+   {
+    "id": "regulator",
+    "name": "3.3V regulator (Eagle file U2)",
+    "text": "The 3.3V regulator (Eagle file U2) that makes 3Vo from VIN. The product page says it may be a different part than the AP2112K and gives at least 250mA."
+   }
+  ],
+  "gotchas": [
+   "The default I2C address is 0x6A. Pull the D0 pin high or bridge the solder jumper on the back for 0x6B (guide).",
+   "The silkscreen has two pins named DO and two named CS. The bottom row (VIN side) is the main SPI data-out and chip select; the top row's DO and CS belong to the extra SCX/SDX/Aux CS port for a second sensor (guide).",
+   "The guide says all pins going into the breakout are level shifted, so use whatever logic level is on VIN (guide).",
+   "INT1 and INT2 can be set to pull low on events such as new data (guide). Check the datasheet for how."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 4438: Adafruit LSM6DSOX 6 DoF Accelerometer and Gyroscope - STEMMA QT / Qwiic",
+    "url": "https://www.adafruit.com/product/4438",
+    "used_for": "ranges and update rates, I2C or SPI, two configurable interrupt pins, regulator and level shifting, STEMMA QT connectors"
+   },
+   {
+    "label": "Adafruit learn guide, LSM6DSOX, LSM6DSOW, ISM330DHC, & LSM6DSO32 6 DoF IMUs: pinouts",
+    "url": "https://learn.adafruit.com/lsm6dsox-and-ism330dhc-6-dof-imu/pinouts",
+    "used_for": "VIN, 3Vo (100mA), GND, SCL, SDA, SCK, DO, CS, INT1, INT2, D0 address pin (0x6A or 0x6B), SCX/SDX/Aux CS/DO extra port"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-LSM6DSOX-PCB, Adafruit_LSM6DSOX.brd)",
+    "url": "https://github.com/adafruit/Adafruit-LSM6DSOX-PCB",
+    "used_for": "board outline, holes, the 9-pin and 5-pin headers and their labels, the IC and regulator positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-LSM6DSOX-PCB (Adafruit_LSM6DSOX.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (GND_2, DO_2, CS_2). The Eagle file is the board layout the product page describes as of 2019; the product page says the silkscreen was redrawn in 2023 with the same layout.",
+  "code": {
+   "title": "Find the LSM6DSOX on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_lsm6dsox/find_lsm6dsox.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-lsm6dsox/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-lsm6dsox/model.glb"
+ }
+}

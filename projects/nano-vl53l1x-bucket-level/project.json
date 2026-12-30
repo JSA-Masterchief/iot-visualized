@@ -1,0 +1,99 @@
+{
+  "id": "nano-vl53l1x-bucket-level",
+  "title": "Laser water-level bucket",
+  "summary": "A VL53L1X points down into a bucket and measures the distance to the water. Four LEDs show how full the bucket is.",
+  "level": "intermediate",
+  "board": "arduino-nano",
+  "parts": [
+    {
+      "ref": "laser",
+      "id": "vl53l1x"
+    },
+    {
+      "ref": "s0",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "s1",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "s2",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "s3",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "laser:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "laser:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "laser:SCL",
+      "to": "A5"
+    },
+    {
+      "from": "laser:SDA",
+      "to": "A4"
+    },
+    {
+      "from": "s0:A",
+      "to": "D8",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "s1:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "s2:A",
+      "to": "D10",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "s3:A",
+      "to": "D11",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "s0:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "s1:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "s2:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "s3:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Mount the VL53L1X on a bracket above the bucket, pointing straight down. Leave GPIO and XSHUT empty.",
+    "Wire four LEDs on D8 to D11, each through 220 Ohm, cathodes to GND_2.",
+    "Install Adafruit VL53L1X. Upload nano_vl53l1x_bucket_level.ino.",
+    "Measure the distance to the empty bucket's floor and to the water. Change EMPTY_MM and FULL_MM in the sketch to those two numbers.",
+    "Pour water in: as the surface rises, the LEDs light one at a time, and all four light when the bucket is full.",
+    "Clear water and a flat surface give the best reading. Foam or ripples make the reading jump, so the sketch averages four readings.",
+    "Try: use the LEDs as a warning: the top LED on means the bucket is nearly full."
+  ],
+  "code": {
+    "file": "code/nano_vl53l1x_bucket_level/nano_vl53l1x_bucket_level.ino",
+    "fqbn": "arduino:avr:nano",
+    "libraries": [
+      "Adafruit VL53L1X"
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+ "id": "adafruit-adt7410",
+ "name": "ADT7410 high-accuracy temperature sensor (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "An Analog Devices ADT7410 I2C temperature sensor with 16-bit resolution on a STEMMA QT breakout, with no regulator.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "Resolution",
+   "up to 16 bit, 0.0078 C per LSB; default is 13 bits (0.0625 C per LSB) (product page)"
+  ],
+  [
+   "Accuracy",
+   "+-0.5 C from -40 C to +105 C at 2.7 V to 3.6 V; +-0.4 C at 3.0 V (product page)"
+  ],
+  [
+   "Supply",
+   "2.7 V to 5.5 V (product page); the guide says never exceed 5V on VIN"
+  ],
+  [
+   "I2C address",
+   "0x48 default; A0/A1 jumpers give up to 0x4B (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3.3V or 5V depending on your logic level. The guide says never exceed 5V (guide).",
+   "tags": [],
+   "accepts": [
+    2.7,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock, with a 10K pullup to VIN (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, with a 10K pullup to VIN (guide).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Open-drain interrupt output: goes low when asserted (guide). Needs a pullup.",
+   "tags": []
+  },
+  {
+   "id": "CT",
+   "name": "CT",
+   "kind": "sig_out",
+   "text": "Open-drain critical-temperature output: goes low when the threshold is passed (guide). Needs a pullup.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "ADT7410 sensor (Eagle file U1, SOIC-8)",
+   "text": "The ADT7410 temperature chip (Eagle file U1, 8-pin SOIC)."
+  }
+ ],
+ "gotchas": [
+  "Do not exceed 5V on VIN or you will permanently damage the sensor (guide).",
+  "There is no regulator or level shifter: the 10K pullups on SCL and SDA go to VIN (guide).",
+  "INT and CT are open-drain outputs: INT for events, CT when a critical temperature threshold is passed. They need a pullup (guide).",
+  "The default 13-bit mode gives 0.0625 C steps; set the 16-bit mode in the configuration register for 0.0078 C (product page)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-ADT7410-PCB (Adafruit ADT7410 STEMMA QT.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes.",
+ "sources": [
+  {
+   "label": "Adafruit product 4089: ADT7410 High Accuracy I2C Temperature Sensor Breakout Board - Stemma QT",
+   "url": "https://www.adafruit.com/product/4089",
+   "used_for": "16-bit resolution, accuracy, 2.7-5.5V range, address options, revision note on the STEMMA QT format"
+  },
+  {
+   "label": "Adafruit learn guide, Analog Devices ADT7410 Breakout: pinouts",
+   "url": "https://learn.adafruit.com/adt7410-breakout/pinouts",
+   "used_for": "address 0x48, VIN (do not exceed 5V), GND, SCL, SDA, A0/A1, INT and CT open-drain, power LED"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-ADT7410-PCB, Adafruit ADT7410 STEMMA QT.brd)",
+   "url": "https://github.com/adafruit/Adafruit-ADT7410-PCB",
+   "used_for": "board outline, holes, the 6-pin header (labels from Eagle net names), the IC position"
+  }
+ ],
+ "code": {
+  "title": "Find the ADT7410 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_adt7410/find_adt7410.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

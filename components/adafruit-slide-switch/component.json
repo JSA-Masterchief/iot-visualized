@@ -1,0 +1,111 @@
+{
+ "id": "adafruit-slide-switch",
+ "name": "Adafruit breadboard-friendly SPDT slide switch (805)",
+ "category": "basic",
+ "summary": "A tiny 3-pin on/off slider with 0.1 inch spacing that plugs into a breadboard: the middle pin joins either the left or the right pin.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  20,
+  20,
+  20
+ ],
+ "specs": [
+  [
+   "Type",
+   "SPDT (middle pin joins the left or right pin) (page)"
+  ],
+  [
+   "Pin spacing",
+   "0.1\" (page)"
+  ],
+  [
+   "Rating",
+   "DC50V 0.5A (SS-12E17 spec)"
+  ],
+  [
+   "Weight",
+   ".07g (page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "LEFT",
+   "name": "Left",
+   "kind": "lead",
+   "text": "Connected to the middle pin when the slider is pushed left.",
+   "tags": [
+    "throw"
+   ]
+  },
+  {
+   "id": "COMMON",
+   "name": "Middle (common)",
+   "kind": "lead",
+   "text": "The common pin: joined to the left or the right pin depending on the slider.",
+   "tags": [
+    "common"
+   ]
+  },
+  {
+   "id": "RIGHT",
+   "name": "Right",
+   "kind": "lead",
+   "text": "Connected to the middle pin when the slider is pushed right.",
+   "tags": [
+    "throw"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "slider",
+   "name": "Slider",
+   "text": "Pushes a contact from one side to the other."
+  },
+  {
+   "id": "body",
+   "name": "Metal case",
+   "text": "Snaps into a solderless breadboard on 0.1 inch spacing."
+  }
+ ],
+ "gotchas": [
+  "It is a small signal switch: 0.5 A at 50 V DC is the limit on the spec, so do not use it to switch a motor or a battery pack carrying amps.",
+  "For a plain on/off, use only two pins (middle and one side); the third is just the other throw.",
+  "A floating Arduino input reads random values. Wire LEFT to GND, RIGHT to 5V and the middle to the input, so it always sees a level, as in the wiring example."
+ ],
+ "model_notes": "The body size is an estimate; the 0.1 inch pitch comes from the product page.",
+ "sources": [
+  {
+   "label": "Adafruit product page 805",
+   "url": "https://www.adafruit.com/product/805",
+   "used_for": "SPDT action, 0.1 inch spacing"
+  },
+  {
+   "label": "SS-12E17G2 specification (PDF)",
+   "url": "https://cdn-shop.adafruit.com/product-files/805/SS-12E17G2-revised.pdf",
+   "used_for": "rating DC50V 0.5A, SPDT function"
+  }
+ ],
+ "code": {
+  "title": "Read the slider",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/slide_switch/slide_switch.ino"
+ },
+ "wiring": [
+  {
+   "pin": "COMMON",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "LEFT",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "RIGHT",
+   "to": "arduino-uno-r3:5V"
+  }
+ ]
+}

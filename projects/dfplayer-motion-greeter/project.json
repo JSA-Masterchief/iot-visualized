@@ -1,0 +1,76 @@
+{
+  "id": "dfplayer-motion-greeter",
+  "title": "Motion-triggered MP3 greeting",
+  "summary": "A PIR sensor sees someone walk in, and a DFPlayer Mini plays one MP3 from a microSD card through a small speaker.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "dfp",
+      "id": "dfrobot-dfplayer-mini"
+    },
+    {
+      "ref": "pir",
+      "id": "seeed-grove-pir-motion"
+    },
+    {
+      "ref": "spk",
+      "id": "speaker-40mm-8ohm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "dfp:P1",
+      "to": "5V"
+    },
+    {
+      "from": "dfp:P7",
+      "to": "GND_1"
+    },
+    {
+      "from": "dfp:P2",
+      "to": "D11",
+      "via": "1 kOhm"
+    },
+    {
+      "from": "dfp:P3",
+      "to": "D10"
+    },
+    {
+      "from": "dfp:P8",
+      "to": "spk:T1"
+    },
+    {
+      "from": "dfp:P6",
+      "to": "spk:T2"
+    },
+    {
+      "from": "pir:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pir:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "pir:SIG",
+      "to": "D2"
+    }
+  ],
+  "steps": [
+    "Format a microSD card as FAT32 and make a folder named 01. Put one MP3 in it named 001.mp3, then insert the card into the DFPlayer Mini.",
+    "Wire the DFPlayer: P1 (VCC) to 5V, P7 (GND) to GND_1, P2 (RX) to D11 through 1 kOhm, P3 (TX) to D10. The serial lines cross: the Uno's transmit pin goes to the module's receive pin.",
+    "Wire the speaker: one terminal to the DFPlayer's SPK1 pin (P8) and the other to SPK2 (P6). Do not wire the speaker to a GPIO pin.",
+    "Wire the PIR: VCC to 5V, GND to GND_2, SIG to D2.",
+    "Install DFRobotDFPlayerMini. Upload dfplayer_motion_greeter.ino and open the Serial Monitor at 9600 baud.",
+    "Walk in front of the PIR. The speaker plays 001.mp3, and the sketch waits 8 seconds before it will play again.",
+    "Try: put a second file, 002.mp3, in the folder and play it on every second trigger."
+  ],
+  "code": {
+    "file": "code/dfplayer_motion_greeter/dfplayer_motion_greeter.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "DFRobotDFPlayerMini"
+    ]
+  }
+}

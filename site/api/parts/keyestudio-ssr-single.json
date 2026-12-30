@@ -1,0 +1,97 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "keyestudio-ssr-single",
+  "name": "Keyestudio single solid-state relay (Ks0263)",
+  "category": "output",
+  "summary": "A single solid-state relay with a three-pin control header. It is switched by a LOW signal, so it turns a mains or DC load on and off with no moving contacts.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Control",
+    "active at LOW level: input 0 to 1.5 V turns the relay on (wiki)"
+   ],
+   [
+    "Off level",
+    "input 3 to 5 V turns the relay off (wiki)"
+   ],
+   [
+    "Pins",
+    "three-pin control header, -, +, S (wiki photo labels)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "NEG",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Negative (photo label -). Connect to GND.",
+    "tags": []
+   },
+   {
+    "id": "POS",
+    "name": "+",
+    "kind": "lead",
+    "text": "Positive (photo label +). The wiki gives no supply range for this pin, so the example wires it to 5 V only as a guess; check the module's own page before you rely on it.",
+    "tags": []
+   },
+   {
+    "id": "SIG",
+    "name": "S",
+    "kind": "sig_in",
+    "text": "Control input (photo label S). LOW (0 to 1.5 V) turns the relay on; HIGH (3 to 5 V) turns it off (wiki).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "ssr_body",
+    "name": "Solid-state relay body",
+    "text": "The solid-state switch that opens and closes the load. Drawn as a simple block."
+   },
+   {
+    "id": "load_terminal",
+    "name": "Load terminal block",
+    "text": "The screw terminal for the switched load. Mains wiring belongs in an enclosure, not on a bench."
+   }
+  ],
+  "gotchas": [
+   "The control is active LOW. Writing LOW turns the load on, which is the reverse of most modules.",
+   "The load side is mains-rated on some versions. Do not connect mains to this module from the Uno without a proper enclosure and a qualified check.",
+   "The wiki gives no supply range for the + pin. The 5 V wiring in this model is not from the wiki and should be checked."
+  ],
+  "wiring": [
+   {
+    "pin": "POS",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "NEG",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D7"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Keyestudio wiki: Ks0263 single solid state relay module",
+    "url": "https://wiki.keyestudio.com/Ks0263_keyestudio_Single_Solid_State_Relay_Module",
+    "used_for": "text (active at LOW level, 0-1.5 V on, 3-5 V off), photo labels (-, +, S)"
+   }
+  ],
+  "model_notes": "The header labels are the photo labels (-, +, S, top to bottom). The LOW-on and HIGH-off control levels are from the wiki text (0-1.5 V on, 3-5 V off). The wiki gives no supply range for the + pin, which this model marks as volts 5 V. The board and the solid-state body are placed by eye. The wiki's relay page also shows a 10 A contact table for a different relay, which is not used here.",
+  "code": {
+   "title": "Switch the solid-state relay on D7",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_ssr/switch_ssr.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/keyestudio-ssr-single/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/keyestudio-ssr-single/model.glb"
+ }
+}

@@ -1,0 +1,399 @@
+{
+ "id": "mcp23s17",
+ "name": "MCP23S17 I/O expander (16 pins, SPI)",
+ "category": "ic",
+ "summary": "Sixteen I/O pins on SPI, in two 8-bit ports (GPA and GPB), with two interrupt outputs. The SPI sibling of the MCP23017.",
+ "interfaces": [
+  "SPI"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "1.8 V to 5.5 V (datasheet recommended range)"
+  ],
+  [
+   "Interface",
+   "SPI, up to 10 MHz (datasheet, Features)"
+  ],
+  [
+   "Supply",
+   "1.8 V to 5.5 V @ -40 C to +85 C; 2.7 V to 5.5 V @ -40 C to +85 C; 4.5 V to 5.5 V @ -40 C to +125 C (datasheet, Features)"
+  ],
+  [
+   "Ports",
+   "two 8-bit ports, GPA0-GPA7 and GPB0-GPB7 (datasheet, Features)"
+  ],
+  [
+   "Opcode",
+   "0100 A2 A1 A0 R/W (SPI write 0x40, read 0x41 with the address pins low)"
+  ],
+  [
+   "Package",
+   "DIP-28"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GPB0",
+   "name": "GPB0",
+   "kind": "io",
+   "text": "Port B bit 0: an input or an output, set with IODIRB.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GPB1",
+   "name": "GPB1",
+   "kind": "io",
+   "text": "Port B bit 1.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GPB2",
+   "name": "GPB2",
+   "kind": "io",
+   "text": "Port B bit 2.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GPB3",
+   "name": "GPB3",
+   "kind": "io",
+   "text": "Port B bit 3.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GPB4",
+   "name": "GPB4",
+   "kind": "io",
+   "text": "Port B bit 4.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GPB5",
+   "name": "GPB5",
+   "kind": "io",
+   "text": "Port B bit 5.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GPB6",
+   "name": "GPB6",
+   "kind": "io",
+   "text": "Port B bit 6.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GPB7",
+   "name": "GPB7",
+   "kind": "io",
+   "text": "Port B bit 7.",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 1.8 V to 5.5 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND.",
+   "tags": [
+    "pin 9"
+   ],
+   "accepts": [
+    1.8,
+    5.5
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "Chip select, active low. Pull it high when another SPI device uses the bus.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "sig_in",
+   "text": "SPI clock from the host's SCK pin.",
+   "tags": [
+    "pin 12"
+   ]
+  },
+  {
+   "id": "SI",
+   "name": "SI",
+   "kind": "sig_in",
+   "text": "SPI data in from the host's MOSI pin.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "SO",
+   "name": "SO",
+   "kind": "sig_out",
+   "text": "SPI data out to the host's MISO pin. Tristates when CS is high.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "sig_in",
+   "text": "Hardware address bit 0 (used only when the HAEN bit is set).",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "sig_in",
+   "text": "Hardware address bit 1 (used only when HAEN is set).",
+   "tags": [
+    "pin 16"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "sig_in",
+   "text": "Hardware address bit 2 (used only when HAEN is set).",
+   "tags": [
+    "pin 17"
+   ]
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "sig_in",
+   "text": "Active-low reset. Tie it high (to VDD) for normal use.",
+   "tags": [
+    "pin 18"
+   ]
+  },
+  {
+   "id": "INTB",
+   "name": "INTB",
+   "kind": "sig_out",
+   "text": "Interrupt output for port B. Active high, active low or open drain (set in IOCON). Leave open if not used.",
+   "tags": [
+    "pin 19"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "INTA",
+   "name": "INTA",
+   "kind": "sig_out",
+   "text": "Interrupt output for port A. Active high, active low or open drain (set in IOCON). Leave open if not used.",
+   "tags": [
+    "pin 20"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "GPA0",
+   "name": "GPA0",
+   "kind": "io",
+   "text": "Port A bit 0: an input or an output, set with IODIRA.",
+   "tags": [
+    "pin 21"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GPA1",
+   "name": "GPA1",
+   "kind": "io",
+   "text": "Port A bit 1.",
+   "tags": [
+    "pin 22"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GPA2",
+   "name": "GPA2",
+   "kind": "io",
+   "text": "Port A bit 2.",
+   "tags": [
+    "pin 23"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GPA3",
+   "name": "GPA3",
+   "kind": "io",
+   "text": "Port A bit 3.",
+   "tags": [
+    "pin 24"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GPA4",
+   "name": "GPA4",
+   "kind": "io",
+   "text": "Port A bit 4.",
+   "tags": [
+    "pin 25"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GPA5",
+   "name": "GPA5",
+   "kind": "io",
+   "text": "Port A bit 5.",
+   "tags": [
+    "pin 26"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GPA6",
+   "name": "GPA6",
+   "kind": "io",
+   "text": "Port A bit 6.",
+   "tags": [
+    "pin 27"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GPA7",
+   "name": "GPA7",
+   "kind": "io",
+   "text": "Port A bit 7.",
+   "tags": [
+    "pin 28"
+   ],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Pin 1 is GPB0, down the left side to SO (pin 14); the right side counts up from A0 (15) through INTA (20) to GPA7 (28), opposite pin 1."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Each port has its own direction register (IODIRA and IODIRB). All pins power up as inputs, so set the direction before you drive a pin.",
+  "The Uno's 5 V SPI works: the chip accepts 1.8 V to 5.5 V on VDD. Use 5 V so that the 4.5 V to 5.5 V range at +125 C is met.",
+  "The MCP23017 (I2C) has the same register map. Do not mix the two on one bus: a SPI part does not answer on I2C."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-28 footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "Microchip MCP23017/MCP23S17 datasheet DS20001952C (16-Bit I/O Expander with Serial Interface)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20001952C.pdf",
+   "used_for": "Package Types drawing (SPDIP/SOIC pin numbers), operating voltage (Features), SPI speed, opcode (SPI section)"
+  },
+  {
+   "label": "KiCad footprint DIP-28_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-28_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Set IODIRA over SPI",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/mcp23s17_iodira/mcp23s17_iodira.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SCK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "SI",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "SO",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "RESET",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "A0",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "A1",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "A2",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

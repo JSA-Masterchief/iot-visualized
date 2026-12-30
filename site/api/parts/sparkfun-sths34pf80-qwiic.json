@@ -1,0 +1,176 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-sths34pf80-qwiic",
+  "name": "STHS34PF80 presence and motion sensor (SparkFun Qwiic)",
+  "category": "sensor",
+  "summary": "An ST infrared sensor that detects whether a person is present or moving up to about 4 m away, by their body heat, with detection algorithms built in.",
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Voltage range",
+    "1.7 to 3.6 V (product page)"
+   ],
+   [
+    "Current draw",
+    "10 uA (product page)"
+   ],
+   [
+    "Optical wavelength",
+    "5 to 20 um (product page)"
+   ],
+   [
+    "Range",
+    "4 m for objects 70 x 25 cm (product page)"
+   ],
+   [
+    "Field of view",
+    "80 degrees (product page)"
+   ],
+   [
+    "Output data rate",
+    "0.25 to 30 Hz (product page)"
+   ],
+   [
+    "I2C address",
+    "0x5A default (product page)"
+   ],
+   [
+    "Board",
+    "25.4 x 25.4 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "V3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V supply in. The chip's range is 1.7 to 3.6 V (guide).",
+    "tags": [],
+    "accepts": [
+     1.7,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "SPI chip select. The guide says CS must be low at boot-up to enable SPI; leave it alone for I2C.",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output. The guide says by default it signals that data is available; the detection mode can also trigger it.",
+    "tags": [],
+    "drives_v": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "STHS34PF80",
+    "text": "The STHS34PF80 from STMicroelectronics: an infrared presence and motion sensor (a thermopile) with built-in detection (product page)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V part (1.7 to 3.6 V). The Qwiic system runs on 3.3 V (guide).",
+   "To use SPI instead of I2C, CS must be pulled low at power-up (guide); with CS left alone the chip stays on I2C.",
+   "By default the INT pin signals that data is ready; the detection mode can trigger it too (guide).",
+   "It senses heat, not a picture: it will not tell you who or what is there, only that something warm is present or moving."
+  ],
+  "wiring": [
+   {
+    "pin": "V3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 22494: STHS34PF80 presence and motion sensor (SparkFun Qwiic)",
+    "url": "https://www.sparkfun.com/products/22494",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_Human_Presence_Sensor-STHS34PF80/44ec023fd380eabd9e093a2e3a7bcab193ad5a97/docs/hardware_overview.md",
+    "used_for": "STHS34PF80 power, I2C and SPI pins, interrupt pin (the guide's hardware overview page)"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_Qwiic_Presence_STHS34PF80.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_Human_Presence_Sensor-STHS34PF80/44ec023fd380eabd9e093a2e3a7bcab193ad5a97/Hardware/1U/SparkFun_Qwiic_Presence_STHS34PF80.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: SparkFun_Qwiic_Human_Presence_Sensor-STHS34PF80",
+    "url": "https://github.com/sparkfun/SparkFun_Qwiic_Human_Presence_Sensor-STHS34PF80",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "ST STHS34PF80 datasheet (SparkFun copy)",
+    "url": "https://docs.sparkfun.com/SparkFun_Qwiic_Human_Presence_Sensor-STHS34PF80/assets/component_documentation/sths34pf80.pdf",
+    "used_for": "the chip itself"
+   },
+   {
+    "label": "SparkFun STHS34PF80 1x1 schematic (PDF)",
+    "url": "https://docs.sparkfun.com/SparkFun_Qwiic_Human_Presence_Sensor-STHS34PF80/assets/board_files/schematic-1x1.pdf",
+    "used_for": "header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Qwiic_Presence_STHS34PF80.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-sths34pf80-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-sths34pf80-qwiic/model.glb"
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp1703a-3302",
+  "name": "MCP1703A-3302 3.3 V LDO (SOT-223)",
+  "category": "power",
+  "summary": "A 250 mA, 2 uA quiescent LDO with a 16 V input in SOT-223. Unlike the AMS1117 the tab is GROUND and the order is VIN, GND, VOUT.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "3.3 V fixed, 0.4% typ tolerance (datasheet features)"
+   ],
+   [
+    "Output current",
+    "250 mA for VOUT >= 2.5 V"
+   ],
+   [
+    "Input",
+    "2.7 V to 16.0 V (datasheet features)"
+   ],
+   [
+    "Quiescent current",
+    "2.0 uA typ"
+   ],
+   [
+    "Dropout",
+    "625 mV typ at 250 mA, VR = 2.8 V"
+   ],
+   [
+    "Package",
+    "SOT-223"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "IN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input, 2.7 V to 16.0 V (datasheet features and DC characteristics).",
+    "tags": [
+     "pin 1",
+     "pin 1"
+    ],
+    "accepts": [
+     2.7,
+     16.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The metal tab is also ground on this part (Table 3-1: SOT-223 GND = 2, Tab).",
+    "tags": [
+     "pin 2",
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Regulated 3.3 V output, 250 mA. Stable with 1.0 uF to 22 uF ceramic.",
+    "tags": [
+     "pin 3",
+     "pin 3"
+    ],
+    "volts": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Reference, error amplifier and P-channel pass transistor."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "SOT-223 pin order is VIN, GND, VOUT (tab = GND): the AMS1117/LM1117 SOT-223 order is GND, VOUT, VIN, so the two are not drop-in swaps on one footprint.",
+   "The tab is ground here. On an AMS1117 footprint the tab is VOUT.",
+   "Max input is 16 V; a 12 V car supply spikes above that.",
+   "The SOT-23A and SOT-89 versions use different pin numbers (Table 3-1)."
+  ],
+  "sources": [
+   {
+    "label": "Microchip MCP1703A datasheet DS20005122B (PDF)",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20005122B.pdf",
+    "used_for": "Table 3-1 MCP1703A pin function table (SOT-223: GND 2 and Tab, VOUT 3, VIN 1), features (2.7 V to 16.0 V, 250 mA, 2.0 uA, 625 mV)"
+   },
+   {
+    "label": "KiCad footprint SOT-223-3_TabPin2",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-223-3_TabPin2.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOT-223-3_TabPin2 footprint (exact pad geometry). The body is the nominal SOT-223 outline; the marking is illustrative. Pin numbers and names follow the Microchip datasheet. The tab pad is modeled from the KiCad footprint (pin 2 net = GND).",
+  "code": {
+   "title": "Check the output rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_mcp1703a_3302/check_mcp1703a_3302.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp1703a-3302/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp1703a-3302/model.glb"
+ }
+}

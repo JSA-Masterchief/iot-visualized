@@ -1,0 +1,118 @@
+{
+ "id": "seeed-grove-dual-alphanumeric-054",
+ "name": "Grove 0.54 in red dual alphanumeric display",
+ "category": "display",
+ "summary": "A two-digit red alphanumeric display on a Grove board, driven over I2C at the default address 0x70. Several can share one bus.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V / 5 V (wiki specification table)"
+  ],
+  [
+   "Digits",
+   "2 (wiki: 'a 2 digit alphanumeric display')"
+  ],
+  [
+   "Digit height",
+   "0.54 in (wiki specification table)"
+  ],
+  [
+   "Interface",
+   "I2C (wiki specification table)"
+  ],
+  [
+   "Default I2C address",
+   "0x70, selectable (wiki specification table)"
+  ],
+  [
+   "Size",
+   "40 x 40 mm (wiki specification table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Operating voltage 3.3 V or 5 V (wiki specification table). The wiki's table wires 5V to the red lead.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (white lead in the wiki's wiring table). Connect to the board's SDA pin.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (yellow lead in the wiki's wiring table). Connect to the board's SCL pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "display",
+   "name": "Two-digit red alphanumeric display",
+   "text": "Two-digit red alphanumeric display with a 0.54 in digit height (wiki)."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 0x70 as the default address, which is selectable. Two of these need different addresses on one bus.",
+  "The wiki says to give each display its own external VCC and GND when you use several, and to connect only SDA, SCL and GND to the Uno (wiki note).",
+  "The wiki gives no current figure. Check the supply budget before lighting both digits at full brightness."
+ ],
+ "model_notes": "Size from the wiki (40 x 40 mm). The socket order follows the wiki's colour map (5V red, GND black, SDA white, SCL yellow). [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove 0.54 inch Red Dual Alphanumeric Display",
+   "url": "https://wiki.seeedstudio.com/Grove-0.54_inch_Red_Dual_Alphanumeric_Display/",
+   "used_for": "operating voltage 3.3/5 V, I2C, default address 0x70 selectable, 40x40 mm, 0.54 in digit height, 2-digit red display, wiring table 5V red GND black SDA white SCL yellow"
+  }
+ ],
+ "code": {
+  "title": "Scan the 0.54 in display on I2C",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_dual_054/scan_dual_054.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

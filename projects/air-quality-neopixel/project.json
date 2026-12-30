@@ -1,0 +1,180 @@
+{
+  "id": "air-quality-neopixel",
+  "title": "Air quality monitor with a NeoPixel light",
+  "summary": "An SGP30 and an SHT31 watch the air. A WS2812B changes from green to amber to red with the TVOC level, a buzzer sounds at a high level, and a button switches the LCD between the two screens.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "voc",
+      "id": "seeed-grove-sgp30"
+    },
+    {
+      "ref": "air",
+      "id": "sht31"
+    },
+    {
+      "ref": "glow",
+      "id": "ws2812b"
+    },
+    {
+      "ref": "alarm",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "screenb",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "voc:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "voc:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "voc:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "voc:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "air:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "air:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "air:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "air:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "glow:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "glow:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "glow:DIN",
+      "to": "D6"
+    },
+    {
+      "from": "alarm:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "alarm:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "alarm:SIG",
+      "to": "D8"
+    },
+    {
+      "from": "screenb:1a",
+      "to": "D7"
+    },
+    {
+      "from": "screenb:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Stage 1, the screen: wire the 16x2 LCD and its contrast pot as in the other LCD projects.",
+    "Stage 2, the air sensors: wire the SGP30 Grove module (VCC 5V, GND GND_1, SDA SDA, SCL SCL) and the SHT31 (VIN 5V, GND GND_1, SCL SCL, SDA SDA). Both are on the same two I2C wires.",
+    "Stage 3, the light: wire the WS2812B's VDD to 5V, VSS to GND_1 and DIN to D6. Its DOUT is left empty. Install Adafruit NeoPixel and check it lights green at power-up.",
+    "Stage 4, the alarm and the button: the Grove buzzer on D8 (VCC 5V, GND GND_2) and the screen button on D7 (leg 1a to D7, diagonal leg 2b to GND_1).",
+    "Stage 5, upload air_quality_neopixel.ino. Install Adafruit SGP30 Sensor and Adafruit SHT31 Library. The first 15 seconds are a warm-up for the SGP30.",
+    "Stage 6, check the light: breathe on the SHT31 and watch the screen. Use a cotton ball with a little nail-polish remover near the SGP30 to see the TVOC climb: the light turns amber, then red.",
+    "Stage 7, alarm: at or above 1000 ppb the buzzer pulses. The thresholds in the sketch are starting values for your own tests, not a safety standard."
+  ],
+  "code": {
+    "file": "code/air_quality_neopixel/air_quality_neopixel.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit SGP30 Sensor",
+      "Adafruit SHT31 Library",
+      "Adafruit NeoPixel",
+      "LiquidCrystal"
+    ]
+  }
+}

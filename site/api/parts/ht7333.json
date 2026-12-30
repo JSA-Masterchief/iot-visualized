@@ -1,0 +1,113 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ht7333",
+  "name": "HT7333 3.3 V low-power LDO (SOT-89)",
+  "category": "power",
+  "summary": "A 3.3 V, 250 mA ultra-low-quiescent (3.5 uA) CMOS LDO from Holtek in SOT-89. Pins: GND, VIN, VOUT.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "3.3 V, 3% tolerance (HT7333 3.3 V output type, 3.201 V to 3.399 V, datasheet electrical table)"
+   ],
+   [
+    "Output current",
+    "250 mA max (datasheet features)"
+   ],
+   [
+    "Input",
+    "4.3 V to 12 V (4.3 V <= VIN <= 12 V; 12 V input maximum)"
+   ],
+   [
+    "Quiescent current",
+    "3.5 uA typ (datasheet features)"
+   ],
+   [
+    "Dropout",
+    "90 mV typ at 40 mA"
+   ],
+   [
+    "Package",
+    "SOT-89-3"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. Tie it to the negative side of the input, the output capacitor and the load.",
+    "tags": [
+     "pin 1",
+     "pin 1"
+    ]
+   },
+   {
+    "id": "IN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input. The HT7333 line regulation row is 4.3 V <= VIN <= 12 V; the datasheet maximum is 12 V.",
+    "tags": [
+     "pin 2",
+     "pin 2"
+    ],
+    "accepts": [
+     4.3,
+     12.0
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Regulated 3.3 V output, 250 mA max (HT7333 3.3 V output type, 3.201 V to 3.399 V).",
+    "tags": [
+     "pin 3",
+     "pin 3"
+    ],
+    "volts": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Reference, error amplifier and current-limited output driver (CMOS)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The SOT-89 order is GND, VIN, VOUT: the output is on the last pin and the middle pin (with the tab) is the input. Do not read it like a 78xx.",
+   "The datasheet does not say what the SOT-89 tab is connected to; treat the tab as VIN and do not ground it.",
+   "Output is only guaranteed once VIN reaches 4.3 V (the electrical-table test condition).",
+   "Output tolerance is 3%, looser than AP2112 or MCP1702."
+  ],
+  "sources": [
+   {
+    "label": "Holtek HT73xx datasheet Rev. 1.80 (PDF, stm32-base mirror of Holtek's file)",
+    "url": "https://stm32-base.org/assets/pdf/regulators/HT73xx.pdf",
+    "used_for": "pin assignment SOT89 p.2 (1 GND, 2 VIN, 3 VOUT), HT7333 electrical characteristics p.4, 12 V input, 250 mA, 3.5 uA"
+   },
+   {
+    "label": "KiCad footprint SOT-89-3",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-89-3.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOT-89-3 footprint (exact pad geometry). The body is the nominal SOT-89-3 outline; the marking is illustrative. Pin numbers and names follow the Holtek datasheet. The tab extension of the SOT-89 pad is drawn only as its anchor rectangle.",
+  "code": {
+   "title": "Check the output rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_ht7333/check_ht7333.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ht7333/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ht7333/model.glb"
+ }
+}

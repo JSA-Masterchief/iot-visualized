@@ -1,0 +1,15 @@
+"""Adafruit 375 magnetic contact switch. Units: mm. Each box 29 x 15.2 x 9 mm from the page; the magnet half and cable are approximate."""
+import kit
+kit.start()
+P = kit.palette()
+white = kit.mat("door_white", (0.9, 0.9, 0.88), 0, .5)
+kit.box("sensor", 29.0, 15.2, 9.0, 0, 0, 0, white, 0.6)
+kit.box("magnet_half", 29.0, 15.2, 9.0, 0, 25.0, 0, white, 0.6)
+kit.cyl("reed", 1.0, 20.0, 0, 0, 4.5, P["tin"], 12, axis="X")
+kit.part_anchor("reed", 0, 0, 9.5)
+kit.part_anchor("magnet", 0, 25.0, 9.5)
+kit.cyl("wire_A", 0.5, 30.0, 29.5, -1.27, 4.0, kit.mat("w_a", (0.85, 0.08, 0.05), 0, .5), 12, axis="X")
+kit.cyl("wire_B", 0.5, 30.0, 29.5, 1.27, 4.0, kit.mat("w_b", (0.05, 0.05, 0.05), 0, .5), 12, axis="X")
+kit.pin_anchor("WIRE_A", 45.5, -1.27, 4.0)
+kit.pin_anchor("WIRE_B", 45.5, 1.27, 4.0)
+kit.export()

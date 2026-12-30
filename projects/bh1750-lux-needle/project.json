@@ -1,0 +1,100 @@
+{
+  "id": "bh1750-lux-needle",
+  "title": "Light meter with a stepper needle",
+  "summary": "A BH1750 reads the light in lux, and a 28BYJ-48 stepper turns a paper needle across a 0 to 1000 lux dial.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "lux",
+      "id": "bh1750"
+    },
+    {
+      "ref": "motor",
+      "id": "stepper-28byj48"
+    },
+    {
+      "ref": "drv",
+      "id": "uln2003a"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "lux:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "lux:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "lux:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "lux:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "drv:IN1",
+      "to": "D8"
+    },
+    {
+      "from": "drv:IN2",
+      "to": "D9"
+    },
+    {
+      "from": "drv:IN3",
+      "to": "D10"
+    },
+    {
+      "from": "drv:IN4",
+      "to": "D11"
+    },
+    {
+      "from": "drv:E",
+      "to": "GND_1"
+    },
+    {
+      "from": "drv:COM",
+      "to": "5V"
+    },
+    {
+      "from": "motor:RED",
+      "to": "5V"
+    },
+    {
+      "from": "motor:BLUE",
+      "to": "drv:OUT1"
+    },
+    {
+      "from": "motor:PINK",
+      "to": "drv:OUT2"
+    },
+    {
+      "from": "motor:YELLOW",
+      "to": "drv:OUT3"
+    },
+    {
+      "from": "motor:ORANGE",
+      "to": "drv:OUT4"
+    }
+  ],
+  "steps": [
+    "Wire the BH1750: VIN to 5V, GND to GND_2, SCL to SCL, SDA to SDA. Leave ADDR empty.",
+    "Wire the ULN2003A: IN1 to D8, IN2 to D9, IN3 to D10, IN4 to D11, E to GND_1, COM to 5V. Plug the motor's coil wires into OUT1 to OUT4 in colour order, and the red wire to 5V.",
+    "Tape a paper needle to the motor shaft. Turn the shaft by hand to its zero mark (the 0 lux end of the dial) before you power the board: the sketch counts its moves from power-up.",
+    "Install BH1750 (the Christopher Laws library). The Stepper library ships with the IDE. Upload bh1750_lux_needle.ino.",
+    "Shine a torch on the BH1750 and the needle sweeps towards 1000 lux. Cover the sensor and it swings back to zero.",
+    "The motor takes a few seconds for a big move. Each step is small, so the needle moves smoothly.",
+    "Try: change MAX_LUX to 300 for a dial that is more sensitive to indoor light."
+  ],
+  "code": {
+    "file": "code/bh1750_lux_needle/bh1750_lux_needle.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "BH1750",
+      "Stepper"
+    ]
+  }
+}

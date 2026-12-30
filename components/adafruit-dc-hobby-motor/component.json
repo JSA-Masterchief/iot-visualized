@@ -1,0 +1,116 @@
+{
+ "id": "adafruit-dc-hobby-motor",
+ "name": "Adafruit DC hobby motor 130 size (711)",
+ "category": "output",
+ "summary": "The standard 130-size hobby motor in toys and fans: 4.5 to 9 V, about 9,100 rpm without load, two solder tabs.",
+ "interfaces": [],
+ "camera": [
+  50,
+  40,
+  40
+ ],
+ "specs": [
+  [
+   "Rated voltage",
+   "6.0VDC (page)"
+  ],
+  [
+   "Operating range",
+   "4.5 to 9VDC (page)"
+  ],
+  [
+   "No-load current",
+   "70 mA max (page)"
+  ],
+  [
+   "No-load speed",
+   "9100 ±1800 rpm (page)"
+  ],
+  [
+   "Loaded current",
+   "250 mA max (page)"
+  ],
+  [
+   "Loaded speed",
+   "4500 ±1500 rpm (page)"
+  ],
+  [
+   "Starting torque",
+   "20 g*cm (page)"
+  ],
+  [
+   "Stall current",
+   "500mA max (page)"
+  ],
+  [
+   "Body",
+   "27.5mm x 20mm x 15mm (page)"
+  ],
+  [
+   "Shaft",
+   "8mm x 2mm diameter (page)"
+  ],
+  [
+   "Weight",
+   "17.5 grams (page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "LEAD_A",
+   "name": "Tab A",
+   "kind": "lead",
+   "text": "A solder tab on the rear of the motor. Either tab can take the positive supply; swapping them reverses the spin.",
+   "tags": [
+    "terminal"
+   ]
+  },
+  {
+   "id": "LEAD_B",
+   "name": "Tab B",
+   "kind": "lead",
+   "text": "The other solder tab. Both go to a driver's motor outputs.",
+   "tags": [
+    "terminal"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "shaft",
+   "name": "Output shaft",
+   "text": "8 mm long, 2 mm diameter. Fit a gear, fan blade or wheel."
+  },
+  {
+   "id": "can",
+   "name": "Motor can",
+   "text": "The steel case holds the magnets and the brushes."
+  }
+ ],
+ "gotchas": [
+  "Do not connect it to an Uno pin: stall current reaches 500mA, far above a pin's limit. Use a driver such as the tb6612fng, drv8833 or l293d on this site.",
+  "A motor is a coil and kicks back when it stops suddenly. Driver chips have the needed diodes; a bare transistor needs a flyback diode.",
+  "A brushed motor makes electrical noise that can reset a microcontroller on the same supply; a 0.1 uF ceramic capacitor across the tabs helps.",
+  "The page gives a starting voltage of 2.0: below that it will not start turning."
+ ],
+ "model_notes": "Can size and shaft follow the product page; tabs, end cap and rounding are approximate.",
+ "sources": [
+  {
+   "label": "Adafruit product page 711",
+   "url": "https://www.adafruit.com/product/711",
+   "used_for": "all electrical and size numbers"
+  },
+  {
+   "label": "Adafruit 711 datasheet (PDF)",
+   "url": "https://cdn-shop.adafruit.com/product-files/711/P711+C26-001+datasheet.pdf",
+   "used_for": "manufacturer datasheet for the same motor"
+  }
+ ],
+ "code": {
+  "title": "Spin through a driver",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/hobby_motor/hobby_motor.ino"
+ },
+ "wiring": []
+}

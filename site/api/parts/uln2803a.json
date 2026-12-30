@@ -1,0 +1,274 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "uln2803a",
+  "name": "ULN2803A 8-channel Darlington driver array",
+  "category": "ic",
+  "summary": "Eight Darlington transistor drivers in a DIP-18 with flyback diodes. Each channel sinks up to 500 mA at up to 50 V. It is the 18-pin sibling of the ULN2003A.",
+  "interfaces": [
+   "Logic",
+   "Motor"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Output",
+    "50 V, 500 mA per channel (datasheet)"
+   ],
+   [
+    "Input",
+    "5 V TTL/CMOS compatible, recommended 0 V to 5 V (datasheet recommended operating conditions)"
+   ],
+   [
+    "Supply (outputs)",
+    "0 V to 50 V (datasheet recommended operating conditions, VCC)"
+   ],
+   [
+    "Package",
+    "DIP-18"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "B1",
+    "name": "1B",
+    "kind": "sig_in",
+    "text": "Channel 1 darlington base input (5 V logic).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B2",
+    "name": "2B",
+    "kind": "sig_in",
+    "text": "Channel 2 input.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "B3",
+    "name": "3B",
+    "kind": "sig_in",
+    "text": "Channel 3 input.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "B4",
+    "name": "4B",
+    "kind": "sig_in",
+    "text": "Channel 4 input.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "B5",
+    "name": "5B",
+    "kind": "sig_in",
+    "text": "Channel 5 input.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "B6",
+    "name": "6B",
+    "kind": "sig_in",
+    "text": "Channel 6 input.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "B7",
+    "name": "7B",
+    "kind": "sig_in",
+    "text": "Channel 7 input.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "B8",
+    "name": "8B",
+    "kind": "sig_in",
+    "text": "Channel 8 input.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Common emitter shared by all channels; connect it to ground.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "COM",
+    "name": "COM",
+    "kind": "io",
+    "text": "Common cathode of the flyback diodes. Connect it to the positive supply of the loads when driving relays, solenoids or motors.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "C8",
+    "name": "8C",
+    "kind": "sig_out",
+    "text": "Channel 8 open-collector output. It pulls LOW when the input is high; up to 50 V and 500 mA.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "C7",
+    "name": "7C",
+    "kind": "sig_out",
+    "text": "Channel 7 output.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "C6",
+    "name": "6C",
+    "kind": "sig_out",
+    "text": "Channel 6 output.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "C5",
+    "name": "5C",
+    "kind": "sig_out",
+    "text": "Channel 5 output.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "C4",
+    "name": "4C",
+    "kind": "sig_out",
+    "text": "Channel 4 output.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "C3",
+    "name": "3C",
+    "kind": "sig_out",
+    "text": "Channel 3 output.",
+    "tags": [
+     "pin 16"
+    ]
+   },
+   {
+    "id": "C2",
+    "name": "2C",
+    "kind": "sig_out",
+    "text": "Channel 2 output.",
+    "tags": [
+     "pin 17"
+    ]
+   },
+   {
+    "id": "C1",
+    "name": "1C",
+    "kind": "sig_out",
+    "text": "Channel 1 output.",
+    "tags": [
+     "pin 18"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Eight Darlington pairs with input resistors and flyback diodes (TI datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The datasheet pin table says GND is pin 7 and COM is pin 8, but the package drawing (and the real chip) has GND on pin 9 and COM on pin 10. The drawing is followed here.",
+   "The outputs only sink current: the load goes between the supply and the output pin. They switch the load's low side.",
+   "For inductive loads, connect COM to the load supply, so the built-in flyback diodes can clamp the spikes.",
+   "A channel is on when its input is high. A Darlington drops about 1 V, so it is not a logic-level driver for small loads."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "B1",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "B2",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "B3",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "B4",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "B5",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "B6",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "B7",
+    "to": "arduino-uno-r3:D8"
+   },
+   {
+    "pin": "B8",
+    "to": "arduino-uno-r3:D9"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI ULN2803A datasheet SLRS049G (PDF, copy hosted by the Complutense University)",
+    "url": "https://www.fdi.ucm.es/profesor/mendias/DAS-ise-spartan/docs/uln2803a.pdf",
+    "used_for": "Pin Configuration and Functions drawing (DW or N 18-pin, rendered: 1B-8B on pins 1-8, GND 9, COM 10, 8C-1C on pins 11-18), recommended operating conditions"
+   },
+   {
+    "label": "KiCad footprint DIP-18_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-18_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-18 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet.",
+  "code": {
+   "title": "Switch eight outputs",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/uln2803a_loads/uln2803a_loads.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/uln2803a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/uln2803a/model.glb"
+ }
+}

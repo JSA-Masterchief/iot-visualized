@@ -1,0 +1,246 @@
+{
+ "id": "bq24075",
+ "name": "BQ24075 1.5 A Li-ion charger with power path (VQFN-16)",
+ "category": "power",
+ "summary": "A 1-cell linear charger with a power path: the system runs from the adapter while the battery charges, up to 1.5 A, USB-compliant.",
+ "interfaces": [],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Input operating range",
+   "4.35 V to 6.4 V (BQ24075, Recommended Operating Conditions); 26 V tolerated"
+  ],
+  [
+   "Charge current",
+   "up to 1.5 A"
+  ],
+  [
+   "Battery regulation",
+   "4.2 V (device comparison table)"
+  ],
+  [
+   "System output",
+   "5.5 V regulated (VOUT(REG), device comparison table)"
+  ],
+  [
+   "Overvoltage",
+   "6.6 V OVP threshold"
+  ],
+  [
+   "Package",
+   "QFN-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "TS",
+   "name": "TS",
+   "kind": "analog",
+   "text": "External NTC thermistor input (10 kOhm NTC). If unused, connect a fixed 10 kOhm resistor to VSS.",
+   "tags": [
+    "pin 1",
+    "pin 1"
+   ]
+  },
+  {
+   "id": "BAT_A",
+   "name": "BAT",
+   "kind": "power",
+   "text": "Charger power stage output and battery voltage sense (pins 2 and 3). Connect to the battery positive; bypass with 4.7 uF to 47 uF.",
+   "tags": [
+    "pin 2",
+    "pin 2"
+   ],
+   "volts": 4.2
+  },
+  {
+   "id": "BAT_B",
+   "name": "BAT",
+   "kind": "power",
+   "text": "Second BAT pin, tied to pin 2.",
+   "tags": [
+    "pin 3",
+    "pin 3"
+   ],
+   "volts": 4.2
+  },
+  {
+   "id": "CE",
+   "name": "CE",
+   "kind": "sig_in",
+   "text": "Charge enable, active-low: high disables charging (OUT still works), low enables. Internal 285 kOhm pull-down; do not leave it open.",
+   "tags": [
+    "pin 4",
+    "pin 4"
+   ]
+  },
+  {
+   "id": "EN2",
+   "name": "EN2",
+   "kind": "sig_in",
+   "text": "Input current limit select with EN1: 00 = 100 mA (USB100), 01 = 500 mA (USB500), 10 = set by ILIM resistor, 11 = standby. Internal pull-down; do not leave open.",
+   "tags": [
+    "pin 5",
+    "pin 5"
+   ]
+  },
+  {
+   "id": "EN1",
+   "name": "EN1",
+   "kind": "sig_in",
+   "text": "Second input current limit select (see EN2).",
+   "tags": [
+    "pin 6",
+    "pin 6"
+   ]
+  },
+  {
+   "id": "PGOOD",
+   "name": "PGOOD",
+   "kind": "sig_out",
+   "text": "Open-drain power-good output: low when a valid input is present. Needs a pull-up or an LED.",
+   "tags": [
+    "pin 7",
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground. Also connects to the thermal pad.",
+   "tags": [
+    "pin 8",
+    "pin 8",
+    "thermal pad"
+   ]
+  },
+  {
+   "id": "CHG",
+   "name": "CHG",
+   "kind": "sig_out",
+   "text": "Open-drain charge status: low while charging, high impedance when done or disabled.",
+   "tags": [
+    "pin 9",
+    "pin 9"
+   ]
+  },
+  {
+   "id": "OUT_A",
+   "name": "OUT",
+   "kind": "power",
+   "text": "System supply output (pins 10 and 11): regulated 5.5 V on the BQ24075 while the input is valid, otherwise connected to the battery.",
+   "tags": [
+    "pin 10",
+    "pin 10"
+   ],
+   "volts": 5.5
+  },
+  {
+   "id": "OUT_B",
+   "name": "OUT",
+   "kind": "power",
+   "text": "Second OUT pin, tied to pin 10.",
+   "tags": [
+    "pin 11",
+    "pin 11"
+   ],
+   "volts": 5.5
+  },
+  {
+   "id": "ILIM",
+   "name": "ILIM",
+   "kind": "analog",
+   "text": "Adjustable input current limit: 1100 ohm to 8 kOhm to VSS (when EN2 = 1, EN1 = 0). Leaving it open disables charging.",
+   "tags": [
+    "pin 12",
+    "pin 12"
+   ]
+  },
+  {
+   "id": "IN",
+   "name": "IN",
+   "kind": "power",
+   "text": "Input power from the adapter or USB. Operating range 4.35 V to 6.4 V for the BQ24075 (Recommended Operating Conditions); up to 26 V is tolerated without damage but operation is suspended above the 6.6 V OVP threshold. Bypass 1 uF to 10 uF.",
+   "tags": [
+    "pin 13",
+    "pin 13"
+   ],
+   "accepts": [
+    4.35,
+    6.4
+   ]
+  },
+  {
+   "id": "TMR",
+   "name": "TMR",
+   "kind": "analog",
+   "text": "Safety timer programming: ground to disable the timers, 18 kOhm to 72 kOhm to program them, open for the default.",
+   "tags": [
+    "pin 14",
+    "pin 14"
+   ]
+  },
+  {
+   "id": "SYSOFF",
+   "name": "SYSOFF",
+   "kind": "sig_in",
+   "text": "System off (BQ24075 only): high turns off the battery-to-system FET and disables charging. Pulled up internally to VBAT.",
+   "tags": [
+    "pin 15",
+    "pin 15"
+   ]
+  },
+  {
+   "id": "ISET",
+   "name": "ISET",
+   "kind": "analog",
+   "text": "Fast-charge current set: 590 ohm to 8.9 kOhm to VSS. Charging is disabled if it is open.",
+   "tags": [
+    "pin 16",
+    "pin 16"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A linear battery charger with a dynamic power-path switch between the input, the battery and the system."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "The datasheet's pin table says the input operating range is 4.35 V to 6.6 V; the Recommended Operating Conditions table says 6.4 V. This model uses the conservative 6.4 V.",
+  "EN1, EN2, CE and SYSOFF must be driven: do not leave them open.",
+  "BAT (pins 2, 3) and OUT (pins 10, 11) are each two pads that must be tied together.",
+  "Charging is disabled unless ISET (and ILIM in the programmable mode) has its resistor."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's QFN-16-1EP_3x3mm_P0.5mm_EP1.9x1.9mm footprint (exact pad geometry). The body is the nominal QFN-16 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet. The thermal pad (pad 17) is drawn from the KiCad footprint and is the VSS net.",
+ "sources": [
+  {
+   "label": "TI BQ2407x datasheet SLUS810N (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/bq24075.pdf",
+   "used_for": "Figure 7-3 BQ24075 RGT0016C 16-pin top view and Table 7-1 pin functions ('75 column: BAT 2/3, CE 4, CHG 9, EN1 6, EN2 5, ILIM 12, IN 13, ISET 16, OUT 10/11, PGOOD 7, SYSOFF 15, TMR 14, TS 1, VSS 8), 8.3 Recommended Operating Conditions, device comparison table"
+  },
+  {
+   "label": "KiCad footprint QFN-16-1EP_3x3mm_P0.5mm_EP1.9x1.9mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DFN_QFN.pretty/QFN-16-1EP_3x3mm_P0.5mm_EP1.9x1.9mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Check the output rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_bq24075/check_bq24075.ino"
+ }
+}

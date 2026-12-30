@@ -1,0 +1,126 @@
+{
+  "id": "vl53l1x-tape-measure",
+  "title": "Laser tape measure",
+  "summary": "A VL53L1X measures a distance up to 4 m and the LCD shows it in centimetres. A push button sets the zero point.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "laser",
+      "id": "vl53l1x"
+    },
+    {
+      "ref": "zero",
+      "id": "push-button"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "laser:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "laser:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "laser:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "laser:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "zero:1a",
+      "to": "D6"
+    },
+    {
+      "from": "zero:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the VL53L1X: VIN to 5V, GND to GND_1, SCL to SCL, SDA to SDA. Leave GPIO and XSHUT empty.",
+    "Wire the push button: leg 1a to D6, the diagonal leg 2b to GND_1.",
+    "Wire the 16x2 LCD in 4-bit mode with its contrast pot, as in the other LCD projects.",
+    "Install Adafruit VL53L1X. Upload vl53l1x_tape_measure.ino.",
+    "Point the sensor at a wall about 1 m away. The LCD shows the distance in cm, updated about 5 times a second.",
+    "Put a book at 20 cm, press the button, and the LCD reads 0.0 cm. Move the book and the reading shows the change from that zero.",
+    "The beam is narrow, so aim it at a flat, matte target. Shiny or dark surfaces read short or not at all."
+  ],
+  "code": {
+    "file": "code/vl53l1x_tape_measure/vl53l1x_tape_measure.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit VL53L1X",
+      "LiquidCrystal"
+    ]
+  }
+}

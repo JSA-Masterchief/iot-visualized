@@ -1,0 +1,162 @@
+{
+ "id": "mp2307",
+ "name": "MP2307 3 A 23 V buck converter (SOIC-8E)",
+ "category": "power",
+ "summary": "A 3 A synchronous step-down converter (4.75 V to 23 V in, 340 kHz) with internal 100 mOhm switches; common on small buck modules.",
+ "interfaces": [],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Input",
+   "4.75 V to 23 V (Recommended Operating Conditions)"
+  ],
+  [
+   "Output current",
+   "3 A (datasheet title)"
+  ],
+  [
+   "Output",
+   "0.925 V to 20 V adjustable"
+  ],
+  [
+   "Switching frequency",
+   "340 kHz (datasheet title)"
+  ],
+  [
+   "Feedback threshold",
+   "0.925 V (pin FB description)"
+  ],
+  [
+   "Package",
+   "SOIC-8-EP"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "BS",
+   "name": "BS",
+   "kind": "analog",
+   "text": "High-side gate drive boost input: 10 nF or more from SW to BS.",
+   "tags": [
+    "pin 1",
+    "pin 1"
+   ]
+  },
+  {
+   "id": "IN",
+   "name": "IN",
+   "kind": "power",
+   "text": "Power input, 4.75 V to 23 V (Recommended Operating Conditions and pin description).",
+   "tags": [
+    "pin 2",
+    "pin 2"
+   ],
+   "accepts": [
+    4.75,
+    23.0
+   ]
+  },
+  {
+   "id": "SW",
+   "name": "SW",
+   "kind": "analog",
+   "text": "Switching node to the output inductor.",
+   "tags": [
+    "pin 3",
+    "pin 3"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground; the exposed pad is connected to pin 4.",
+   "tags": [
+    "pin 4",
+    "pin 4",
+    "exposed pad"
+   ]
+  },
+  {
+   "id": "FB",
+   "name": "FB",
+   "kind": "sig_in",
+   "text": "Feedback: threshold 0.925 V through a divider from the output.",
+   "tags": [
+    "pin 5",
+    "pin 5"
+   ]
+  },
+  {
+   "id": "COMP",
+   "name": "COMP",
+   "kind": "analog",
+   "text": "Compensation node: series RC to ground.",
+   "tags": [
+    "pin 6",
+    "pin 6"
+   ]
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Enable: high turns on, low turns off. Tie to IN with 100 kOhm for automatic start-up.",
+   "tags": [
+    "pin 7",
+    "pin 7"
+   ]
+  },
+  {
+   "id": "SS",
+   "name": "SS",
+   "kind": "analog",
+   "text": "Soft-start: a capacitor to ground sets the time; 0.1 uF gives 15 ms.",
+   "tags": [
+    "pin 8",
+    "pin 8"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A synchronous buck converter with integrated high-side and low-side MOSFETs."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "The pin order is BS, IN, SW, GND, FB, COMP, EN, SS: IN is pin 2, not pin 1.",
+  "Without a bootstrap capacitor between SW and BS the high-side switch never turns on.",
+  "Absolute maximum input is 26 V; stay inside 23 V.",
+  "The EN pin must be driven or pulled up to IN."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm footprint (exact pad geometry). The body is the nominal SOIC-8-EP outline; the marking is illustrative. Pin numbers and names follow the Monolithic Power Systems datasheet. The exposed pad (pad 9) is drawn from the KiCad footprint; it is the GND net.",
+ "sources": [
+  {
+   "label": "MPS MP2307 datasheet Rev. 1.9 (PDF, Adafruit-hosted copy)",
+   "url": "https://cdn-shop.adafruit.com/datasheets/MP2307_r1.9.pdf",
+   "used_for": "PIN FUNCTIONS table (1 BS, 2 IN, 3 SW, 4 GND, 5 FB, 6 COMP, 7 EN, 8 SS), Recommended Operating Conditions input 4.75 V to 23 V, 0.925 V feedback"
+  },
+  {
+   "label": "KiCad footprint SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Check the output rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_mp2307/check_mp2307.ino"
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "id": "ref3030",
+ "name": "REF3030 3.0 V series voltage reference (SOT-23-3)",
+ "category": "power",
+ "summary": "A 3.0 V series reference in SOT-23-3 with 0.2% initial accuracy and 42 uA typical supply current: a stable reference for an ADC.",
+ "interfaces": [],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Output",
+   "3.0 V, 0.2% initial accuracy (REF30, datasheet features)"
+  ],
+  [
+   "Temperature drift",
+   "75 ppm/C max (REF30)"
+  ],
+  [
+   "Supply current",
+   "42 uA typ (REF30)"
+  ],
+  [
+   "Input",
+   "VOUT + 0.05 V to 5.5 V (Recommended Operating Conditions)"
+  ],
+  [
+   "Load current",
+   "25 mA (REF30)"
+  ],
+  [
+   "Package",
+   "SOT-23-3"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "IN",
+   "name": "IN",
+   "kind": "power",
+   "text": "Input supply, from VOUT + 0.05 V (3.05 V) to 5.5 V (Recommended Operating Conditions, REF30xx). Bypass with 1 uF.",
+   "tags": [
+    "pin 1",
+    "pin 1"
+   ],
+   "accepts": [
+    3.05,
+    5.5
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "OUT",
+   "kind": "power",
+   "text": "Reference output, 3.0 V, 0.2% initial accuracy, up to 25 mA load for the REF30 (not the E version).",
+   "tags": [
+    "pin 2",
+    "pin 2"
+   ],
+   "volts": 3.0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Tie it to the negative side of the input, the output capacitor and the load.",
+   "tags": [
+    "pin 3",
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A low-power bandgap reference with an output buffer."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "Pin order is IN, OUT, GND (pin 3 is the ground on the far side): this is not the 78L / LDO order.",
+  "REF3030 is the REF30 version; the REF3030E is the higher-accuracy part with 10 mA load and a different ordering code (REF3030EAIDBZR).",
+  "A series reference needs a load or ADC input only; it is not a power supply for a circuit.",
+  "Input maximum is 5.5 V."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOT-23-3 footprint (exact pad geometry). The body is the nominal SOT-23-3 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet.",
+ "sources": [
+  {
+   "label": "TI REF30E and REF30 datasheet SBVS032K (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+   "used_for": "Figure 5-1 / Table 5-1 DBZ 3-pin SOT-23 (1 IN, 2 OUT, 3 GND), 6.3 Recommended Operating Conditions, device comparison (REF3030AIDBZR 3 V), features"
+  },
+  {
+   "label": "KiCad footprint SOT-23-3",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-3.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Check the output rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_ref3030/check_ref3030.ino"
+ }
+}

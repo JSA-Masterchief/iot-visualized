@@ -1,0 +1,15 @@
+"""Adafruit 4547 submersible pump. Units: mm. 45 mm long body, 23.5 mm diameter from the page; inlet and outlet shapes approximate."""
+import kit
+kit.start()
+P = kit.palette()
+blk = kit.mat("pump_blk", (0.03, 0.03, 0.035), 0, .5)
+kit.cyl("body", 11.75, 45.0, 0, 0, 0, blk, 64)
+kit.cyl("outlet", 3.0, 8.0, 0, 6.0, 45.0, blk, 24)
+kit.box("inlet", 8.0, 3.0, 8.0, 0, 11.75, 15.0, P["steel"], 0.3)
+kit.part_anchor("outlet", 0, 6.0, 55.0)
+kit.part_anchor("inlet", 0, 14.0, 19.0)
+kit.cyl("wire_A", 0.6, 30.0, -1.27, -15.0, 3.0, kit.mat("w_a", (0.85, 0.08, 0.05), 0, .5), 12, axis="Y")
+kit.cyl("wire_B", 0.6, 30.0, 1.27, -15.0, 3.0, kit.mat("w_b", (0.05, 0.05, 0.05), 0, .5), 12, axis="Y")
+kit.pin_anchor("LEAD_A", -1.27, -31.0, 3.0)
+kit.pin_anchor("LEAD_B", 1.27, -31.0, 3.0)
+kit.export()

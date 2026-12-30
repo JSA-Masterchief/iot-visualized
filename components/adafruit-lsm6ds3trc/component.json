@@ -1,0 +1,182 @@
+{
+ "id": "adafruit-lsm6ds3trc",
+ "name": "LSM6DS3TR-C 6-DoF accelerometer and gyroscope (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "An ST LSM6DS3TR-C accelerometer plus gyroscope on a breakout with a 3.3V regulator, level shifting and STEMMA QT connectors.",
+ "interfaces": [
+  "I2C",
+  "SPI"
+ ],
+ "specs": [
+  [
+   "Sensor",
+   "ST LSM6DS3TR-C, 3-axis accelerometer plus 3-axis gyroscope (product page)"
+  ],
+  [
+   "Ranges",
+   "+-2/+-4/+-8/+-16 g and +-125/+-250/+-500/+-1000/+-2000 dps (product page)"
+  ],
+  [
+   "Data rate",
+   "up to 1.6 KHz ODR (product page)"
+  ],
+  [
+   "I2C address",
+   "0x6A default; 0x6B with the AD0 jumper closed (guide)"
+  ],
+  [
+   "Supply",
+   "3-5VDC in on VIN, 3.3V out on 3Vo up to 100mA (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3-5VDC. Give it the same voltage as your microcontroller's logic: 5V for an Arduino (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "3Vo",
+   "name": "3Vo",
+   "kind": "power",
+   "text": "3.3 V output of the onboard regulator, up to 100mA (guide). Do not feed power into it.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock. Also the SPI clock. Level shifted, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Also the SPI data in. Level shifted, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "DO",
+   "name": "DO",
+   "kind": "sig_out",
+   "text": "SPI data out from the sensor to your processor (guide). The guide's D0 pin: pulled high, it changes the I2C address from 0x6A to 0x6B.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "SPI chip select: drop it low to start an SPI transaction (guide).",
+   "tags": []
+  },
+  {
+   "id": "INT1",
+   "name": "I1",
+   "kind": "sig_out",
+   "text": "Interrupt 1. You can set the chip to pull it low when new data is ready or another condition is met (guide).",
+   "tags": []
+  },
+  {
+   "id": "INT2",
+   "name": "I2",
+   "kind": "sig_out",
+   "text": "Interrupt 2. You can set the chip to pull it low when a condition is met (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCX",
+   "name": "SCX",
+   "kind": "io",
+   "text": "Aux I2C clock, for advanced users who connect another sensor to this IMU (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDX",
+   "name": "SDX",
+   "kind": "io",
+   "text": "Aux I2C data, for the same optional second sensor (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "LSM6DS3TR-C sensor (Eagle file U1, LGA-14)",
+   "text": "The LSM6DS3TR-C IMU chip (Eagle file U1, 14-pin LGA). Drawn as a box."
+  },
+  {
+   "id": "regulator",
+   "name": "3.3V regulator (Eagle file U2)",
+   "text": "The 3.3V regulator (Eagle file U2) that makes 3Vo from VIN."
+  }
+ ],
+ "gotchas": [
+  "The default address is 0x6A. Bridging the AD0 jumper on the back, or pulling D0 high, makes it 0x6B (guide).",
+  "The product page says the chip is not firmware-compatible with the discontinued LSM6DS33: libraries support the whole family but you must say which chip you have.",
+  "There is no magnetometer on this board (product page); the LSM6DS3TR-C + LIS3MDL board is a different product.",
+  "All pins into the breakout are level shifted, so use whatever logic level is on VIN (guide)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-LSM6DS3TR-C-PCB (Adafruit_LSM6DS3.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (GND_2, JP2_2, JP2_3). The Eagle file's first pad of the 5-pin header is labelled GND on the silkscreen; the two pads next to it carry no label in the file and are drawn but not listed.",
+ "sources": [
+  {
+   "label": "Adafruit product 4503: Adafruit LSM6DS3TR-C 6-DoF Accel + Gyro IMU - STEMMA QT / Qwiic",
+   "url": "https://www.adafruit.com/product/4503",
+   "used_for": "chip name, ranges, 1.6 KHz ODR, I2C or SPI, addresses 0x6A or 0x6B, no magnetometer, regulator and level shifting"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit LSM6DS3TR-C 6-DoF Accel + Gyro IMU: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-lsm6ds3tr-c-6-dof-accel-gyro-imu/pinouts",
+   "used_for": "VIN, 3Vo (100mA), GND, SCL, SDA, DO, CS, INT1, INT2, D0/AD0 address (0x6A, 0x6B), SCX/SDX extra pins"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-LSM6DS3TR-C-PCB, Adafruit_LSM6DS3.brd)",
+   "url": "https://github.com/adafruit/Adafruit-LSM6DS3TR-C-PCB",
+   "used_for": "board outline, holes, the 9-pin and 5-pin headers and their labels, the IC and regulator positions"
+  }
+ ],
+ "code": {
+  "title": "Find the LSM6DS3TR-C on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_lsm6ds3trc/find_lsm6ds3trc.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

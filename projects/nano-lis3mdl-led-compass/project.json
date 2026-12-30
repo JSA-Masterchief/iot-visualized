@@ -1,0 +1,100 @@
+{
+  "id": "nano-lis3mdl-led-compass",
+  "title": "Four-LED compass",
+  "summary": "A LIS3MDL reads the heading, and the LED for the nearest compass point (N, E, S or W) lights.",
+  "level": "intermediate",
+  "board": "arduino-nano",
+  "parts": [
+    {
+      "ref": "mag",
+      "id": "lis3mdl"
+    },
+    {
+      "ref": "n",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "e",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "s",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "w",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "mag:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "mag:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "mag:SCL",
+      "to": "A5"
+    },
+    {
+      "from": "mag:SDA",
+      "to": "A4"
+    },
+    {
+      "from": "n:A",
+      "to": "D8",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "n:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "e:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "e:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "s:A",
+      "to": "D10",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "s:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "w:A",
+      "to": "D11",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "w:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the LIS3MDL: VIN to 5V, GND to GND_1, SCL to A5, SDA to A4.",
+    "Wire four LEDs, each with its own 220 Ohm: N anode to D8, E to D9, S to D10, W to D11. All cathodes to GND_2.",
+    "Install Adafruit LIS3MDL and Adafruit Unified Sensor. Upload nano_lis3mdl_led_compass.ino.",
+    "Keep the board flat, away from magnets and metal, and turn it slowly: the nearest LED changes as the heading changes.",
+    "The Serial Monitor prints the heading in degrees. 0 is north in the sketch's frame; a turn of 90 degrees moves the lit LED one step.",
+    "The sketch does no calibration and no magnetic declination correction. Treat it as a rough compass, and compare with a real one before you trust it.",
+    "Try: add a calibration step that spins the board and records the largest and smallest x and y values."
+  ],
+  "code": {
+    "file": "code/nano_lis3mdl_led_compass/nano_lis3mdl_led_compass.ino",
+    "fqbn": "arduino:avr:nano",
+    "libraries": [
+      "Adafruit LIS3MDL",
+      "Adafruit Unified Sensor"
+    ]
+  }
+}

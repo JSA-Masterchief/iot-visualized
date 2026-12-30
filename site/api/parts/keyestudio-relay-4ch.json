@@ -1,0 +1,134 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "keyestudio-relay-4ch",
+  "name": "Keyestudio 4-channel relay module (Ks0058)",
+  "category": "output",
+  "summary": "A 4-channel relay board. Each channel switches its own load, and the control inputs take TTL logic levels from the Uno.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Control signal",
+    "TTL level, active at HIGH (wiki)"
+   ],
+   [
+    "Rated load",
+    "10 A 250 VAC; 10 A 125 VAC; 10 A 30 DC; 10 A 28 VDC (wiki)"
+   ],
+   [
+    "Rated through-current",
+    "10 A (NO), 5 A (NC) (wiki)"
+   ],
+   [
+    "Maximum switching voltage",
+    "250 VAC, 30 VDC (wiki)"
+   ],
+   [
+    "Contact actuation time",
+    "less than 10 ms (wiki)"
+   ],
+   [
+    "Channels",
+    "4 (wiki model number)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "IN1",
+    "name": "IN1",
+    "kind": "sig_in",
+    "text": "Control input for relay 1 (wiki: Pin 1 to Pin 4 are the controlling end; active at HIGH level).",
+    "tags": []
+   },
+   {
+    "id": "IN2",
+    "name": "IN2",
+    "kind": "sig_in",
+    "text": "Control input for relay 2 (wiki: Pin 1 to Pin 4 are the controlling end; active at HIGH level).",
+    "tags": []
+   },
+   {
+    "id": "IN3",
+    "name": "IN3",
+    "kind": "sig_in",
+    "text": "Control input for relay 3 (wiki: Pin 1 to Pin 4 are the controlling end; active at HIGH level).",
+    "tags": []
+   },
+   {
+    "id": "IN4",
+    "name": "IN4",
+    "kind": "sig_in",
+    "text": "Control input for relay 4 (wiki: Pin 1 to Pin 4 are the controlling end; active at HIGH level).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "lead",
+    "text": "Power supply (wiki: 'Power supply (VCC)'). The wiki gives no voltage for this module, so no range is stated.",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (wiki: 'Ground (GND)').",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "relay_1",
+    "name": "Relay 1",
+    "text": "The first relay: a coil and a set of NO / NC / COM contacts. Drawn as a simple block."
+   },
+   {
+    "id": "relay_2",
+    "name": "Relay 2",
+    "text": "The second relay block on the board."
+   }
+  ],
+  "gotchas": [
+   "The contacts are rated for mains voltages (250 VAC). Do not switch mains through a bench setup; use an enclosure and a qualified check.",
+   "The control inputs are active HIGH: HIGH on the pin closes the relay. Some boards are active LOW; this one is not.",
+   "Several channels pull current from the Uno's 5 V pin together. Power the coils from a supply that can carry the load, not from the Uno."
+  ],
+  "wiring": [
+   {
+    "pin": "IN1",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "IN2",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Keyestudio wiki: Keyestudio 4-channel relay module (Ks0058)",
+    "url": "https://wiki.keyestudio.com/Ks0058_keyestudio_4-channel_Relay_Module",
+    "used_for": "specs (TTL, active at HIGH level, 10A 250VAC / 125VAC / 30DC / 28VDC, 10A NO 5A NC, 250VAC 30VDC, <10 ms), pin definition text (Pin 1 to Pin 4 controlling end, VCC, GND)"
+   }
+  ],
+  "model_notes": "The control inputs and their order, VCC and GND are from the wiki's 'Definition of module pins' text. Active HIGH, the rated load table, through-current, switching voltage and contact time are from the wiki specification. The wiki gives no pin numbers and no board size, so the header order and the relay blocks are placed by eye. The wiki names this a 4-channel relay module, so the pins are IN1 to IN4 with the wiki's VCC and GND.",
+  "code": {
+   "title": "Switch relay channels 1 and 2",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_relays/switch_relays.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/keyestudio-relay-4ch/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/keyestudio-relay-4ch/model.glb"
+ }
+}

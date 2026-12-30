@@ -1,0 +1,177 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-lsm303agr",
+  "name": "LSM303AGR accelerometer and magnetometer (Adafruit, STEMMA QT)",
+  "category": "sensor",
+  "summary": "An ST LSM303AGR with a 3-axis accelerometer and a 3-axis magnetometer (compass) on a STEMMA QT breakout.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Sensor",
+    "LSM303AGR accelerometer plus magnetometer (product page)"
+   ],
+   [
+    "Magnetometer",
+    "+-50 gauss dynamic range, 1.5 mGauss sensitivity (product page)"
+   ],
+   [
+    "Accelerometer",
+    "+-2/+-4/+-8/+-16 g (product page)"
+   ],
+   [
+    "I2C addresses",
+    "0x19 (accelerometer) and 0x1E (magnetometer) (product page)"
+   ],
+   [
+    "Supply",
+    "3-5VDC in on VIN, 3.3V regulator output on the 3V pad (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3-5VDC. Give it the same voltage as your microcontroller's logic: 5V for an Arduino (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "3V",
+    "name": "3V",
+    "kind": "power",
+    "text": "3.3V output from the regulator, up to 100mA (guide; the guide calls it 3Vo). Do not feed power into it.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock. Level shifted, 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. Level shifted, 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "INTM",
+    "name": "INTM",
+    "kind": "sig_out",
+    "text": "Magnetometer interrupt pin. 3V logic only (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "CSM",
+    "name": "CSM",
+    "kind": "sig_in",
+    "text": "Magnetometer chip select. 3V logic only; only 3-wire SPI is supported and the guide could not get it working (guide).",
+    "tags": []
+   },
+   {
+    "id": "CSA",
+    "name": "CSA",
+    "kind": "sig_in",
+    "text": "Accelerometer chip select. 3V logic only; same SPI note (guide).",
+    "tags": []
+   },
+   {
+    "id": "IA1",
+    "name": "IA1",
+    "kind": "sig_out",
+    "text": "The accelerometer's first interrupt pin. 3V logic only (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "IA2",
+    "name": "IA2",
+    "kind": "sig_out",
+    "text": "The accelerometer's second interrupt pin. 3V logic only (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "LSM303AGR sensor (Eagle file U$2, LGA-12)",
+    "text": "The LSM303AGR chip (Eagle file U$2, 12-pin 2x2mm LGA). Drawn as a box."
+   },
+   {
+    "id": "regulator",
+    "name": "3.3V regulator (Eagle file U2)",
+    "text": "The 3.3V regulator (Eagle file U2) that makes the 3V pad from VIN. The product page says it may be a different part than the AP2112K, at least 150mA."
+   }
+  ],
+  "gotchas": [
+   "The chip answers on two I2C addresses, 0x19 for the accelerometer and 0x1E for the magnetometer (product page).",
+   "The interrupt and chip-select pins are 3V logic only (guide); they are not level shifted.",
+   "The guide says the CS pins exist, but only 3-wire SPI is supported and the author could not get it working: use I2C.",
+   "A compass needs calibration; the guide has a calibration page."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 4413: Adafruit LSM303AGR Accelerometer Magnetometer - STEMMA QT Qwiic",
+    "url": "https://www.adafruit.com/product/4413",
+    "used_for": "two sensors in one chip, I2C addresses 0x19 and 0x1E, +-50 gauss, accelerometer ranges"
+   },
+   {
+    "label": "Adafruit learn guide, LSM303 Accelerometer + Compass Breakout: pinouts",
+    "url": "https://learn.adafruit.com/lsm303-accelerometer-slash-compass-breakout/pinouts",
+    "used_for": "Vin, 3Vo (100mA), GND, SCL, SDA, IA1, IA2, INTM, CSA, CSM (3V logic only, 3-wire SPI note)"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-LSM303AGR-PCB, Adafruit_LSM303AGR.brd)",
+    "url": "https://github.com/adafruit/Adafruit-LSM303AGR-PCB",
+    "used_for": "board outline, holes, both headers and their silkscreen labels, the IC and regulator positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-LSM303AGR-PCB (Adafruit_LSM303AGR.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The 4-pin header carries CSM, CSA, IA1 and IA2 (silkscreen).",
+  "code": {
+   "title": "Find the LSM303AGR on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_lsm303agr/find_lsm303agr.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-lsm303agr/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-lsm303agr/model.glb"
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-opt4048",
+  "name": "OPT4048 tri-stimulus XYZ color and lux sensor (Adafruit, STEMMA QT)",
+  "category": "sensor",
+  "summary": "A TI OPT4048 color sensor with true CIE XYZ output, color temperature and lux up to 144 kLux, on a STEMMA QT breakout.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Output",
+    "CIE XYZ color, light temperature and lux (product page)"
+   ],
+   [
+    "Lux",
+    "up to 144 kLux (product page)"
+   ],
+   [
+    "Integration time",
+    "600 us for ultra-bright to 800 ms per channel in dim light (product page)"
+   ],
+   [
+    "I2C address",
+    "0x44 default; 0x45 with ADDR high (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3-5VDC. Give it the same voltage as your microcontroller's logic: 5V for an Arduino, 3.3V for a 3.3V board (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock. Can use 3-5V logic, 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. Can use 3-5V logic, 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Open-drain interrupt: pulled low when an interrupt triggers; add a 10K pull-up to VIN (guide).",
+    "tags": []
+   },
+   {
+    "id": "ADDR",
+    "name": "ADDR",
+    "kind": "strap",
+    "text": "I2C address pin: low is 0x44, high is 0x45 (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "OPT4048 sensor (Eagle file U1)",
+    "text": "The OPT4048 color sensor (Eagle file U1)."
+   },
+   {
+    "id": "regulator",
+    "name": "3.3V regulator (Eagle file U2)",
+    "text": "The 3.3V regulator (Eagle file U2) that makes the sensor's supply from VIN."
+   }
+  ],
+  "gotchas": [
+   "ADDR low (or the Addr jumper left closed) gives 0x44; tie the pin high or cut the jumper for 0x45: up to two boards on one bus (guide).",
+   "INT is an open-drain interrupt: connect it to a GPIO with a 10K pull-up to VIN; it is pulled low on a threshold (guide).",
+   "Integration time sets sensitivity: shorter for bright light, longer for dim light (product page).",
+   "SCL and SDA can use 3-5V logic (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 6335: Adafruit OPT4048 Tri-Stimulus XYZ Color and Lux Sensor",
+    "url": "https://www.adafruit.com/product/6335",
+    "used_for": "CIE XYZ output, 144 kLux, integration time range, STEMMA QT"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit OPT4048 XYZ Color Sensor: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-opt4048-xyz-color-sensor/pinouts",
+    "used_for": "default address 0x44 (0x45), VIN, GND, SCL, SDA, ADDR pin and jumper, open-drain INT"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-OPT4048-XYZ-Color-Sensor-PCB, Adafruit OPT4048 XYZ Color Sensor.brd)",
+    "url": "https://github.com/adafruit/Adafruit-OPT4048-XYZ-Color-Sensor-PCB",
+    "used_for": "board outline, holes, the 6-pin header (labels from Eagle net names), the IC and regulator positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-OPT4048-XYZ-Color-Sensor-PCB (Adafruit OPT4048 XYZ Color Sensor.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes.",
+  "code": {
+   "title": "Find the OPT4048 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_opt4048/find_opt4048.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-opt4048/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-opt4048/model.glb"
+ }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "hallway-light-states",
+  "title": "Hallway lights that follow the walker",
+  "summary": "Two PIR sensors at the ends of a hallway work out which way someone walks. A 74HC595 lights four LEDs in a sweep in that direction, holds them on, and fades them out. An LDR keeps the lights off by day, and a button forces them on.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "pirA",
+      "id": "seeed-grove-pir-motion"
+    },
+    {
+      "ref": "pirB",
+      "id": "seeed-grove-pir-motion"
+    },
+    {
+      "ref": "light",
+      "id": "ldr-gl5528"
+    },
+    {
+      "ref": "reg",
+      "id": "74hc595"
+    },
+    {
+      "ref": "l1",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l2",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l3",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l4",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "manual",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pirA:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pirA:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "pirA:SIG",
+      "to": "D2"
+    },
+    {
+      "from": "pirB:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pirB:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "pirB:SIG",
+      "to": "D3"
+    },
+    {
+      "from": "light:L1",
+      "to": "5V"
+    },
+    {
+      "from": "light:L2",
+      "to": "A0"
+    },
+    {
+      "from": "light:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "reg:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "reg:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "reg:SER",
+      "to": "D11"
+    },
+    {
+      "from": "reg:SRCLK",
+      "to": "D12"
+    },
+    {
+      "from": "reg:RCLK",
+      "to": "D8"
+    },
+    {
+      "from": "reg:OE",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "reg:SRCLR",
+      "to": "5V",
+      "tie": true
+    },
+    {
+      "from": "l1:A",
+      "to": "reg:QA",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l1:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "l2:A",
+      "to": "reg:QB",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l2:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "l3:A",
+      "to": "reg:QC",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l3:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "l4:A",
+      "to": "reg:QD",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l4:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "manual:1a",
+      "to": "D4"
+    },
+    {
+      "from": "manual:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Stage 1, the sensors: mount one PIR at each end of the hallway, facing along it. Wire each: VCC to 5V, GND to GND_2, and SIG to D2 (end A) and D3 (end B).",
+    "Stage 2, the light sensor: wire the LDR as a divider: one lead to 5V, the other to A0, and 10 kOhm from A0 to GND_1. The lights only come on when it is dark.",
+    "Stage 3, the shift register: wire the 74HC595. SER to D11, SRCLK to D12, RCLK to D8. Tie OE to GND_1 (outputs on) and SRCLR to 5V (no clear). VCC to 5V, GND to GND_2.",
+    "Stage 4, the four LEDs: each through 220 Ohm from QA, QB, QC and QD of the 74HC595, with cathodes to GND_1. Place them in order along the hallway, A end first.",
+    "Stage 5, the manual button: leg 1a to D4, diagonal leg 2b to GND_1. One press forces the lights on, another press turns the override off.",
+    "Stage 6, upload hallway_light_states.ino. Walk from end A to end B: the lights sweep A to B. Walk back: they sweep back. They hold on for 20 seconds after the last movement, then fade out.",
+    "Stage 7, check the dark rule: cover the LDR and walk again. Shine a torch on it and nothing happens unless the manual button is pressed."
+  ],
+  "code": {
+    "file": "code/hallway_light_states/hallway_light_states.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

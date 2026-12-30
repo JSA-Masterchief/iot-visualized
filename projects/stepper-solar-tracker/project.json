@@ -1,0 +1,113 @@
+{
+  "id": "stepper-solar-tracker",
+  "title": "Two-light tracker",
+  "summary": "Two LDRs look left and right, and a stepper turns a small panel toward the brighter side until the two readings match.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "ldrl",
+      "id": "ldr-gl5528"
+    },
+    {
+      "ref": "ldrr",
+      "id": "ldr-gl5528"
+    },
+    {
+      "ref": "motor",
+      "id": "stepper-28byj48"
+    },
+    {
+      "ref": "drv",
+      "id": "uln2003a"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "ldrl:L1",
+      "to": "5V"
+    },
+    {
+      "from": "ldrl:L2",
+      "to": "A0"
+    },
+    {
+      "from": "ldrl:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "ldrr:L1",
+      "to": "5V"
+    },
+    {
+      "from": "ldrr:L2",
+      "to": "A1"
+    },
+    {
+      "from": "ldrr:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "drv:IN1",
+      "to": "D8"
+    },
+    {
+      "from": "drv:IN2",
+      "to": "D9"
+    },
+    {
+      "from": "drv:IN3",
+      "to": "D10"
+    },
+    {
+      "from": "drv:IN4",
+      "to": "D11"
+    },
+    {
+      "from": "drv:E",
+      "to": "GND_1"
+    },
+    {
+      "from": "drv:COM",
+      "to": "5V"
+    },
+    {
+      "from": "motor:RED",
+      "to": "5V"
+    },
+    {
+      "from": "motor:BLUE",
+      "to": "drv:OUT1"
+    },
+    {
+      "from": "motor:PINK",
+      "to": "drv:OUT2"
+    },
+    {
+      "from": "motor:YELLOW",
+      "to": "drv:OUT3"
+    },
+    {
+      "from": "motor:ORANGE",
+      "to": "drv:OUT4"
+    }
+  ],
+  "steps": [
+    "Wire the left LDR as a divider: one lead to 5V, the other to A0, and 10 kOhm from the A0 lead to GND_1.",
+    "Wire the right LDR the same way, using A1 instead of A0. Point the two LDRs left and right, 3 cm apart, on the front of a small card or panel.",
+    "Wire the ULN2003A: IN1 to D8, IN2 to D9, IN3 to D10, IN4 to D11, E to GND_1, COM to 5V. Motor coils to OUT1 to OUT4 in colour order, red to 5V.",
+    "Mount the card on the motor shaft. Upload solar_tracker.ino and open the Serial Monitor at 9600 baud to see both readings.",
+    "Shine a torch on the left LDR: the card turns left until both readings are close. Move the torch to the right and the card follows it.",
+    "The sketch limits the turn to 180 degrees in each direction, so the panel never winds past its travel. If it turns the wrong way, swap the A0 and A1 wires.",
+    "Try: change DEAD_BAND to a larger value to stop the card hunting back and forth."
+  ],
+  "code": {
+    "file": "code/stepper_solar_tracker/stepper_solar_tracker.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Stepper"
+    ]
+  }
+}

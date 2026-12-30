@@ -1,0 +1,117 @@
+{
+ "id": "keyestudio-ms1100",
+ "name": "Keyestudio MS1100 VOC gas sensor (KS0451)",
+ "category": "sensor",
+ "summary": "A gas sensor for formaldehyde, benzene and other volatile organic compounds. It gives an analog voltage and a digital output on a 4-pin header.",
+ "interfaces": [
+  "Analog",
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "DC 5 V (wiki)"
+  ],
+  [
+   "Operating current",
+   "100 mA (wiki)"
+  ],
+  [
+   "Maximum power",
+   "1 W (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-25 C to 65 C (wiki)"
+  ],
+  [
+   "Interface",
+   "4-pin header, 2.54 mm pitch (wiki)"
+  ],
+  [
+   "Dimensions",
+   "33 x 18 x 9 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "AO",
+   "name": "AO",
+   "kind": "sig_out",
+   "text": "Analog output (photo label AO). It rises with gas concentration. The wiki gives no output range, so the drive level is not stated.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "DO",
+   "name": "DO",
+   "kind": "sig_out",
+   "text": "Digital output (photo label DO). The wiki gives no threshold or polarity for it, so this model does not wire it.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power, DC 5 V (wiki: operating voltage DC 5V; maximum power 1 W).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sense_element",
+   "name": "Gas sensing element",
+   "text": "The sensing element in the can on top of the board. Drawn as a simple cylinder."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 5 V and 100 mA. Use the Uno's 5 V pin, and keep the sensor's current in mind when you power more than one part from it.",
+  "The wiki gives no gas concentration scale. The sketch prints volts only, so calibrate against a known source before you read a value as ppm.",
+  "The wiki gives an operating range of -25 C to 65 C. Keep the module inside it."
+ ],
+ "model_notes": "Pin labels and order are the photo labels (AO, DO, VCC, GND, top to bottom). The 5 V supply, 100 mA current, 1 W power, temperature range, 4-pin header and 33 x 18 x 9 mm size are from the wiki specification. The sensing element is drawn as a cylinder placed by eye.",
+ "sources": [
+  {
+   "label": "Keyestudio wiki: KS0451 MS1100 VOC gas sensor",
+   "url": "https://wiki.keyestudio.com/KS0451_Keyestudio_MS1100_Formaldehyde_Benzene_VOC_Gas_Sensor",
+   "used_for": "specs (DC 5V, 100mA, 1W, -25 to 65 C, 4-pin 2.54mm, 33*18*9mm), photo labels (AO, DO, VCC, GND)"
+  }
+ ],
+ "code": {
+  "title": "Print the MS1100 analog voltage on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_voc/read_voc.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "AO",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

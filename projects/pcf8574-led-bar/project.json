@@ -1,0 +1,180 @@
+{
+  "id": "pcf8574-led-bar",
+  "title": "Two-wire LED bar",
+  "summary": "A PCF8574 expander drives eight LEDs over two I2C wires, and a pot sets how many of them light, like a level meter.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "exp",
+      "id": "pcf8574"
+    },
+    {
+      "ref": "l0",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l1",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l2",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l3",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l4",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l5",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l6",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l7",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "pot",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "exp:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "exp:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "exp:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "exp:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "exp:A0",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "exp:A1",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "exp:A2",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "pot:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "pot:CW",
+      "to": "5V"
+    },
+    {
+      "from": "pot:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "l0:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l1:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l2:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l3:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l4:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l5:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l6:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l7:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l0:K",
+      "to": "exp:P0"
+    },
+    {
+      "from": "l1:K",
+      "to": "exp:P1"
+    },
+    {
+      "from": "l2:K",
+      "to": "exp:P2"
+    },
+    {
+      "from": "l3:K",
+      "to": "exp:P3"
+    },
+    {
+      "from": "l4:K",
+      "to": "exp:P4"
+    },
+    {
+      "from": "l5:K",
+      "to": "exp:P5"
+    },
+    {
+      "from": "l6:K",
+      "to": "exp:P6"
+    },
+    {
+      "from": "l7:K",
+      "to": "exp:P7"
+    }
+  ],
+  "steps": [
+    "Wire the PCF8574: VCC to 5V, GND to GND_1, SDA to SDA, SCL to SCL. Tie A0, A1 and A2 to GND_2 so the address is 0x20.",
+    "Wire the eight LEDs: each anode goes to 5V through its own 220 Ohm resistor, and each cathode goes to one of the expander's pins P0 to P7 in order.",
+    "Wire the pot: one end to GND_1, the other to 5V, and the middle pin to A0.",
+    "Upload pcf8574_led_bar.ino. No library is needed.",
+    "Turn the pot: the LEDs light from P0 upwards, one more for each step. The Serial Monitor prints the level.",
+    "The PCF8574 pulls a pin low to light its LED. A pin held high does not sink current, so the LED stays off.",
+    "Try: change the level to count from 0 to 8 on a timer, and see the bar climb by itself."
+  ],
+  "code": {
+    "file": "code/pcf8574_led_bar/pcf8574_led_bar.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

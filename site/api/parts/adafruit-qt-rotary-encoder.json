@@ -1,0 +1,146 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-qt-rotary-encoder",
+  "name": "I2C STEMMA QT rotary encoder breakout with NeoPixel (Adafruit, seesaw)",
+  "category": "module",
+  "summary": "A breakout for one PEC11-pinout rotary encoder (not included) and a NeoPixel, with a seesaw microcontroller that counts the turns and answers over I2C.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Encoder",
+    "any standard PEC11-pinout rotary encoder, with or without push-switch; this version has none soldered in (product page)"
+   ],
+   [
+    "Firmware",
+    "seesaw firmware on an onboard microcontroller; hand-rotated encoders only, not high-speed motor encoders (product page)"
+   ],
+   [
+    "I2C address",
+    "0x36 default; A0, A1, A2 jumpers add 1, 2, 4 for up to 8 boards (guide)"
+   ],
+   [
+    "Supply",
+    "3-5VDC on VIN, 3.3V out up to 100mA (guide)"
+   ],
+   [
+    "Board",
+    "25.6mm x 25.3mm x 4.6mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3-5VDC. Give it the same voltage as your microcontroller's logic: 5V for an Arduino (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "3Vo",
+    "name": "3Vo",
+    "kind": "power",
+    "text": "3.3 V output of the onboard regulator, up to 100mA (guide). Do not feed power into it.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock. Level shifted, 3-5V logic, 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. Level shifted, 3-5V logic, 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt pin: if configured, it fires on rotation or push and a red INT LED on the back blinks (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "seesaw microcontroller (Eagle file IC1, QFN-24)",
+    "text": "The microcontroller running the seesaw firmware (Eagle file IC1, a 24-pin QFN)."
+   },
+   {
+    "id": "regulator",
+    "name": "3.3V regulator (Eagle file U1)",
+    "text": "The 3.3V regulator (Eagle file U1) that makes 3Vo from VIN."
+   }
+  ],
+  "gotchas": [
+   "This version of the board does NOT come with the encoder soldered in (product page).",
+   "The seesaw chip cannot handle fast motor encoders: use it for hand-turned encoders only (product page).",
+   "Touching the back of the board can add conductivity and make it think the button is pressed (guide).",
+   "If you see odd behaviour, especially with several encoders, hard-wire a power supply to VIN and GND (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 4991: Adafruit I2C Stemma QT Rotary Encoder Breakout with NeoPixel - STEMMA QT / Qwiic",
+    "url": "https://www.adafruit.com/product/4991",
+    "used_for": "seesaw firmware, no encoder included, 0x36 address, board dimensions, hand-rotated encoders only"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit I2C QT Rotary Encoder: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-i2c-qt-rotary-encoder/pinouts",
+    "used_for": "VIN, 3Vo (100mA), GND, SCL, SDA, INT, A0/A1/A2 address jumpers from 0x36, INT LED"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-I2C-QT-Rotary-Encoder-PCB, Adafruit I2C QT Rotary Encoder.brd)",
+    "url": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB",
+    "used_for": "board outline, holes, the 6-pin header and its silkscreen labels, the seesaw chip, regulator and NeoPixel positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB (Adafruit I2C QT Rotary Encoder.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The PEC11 encoder footprint's pads are not drawn as pins (the encoder is not included).",
+  "code": {
+   "title": "Find the I2C QT rotary encoder on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_qt_encoder/find_qt_encoder.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-qt-rotary-encoder/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-qt-rotary-encoder/model.glb"
+ }
+}

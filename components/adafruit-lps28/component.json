@@ -1,0 +1,141 @@
+{
+ "id": "adafruit-lps28",
+ "name": "LPS28DFW wide-range pressure sensor (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "An ST LPS28DFW water-resistant pressure sensor that reads up to 4060 hPa (about 40 meters underwater), on a STEMMA QT breakout.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "Ranges",
+   "mode 1: 260 ~ 1260 hPa, mode 2: 260 ~ 4060 hPa (product page)"
+  ],
+  [
+   "Accuracy",
+   "absolute pressure accuracy 0.5 hPa, noise 0.32 Pa (product page)"
+  ],
+  [
+   "Output",
+   "24-bit pressure data, ODR from 1 Hz to 200 Hz (product page)"
+  ],
+  [
+   "I2C address",
+   "0x5C default; 0x5D with the SA0 jumper closed (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3-5VDC. Give it the same voltage as your microcontroller's logic: 5V for an Arduino, 3.3V for a 3.3V board (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "3Vo",
+   "name": "3Vo",
+   "kind": "power",
+   "text": "3.3 V output of the onboard regulator, up to 100mA (guide). Do not feed power into it.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock. Can use 3-5V logic, 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Can use 3-5V logic, 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt pin. Default state is active high; you can change it in software (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "LPS28 sensor (Eagle file X1)",
+   "text": "The LPS28DFW pressure sensor (Eagle file X1)."
+  },
+  {
+   "id": "regulator",
+   "name": "3.3V regulator (Eagle file U2)",
+   "text": "The 3.3V regulator (Eagle file U2) that makes the sensor's supply from VIN."
+  }
+ ],
+ "gotchas": [
+  "Most pressure sensors stop at about 1260 hPa. This one goes to 4060 hPa, so it can measure depth under water (product page).",
+  "The package is water-resistant and sealed with an O-ring (product page), but the breakout board itself is not waterproof.",
+  "The INT pin is active high by default; you can change that in software (guide).",
+  "SCL and SDA can use 3-5V logic (guide)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-LPS28-Pressure-Sensor-PCB (Adafruit LPS28 Pressure Sensor.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). ",
+ "sources": [
+  {
+   "label": "Adafruit product 6067: Adafruit LPS28 (LPS28DFW) Pressure Sensor - STEMMA QT / Qwiic",
+   "url": "https://www.adafruit.com/product/6067",
+   "used_for": "pressure ranges, accuracy, noise, 24-bit data, ODR range, 0x5C and 0x5D addresses"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit LPS28 Pressure Sensor: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-lps28-pressure-sensor/pinouts",
+   "used_for": "default address 0x5C, VIN, 3Vo (100mA), GND, SCL, SDA, INT (active high), SA0 jumper to 0x5D"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-LPS28-Pressure-Sensor-PCB, Adafruit LPS28 Pressure Sensor.brd)",
+   "url": "https://github.com/adafruit/Adafruit-LPS28-Pressure-Sensor-PCB",
+   "used_for": "board outline, holes, the 6-pin header and its silkscreen labels, the IC and regulator positions"
+  }
+ ],
+ "code": {
+  "title": "Find the LPS28 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_lps28/find_lps28.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

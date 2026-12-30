@@ -1,0 +1,146 @@
+{
+ "id": "keyestudio-keypad-4x4",
+ "name": "Keyestudio 4 x 4 matrix keypad (Ks0060)",
+ "category": "module",
+ "summary": "A 4 x 4 keypad of 16 large buttons with an 8-pin header. The rows and columns are scanned from the Uno, so 8 digital pins read all 16 keys.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Matrix",
+   "4 x 4 (16 keys), rows and columns on 8 pins (wiki sketch: rowPins and colPins)"
+  ],
+  [
+   "Connection",
+   "module pins 1-8 to digital pins 2-9 in sequence (wiki)"
+  ],
+  [
+   "Key labels",
+   "1 to 9, 0, *, #, A, B, C, D (wiki sketch key map)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "R1",
+   "name": "Row 1",
+   "kind": "lead",
+   "text": "Row 1 contact. Wiki: module pin 1 goes to board digital pin 2; the sketch scans rows 2 to 5.",
+   "tags": []
+  },
+  {
+   "id": "R2",
+   "name": "Row 2",
+   "kind": "lead",
+   "text": "Row 2 contact. Wiki: module pin 2 goes to board digital pin 3.",
+   "tags": []
+  },
+  {
+   "id": "R3",
+   "name": "Row 3",
+   "kind": "lead",
+   "text": "Row 3 contact. Wiki: module pin 3 goes to board digital pin 4.",
+   "tags": []
+  },
+  {
+   "id": "R4",
+   "name": "Row 4",
+   "kind": "lead",
+   "text": "Row 4 contact. Wiki: module pin 4 goes to board digital pin 5.",
+   "tags": []
+  },
+  {
+   "id": "C1",
+   "name": "Column 1",
+   "kind": "lead",
+   "text": "Column 1 contact. Wiki: module pin 5 goes to board digital pin 6; the sketch reads columns 6 to 9.",
+   "tags": []
+  },
+  {
+   "id": "C2",
+   "name": "Column 2",
+   "kind": "lead",
+   "text": "Column 2 contact. Wiki: module pin 6 goes to board digital pin 7.",
+   "tags": []
+  },
+  {
+   "id": "C3",
+   "name": "Column 3",
+   "kind": "lead",
+   "text": "Column 3 contact. Wiki: module pin 7 goes to board digital pin 8.",
+   "tags": []
+  },
+  {
+   "id": "C4",
+   "name": "Column 4",
+   "kind": "lead",
+   "text": "Column 4 contact. Wiki: module pin 8 goes to board digital pin 9.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "keypad_grid",
+   "name": "16-key button grid",
+   "text": "The 4 x 4 grid of tactile buttons. Each key joins one row to one column when pressed."
+  }
+ ],
+ "gotchas": [
+  "The wiki's sketch uses the Keypad library, but the sketch here scans the grid itself, so no library is needed.",
+  "Each key joins one row to one column. If a key reads the wrong character, the row and column wires are swapped in the header order, not a fault in the keys.",
+  "The keypad contacts are passive, so the sketch uses INPUT_PULLUP on the columns and drives one row LOW at a time."
+ ],
+ "model_notes": "The 8-pin connection (module pins 1-8 to digital pins 2-9) and the row/column split (rows on pins 1-4, columns on 5-8) are from the wiki's connection text and its sketch. The 4 x 4 key map is the wiki's sketch map. The wiki photo does not show readable pin labels, so the pin names R1 to C4 follow the sketch. The 50 x 50 mm outline is placed by eye.",
+ "sources": [
+  {
+   "label": "Keyestudio wiki: Ks0060 4 x 4 large button keypad",
+   "url": "https://wiki.keyestudio.com/Ks0060_keyestudio_Large_Button_4*4_Matrix_Keypad_for_Arduino",
+   "used_for": "connection text (module pin 1-8 to digital pin 2-9), sketch rowPins {2,3,4,5}, colPins {6,7,8,9} and key map"
+  }
+ ],
+ "code": {
+  "title": "Print the key pressed on the 4 x 4 keypad",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_keypad/scan_keypad.ino"
+ },
+ "wiring": [
+  {
+   "pin": "R1",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "R2",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "R3",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "R4",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "C1",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "C2",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "C3",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "C4",
+   "to": "arduino-uno-r3:D9"
+  }
+ ]
+}

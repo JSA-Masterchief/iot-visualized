@@ -1,0 +1,253 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ch340c",
+  "name": "CH340C USB to serial bridge (SOP-16)",
+  "category": "ic",
+  "summary": "A USB to serial UART bridge with an internal 12 MHz clock: no crystal needed. The 16-pin chip behind most cheap Nano and USB-serial adapters.",
+  "interfaces": [
+   "UART",
+   "USB"
+  ],
+  "specs": [
+   [
+    "Supply 5 V mode",
+    "VCC 4.0 V to 5.3 V (datasheet table 6.2)"
+   ],
+   [
+    "Supply 3.3 V mode",
+    "3.1 V to 3.6 V (CH340C), V3 tied to VCC (datasheet table 6.3)"
+   ],
+   [
+    "Baud rate",
+    "50 bps to 2 Mbps (datasheet features)"
+   ],
+   [
+    "Clock",
+    "internal, no crystal (datasheet 5.1)"
+   ],
+   [
+    "Operating temperature",
+    "-20 to 70 C (CH340C) (datasheet table 6.1)"
+   ],
+   [
+    "Package",
+    "SOIC-16"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, connected to the ground of the USB bus.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "TXD",
+    "name": "TXD",
+    "kind": "sig_out",
+    "text": "Serial data output. Goes to the RX pin of the board you talk to.",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RXD",
+    "name": "RXD",
+    "kind": "sig_in",
+    "text": "Serial data input, with built-in controllable pull-up and pull-down. Goes to the TX pin of the board.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "V3",
+    "name": "V3",
+    "kind": "analog",
+    "text": "At 5 V supply: connect a 0.1 uF capacitor from V3 to ground. At 3.3 V supply: connect V3 directly to VCC.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "UDP",
+    "name": "UD+",
+    "kind": "io",
+    "text": "USB D+: connect directly to the D+ wire of the USB socket, no series resistor.",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": 3.3
+   },
+   {
+    "id": "UDM",
+    "name": "UD-",
+    "kind": "io",
+    "text": "USB D-: connect directly to the D- wire of the USB socket, no series resistor.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": 3.3
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "CH340C: empty pin, it must be left open (pin table).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUT#",
+    "kind": "sig_out",
+    "text": "CH340C: general MODEM output, software defined, active low. Some lots of the CH340C can be switched to a second DTR# (pin table).",
+    "tags": [
+     "pin 8"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "CTS",
+    "name": "CTS#",
+    "kind": "sig_in",
+    "text": "MODEM input, clear to send, active low.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "DSR",
+    "name": "DSR#",
+    "kind": "sig_in",
+    "text": "MODEM input, data set ready, active low.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "RI",
+    "name": "RI#",
+    "kind": "sig_in",
+    "text": "MODEM input, ring indicator, active low.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "DCD",
+    "name": "DCD#",
+    "kind": "sig_in",
+    "text": "MODEM input, carrier detect, active low.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "DTR",
+    "name": "DTR#",
+    "kind": "sig_out",
+    "text": "MODEM output, data terminal ready, active low. Through a 100 nF capacitor to a board's RESET pin it gives auto-reset for programming.",
+    "tags": [
+     "pin 13"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RTS",
+    "name": "RTS#",
+    "kind": "sig_out",
+    "text": "MODEM output, request to send, active low.",
+    "tags": [
+     "pin 14"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "R232",
+    "name": "R232",
+    "kind": "sig_in",
+    "text": "Auxiliary RS232 enable, active high, built-in pull-down. Leave open or low for 3.3 V/5 V UART levels.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply: 4.0 V to 5.3 V in 5 V mode, 3.1 V to 3.6 V in 3.3 V mode (datasheet 6.2 and 6.3). Needs a 0.1 uF decoupling capacitor.",
+    "tags": [
+     "pin 16"
+    ],
+    "accepts": [
+     3.1,
+     5.3
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A full-speed USB device engine, a UART and a MODEM-signal block."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The CH340C has an internal clock: pins 7 and 8 are NC and OUT#. The CH340G needs a 12 MHz crystal on pins 7 and 8. The two chips have the same footprint but are not drop-in equal.",
+   "Pin 4 (V3) is a capacitor pin at 5 V and a supply input at 3.3 V: at 5 V connect 0.1 uF to ground; at 3.3 V connect it to VCC.",
+   "TXD and RXD are the chip's own signals: TXD goes to the RX pin of the target and RXD to its TX pin.",
+   "Install the WCH driver on old Windows and macOS versions; Linux and newer systems have it built in."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "TXD",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "RXD",
+    "to": "arduino-uno-r3:D11"
+   }
+  ],
+  "sources": [
+   {
+    "label": "WCH CH340 datasheet V3D",
+    "url": "https://www.wch-ic.com/download/file?id=79",
+    "used_for": "SOP-16 pin numbers (pin table, section 4), supply and electrical parameters (tables 6.1 to 6.3), package list (section 3), clock (section 5.1)"
+   },
+   {
+    "label": "KiCad footprint SOIC-16_3.9x9.9mm_P1.27mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-16_3.9x9.9mm_P1.27mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOIC-16_3.9x9.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-16 outline; the marking is illustrative. Pin numbers and names follow the WCH datasheet. Pin numbers are the SOP16 column of the datasheet's pin table.",
+  "code": {
+   "title": "Echo bytes from the chip",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ch340c_echo/ch340c_echo.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ch340c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ch340c/model.glb"
+ }
+}

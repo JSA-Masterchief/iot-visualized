@@ -1,0 +1,163 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tp4056",
+  "name": "TP4056 1 A Li-ion charger (SOP-8)",
+  "category": "power",
+  "summary": "A 1 A linear charger for one Li-ion cell in SOP-8: constant current then constant 4.2 V, set by one resistor.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Charge voltage",
+    "4.2 V +/-1.5% (4.137 V to 4.263 V, electrical table)"
+   ],
+   [
+    "Charge current",
+    "up to 1000 mA, set by RPROG"
+   ],
+   [
+    "Input",
+    "4.0 V to 8.0 V (electrical table)"
+   ],
+   [
+    "Trickle threshold",
+    "2.9 V (datasheet features)"
+   ],
+   [
+    "Termination",
+    "C/10"
+   ],
+   [
+    "Package",
+    "SOP-8-EP"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "TEMP",
+    "name": "TEMP",
+    "kind": "analog",
+    "text": "Battery temperature input: connect to an NTC thermistor in the pack. Charging pauses if it is below 45% or above 80% of the supply voltage. Ground it to disable the function.",
+    "tags": [
+     "pin 1",
+     "pin 1"
+    ]
+   },
+   {
+    "id": "PROG",
+    "name": "PROG",
+    "kind": "analog",
+    "text": "Charge-current set: a resistor to GND sets it. IBAT = (VPROG / RPROG) x 1200 with VPROG = 1 V, so 1.2 kOhm gives 1000 mA. The pin voltage also monitors the current.",
+    "tags": [
+     "pin 2",
+     "pin 2"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. Tie it to the negative side of the input, the output capacitor and the load.",
+    "tags": [
+     "pin 3",
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Input supply, 4.0 V to 8.0 V (Input Supply Voltage row, electrical characteristics; 5 V typical).",
+    "tags": [
+     "pin 4",
+     "pin 4"
+    ],
+    "accepts": [
+     4.0,
+     8.0
+    ]
+   },
+   {
+    "id": "BAT",
+    "name": "BAT",
+    "kind": "power",
+    "text": "Battery connection: the positive terminal of the cell. Regulated to 4.2 V while charging.",
+    "tags": [
+     "pin 5",
+     "pin 5"
+    ],
+    "volts": 4.2
+   },
+   {
+    "id": "STDBY",
+    "name": "STDBY",
+    "kind": "sig_out",
+    "text": "Open-drain status output: pulled low when charge has terminated, otherwise high impedance.",
+    "tags": [
+     "pin 6",
+     "pin 6"
+    ]
+   },
+   {
+    "id": "CHRG",
+    "name": "CHRG",
+    "kind": "sig_out",
+    "text": "Open-drain status output: pulled low while the battery is charging, otherwise high impedance.",
+    "tags": [
+     "pin 7",
+     "pin 7"
+    ]
+   },
+   {
+    "id": "CE",
+    "name": "CE",
+    "kind": "sig_in",
+    "text": "Chip enable: high (TTL/CMOS) for normal operation, low disables the charger.",
+    "tags": [
+     "pin 8",
+     "pin 8"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A constant-current / constant-voltage linear charger with an internal PMOSFET pass element."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "It charges a single 4.2 V Li-ion/LiPo cell only: never use it on a 2-cell pack or a different chemistry.",
+   "Pin 6 is STDBY and pin 7 is CHRG: both are open-drain, so they need a pull-up or an LED to a positive rail.",
+   "The exposed pad (radiator) is to be connected to GND or left alone, per the datasheet; it carries the heat at high charge current.",
+   "Thermal regulation limits the current when the die hits 145 C, so a 1 A setting on a small board will taper off."
+  ],
+  "sources": [
+   {
+    "label": "NanJing Top Power TP4056 datasheet (PDF, SparkFun CDN copy)",
+    "url": "https://dlnmh9ip6v2uc.cloudfront.net/datasheets/Prototyping/TP4056.pdf",
+    "used_for": "pin descriptions p.2 (TEMP 1, PROG 2, GND 3, Vcc 4, BAT 5, STDBY 6, CHRG 7, CE 8), electrical characteristics: VCC 4.0 V to 8.0 V, float voltage 4.2 V, trickle 2.9 V"
+   },
+   {
+    "label": "KiCad footprint SOP-8-1EP_4.57x4.57mm_P1.27mm_EP4.57x4.45mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOP-8-1EP_4.57x4.57mm_P1.27mm_EP4.57x4.45mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOP-8-1EP_4.57x4.57mm_P1.27mm_EP4.57x4.45mm footprint (exact pad geometry). The body is the nominal SOP-8-EP outline; the marking is illustrative. Pin numbers and names follow the NanJing Top Power datasheet. The exposed pad (pad 9) is drawn from the KiCad footprint (the datasheet says to connect it to GND).",
+  "code": {
+   "title": "Check the output rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_tp4056/check_tp4056.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tp4056/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tp4056/model.glb"
+ }
+}

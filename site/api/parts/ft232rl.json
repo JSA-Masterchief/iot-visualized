@@ -1,0 +1,391 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ft232rl",
+  "name": "FT232RL USB to UART bridge (SSOP-28)",
+  "category": "ic",
+  "summary": "The classic USB to serial chip: full UART with handshake lines, an internal oscillator and EEPROM, and VCCIO so the serial side can run at 1.8 V to 5 V. This is the chip on the FTDI breakout boards.",
+  "interfaces": [
+   "UART",
+   "USB"
+  ],
+  "specs": [
+   [
+    "Supply (VCC)",
+    "3.3 V to 5.25 V (datasheet features)"
+   ],
+   [
+    "I/O supply (VCCIO)",
+    "1.8 V to 5.25 V (datasheet pin table)"
+   ],
+   [
+    "Logic levels",
+    "5 V, 3.3 V, 2.8 V or 1.8 V CMOS drive output (datasheet features)"
+   ],
+   [
+    "3V3OUT",
+    "up to 50 mA for external logic (datasheet pin table)"
+   ],
+   [
+    "Package",
+    "28-lead SSOP (datasheet features)"
+   ],
+   [
+    "Package",
+    "SSOP-28"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "TXD",
+    "name": "TXD",
+    "kind": "sig_out",
+    "text": "Transmit asynchronous data output, at VCCIO level. Goes to the RX pin of the target.",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "DTR",
+    "name": "DTR#",
+    "kind": "sig_out",
+    "text": "Data terminal ready output / handshake. Through a 100 nF capacitor to a board's reset pin it gives auto-reset.",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RTS",
+    "name": "RTS#",
+    "kind": "sig_out",
+    "text": "Request to send output / handshake.",
+    "tags": [
+     "pin 3"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VCCIO",
+    "name": "VCCIO",
+    "kind": "power",
+    "text": "Supply for the UART and CBUS pins, +1.8 V to +5.25 V (datasheet). Connect to 3V3OUT for 3.3 V levels or to VCC for 5 V levels.",
+    "tags": [
+     "pin 4"
+    ],
+    "accepts": [
+     1.8,
+     5.25
+    ]
+   },
+   {
+    "id": "RXD",
+    "name": "RXD",
+    "kind": "sig_in",
+    "text": "Receive asynchronous data input. Goes to the TX pin of the target.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "RI",
+    "name": "RI#",
+    "kind": "sig_in",
+    "text": "Ring indicator input; pulled low it can wake a suspended host when remote wake-up is on.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "GND_A",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (pin 7).",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "NC_A",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No internal connection.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "DSR",
+    "name": "DSR#",
+    "kind": "sig_in",
+    "text": "Data set ready input / handshake.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "DCD",
+    "name": "DCD#",
+    "kind": "sig_in",
+    "text": "Data carrier detect input.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "CTS",
+    "name": "CTS#",
+    "kind": "sig_in",
+    "text": "Clear to send input / handshake.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "CBUS4",
+    "name": "CBUS4",
+    "kind": "io",
+    "text": "Configurable I/O set in the internal EEPROM (default SLEEP#).",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "CBUS2",
+    "name": "CBUS2",
+    "kind": "io",
+    "text": "Configurable I/O set in the internal EEPROM (default TXDEN, an RS-485 direction signal).",
+    "tags": [
+     "pin 13"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "CBUS3",
+    "name": "CBUS3",
+    "kind": "io",
+    "text": "Configurable I/O set in the internal EEPROM (default PWREN#).",
+    "tags": [
+     "pin 14"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "USBDP",
+    "name": "USBDP",
+    "kind": "io",
+    "text": "USB D+. It has an internal series resistor and a 1.5 kOhm pull-up to 3.3 V: connect directly to the USB socket.",
+    "tags": [
+     "pin 15"
+    ],
+    "drives_v": 3.3
+   },
+   {
+    "id": "USBDM",
+    "name": "USBDM",
+    "kind": "io",
+    "text": "USB D-, with an internal series resistor: connect directly to the USB socket.",
+    "tags": [
+     "pin 16"
+    ],
+    "drives_v": 3.3
+   },
+   {
+    "id": "V3V3OUT",
+    "name": "3V3OUT",
+    "kind": "power",
+    "text": "3.3 V output of the internal regulator: decouple with 100 nF; up to 50 mA can power external logic. It can feed VCCIO.",
+    "tags": [
+     "pin 17"
+    ],
+    "volts": 3.3
+   },
+   {
+    "id": "GND_B",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (pin 18).",
+    "tags": [
+     "pin 18"
+    ]
+   },
+   {
+    "id": "RESET",
+    "name": "RESET#",
+    "kind": "sig_in",
+    "text": "Reset input from an external device. Leave it open or pull it up to VCCIO if unused.",
+    "tags": [
+     "pin 19"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply for the device core, 3.3 V to 5.25 V (datasheet). Put 100 nF close to it.",
+    "tags": [
+     "pin 20"
+    ],
+    "accepts": [
+     3.3,
+     5.25
+    ]
+   },
+   {
+    "id": "GND_C",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (pin 21).",
+    "tags": [
+     "pin 21"
+    ]
+   },
+   {
+    "id": "CBUS1",
+    "name": "CBUS1",
+    "kind": "io",
+    "text": "Configurable I/O set in the internal EEPROM (default RXLED#).",
+    "tags": [
+     "pin 22"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "CBUS0",
+    "name": "CBUS0",
+    "kind": "io",
+    "text": "Configurable I/O set in the internal EEPROM (default TXLED#).",
+    "tags": [
+     "pin 23"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "NC_B",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No internal connection.",
+    "tags": [
+     "pin 24"
+    ]
+   },
+   {
+    "id": "AGND",
+    "name": "AGND",
+    "kind": "gnd",
+    "text": "Analog ground for the internal clock multiplier.",
+    "tags": [
+     "pin 25"
+    ]
+   },
+   {
+    "id": "TEST",
+    "name": "TEST",
+    "kind": "sig_in",
+    "text": "Test mode input. It must be tied to GND for normal operation.",
+    "tags": [
+     "pin 26"
+    ]
+   },
+   {
+    "id": "OSCI",
+    "name": "OSCI",
+    "kind": "analog",
+    "text": "12 MHz oscillator input: optional, leave it open when using the internal oscillator.",
+    "tags": [
+     "pin 27"
+    ]
+   },
+   {
+    "id": "OSCO",
+    "name": "OSCO",
+    "kind": "analog",
+    "text": "12 MHz oscillator output: optional, leave it open when using the internal oscillator.",
+    "tags": [
+     "pin 28"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A USB 2.0 device engine, a UART with handshaking, an EEPROM and a 3.3 V regulator."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "VCCIO sets the level of the serial pins: connect it to 3V3OUT for 3.3 V logic or to VCC for 5 V logic. Many boards have a jumper for this, and the wrong choice damages a 3.3 V target.",
+   "TEST must be tied to GND for normal operation (the datasheet says so).",
+   "There are three GND pins (7, 18, 21) plus AGND (25): connect all of them.",
+   "This pinout follows datasheet version 1.04 (2005) for the SSOP package; newer versions show the same SSOP pins."
+  ],
+  "wiring": [
+   {
+    "pin": "GND_A",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "GND_B",
+    "to": "arduino-uno-r3:GND_2"
+   },
+   {
+    "pin": "GND_C",
+    "to": "arduino-uno-r3:GND_3"
+   },
+   {
+    "pin": "AGND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VCCIO",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "TEST",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "TXD",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "RXD",
+    "to": "arduino-uno-r3:D11"
+   }
+  ],
+  "sources": [
+   {
+    "label": "FTDI FT232R USB UART I.C. datasheet Version 1.04 (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/2/5/b/9/e/FT232R_v104.pdf",
+    "used_for": "28-pin SSOP pin out (figure 2, page 7) and signal descriptions (table 1, page 8), features (page 2)"
+   },
+   {
+    "label": "KiCad footprint SSOP-28_5.3x10.2mm_P0.65mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SSOP-28_5.3x10.2mm_P0.65mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SSOP-28_5.3x10.2mm_P0.65mm footprint (exact pad geometry). The body is the nominal SSOP-28 outline; the marking is illustrative. Pin numbers and names follow the FTDI datasheet. Pin numbers from the SSOP-28 package pin out (figure 2) and table 1.",
+  "code": {
+   "title": "Echo bytes from the chip",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ft232rl_echo/ft232rl_echo.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ft232rl/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ft232rl/model.glb"
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "id": "pcf8563",
+ "name": "PCF8563 real-time clock/calendar",
+ "category": "ic",
+ "summary": "A real-time clock and calendar on I2C. It counts seconds to years and keeps time with a coin cell or a battery on VDD.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "1.8 V to 5.5 V (datasheet recommended range)"
+  ],
+  [
+   "Clock",
+   "1.0 V to 5.5 V at room temperature (datasheet, Features)"
+  ],
+  [
+   "I2C",
+   "400 kHz at VDD = 1.8 V to 5.5 V (datasheet, Features)"
+  ],
+  [
+   "Backup current",
+   "typical 0.25 A at VDD = 3.0 V (datasheet, Features)"
+  ],
+  [
+   "I2C address",
+   "read A3h, write A2h (datasheet, General description)"
+  ],
+  [
+   "Package",
+   "SOIC-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OSCI",
+   "name": "OSCI",
+   "kind": "sig_in",
+   "text": "Oscillator input. Connect a 32.768 kHz crystal between OSCI and OSCO; the load capacitors are inside the chip.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "OSCO",
+   "name": "OSCO",
+   "kind": "sig_out",
+   "text": "Oscillator output. The other side of the 32.768 kHz crystal.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt output, open drain, active low. Needs a pull-up to VDD if used.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, open drain. Needs a pull-up to VDD.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock. Needs a pull-up to VDD.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "CLKOUT",
+   "name": "CLKOUT",
+   "kind": "sig_out",
+   "text": "Programmable clock output, open drain. Leave open if not used.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 1.8 V to 5.5 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND.",
+   "tags": [
+    "pin 8"
+   ],
+   "accepts": [
+    1.8,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "The logic, the port registers and the I2C interface sit on this die."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot near pin 1 marks the top left corner. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "The chip needs a 32.768 kHz crystal across its oscillator pins: the example wiring leaves them open, so the clock does not run without one.",
+  "The I2C pull-ups go to VDD, not to a different supply. Use 5 V on the Uno.",
+  "The seconds register has a VL flag in bit 7 (voltage low). Mask it off before you read the time."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOIC-8_3.9x4.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-8 outline; the marking and the exact lead shape are approximate. Pin numbers and names follow the datasheet's pin table. Pin 1 is OSCI and pin 4 is VSS on the left; the right side counts up from VDD (pin 8) with SCL, SDA, and CLKOUT and INT near the bottom, as in the DIP8/SO8 drawing.",
+ "sources": [
+  {
+   "label": "NXP PCF8563 datasheet Rev. 10, 3 April 2012 (Cornell copy)",
+   "url": "https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/s2012/aab85_tz54/aab85_tz54/datasheets/PCF8563.pdf",
+   "used_for": "Pinning (DIP8/SO8 pin order, section 7.1), Table 3 pin description, supply (Features), I2C address (General description), VL_seconds (02h)"
+  },
+  {
+   "label": "KiCad footprint SOIC-8_3.9x4.9mm_P1.27mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Read the seconds",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/pcf8563_seconds/pcf8563_seconds.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:5V",
+   "via": "10 kOhm"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:5V",
+   "via": "10 kOhm"
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

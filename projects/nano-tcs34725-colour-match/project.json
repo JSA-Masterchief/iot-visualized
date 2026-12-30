@@ -1,0 +1,70 @@
+{
+  "id": "nano-tcs34725-colour-match",
+  "title": "Lamp that copies a colour",
+  "summary": "A TCS34725 looks at a coloured object, and an RGB LED on three PWM pins lights in the same colour.",
+  "level": "intermediate",
+  "board": "arduino-nano",
+  "parts": [
+    {
+      "ref": "col",
+      "id": "tcs34725"
+    },
+    {
+      "ref": "rgb",
+      "id": "rgb-led"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "col:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "col:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "col:SCL",
+      "to": "A5"
+    },
+    {
+      "from": "col:SDA",
+      "to": "A4"
+    },
+    {
+      "from": "rgb:R",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "rgb:G",
+      "to": "D10",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "rgb:B",
+      "to": "D11",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "rgb:K",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the TCS34725: VIN to 5V, GND to GND_1, SCL to A5, SDA to A4. Leave its LED and INT pins empty.",
+    "Wire the common-cathode RGB LED: red to D9, green to D10, blue to D11, each through 220 Ohm; the common cathode to GND_1.",
+    "Install Adafruit TCS34725. Upload nano_tcs34725_colour_match.ino.",
+    "Hold a coloured card 1 to 2 cm from the sensor. The RGB LED lights in roughly the same colour.",
+    "Dark or very far objects make the LED go dark, because the clear reading is too low.",
+    "The sketch scales the strongest channel to full brightness, so it copies the hue, not the exact brightness.",
+    "Try: change the scaling so the LED stays dimmer for dark cards."
+  ],
+  "code": {
+    "file": "code/nano_tcs34725_colour_match/nano_tcs34725_colour_match.ino",
+    "fqbn": "arduino:avr:nano",
+    "libraries": [
+      "Adafruit TCS34725"
+    ]
+  }
+}

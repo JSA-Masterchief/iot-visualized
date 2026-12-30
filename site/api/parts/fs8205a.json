@@ -1,0 +1,158 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "fs8205a",
+  "name": "FS8205A dual N-channel MOSFET (TSSOP-8)",
+  "category": "power",
+  "summary": "Two 20 V N-channel MOSFETs with a common drain in TSSOP-8: the back-to-back switch in Li-ion protection circuits with a DW01A.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Drain-source voltage",
+    "20 V (absolute maximum)"
+   ],
+   [
+    "Gate-source voltage",
+    "+/-12 V"
+   ],
+   [
+    "On-resistance",
+    "28 mOhm max at VGS 4.5 V, ID 4 A; 37 mOhm max at 2.5 V, 3 A"
+   ],
+   [
+    "Continuous current",
+    "6 A at 25 C"
+   ],
+   [
+    "Gate threshold",
+    "0.45 V to 1.2 V"
+   ],
+   [
+    "Package",
+    "TSSOP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "D12_A",
+    "name": "D12",
+    "kind": "lead",
+    "text": "Common drain of both MOSFETs (pins 1 and 8 are the same net).",
+    "tags": [
+     "pin 1",
+     "pin 1"
+    ]
+   },
+   {
+    "id": "S1_A",
+    "name": "S1",
+    "kind": "lead",
+    "text": "Source of MOSFET 1 (pins 2 and 3).",
+    "tags": [
+     "pin 2",
+     "pin 2"
+    ]
+   },
+   {
+    "id": "S1_B",
+    "name": "S1",
+    "kind": "lead",
+    "text": "Source of MOSFET 1, tied to pin 2.",
+    "tags": [
+     "pin 3",
+     "pin 3"
+    ]
+   },
+   {
+    "id": "G1",
+    "name": "G1",
+    "kind": "lead",
+    "text": "Gate of MOSFET 1 (driven by DW01A OD).",
+    "tags": [
+     "pin 4",
+     "pin 4"
+    ]
+   },
+   {
+    "id": "G2",
+    "name": "G2",
+    "kind": "lead",
+    "text": "Gate of MOSFET 2 (driven by DW01A OC).",
+    "tags": [
+     "pin 5",
+     "pin 5"
+    ]
+   },
+   {
+    "id": "S2_A",
+    "name": "S2",
+    "kind": "lead",
+    "text": "Source of MOSFET 2 (pins 6 and 7).",
+    "tags": [
+     "pin 6",
+     "pin 6"
+    ]
+   },
+   {
+    "id": "S2_B",
+    "name": "S2",
+    "kind": "lead",
+    "text": "Source of MOSFET 2, tied to pin 6.",
+    "tags": [
+     "pin 7",
+     "pin 7"
+    ]
+   },
+   {
+    "id": "D12_B",
+    "name": "D12",
+    "kind": "lead",
+    "text": "Common drain of both MOSFETs, tied to pin 1.",
+    "tags": [
+     "pin 8",
+     "pin 8"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two N-channel enhancement MOSFETs with a shared drain."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The two MOSFETs share the drain (pins 1 and 8): they sit back to back so they block current in both directions.",
+   "Pins 2/3 are S1, pins 6/7 are S2: connect both pins of each pair.",
+   "In a DW01A circuit the battery negative goes to S1 and the load/charger negative to S2 (see the DW01A application circuit).",
+   "20 V and +/-12 V are absolute maxima: a 1-cell pack is far below them but a charger spike is not."
+  ],
+  "sources": [
+   {
+    "label": "Fortune Semiconductor FS8205A datasheet Rev. 1.7 (PDF)",
+    "url": "https://www.ic-fortune.com/upload/Download/FS8205A-DS-17_EN.pdf",
+    "used_for": "section 4 pin assignment TSSOP-8 top view (1 D12, 2 S1, 3 S1, 4 G1, 5 G2, 6 S2, 7 S2, 8 D12), absolute maximum ratings and electrical characteristics"
+   },
+   {
+    "label": "KiCad footprint TSSOP-8_4.4x3mm_P0.65mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/TSSOP-8_4.4x3mm_P0.65mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's TSSOP-8_4.4x3mm_P0.65mm footprint (exact pad geometry). The body is the nominal TSSOP-8 outline; the marking is illustrative. Pin numbers and names follow the Fortune Semiconductor datasheet.",
+  "code": {
+   "title": "Check the output rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_fs8205a/check_fs8205a.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/fs8205a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/fs8205a/model.glb"
+ }
+}

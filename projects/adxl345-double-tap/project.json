@@ -1,0 +1,64 @@
+{
+  "id": "adxl345-double-tap",
+  "title": "Double-tap buzzer",
+  "summary": "An ADXL345 feels taps on the table. Two quick taps make the buzzer chirp, so a tap code can switch a light or a note.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "acc",
+      "id": "adxl345"
+    },
+    {
+      "ref": "buz",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "acc:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "acc:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "acc:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "acc:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "buz:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buz:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "buz:SIG",
+      "to": "D6"
+    }
+  ],
+  "steps": [
+    "Wire the ADXL345: VIN to 5V, GND to GND_1, SCL to SCL, SDA to SDA. Leave INT empty.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_1, SIG to D6.",
+    "Install Adafruit ADXL345 and Adafruit Unified Sensor. Upload adxl345_double_tap.ino.",
+    "Stick the ADXL345 to the table with tape so it moves with the surface. Open the Serial Monitor at 9600 baud.",
+    "Tap the table once, then again within half a second: the buzzer chirps and 'double tap' prints.",
+    "A single tap prints 'tap' only. The sketch ignores taps that are too close together, which stops one tap counting twice.",
+    "Try: change TAP_SIZE to 15 if light taps are missed, or to 30 if the sensor triggers on bumps."
+  ],
+  "code": {
+    "file": "code/adxl345_double_tap/adxl345_double_tap.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit ADXL345",
+      "Adafruit Unified Sensor"
+    ]
+  }
+}

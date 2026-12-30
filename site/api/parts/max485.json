@@ -1,0 +1,182 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "max485",
+  "name": "MAX485 RS-485 transceiver (SOIC-8)",
+  "category": "ic",
+  "summary": "A half-duplex RS-485 transceiver on a single 5 V supply. DE and RE decide whether it talks or listens, so one pin can switch it.",
+  "interfaces": [
+   "RS-485",
+   "UART"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "4.75 V to 5.25 V (datasheet recommended operating conditions)"
+   ],
+   [
+    "Data rate",
+    "up to 5 Mbps under load (datasheet description)"
+   ],
+   [
+    "Supply type",
+    "single +5 V (datasheet features)"
+   ],
+   [
+    "Temperature",
+    "-40 to 85 C (datasheet recommended operating conditions)"
+   ],
+   [
+    "Package",
+    "SOIC-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "RO",
+    "name": "RO",
+    "kind": "sig_out",
+    "text": "Receiver output: the bus data, as 5 V logic. High when A is above B (idle).",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RE",
+    "name": "RE#",
+    "kind": "sig_in",
+    "text": "Receiver enable, active low. Low = receiver on.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "DE",
+    "name": "DE",
+    "kind": "sig_in",
+    "text": "Driver enable, active high. High = driver on, the chip drives the bus.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "DI",
+    "name": "DI",
+    "kind": "sig_in",
+    "text": "Driver input: the data to put on the bus.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "io",
+    "text": "Non-inverting driver output and receiver input. Bus line A.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "io",
+    "text": "Inverting driver output and receiver input. Bus line B.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 4.75 V to 5.25 V (datasheet recommended operating conditions).",
+    "tags": [
+     "pin 8"
+    ],
+    "accepts": [
+     4.75,
+     5.25
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A differential line driver and a receiver with shared A/B pins, enabled by DE and RE."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "Tie DE and RE together and drive them from one pin: high to transmit, low to listen. Switch back to listen right after the last bit leaves.",
+   "A is the non-inverting side and B the inverting one, but makers disagree on how they mark them, so if a bus does not talk, swap the two wires.",
+   "The supply is 5 V only (4.75 V to 5.25 V). On a 3.3 V board use a 3.3 V part such as the SN65HVD72 or a level shifter.",
+   "Add a 120 Ohm termination resistor across A and B at each end of the cable, and bias resistors at one end for idle-state failsafe."
+  ],
+  "wiring": [
+   {
+    "pin": "RO",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "DI",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "DE",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "RE",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "HTC MAX485 RS-485/RS-422 Transceiver datasheet Apr. 2019 R1.1 (Akizuki Denshi copy)",
+    "url": "https://akizukidenshi.com/goodsaffix/max485.pdf",
+    "used_for": "pin description (page 4, SOP-8 / DIP-8), recommended operating conditions (page 3), features and data rate (page 1)"
+   },
+   {
+    "label": "KiCad footprint SOIC-8_3.9x4.9mm_P1.27mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOIC-8_3.9x4.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-8 outline; the marking is illustrative. Pin numbers and names follow the HTC (MAX485 compatible) datasheet. The datasheet copy used is a MAX485-compatible data sheet from HTC; the Maxim original has the same pin order.",
+  "code": {
+   "title": "Send a line on the RS-485 bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/max485_send/max485_send.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/max485/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/max485/model.glb"
+ }
+}

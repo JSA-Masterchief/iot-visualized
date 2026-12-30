@@ -1,0 +1,185 @@
+{
+  "id": "two-lane-doorway-counter",
+  "title": "Two-lane doorway counter",
+  "summary": "Two VL53L0X lasers sit on the two sides of a doorway, behind a TCA9548A I2C multiplexer. The sketch works out whether a person came in or went out from which laser is broken first, and counts the room occupancy.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "mux",
+      "id": "tca9548a"
+    },
+    {
+      "ref": "left",
+      "id": "vl53l0x"
+    },
+    {
+      "ref": "right",
+      "id": "vl53l0x"
+    },
+    {
+      "ref": "alarm",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "mux:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "mux:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "mux:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "mux:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "mux:A0",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "mux:A1",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "mux:A2",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "left:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "left:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "left:SCL",
+      "to": "mux:SC0"
+    },
+    {
+      "from": "left:SDA",
+      "to": "mux:SD0"
+    },
+    {
+      "from": "right:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "right:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "right:SCL",
+      "to": "mux:SC1"
+    },
+    {
+      "from": "right:SDA",
+      "to": "mux:SD1"
+    },
+    {
+      "from": "alarm:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "alarm:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "alarm:SIG",
+      "to": "D8"
+    }
+  ],
+  "steps": [
+    "Stage 1, the screen: wire the 16x2 LCD and its contrast pot as in the other LCD projects.",
+    "Stage 2, the multiplexer: wire the TCA9548A to 5V, GND_1, SDA and SCL, and tie A0, A1 and A2 to GND_2 so its address is 0x70.",
+    "Stage 3, the lasers: both VL53L0X sensors have the same address (0x29), so each goes on its own multiplexer channel. The left sensor is on channel 0 (SD0 and SC0), the right sensor on channel 1 (SD1 and SC1). Mount them 80 cm apart, facing each other across the doorway, a little above head height.",
+    "Stage 4, the alarm: the Grove buzzer on D8 gives a beep at each count.",
+    "Stage 5, install Adafruit VL53L0X and LiquidCrystal. Upload two_lane_doorway_counter.ino. The LCD shows the people count and the last direction.",
+    "Stage 6, walk through: break the left beam first and then the right: the count goes up (in). Break the right first and then the left: it goes down (out). The count never goes below zero.",
+    "The sketch looks for both beams inside 1.5 seconds. A slow walk or a bag held across the beam can confuse it; tune WINDOW_MS."
+  ],
+  "code": {
+    "file": "code/two_lane_doorway_counter/two_lane_doorway_counter.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit VL53L0X",
+      "LiquidCrystal"
+    ]
+  }
+}

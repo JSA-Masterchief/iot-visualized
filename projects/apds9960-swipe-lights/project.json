@@ -1,0 +1,86 @@
+{
+  "id": "apds9960-swipe-lights",
+  "title": "Swipe to move the light",
+  "summary": "An APDS-9960 reads hand swipes. Swipe right and the lit LED moves right along three LEDs; swipe left and it moves back.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "gest",
+      "id": "apds9960"
+    },
+    {
+      "ref": "l1",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l2",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l3",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "gest:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "gest:Gnd",
+      "to": "GND_1"
+    },
+    {
+      "from": "gest:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "gest:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "l1:A",
+      "to": "D8",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l1:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "l2:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l2:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "l3:A",
+      "to": "D10",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "l3:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the APDS-9960: VIN to 5V, Gnd to GND_1, SCL to SCL, SDA to SDA. Leave Int empty.",
+    "Wire three LEDs, each through 220 Ohm: first LED anode to D8, second to D9, third to D10. Cathodes all go to GND_2.",
+    "Install Adafruit APDS9960 Library and upload apds9960_swipe_lights.ino.",
+    "Hold your hand 2 to 8 cm above the sensor. Sweep it from left to right: the lit LED moves to the right.",
+    "Sweep right to left: the lit LED moves left. The sensor only reads gestures within about 10 cm, with a clear view.",
+    "The sketch stops at the ends: swiping further right than the last LED does nothing.",
+    "Try: add a fourth LED on D11 and change the code to move through four positions."
+  ],
+  "code": {
+    "file": "code/apds9960_swipe_lights/apds9960_swipe_lights.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit APDS9960 Library"
+    ]
+  }
+}

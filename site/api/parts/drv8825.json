@@ -1,0 +1,382 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "drv8825",
+  "name": "DRV8825 stepper motor driver (HTSSOP-28 chip)",
+  "category": "ic",
+  "summary": "A stepper driver with a built-in indexer and 1/32 microstepping, 8.2 V to 45 V and 2.5 A peak per winding. The chip on the DRV8825 breakout boards (the Pololu style, with a pin-compatible footprint to the A4988).",
+  "interfaces": [
+   "Motor",
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Motor supply (VMx)",
+    "8.2 V to 45 V (datasheet recommended operating conditions)"
+   ],
+   [
+    "Output current",
+    "2.5 A peak per bridge (datasheet features)"
+   ],
+   [
+    "Microstepping",
+    "Full to 1/32 step (datasheet features)"
+   ],
+   [
+    "Package",
+    "HTSSOP-28 (PWP) with PowerPAD"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CP1",
+    "name": "CP1",
+    "kind": "analog",
+    "text": "Charge pump flying capacitor. Connect a 0.01 uF, 50 V capacitor between CP1 and CP2.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "CP2",
+    "name": "CP2",
+    "kind": "analog",
+    "text": "Charge pump flying capacitor.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "VCP",
+    "name": "VCP",
+    "kind": "analog",
+    "text": "High-side gate drive voltage: a 0.1 uF ceramic capacitor and a 1 Mohm resistor to VM.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "VMA",
+    "name": "VMA",
+    "kind": "power",
+    "text": "Bridge A motor supply, 8.2 V to 45 V (datasheet). Join with VMB.",
+    "tags": [
+     "pin 4",
+     "8.2-45 V"
+    ],
+    "accepts": [
+     8.2,
+     45.0
+    ]
+   },
+   {
+    "id": "AOUT1",
+    "name": "AOUT1",
+    "kind": "analog",
+    "text": "Bridge A output 1. Connect to stepper winding A.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "ISENA",
+    "name": "ISENA",
+    "kind": "analog",
+    "text": "Bridge A ground and current sense: connect a sense resistor to ground.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "AOUT2",
+    "name": "AOUT2",
+    "kind": "analog",
+    "text": "Bridge A output 2.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "BOUT2",
+    "name": "BOUT2",
+    "kind": "analog",
+    "text": "Bridge B output 2.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "ISENB",
+    "name": "ISENB",
+    "kind": "analog",
+    "text": "Bridge B ground and current sense: connect a sense resistor to ground.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "BOUT1",
+    "name": "BOUT1",
+    "kind": "analog",
+    "text": "Bridge B output 1. Connect to stepper winding B.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "VMB",
+    "name": "VMB",
+    "kind": "power",
+    "text": "Bridge B motor supply, 8.2 V to 45 V (datasheet).",
+    "tags": [
+     "pin 11",
+     "8.2-45 V"
+    ],
+    "accepts": [
+     8.2,
+     45.0
+    ]
+   },
+   {
+    "id": "AVREF",
+    "name": "AVREF",
+    "kind": "analog",
+    "text": "Bridge A current-set reference input. Normally tied with BVREF.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "BVREF",
+    "name": "BVREF",
+    "kind": "analog",
+    "text": "Bridge B current-set reference input.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "GND1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Device ground (pins 14 and 28).",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "V3P3OUT",
+    "name": "V3P3OUT",
+    "kind": "analog",
+    "text": "3.3 V regulator output. Bypass with 0.47 uF; it can supply the VREF pins.",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "NRESET",
+    "name": "nRESET",
+    "kind": "sig_in",
+    "text": "Reset input, active low: initializes the indexer and disables the outputs.",
+    "tags": [
+     "pin 16"
+    ]
+   },
+   {
+    "id": "NSLEEP",
+    "name": "nSLEEP",
+    "kind": "sig_in",
+    "text": "Sleep input: high enables the device, low enters low-power sleep.",
+    "tags": [
+     "pin 17"
+    ]
+   },
+   {
+    "id": "NFAULT",
+    "name": "nFAULT",
+    "kind": "sig_out",
+    "text": "Fault output, open drain: low on overtemperature or overcurrent. Needs a pull-up.",
+    "tags": [
+     "pin 18"
+    ]
+   },
+   {
+    "id": "DECAY",
+    "name": "DECAY",
+    "kind": "sig_in",
+    "text": "Decay mode: low = slow decay, open = mixed decay, high = fast decay.",
+    "tags": [
+     "pin 19"
+    ]
+   },
+   {
+    "id": "DIR",
+    "name": "DIR",
+    "kind": "sig_in",
+    "text": "Direction input.",
+    "tags": [
+     "pin 20"
+    ]
+   },
+   {
+    "id": "NENBL",
+    "name": "nENBL",
+    "kind": "sig_in",
+    "text": "Enable input, active low: logic high disables the outputs.",
+    "tags": [
+     "pin 21"
+    ]
+   },
+   {
+    "id": "STEP",
+    "name": "STEP",
+    "kind": "sig_in",
+    "text": "Step input. A rising edge moves the indexer one step.",
+    "tags": [
+     "pin 22"
+    ]
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No connect. Leave unconnected.",
+    "tags": [
+     "pin 23"
+    ]
+   },
+   {
+    "id": "MODE0",
+    "name": "MODE0",
+    "kind": "sig_in",
+    "text": "Microstep mode 0 (MODE0 to MODE2 select full to 1/32 step).",
+    "tags": [
+     "pin 24"
+    ]
+   },
+   {
+    "id": "MODE1",
+    "name": "MODE1",
+    "kind": "sig_in",
+    "text": "Microstep mode 1.",
+    "tags": [
+     "pin 25"
+    ]
+   },
+   {
+    "id": "MODE2",
+    "name": "MODE2",
+    "kind": "sig_in",
+    "text": "Microstep mode 2.",
+    "tags": [
+     "pin 26"
+    ]
+   },
+   {
+    "id": "NHOME",
+    "name": "nHOME",
+    "kind": "sig_out",
+    "text": "Home position output, open drain: low at the home state of the step table.",
+    "tags": [
+     "pin 27"
+    ]
+   },
+   {
+    "id": "GND2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Device ground.",
+    "tags": [
+     "pin 28"
+    ]
+   },
+   {
+    "id": "PPAD",
+    "name": "PowerPAD",
+    "kind": "gnd",
+    "text": "Exposed thermal pad. Connect it to ground.",
+    "tags": [
+     "pin 29"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two DMOS full bridges, a current regulator and a microstepping indexer (TI datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The chip has no logic supply pin: its logic runs from an internal regulator, and V3P3OUT is an output you can use as a reference.",
+   "nSLEEP and nRESET both need to be high for the driver to run. nENBL must be low.",
+   "Setting the current: VREF and the sense resistor set it. This is the chip's pinout; the breakout board adds its own trimpot.",
+   "Do not unplug a motor while the supply is on: the inductive spike can damage the outputs."
+  ],
+  "wiring": [
+   {
+    "pin": "GND1",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "GND2",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "PPAD",
+    "to": "arduino-uno-r3:GND_2"
+   },
+   {
+    "pin": "STEP",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "DIR",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "NRESET",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "NSLEEP",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "NENBL",
+    "to": "arduino-uno-r3:GND_3",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI DRV8825 datasheet SLVSA73F (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+    "used_for": "Pin Configuration and Functions figure (PWP 28-pin HTSSOP, rendered) and the Pin Functions table with its continuation (pins 1 CP1 to 28 GND, PowerPAD), recommended operating conditions V(VMx) 8.2 V to 45 V, features list"
+   },
+   {
+    "label": "KiCad footprint HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.85x5.4mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.85x5.4mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.85x5.4mm footprint (exact pad geometry). The body is the nominal HTSSOP-28 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet. The exposed pad is pad 29 in the KiCad footprint and counted as pin 29.",
+  "code": {
+   "title": "Step the motor",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/drv8825_step/drv8825_step.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/drv8825/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/drv8825/model.glb"
+ }
+}

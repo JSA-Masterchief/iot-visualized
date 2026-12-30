@@ -1,0 +1,76 @@
+{
+  "id": "pcf8523-water-timer",
+  "title": "Daily watering timer",
+  "summary": "A PCF8523 clock runs a relay at 07:00 and 19:00 every day for 5 seconds, and an LED shows when the relay is on.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "clock",
+      "id": "pcf8523"
+    },
+    {
+      "ref": "pump",
+      "id": "dfrobot-gravity-digital-relay"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "clock:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "clock:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "clock:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "clock:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "pump:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pump:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "pump:D",
+      "to": "D7"
+    },
+    {
+      "from": "led:A",
+      "to": "D8",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the PCF8523 clock: VIN to 5V, GND to GND_1, SCL to SCL, SDA to SDA. Add a coin cell to its battery holder so the time survives power cuts.",
+    "Wire the relay module: VCC to 5V, GND to GND_2, D to D7. The load goes on the relay's COM and NO screw terminals, never on NC.",
+    "Wire the status LED: anode to D8 through 220 Ohm, cathode to GND_2.",
+    "Install RTClib and upload pcf8523_water_timer.ino. The first upload sets the clock to your computer's time; check the Serial Monitor for the time.",
+    "At 07:00 or 19:00 the relay and LED go on for 5 seconds. To test without waiting, change the minute check from 0 to the current minute and upload again.",
+    "The wiki for this relay does not give its control's active level. The sketch assumes HIGH turns it on: test with the LED and a meter before you wire a pump.",
+    "Mains voltage belongs to a qualified person. Use this relay for a low-voltage pump only."
+  ],
+  "code": {
+    "file": "code/pcf8523_water_timer/pcf8523_water_timer.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "RTClib"
+    ]
+  }
+}

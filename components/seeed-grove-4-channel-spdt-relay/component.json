@@ -1,0 +1,137 @@
+{
+ "id": "seeed-grove-4-channel-spdt-relay",
+ "name": "Grove 4-channel SPDT relay",
+ "category": "output",
+ "summary": "Four SPDT relays on one Grove board, controlled over I2C. Each relay has its own NO, NC and COM screw terminals.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Working voltage",
+   "5 V (wiki specification table)"
+  ],
+  [
+   "Nominal coil current",
+   "89.3 mA (wiki specification table)"
+  ],
+  [
+   "TUV certification load",
+   "10 A 250 VAC / 10 A 30 VDC (wiki specification table)"
+  ],
+  [
+   "UL certification load",
+   "10 A 125 VAC / 28 VDC (wiki specification table)"
+  ],
+  [
+   "Max allowable voltage",
+   "250 VAC / 110 VDC (wiki specification table)"
+  ],
+  [
+   "Power consumption",
+   "about 0.45 W (wiki specification table)"
+  ],
+  [
+   "Interface",
+   "I2C, on the Base Shield's I2C port (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Working voltage 5 V (wiki specification table).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (white lead in the wiki's wiring table). Connect to the board's SDA pin.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (yellow lead in the wiki's wiring table). Connect to the board's SCL pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "relay1",
+   "name": "SPDT relay 1",
+   "text": "Single-pole double-throw relay, channel 1 (wiki: the switches 1 to 4 share one pin function)."
+  },
+  {
+   "id": "relay2",
+   "name": "SPDT relay 2",
+   "text": "Single-pole double-throw relay, channel 2."
+  },
+  {
+   "id": "relay3",
+   "name": "SPDT relay 3",
+   "text": "Single-pole double-throw relay, channel 3."
+  },
+  {
+   "id": "relay4",
+   "name": "SPDT relay 4",
+   "text": "Single-pole double-throw relay, channel 4."
+  }
+ ],
+ "gotchas": [
+  "The contacts are rated 10 A at 250 VAC (wiki TUV). Mains switching needs an enclosed, insulated build: this model does not cover mains wiring.",
+  "The wiki's text says the four switches have the same pin function, named NC, COM and NO on each channel (wiki).",
+  "The wiki gives 5 V as the working voltage and 89.3 mA coil current per channel. Count the coil current before powering all four."
+ ],
+ "model_notes": "The wiki gives no board size, so the 40 x 40 mm outline is approximate. The screw terminals (NO, COM, NC per channel) are not modelled as pins; the I2C Grove socket is. The socket order follows the wiki's colour map. [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove 4 Channel SPDT Relay",
+   "url": "https://wiki.seeedstudio.com/Grove-4-Channel_SPDT_Relay/",
+   "used_for": "working voltage 5 V, coil current 89.3 mA, TUV 10 A 250 VAC / 10 A 30 VDC, UL 10 A 125 VAC / 28 VDC, max 250 VAC / 110 VDC, about 0.45 W, I2C port, wiring table 5V red GND black SDA white SCL yellow, switches 1-4 share pin function NC/COM/NO"
+  }
+ ],
+ "code": {
+  "title": "Scan the 4-channel relay on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_relay4/scan_relay4.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

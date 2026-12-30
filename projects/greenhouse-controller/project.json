@@ -1,0 +1,204 @@
+{
+  "id": "greenhouse-controller",
+  "title": "Greenhouse controller with menu",
+  "summary": "An SHT31, a soil probe and an LDR watch a small greenhouse. A pump waters when the soil is dry, a fan runs above a set temperature, and a menu on the LCD changes both limits, which are saved to EEPROM.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "air",
+      "id": "sht31"
+    },
+    {
+      "ref": "soil",
+      "id": "sparkfun-soil-moisture"
+    },
+    {
+      "ref": "light",
+      "id": "ldr-gl5528"
+    },
+    {
+      "ref": "pump",
+      "id": "dfrobot-gravity-digital-relay"
+    },
+    {
+      "ref": "fan",
+      "id": "dfrobot-gravity-digital-relay"
+    },
+    {
+      "ref": "menu",
+      "id": "push-button"
+    },
+    {
+      "ref": "setb",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "air:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "air:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "air:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "air:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "soil:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "soil:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "soil:SIG",
+      "to": "A0"
+    },
+    {
+      "from": "light:L1",
+      "to": "5V"
+    },
+    {
+      "from": "light:L2",
+      "to": "A1"
+    },
+    {
+      "from": "light:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "pump:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pump:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "pump:D",
+      "to": "D7"
+    },
+    {
+      "from": "fan:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "fan:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "fan:D",
+      "to": "D8"
+    },
+    {
+      "from": "menu:1a",
+      "to": "D6"
+    },
+    {
+      "from": "menu:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "setb:1a",
+      "to": "D9"
+    },
+    {
+      "from": "setb:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Stage 1, the screen: wire the 16x2 LCD and its contrast pot as in the other LCD projects. Check that it shows text before going on.",
+    "Stage 2, the air sensor: wire the SHT31 (VIN 5V, GND GND_1, SCL SCL, SDA SDA). Install Adafruit SHT31 Library and check the temperature in the Serial Monitor at 9600 baud.",
+    "Stage 3, soil: wire the soil probe (VCC 5V, GND GND_1, SIG A0). Note the reading in dry air and in a glass of water: the reading is higher when the soil is wetter. Set the dry limit in the menu to a value just above your dry-air reading.",
+    "Stage 4, light: wire the LDR as a divider (one lead to 5V, the other to A1, and 10 kOhm from that lead to GND_1). The sketch logs the light level; it does not act on it yet.",
+    "Stage 5, relays: wire two DFRobot relay modules, the pump on D7 and the fan on D8. Their wiki does not give the control's active level, so the sketch assumes HIGH turns a relay on. Test each with an LED before you connect a real pump or fan. Only low-voltage loads.",
+    "Stage 6, buttons: MENU on D6 and SET on D9, each wired leg 1a to the pin and the diagonal leg 2b to GND_1. Install LiquidCrystal and upload greenhouse_controller.ino.",
+    "Use the menu: MENU cycles the screens, and SET changes the value on the dry-limit or fan-temperature screen. Both values are saved, so they survive a power cut.",
+    "Check the logic: the pump runs 8 seconds when the soil is dry, then waits 60 seconds before it may run again. The fan turns on above the set temperature and off 1 degree lower."
+  ],
+  "code": {
+    "file": "code/greenhouse_controller/greenhouse_controller.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit SHT31 Library",
+      "LiquidCrystal"
+    ]
+  }
+}

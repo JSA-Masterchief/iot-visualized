@@ -1,0 +1,208 @@
+{
+  "id": "blind-schedule-controller",
+  "title": "Blind controller with a schedule",
+  "summary": "A 28BYJ-48 raises and lowers a blind on a clock schedule. Two buttons set the open and close hours, which are saved to EEPROM, and a button raises or lowers the blind by hand.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "light",
+      "id": "ldr-gl5528"
+    },
+    {
+      "ref": "clock",
+      "id": "ds1307"
+    },
+    {
+      "ref": "motor",
+      "id": "stepper-28byj48"
+    },
+    {
+      "ref": "drv",
+      "id": "uln2003a"
+    },
+    {
+      "ref": "setb",
+      "id": "push-button"
+    },
+    {
+      "ref": "upb",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "light:L1",
+      "to": "5V"
+    },
+    {
+      "from": "light:L2",
+      "to": "A0"
+    },
+    {
+      "from": "light:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "clock:5V",
+      "to": "5V"
+    },
+    {
+      "from": "clock:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "clock:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "clock:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "motor:RED",
+      "to": "5V"
+    },
+    {
+      "from": "motor:BLUE",
+      "to": "drv:OUT1"
+    },
+    {
+      "from": "motor:PINK",
+      "to": "drv:OUT2"
+    },
+    {
+      "from": "motor:YELLOW",
+      "to": "drv:OUT3"
+    },
+    {
+      "from": "motor:ORANGE",
+      "to": "drv:OUT4"
+    },
+    {
+      "from": "drv:IN1",
+      "to": "D6"
+    },
+    {
+      "from": "drv:IN2",
+      "to": "D7"
+    },
+    {
+      "from": "drv:IN3",
+      "to": "D8"
+    },
+    {
+      "from": "drv:IN4",
+      "to": "D9"
+    },
+    {
+      "from": "drv:COM",
+      "to": "5V"
+    },
+    {
+      "from": "drv:E",
+      "to": "GND_1"
+    },
+    {
+      "from": "setb:1a",
+      "to": "D10"
+    },
+    {
+      "from": "setb:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "upb:1a",
+      "to": "D13"
+    },
+    {
+      "from": "upb:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Stage 1, the screen: wire the 16x2 LCD and its contrast pot as in the other LCD projects.",
+    "Stage 2, the clock: put a CR1220 coin cell in the DS1307 breakout. Wire it to 5V, GND_1, SCL and SDA. Install RTClib. The first upload sets the clock.",
+    "Stage 3, the light: wire the LDR as a divider on A0 (one lead to 5V, the other to A0, and 10 kOhm from A0 to GND_1). It is shown on the status screen.",
+    "Stage 4, the blind: wire the ULN2003A: IN1 to D6, IN2 to D7, IN3 to D8, IN4 to D9, E to GND_1, COM to 5V. Motor coils to OUT1 to OUT4 in colour order, red to 5V. Roll the blind to fully open before you power the board: the sketch takes that as zero.",
+    "Stage 5, buttons: SET on D10 cycles the screens; UP on D13 changes the value on the set screens, and on the status screen it toggles the blind open or closed by hand.",
+    "Stage 6, upload blind_schedule_controller.ino. Set the open hour (default 7) and close hour (default 19) on the set screens. Both are saved.",
+    "Stage 7, check: the blind moves a little at each button press and settles at its target. At the open hour it rises to zero; at the close hour it lowers fully.",
+    "The stepper does not know where the blind really is. If it skips steps or the blind jams, reset the zero by opening the blind by hand and powering off."
+  ],
+  "code": {
+    "file": "code/blind_schedule_controller/blind_schedule_controller.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "RTClib",
+      "LiquidCrystal"
+    ]
+  }
+}

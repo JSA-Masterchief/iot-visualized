@@ -1,0 +1,189 @@
+{
+ "id": "adafruit-bno085",
+ "name": "BNO085 9-DoF orientation IMU (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "A CEVA BNO085 motion processor that fuses its accelerometer, gyroscope and magnetometer and outputs orientation, on a STEMMA QT breakout.",
+ "interfaces": [
+  "I2C",
+  "SPI",
+  "UART"
+ ],
+ "specs": [
+  [
+   "Sensor",
+   "BNO085 (back-compatible with the BNO080), Arm Cortex M0 running CEVA SH-2 firmware (product page)"
+  ],
+  [
+   "Interfaces",
+   "I2C, SPI, UART, chosen with the P0/P1 pins (guide)"
+  ],
+  [
+   "Default I2C address",
+   "0x4A; 0x4B when DI is pulled high (guide)"
+  ],
+  [
+   "Supply",
+   "3-5VDC in on VIN, 3.3V out on 3Vo up to 100mA (guide)"
+  ],
+  [
+   "Board",
+   "25.6mm x 22.7mm x 4.6mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3-5VDC. Give it the same voltage as your microcontroller's logic: 5V for an Arduino (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "3Vo",
+   "name": "3Vo",
+   "kind": "power",
+   "text": "3.3 V output of the onboard regulator, up to 100mA (guide). Do not feed power into it.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock; also SPI clock, and in UART mode the data in to the sensor (connect to your TX). Level shifted, 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data; also SPI data out (MISO), and in UART mode the data out from the sensor (connect to your RX). Level shifted, 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt / data ready, active low: tells the host the BNO085 needs attention. Required for stable SPI (guide).",
+   "tags": []
+  },
+  {
+   "id": "BT",
+   "name": "BT",
+   "kind": "strap",
+   "text": "Bootloader pin. The guide says expert users only; leave it unconnected (guide).",
+   "tags": []
+  },
+  {
+   "id": "P0",
+   "name": "P0",
+   "kind": "strap",
+   "text": "Protocol select PS0. With P1 it picks the interface; both low (the default) is I2C (guide).",
+   "tags": []
+  },
+  {
+   "id": "P1",
+   "name": "P1",
+   "kind": "strap",
+   "text": "Protocol select PS1. Both P0 and P1 low is I2C; both high is SPI (guide).",
+   "tags": []
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "Reset, active low: pull it to GND to reset the sensor (guide).",
+   "tags": []
+  },
+  {
+   "id": "DI",
+   "name": "DI",
+   "kind": "sig_in",
+   "text": "In I2C mode this is the address pin: high changes 0x4A to 0x4B. In SPI it is the data in (MOSI) (guide).",
+   "tags": []
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "SPI chip select: pull it low to start a transaction (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "BNO085 sensor (Eagle file U1, labelled BNO080)",
+   "text": "The CEVA motion sensor (Eagle file U1; the file calls it BNO080, the board is the BNO085 per the product page)."
+  },
+  {
+   "id": "regulator",
+   "name": "3.3V regulator (Eagle file U2)",
+   "text": "The 3.3V regulator (Eagle file U2) that makes 3Vo from VIN."
+  }
+ ],
+ "gotchas": [
+  "The P0 and P1 pins (and PS0/PS1 solder jumpers) pick the protocol and both are low by default, which is I2C (guide). Do not tie them high for I2C.",
+  "RST and INT are active low; the guide says they are required for stable SPI operation. In I2C the Adafruit library works without them.",
+  "The product page says the BNO085 replaces the BNO080 and fixes an SPI timeout bug; existing BNO080 code works.",
+  "The BT pin is the bootloader pin. The guide says to leave it alone unless you are an expert."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-BNO08x-PCB (Adafruit_BNO08x.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The Eagle file names the chip BNO080; the product page says the BNO085 is the same board with the fixed chip.",
+ "sources": [
+  {
+   "label": "Adafruit product 4754: Adafruit 9-DOF Orientation IMU Fusion Breakout - BNO085 (BNO080) - STEMMA QT / Qwiic",
+   "url": "https://www.adafruit.com/product/4754",
+   "used_for": "BNO085 description, CEVA SH-2 firmware, back-compatible with BNO080, board dimensions"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit BNO085 breakout: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-9-dof-orientation-imu-fusion-breakout-bno085/pinouts",
+   "used_for": "VIN, 3Vo (100mA), GND, SCL, SDA, DI (address 0x4A or 0x4B), CS, INT, RST, BT, P0/P1 mode table (I2C, UART-RVC, UART, SPI)"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-BNO08x-PCB, Adafruit_BNO08x.brd)",
+   "url": "https://github.com/adafruit/Adafruit-BNO08x-PCB",
+   "used_for": "board outline, holes, both 6-pin headers and their silkscreen labels, the IC and regulator positions"
+  }
+ ],
+ "code": {
+  "title": "Find the BNO085 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_bno085/find_bno085.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

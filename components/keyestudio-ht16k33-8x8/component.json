@@ -1,0 +1,119 @@
+{
+ "id": "keyestudio-ht16k33-8x8",
+ "name": "Keyestudio I2C 8x8 LED matrix (HT16K33, Ks0064)",
+ "category": "display",
+ "summary": "An 8 x 8 red LED dot matrix on a board with an HT16K33 driver chip. The Uno talks to it over I2C, so it uses two signal pins and no multiplexing.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Input voltage",
+   "5 V (wiki Parameters)"
+  ],
+  [
+   "Rated input frequency",
+   "400 kHz (wiki Parameters; I2C clock)"
+  ],
+  [
+   "Input power",
+   "2.5 W (wiki Parameters)"
+  ],
+  [
+   "Input current",
+   "500 mA (wiki Parameters)"
+  ],
+  [
+   "Driver chip",
+   "HT16K33 (photo label on the wiki Pinout picture)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock. Connect to the Uno's A5 (wiki pinout text: SCL to analog A5, which is the SCL pin on the Uno).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Connect to the Uno's A4 (wiki pinout text: SDA to analog A4).",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power, 5 V (wiki pinout text: VCC to the 5V port; Parameters: input voltage 5V).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "matrix_display",
+   "name": "8 x 8 LED dot matrix",
+   "text": "The 8 x 8 LED matrix. Its 64 LEDs are driven by the HT16K33 chip."
+  },
+  {
+   "id": "driver_chip",
+   "name": "HT16K33 driver",
+   "text": "The HT16K33 LED driver (labelled on the wiki photo). It takes the I2C commands and scans the matrix."
+  }
+ ],
+ "gotchas": [
+  "The wiki's photo labels the pins SCL, SDA, GND and VCC in that top-to-bottom order. Check the silkscreen on your board before you plug it in.",
+  "The driver is an I2C device. Run the scan sketch first: an empty scan means the SDA and SCL wires are swapped or open.",
+  "The wiki gives 5 V as the input voltage. Do not feed it 3.3 V from a 3V3 pin."
+ ],
+ "model_notes": "Pin names and order come from the photo labels on the wiki's Pinout picture (SCL, SDA, GND, VCC, top to bottom) and the wiki pinout text (SCL to A5, SDA to A4, VCC to 5 V, GND to GND). The board size is not on the wiki: the outline, matrix and chip are placed by eye.",
+ "sources": [
+  {
+   "label": "Keyestudio wiki: Ks0064 I2C 8x8 LED matrix (HT16K33)",
+   "url": "https://wiki.keyestudio.com/Ks0064_keyestudio_I2C_8x8_LED_Matrix_HT16K33",
+   "used_for": "specs (5 V, 400 KHZ, 2.5 W, 500 mA, HT16K33), pinout picture labels and text (SCL, SDA, GND, VCC; A5, A4)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the matrix driver",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_i2c/scan_i2c.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

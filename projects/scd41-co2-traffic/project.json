@@ -1,0 +1,86 @@
+{
+  "id": "scd41-co2-traffic",
+  "title": "CO2 traffic lights",
+  "summary": "A Grove SCD41 measures CO2 in the room. A green, amber or red LED shows whether the air needs a window opened.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "co2",
+      "id": "seeed-grove-scd41"
+    },
+    {
+      "ref": "g",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "a",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "r",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "co2:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "co2:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "co2:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "co2:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "g:A",
+      "to": "D8",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "g:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "a:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "a:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "r:A",
+      "to": "D10",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "r:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the SCD41 Grove module: VCC to 5V, GND to GND_1, SDA to SDA and SCL to SCL.",
+    "Wire the three LEDs, each with its own 220 Ohm resistor: green to D8, amber to D9, red to D10. All cathodes go to GND_2.",
+    "Install Sensirion I2C SCD4x. Upload scd41_co2_traffic.ino.",
+    "The first CO2 reading takes about 5 seconds. Open the Serial Monitor at 9600 baud to see the ppm, temperature and humidity.",
+    "Green means below 800 ppm, amber means 800 to 1200 ppm, red means above 1200 ppm. These are common ventilation rules of thumb.",
+    "Try: open a window for a few minutes and watch the reading fall. Breathing near the sensor raises it a little.",
+    "The SCD41 is the CO2 sensor. The SGP30 measures VOC instead, which is a different gas."
+  ],
+  "code": {
+    "file": "code/scd41_co2_traffic/scd41_co2_traffic.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Sensirion I2C SCD4x"
+    ]
+  }
+}

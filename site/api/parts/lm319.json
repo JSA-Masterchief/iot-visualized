@@ -1,0 +1,208 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm319",
+  "name": "LM319 high-speed dual comparator",
+  "category": "ic",
+  "summary": "A fast dual comparator: 80 ns response, a single 5 V supply or up to +/-15 V, with open-collector outputs that can drive TTL or a lamp or relay.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "Single 5 V up to +/-15 V (datasheet electrical characteristics)"
+   ],
+   [
+    "Response time",
+    "80 ns typical at +/-15 V (datasheet features)"
+   ],
+   [
+    "Outputs",
+    "Open collector, up to 25 mA for lamps and relays (datasheet description)"
+   ],
+   [
+    "Package",
+    "DIP-14"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "NC1",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No connect. Do not connect to ground (datasheet pin functions).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "NC2",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No connect.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "GND1",
+    "name": "GND 1",
+    "kind": "gnd",
+    "text": "Comparator 1 ground connection (the output transistor's emitter).",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "INP1",
+    "name": "INPUT 1+",
+    "kind": "sig_in",
+    "text": "Comparator 1 non-inverting input.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "INN1",
+    "name": "INPUT 1-",
+    "kind": "sig_in",
+    "text": "Comparator 1 inverting input.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "VNEG",
+    "name": "V-",
+    "kind": "power",
+    "text": "Negative supply. Ground for a single supply; up to -15 V for a split supply.",
+    "tags": [
+     "pin 6",
+     "-15 to 0 V"
+    ],
+    "accepts": [
+     -15.0,
+     0.0
+    ]
+   },
+   {
+    "id": "OUT2",
+    "name": "OUTPUT 2",
+    "kind": "sig_out",
+    "text": "Comparator 2 output. Open collector: needs a pull-up resistor.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "GND2",
+    "name": "GND 2",
+    "kind": "gnd",
+    "text": "Comparator 2 ground connection.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "INP2",
+    "name": "INPUT 2+",
+    "kind": "sig_in",
+    "text": "Comparator 2 non-inverting input.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "INN2",
+    "name": "INPUT 2-",
+    "kind": "sig_in",
+    "text": "Comparator 2 inverting input.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "VPOS",
+    "name": "V+",
+    "kind": "power",
+    "text": "Positive supply: from a single 5 V supply up to +15 V (datasheet electrical characteristics notes).",
+    "tags": [
+     "pin 11",
+     "5-15 V"
+    ],
+    "accepts": [
+     5.0,
+     15.0
+    ]
+   },
+   {
+    "id": "OUT1",
+    "name": "OUTPUT 1",
+    "kind": "sig_out",
+    "text": "Comparator 1 output. Open collector: needs a pull-up resistor.",
+    "tags": [
+     "pin 12"
+    ]
+   },
+   {
+    "id": "NC3",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No connect.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "NC4",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No connect.",
+    "tags": [
+     "pin 14"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Two high-speed comparators with open-collector outputs (TI datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "The datasheet pin table lists the 14-pin numbers in a different column order; the package drawing is followed here: OUTPUT 1 is pin 12 and V+ is pin 11.",
+   "Each comparator has its own GND pin (3 and 8), separate from V-. For a single supply, tie GND and V- together to ground.",
+   "The outputs are open collector: add a pull-up resistor to the logic supply or the output never goes high.",
+   "Pins 1, 2, 13 and 14 are NC. The datasheet says not to connect them to ground."
+  ],
+  "sources": [
+   {
+    "label": "TI LM119/LM219/LM319 datasheet SNOSBJ2B (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/lm119.pdf",
+    "used_for": "Pin Configuration and Functions drawing (D, J or NFF 14-pin PDIP, rendered at 3.5x: 3 GND 1, 4 +INPUT 1, 5 -INPUT 1, 6 V-, 7 OUTPUT 2, 8 GND 2, 9 +INPUT 2, 10 -INPUT 2, 11 V+, 12 OUTPUT 1), features and electrical characteristics notes"
+   },
+   {
+    "label": "KiCad footprint DIP-14_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-14_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-14 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the TI datasheet. The pin order follows the drawing; the pin table in the datasheet mixes the 14-pin and 10-pin numbering.",
+  "code": {
+   "title": "Comparator, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/lm319_note/lm319_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm319/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm319/model.glb"
+ }
+}

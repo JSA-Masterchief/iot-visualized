@@ -1,0 +1,274 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "hx711",
+  "name": "HX711 24-bit load cell ADC (SOP-16 chip)",
+  "category": "ic",
+  "summary": "A 24-bit ADC with a programmable-gain amplifier built for load cells and weigh scales. It has no registers: you read it by clocking PD_SCK and reading DOUT. The chip on the HX711 breakout boards.",
+  "interfaces": [
+   "Analog",
+   "Logic"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Supply",
+    "2.6 V to 5.5 V (datasheet features)"
+   ],
+   [
+    "Resolution",
+    "24 bit"
+   ],
+   [
+    "Gain",
+    "128 or 64 on channel A, 32 on channel B (datasheet features)"
+   ],
+   [
+    "Data rate",
+    "10 SPS or 80 SPS, selected by RATE (datasheet features)"
+   ],
+   [
+    "Package",
+    "SOP-16L"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VSUP",
+    "name": "VSUP",
+    "kind": "power",
+    "text": "Regulator supply, 2.7 V to 5.5 V (datasheet pin table).",
+    "tags": [
+     "pin 1",
+     "2.7-5.5 V"
+    ],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   },
+   {
+    "id": "BASE",
+    "name": "BASE",
+    "kind": "analog",
+    "text": "Regulator control output. Leave it open when the on-chip regulator is not used.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "AVDD",
+    "name": "AVDD",
+    "kind": "power",
+    "text": "Analog supply, 2.6 V to 5.5 V (datasheet pin table).",
+    "tags": [
+     "pin 3",
+     "2.6-5.5 V"
+    ],
+    "accepts": [
+     2.6,
+     5.5
+    ]
+   },
+   {
+    "id": "VFB",
+    "name": "VFB",
+    "kind": "analog",
+    "text": "Regulator control input. Connect to AGND when the regulator is not used.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "AGND",
+    "name": "AGND",
+    "kind": "gnd",
+    "text": "Analog ground.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "VBG",
+    "name": "VBG",
+    "kind": "analog",
+    "text": "Reference bypass output.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "INNA",
+    "name": "INA-",
+    "kind": "analog",
+    "text": "Channel A negative input. Gain 128 or 64.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "INPA",
+    "name": "INA+",
+    "kind": "analog",
+    "text": "Channel A positive input.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "INNB",
+    "name": "INB-",
+    "kind": "analog",
+    "text": "Channel B negative input. Fixed gain 32.",
+    "tags": [
+     "pin 9"
+    ]
+   },
+   {
+    "id": "INPB",
+    "name": "INB+",
+    "kind": "analog",
+    "text": "Channel B positive input.",
+    "tags": [
+     "pin 10"
+    ]
+   },
+   {
+    "id": "PDSCK",
+    "name": "PD_SCK",
+    "kind": "sig_in",
+    "text": "Power-down control (high active) and the serial clock input.",
+    "tags": [
+     "pin 11"
+    ]
+   },
+   {
+    "id": "DOUT",
+    "name": "DOUT",
+    "kind": "sig_out",
+    "text": "Serial data output. Goes low when a conversion is ready.",
+    "tags": [
+     "pin 12"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "XO",
+    "name": "XO",
+    "kind": "io",
+    "text": "Crystal I/O. Leave it open when the internal oscillator is used.",
+    "tags": [
+     "pin 13"
+    ]
+   },
+   {
+    "id": "XI",
+    "name": "XI",
+    "kind": "sig_in",
+    "text": "Crystal I/O and external clock input. Tie to ground to use the internal oscillator.",
+    "tags": [
+     "pin 14"
+    ]
+   },
+   {
+    "id": "RATE",
+    "name": "RATE",
+    "kind": "sig_in",
+    "text": "Output data rate control: 0 gives 10 Hz, 1 gives 80 Hz (datasheet pin table).",
+    "tags": [
+     "pin 15"
+    ]
+   },
+   {
+    "id": "DVDD",
+    "name": "DVDD",
+    "kind": "power",
+    "text": "Digital supply, 2.6 V to 5.5 V (datasheet pin table). Use the same supply as the microcontroller.",
+    "tags": [
+     "pin 16",
+     "2.6-5.5 V"
+    ],
+    "accepts": [
+     2.6,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Low-noise programmable-gain amplifier feeding a 24-bit sigma-delta ADC (Avia datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The interface is not SPI or I2C: DOUT drops low when data is ready, then 24 pulses on PD_SCK shift the data out, and 1 to 3 extra pulses pick the next channel and gain.",
+   "Holding PD_SCK high for more than 60 us powers the chip down.",
+   "Channel A full scale is only +/-20 mV (gain 128) at a 5 V analog supply: this is a load cell amplifier, not a general ADC.",
+   "XI tied to ground selects the on-chip oscillator (datasheet clock source options)."
+  ],
+  "wiring": [
+   {
+    "pin": "VSUP",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "AVDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "DVDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "AGND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "XI",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   },
+   {
+    "pin": "RATE",
+    "to": "arduino-uno-r3:GND_3",
+    "tie": true
+   },
+   {
+    "pin": "DOUT",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "PDSCK",
+    "to": "arduino-uno-r3:D3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Avia HX711 datasheet (PDF, copy hosted by SparkFun)",
+    "url": "https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf",
+    "used_for": "Page 2: SOP-16L pin drawing and Table 1 pin description (rendered: 1 VSUP, 2 BASE, 3 AVDD, 4 VFB, 5 AGND, 6 VBG, 7 INA-, 8 INA+, 9 INB-, 10 INB+, 11 PD_SCK, 12 DOUT, 13 XO, 14 XI, 15 RATE, 16 DVDD); features list"
+   },
+   {
+    "label": "KiCad footprint SOIC-16_3.9x9.9mm_P1.27mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-16_3.9x9.9mm_P1.27mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOIC-16_3.9x9.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-16 outline; the marking is illustrative. Pin numbers and names follow the Avia datasheet. The KiCad SOIC-16 3.9 x 9.9 mm footprint is used for the SOP-16L package (narrow-body, 1.27 mm pitch).",
+  "code": {
+   "title": "Read the raw count",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/hx711_read/hx711_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/hx711/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/hx711/model.glb"
+ }
+}

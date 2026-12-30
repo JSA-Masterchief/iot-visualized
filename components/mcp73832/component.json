@@ -1,0 +1,128 @@
+{
+ "id": "mcp73832",
+ "name": "MCP73832 500 mA Li-ion charger, 4.20 V (SOT-23-5)",
+ "category": "power",
+ "summary": "A single-cell Li-ion/Li-polymer linear charge controller, up to 500 mA, 4.20 V option, in SOT-23-5 (MCP73832: open-drain STAT).",
+ "interfaces": [],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Regulation voltage",
+   "4.20 V option (+/-0.75%, features; 4.168 V to 4.232 V)"
+  ],
+  [
+   "Charge current",
+   "15 mA to 500 mA (features)"
+  ],
+  [
+   "Supply",
+   "VREG + 0.3 V to 6 V recommended; 3.75 V to 6 V (electrical table)"
+  ],
+  [
+   "Status output",
+   "open-drain"
+  ],
+  [
+   "Package",
+   "SOT-23-5"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "STAT",
+   "name": "STAT",
+   "kind": "sig_out",
+   "text": "Charge status output, open-drain on the MCP73832: pulls low while charging and is otherwise high impedance. Needs a pull-up or an LED to VDD.",
+   "tags": [
+    "pin 1",
+    "pin 1"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Battery management 0 V reference: the negative terminal of the battery and the input supply.",
+   "tags": [
+    "pin 2",
+    "pin 2"
+   ]
+  },
+  {
+   "id": "VBAT",
+   "name": "VBAT",
+   "kind": "power",
+   "text": "Battery charge control output: connect to the positive terminal of the battery. Bypass with at least 4.7 uF. Regulates to 4.20 V in the -2 option.",
+   "tags": [
+    "pin 3",
+    "pin 3"
+   ],
+   "volts": 4.2
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Input supply: the datasheet recommends VREG + 0.3 V to 6 V, so 4.5 V to 6.0 V for the 4.20 V option (supply voltage row: 3.75 V to 6 V). Bypass with at least 4.7 uF.",
+   "tags": [
+    "pin 4",
+    "pin 4"
+   ],
+   "accepts": [
+    4.5,
+    6.0
+   ]
+  },
+  {
+   "id": "PROG",
+   "name": "PROG",
+   "kind": "analog",
+   "text": "Charge current set: a resistor to VSS scales the preconditioning, fast-charge and termination currents (15 mA to 500 mA). Leaving it floating disables the charger.",
+   "tags": [
+    "pin 5",
+    "pin 5"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A linear charge controller with an integrated pass transistor and current sense."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "Four regulation options exist (4.20, 4.35, 4.40, 4.50 V): this model is the 4.20 V one. A 4.35 V or higher option overcharges a standard cell.",
+  "SOT-23-5 pin order is STAT, VSS, VBAT, VDD, PROG. The DFN-8 version numbers the pins differently.",
+  "PROG must have a resistor: a floating PROG disables the charger.",
+  "MCP73832 STAT is open-drain: it needs a pull-up to read as a logic high."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOT-23-5 footprint (exact pad geometry). The body is the nominal SOT-23-5 outline; the marking is illustrative. Pin numbers and names follow the Microchip datasheet.",
+ "sources": [
+  {
+   "label": "Microchip MCP73831/2 datasheet DS20001984H (PDF)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73831-Family-Data-Sheet-DS20001984H.pdf",
+   "used_for": "pin function table (SOT-23-5: 1 STAT, 2 VSS, 3 VBAT, 4 VDD, 5 PROG), section 3.1 supply recommendation, electrical characteristics: supply 3.75 V to 6 V, VREG 4.20 V, features"
+  },
+  {
+   "label": "KiCad footprint SOT-23-5",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Check the output rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_mcp73832/check_mcp73832.ino"
+ }
+}

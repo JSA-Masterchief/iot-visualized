@@ -1,0 +1,171 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mcp2551",
+  "name": "MCP2551 high-speed CAN transceiver (DIP-8)",
+  "category": "ic",
+  "summary": "A 5 V high-speed CAN transceiver: the standard partner of the MCP2515 CAN controller on Arduino CAN shields. Microchip lists it as not recommended for new designs; the MCP2561 replaces it.",
+  "interfaces": [
+   "CAN"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "4.5 V to 5.5 V (datasheet table 1-2)"
+   ],
+   [
+    "Data rate",
+    "up to 1 Mb/s (datasheet features)"
+   ],
+   [
+    "Bus nodes",
+    "up to 112 (datasheet features)"
+   ],
+   [
+    "Temperature",
+    "-40 to 85 C (I) or -40 to 125 C (E) (datasheet features)"
+   ],
+   [
+    "Package",
+    "DIP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "TXD",
+    "name": "TXD",
+    "kind": "sig_in",
+    "text": "Transmitter data input from the CAN controller. Low = dominant. Internal 25 kOhm pull-up to VDD.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "VSS",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply, 4.5 V to 5.5 V (datasheet table 1-2).",
+    "tags": [
+     "pin 3"
+    ],
+    "accepts": [
+     4.5,
+     5.5
+    ]
+   },
+   {
+    "id": "RXD",
+    "name": "RXD",
+    "kind": "sig_out",
+    "text": "Receiver data output to the CAN controller. CMOS level.",
+    "tags": [
+     "pin 4"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VREF",
+    "name": "VREF",
+    "kind": "sig_out",
+    "text": "Reference output, VDD / 2.",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "CANL",
+    "name": "CANL",
+    "kind": "io",
+    "text": "CAN low bus line.",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "CANH",
+    "name": "CANH",
+    "kind": "io",
+    "text": "CAN high bus line.",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RS",
+    "name": "RS",
+    "kind": "sig_in",
+    "text": "Slope control: to ground for high speed, a resistor to ground for slope control, or high for standby.",
+    "tags": [
+     "pin 8"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A CAN bus driver with slope control, a receiver and dominant detection."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 notch",
+    "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+   }
+  ],
+  "gotchas": [
+   "Microchip marks the MCP2551 as 'not recommended for new designs'. The MCP2561 has the same pin order.",
+   "RS decides the mode: 0 V to 0.3 VDD (pin to ground) = high speed; a resistor to ground = slope control; above 0.75 VDD = standby.",
+   "TXD held low for more than 1.25 ms disables the driver (permanent dominant detection).",
+   "The transceiver needs a CAN controller (such as the MCP2515) to make frames. It only turns logic into the differential bus."
+  ],
+  "wiring": [
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VSS",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "RS",
+    "to": "arduino-uno-r3:GND_2",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "Microchip MCP2551 datasheet DS20001667G",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20001667G.pdf",
+    "used_for": "package types drawing (PDIP/SOIC, page 1), modes of operation (table 1-1, page 4), features, supply range"
+   },
+   {
+    "label": "KiCad footprint DIP-8_W7.62mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+    "used_for": "pin pitch, row spacing, package outline"
+   }
+  ],
+  "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the Microchip datasheet. Pin numbers from the Package Types drawing (rendered).",
+  "code": {
+   "title": "Not wired (needs a controller)",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mcp2551_note/mcp2551_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mcp2551/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mcp2551/model.glb"
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "id": "adafruit-nau7802",
+ "name": "NAU7802 24-bit load cell ADC (Adafruit, STEMMA QT)",
+ "category": "module",
+ "summary": "A Nuvoton NAU7802 24-bit differential ADC for strain gauges and load cells, with a terminal block, on a STEMMA QT breakout.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "ADC",
+   "24-bit differential ADC with extra gain and calibration circuitry (product page)"
+  ],
+  [
+   "Excitation",
+   "E+ is a generated voltage configurable from 2.4V to 4.0V (product page, guide)"
+  ],
+  [
+   "I2C address",
+   "0x2A, fixed (guide)"
+  ],
+  [
+   "Board",
+   "25.3mm x 23.0mm x 4.5mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in. Give it the same voltage as your microcontroller's logic: 3V for a Feather, 5V for an Arduino (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "AV",
+   "name": "AV",
+   "kind": "analog",
+   "text": "The AVDD pin: the analog supply, 2.4V to 4.0V (guide). It feeds the E+ terminal.",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "DRDY",
+   "name": "DRDY",
+   "kind": "sig_out",
+   "text": "Data-ready output: tells you a conversion is complete and data can be read (guide).",
+   "tags": []
+  },
+  {
+   "id": "EP",
+   "name": "E+",
+   "kind": "analog",
+   "text": "Terminal E+: connected to AVDD, a generated 2.4V to 4.0V excitation for the bridge (guide).",
+   "tags": []
+  },
+  {
+   "id": "EN",
+   "name": "E-",
+   "kind": "gnd",
+   "text": "Terminal E-: connected to common ground (guide).",
+   "tags": []
+  },
+  {
+   "id": "AN",
+   "name": "A-",
+   "kind": "analog",
+   "text": "Terminal A-: inverting input 1 (VIN1N), differential output from the bridge (guide).",
+   "tags": []
+  },
+  {
+   "id": "AP",
+   "name": "A+",
+   "kind": "analog",
+   "text": "Terminal A+: non-inverting input 1 (VIN1P), differential output from the bridge (guide).",
+   "tags": []
+  },
+  {
+   "id": "BN",
+   "name": "B-",
+   "kind": "analog",
+   "text": "Terminal B- (rev C only): inverting input 2 (VIN2N) (guide).",
+   "tags": []
+  },
+  {
+   "id": "BP",
+   "name": "B+",
+   "kind": "analog",
+   "text": "Terminal B+ (rev C only): non-inverting input 2 (VIN2P) (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "NAU7802 chip (Eagle file IC1, SOIC-16)",
+   "text": "The NAU7802 ADC chip (Eagle file IC1, 16-pin narrow SOIC)."
+  }
+ ],
+ "gotchas": [
+  "Wiring a load cell: E- (usually black) to ground, E+ (usually red) to the NAU7802's generated voltage, A- and A+ (often white and green) to the bridge outputs (product page).",
+  "Since June 23, 2025 the board (rev C) has a 6-pin terminal block that also breaks out B+ and B- for a second bridge. Older rev B boards have a 4-pin block (product page).",
+  "The I2C address is fixed at 0x2A, so use a multiplexer for two boards (product page).",
+  "DRDY goes active when a conversion is finished and new data can be read (guide)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-NAU7802-PCB (Adafruit NAU7802 Breakout Rev C.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). The Eagle file is rev C (6-pin terminal block). Header pads are named from the Eagle net names.",
+ "sources": [
+  {
+   "label": "Adafruit product 4538: Adafruit NAU7802 24-Bit ADC - STEMMA QT / Qwiic",
+   "url": "https://www.adafruit.com/product/4538",
+   "used_for": "24-bit ADC, 2.4V to 4.0V excitation, terminal-block wiring, rev C change on June 23rd 2025, board size"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit NAU7802 24-Bit ADC: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-nau7802-24-bit-adc-stemma-qt-qwiic/pinouts",
+   "used_for": "default address 0x2A, VIN, AV (2.4V to 4.0V), GND, SCL, SDA, DRDY, terminal block A+ A- B+ B- E+ E-"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-NAU7802-PCB, Adafruit NAU7802 Breakout Rev C.brd)",
+   "url": "https://github.com/adafruit/Adafruit-NAU7802-PCB",
+   "used_for": "board outline, holes, the 6-pin header and 6-pin terminal block (labels from Eagle net names), the IC position"
+  }
+ ],
+ "code": {
+  "title": "Find the NAU7802 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_nau7802/find_nau7802.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

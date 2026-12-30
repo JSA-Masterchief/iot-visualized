@@ -1,0 +1,134 @@
+{
+ "id": "adafruit-sgp41",
+ "name": "SGP41 VOC and NOx gas sensor (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "A Sensirion SGP41 multi-pixel MOX gas sensor with VOC and NOx outputs on a STEMMA QT breakout with a 3.3V regulator.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "Sensor",
+   "Sensirion SGP41 MOX gas sensor, one VOC pixel and one NOx pixel (product page)"
+  ],
+  [
+   "Output",
+   "two raw signals, turned into VOC and NOx Index values on a scale from 1 to 500 by Sensirion's algorithm (product page)"
+  ],
+  [
+   "I2C address",
+   "0x59 (guide)"
+  ],
+  [
+   "Supply",
+   "VIN 3.3V or 5V, 3.3V out up to 100mA (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in. Give it the same voltage as your microcontroller's logic: 5V for an Arduino, 3.3V for a 3.3V board (guide).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "3V",
+   "name": "3V",
+   "kind": "power",
+   "text": "3.3V output of the regulator, up to 100mA (guide). Do not feed power into it.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "SGP41 sensor (Eagle file X1)",
+   "text": "The SGP41 gas sensor chip (Eagle file X1). Drawn as a box."
+  },
+  {
+   "id": "regulator",
+   "name": "3.3V regulator (Eagle file U1)",
+   "text": "The 3.3V regulator (Eagle file U1) that makes 3V from VIN."
+  }
+ ],
+ "gotchas": [
+  "The chip gives raw signals; the 1-500 VOC and NOx Index comes from Sensirion's Gas Index Algorithm in the library. An index of 100 means a typical indoor environment (product page).",
+  "Humidity and temperature compensation needs an external sensor: write the RH and temperature to the SGP41 over I2C for better readings (product page).",
+  "Like all VOC sensors it varies from unit to unit; calibrate against known sources for precise numbers (product page).",
+  "Unlike the CCS811, it does not need I2C clock stretching (product page)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-SGP41-Gas-Sensor-Breakout-PCB (Adafruit SGP41 Gas Sensor Breakout rev A.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes.",
+ "sources": [
+  {
+   "label": "Adafruit product 6455: Adafruit SGP41 Multi-Pixel Gas Sensor Breakout - VOC & NOx - STEMMA QT / Qwiic",
+   "url": "https://www.adafruit.com/product/6455",
+   "used_for": "VOC and NOx pixels, Index 1 to 500, humidity compensation note, STEMMA QT"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit SGP41 Multi-Pixel Gas Sensor Breakout: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-sgp41-multi-pixel-gas-sensor-breakout/pinouts",
+   "used_for": "default address 0x59; VIN, 3.3V (100mA), GND, SCL, SDA, power LED"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-SGP41-Gas-Sensor-Breakout-PCB, Adafruit SGP41 Gas Sensor Breakout rev A.brd)",
+   "url": "https://github.com/adafruit/Adafruit-SGP41-Gas-Sensor-Breakout-PCB",
+   "used_for": "board outline, holes, the 5-pin header and its net names, the IC and regulator positions"
+  }
+ ],
+ "code": {
+  "title": "Find the SGP41 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_sgp41/find_sgp41.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

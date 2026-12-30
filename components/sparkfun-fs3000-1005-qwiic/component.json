@@ -1,0 +1,150 @@
+{
+ "id": "sparkfun-fs3000-1005-qwiic",
+ "name": "FS3000-1005 air velocity sensor (SparkFun Qwiic)",
+ "category": "sensor",
+ "summary": "A MEMS air flow sensor from Renesas that measures wind speed through its small opening, 0 to 7.23 m/s, over I2C.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Air flow range",
+   "0 to 7.23 m/s (product page)"
+  ],
+  [
+   "Accuracy",
+   "5% of the full-scale flow range (product page)"
+  ],
+  [
+   "Resolution",
+   "12-bit (product page)"
+  ],
+  [
+   "Input voltage",
+   "2.7 to 3.3 V (product page)"
+  ],
+  [
+   "Current",
+   "10 mA average (product page)"
+  ],
+  [
+   "I2C address",
+   "0x28 (product page)"
+  ],
+  [
+   "Board",
+   "25.4 x 25.4 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "3V3",
+   "name": "3.3V",
+   "kind": "power",
+   "text": "3.3 V supply in. The product page gives 2.7 to 3.3 V.",
+   "tags": [],
+   "accepts": [
+    2.7,
+    3.3
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "FS3000",
+   "text": "The Renesas FS3000 air velocity module (FS3000-1005): a thermopile MEMS sensor in a small ducted housing (product page)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V part (2.7 to 3.3 V on the product page). Do not give it 5 V.",
+  "The product page lists three jumpers on the board: LED, I2C and ADC-REF. Leave them as shipped unless you know why you need to change them.",
+  "The two versions (FS3000-1005 and FS3000-1015) share a board: only the flow range differs. This part is the FS3000-1005.",
+  "The 0x28 address is fixed, so two on one bus need an I2C multiplexer."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Qwiic_FS3000.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The two ADC reference pads (VCM and ADCR) are not modelled as pins.",
+ "sources": [
+  {
+   "label": "SparkFun product 18377: FS3000-1005 air velocity sensor (SparkFun Qwiic)",
+   "url": "https://www.sparkfun.com/products/18377",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Qwiic_FS3000.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Air_Velocity_Sensor_FS3000_Qwiic/a79ea391757d5452738816461a08b6070625e795/Hardware/SparkFun_Qwiic_FS3000.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: SparkFun_Air_Velocity_Sensor_FS3000_Qwiic",
+   "url": "https://github.com/sparkfun/SparkFun_Air_Velocity_Sensor_FS3000_Qwiic",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Renesas FS3000 datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/c/9/f/8/3/REN_FS3000_DST_20220531.pdf",
+   "used_for": "pin descriptions: VIN supply, SDA, SCL, GND"
+  },
+  {
+   "label": "SparkFun Qwiic FS3000 schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/7/7/7/2/0/SparkFun_Qwiic_FS3000_1X1.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

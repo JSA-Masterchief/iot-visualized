@@ -1,0 +1,195 @@
+{
+ "id": "25lc256",
+ "name": "25LC256 SPI EEPROM",
+ "category": "ic",
+ "summary": "32 KB (256 Kbit) of memory on SPI that keeps its contents with the power off. Fast enough for logging and settings.",
+ "interfaces": [
+  "SPI"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.5 V to 5.5 V (datasheet recommended range)"
+  ],
+  [
+   "Size",
+   "256 Kbit = 32 KB (32,768 x 8) (datasheet, Features)"
+  ],
+  [
+   "SPI clock",
+   "10 MHz max (datasheet, Features)"
+  ],
+  [
+   "Page size",
+   "64 bytes (Device Selection Table)"
+  ],
+  [
+   "Write time",
+   "5 ms max (datasheet, Features)"
+  ],
+  [
+   "STATUS register",
+   "read with 0x05 (RDSR), Table 2-1"
+  ],
+  [
+   "Package",
+   "DIP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "Chip select, active low. Pull high when another SPI device is on the bus.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "SO",
+   "name": "SO",
+   "kind": "sig_out",
+   "text": "Serial data out. Tristates when CS is high.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "WP",
+   "name": "WP",
+   "kind": "sig_in",
+   "text": "Write protect. Low blocks writes to the protected part of the array; tie it high for normal use.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "SI",
+   "name": "SI",
+   "kind": "sig_in",
+   "text": "Serial data in from the host's MOSI pin.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "sig_in",
+   "text": "Serial clock from the host's SCK pin.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "HOLD",
+   "name": "HOLD",
+   "kind": "sig_in",
+   "text": "Hold pauses the SPI transfer when low. Tie it high when not used.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2.5 V to 5.5 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND.",
+   "tags": [
+    "pin 8"
+   ],
+   "accepts": [
+    2.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A 256-Kbit serial EEPROM array with an SPI interface, block write protection and a HOLD pin."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The 25LC256 is 2.5 V to 5.5 V. The 25AA256 (1.8 V) is a different part.",
+  "Writes take up to 5 ms. Check the write-in-progress bit (WIP) in the STATUS register before the next write.",
+  "Tie HOLD and WP high (to VCC) in normal use; a floating HOLD pauses the transfer."
+ ],
+ "model_notes": "Package outline and pin spacing follow KiCad's DIP-8 footprint; pin names follow the datasheet. Marking text is illustrative.",
+ "sources": [
+  {
+   "label": "Microchip 25AA256/25LC256 datasheet DS21822F",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21822F.pdf",
+   "used_for": "pin function table, supply range (Device Selection Table), 10 MHz, 64-byte page, RDSR 0x05 (Table 2-1)"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "package outline, pin spacing"
+  }
+ ],
+ "code": {
+  "title": "Read the status register over SPI",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/eeprom25lc256_rdsr/eeprom25lc256_rdsr.ino"
+ },
+ "wiring": [
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "SI",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "SO",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "SCK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "HOLD",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "WP",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

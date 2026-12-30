@@ -1,0 +1,146 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-apds9999",
+  "name": "APDS9999 proximity, lux and color sensor (Adafruit, STEMMA QT)",
+  "category": "sensor",
+  "summary": "A Broadcom APDS-9999 with RGB color, lux light level and infrared proximity in one chip, on a STEMMA QT breakout.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Sensor",
+    "Broadcom APDS-9999: RGB + ALS color and lux, plus IR proximity (product page)"
+   ],
+   [
+    "Proximity",
+    "best at 2 inches / 50mm or less, detects objects up to 150mm (product page)"
+   ],
+   [
+    "Emitter",
+    "940-nm vertical cavity surface emitting laser (VCSEL) (product page)"
+   ],
+   [
+    "I2C address",
+    "0x52, fixed (guide)"
+   ],
+   [
+    "Supply",
+    "3-5VDC on Vin, 3.3V out up to 100mA (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3-5VDC. Give it the same voltage as your microcontroller's logic: 5V for an Arduino (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "3Vo",
+    "name": "3Vo",
+    "kind": "power",
+    "text": "3.3 V output of the onboard regulator, up to 100mA (guide). Do not feed power into it.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock (guide). The guide does not say whether it is level shifted; the product page says the board has some level shifting.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (guide). Same level-shifting note as SCL.",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Open-drain interrupt: pulls low when a proximity or color threshold is crossed (guide, product page).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "APDS-9999 sensor (Eagle file U1)",
+    "text": "The APDS-9999 sensor (Eagle file U1). It has the light sensor window and the VCSEL emitter."
+   },
+   {
+    "id": "regulator",
+    "name": "3.3V regulator (Eagle file U2)",
+    "text": "The 3.3V regulator (Eagle file U2) that makes 3Vo from VIN."
+   }
+  ],
+  "gotchas": [
+   "The chip is the successor to the APDS-9960 but has no gesture sensing. It does give true lux (product page).",
+   "Proximity is reflected IR light, not time-of-flight: it gives how much light came back, not an exact distance (product page).",
+   "INT is an open-drain interrupt: connect it to a GPIO and expect it to be pulled low (guide).",
+   "The address 0x52 is fixed, so two boards need an I2C multiplexer."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 6461: Adafruit APDS9999 Proximity, Lux Light & Color Sensor - STEMMA QT / Qwiic",
+    "url": "https://www.adafruit.com/product/6461",
+    "used_for": "RGB, lux and IR proximity, 50mm / 150mm distances, 940-nm VCSEL, successor to APDS-9960 without gestures"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit APDS9999: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-apds9999-proximity-lux-light-color-sensor/pinouts",
+    "used_for": "fixed address 0x52, Vin (3-5VDC), 3Vo (100mA), GND, SCL, SDA, open-drain INT"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-APDS9999-Proximity-Light-and-Color-Sensor-PCB, Adafruit APDS9999 Proximity Light Color Sensor.brd)",
+    "url": "https://github.com/adafruit/Adafruit-APDS9999-Proximity-Light-and-Color-Sensor-PCB",
+    "used_for": "board outline, holes, the 6-pin header (labels from Eagle net names), the IC and regulator positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-APDS9999-Proximity-Light-and-Color-Sensor-PCB (Adafruit APDS9999 Proximity Light Color Sensor.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes.",
+  "code": {
+   "title": "Find the APDS9999 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_apds9999/find_apds9999.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-apds9999/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-apds9999/model.glb"
+ }
+}

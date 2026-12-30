@@ -1,0 +1,99 @@
+{
+  "id": "stepper-radar-sweep",
+  "title": "Radar sweep",
+  "summary": "A stepper turns an HC-SR04 ultrasonic sensor from 0 to 180 degrees and back, and the Serial Monitor prints an angle and a distance for every step.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "sonar",
+      "id": "hc-sr04"
+    },
+    {
+      "ref": "motor",
+      "id": "stepper-28byj48"
+    },
+    {
+      "ref": "drv",
+      "id": "uln2003a"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "sonar:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "sonar:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "sonar:TRIG",
+      "to": "D6"
+    },
+    {
+      "from": "sonar:ECHO",
+      "to": "D7"
+    },
+    {
+      "from": "drv:IN1",
+      "to": "D8"
+    },
+    {
+      "from": "drv:IN2",
+      "to": "D9"
+    },
+    {
+      "from": "drv:IN3",
+      "to": "D10"
+    },
+    {
+      "from": "drv:IN4",
+      "to": "D11"
+    },
+    {
+      "from": "drv:E",
+      "to": "GND_1"
+    },
+    {
+      "from": "drv:COM",
+      "to": "5V"
+    },
+    {
+      "from": "motor:RED",
+      "to": "5V"
+    },
+    {
+      "from": "motor:BLUE",
+      "to": "drv:OUT1"
+    },
+    {
+      "from": "motor:PINK",
+      "to": "drv:OUT2"
+    },
+    {
+      "from": "motor:YELLOW",
+      "to": "drv:OUT3"
+    },
+    {
+      "from": "motor:ORANGE",
+      "to": "drv:OUT4"
+    }
+  ],
+  "steps": [
+    "Wire the HC-SR04: VCC to 5V, GND to GND_1, TRIG to D6, ECHO to D7.",
+    "Wire the ULN2003A: IN1 to D8, IN2 to D9, IN3 to D10, IN4 to D11, E to GND_1, COM to 5V. Motor coils to OUT1 to OUT4 in colour order, red to 5V.",
+    "Tape the HC-SR04 to the motor shaft so it points out from the motor's front. Start with the sensor at one end of the sweep.",
+    "Upload radar_sweep.ino and open the Serial Monitor at 9600 baud. It prints 'angle,distance' lines, one per step.",
+    "Hold a book in front of the sensor: its distance appears at the angle where the book sits. A zero means no echo came back.",
+    "The 28BYJ-48 has some backlash, so the angles drift a little after many sweeps. For a picture, copy the lines into a plotting tool such as the Processing sketch that reads 'angle,distance'.",
+    "Try: change STEP_CHUNK and CHUNKS to make the sweep finer or faster."
+  ],
+  "code": {
+    "file": "code/stepper_radar_sweep/stepper_radar_sweep.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Stepper"
+    ]
+  }
+}

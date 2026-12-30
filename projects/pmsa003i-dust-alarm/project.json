@@ -1,0 +1,76 @@
+{
+  "id": "pmsa003i-dust-alarm",
+  "title": "Dust alarm",
+  "summary": "A PMSA003I counts fine dust (PM2.5) every second. A buzzer and an LED go on when the level passes a limit you set.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "dust",
+      "id": "pmsa003i"
+    },
+    {
+      "ref": "buz",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "dust:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "dust:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "dust:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "dust:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "buz:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buz:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "buz:SIG",
+      "to": "D6"
+    },
+    {
+      "from": "led:A",
+      "to": "D8",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the PMSA003I: VIN to 5V, GND to GND_1, SCL to SCL, SDA to SDA. Leave RST and SET empty.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_1, SIG to D6. Wire the LED from D8 through 220 Ohm to GND_2.",
+    "Install Adafruit PM25 AQI Sensor. Upload dust_alarm.ino.",
+    "Wait about 30 seconds for the sensor fan to settle. The Serial Monitor prints PM2.5 in micrograms per cubic metre each second.",
+    "Blow a little smoke from a cold match or incense away from the sensor: the reading climbs and the buzzer sounds above PM25_LIMIT.",
+    "Keep the sensor's air inlet clear. The sensor's fan runs by itself, so it needs no wiring.",
+    "The 35 ug/m3 limit in the sketch is a starting value you can change. It is not a health guideline for your area."
+  ],
+  "code": {
+    "file": "code/pmsa003i_dust_alarm/pmsa003i_dust_alarm.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit PM25 AQI Sensor"
+    ]
+  }
+}

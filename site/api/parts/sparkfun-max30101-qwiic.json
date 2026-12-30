@@ -1,0 +1,169 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-max30101-qwiic",
+  "name": "MAX30101 photodetector (SparkFun Qwiic)",
+  "category": "sensor",
+  "summary": "An optical sensor with red, infrared and green LEDs and a photodetector in one package. It reads pulse and blood oxygen on a fingertip, or senses smoke particles.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "LEDs",
+    "red, IR and green with a built-in photodetector (product page)"
+   ],
+   [
+    "ADC",
+    "18-bit, data rate up to 3200 sps (product page)"
+   ],
+   [
+    "FIFO",
+    "32 element buffer (product page)"
+   ],
+   [
+    "Temperature sensor",
+    "0.0625 C resolution (product page)"
+   ],
+   [
+    "I2C address",
+    "0x57, factory set (product page)"
+   ],
+   [
+    "Supply",
+    "3.3 V on the board; the chip runs from 1.8 V and its LEDs from 5.0 V, both made on board (product page, datasheet)"
+   ],
+   [
+    "Board",
+    "25.4 x 25.4 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "3V3",
+    "name": "3.3V",
+    "kind": "power",
+    "text": "3.3 V supply in (guide: the breakout pins are 3.3V and GND, and the Qwiic system runs on 3.3 V).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output, broken out for triggered events (guide). The guide says an INT jumper holds it up through 4.7 kOhm.",
+    "tags": [],
+    "drives_v": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "MAX30101",
+    "text": "The MAX30101 from Maxim: a pulse oximetry and heart rate module with red, IR and green LEDs and a photodetector (product page)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   },
+   {
+    "id": "boost",
+    "name": "5 V step-up converter",
+    "text": "A small step-up converter that makes the 5 V the chip's LEDs run on from the board's 3.3 V (product page)."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V board (guide: the Qwiic system runs on 3.3 V). Do not give it another voltage.",
+   "The 0x57 address is factory set and cannot be changed (guide).",
+   "The board makes the chip's 1.8 V and the LEDs' 5 V itself (product page: onboard 1.8 V regulation and a 5 V step-up converter).",
+   "SparkFun states the product is not intended to diagnose or treat any condition (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 16474: MAX30101 photodetector (SparkFun Qwiic)",
+    "url": "https://www.sparkfun.com/products/16474",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/sparkfun-photodetector-max30101-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_MAX30101_Qwiic.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Photodetector_Breakout_MAX30101_Qwiic/854e0efe4b5f3f37585929201035b5f90c2cb1bc/Hardware/SparkFun_MAX30101_Qwiic.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: SparkFun_Photodetector_Breakout_MAX30101_Qwiic",
+    "url": "https://github.com/sparkfun/SparkFun_Photodetector_Breakout_MAX30101_Qwiic",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "Maxim MAX30101 datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/8/1/c/9/0/MAX30101_Datasheet.pdf",
+    "used_for": "1.8 V supply and 5.0 V LED supply"
+   },
+   {
+    "label": "SparkFun MAX30101 Qwiic schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/e/a/e/d/f/SparkFun_MAX30101_Qwiic_Schematic.pdf",
+    "used_for": "header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_MAX30101_Qwiic.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-max30101-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-max30101-qwiic/model.glb"
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "id": "max809s",
+ "name": "MAX809S 2.93 V reset monitor (SOT-23)",
+ "category": "power",
+ "summary": "A 3-pin supervisor that resets a 3.3 V processor when VCC drops below 2.93 V and holds reset for 140 ms to 460 ms after it recovers.",
+ "interfaces": [],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Reset threshold",
+   "2.93 V typ (MAX809STRG, ordering table)"
+  ],
+  [
+   "Reset timeout",
+   "140 ms to 460 ms (ordering table)"
+  ],
+  [
+   "VCC range",
+   "1.2 V to 5.5 V over -40 C to +105 C (electrical table)"
+  ],
+  [
+   "Supply current",
+   "0.5 uA typ at VCC = 3.2 V (datasheet)"
+  ],
+  [
+   "Output",
+   "push-pull active-low RESET (MAX809)"
+  ],
+  [
+   "Package",
+   "SOT-23-3"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Tie it to the negative side of the input, the output capacitor and the load.",
+   "tags": [
+    "pin 1",
+    "pin 1"
+   ]
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "sig_out",
+   "text": "Active-low reset output (complementary push-pull on the MAX809): stays low while VCC is below the reset threshold and for a timeout after it rises above.",
+   "tags": [
+    "pin 2",
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply voltage being monitored: 1.2 V to 5.5 V over -40 C to +105 C (VCC Range row; 1.0 V at 0 C to 70 C).",
+   "tags": [
+    "pin 3",
+    "pin 3"
+   ],
+   "accepts": [
+    1.2,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A reference, a comparator and a timeout counter that drives RESET."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "Pin order is GND 1, RESET 2, VCC 3: it is not the usual VCC-first order.",
+  "The MAX809 RESET is active low; the MAX810 has the same pins but an active-high output.",
+  "Threshold options span 1.2 V to 4.9 V (the letter in the part number): this is the S version, 2.93 V.",
+  "The output is push-pull, so do not wire it to a bus that other devices pull down."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOT-23-3 footprint (exact pad geometry). The body is the nominal SOT-23-3 outline; the marking is illustrative. Pin numbers and names follow the onsemi datasheet.",
+ "sources": [
+  {
+   "label": "onsemi MAX809 / MAX810 datasheet MAX809S/D Rev. 28 (PDF, km-cs.com copy)",
+   "url": "http://www.km-cs.com/datasheet/ON%20Semiconductor/MAX809S-D.PDF",
+   "used_for": "page 1 pin configuration and page 3 pin description (1 GND, 2 RESET, 3 VCC), electrical characteristics (VCC range, threshold rows), ordering table (MAX809STRG 2.93 V, 140-460 ms)"
+  },
+  {
+   "label": "KiCad footprint SOT-23-3",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-3.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Check the output rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_max809s/check_max809s.ino"
+ }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "magnetic-lid-electromagnet",
+  "title": "Electromagnet lid latch",
+  "summary": "An electromagnet holds a steel plate on a lid. A magnetic switch knows the lid is shut, and a push button releases the magnet for 5 seconds.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "mag",
+      "id": "seeed-grove-magnetic-switch"
+    },
+    {
+      "ref": "coil",
+      "id": "seeed-grove-electromagnet"
+    },
+    {
+      "ref": "rel",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "mag:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "mag:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "mag:SIG",
+      "to": "D9"
+    },
+    {
+      "from": "coil:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "coil:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "coil:SIG",
+      "to": "D8"
+    },
+    {
+      "from": "rel:1a",
+      "to": "D6"
+    },
+    {
+      "from": "rel:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Glue a small magnet to the lid, next to the reed switch's spot on the box. The reed switch goes high when the magnet is close, which means the lid is shut.",
+    "Wire the magnetic switch: VCC to 5V, GND to GND_1, SIG to D9.",
+    "Wire the electromagnet: VCC to 5V, GND to GND_2, SIG to D8. It draws about 400 mA while it holds, so take its power from the Uno's 5V pin only for this test.",
+    "Wire the release button: leg 1a to D6, diagonal leg 2b to GND_1.",
+    "Upload magnetic_lid_latch.ino. The electromagnet holds while the lid is shut and no button has been pressed.",
+    "Press the button: the magnet releases for 5 seconds, so the lid can open. The Serial Monitor shows each state change.",
+    "A 400 mA load from the Uno's 5 V pin is a test only. For a real lock, give the electromagnet its own 5 V supply."
+  ],
+  "code": {
+    "file": "code/magnetic_lid_electromagnet/magnetic_lid_electromagnet.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

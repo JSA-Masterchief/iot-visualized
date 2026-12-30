@@ -1,0 +1,143 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tps61023",
+  "name": "TPS61023 3.7 A boost converter (SOT563, DRL)",
+  "category": "power",
+  "summary": "A tiny boost converter (SOT563, 1.2 x 1.6 mm) with a 3.7 A valley current limit that runs from 0.5 V once started.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Input",
+    "0.5 V to 5.5 V; 1.8 V to start up (datasheet features)"
+   ],
+   [
+    "Output setting",
+    "2.2 V to 5.5 V"
+   ],
+   [
+    "Switch current limit",
+    "3.7 A valley (features)"
+   ],
+   [
+    "Switching frequency",
+    "1 MHz above 1.5 V in (features)"
+   ],
+   [
+    "Efficiency",
+    "94% at 3.6 V in, 5 V out, 1.5 A"
+   ],
+   [
+    "Package",
+    "SOT-563"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "FB",
+    "name": "FB",
+    "kind": "sig_in",
+    "text": "Feedback of the adjustable output: divider from VOUT.",
+    "tags": [
+     "pin 1",
+     "pin 1"
+    ]
+   },
+   {
+    "id": "EN",
+    "name": "EN",
+    "kind": "sig_in",
+    "text": "Enable: logic high enables, low disables.",
+    "tags": [
+     "pin 2",
+     "pin 2"
+    ]
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Supply input, 0.5 V to 5.5 V (Recommended Operating Conditions; 1.8 V is needed to start up).",
+    "tags": [
+     "pin 3",
+     "pin 3"
+    ],
+    "accepts": [
+     0.5,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 4",
+     "pin 4"
+    ]
+   },
+   {
+    "id": "SW",
+    "name": "SW",
+    "kind": "analog",
+    "text": "Switch node: connected to the inductor.",
+    "tags": [
+     "pin 5",
+     "pin 5"
+    ]
+   },
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Boost output, set between 2.2 V and 5.5 V by the divider.",
+    "tags": [
+     "pin 6",
+     "pin 6"
+    ],
+    "volts": 5.0
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Synchronous boost converter with a low-side and high-side MOSFET."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The output voltage is whatever the FB divider sets; VOUT in this model shows 5 V as the typical example from the datasheet.",
+   "It needs 1.8 V to start; once running, it keeps going down to 0.5 V.",
+   "When VIN > VOUT it enters pass-through mode: the output is not regulated below the input.",
+   "SOT563 is 1.2 x 1.6 mm: hand soldering is very hard."
+  ],
+  "sources": [
+   {
+    "label": "TI TPS61023 datasheet SLVSF14B (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/tps61023.pdf",
+    "used_for": "Figure 5-1 and Pin Functions table (DRL 6-pin SOT563: 1 FB, 2 EN, 3 VIN, 4 GND, 5 SW, 6 VOUT), 6.3 Recommended Operating Conditions (0.5 V to 5.5 V in, 2.2 V to 5.5 V out), features"
+   },
+   {
+    "label": "KiCad footprint SOT-563",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-563.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOT-563 footprint (exact pad geometry). The body is the nominal SOT-563 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet.",
+  "code": {
+   "title": "Check the output rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_tps61023/check_tps61023.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tps61023/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tps61023/model.glb"
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "thvd1500",
+  "name": "THVD1500 RS-485 transceiver (SOIC-8)",
+  "category": "ic",
+  "summary": "A 500 kbps half-duplex RS-485 transceiver with 8 kV IEC ESD protection on the bus pins and extended temperature range.",
+  "interfaces": [
+   "RS-485",
+   "UART"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "4.5 V to 5.5 V (datasheet features)"
+   ],
+   [
+    "Data rate",
+    "500 kbps (datasheet title)"
+   ],
+   [
+    "Bus load",
+    "1/8 unit load options, up to 256 nodes (datasheet features)"
+   ],
+   [
+    "Temperature",
+    "-40 to 125 C (datasheet features)"
+   ],
+   [
+    "Standby current",
+    "below 1 uA (datasheet features)"
+   ],
+   [
+    "Package",
+    "SOIC-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "R",
+    "name": "R",
+    "kind": "sig_out",
+    "text": "Receiver data output (the bus data as logic).",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RE",
+    "name": "RE#",
+    "kind": "sig_in",
+    "text": "Receiver enable, active low.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "DE",
+    "name": "DE",
+    "kind": "sig_in",
+    "text": "Driver enable, active high.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "sig_in",
+    "text": "Driver data input.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Local device ground.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "io",
+    "text": "Bus input/output A (complementary to B).",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "io",
+    "text": "Bus input/output B (complementary to A).",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "5 V supply, 4.5 V to 5.5 V (datasheet features).",
+    "tags": [
+     "pin 8"
+    ],
+    "accepts": [
+     4.5,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A differential driver and receiver with IEC ESD protection."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "RE has an internal 2 MOhm pull-up and DE an internal 2 MOhm pull-down (pin table): left open the chip stays in standby with the receiver off and the driver off.",
+   "Bus pins tolerate +/-18 V, but the logic pins D, DE and RE only 5.7 V, so a 5 V board is fine and a 12 V signal is not.",
+   "5 V supply only.",
+   "Terminate the bus with 120 Ohm at each end."
+  ],
+  "wiring": [
+   {
+    "pin": "R",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "DE",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "RE",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI THVD1500 datasheet SLLSEY4A (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/thvd1500.pdf",
+    "used_for": "pin configuration and functions (D 8-pin SOIC, page 3), features, absolute maximum ratings (page 4)"
+   },
+   {
+    "label": "KiCad footprint SOIC-8_3.9x4.9mm_P1.27mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOIC-8_3.9x4.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-8 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet.",
+  "code": {
+   "title": "Send a line on the RS-485 bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/thvd1500_send/thvd1500_send.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/thvd1500/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/thvd1500/model.glb"
+ }
+}

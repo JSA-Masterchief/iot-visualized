@@ -1,0 +1,98 @@
+{
+ "id": "lm385-1-2",
+ "name": "LM385-1.2 1.235 V micropower reference (TO-92, LP)",
+ "category": "power",
+ "summary": "A two-terminal 1.235 V micropower band-gap reference that works from 15 uA to 20 mA.",
+ "interfaces": [],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Reference voltage",
+   "1.235 V typ (1.21 V to 1.26 V at 25 C, LM385-1.2)"
+  ],
+  [
+   "Operating current",
+   "15 uA to 20 mA (LM385-1.2)"
+  ],
+  [
+   "Dynamic impedance",
+   "1 ohm max at 25 C (LM385-1.2)"
+  ],
+  [
+   "Temperature",
+   "0 C to 70 C (LM385)"
+  ],
+  [
+   "Package",
+   "TO-92 (LP)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "ANODE",
+   "name": "ANODE",
+   "kind": "anode",
+   "text": "Pin 1 of the LP package. Connect it to ground (the negative side of the reference).",
+   "tags": [
+    "pin 1",
+    "pin 1"
+   ]
+  },
+  {
+   "id": "CATHODE",
+   "name": "CATHODE",
+   "kind": "cathode",
+   "text": "Pin 2 of the LP package. Feed it from the supply through a resistor; 1.235 V appears here, measured from the anode. TI: current must be sourced into the cathode.",
+   "tags": [
+    "pin 2",
+    "pin 2"
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No internal connection.",
+   "tags": [
+    "pin 3",
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Reference chip",
+   "text": "A micropower band-gap reference that holds 1.235 V across its two terminals."
+  }
+ ],
+ "gotchas": [
+  "It is a two-terminal shunt reference: feed it with a resistor from a supply so the current stays between 15 uA and 20 mA.",
+  "The LP package has three leads but only two are connected; pin 3 is NC.",
+  "Other LM385 voltages (2.5 V, adjustable) have separate datasheets and pinouts.",
+  "Wire it like a zener: ANODE to ground, CATHODE to the resistor from the supply. TI's Pin Functions table words the two pins confusingly; the application section is clear that current must be sourced into the cathode."
+ ],
+ "model_notes": "Lead spacing and body follow the shared TO-92 model (KiCad TO-92_Inline lead pitch). Pin numbers and names follow TI's pin function table for the LP package. The body is a nominal TO-92 shape (approximate).",
+ "sources": [
+  {
+   "label": "TI LM285-1.2 / LM385-1.2 datasheet SLVS075J (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm385-1.2.pdf",
+   "used_for": "LP package drawing and Pin Functions table (ANODE 1, CATHODE 2, NC 3), application text (current sourced into the cathode), electrical characteristics (VZ 1.235 V, 1.21 V to 1.26 V), features (15 uA to 20 mA)"
+  },
+  {
+   "label": "KiCad footprint TO-92_Inline",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod",
+   "used_for": "lead spacing"
+  }
+ ],
+ "code": {
+  "title": "Reference, not wired",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lm385_note/lm385_note.ino"
+ }
+}

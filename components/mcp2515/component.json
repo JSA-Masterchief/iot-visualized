@@ -1,0 +1,287 @@
+{
+ "id": "mcp2515",
+ "name": "MCP2515 stand-alone CAN controller (DIP-18)",
+ "category": "ic",
+ "summary": "A CAN 2.0B controller you talk to over SPI. It handles the CAN framing, filters and buffers, so an Arduino can get on a CAN bus. It is the chip on the usual Arduino CAN modules, paired with a transceiver.",
+ "interfaces": [
+  "SPI",
+  "CAN"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "CAN",
+   "CAN V2.0B at 1 Mb/s (datasheet features)"
+  ],
+  [
+   "SPI",
+   "up to 10 MHz, modes 0,0 and 1,1 (datasheet features)"
+  ],
+  [
+   "Supply",
+   "2.7 V to 5.5 V (datasheet features)"
+  ],
+  [
+   "Buffers",
+   "two receive buffers and three transmit buffers (datasheet features)"
+  ],
+  [
+   "Filters",
+   "six 29-bit filters and two masks (datasheet features)"
+  ],
+  [
+   "Package",
+   "DIP-18"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "TXCAN",
+   "name": "TXCAN",
+   "kind": "sig_out",
+   "text": "Transmit output to the CAN bus: connect to the TXD pin of a CAN transceiver.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "RXCAN",
+   "name": "RXCAN",
+   "kind": "sig_in",
+   "text": "Receive input from the CAN bus: connect to the RXD pin of the transceiver.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "CLKOUT",
+   "name": "CLKOUT / SOF",
+   "kind": "sig_out",
+   "text": "Clock output with programmable prescaler, or the start-of-frame signal.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "TX0RTS",
+   "name": "TX0RTS",
+   "kind": "sig_in",
+   "text": "Request-to-send for transmit buffer 0, or a general purpose input. 100 kOhm internal pull-up to VDD.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "TX1RTS",
+   "name": "TX1RTS",
+   "kind": "sig_in",
+   "text": "Request-to-send for transmit buffer 1. 100 kOhm internal pull-up to VDD.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "TX2RTS",
+   "name": "TX2RTS",
+   "kind": "sig_in",
+   "text": "Request-to-send for transmit buffer 2. 100 kOhm internal pull-up to VDD.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "OSC2",
+   "name": "OSC2",
+   "kind": "analog",
+   "text": "Oscillator output: one side of the crystal.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "OSC1",
+   "name": "OSC1",
+   "kind": "analog",
+   "text": "Oscillator input, or an external clock input.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground reference for logic and I/O pins.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "RX1BF",
+   "name": "RX1BF",
+   "kind": "sig_out",
+   "text": "Receive buffer 1 interrupt pin, or a general purpose output.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "RX0BF",
+   "name": "RX0BF",
+   "kind": "sig_out",
+   "text": "Receive buffer 0 interrupt pin, or a general purpose output.",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt output, active low. Goes to a pin of the host MCU.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "sig_in",
+   "text": "SPI clock input, up to 10 MHz.",
+   "tags": [
+    "pin 13"
+   ]
+  },
+  {
+   "id": "SI",
+   "name": "SI",
+   "kind": "sig_in",
+   "text": "SPI data input: the host's MOSI.",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "SO",
+   "name": "SO",
+   "kind": "sig_out",
+   "text": "SPI data output: the host's MISO.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "SPI chip select, active low.",
+   "tags": [
+    "pin 16"
+   ]
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "sig_in",
+   "text": "Active-low device reset. Tie it high for normal use (or drive it from the host).",
+   "tags": [
+    "pin 17"
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 2.7 V to 5.5 V (datasheet features). Put 100 nF close to it.",
+   "tags": [
+    "pin 18"
+   ],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A CAN protocol engine with message buffers, filters and an SPI interface."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The MCP2515 is only the controller: it needs a CAN transceiver (TJA1050, MCP2551, SN65HVD230) between TXCAN/RXCAN and the bus.",
+  "It needs a crystal or clock on OSC1/OSC2 (8 MHz or 16 MHz on the usual modules). The CAN bit timing you set must match that clock.",
+  "After power-up it is in Configuration mode: set the bit timing and then switch to Normal mode before it will send or receive.",
+  "Send a RESET instruction (0xC0) or pull RESET low at start-up: the datasheet recommends it."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-18 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the Microchip datasheet. Pin numbers from the PDIP/SOIC column of table 1-1 and the package drawing.",
+ "sources": [
+  {
+   "label": "Microchip MCP2515 datasheet DS20001801J",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Stand-Alone-CAN-Controller-with-SPI-20001801J.pdf",
+   "used_for": "package types and pinout description (table 1-1, PDIP/SOIC column, page 4), features, SPI instruction set (table 12-1)"
+  },
+  {
+   "label": "KiCad footprint DIP-18_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-18_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Reset and read CANSTAT",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/mcp2515_status/mcp2515_status.ino"
+ },
+ "wiring": [
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "SI",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "SO",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "SCK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "INT",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "RESET",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

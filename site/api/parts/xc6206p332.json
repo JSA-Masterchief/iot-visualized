@@ -1,0 +1,113 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "xc6206p332",
+  "name": "XC6206P332 3.3 V LDO (SOT-23)",
+  "category": "power",
+  "summary": "The common 3.3 V, 200 mA micro-power LDO (marking 662K) in SOT-23. Pin order is VSS, VOUT, VIN.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "3.3 V, 3.234 V to 3.366 V (E-1 table, 2% grade)"
+   ],
+   [
+    "Maximum output current",
+    "200 mA min (E-2 table)"
+   ],
+   [
+    "Input",
+    "4.3 V to 6.0 V (line regulation row; 6.0 V maximum operating voltage)"
+   ],
+   [
+    "Dropout",
+    "250 mV typ, 680 mV max at 100 mA (E-5)"
+   ],
+   [
+    "Supply current",
+    "1.0 uA typ (electrical table)"
+   ],
+   [
+    "Package",
+    "SOT-23-3"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "VSS",
+    "kind": "gnd",
+    "text": "Ground. Tie it to the negative side of the input, the output capacitor and the load.",
+    "tags": [
+     "pin 1",
+     "pin 1"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Regulated 3.3 V output (2% accuracy: 3.234 V to 3.366 V). A ceramic capacitor works.",
+    "tags": [
+     "pin 2",
+     "pin 2"
+    ],
+    "volts": 3.3
+   },
+   {
+    "id": "IN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input. Line regulation is specified for VOUT(T) + 1.0 V <= VIN <= 6.0 V, so 4.3 V to 6.0 V; the maximum operating voltage is 6.0 V.",
+    "tags": [
+     "pin 3",
+     "pin 3"
+    ],
+    "accepts": [
+     4.3,
+     6.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Reference, error amplifier, driver transistor and a current limiter."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The SOT-23 order is VSS, VOUT, VIN. The SOT-89 order is VSS, VIN, VOUT: the same chip, a different drawing.",
+   "Input maximum is 6.0 V (it is a 6 V part): 9 V from a battery will destroy it.",
+   "200 mA is the minimum guaranteed; the short-circuit current is only about 100 mA, so it cannot start a motor.",
+   "A 3.3 V 'XC6206' from other makers is not always the same pin order; this model follows Torex's datasheet."
+  ],
+  "sources": [
+   {
+    "label": "Torex XC6206 datasheet ETR0305_004b (copy hosted by Seeed)",
+    "url": "https://files.seeedstudio.com/wiki/Grove-Infrared_Temperature_Sensor_Array-AMG8833/res/XC6206.pdf",
+    "used_for": "pin assignment table p.2 (SOT-23: 1 VSS, 2 VOUT, 3 VIN), electrical characteristics p.4 and E-1..E-6 table p.5 (3.3 V row), maximum operating voltage 6.0 V"
+   },
+   {
+    "label": "KiCad footprint SOT-23-3",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-3.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOT-23-3 footprint (exact pad geometry). The body is the nominal SOT-23-3 outline; the marking is illustrative. Pin numbers and names follow the Torex datasheet.",
+  "code": {
+   "title": "Check the output rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_xc6206p332/check_xc6206p332.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/xc6206p332/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/xc6206p332/model.glb"
+ }
+}

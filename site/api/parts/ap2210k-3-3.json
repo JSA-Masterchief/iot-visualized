@@ -1,0 +1,133 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "ap2210k-3-3",
+  "name": "AP2210K-3.3 low-noise 3.3 V LDO (SOT-23-5)",
+  "category": "power",
+  "summary": "A 300 mA ultra-low-dropout RF LDO in SOT-23-5 with an enable pin and a noise bypass pin.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "3.3 V, +/-1% (datasheet 3.3 V table)"
+   ],
+   [
+    "Output current",
+    "300 mA (datasheet features)"
+   ],
+   [
+    "Input",
+    "2.5 V to 13.2 V (Recommended Operating Conditions)"
+   ],
+   [
+    "Dropout",
+    "250 mV at 300 mA (datasheet description)"
+   ],
+   [
+    "Standby current",
+    "1 uA max (datasheet description)"
+   ],
+   [
+    "Package",
+    "SOT-23-5"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "IN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input, 2.5 V to 13.2 V (datasheet Recommended Operating Conditions).",
+    "tags": [
+     "pin 1",
+     "pin 1"
+    ],
+    "accepts": [
+     2.5,
+     13.2
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. Tie it to the negative side of the input, the output capacitor and the load.",
+    "tags": [
+     "pin 2",
+     "pin 2"
+    ]
+   },
+   {
+    "id": "EN",
+    "name": "EN",
+    "kind": "sig_in",
+    "text": "Enable, CMOS or TTL compatible: high (2.0 V or more, to 13.2 V) enables, low (0.4 V or less) shuts down. Tie to VIN if unused.",
+    "tags": [
+     "pin 3",
+     "pin 3"
+    ]
+   },
+   {
+    "id": "BYP",
+    "name": "BYP/ADJ",
+    "kind": "analog",
+    "text": "Bypass capacitor for low noise (100 pF to GND in the datasheet noise test). On the fixed 3.3 V part it is the bypass pin, not an adjust pin.",
+    "tags": [
+     "pin 4",
+     "pin 4"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Regulated 3.3 V output. The datasheet circuit uses 2.2 uF.",
+    "tags": [
+     "pin 5",
+     "pin 5"
+    ],
+    "volts": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Reference, error amplifier and pass transistor with a low-noise bypass node."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "Pin 4 is BYP, not NC: leave it open or add a 100 pF capacitor to ground for lower noise. SOT-23-3 (AP2210N) has no EN or BYP.",
+   "The input goes up to 13.2 V, but a 3.3 V output at 300 mA from 12 V burns 2.6 W: far too hot for a SOT-23.",
+   "EN must be driven or tied to VIN: do not leave it floating.",
+   "Needs about 2.2 uF on the output (typical circuit)."
+  ],
+  "sources": [
+   {
+    "label": "Diodes Inc. AP2210 datasheet DS37517 (PDF)",
+    "url": "https://www.diodes.com/assets/Datasheets/AP2210.pdf",
+    "used_for": "pin descriptions (SOT23-5: 1 VIN, 2 GND, 3 EN, 4 BYP/ADJ, 5 VOUT), recommended operating conditions 2.5 V to 13.2 V, AP2210-3.3 table, ordering AP2210K-3.3"
+   },
+   {
+    "label": "KiCad footprint SOT-23-5",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOT-23-5 footprint (exact pad geometry). The body is the nominal SOT-23-5 outline; the marking is illustrative. Pin numbers and names follow the Diodes Inc. datasheet.",
+  "code": {
+   "title": "Check the output rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_ap2210k_33/check_ap2210k_33.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/ap2210k-3-3/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/ap2210k-3-3/model.glb"
+ }
+}

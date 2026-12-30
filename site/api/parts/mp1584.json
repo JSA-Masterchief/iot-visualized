@@ -1,0 +1,163 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mp1584",
+  "name": "MP1584 3 A 28 V buck converter (SOIC-8E)",
+  "category": "power",
+  "summary": "The chip on the tiny LM2596-sized 'mini 3 A buck' boards: 4.5 V to 28 V in, 3 A out, 1.5 MHz, adjustable output.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Input",
+    "4.5 V to 28 V (Recommended Operating Conditions)"
+   ],
+   [
+    "Output current",
+    "3 A (datasheet title)"
+   ],
+   [
+    "Switching frequency",
+    "1.5 MHz (datasheet title)"
+   ],
+   [
+    "Feedback reference",
+    "0.8 V (pin FB description)"
+   ],
+   [
+    "Output range",
+    "0.8 V to 25 V (Recommended Operating Conditions)"
+   ],
+   [
+    "Package",
+    "SOIC-8-EP"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SW",
+    "name": "SW",
+    "kind": "analog",
+    "text": "Switch node: inductor and Schottky catch diode connect here.",
+    "tags": [
+     "pin 1",
+     "pin 1"
+    ]
+   },
+   {
+    "id": "EN",
+    "name": "EN",
+    "kind": "sig_in",
+    "text": "Enable: pulled below the threshold it shuts down, above it or floating it runs.",
+    "tags": [
+     "pin 2",
+     "pin 2"
+    ]
+   },
+   {
+    "id": "COMP",
+    "name": "COMP",
+    "kind": "analog",
+    "text": "Error amplifier output: loop compensation network.",
+    "tags": [
+     "pin 3",
+     "pin 3"
+    ]
+   },
+   {
+    "id": "FB",
+    "name": "FB",
+    "kind": "sig_in",
+    "text": "Feedback: divider from the output sets VOUT against the internal 0.8 V reference.",
+    "tags": [
+     "pin 4",
+     "pin 4"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The exposed pad is the same net: solder it to a ground plane.",
+    "tags": [
+     "pin 5",
+     "pin 5",
+     "exposed pad"
+    ]
+   },
+   {
+    "id": "FREQ",
+    "name": "FREQ",
+    "kind": "analog",
+    "text": "Frequency program: a resistor to ground sets the switching frequency.",
+    "tags": [
+     "pin 6",
+     "pin 6"
+    ]
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input supply, 4.5 V to 28 V (Recommended Operating Conditions). Decouple close to the pin.",
+    "tags": [
+     "pin 7",
+     "pin 7"
+    ],
+    "accepts": [
+     4.5,
+     28.0
+    ]
+   },
+   {
+    "id": "BST",
+    "name": "BST",
+    "kind": "analog",
+    "text": "Bootstrap: a capacitor from here to SW powers the high-side driver.",
+    "tags": [
+     "pin 8",
+     "pin 8"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A buck converter with an integrated high-side switch and current-mode control."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The datasheet marks it NOT RECOMMENDED FOR NEW DESIGNS (refer to MP2338), but it is still on millions of modules.",
+   "SW is pin 1 and BST is pin 8: do not read it like a regulator with IN on pin 1.",
+   "The SOIC8E exposed pad must go to ground for the 3 A rating.",
+   "VIN is limited to 28 V (Recommended Operating Conditions): a 24 V supply with spikes leaves little margin."
+  ],
+  "sources": [
+   {
+    "label": "MPS MP1584 datasheet Rev. 1.0 (PDF, M5Stack-hosted copy)",
+    "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/RCA%20Module%2013.2/MP1584EN_LF_Z.pdf",
+    "used_for": "PIN FUNCTIONS table (SOIC: 1 SW, 2 EN, 3 COMP, 4 FB, 5 GND/exposed pad, 6 FREQ, 7 VIN, 8 BST), Recommended Operating Conditions VIN 4.5 V to 28 V, VOUT 0.8 V to 25 V, 3 A, 1.5 MHz"
+   },
+   {
+    "label": "KiCad footprint SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm footprint (exact pad geometry). The body is the nominal SOIC-8-EP outline; the marking is illustrative. Pin numbers and names follow the Monolithic Power Systems datasheet. The exposed pad (pad 9) is drawn from the KiCad footprint; it is the GND net.",
+  "code": {
+   "title": "Check the output rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_mp1584/check_mp1584.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mp1584/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mp1584/model.glb"
+ }
+}

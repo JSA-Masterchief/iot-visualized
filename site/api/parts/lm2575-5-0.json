@@ -1,0 +1,133 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "lm2575-5-0",
+  "name": "LM2575-5 5 V 1 A buck regulator (TO-220-5)",
+  "category": "power",
+  "summary": "A 1 A, 52 kHz step-down switching regulator with a fixed 5 V output from onsemi.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "5.0 V (4.8 V to 5.2 V at 25 C, LM2575-5 table)"
+   ],
+   [
+    "Output current",
+    "1.0 A (datasheet features)"
+   ],
+   [
+    "Input",
+    "8 V to 40 V (LM2575-5 output row); wide range 4.75 V to 40 V (features)"
+   ],
+   [
+    "Switching frequency",
+    "52 kHz (datasheet features)"
+   ],
+   [
+    "Standby",
+    "80 uA typical with ON/OFF high"
+   ],
+   [
+    "Package",
+    "TO-220-5"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input, 8 V to 40 V (LM2575-5 output row: 8.0 V <= Vin <= 40 V, 0.2 A to 1.0 A).",
+    "tags": [
+     "pin 1",
+     "pin 1"
+    ],
+    "accepts": [
+     8.0,
+     40.0
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUTPUT",
+    "kind": "analog",
+    "text": "Switch node, not a regulated rail: it swings between about VIN and -0.5 V. The inductor goes here and a Schottky catch diode goes from here to ground. Keep the copper small.",
+    "tags": [
+     "pin 2",
+     "pin 2"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GROUND",
+    "kind": "gnd",
+    "text": "Circuit ground. The metal tab is connected to this pin (LM2575 datasheet).",
+    "tags": [
+     "pin 3",
+     "pin 3",
+     "tab"
+    ]
+   },
+   {
+    "id": "FB",
+    "name": "FEEDBACK",
+    "kind": "sig_in",
+    "text": "Connect to the 5 V output (after the inductor): the fixed version has its divider inside.",
+    "tags": [
+     "pin 4",
+     "pin 4"
+    ]
+   },
+   {
+    "id": "ON_OFF",
+    "name": "ON/OFF",
+    "kind": "sig_in",
+    "text": "Shutdown: above about 1.3 V (up to 25 V) shuts the regulator down (about 80 uA input). Below 1.3 V, tied to GND, or open, it runs.",
+    "tags": [
+     "pin 5",
+     "pin 5"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "tab",
+    "name": "Metal tab",
+    "text": "Connected to the GND pin (pin 3): the datasheet notes the heatsink surface is connected to pin 3."
+   },
+   {
+    "id": "die",
+    "name": "Regulator chip",
+    "text": "A reference, an oscillator, an error amplifier and a power switch: a buck converter chip."
+   }
+  ],
+  "gotchas": [
+   "It needs an inductor, a Schottky catch diode and capacitors; the chip alone is only the switch and control.",
+   "Pin 2 is the switch node, not the 5 V rail.",
+   "The heatsink surface is connected to pin 3 (GND).",
+   "ON/OFF above about 1.4 V shuts it down; grounded or open it runs."
+  ],
+  "sources": [
+   {
+    "label": "onsemi LM2575 datasheet (PDF)",
+    "url": "https://www.onsemi.com/pdf/datasheet/lm2575-d.pdf",
+    "used_for": "page 1 pin list (TO-220 T/TV: 1 Vin, 2 Output, 3 Ground, 4 Feedback, 5 ON/OFF; heatsink surface connected to pin 3), electrical characteristics LM2575-5 (8.0 V <= Vin <= 40 V), 52 kHz, 1.0 A"
+   },
+   {
+    "label": "KiCad footprint TO-220-5_Vertical",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-5_Vertical.kicad_mod",
+    "used_for": "5-lead spacing (1.7 mm pitch), body outline"
+   }
+  ],
+  "model_notes": "Lead pitch (1.7 mm) and body outline follow KiCad's TO-220-5_Vertical footprint; tab height and hole are approximate. Pin numbers and names follow the datasheet pin table.",
+  "code": {
+   "title": "Check the output rail",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/check_lm2575_5/check_lm2575_5.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/lm2575-5-0/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/lm2575-5-0/model.glb"
+ }
+}

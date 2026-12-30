@@ -1,0 +1,221 @@
+{
+ "id": "attiny1614",
+ "name": "ATtiny1614 (SOIC-14)",
+ "category": "ic",
+ "summary": "A modern tinyAVR 1-series chip: 16 KB of flash, 2 KB of RAM, 12 I/O lines and a one-wire UPDI programming pin, in a 14-pin SOIC.",
+ "interfaces": [
+  "UART",
+  "I2C",
+  "SPI",
+  "ADC",
+  "PWM"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Flash / EEPROM / SRAM",
+   "16 KB / 256 bytes / 2 KB (datasheet introduction)"
+  ],
+  [
+   "Supply",
+   "1.8 V to 5.5 V (datasheet; 0 to 5 MHz at 1.8 V, 0 to 10 MHz at 2.7 V, 20 MHz at 4.5 V)"
+  ],
+  [
+   "Clock",
+   "up to 20 MHz (datasheet introduction)"
+  ],
+  [
+   "Programming",
+   "UPDI single pin (datasheet features)"
+  ],
+  [
+   "Package",
+   "SOIC-14"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 1.8 V to 5.5 V (datasheet; 20 MHz needs 4.5 V or more). Put 100 nF at the pin.",
+   "tags": [
+    "pin 1"
+   ],
+   "accepts": [
+    1.8,
+    5.5
+   ]
+  },
+  {
+   "id": "PA4",
+   "name": "PA4",
+   "kind": "io",
+   "text": "Port pin PA4. Alternate functions: AIN4 (ADC), SPI SS.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PA5",
+   "name": "PA5",
+   "kind": "io",
+   "text": "Port pin PA5. Alternate functions: AIN5, TCB, TCA WO5.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PA6",
+   "name": "PA6",
+   "kind": "io",
+   "text": "Port pin PA6. Alternate functions: AIN6, DAC out.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PA7",
+   "name": "PA7",
+   "kind": "io",
+   "text": "Port pin PA7. Alternate functions: AIN7.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PB3",
+   "name": "PB3 / TOSC1",
+   "kind": "io",
+   "text": "Port pin PB3. Alternate functions: TOSC1 (32 kHz crystal), TCA WO3, RXD.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PB2",
+   "name": "PB2 / TOSC2",
+   "kind": "io",
+   "text": "Port pin PB2. Alternate functions: TOSC2, TCA WO2, TXD.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PB1",
+   "name": "PB1",
+   "kind": "io",
+   "text": "Port pin PB1. Alternate functions: AIN10, SDA, TCA WO1.",
+   "tags": [
+    "pin 8"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PB0",
+   "name": "PB0",
+   "kind": "io",
+   "text": "Port pin PB0. Alternate functions: AIN11, SCL, TCA WO0.",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PA0",
+   "name": "PA0 / RESET / UPDI",
+   "kind": "ctl",
+   "text": "UPDI programming and debug pin, also reset when the fuse is set.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "PA1",
+   "name": "PA1",
+   "kind": "io",
+   "text": "Port pin PA1. Alternate functions: AIN1, MOSI, SDA.",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PA2",
+   "name": "PA2",
+   "kind": "io",
+   "text": "Port pin PA2. Alternate functions: AIN2, MISO, SCL.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PA3",
+   "name": "PA3 / EXTCLK",
+   "kind": "io",
+   "text": "Port pin PA3. Alternate functions: AIN3, SCK, external clock input.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 14"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "An AVR CPU with event system, ADC, timers and a UPDI interface."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "It is programmed over UPDI (pin 10) with a UPDI programmer such as an Arduino running jtag2updi or a SerialUPDI adapter, not by the classic six-pin ISP.",
+  "PA0 is the UPDI/RESET pin: using it as a normal I/O pin takes away easy reprogramming.",
+  "Pin numbers here are the 14-pin SOIC. The 1616 and 1617 have different pin counts (20 and 24).",
+  "Use megaTinyCore in the Arduino IDE. The pin names in code are PIN_PA4 and so on."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOIC-14_3.9x8.7mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-14 outline; the marking is illustrative. Pin numbers and names follow the Microchip datasheet. Pin numbers from the 14-pin SOIC figure of the datasheet (rendered).",
+ "sources": [
+  {
+   "label": "Microchip ATtiny1614/1616/1617 datasheet DS40002204A (PDF)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny1614-16-17-DataSheet-DS40002204A.pdf",
+   "used_for": "pinout figure (14-pin SOIC, page 14, rendered), introduction (memory), electrical speed grades"
+  },
+  {
+   "label": "KiCad footprint SOIC-14_3.9x8.7mm_P1.27mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-14_3.9x8.7mm_P1.27mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Not built here (needs megaTinyCore)",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/attiny1614_note/attiny1614_note.ino"
+ },
+ "logic_v": 5.0
+}

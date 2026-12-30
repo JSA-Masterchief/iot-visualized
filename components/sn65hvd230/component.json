@@ -1,0 +1,155 @@
+{
+ "id": "sn65hvd230",
+ "name": "SN65HVD230 3.3 V CAN transceiver (SOIC-8)",
+ "category": "ic",
+ "summary": "A 3.3 V CAN transceiver, the chip on many MCP2515 breakout boards for 3.3 V boards, and on the ESP32 CAN examples. It is a low-power replacement for the PCA82C250 footprint.",
+ "interfaces": [
+  "CAN"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3.0 V to 3.6 V (datasheet 8.3)"
+  ],
+  [
+   "Data rate",
+   "up to 1 Mbps (datasheet features)"
+  ],
+  [
+   "Bus nodes",
+   "up to 120 (datasheet features)"
+  ],
+  [
+   "Standby current",
+   "370 uA typical (datasheet features)"
+  ],
+  [
+   "Package",
+   "SOIC-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D",
+   "name": "D (TXD)",
+   "kind": "sig_in",
+   "text": "CAN transmit data input: low = dominant, high = recessive. Connect to the TX pin of the CAN controller.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "3.3 V supply, 3.0 V to 3.6 V (datasheet 8.3).",
+   "tags": [
+    "pin 3"
+   ],
+   "accepts": [
+    3.0,
+    3.6
+   ]
+  },
+  {
+   "id": "R",
+   "name": "R (RXD)",
+   "kind": "sig_out",
+   "text": "CAN receive data output: low = dominant, high = recessive. Connect to the RX pin of the controller.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VREF",
+   "name": "Vref",
+   "kind": "sig_out",
+   "text": "VCC / 2 reference output (SN65HVD230 and 231).",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CANL",
+   "name": "CANL",
+   "kind": "io",
+   "text": "Low level CAN bus line.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "CANH",
+   "name": "CANH",
+   "kind": "io",
+   "text": "High level CAN bus line.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "RS",
+   "name": "RS",
+   "kind": "sig_in",
+   "text": "Mode select: strong pull to GND = high speed, strong pull to VCC = low-power standby, 10 kOhm to 100 kOhm to GND = slope control.",
+   "tags": [
+    "pin 8"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A CAN bus driver and receiver with slope control and a Vref output."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "This is a 3.3 V part. D and R are 3.3 V logic: do not connect it to a 5 V controller's pins without level shifting (the D input limit is VCC + 0.5 V).",
+  "The RS pin must be set: to GND for full speed. Left floating, the mode is undefined. A 10 to 100 kOhm resistor to GND gives slope control.",
+  "CAN needs a 120 Ohm termination resistor at each end of the bus.",
+  "The SN65HVD232 in the same datasheet has no RS and Vref pins (pins 5 and 8 are NC)."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOIC-8_3.9x4.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-8 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet. Pin numbers follow the datasheet pin functions table. A 3.3 V part, so it has no Uno wiring.",
+ "sources": [
+  {
+   "label": "TI SN65HVD23x datasheet SLOS346O (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf",
+   "used_for": "pin configuration and functions (D 8-pin SOIC, page 5), recommended operating conditions (page 6), features (page 1)"
+  },
+  {
+   "label": "KiCad footprint SOIC-8_3.9x4.9mm_P1.27mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Not wired (3.3 V part)",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/hvd230_note/hvd230_note.ino"
+ }
+}

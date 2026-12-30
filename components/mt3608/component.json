@@ -1,0 +1,141 @@
+{
+ "id": "mt3608",
+ "name": "MT3608 2 A boost converter (SOT-23-6)",
+ "category": "power",
+ "summary": "The chip on the common blue 'MT3608 2 A boost' modules: 2 V to 24 V in, up to 28 V out, 1.2 MHz, set by a feedback divider.",
+ "interfaces": [],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Input",
+   "2 V to 24 V (electrical characteristics)"
+  ],
+  [
+   "Output",
+   "up to 28 V (datasheet features)"
+  ],
+  [
+   "Switch current limit",
+   "4 A internal (features)"
+  ],
+  [
+   "Switching frequency",
+   "1.2 MHz fixed (features)"
+  ],
+  [
+   "Feedback voltage",
+   "0.6 V (0.588 V to 0.612 V, electrical table)"
+  ],
+  [
+   "Package",
+   "SOT-23-6"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SW",
+   "name": "SW",
+   "kind": "analog",
+   "text": "Switch node: the drain of the internal MOSFET. The inductor and the output rectifier (Schottky diode) connect here; it can swing between GND and 28 V.",
+   "tags": [
+    "pin 1",
+    "pin 1"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Tie it to the negative side of the input, the output capacitor and the load.",
+   "tags": [
+    "pin 2",
+    "pin 2"
+   ]
+  },
+  {
+   "id": "FB",
+   "name": "FB",
+   "kind": "sig_in",
+   "text": "Feedback input, regulated to 0.6 V: a resistor divider from the output sets VOUT = 0.6 V x (1 + R1/R2).",
+   "tags": [
+    "pin 3",
+    "pin 3"
+   ]
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Enable: high (1.5 V or more) turns the converter on, low (0.4 V or less) turns it off. Tie it to IN for automatic start-up.",
+   "tags": [
+    "pin 4",
+    "pin 4"
+   ]
+  },
+  {
+   "id": "IN",
+   "name": "IN",
+   "kind": "power",
+   "text": "Input supply, 2 V to 24 V (Operating Input Voltage row, electrical characteristics). Must be bypassed locally.",
+   "tags": [
+    "pin 5",
+    "pin 5"
+   ],
+   "accepts": [
+    2.0,
+    24.0
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "No connection.",
+   "tags": [
+    "pin 6",
+    "pin 6"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A current-mode boost converter with an 80 mOhm power MOSFET and an internal 4 A current limit."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "It only boosts: the output is always at or above the input minus a diode drop. Feeding 12 V and asking for 5 V gives about 11.5 V.",
+  "SW is pin 1 and IN is pin 5. Do not read it like a three-pin regulator.",
+  "Output is set only by the feedback divider on FB; a wrong divider can give up to 28 V, above the ratings of the loads and the output capacitor.",
+  "The datasheet absolute maximum for IN and EN is 26 V and for SW 30 V."
+ ],
+ "model_notes": "Pad centres and sizes follow KiCad's SOT-23-6 footprint (exact pad geometry). The body is the nominal SOT-23-6 outline; the marking is illustrative. Pin numbers and names follow the Aerosemi datasheet.",
+ "sources": [
+  {
+   "label": "Aerosemi MT3608 datasheet (PDF, Olimex-hosted copy)",
+   "url": "https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf",
+   "used_for": "pin description p.2 (1 SW, 2 GND, 3 FB, 4 EN, 5 IN, 6 NC), electrical characteristics p.3 (input 2 V to 24 V, FB 0.588-0.612 V, EN 1.5 V / 0.4 V), features"
+  },
+  {
+   "label": "KiCad footprint SOT-23-6",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-6.kicad_mod",
+   "used_for": "pad centres and sizes"
+  }
+ ],
+ "code": {
+  "title": "Check the output rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_mt3608/check_mt3608.ino"
+ }
+}

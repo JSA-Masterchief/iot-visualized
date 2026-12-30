@@ -1,0 +1,186 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sn65hvd3082e",
+  "name": "SN65HVD3082E RS-485 transceiver (SOIC-8)",
+  "category": "ic",
+  "summary": "A half-duplex RS-485 transceiver with 15 kV ESD on the bus pins and a fail-safe receiver. Slew-rate limited for up to 200 kbps, and it fits the old SN75176 footprint.",
+  "interfaces": [
+   "RS-485",
+   "UART"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "4.5 V to 5.5 V (datasheet 6.3)"
+   ],
+   [
+    "Signaling rate",
+    "up to 200 kbps for the 3082E (datasheet 6.3)"
+   ],
+   [
+    "Bus load",
+    "1/8 unit load, up to 256 nodes (datasheet features)"
+   ],
+   [
+    "Bus ESD",
+    "up to 15 kV (datasheet features)"
+   ],
+   [
+    "Active current",
+    "0.3 mA (datasheet features)"
+   ],
+   [
+    "Package",
+    "SOIC-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "R",
+    "name": "R",
+    "kind": "sig_out",
+    "text": "Receiver data output (the bus data as logic).",
+    "tags": [
+     "pin 1"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "RE",
+    "name": "RE#",
+    "kind": "sig_in",
+    "text": "Receiver enable, active low.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "DE",
+    "name": "DE",
+    "kind": "sig_in",
+    "text": "Driver enable, active high.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "sig_in",
+    "text": "Driver data input.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Local device ground.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "io",
+    "text": "Bus input/output A (complementary to B).",
+    "tags": [
+     "pin 6"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "io",
+    "text": "Bus input/output B (complementary to A).",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 4.5 V to 5.5 V (datasheet recommended operating conditions).",
+    "tags": [
+     "pin 8"
+    ],
+    "accepts": [
+     4.5,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "A low-power differential driver and receiver with a fail-safe bias and ESD protection."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "This is the 200 kbps part. For faster links look at the SN65HVD3085E (1 Mbps) or SN65HVD3088E (20 Mbps): same pins in the 8-pin packages.",
+   "DE high drives the bus, RE low enables the receiver. Tie them together to switch with one pin.",
+   "5 V supply only. A 3.3 V board needs a 3.3 V transceiver.",
+   "The SOIC-8 D package is modelled here; the PDIP (P) and VSSOP (DGK) packages have the same pin numbers (datasheet figure 5-1)."
+  ],
+  "wiring": [
+   {
+    "pin": "R",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "DE",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "RE",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI SN65HVD3082E datasheet SLLS562O (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn65hvd3082e.pdf",
+    "used_for": "pin configuration and functions (D/P/DGK 8-pin, page 4), recommended operating conditions (6.3), features"
+   },
+   {
+    "label": "KiCad footprint SOIC-8_3.9x4.9mm_P1.27mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOIC-8_3.9x4.9mm_P1.27mm footprint (exact pad geometry). The body is the nominal SOIC-8 outline; the marking is illustrative. Pin numbers and names follow the TI datasheet.",
+  "code": {
+   "title": "Send a line on the RS-485 bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/hvd3082e_send/hvd3082e_send.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sn65hvd3082e/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sn65hvd3082e/model.glb"
+ }
+}

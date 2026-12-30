@@ -1,0 +1,195 @@
+{
+  "id": "74hc165-eight-button-panel",
+  "title": "Eight buttons on three wires",
+  "summary": "A 74HC165 reads eight push buttons into one Uno pin over three wires, and the Serial Monitor shows which buttons are down.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "reg",
+      "id": "74hc165"
+    },
+    {
+      "ref": "b0",
+      "id": "push-button"
+    },
+    {
+      "ref": "b1",
+      "id": "push-button"
+    },
+    {
+      "ref": "b2",
+      "id": "push-button"
+    },
+    {
+      "ref": "b3",
+      "id": "push-button"
+    },
+    {
+      "ref": "b4",
+      "id": "push-button"
+    },
+    {
+      "ref": "b5",
+      "id": "push-button"
+    },
+    {
+      "ref": "b6",
+      "id": "push-button"
+    },
+    {
+      "ref": "b7",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "reg:SH_LD",
+      "to": "D8"
+    },
+    {
+      "from": "reg:CLK",
+      "to": "D12"
+    },
+    {
+      "from": "reg:QH",
+      "to": "D11"
+    },
+    {
+      "from": "reg:CLK_INH",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "reg:SER",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "reg:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "reg:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "b0:1a",
+      "to": "GND_1"
+    },
+    {
+      "from": "b0:2b",
+      "to": "reg:A"
+    },
+    {
+      "from": "reg:A",
+      "to": "5V",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "b1:1a",
+      "to": "GND_1"
+    },
+    {
+      "from": "b1:2b",
+      "to": "reg:B"
+    },
+    {
+      "from": "reg:B",
+      "to": "5V",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "b2:1a",
+      "to": "GND_1"
+    },
+    {
+      "from": "b2:2b",
+      "to": "reg:C"
+    },
+    {
+      "from": "reg:C",
+      "to": "5V",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "b3:1a",
+      "to": "GND_1"
+    },
+    {
+      "from": "b3:2b",
+      "to": "reg:D"
+    },
+    {
+      "from": "reg:D",
+      "to": "5V",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "b4:1a",
+      "to": "GND_1"
+    },
+    {
+      "from": "b4:2b",
+      "to": "reg:E"
+    },
+    {
+      "from": "reg:E",
+      "to": "5V",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "b5:1a",
+      "to": "GND_1"
+    },
+    {
+      "from": "b5:2b",
+      "to": "reg:F"
+    },
+    {
+      "from": "reg:F",
+      "to": "5V",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "b6:1a",
+      "to": "GND_1"
+    },
+    {
+      "from": "b6:2b",
+      "to": "reg:G"
+    },
+    {
+      "from": "reg:G",
+      "to": "5V",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "b7:1a",
+      "to": "GND_1"
+    },
+    {
+      "from": "b7:2b",
+      "to": "reg:H"
+    },
+    {
+      "from": "reg:H",
+      "to": "5V",
+      "via": "10 kOhm"
+    }
+  ],
+  "steps": [
+    "Wire the 74HC165: SH/LD to D8, CLK to D12, QH to D11. Tie CLK INH and SER to GND_1, VCC to 5V and GND to GND_2.",
+    "Wire each of the eight buttons: leg 1a to GND_1 and the diagonal leg 2b to the matching input A to H on the chip.",
+    "Wire a 10 kOhm pull-up from each input to 5V. Without it an open input floats and reads random values. A pressed button pulls its input low.",
+    "Upload buttons_74hc165.ino and open the Serial Monitor at 9600 baud. It prints the letters of the buttons that are down.",
+    "Press button A: the monitor shows A. Press two buttons together and both letters show.",
+    "The chip reads all eight inputs with one 8-bit shift. The first bit read is input H, so the sketch maps the bits back to A to H.",
+    "Try: add a ninth button by chaining a second 74HC165 to QH on the first, and read sixteen bits."
+  ],
+  "code": {
+    "file": "code/74hc165_eight_button_panel/74hc165_eight_button_panel.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

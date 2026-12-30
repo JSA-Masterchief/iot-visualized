@@ -1,0 +1,182 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-tmf8821-qwiic",
+  "name": "TMF8821 dToF imager (SparkFun Qwiic)",
+  "category": "sensor",
+  "summary": "A direct time-of-flight multizone distance sensor from ams OSRAM: it reads 4x4 zones at once, from 10 mm to 5 m, over I2C.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Zones",
+    "4x4 configurable multi-zone (product page)"
+   ],
+   [
+    "Range",
+    "10 mm to 5000 mm at 30 Hz (product page)"
+   ],
+   [
+    "Light source",
+    "Class 1 940 nm VCSEL (product page)"
+   ],
+   [
+    "Operating voltage",
+    "2.7 V to 3.6 V, typically 3.3 V via Qwiic (product page)"
+   ],
+   [
+    "Current",
+    "8 uA standby, 57 mA active (product page)"
+   ],
+   [
+    "I2C address",
+    "0x41 (product page)"
+   ],
+   [
+    "Board",
+    "25.4 x 25.4 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "V3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V supply in. The product page gives 2.7 V to 3.6 V.",
+    "tags": [],
+    "accepts": [
+     2.7,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "EN",
+    "name": "EN",
+    "kind": "sig_in",
+    "text": "Enable pin (the chip's EN). The product page lists it as a pin for direct hardware control.",
+    "tags": []
+   },
+   {
+    "id": "GP1",
+    "name": "GP1",
+    "kind": "io",
+    "text": "General purpose pin GPIO1 of the chip (datasheet pin GPIO1). Leave it alone unless you use it.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "GP0",
+    "name": "GP0",
+    "kind": "io",
+    "text": "General purpose pin GPIO0 of the chip (datasheet: default tristate, connect to GND if not used).",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output. The datasheet calls it an open-drain output.",
+    "tags": [],
+    "drives_v": 0
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "TMF882",
+    "text": "The TMF8821 from ams OSRAM: a direct time-of-flight sensor with an integrated 940 nm VCSEL emitter (product page)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V board (2.7 V to 3.6 V on the product page). Do not give it 5 V.",
+   "It draws 57 mA while measuring and 8 uA in standby (product page), which matters on a battery.",
+   "INT is an open-drain output on the chip (datasheet): it needs a pull-up if your input does not have one.",
+   "The TMF8820 and TMF8821 boards share a layout; this part is the TMF8821 board with 4x4 zones."
+  ],
+  "wiring": [
+   {
+    "pin": "V3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 19037: TMF8821 dToF imager (SparkFun Qwiic)",
+    "url": "https://www.sparkfun.com/products/19037",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_dToF-TMF8821.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_dToF_Imager-TMF882X/740270a20d78007335bffadc37cc784e1ea64e54/Hardware/TMF8821/SparkFun_dToF-TMF8821.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: SparkFun_Qwiic_dToF_Imager-TMF882X",
+    "url": "https://github.com/sparkfun/SparkFun_Qwiic_dToF_Imager-TMF882X",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "ams OSRAM TMF8820/21/28 datasheet (SparkFun repo copy)",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_dToF_Imager-TMF882X/740270a20d78007335bffadc37cc784e1ea64e54/Documents/TMF882X_DataSheet.pdf",
+    "used_for": "pin list (EN, GPIO0, GPIO1, INT open drain, SDA, SCL)"
+   },
+   {
+    "label": "SparkFun dToF TMF882X schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/6/8/1/a/3/SparkFun_dToF-TMF8821_Schematic.pdf",
+    "used_for": "header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_dToF-TMF8821.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-tmf8821-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-tmf8821-qwiic/model.glb"
+ }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "cd4511b-bcd-counter",
+  "title": "BCD counter with a decoder chip",
+  "summary": "A button counts 0 to 9 in binary on four Uno pins, and a CD4511B turns the binary into the segments of a 7-segment digit.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "dec",
+      "id": "cd4511b"
+    },
+    {
+      "ref": "digit",
+      "id": "seven-segment-5161as"
+    },
+    {
+      "ref": "btn",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "dec:A",
+      "to": "D2"
+    },
+    {
+      "from": "dec:B",
+      "to": "D3"
+    },
+    {
+      "from": "dec:C",
+      "to": "D4"
+    },
+    {
+      "from": "dec:D",
+      "to": "D5"
+    },
+    {
+      "from": "dec:LT",
+      "to": "5V",
+      "tie": true
+    },
+    {
+      "from": "dec:BL",
+      "to": "5V",
+      "tie": true
+    },
+    {
+      "from": "dec:LE",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "dec:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "dec:VSS",
+      "to": "GND_2"
+    },
+    {
+      "from": "dec:a",
+      "to": "digit:A",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "dec:b",
+      "to": "digit:B",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "dec:c",
+      "to": "digit:C",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "dec:d",
+      "to": "digit:D",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "dec:e",
+      "to": "digit:E",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "dec:f",
+      "to": "digit:F",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "dec:g",
+      "to": "digit:G",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "digit:COM_3",
+      "to": "GND_1"
+    },
+    {
+      "from": "digit:COM_8",
+      "to": "GND_2"
+    },
+    {
+      "from": "btn:1a",
+      "to": "D6"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the CD4511B: A to D2, B to D3, C to D4, D to D5 (A is the lowest bit). Tie LT and BL to 5V, LE to GND_1, VDD to 5V and VSS to GND_2.",
+    "Wire the seven segments: each output a to g of the CD4511B goes through its own 220 Ohm resistor to the matching segment pin of the 5161AS (a to A, b to B and so on).",
+    "Wire the 5161AS commons COM_3 and COM_8 to ground. This is a common-cathode digit.",
+    "Wire the push button: leg 1a to D6, the diagonal leg 2b to GND_1.",
+    "Upload bcd_counter_4511.ino. No library is needed.",
+    "Press the button: the digit counts 0 to 9 and rolls back to 0. The Serial Monitor shows the count.",
+    "Try: count down instead of up, or count to 15 and check that the decoder shows nothing for 10 to 15."
+  ],
+  "code": {
+    "file": "code/cd4511b_bcd_counter/cd4511b_bcd_counter.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

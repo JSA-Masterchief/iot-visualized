@@ -1,0 +1,176 @@
+{
+  "id": "home-alarm-keypad",
+  "title": "Home alarm with keypad arming",
+  "summary": "A PIR and a door switch guard a room. A Qwiic keypad arms and disarms the alarm with a code, a 15-second entry delay gives you time to type it, and a siren sounds if you do not.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "pir",
+      "id": "seeed-grove-pir-motion"
+    },
+    {
+      "ref": "door",
+      "id": "seeed-grove-magnetic-switch"
+    },
+    {
+      "ref": "keys",
+      "id": "sparkfun-qwiic-keypad"
+    },
+    {
+      "ref": "siren",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "armed",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "pir:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pir:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "pir:SIG",
+      "to": "D6"
+    },
+    {
+      "from": "door:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "door:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "door:SIG",
+      "to": "D7"
+    },
+    {
+      "from": "siren:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "siren:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "siren:SIG",
+      "to": "D8"
+    },
+    {
+      "from": "armed:A",
+      "to": "D9",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "armed:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "keys:3V3",
+      "to": "3V3"
+    },
+    {
+      "from": "keys:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "keys:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "keys:SCL",
+      "to": "SCL"
+    }
+  ],
+  "steps": [
+    "Stage 1, the screen: wire the 16x2 LCD and its contrast pot as in the other LCD projects.",
+    "Stage 2, the keypad: install SparkFun Qwiic Keypad Arduino Library. Wire the keypad to the Uno's 3V3 pin (it is a 3.3 V part), GND to GND_1, SDA to SDA, SCL to SCL. Upload a test that prints each key, and check the keys work.",
+    "Stage 3, the door: wire the magnetic switch (VCC 5V, GND GND_2, SIG D7). Stick a magnet to the door so the switch reads HIGH when the door is shut. The sketch treats LOW as open.",
+    "Stage 4, motion: wire the PIR (VCC 5V, GND GND_2, SIG D6). Wait a minute after power-up for it to settle before you arm the alarm.",
+    "Stage 5, outputs: wire the buzzer as the siren on D8, and the armed LED on D9 through 220 Ohm, cathode to GND_2.",
+    "Stage 6, upload home_alarm_keypad.ino. Type 1234 then # to arm. The LED and the LCD show ARMING, then ARMED, after 10 seconds.",
+    "Test the entry delay: open the door while armed. The LCD shows ENTER CODE and the buzzer beeps. Type 1234# before 15 seconds to disarm, or the siren runs.",
+    "Three wrong codes lock the keypad for 30 seconds. '*' clears what you typed. Change CODE in the sketch to your own four digits."
+  ],
+  "code": {
+    "file": "code/home_alarm_keypad/home_alarm_keypad.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "SparkFun Qwiic Keypad Arduino Library",
+      "LiquidCrystal"
+    ]
+  }
+}

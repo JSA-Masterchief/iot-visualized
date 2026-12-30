@@ -1,0 +1,194 @@
+{
+ "id": "rv-3028-c7",
+ "name": "RV-3028-C7 real-time clock module",
+ "category": "ic",
+ "summary": "A battery-backed real-time clock on I2C with a built-in 32.768 kHz crystal, a 32-bit UNIX time counter, alarms and 43 bytes of EEPROM. It draws about 45 nA keeping time.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply (VDD)",
+   "1.1 V to 5.5 V timekeeping; I2C from 1.2 V at 100 kHz and 2.0 V at 400 kHz (App Manual table 6.2)"
+  ],
+  [
+   "Backup supply (VBACKUP)",
+   "1.1 V to 5.5 V (App Manual table 6.2)"
+  ],
+  [
+   "Timekeeping current",
+   "45 nA typical at 25 C, 3.0 V, I2C idle (App Manual table 6.2)"
+  ],
+  [
+   "Accuracy",
+   "factory calibrated, +/-1 ppm at 25 C (App Manual features)"
+  ],
+  [
+   "I2C address",
+   "7-bit 1010010b = 0x52 (App Manual, Slave Address)"
+  ],
+  [
+   "Interface",
+   "I2C up to 400 kHz (App Manual features)"
+  ],
+  [
+   "Package",
+   "C7, 8 pads, 3.2 x 1.5 x 0.8 mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "CLKOUT",
+   "name": "CLKOUT",
+   "kind": "sig_out",
+   "text": "Clock output, push-pull. Square wave 32.768 kHz (default), 8192, 1024, 64, 32 or 1 Hz, or the countdown timer interrupt. LOW in the VBACKUP state (pin description).",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "io",
+   "text": "Interrupt output, open drain, active low. Needs a pull-up resistor. It keeps working on VBACKUP (pin description).",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock. Needs a pull-up resistor. Disabled in the VBACKUP state.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, open drain. Needs a pull-up resistor.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground. The metal lid is also connected to VSS (package drawing).",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "VBACKUP",
+   "name": "VBACKUP",
+   "kind": "power",
+   "text": "Backup supply for a supercap or battery, 1.1 V to 5.5 V (operating parameters). With no backup supply, tie it to VSS through 10 kOhm (pin description).",
+   "tags": [
+    "pin 6"
+   ],
+   "accepts": [
+    1.1,
+    5.5
+   ]
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Main supply. Timekeeping works from 1.1 V to 5.5 V; I2C needs 1.2 V (100 kHz) or 2.0 V (400 kHz) up to 5.5 V (operating parameters 6.2).",
+   "tags": [
+    "pin 7"
+   ],
+   "accepts": [
+    1.2,
+    5.5
+   ]
+  },
+  {
+   "id": "EVI",
+   "name": "EVI",
+   "kind": "sig_in",
+   "text": "External event input for interrupts and time stamps. It must not be left floating (pin description): tie it to VSS if unused.",
+   "tags": [
+    "pin 8"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A 32.768 kHz crystal and an I2C RTC circuit in one 3.2 x 1.5 mm module, with an EEPROM for the settings."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 marker",
+   "text": "The mark at one corner shows pin 1. Pin numbers count from it."
+  }
+ ],
+ "gotchas": [
+  "The pads are all under the package, so this part cannot be hand-soldered with a normal iron: it is meant for reflow or a breakout board.",
+  "VBACKUP has no default: with no battery, tie it to VSS through 10 kOhm as the manual says, or the switchover logic may behave oddly.",
+  "EVI must not be left floating. Tie it to VSS if you do not use the event input.",
+  "INT is open drain, so it needs a pull-up, and the manual suggests tying that pull-up to VBACKUP if you want INT to keep working on battery."
+ ],
+ "model_notes": "Pad positions and sizes are taken from the recommended solder pad layout of the Application Manual, section 8.1 (0.9 mm pitch, 0.5 x 0.8 mm pads, 1.2 mm between the rows). The body is the nominal outline and the marking is illustrative. Pin numbers and names follow the Micro Crystal datasheet.",
+ "sources": [
+  {
+   "label": "Micro Crystal RV-3028-C7 Application Manual Rev. 1.1 (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/6/8/2/b/3/RV-3028-C7_App-Manual.pdf",
+   "used_for": "pinout and pin description (section 2), operating parameters (table 6.2), slave address (section 4.11), package drawing and solder pads (section 8.1)"
+  }
+ ],
+ "code": {
+  "title": "Read the time over I2C",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/rv3028_time/rv3028_time.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:5V",
+   "via": "10 kOhm"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:5V",
+   "via": "10 kOhm"
+  },
+  {
+   "pin": "EVI",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "lm78m12",
+ "name": "LM78M12 12 V regulator (500 mA)",
+ "category": "power",
+ "summary": "A 500 mA fixed 12 V regulator: the half-current relative of the 7800 series, TO-220, pin order Input, Ground, Output.",
+ "interfaces": [],
+ "camera": [
+  30,
+  26,
+  44
+ ],
+ "specs": [
+  [
+   "Output",
+   "12 V (fixed)"
+  ],
+  [
+   "Output current",
+   "500 mA maximum with adequate heatsinking (datasheet)"
+  ],
+  [
+   "Input",
+   "14.5 V to 27 V (Output Voltage Variation row, p.4)"
+  ],
+  [
+   "Dropout",
+   "2.0 V typ (electrical table)"
+  ],
+  [
+   "Package",
+   "TO-220"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "IN",
+   "name": "Input",
+   "kind": "power",
+   "text": "Unregulated input, 14.5 V to 27 V (MC78M12 'Output Voltage Variation' row, p.4). Add a 0.33 uF capacitor here if the supply is far away.",
+   "tags": [
+    "pin 1"
+   ],
+   "accepts": [
+    14.5,
+    27.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "Ground",
+   "kind": "gnd",
+   "text": "Common ground for input and output. The metal tab is connected to it.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "Output",
+   "kind": "power",
+   "text": "Regulated 12 V output, 500 mA maximum with a heatsink. A 0.1 uF output capacitor is shown in the datasheet circuit.",
+   "tags": [
+    "pin 3"
+   ],
+   "volts": 12.0
+  }
+ ],
+ "parts": [
+  {
+   "id": "tab",
+   "name": "Metal tab",
+   "text": "Connected to GND (pin 2): the datasheet says the heatsink surface is connected to pin 2."
+  },
+  {
+   "id": "die",
+   "name": "Regulator chip",
+   "text": "A reference, an error amplifier and a pass transistor that drops the extra voltage as heat."
+  }
+ ],
+ "gotchas": [
+  "The 78M is rated 500 mA, half of the 7800's 1 A; do not size a 78M for a 1 A load.",
+  "Pin order is Input 1, Ground 2, Output 3, and the tab is ground. It is the 7800 order, not the 79xx order.",
+  "Heat: (input - 12 V) x current is wasted: 3 V in excess at 0.5 A is already 1.5 W.",
+  "Several grades (C, AC, B, AB) exist: the limits in the datasheet differ slightly by grade."
+ ],
+ "model_notes": "Lead spacing and body outline follow KiCad's TO-220-3_Vertical footprint. The pinout (Input 1, Ground 2, Output 3) follows the onsemi MC78M00 page-1 pin list. Tab height and hole are approximate.",
+ "sources": [
+  {
+   "label": "onsemi MC78M00 / MC78M00A datasheet (PDF)",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc78m00-d.pdf",
+   "used_for": "page 1 pin list (1 Input, 2 Ground, 3 Output; heatsink surface connected to pin 2), MC78M12 electrical characteristics (Output Voltage Variation 14.5 V to 27 V), 500 mA, dropout 2.0 V"
+  },
+  {
+   "label": "KiCad footprint TO-220-3_Vertical",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+   "used_for": "lead spacing, body outline"
+  }
+ ],
+ "code": {
+  "title": "Check the 12 V rail",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/check_78m12_rail/check_78m12_rail.ino"
+ }
+}

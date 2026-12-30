@@ -129,6 +129,8 @@ def check_project(pid, pj, comps, errs):
         E("id does not match folder name")
     for m in contributor_problems(pj):
         E(m)
+    if pj.get("level") not in ("beginner", "intermediate", "advanced"):
+        E(f"level must be beginner, intermediate or advanced, not {pj.get('level')!r}")
     board = comps.get(pj.get("board"))
     if not board or board["category"] != "board":
         E(f"board '{pj.get('board')}' is not a board on the site"); return
@@ -230,6 +232,9 @@ def check_component(cid, c, errs):
         E(f"id '{c.get('id')}' does not match folder name")
     if c.get("category") not in CATEGORIES:
         E(f"category '{c.get('category')}' not one of {sorted(CATEGORIES)}")
+    for s in c.get("specs", []):
+        if not (isinstance(s, (list, tuple)) and len(s) == 2 and all(isinstance(x, str) and x.strip() for x in s)):
+            E(f"spec {s!r} must be a [name, value] pair of non-empty strings")
     seen = set()
     for p in c.get("pins", []):
         pid = p.get("id", "")

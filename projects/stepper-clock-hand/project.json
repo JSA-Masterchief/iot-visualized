@@ -1,0 +1,100 @@
+{
+  "id": "stepper-clock-hand",
+  "title": "Minute hand on a stepper",
+  "summary": "A DS1307 clock tells a 28BYJ-48 stepper where the minute hand should point, and the hand moves once a minute.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "rtc",
+      "id": "ds1307"
+    },
+    {
+      "ref": "motor",
+      "id": "stepper-28byj48"
+    },
+    {
+      "ref": "drv",
+      "id": "uln2003a"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "rtc:5V",
+      "to": "5V"
+    },
+    {
+      "from": "rtc:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "rtc:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "rtc:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "drv:IN1",
+      "to": "D8"
+    },
+    {
+      "from": "drv:IN2",
+      "to": "D9"
+    },
+    {
+      "from": "drv:IN3",
+      "to": "D10"
+    },
+    {
+      "from": "drv:IN4",
+      "to": "D11"
+    },
+    {
+      "from": "drv:E",
+      "to": "GND_1"
+    },
+    {
+      "from": "drv:COM",
+      "to": "5V"
+    },
+    {
+      "from": "motor:RED",
+      "to": "5V"
+    },
+    {
+      "from": "motor:BLUE",
+      "to": "drv:OUT1"
+    },
+    {
+      "from": "motor:PINK",
+      "to": "drv:OUT2"
+    },
+    {
+      "from": "motor:YELLOW",
+      "to": "drv:OUT3"
+    },
+    {
+      "from": "motor:ORANGE",
+      "to": "drv:OUT4"
+    }
+  ],
+  "steps": [
+    "Wire the DS1307 breakout: 5V to 5V, GND to GND_1, SCL to SCL, SDA to SDA. Put a CR1220 coin cell in it so the clock keeps time.",
+    "Wire the ULN2003A: IN1 to D8, IN2 to D9, IN3 to D10, IN4 to D11, E to GND_1, COM to 5V. Motor coils to OUT1 to OUT4 in colour order, red to 5V.",
+    "Fix a paper hand to the shaft. Turn the shaft by hand until the hand points at 12 before you power the board: the sketch counts its moves from power-up.",
+    "Install RTClib. Upload stepper_clock_hand.ino. The first upload sets the clock to your computer's time.",
+    "At each new minute the hand moves a little. A full turn takes one hour.",
+    "The motor's gear ratio is close to 64:1 but not exact, so the hand drifts a little each hour. Reset it to 12 each hour, by hand, to keep it close.",
+    "Try: make it an hour hand by changing the step count to move 1/12 of a turn every hour."
+  ],
+  "code": {
+    "file": "code/stepper_clock_hand/stepper_clock_hand.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "RTClib",
+      "Stepper"
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "id": "weather-station-minmax",
+  "title": "Weather station with min and max memory",
+  "summary": "An SHT31, a BMP388 and a DS1307 clock make a weather station: the LCD shows the readings, the time, and today's temperature minimum and maximum, which are kept in EEPROM through a power cut.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "air",
+      "id": "sht31"
+    },
+    {
+      "ref": "baro",
+      "id": "bmp388"
+    },
+    {
+      "ref": "clock",
+      "id": "ds1307"
+    },
+    {
+      "ref": "nextb",
+      "id": "push-button"
+    },
+    {
+      "ref": "resetb",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "air:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "air:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "air:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "air:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "baro:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "baro:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "baro:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "baro:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "clock:5V",
+      "to": "5V"
+    },
+    {
+      "from": "clock:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "clock:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "clock:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "nextb:1a",
+      "to": "D6"
+    },
+    {
+      "from": "nextb:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "resetb:1a",
+      "to": "D7"
+    },
+    {
+      "from": "resetb:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Stage 1, the screen: wire the 16x2 LCD and its contrast pot as in the other LCD projects.",
+    "Stage 2, the I2C bus: wire the SHT31, the BMP388 and the DS1307 breakout to 5V, GND_1, SCL and SDA. The three addresses are different (0x44, 0x77 and 0x68), so they share the bus. Leave the BMP388's CS and SDO empty.",
+    "Stage 3, the clock: put a CR1220 coin cell in the DS1307 breakout. Install Adafruit SHT31 Library, Adafruit BMP3XX Library and RTClib. Upload weather_station_minmax.ino. The first upload sets the clock to your computer's time.",
+    "Stage 4, the buttons: NEXT on D6 cycles the three screens, and RESET on D7 clears today's minimum and maximum. Wire each as leg 1a to its pin and diagonal leg 2b to GND_1.",
+    "Check the readings: screen 0 shows temperature and humidity, screen 1 shows pressure and the time, and screen 2 shows today's minimum and maximum temperature with the time of the maximum.",
+    "Test the memory: note the min and max, unplug the Uno, and plug it back in on the same day. The same values come back from EEPROM.",
+    "The sketch clears the min and max at midnight, when the clock's day changes. Tip: breathe on the SHT31 to see the maximum move."
+  ],
+  "code": {
+    "file": "code/weather_station_minmax/weather_station_minmax.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Adafruit SHT31 Library",
+      "Adafruit BMP3XX Library",
+      "RTClib",
+      "LiquidCrystal"
+    ]
+  }
+}

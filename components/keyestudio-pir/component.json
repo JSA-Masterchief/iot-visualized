@@ -1,0 +1,121 @@
+{
+ "id": "keyestudio-pir",
+ "name": "Keyestudio PIR motion sensor module (KS0335)",
+ "category": "sensor",
+ "summary": "A passive infrared motion sensor with a Fresnel lens. Its S pin goes high for a few seconds after it sees a body move in front of it.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Input voltage",
+   "3.3 V to 5 V, maximum 6 V (wiki)"
+  ],
+  [
+   "Working current",
+   "15 uA (wiki)"
+  ],
+  [
+   "Working temperature",
+   "-20 to 85 C (wiki)"
+  ],
+  [
+   "Output voltage",
+   "high 3 V, low 0 V (wiki)"
+  ],
+  [
+   "Output delay time (high level)",
+   "about 2.3 to 3 seconds (wiki)"
+  ],
+  [
+   "Detection angle",
+   "100 degrees (wiki)"
+  ],
+  [
+   "Detection distance",
+   "3 to 4 meters (wiki)"
+  ],
+  [
+   "Pin limit current",
+   "100 mA (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "NEG",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Negative supply pin (photo label '-'). Wiki: connect the negative pin to the GND port.",
+   "tags": []
+  },
+  {
+   "id": "POS",
+   "name": "+",
+   "kind": "power",
+   "text": "Positive supply pin (photo label '+'). Wiki: connect the positive pin to 5 V; input voltage 3.3 V to 5 V, maximum 6 V.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "SIG",
+   "name": "S",
+   "kind": "sig_out",
+   "text": "Signal output (photo label 'S'). High 3 V when motion is seen, low 0 V otherwise (wiki).",
+   "tags": [],
+   "drives_v": 3.0
+  }
+ ],
+ "parts": [
+  {
+   "id": "lens",
+   "name": "Fresnel lens dome",
+   "text": "The white plastic lens that splits the view into zones so that a moving body shows up as a change in heat."
+  },
+  {
+   "id": "pir_sensor",
+   "name": "PIR sensor element",
+   "text": "The infrared sensing element under the lens. Drawn as a simple block."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the output is high for about 2.3 to 3 seconds after each detection. Do not treat each high as a new event.",
+  "The output is 3 V high, so a 5 V Uno reads it as HIGH without a level shifter.",
+  "The PIR needs time to settle after power-up. The wiki gives no warm-up time, so wait a few seconds before you trust the output."
+ ],
+ "model_notes": "Pin order is the photo labels (negative, positive, S, read from the wiki picture). The S connection, the GND and 5 V wiring, the supply, current, delay, angle, distance and output levels are from the wiki's specification and wiring text. The board outline, lens and sensor element are placed by eye. The photo label on the first pin is printed as 'I' at low resolution; the wiki text calls it the negative pin, so this model uses NEG.",
+ "sources": [
+  {
+   "label": "Keyestudio wiki: KS0335 PIR motion sensor",
+   "url": "https://wiki.keyestudio.com/KS0335_Keyestudio_PIR_Motion_Sensor_3PCS",
+   "used_for": "specs (3.3 to 5 V, max 6 V, 15 uA, -20 to 85 C, high 3 V, low 0 V, 2.3 to 3 s, 100 degrees, 3 to 4 m, 100 mA), wiring text (S to digital 3, negative to GND, positive to 5 V), photo labels"
+  }
+ ],
+ "code": {
+  "title": "Read the PIR motion sensor on D3",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_pir/read_pir.ino"
+ },
+ "wiring": [
+  {
+   "pin": "POS",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "NEG",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D3"
+  }
+ ]
+}

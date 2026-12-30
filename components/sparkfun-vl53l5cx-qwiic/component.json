@@ -1,0 +1,158 @@
+{
+ "id": "sparkfun-vl53l5cx-qwiic",
+ "name": "VL53L5CX ToF imager (SparkFun Qwiic)",
+ "category": "sensor",
+ "summary": "A time-of-flight sensor from ST that measures distance in a grid of 4x4 or 8x8 zones at once, up to 4 m, so it sees a coarse depth picture instead of one number.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Zones",
+   "4x4 or 8x8 separate zones (product page)"
+  ],
+  [
+   "Range",
+   "up to 400 cm (product page)"
+  ],
+  [
+   "Frame rate",
+   "up to 60 Hz (product page)"
+  ],
+  [
+   "Light source",
+   "940 nm VCSEL, 63 degree diagonal field of view (product page)"
+  ],
+  [
+   "Operating voltage",
+   "3.3 V (product page)"
+  ],
+  [
+   "I2C address",
+   "0x52 (product page; ST's datasheet calls it the device 8-bit address)"
+  ],
+  [
+   "Board",
+   "25.4 x 25.4 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "V3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V supply in. The product page gives 3.3 V as the operating voltage.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt output. The datasheet says it defaults to an open-drain output and needs a pull-up to the I/O supply; the sensor's low-power mode can wake the host through it (product page).",
+   "tags": [],
+   "drives_v": 0
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "VL53L5CX",
+   "text": "The VL53L5CX from STMicroelectronics: a multizone time-of-flight sensor with a 940 nm VCSEL emitter (product page)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V board (product page). Do not give it 5 V.",
+  "The 0x52 on the product page is the 8-bit write address (ST datasheet: 'device 8-bit address of 0x52'). Arduino's Wire library uses 7-bit addresses, so an I2C scan reports the same device as 0x29.",
+  "INT is open drain by default and ST says it needs a 47 kOhm pull-up to the I/O supply (datasheet); check your host input has one.",
+  "The board also has pads for LPn, I2C reset and the chip supplies; they are left out of this model, and the Qwiic cable is all you need."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun Qwiic ToF Imager - VL53L5CX.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The VDDIO, VDDA, LP and RST pads of the Eagle file are not modelled as pins.",
+ "sources": [
+  {
+   "label": "SparkFun product 18642: VL53L5CX ToF imager (SparkFun Qwiic)",
+   "url": "https://www.sparkfun.com/products/18642",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun Qwiic ToF Imager - VL53L5CX.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_ToF_Imager_VL53L5CX/19e97f0da7e9000c6e4a611269aca6bcc13f093f/Hardware/SparkFun%20Qwiic%20ToF%20Imager%20-%20VL53L5CX.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: SparkFun_Qwiic_ToF_Imager_VL53L5CX",
+   "url": "https://github.com/sparkfun/SparkFun_Qwiic_ToF_Imager_VL53L5CX",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "ST VL53L5CX datasheet (SparkFun repo copy)",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_ToF_Imager_VL53L5CX/19e97f0da7e9000c6e4a611269aca6bcc13f093f/Documents/vl53l5cx%20Datasheet.pdf",
+   "used_for": "pin description (INT open drain, LPn, I2C_RST), supply options, 8-bit device address 0x52"
+  },
+  {
+   "label": "SparkFun VL53L5CX Qwiic schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/9/d/3/f/e/SparkFun_Qwiic_ToF_Imager_-_VL53L5CX_Schematic.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "V3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

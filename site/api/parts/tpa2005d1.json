@@ -1,0 +1,154 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "tpa2005d1",
+  "name": "TPA2005D1 1.4 W class-D mono amplifier (MSOP-8 PowerPAD chip)",
+  "category": "ic",
+  "summary": "A filter-free class-D mono amplifier that delivers 1.4 W into 8 ohm from 5 V. Fully differential inputs and a shutdown pin.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "2.5 V to 5.5 V (datasheet recommended operating conditions)"
+   ],
+   [
+    "Output power",
+    "1.4 W into 8 ohm from a 5 V supply (datasheet features)"
+   ],
+   [
+    "Package",
+    "MSOP-8 PowerPAD (DGN)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "NSHUTDOWN",
+    "name": "SHUTDOWN",
+    "kind": "sig_in",
+    "text": "Shutdown terminal, active low: low turns the amplifier off (datasheet pin functions).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No internal connection.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "INP",
+    "name": "IN+",
+    "kind": "analog",
+    "text": "Positive differential input.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "INN",
+    "name": "IN-",
+    "kind": "analog",
+    "text": "Negative differential input.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "VOP",
+    "name": "VO+",
+    "kind": "analog",
+    "text": "Positive BTL output. The speaker goes between VO+ and VO-.",
+    "tags": [
+     "pin 5"
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Power supply, 2.5 V to 5.5 V (datasheet recommended operating conditions).",
+    "tags": [
+     "pin 6",
+     "2.5-5.5 V"
+    ],
+    "accepts": [
+     2.5,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "High-current ground.",
+    "tags": [
+     "pin 7"
+    ]
+   },
+   {
+    "id": "VON",
+    "name": "VO-",
+    "kind": "analog",
+    "text": "Negative BTL output.",
+    "tags": [
+     "pin 8"
+    ]
+   },
+   {
+    "id": "PAD",
+    "name": "Thermal Pad",
+    "kind": "gnd",
+    "text": "Thermal pad. It must be soldered to a grounded pad on the PCB (datasheet pin functions).",
+    "tags": [
+     "pin 9"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Class-D amplifier chip with a differential input stage and H-bridge outputs (TI datasheet)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The two outputs are a bridge: the speaker goes between VO+ and VO- and neither is ground.",
+   "SHUTDOWN is active low, so the amplifier is off while it is held low. Do not leave it open.",
+   "The thermal pad under the DGN package must be soldered to ground.",
+   "The inputs are differential and need DC-blocking capacitors for single-ended audio sources."
+  ],
+  "sources": [
+   {
+    "label": "TI TPA2005D1 datasheet SLOS369G (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/tpa2005d1.pdf",
+    "used_for": "Pin Functions table (DRB and DGN packages: 1 SHUTDOWN, 2 NC, 3 IN+, 4 IN-, 5 VO+, 6 VDD, 7 GND, 8 VO-, thermal pad), recommended operating conditions VDD 2.5 V to 5.5 V, features"
+   },
+   {
+    "label": "KiCad footprint MSOP-8-1EP_3x3mm_P0.65mm_EP1.68x1.88mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/MSOP-8-1EP_3x3mm_P0.65mm_EP1.68x1.88mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's MSOP-8-1EP_3x3mm_P0.65mm_EP1.68x1.88mm footprint (exact pad geometry). The body is the nominal MSOP-8-EP outline; the marking is illustrative. Pin numbers and names follow the TI datasheet. The KiCad MSOP-8-1EP footprint is used for the DGN package. The exposed pad is pad 9 and is counted as pin 9.",
+  "code": {
+   "title": "Audio amp, not wired",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tpa2005d1_note/tpa2005d1_note.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/tpa2005d1/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/tpa2005d1/model.glb"
+ }
+}

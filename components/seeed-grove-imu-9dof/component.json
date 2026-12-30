@@ -1,0 +1,115 @@
+{
+ "id": "seeed-grove-imu-9dof",
+ "name": "Grove IMU 9DOF (LCM20600 + AK09918)",
+ "category": "sensor",
+ "summary": "A nine-axis motion board with an LCM20600 (accelerometer and gyroscope) and an AK09918 (magnetometer). Both chips sit on one I2C bus.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V / 5 V (wiki specification table)"
+  ],
+  [
+   "Accel and gyro chip",
+   "LCM20600, I2C address 0x69 default, 0x68 optional (wiki specification table)"
+  ],
+  [
+   "Magnetometer chip",
+   "AK09918, I2C address 0x0C (wiki specification table)"
+  ],
+  [
+   "Wiring (wiki table)",
+   "5V red, GND black, SDA white, SCL yellow"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Operating voltage 3.3 V or 5 V (wiki specification table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (white lead in the wiki's wiring table). Connect to the board's SDA pin.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (yellow lead in the wiki's wiring table). Connect to the board's SCL pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "lcm20600",
+   "name": "LCM20600 accelerometer and gyroscope",
+   "text": "LCM20600 six-axis accelerometer and gyroscope (wiki name), on a Grove board."
+  },
+  {
+   "id": "ak09918",
+   "name": "AK09918 magnetometer",
+   "text": "AK09918 three-axis magnetometer (wiki name), on the same board."
+  }
+ ],
+ "gotchas": [
+  "Two chips share the bus: the scan should show 0x69 (or 0x68) and 0x0C. If only one appears, check the connections before blaming the chip.",
+  "The wiki gives no current figure and no dimensions. The outline is approximate.",
+  "The wiki's wiring table is for the Seeeduino 5V pin. Use 5 V or 3.3 V as the table allows."
+ ],
+ "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. Both chips are drawn as small boxes at the centre. The socket order follows the wiki's colour map. [W9 review] The 20 x 20 mm board now has Seeed's Grove outline: R0.8 corners, two R2.0 ears around 2.2 mm mounting holes (left and right edge, as the drawing rotated to put the socket at the bottom) and the 1.7 mm radius notch on the opposite edge from the socket. The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove IMU 9DOF lcm20600+AK09918",
+   "url": "https://wiki.seeedstudio.com/Grove-IMU_9DOF-lcm20600+AK09918/",
+   "used_for": "operating voltage 3.3/5 V, LCM20600 I2C 0x69 default / 0x68 optional, AK09918 I2C 0x0C, wiring table 5V red GND black SDA white SCL yellow"
+  }
+ ],
+ "code": {
+  "title": "Scan the IMU 9DOF on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_imu9dof/scan_imu9dof.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

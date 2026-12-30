@@ -1,0 +1,193 @@
+{
+ "id": "24lc02b",
+ "name": "24LC02B 2 Kbit I2C EEPROM",
+ "category": "ic",
+ "summary": "256 bytes of memory that keeps its contents with the power off, over I2C. 2.5 V to 5.5 V, so it runs from a 5 V Uno. A common size on RAM modules and old boards (SPD chips).",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Size",
+   "2 Kbit = 256 bytes (256 x 8) (datasheet, description)"
+  ],
+  [
+   "Supply",
+   "2.5 V to 5.5 V for the 24LC part (datasheet device selection table)"
+  ],
+  [
+   "I2C",
+   "100 kHz and 400 kHz (datasheet features)"
+  ],
+  [
+   "Page write",
+   "8 bytes (datasheet features)"
+  ],
+  [
+   "Write time",
+   "3 ms page write time, typical (datasheet features)"
+  ],
+  [
+   "Endurance",
+   "More than 1 Million erase/write cycles (datasheet features)"
+  ],
+  [
+   "Package",
+   "DIP-8"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "nc",
+   "text": "Not used inside the chip (datasheet): it may be left open or tied to VSS or VCC.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "nc",
+   "text": "Not used inside the chip (datasheet): it may be left open or tied to VSS or VCC.",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "nc",
+   "text": "Not used inside the chip (datasheet): it may be left open or tied to VSS or VCC.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VSS",
+   "name": "VSS",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "Serial address and data, open drain. Needs a pull-up to VCC: 10 kOhm at 100 kHz, 2 kOhm at 400 kHz (datasheet 2.2).",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "Serial clock. Needs a pull-up to VCC too.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "WP",
+   "name": "WP",
+   "kind": "sig_in",
+   "text": "Write protect. It must be tied to VSS (writes allowed) or VCC (writes blocked, reads still work).",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 2.5 V to 5.5 V for the 24LC part (datasheet device selection table). Put 100 nF close to it.",
+   "tags": [
+    "pin 8"
+   ],
+   "accepts": [
+    2.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A serial EEPROM array with an I2C interface, page latches and a write-protect pin."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "A0 to A2 are not connected inside this chip: it always answers at 0x50 and two of them cannot share one bus.",
+  "A write takes a few milliseconds. Wait or poll for an ACK before the next write, and keep a page write inside one page: a write that crosses the page boundary wraps around.",
+  "WP must be tied to VSS or VCC, not left open. Tied to VCC it blocks all writes.",
+  "The 24AA variant in the same datasheet runs from 1.7 V and has the same pins. This model is the 24LC part, 2.5 V minimum."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-8 footprint. The body outline and marking text are derived from that footprint; the lead shape is approximate. Pin names and numbers follow the Microchip datasheet. Pin numbers are the PDIP column of the pin function table (21709J).",
+ "sources": [
+  {
+   "label": "Microchip 24AA02/24LC02B datasheet 21709J",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21709J.pdf",
+   "used_for": "Package Types drawing and Table 2-1 pin function table (PDIP column), supply range (device selection table), features"
+  },
+  {
+   "label": "KiCad footprint DIP-8_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Write and read back a byte",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/eeprom24lc02b_rw/eeprom24lc02b_rw.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:5V",
+   "via": "10 kOhm"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:5V",
+   "via": "10 kOhm"
+  },
+  {
+   "pin": "WP",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VSS",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

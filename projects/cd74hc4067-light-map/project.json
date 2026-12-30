@@ -1,0 +1,164 @@
+{
+  "id": "cd74hc4067-light-map",
+  "title": "Six-window light map",
+  "summary": "A CD74HC4067 16-channel multiplexer switches six LDRs in front of one analog pin, and the Serial Monitor draws a bar for each window.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "mux",
+      "id": "cd74hc4067"
+    },
+    {
+      "ref": "w0",
+      "id": "ldr-gl5528"
+    },
+    {
+      "ref": "w1",
+      "id": "ldr-gl5528"
+    },
+    {
+      "ref": "w2",
+      "id": "ldr-gl5528"
+    },
+    {
+      "ref": "w3",
+      "id": "ldr-gl5528"
+    },
+    {
+      "ref": "w4",
+      "id": "ldr-gl5528"
+    },
+    {
+      "ref": "w5",
+      "id": "ldr-gl5528"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "mux:S0",
+      "to": "D2"
+    },
+    {
+      "from": "mux:S1",
+      "to": "D3"
+    },
+    {
+      "from": "mux:S2",
+      "to": "D4"
+    },
+    {
+      "from": "mux:S3",
+      "to": "D5"
+    },
+    {
+      "from": "mux:E",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "mux:COM",
+      "to": "A0"
+    },
+    {
+      "from": "mux:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "mux:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "w0:L1",
+      "to": "5V"
+    },
+    {
+      "from": "w0:L2",
+      "to": "mux:I0"
+    },
+    {
+      "from": "w0:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "w1:L1",
+      "to": "5V"
+    },
+    {
+      "from": "w1:L2",
+      "to": "mux:I1"
+    },
+    {
+      "from": "w1:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "w2:L1",
+      "to": "5V"
+    },
+    {
+      "from": "w2:L2",
+      "to": "mux:I2"
+    },
+    {
+      "from": "w2:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "w3:L1",
+      "to": "5V"
+    },
+    {
+      "from": "w3:L2",
+      "to": "mux:I3"
+    },
+    {
+      "from": "w3:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "w4:L1",
+      "to": "5V"
+    },
+    {
+      "from": "w4:L2",
+      "to": "mux:I4"
+    },
+    {
+      "from": "w4:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    },
+    {
+      "from": "w5:L1",
+      "to": "5V"
+    },
+    {
+      "from": "w5:L2",
+      "to": "mux:I5"
+    },
+    {
+      "from": "w5:L2",
+      "to": "GND_1",
+      "via": "10 kOhm"
+    }
+  ],
+  "steps": [
+    "Wire the CD74HC4067: S0 to D2, S1 to D3, S2 to D4, S3 to D5, COM to A0. Tie E to GND_1 so the switch is always enabled. GND to GND_2, VCC to 5V.",
+    "Wire each of the six LDRs as a divider: one lead to 5V, the other lead to a multiplexer channel I0 to I5, and 10 kOhm from that same lead to GND_1.",
+    "Tape the LDRs to six windows or six spots on a desk, so each one sees a different light.",
+    "Upload light_map_4067.ino and open the Serial Monitor at 9600 baud. Each line shows a bar for each window.",
+    "Cover one LDR with your hand: its bar shrinks, and the others stay the same.",
+    "The multiplexer adds a little resistance to each channel, so the readings are good for comparing windows but not for measuring lux.",
+    "Try: add a seventh LDR on I6 and show it on the bar chart."
+  ],
+  "code": {
+    "file": "code/cd74hc4067_light_map/cd74hc4067_light_map.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}
