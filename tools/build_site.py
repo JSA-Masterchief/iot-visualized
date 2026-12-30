@@ -62,7 +62,7 @@ LOGO = ('<svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4
 
 
 _3 = "https://cdn.jsdelivr.net/npm/three@0.160.0/"
-VIEWER_PRELOAD = tuple(f'<link rel="modulepreload" href="{_3}{f}" crossorigin>' for f in ("build/three.module.js", "examples/jsm/controls/OrbitControls.js", "examples/jsm/loaders/GLTFLoader.js", "examples/jsm/environments/RoomEnvironment.js"))   # the part page's hero is 3D: start these now
+VIEWER_PRELOAD = tuple(f'<link rel="modulepreload" href="{_3}{f}" crossorigin>' for f in ("build/three.module.js", "examples/jsm/controls/OrbitControls.js", "examples/jsm/loaders/GLTFLoader.js", "examples/jsm/libs/meshopt_decoder.module.js", "examples/jsm/environments/RoomEnvironment.js"))   # the part page's hero is 3D: start these now
 CDN_HINT = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>'      # pages that load three.js
 SITE_URL = "https://jsa-masterchief.github.io/iot-visualized/"
 

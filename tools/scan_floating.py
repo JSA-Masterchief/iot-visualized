@@ -3,6 +3,8 @@
     python tools/scan_floating.py [id ...]          # all models, or just these
     python tools/scan_floating.py --json out.json
 
+Run it on raw Blender exports (NO_COMPRESS=1 python tools/build_models.py <id>): compressed models store
+quantized positions, so their accessor bounds are not in mm.
 Reads each site/components/<id>/model.glb directly (glTF JSON + accessor bounds, no 3D library needed), works out
 every mesh's world-space box, and reports meshes whose underside is more than GAP mm above the top of everything
 directly beneath them and above the model's own floor. Thin decals (silk text, labels) are ignored, and so are

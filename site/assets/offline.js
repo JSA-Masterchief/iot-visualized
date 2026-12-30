@@ -48,7 +48,7 @@ const THREE_DEFAULT = { three: 'https://cdn.jsdelivr.net/npm/three@0.160.0/build
 async function threeFiles() {
   let map = THREE_DEFAULT;
   try { const im = document.querySelector('script[type=importmap]'); if (im) map = JSON.parse(im.textContent).imports || map; } catch { /* default */ }
-  const todo = [map.three, ...['controls/OrbitControls.js', 'loaders/GLTFLoader.js', 'environments/RoomEnvironment.js'].map(f => map['three/addons/'] + f)], seen = new Set(), out = [];
+  const todo = [map.three, ...['controls/OrbitControls.js', 'loaders/GLTFLoader.js', 'libs/meshopt_decoder.module.js', 'environments/RoomEnvironment.js'].map(f => map['three/addons/'] + f)], seen = new Set(), out = [];
   while (todo.length) {
     const u = todo.pop(); if (seen.has(u)) continue; seen.add(u); out.push(u);
     try {

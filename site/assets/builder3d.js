@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';   // models are EXT_meshopt_compression (tools/compress_models.mjs)
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { makePinFinder, drawWire, disposeWire } from './wirekit.js';
 import { buildCustomModel } from './custom-part.js';
@@ -48,7 +49,7 @@ const KIND_COLOR = {
 };
 const protoCache = new Map();
 const loadGLB = (url) => {
-  if (!protoCache.has(url)) protoCache.set(url, new Promise((ok, bad) => new GLTFLoader().load(url, g => ok(g.scene), undefined, bad)));
+  if (!protoCache.has(url)) protoCache.set(url, new Promise((ok, bad) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(url, g => ok(g.scene), undefined, bad)));
   return protoCache.get(url);
 };
 

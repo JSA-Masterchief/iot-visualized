@@ -3,10 +3,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';   // models are EXT_meshopt_compression (tools/compress_models.mjs)
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { makePinFinder, drawWire, isDisplayPart } from './wirekit.js';
 
-const loadGLB = url => new Promise((ok, bad) => new GLTFLoader().load(url, g => ok(g.scene), undefined, bad));
+const loadGLB = url => new Promise((ok, bad) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(url, g => ok(g.scene), undefined, bad));
 
 export function mountWiring({ el, build, base }) {
   const r = new THREE.WebGLRenderer({ antialias: true });

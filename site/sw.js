@@ -8,7 +8,7 @@
 //   iotv-pages           every page you open (network-first, the saved copy is used offline)
 //   iotv-big             the in-browser compiler (avrc/*: wasm, libraries): cache-first, entries replaced when their hash in precache.json changes
 //   iotv-run             models, thumbnails, firmware, data files and the CDN files (three.js, fonts) you used: stale-while-revalidate
-const VERSION = '183caa2a6c';
+const VERSION = 'b1904c1340';
 const ROOT = new URL('./', self.registration.scope).href;
 const CORE = 'iotv-core-' + VERSION, PAGES = 'iotv-pages', BIG = 'iotv-big', RUN = 'iotv-run';
 const KEEP = [CORE, PAGES, BIG, RUN];

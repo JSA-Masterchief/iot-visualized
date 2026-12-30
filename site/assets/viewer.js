@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';   // models are EXT_meshopt_compression (tools/compress_models.mjs)
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export const KIND = {
@@ -83,7 +84,7 @@ export function mountViewer({ el, labelsEl, infoEl, legendEl, data, modelUrl, th
   }
   new ResizeObserver(resize).observe(el); resize();
 
-  const ready = new Promise(resolve => new GLTFLoader().load(modelUrl, g => {
+  const ready = new Promise(resolve => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(modelUrl, g => {
     const m = g.scene; scene.add(m);
     // frame the model: data.camera gives the viewing direction, the size sets the distance
     const box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
