@@ -1,0 +1,192 @@
+{
+ "id": "m5-atomic-voice-base",
+ "name": "M5Stack Atomic Voice Base",
+ "category": "module",
+ "summary": "A voice base for the Atom series: an ES8311 audio codec, a MEMS microphone and an NS4150B class D amplifier driving a 1 W speaker, on the Atomic bus over I2S.",
+ "interfaces": [
+  "I2S",
+  "I2C"
+ ],
+ "camera": [
+  27.2,
+  36.0,
+  34
+ ],
+ "specs": [
+  [
+   "SKU",
+   "A149"
+  ],
+  [
+   "Audio Codec",
+   "ES8311: 24-bit resolution, I2S protocol"
+  ],
+  [
+   "MEMS Microphone",
+   "MSM381A3729H9BPC, SNR: ≥65 dB"
+  ],
+  [
+   "Power Amplifier",
+   "NS4150B: Class D power amplifier"
+  ],
+  [
+   "Speaker",
+   "2014 cavity speaker: 1W @ 8Ω"
+  ],
+  [
+   "Sampling rate",
+   "16KHz to 64KHz"
+  ],
+  [
+   "Operating Current",
+   "DC3.3V/14.84mA"
+  ],
+  [
+   "Product Size",
+   "24.0 x 24.0 x 14.1mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V on the Atomic bus (docs PinMap, bus position 1).",
+   "tags": [
+    "bus pin 1"
+   ],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock to the codec (docs PinMap, bus position 2).",
+   "tags": [
+    "bus pin 2"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "DIN",
+   "name": "DIN",
+   "kind": "io",
+   "text": "I2S data into the codec (docs PinMap, bus position 3).",
+   "tags": [
+    "bus pin 3"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data to the codec (docs PinMap, bus position 4).",
+   "tags": [
+    "bus pin 4"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "LRCK",
+   "name": "LRCK",
+   "kind": "io",
+   "text": "I2S word select (docs PinMap, bus position 5).",
+   "tags": [
+    "bus pin 5"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V on the Atomic bus (docs PinMap, bus position 6). The Atom host supplies it.",
+   "tags": [
+    "bus pin 6"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "DOUT",
+   "name": "DOUT",
+   "kind": "io",
+   "text": "I2S data out of the microphone path (docs PinMap, bus position 7).",
+   "tags": [
+    "bus pin 7"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground on the Atomic bus (docs PinMap, bus position 8).",
+   "tags": [
+    "bus pin 8"
+   ]
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "io",
+   "text": "I2S bit clock (docs PinMap, bus position 9).",
+   "tags": [
+    "bus pin 9"
+   ],
+   "drives_v": 0
+  }
+ ],
+ "parts": [
+  {
+   "id": "codec",
+   "name": "ES8311 audio codec",
+   "text": "The mono audio codec: 24-bit, I2S (docs: ES8311)."
+  },
+  {
+   "id": "amp",
+   "name": "NS4150B amplifier",
+   "text": "The Class D power amplifier for the 1 W speaker (docs: NS4150B)."
+  },
+  {
+   "id": "mic",
+   "name": "MEMS microphone",
+   "text": "The digital MEMS microphone with SNR of 65 dB or more (docs: MSM381A3729H9BPC)."
+  }
+ ],
+ "gotchas": [
+  "The docs give the codec's sampling rate as 16 kHz to 64 kHz. Set the same rate in the host's I2S driver.",
+  "The docs do not give the codec's I2C address: the scan below shows what answers on the bus.",
+  "The docs name the audio lines (SCL, SDA, DIN, LRCK, DOUT, SCK) on the bus, not the host's pins: check the host table before you wire it."
+ ],
+ "model_notes": "Overall size 24 x 24 x 14.1 mm is exact, from the docs Product Size. The nine Atomic-Bus pins are the docs' PinMap table in its order (odd numbers on the right, even on the left; the docs leave the top-left position blank). Their spacing and the parts on the board are placed by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Atomic Voice Base",
+   "url": "https://docs.m5stack.com/en/atom/Atomic_Voice_Base",
+   "used_for": "SKU, Product Size, specifications and the Atomic-Bus PinMap table read from this page"
+  }
+ ],
+ "code": {
+  "title": "Atomic Voice Base: I2C scan on the Atom host",
+  "fqbn": "esp32:esp32:esp32",
+  "libraries": [],
+  "file": "code/atomic_voice_scan/atomic_voice_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "esp32-devkitc:J2_1"
+  },
+  {
+   "pin": "GND",
+   "to": "esp32-devkitc:J3_1"
+  }
+ ]
+}

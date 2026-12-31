@@ -1,0 +1,27 @@
+{
+  "id": "waveshare-esp32-c6-zero-pir-led",
+  "title": "Motion LED on Waveshare ESP32-C6-Zero",
+  "summary": "A Grove PIR sensor on a tiny ESP32-C6-Zero turns on an LED for ten seconds each time it sees motion, and the timer starts again on each new movement.",
+  "level": "beginner",
+  "board": "waveshare-esp32-c6-zero",
+  "parts": [
+    {"ref": "eye", "id": "seeed-grove-digital-pir"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "eye:VCC", "to": "3V3"},
+    {"from": "eye:GND", "to": "GND"},
+    {"from": "eye:SIG", "to": "GP14"},
+    {"from": "lamp:A", "to": "GP18", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the PIR sensor: VCC to 3V3, GND to GND and SIG to GP14. The sensor needs about 30 seconds to settle after power-up.",
+    "Wire the LED: anode to GP18 through 220 Ohm, cathode to GND. GP8 is the on-board RGB LED data line, so it is left alone.",
+    "Select the board ESP32C6 Dev Module (esp32:esp32:esp32c6) and upload the sketch. No library is needed.",
+    "Wait for the settle time. Walk past the sensor: the LED lights and stays on for ten seconds.",
+    "Keep moving in front of the sensor: the timer restarts, so the LED stays on while there is movement.",
+    "Next: change ON_MS, or print the time of each motion on the Serial Monitor."
+  ],
+  "code": {"file": "code/waveshare_esp32_c6_zero_pir_led/waveshare_esp32_c6_zero_pir_led.ino", "fqbn": "esp32:esp32:esp32c6", "libraries": []}
+}

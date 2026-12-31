@@ -1,0 +1,148 @@
+{
+ "id": "m5-unit-gps-sma",
+ "name": "M5Stack Unit GPS SMA",
+ "category": "sensor",
+ "summary": "A GNSS Unit with an AT6668 receiver and an SMA antenna connector on PORT C: it sends NMEA-0183 sentences at 115200 baud by default.",
+ "interfaces": [
+  "UART"
+ ],
+ "camera": [
+  65.1,
+  107.1,
+  34
+ ],
+ "specs": [
+  [
+   "SKU",
+   "U190"
+  ],
+  [
+   "SoC",
+   "AT6668"
+  ],
+  [
+   "Supported Satellite Systems",
+   "GPS/QZSS/BD2/BD3/GAL/GLO"
+  ],
+  [
+   "Channels",
+   "50 channels"
+  ],
+  [
+   "Communication",
+   "UART communication, default 115200bps@8N1"
+  ],
+  [
+   "Positioning Accuracy",
+   "<1.5m (CEP50)"
+  ],
+  [
+   "Positioning Update Rate",
+   "Up to 10Hz"
+  ],
+  [
+   "Protocol",
+   "NMEA0183 4.1"
+  ],
+  [
+   "Start Time",
+   "Cold Start: 23 seconds, Hot Start: 1 second"
+  ],
+  [
+   "Product Size",
+   "71.4 x 24.0 x 8.0mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give the port's 5V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "UART_RX",
+   "name": "UART_RX",
+   "kind": "sig_in",
+   "text": "UART receive on the Unit (yellow wire, docs: UART_RX). Connect it to the host's TX.",
+   "tags": [
+    "yellow wire"
+   ]
+  },
+  {
+   "id": "UART_TX",
+   "name": "UART_TX",
+   "kind": "sig_out",
+   "text": "UART transmit from the Unit (white wire, docs: UART_TX). Connect it to the host's RX.",
+   "tags": [
+    "white wire"
+   ],
+   "drives_v": 0
+  }
+ ],
+ "parts": [
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "The 4-wire cable socket for the port."
+  },
+  {
+   "id": "chip",
+   "name": "AT6668 GNSS chip",
+   "text": "The GNSS receiver chip that reads GPS, BDS, Galileo and GLONASS (docs: AT6668)."
+  }
+ ],
+ "gotchas": [
+  "The docs give a cold start of 23 seconds and a hot start of 1 second. Put the antenna outdoors for the first fix.",
+  "The docs give 115200 baud 8N1 by default. SoftwareSerial may drop bytes at that rate on an Uno: the sketch reads the sentences anyway, but check for gaps.",
+  "The docs give a positioning update rate of up to 10 Hz. The sketch prints whatever rate the module is set to: it does not change the rate."
+ ],
+ "model_notes": "Overall size 71.4 x 24.0 x 8.0 mm: the width, depth and height are exact from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The chip on top and the port are placed by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit GPS SMA",
+   "url": "https://docs.m5stack.com/en/unit/Unit_GPS_SMA",
+   "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+  }
+ ],
+ "code": {
+  "title": "Unit GPS SMA: read NMEA sentences at 115200 baud",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/gps_sma_nmea/gps_sma_nmea.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "UART_TX",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "UART_RX",
+   "to": "arduino-uno-r3:D3"
+  }
+ ]
+}

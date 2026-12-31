@@ -1,0 +1,199 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-a111-pulsed-radar",
+  "name": "A111 pulsed radar breakout (SparkFun)",
+  "category": "sensor",
+  "summary": "A 60 GHz pulsed coherent radar chip with a built-in antenna, for distance, motion, presence and gesture sensing up to about two metres, over SPI.",
+  "interfaces": [
+   "SPI"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Radar",
+    "60 GHz pulsed coherent radar, integrated antenna (product page)"
+   ],
+   [
+    "Range",
+    "up to 2 m, accuracy down to the mm range (product page)"
+   ],
+   [
+    "SPI clock",
+    "up to 50 MHz (product page)"
+   ],
+   [
+    "I/O voltage",
+    "1.8 V to 5 V level translation (product page)"
+   ],
+   [
+    "Chip supply",
+    "on-board 1.8 V regulator (product page)"
+   ],
+   [
+    "Board",
+    "33.02 x 39.37 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "SPI chip select (CS, schematic).",
+    "tags": []
+   },
+   {
+    "id": "SCLK",
+    "name": "SCLK",
+    "kind": "sig_in",
+    "text": "SPI clock (SCLK).",
+    "tags": []
+   },
+   {
+    "id": "MISO",
+    "name": "MISO",
+    "kind": "sig_out",
+    "text": "SPI data out of the radar (MISO).",
+    "tags": [],
+    "drives_v": 5.0
+   },
+   {
+    "id": "MOSI",
+    "name": "MOSI",
+    "kind": "sig_in",
+    "text": "SPI data in (MOSI).",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output of the A111.",
+    "tags": [],
+    "drives_v": 5.0
+   },
+   {
+    "id": "EN",
+    "name": "EN",
+    "kind": "sig_in",
+    "text": "Enable input of the A111.",
+    "tags": []
+   },
+   {
+    "id": "VCCIO",
+    "name": "VCCIO",
+    "kind": "power",
+    "text": "Logic supply for the interface: level translation between 1.8 V and 5 V (product page).",
+    "tags": [],
+    "accepts": [
+     1.8,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "lead",
+    "text": "Board input voltage, from 5 V of the Raspberry Pi header (guide); the on-board regulator makes the chip's 1.8 V.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "A111",
+    "text": "The A111 from Acconeer: a single-chip 60 GHz pulsed coherent radar sensor with an integrated antenna (product page)."
+   }
+  ],
+  "gotchas": [
+   "The board is designed to sit on a Raspberry Pi: it has a 26-pin 2x13 header and also breaks the SPI, interrupt, enable and power pins out to a 9-pin row (guide). Only the 9-pin row is modelled here.",
+   "VIN is the board's input voltage (labelled 5V on v1.0); both are tied to 5 V of the Pi's header (guide). VCCIO sets the logic voltage and can be bypassed to VIN with a jumper on v1.1 (product page, guide).",
+   "The board has a 1.8 V regulator and level translation to any voltage between 1.8 V and 5 V (product page).",
+   "Talking to the A111 needs Acconeer's software and libraries; the Acconeer Exploration Tool visualises the data (product page)."
+  ],
+  "wiring": [
+   {
+    "pin": "VCCIO",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "EN",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "INT",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "CS",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "MOSI",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "MISO",
+    "to": "arduino-uno-r3:D12"
+   },
+   {
+    "pin": "SCLK",
+    "to": "arduino-uno-r3:D13"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 15577: A111 pulsed radar breakout (SparkFun)",
+    "url": "https://www.sparkfun.com/products/15577",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/getting-started-with-the-a111-pulsed-radar-sensor",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (A111_Pulsed_Radar_Breakout.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Pulsed_Radar_Breakout_A111/5f4d608a017d88721af725bd75d14d3e65de6438/Hardware/A111_Pulsed_Radar_Breakout.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: SparkFun_Pulsed_Radar_Breakout_A111",
+    "url": "https://github.com/sparkfun/SparkFun_Pulsed_Radar_Breakout_A111",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "SparkFun A111 pulsed radar schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/4/a/8/a/b/SparkFun_A111_Pulsed_Radar_Sensor_Breakout_Schematic_V1_1.pdf",
+    "used_for": "header pins"
+   },
+   {
+    "label": "SparkFun A111 radar Eagle schematic",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Pulsed_Radar_Breakout_A111/5f4d608a017d88721af725bd75d14d3e65de6438/Hardware/A111_Pulsed_Radar_Breakout.sch",
+    "used_for": "net names of the 9-pin row"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file A111_Pulsed_Radar_Breakout.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The pad names come from the Eagle schematic nets; the 26-pin Raspberry Pi header is drawn but not modelled as pins.",
+  "code": {
+   "title": "Enable the radar and read its interrupt",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/enable_radar/enable_radar.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-a111-pulsed-radar/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-a111-pulsed-radar/model.glb"
+ }
+}

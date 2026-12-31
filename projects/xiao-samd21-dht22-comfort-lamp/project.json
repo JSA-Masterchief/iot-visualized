@@ -1,0 +1,31 @@
+{
+  "id": "xiao-samd21-dht22-comfort-lamp",
+  "title": "Comfort lamp on the XIAO SAMD21",
+  "summary": "A DHT22 on a Seeed XIAO SAMD21 lights an LED when the air is too humid. A button forces the lamp on or off by hand.",
+  "level": "beginner",
+  "board": "seeed-xiao-samd21",
+  "parts": [
+    {"ref": "sensor", "id": "dht22"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "button", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "sensor:VDD", "to": "3V3"},
+    {"from": "sensor:DATA", "to": "D0"},
+    {"from": "sensor:DATA", "to": "3V3", "via": "10 kOhm"},
+    {"from": "sensor:GND", "to": "GND"},
+    {"from": "lamp:A", "to": "D2", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"},
+    {"from": "button:1a", "to": "D3"},
+    {"from": "button:2b", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the DHT22 to 3V3, GND and D0, and add the 10 kOhm pull-up between its DATA pin and 3V3.",
+    "Wire the LED: anode to D2 through 220 Ohm, cathode to GND. Wire the button between D3 and GND.",
+    "Select the board Seeed XIAO SAMD21 (Seeeduino:samd:seeed_XIAO_m0) and upload the sketch. Install the DHT sensor library and Adafruit Unified Sensor.",
+    "Open the Serial Monitor at 115200 baud. Each line shows the humidity, and the LED lights above 60 % relative humidity.",
+    "Press the button. The mode cycles from automatic to forced on, then forced off, then automatic again. The monitor prints the mode each time.",
+    "Next: blow warm breath onto the sensor and watch the humidity rise past the limit, then let it fall back."
+  ],
+  "code": {"file": "code/xiao_samd21_comfort_lamp/xiao_samd21_comfort_lamp.ino", "fqbn": "Seeeduino:samd:seeed_XIAO_m0", "libraries": ["DHT sensor library", "Adafruit Unified Sensor"]}
+}

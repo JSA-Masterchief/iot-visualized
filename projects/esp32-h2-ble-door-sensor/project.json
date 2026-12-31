@@ -1,0 +1,27 @@
+{
+  "id": "esp32-h2-ble-door-sensor",
+  "title": "Door open alert over Bluetooth on ESP32-H2",
+  "summary": "A magnetic reed switch on a door sends OPEN or CLOSED to a phone over Bluetooth Low Energy each time the door moves. An LED shows the door state on the board.",
+  "level": "beginner",
+  "board": "esp32-h2-devkitm-1",
+  "parts": [
+    {"ref": "door", "id": "adafruit-reed-door-sensor"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "door:WIRE_A", "to": "J1_10"},
+    {"from": "door:WIRE_B", "to": "J1_13"},
+    {"from": "lamp:A", "to": "J1_4", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J1_15"}
+  ],
+  "steps": [
+    "Wire the reed switch: one wire to GPIO5 (J1_10), the other wire to GND (J1_13). The switch closes when the magnet is close, which pulls the pin LOW.",
+    "Wire the state LED: anode to GPIO1 (J1_4) through 220 Ohm, cathode to GND (J1_15).",
+    "Fix the magnet on the door and the switch on the frame, about 1 cm apart when the door is shut.",
+    "Select ESP32H2 Dev Module (esp32:esp32:esp32h2) and upload. The sketch needs no library.",
+    "Open nRF Connect on a phone and connect to DoorNode. Turn on notify on the characteristic. Shut the door: the value reads CLOSED. Open it: OPEN.",
+    "The LED is lit while the door is open. Each change is sent once, not repeated, so the phone log is short.",
+    "Next: add a timer that sends a warning when the door has been open for more than 60 seconds."
+  ],
+  "code": {"file": "code/esp32_h2_ble_door_sensor/esp32_h2_ble_door_sensor.ino", "fqbn": "esp32:esp32:esp32h2", "libraries": []}
+}

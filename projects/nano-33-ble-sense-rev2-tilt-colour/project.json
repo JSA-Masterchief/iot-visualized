@@ -1,0 +1,24 @@
+{
+  "id": "nano-33-ble-sense-rev2-tilt-colour",
+  "title": "Tilt colour lamp on the Nano 33 BLE Sense Rev2",
+  "summary": "The Nano 33 BLE Sense Rev2's own 9-axis motion sensor drives an RGB LED. Level shows green, tilting left or right shows red or blue, and a tilt forward or back shows yellow or cyan.",
+  "level": "intermediate",
+  "board": "arduino-nano-33-ble-sense-rev2",
+  "parts": [{"ref": "lamp", "id": "rgb-led"}],
+  "wiring": [
+    {"from": "lamp:R", "to": "D3", "via": "220 Ohm"},
+    {"from": "lamp:G", "to": "D5", "via": "220 Ohm"},
+    {"from": "lamp:B", "to": "D6", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_1"}
+  ],
+  "steps": [
+    "Wire the RGB LED: red anode to D3, green anode to D5, blue anode to D6, each through 220 Ohm, and the common cathode to GND_1.",
+    "The motion sensor (BMI270 accelerometer and BMM150 magnetometer) is already on the board. You do not wire it. The sketch reads it over the board's internal I2C bus.",
+    "Select the board Arduino Nano 33 BLE Sense Rev2 (arduino:mbed_nano:nano33ble). Install the Arduino_BMI270_BMM150 library when the Library Manager asks, then upload.",
+    "Open the Serial Monitor at 115200 baud. Each line prints the X and Y tilt in g. Lay the board flat: the LED should be green.",
+    "Tilt the board to the left or right. Red means tilted one way and blue the other. The brighter the colour, the further it is tilted.",
+    "Tilt the board forward or back to get yellow or cyan. If the motion sensor does not start, the LED turns red, the board stops, and the monitor prints IMU not found.",
+    "Next: change the flat zone (0.08 g in the sketch) so the green stays on for a bigger range of angles."
+  ],
+  "code": {"file": "code/nano_33_ble_sense_rev2_tilt_colour/nano_33_ble_sense_rev2_tilt_colour.ino", "fqbn": "arduino:mbed_nano:nano33ble", "libraries": ["Arduino_BMI270_BMM150"]}
+}

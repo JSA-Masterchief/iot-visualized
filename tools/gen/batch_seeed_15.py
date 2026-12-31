@@ -447,7 +447,7 @@ kit.export()
 
 
 module_entry(
-    "seeed-xiao-rs485-expansion-board", name="Seeed XIAO RS-485 expansion board V1.2", category="board",
+    "seeed-xiao-rs485-expansion-board", name="Seeed XIAO RS-485 expansion board V1.2", category="module",
     summary="An RS-485 expansion board for the Seeed XIAO. It uses a TP8485E-SR transceiver, runs on 5 V or 12 V input, and reaches up to 1,200 m on the bus. The XIAO drives it through D4 (TX), D5 (RX) and D2 (direction).",
     interfaces=["UART", "RS-485"],
     specs=[["Transceiver", "TP8485E-SR (wiki text)"],

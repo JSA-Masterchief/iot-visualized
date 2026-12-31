@@ -1,0 +1,27 @@
+{
+  "id": "esp32-c3-ble-soil-notify",
+  "title": "Bluetooth soil sensor on ESP32-C3",
+  "summary": "A capacitive soil sensor on an ESP32-C3 broadcasts its moisture reading over Bluetooth Low Energy every two seconds. A phone app such as nRF Connect shows the number, with no Wi-Fi network needed.",
+  "level": "beginner",
+  "board": "esp32-c3-devkitm-1",
+  "parts": [
+    {"ref": "soil", "id": "dfrobot-capacitive-soil-sen0193"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "soil:GND_1", "to": "J1_1"},
+    {"from": "soil:VCC", "to": "J1_2"},
+    {"from": "soil:SIG", "to": "J1_9"},
+    {"from": "lamp:A", "to": "J1_10", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J1_15"}
+  ],
+  "steps": [
+    "Wire the soil sensor: GND to GND (J1_1), VCC to 3.3 V (J1_2) and SIG to GPIO0 (J1_9). GPIO0 is an ADC pin on the C3, so analogRead works.",
+    "Wire the status LED: anode to GPIO1 (J1_10) through 220 Ohm, cathode to GND (J1_15).",
+    "Select ESP32C3 Dev Module (esp32:esp32:esp32c3) and upload the sketch. It uses the built-in BLE stack, so no library is needed.",
+    "Put the sensor in a glass of water and the reading goes up to about 100 percent. Dry air gives near 0 percent. Calibrate DRY_RAW and WET_RAW with the Serial Monitor values.",
+    "On a phone, open nRF Connect (or any BLE scanner) and look for the name SoilNode. Connect, and read the characteristic. Turn on notify to see the value change every two seconds.",
+    "Next: change the device name, or add a second characteristic that tells the phone when the soil is dry."
+  ],
+  "code": {"file": "code/esp32_c3_ble_soil_notify/esp32_c3_ble_soil_notify.ino", "fqbn": "esp32:esp32:esp32c3", "libraries": []}
+}

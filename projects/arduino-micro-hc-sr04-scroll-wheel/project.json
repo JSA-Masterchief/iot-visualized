@@ -1,0 +1,29 @@
+{
+  "id": "arduino-micro-hc-sr04-scroll-wheel",
+  "title": "Hand-wave scroll wheel on the Arduino Micro",
+  "summary": "An HC-SR04 ultrasonic sensor on an Arduino Micro turns hand distance into mouse scrolling: a hand close to the sensor scrolls up, a hand far away scrolls down. A button clicks the left mouse button.",
+  "level": "intermediate",
+  "board": "arduino-micro",
+  "parts": [
+    {"ref": "eye", "id": "hc-sr04"},
+    {"ref": "click", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "eye:VCC", "to": "5V"},
+    {"from": "eye:TRIG", "to": "D9"},
+    {"from": "eye:ECHO", "to": "D10"},
+    {"from": "eye:GND", "to": "GND_1"},
+    {"from": "click:1a", "to": "D4"},
+    {"from": "click:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the HC-SR04: VCC to 5V, TRIG to D9, ECHO to D10, GND to GND_1. The Micro's I/O is 5 V, so the echo line can go straight to D10.",
+    "Wire the click button between D4 and GND_2. The sketch turns on the internal pull-up.",
+    "Select the board Arduino Micro (arduino:avr:micro) and install the Mouse library when the Library Manager asks, then upload.",
+    "Hold your hand about 10 cm from the sensor. The mouse scrolls up one notch every half second. Move your hand back to about 30 cm and the wheel scrolls down.",
+    "Between 15 and 25 cm the wheel stays still, so you can rest your hand without scrolling.",
+    "Press the click button on a link or a button on screen to left-click.",
+    "Next: make the scroll speed depend on how far the hand is from the dead band, so a bigger move scrolls faster."
+  ],
+  "code": {"file": "code/arduino_micro_hc_sr04_scroll_wheel/arduino_micro_hc_sr04_scroll_wheel.ino", "fqbn": "arduino:avr:micro", "libraries": ["Mouse"]}
+}

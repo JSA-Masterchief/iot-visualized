@@ -1,0 +1,28 @@
+{
+  "id": "esp32-s2-usb-mouse-joystick",
+  "title": "Joystick mouse on ESP32-S2",
+  "summary": "An analog joystick moves the mouse pointer of the computer it is plugged into, and its press switch clicks. The ESP32-S2 sends the mouse reports over its own USB port.",
+  "level": "intermediate",
+  "board": "esp32-s2-devkitm-1",
+  "parts": [{"ref": "stick", "id": "dfrobot-joystick-dfr0061"}],
+  "wiring": [
+    {"from": "stick:X_VCC", "to": "J1_1"},
+    {"from": "stick:X_GND", "to": "J1_21"},
+    {"from": "stick:X_S", "to": "J1_3"},
+    {"from": "stick:Y_VCC", "to": "J1_1"},
+    {"from": "stick:Y_GND", "to": "J1_21"},
+    {"from": "stick:Y_S", "to": "J1_4"},
+    {"from": "stick:Z_VCC", "to": "J1_1"},
+    {"from": "stick:Z_GND", "to": "J1_21"},
+    {"from": "stick:Z_DATA", "to": "J1_5"}
+  ],
+  "steps": [
+    "Wire the joystick to the 3.3 V pin (J1_1) and to GND (J1_21). Its X output goes to GPIO1 (J1_3), its Y output to GPIO2 (J1_4) and its press switch Z to GPIO3 (J1_5).",
+    "Select the board ESP32S2 Dev Module (esp32:esp32:esp32s2), set Tools > USB Mode to USB-OTG (TinyUSB), and upload the sketch.",
+    "Unplug and replug the board. Leave the stick centred for a second: the sketch measures the centre position when it starts.",
+    "Move the stick. The pointer on the computer should drift in the same direction, faster the further you push it.",
+    "Press the stick down. It makes a left click. Hold it and drag to move a window.",
+    "Next: change SPEED or the dead zone in the sketch. A bigger dead zone stops the pointer drifting when the stick rests slightly off centre."
+  ],
+  "code": {"file": "code/esp32_s2_usb_mouse_joystick/esp32_s2_usb_mouse_joystick.ino", "fqbn": "esp32:esp32:esp32s2", "libraries": []}
+}

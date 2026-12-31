@@ -1,0 +1,122 @@
+{
+ "id": "seeed-grove-i2c-motor-driver-tb6612fng",
+ "name": "Grove I2C motor driver (TB6612FNG)",
+ "category": "module",
+ "summary": "A TB6612FNG dual motor driver on a Grove board, controlled over I2C. Motor power comes from its own supply and screw terminals; the Grove side only carries the logic and I2C.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "MCU operating voltage",
+   "3.3V / 5V (wiki Item table)"
+  ],
+  [
+   "Motor supply voltage",
+   "2.5 ~ 13.5 (5V typical, 15V max) (wiki Item table)"
+  ],
+  [
+   "Output current",
+   "1.2 A (average) / 3.2 A (peak) (wiki Item table)"
+  ],
+  [
+   "Switching frequency",
+   "100kHz (wiki Item table)"
+  ],
+  [
+   "I2C address",
+   "0x14 (default), range 0x01 ~ 0x7f configurable (wiki Item table)"
+  ],
+  [
+   "Size",
+   "L 60 mm, W 40 mm, H 12 mm (wiki Item table)"
+  ],
+  [
+   "Wiring (wiki table)",
+   "GND black, 5V or 3.3V red VCC, SDA white, SCL yellow"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Logic supply 3.3 V or 5 V (wiki Item table: MCU operating voltage 3.3V / 5V). The motors run from a separate supply (not on the Grove pins).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (white lead in the wiki's wiring table). Connect to the board's SDA pin.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (yellow lead in the wiki's wiring table). Connect to the board's SCL pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "tb6612fng",
+   "name": "TB6612FNG dual motor driver",
+   "text": "Toshiba TB6612FNG driver with an I2C controller on the Grove board (wiki name: I2C Motor Driver TB6612FNG)."
+  }
+ ],
+ "gotchas": [
+  "The motor supply (2.5 to 13.5 V, 5 V typical, 15 V max per the wiki) is not on the Grove socket. Give the motors their own supply and screw terminals; do not power motors from the 5 V Grove line.",
+  "The wiki's Item table gives 1.2 A average and 3.2 A peak per output. Keep the motor current within it.",
+  "The default I2C address is 0x14. The wiki says it is configurable from 0x01 to 0x7f; if you change it, use the new address in the code."
+ ],
+ "model_notes": "The wiki gives L 60 mm, W 40 mm, H 12 mm. The outline and the two motor-terminal blocks are approximate. The motor screw terminals are drawn as blocks but are not listed as pins because the wiki's pin out lists only the Grove signals. [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove I2C Motor Driver TB6612FNG",
+   "url": "https://wiki.seeedstudio.com/Grove-I2C_Motor_Driver-TB6612FNG/",
+   "used_for": "MCU Operating Voltage 3.3V / 5V; Motor Supply Voltage 2.5 ~ 13.5 (5V Typical, 15V Max.); Output Current 1.2 A(ave)/3.2 A (peak); Switching Frequency 100kHz; Logic Interface I2C; I2C Address 0x14 (default); I2C Address Range 0x01 ~ 0x7f; Size L: 60mm W: 40mm H: 12mm; wiring table GND black, 5V or 3.3V red VCC, SDA white, SCL yellow"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the motor driver at 0x14",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/tb6612_scan/tb6612_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

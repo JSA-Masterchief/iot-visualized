@@ -1,0 +1,34 @@
+{
+  "id": "blackpill-f411-distance-oled",
+  "title": "Distance meter on the Black Pill F411",
+  "summary": "A VL53L0X laser ranger and a 128 x 32 OLED share the Black Pill's I2C pins. The screen shows the distance in millimetres with a bar, and a button sets the zero point.",
+  "level": "intermediate",
+  "board": "weact-black-pill-f411",
+  "parts": [
+    {"ref": "eye", "id": "vl53l0x"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "zero", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "eye:VIN", "to": "3V3_1"},
+    {"from": "eye:GND", "to": "GND_1"},
+    {"from": "eye:SCL", "to": "PB6"},
+    {"from": "eye:SDA", "to": "PB7"},
+    {"from": "screen:VIN", "to": "3V3_2"},
+    {"from": "screen:GND", "to": "GND_2"},
+    {"from": "screen:SCL", "to": "PB6"},
+    {"from": "screen:SDA", "to": "PB7"},
+    {"from": "zero:1a", "to": "PB12"},
+    {"from": "zero:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the VL53L0X to 3V3_1, GND_1, PB6 (SCL) and PB7 (SDA). Wire the OLED to 3V3_2, GND_2 and the same two I2C pins.",
+    "Wire the zero button between PB12 and GND_2. The sketch turns on the internal pull-up.",
+    "Select the board WeAct Black Pill F411CE (STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE). Install Adafruit_VL53L0X, Adafruit SSD1306 and Adafruit GFX Library, then upload.",
+    "Point the sensor at a wall about 30 cm away. The screen shows the distance in millimetres and a bar that fills as the wall gets closer.",
+    "Put an object at a known distance, press the zero button, and the screen shows the distance from that point instead.",
+    "The VL53L0X reads out to about 1.2 m. Beyond that the screen shows OUT OF RANGE.",
+    "Next: average the last five readings so the number does not jump when your hand moves."
+  ],
+  "code": {"file": "code/blackpill_f411_distance_oled/blackpill_f411_distance_oled.ino", "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE", "libraries": ["Adafruit_VL53L0X", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

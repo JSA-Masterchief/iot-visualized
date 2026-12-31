@@ -1,0 +1,40 @@
+{
+  "id": "blackpill-f411-ds3231-alarm-clock",
+  "title": "Alarm clock on the Black Pill F411",
+  "summary": "A DS3231 real-time clock and a 128 x 32 OLED run an alarm clock on a WeAct Black Pill F411. Two buttons set the alarm, and a passive buzzer rings at the set time for thirty seconds.",
+  "level": "advanced",
+  "board": "weact-black-pill-f411",
+  "parts": [
+    {"ref": "clock", "id": "ds3231"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "mode", "id": "push-button"},
+    {"ref": "up", "id": "push-button"},
+    {"ref": "siren", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "clock:Vin", "to": "3V3_1"},
+    {"from": "clock:GND", "to": "GND_1"},
+    {"from": "clock:SCL", "to": "PB6"},
+    {"from": "clock:SDA", "to": "PB7"},
+    {"from": "oled:VIN", "to": "3V3_2"},
+    {"from": "oled:GND", "to": "GND_2"},
+    {"from": "oled:SCL", "to": "PB6"},
+    {"from": "oled:SDA", "to": "PB7"},
+    {"from": "mode:1a", "to": "PB12"},
+    {"from": "mode:2b", "to": "GND_2"},
+    {"from": "up:1a", "to": "PB13"},
+    {"from": "up:2b", "to": "GND_2"},
+    {"from": "siren:PLUS", "to": "PB5"},
+    {"from": "siren:MINUS", "to": "GND_3"}
+  ],
+  "steps": [
+    "Wire the DS3231 and the OLED to 3V3, GND, and the shared I2C pins PB6 (SCL) and PB7 (SDA). The DS3231 Vin goes to 3V3_1, and the OLED's VIN goes to 3V3_2.",
+    "Wire the mode button between PB12 and GND_2, the up button between PB13 and GND_2, and the passive buzzer from PB5 to GND_3.",
+    "Select the board WeAct Black Pill F411CE (STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE). Install RTClib, Adafruit SSD1306 and Adafruit GFX Library, then upload. If the upload fails, hold the BOOT0 button while you tap NRST, then upload again.",
+    "On the first boot, hold the mode button while you press reset. The sketch sets the clock to the moment it was compiled, so the time is close but not exact. Release the button.",
+    "The screen shows the clock. Press mode once: the alarm hour blinks with a cursor. Press up to step it. Press mode again to set the minutes, which move in steps of five.",
+    "Set the alarm a couple of minutes ahead. When the clock reaches it, the buzzer rings for thirty seconds. Press up to stop it early.",
+    "Next: add a snooze that rings again in five minutes when you press mode during the alarm."
+  ],
+  "code": {"file": "code/blackpill_f411_ds3231_alarm_clock/blackpill_f411_ds3231_alarm_clock.ino", "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE", "libraries": ["RTClib", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

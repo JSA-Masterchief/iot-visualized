@@ -1,0 +1,29 @@
+{
+  "id": "feather-nrf52840-sense-ble-remote-led",
+  "title": "Bluetooth LED remote on the Feather nRF52840 Sense",
+  "summary": "Two LEDs on a Feather nRF52840 Sense switch on and off from a phone over Bluetooth LE. A local button toggles the first LED and tells the phone when it is pressed.",
+  "level": "intermediate",
+  "board": "adafruit-feather-nrf52840-sense",
+  "parts": [
+    {"ref": "red", "id": "led-5mm"},
+    {"ref": "green", "id": "led-5mm"},
+    {"ref": "button", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "red:A", "to": "D5", "via": "220 Ohm"},
+    {"from": "red:K", "to": "GND"},
+    {"from": "green:A", "to": "D6", "via": "220 Ohm"},
+    {"from": "green:K", "to": "GND"},
+    {"from": "button:1a", "to": "D9"},
+    {"from": "button:2b", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the red LED from D5 through 220 Ohm to GND, the green LED from D6 through 220 Ohm to GND, and the button between D9 and GND.",
+    "Select the board Adafruit Feather nRF52840 Sense (adafruit:nrf52:feather52840sense). The Bluefruit BLE support is part of the core, so no library is needed. Upload the sketch.",
+    "On a phone, install a BLE UART app such as Adafruit Bluefruit Connect. Scan for the device named Feather Remote and connect to its UART service.",
+    "Send the text 1 to light the red LED, 2 for the green one, and 0 to turn both off. The board answers each command with OK.",
+    "Press the button on the board. The red LED toggles, and the phone shows the word button.",
+    "Next: add a command 3 that blinks the green LED five times, using millis() instead of delay() so the Bluetooth link stays responsive."
+  ],
+  "code": {"file": "code/feather_nrf52840_sense_ble_remote_led/feather_nrf52840_sense_ble_remote_led.ino", "fqbn": "adafruit:nrf52:feather52840sense", "libraries": []}
+}

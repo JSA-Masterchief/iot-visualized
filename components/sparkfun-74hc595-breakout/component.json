@@ -1,0 +1,290 @@
+{
+ "id": "sparkfun-74hc595-breakout",
+ "name": "74HC595 shift register breakout (SparkFun)",
+ "category": "module",
+ "summary": "A 74HC595 shift register on a breadboard-friendly board: clock data in with three pins and get eight outputs, with serial in and out on opposite sides so boards chain.",
+ "interfaces": [
+  "Serial shift"
+ ],
+ "logic_v": 5.0,
+ "camera": [
+  22,
+  43,
+  41
+ ],
+ "specs": [
+  [
+   "Outputs",
+   "eight, QA to QH (datasheet)"
+  ],
+  [
+   "Operating voltage",
+   "2 V to 6 V (datasheet)"
+  ],
+  [
+   "Shift frequency",
+   "DC to 30 MHz guaranteed (datasheet)"
+  ],
+  [
+   "Board",
+   "22.86 x 30.48 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "QA",
+   "name": "A",
+   "kind": "sig_out",
+   "text": "Output bit A (QA).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QB",
+   "name": "B",
+   "kind": "sig_out",
+   "text": "Output bit B (QB).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QC",
+   "name": "C",
+   "kind": "sig_out",
+   "text": "Output bit C (QC).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QD",
+   "name": "D",
+   "kind": "sig_out",
+   "text": "Output bit D (QD).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QE",
+   "name": "E",
+   "kind": "sig_out",
+   "text": "Output bit E (QE).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QF",
+   "name": "F",
+   "kind": "sig_out",
+   "text": "Output bit F (QF).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QG",
+   "name": "G",
+   "kind": "sig_out",
+   "text": "Output bit G (QG).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "QH",
+   "name": "H",
+   "kind": "sig_out",
+   "text": "Output bit H (QH).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply in: 2 V to 6 V (datasheet).",
+   "tags": [],
+   "accepts": [
+    2.0,
+    6.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "RESET",
+   "name": "/Reset",
+   "kind": "sig_in",
+   "text": "Shift register clear (SCLR), active low.",
+   "tags": []
+  },
+  {
+   "id": "OE",
+   "name": "/OE",
+   "kind": "sig_in",
+   "text": "Output enable (G), active low.",
+   "tags": []
+  },
+  {
+   "id": "CLOCK",
+   "name": "Clock",
+   "kind": "sig_in",
+   "text": "Shift register clock (SCK): data moves on its rising edge.",
+   "tags": []
+  },
+  {
+   "id": "LATCH",
+   "name": "L_Clock",
+   "kind": "sig_in",
+   "text": "Latch clock (RCK): copies the shifted data to the outputs.",
+   "tags": []
+  },
+  {
+   "id": "SER_IN",
+   "name": "SER_IN",
+   "kind": "sig_in",
+   "text": "Serial data in (SER).",
+   "tags": []
+  },
+  {
+   "id": "VCC_B",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply in: 2 V to 6 V (datasheet).",
+   "tags": [],
+   "accepts": [
+    2.0,
+    6.0
+   ]
+  },
+  {
+   "id": "GND_B",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "RESET_B",
+   "name": "/Reset",
+   "kind": "sig_in",
+   "text": "Shift register clear (SCLR), active low.",
+   "tags": []
+  },
+  {
+   "id": "OE_B",
+   "name": "/OE",
+   "kind": "sig_in",
+   "text": "Output enable (G), active low.",
+   "tags": []
+  },
+  {
+   "id": "CLOCK_B",
+   "name": "Clock",
+   "kind": "sig_in",
+   "text": "Shift register clock (SCK): data moves on its rising edge.",
+   "tags": []
+  },
+  {
+   "id": "LATCH_B",
+   "name": "L_Clock",
+   "kind": "sig_in",
+   "text": "Latch clock (RCK): copies the shifted data to the outputs.",
+   "tags": []
+  },
+  {
+   "id": "SER_OUT",
+   "name": "SER_OUT",
+   "kind": "sig_out",
+   "text": "Serial data out (Q'H): the bit shifted out of the end, for chaining boards.",
+   "tags": [],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "595",
+   "text": "The 74HC595 in a SOIC package (the product page uses the MM74HC595M): an 8-bit serial-in, parallel-out shift register with output latches."
+  }
+ ],
+ "gotchas": [
+  "The two control headers (VCC, GND, /Reset, /OE, Clock, L_Clock and serial) carry the same signals, so you can chain boards end to end: the serial out of one goes to the serial in of the next.",
+  "/Reset (the chip's SCLR) is active low and /OE (the chip's G) is active low: tie /Reset high and /OE low for the outputs to work.",
+  "Data is shifted in with the clock and only appears on the outputs when the latch clock pulses (datasheet).",
+  "The outputs swing to the supply, so run it from 5 V for a 5 V Arduino."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Shift_Register_Breakout-74HC595.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The two control headers are separate sets of pins joined by the same nets, so each gets its own pin ids (suffix _B on the second).",
+ "sources": [
+  {
+   "label": "SparkFun product 10680: 74HC595 shift register breakout (SparkFun)",
+   "url": "https://www.sparkfun.com/products/10680",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Shift_Register_Breakout-74HC595.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/Shift_Register_Breakout-74HC595/f4b8fcbc33bc4909edb6585cc242096297a6a2ce/Hardware/SparkFun_Shift_Register_Breakout-74HC595.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: Shift_Register_Breakout-74HC595",
+   "url": "https://github.com/sparkfun/Shift_Register_Breakout-74HC595",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Fairchild MM74HC595 datasheet (SparkFun copy)",
+   "url": "http://cdn.sparkfun.com/datasheets/BreakoutBoards/MM74HC595.pdf",
+   "used_for": "pin functions, 2 V to 6 V, outputs QA to QH"
+  },
+  {
+   "label": "SparkFun 74HC595 breakout schematic (PDF)",
+   "url": "http://cdn.sparkfun.com/datasheets/BreakoutBoards/74HC595%20Shift%20Reg%20Breakout-v11.pdf",
+   "used_for": "header pins"
+  },
+  {
+   "label": "SparkFun 74HC595 breakout Eagle schematic",
+   "url": "https://raw.githubusercontent.com/sparkfun/Shift_Register_Breakout-74HC595/f4b8fcbc33bc4909edb6585cc242096297a6a2ce/Hardware/SparkFun_Shift_Register_Breakout-74HC595.sch",
+   "used_for": "net names of the control header"
+  }
+ ],
+ "code": {
+  "title": "Count in binary on the outputs",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/binary_counter/binary_counter.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SER_IN",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "CLOCK",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "LATCH",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "RESET",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "OE",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  }
+ ]
+}

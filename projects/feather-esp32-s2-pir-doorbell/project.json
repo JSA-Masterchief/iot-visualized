@@ -1,0 +1,30 @@
+{
+  "id": "feather-esp32-s2-pir-doorbell",
+  "title": "Motion doorbell on Feather ESP32-S2",
+  "summary": "A PIR sensor on the front step plays a short chime on the buzzer and lights an LED for three seconds when someone walks up. A five-second pause stops it chiming again for each step.",
+  "level": "beginner",
+  "board": "adafruit-feather-esp32-s2",
+  "parts": [
+    {"ref": "eye", "id": "seeed-grove-digital-pir"},
+    {"ref": "chime", "id": "passive-buzzer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "eye:VCC", "to": "3V"},
+    {"from": "eye:GND", "to": "GND"},
+    {"from": "eye:SIG", "to": "6"},
+    {"from": "chime:PLUS", "to": "5"},
+    {"from": "chime:MINUS", "to": "GND"},
+    {"from": "lamp:A", "to": "9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the PIR sensor: VCC to the 3V pin, GND to GND and SIG to pin 6. Let it settle for about 30 seconds after power-up.",
+    "Wire the buzzer: PLUS to pin 5 and MINUS to GND. Wire the lamp: anode to pin 9 through 220 Ohm, cathode to GND.",
+    "Select the board Adafruit Feather ESP32-S2 (esp32:esp32:adafruit_feather_esp32s2) and upload. No library is needed.",
+    "Walk past the sensor. The chime plays and the lamp lights for three seconds.",
+    "Keep walking in the same area: the doorbell waits five seconds before it chimes again, so one visitor does not set it off many times.",
+    "Next: add a second chime tune for night time, or swap the buzzer for a relay that rings a real bell."
+  ],
+  "code": {"file": "code/feather_esp32_s2_pir_doorbell/feather_esp32_s2_pir_doorbell.ino", "fqbn": "esp32:esp32:adafruit_feather_esp32s2", "libraries": []}
+}

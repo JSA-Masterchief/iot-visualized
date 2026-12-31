@@ -1,0 +1,39 @@
+{
+  "id": "dfrobot-beetle-esp32-c3-vent-window",
+  "title": "Greenhouse vent on Beetle ESP32-C3",
+  "summary": "A TMP36 measures the greenhouse and a micro servo opens a vent flap when it gets warm. A button opens or closes the vent by hand. An LED shows the vent state, and a buzzer warns when the greenhouse gets too hot.",
+  "level": "advanced",
+  "board": "dfrobot-beetle-esp32-c3",
+  "parts": [
+    {"ref": "air", "id": "tmp36"},
+    {"ref": "flap", "id": "servo-sg90"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "siren", "id": "passive-buzzer"},
+    {"ref": "hand", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "air:VS", "to": "3V3"},
+    {"from": "air:VOUT", "to": "IO1"},
+    {"from": "air:GND", "to": "GND_1"},
+    {"from": "flap:VCC", "to": "VIN"},
+    {"from": "flap:GND", "to": "GND_2"},
+    {"from": "flap:SIG", "to": "IO7"},
+    {"from": "lamp:A", "to": "IO4", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_1"},
+    {"from": "siren:PLUS", "to": "IO6"},
+    {"from": "siren:MINUS", "to": "GND_1"},
+    {"from": "hand:1a", "to": "IO5"},
+    {"from": "hand:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the TMP36: VS to the 3V3 pad, GND to GND_1 and VOUT to IO1, the analog input. The TMP36 reads about 0.75 V at 25 C, and the sketch converts that to degrees.",
+    "Wire the vent servo: VCC to the VIN pad (5 V from USB), GND to GND_2 and SIG to IO7. The servo needs 5 V; its signal line can stay at 3.3 V.",
+    "Wire the status LED (anode to IO4 through 220 Ohm, cathode to GND_1), the buzzer (PLUS to IO6, MINUS to GND_1) and the hand button (leg 1a to IO5, leg 2b to GND_2).",
+    "Select the board DFRobot Beetle ESP32-C3 (esp32:esp32:dfrobot_beetle_esp32c3) and upload. The sketch uses no library: it makes the servo pulse itself with LEDC.",
+    "Watch the Serial Monitor at 115200 baud. Warm the TMP36 with your fingers: above 28 C the vent opens to 90 degrees and the LED lights.",
+    "Press the hand button to open or close the vent yourself. The automatic control starts again when the temperature crosses the limit next time.",
+    "Above 35 C the buzzer sounds as a warning. Cool the sensor to clear it.",
+    "Next: change OPEN_C and SHUT_C so the vent opens a little before the greenhouse gets too hot, or add a second TMP36 on the other side of the house."
+  ],
+  "code": {"file": "code/dfrobot_beetle_esp32_c3_vent_window/dfrobot_beetle_esp32_c3_vent_window.ino", "fqbn": "esp32:esp32:dfrobot_beetle_esp32c3", "libraries": []}
+}

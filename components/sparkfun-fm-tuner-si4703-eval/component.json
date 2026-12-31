@@ -1,0 +1,168 @@
+{
+ "id": "sparkfun-fm-tuner-si4703-eval",
+ "name": "FM Tuner evaluation board Si4703 (SparkFun)",
+ "category": "module",
+ "summary": "An FM radio receiver board with RDS: it tunes stations and reads station and song names. Plug in headphones and their cable is the antenna.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  22,
+  45,
+  42
+ ],
+ "specs": [
+  [
+   "Supply",
+   "3.3 V; chip VD and VA 2.7 V to 3.6 V (datasheet table 3)"
+  ],
+  [
+   "Control",
+   "I2C (2-wire) or 3-wire (guide)"
+  ],
+  [
+   "Features",
+   "FM tuner with RDS and RBDS (product page)"
+  ],
+  [
+   "Board",
+   "22.86 x 31.75 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GPIO2",
+   "name": "GPIO2",
+   "kind": "io",
+   "text": "General-purpose pin 2; can signal RDS ready, seek or tune complete (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "GPIO1",
+   "name": "GPIO1",
+   "kind": "io",
+   "text": "General-purpose pin 1 (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "RST",
+   "name": "!RST",
+   "kind": "sig_in",
+   "text": "Reset pin, active low, for easy resetting of the module (guide).",
+   "tags": []
+  },
+  {
+   "id": "SEN",
+   "name": "!SEN",
+   "kind": "sig_in",
+   "text": "Serial enable: pulled high on the board to enable I2C; with SDIO it changes the control mode (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCLK",
+   "name": "SCLK",
+   "kind": "sig_in",
+   "text": "I2C clock (SCLK, guide).",
+   "tags": []
+  },
+  {
+   "id": "SDIO",
+   "name": "SDIO",
+   "kind": "io",
+   "text": "I2C data (SDIO, guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "3V3",
+   "name": "3.3V",
+   "kind": "power",
+   "text": "3.3 V supply in: the chip's VD and VA range is 2.7 V to 3.6 V (datasheet).",
+   "tags": [],
+   "accepts": [
+    2.7,
+    3.6
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "Si4703",
+   "text": "The Si4703 from Silicon Labs: a single-chip FM tuner with RDS/RBDS (product page)."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V board. The guide says the chip tolerates up to 5 V on its supply, but the communication pins are only 3.3 V tolerant: use a 3.3 V Arduino or a level shifter.",
+  "The 3.3V and GND pins of the V13 board are swapped compared with older versions (guide), so check the silkscreen of your board.",
+  "SEN is pulled high on the board to select I2C; changing SEN and SDIO together selects the 3-wire interface (guide).",
+  "The board has no antenna of its own: plug headphones or a 3.5 mm audio cable into the jack and the cable works as the antenna (guide)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Si4703_Eval.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The audio jack and antenna parts are drawn as simple boxes.",
+ "sources": [
+  {
+   "label": "SparkFun product 12938: FM Tuner evaluation board Si4703 (SparkFun)",
+   "url": "https://www.sparkfun.com/products/12938",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/si4703-fm-radio-receiver-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Si4703_Eval.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/Si4703_FM_Tuner_Evaluation_Board/d808bf51aa02e704b42cf8146d7121a2414fdada/Hardware/SparkFun_Si4703_Eval.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: Si4703_FM_Tuner_Evaluation_Board",
+   "url": "https://github.com/sparkfun/Si4703_FM_Tuner_Evaluation_Board",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Silicon Labs Si4703 datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/learn_tutorials/2/7/4/Si4703_datasheet.pdf",
+   "used_for": "supply range VD and VA 2.7 V to 3.6 V"
+  },
+  {
+   "label": "SparkFun Si4703 evaluation board schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/datasheets/Wireless/General/Si4703_Eval_v13.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDIO",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCLK",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

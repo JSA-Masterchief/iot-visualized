@@ -1,0 +1,40 @@
+{
+  "id": "feather-nrf52840-sense-ble-weather-station",
+  "title": "BLE weather station on the Feather nRF52840 Sense",
+  "summary": "A BME280 on a Feather nRF52840 Sense sends temperature, humidity and pressure to a phone over Bluetooth LE once a second. A 128 x 32 OLED shows the same numbers, a button flips the screen between two pages, and an LED shows when a phone is connected.",
+  "level": "advanced",
+  "board": "adafruit-feather-nrf52840-sense",
+  "parts": [
+    {"ref": "air", "id": "bme280"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "page", "id": "push-button"},
+    {"ref": "link", "id": "led-5mm"},
+    {"ref": "mode", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "air:VIN", "to": "3V"},
+    {"from": "air:GND", "to": "GND"},
+    {"from": "air:SCK", "to": "SCL"},
+    {"from": "air:SDI", "to": "SDA"},
+    {"from": "screen:VIN", "to": "3V"},
+    {"from": "screen:GND", "to": "GND"},
+    {"from": "screen:SCL", "to": "SCL"},
+    {"from": "screen:SDA", "to": "SDA"},
+    {"from": "page:1a", "to": "D9"},
+    {"from": "page:2b", "to": "GND"},
+    {"from": "link:A", "to": "D5", "via": "220 Ohm"},
+    {"from": "link:K", "to": "GND"},
+    {"from": "mode:1a", "to": "D10"},
+    {"from": "mode:2b", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the BME280 and the OLED to 3V, GND, SCL and SDA. Both use the board's I2C pins, and each has its own address. The Adafruit breakouts include pull-ups.",
+    "Wire the page button between D9 and GND, the mode button between D10 and GND, and the connection LED from D5, through 220 Ohm, to GND.",
+    "Select the board Adafruit Feather nRF52840 Sense (adafruit:nrf52:feather52840sense). Install the Adafruit BME280 Library, Adafruit SSD1306 and Adafruit GFX Library, then upload. The Bluetooth support is part of the core.",
+    "On a phone, open Adafruit Bluefruit Connect and connect to Weather Station. Its UART screen shows a line such as T 22.4 H 48 P 1012 every second.",
+    "The LED lights while the phone is connected. Disconnect and the LED goes out; the board keeps logging to the OLED.",
+    "Press the page button to flip the OLED between temperature and humidity, and pressure with the altitude. The mode button pauses the phone stream, and pressing it again resumes it. The OLED keeps updating while the stream is paused.",
+    "Next: send the highest and lowest temperature of the last hour as a separate line, and reset them with a long press of the mode button."
+  ],
+  "code": {"file": "code/feather_nrf52840_sense_ble_weather_station/feather_nrf52840_sense_ble_weather_station.ino", "fqbn": "adafruit:nrf52:feather52840sense", "libraries": ["Adafruit BME280 Library", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

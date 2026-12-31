@@ -1,0 +1,32 @@
+{
+  "id": "nano-rp2040-connect-imu-spirit-level",
+  "title": "Spirit level on the Nano RP2040 Connect",
+  "summary": "The Nano RP2040 Connect's on-board LSM6DSOX motion sensor drives a three-LED spirit level. The middle LED means level, and the side LEDs show which way to tilt. A button zeroes the level on any surface.",
+  "level": "intermediate",
+  "board": "arduino-nano-rp2040-connect",
+  "parts": [
+    {"ref": "left", "id": "led-5mm"},
+    {"ref": "centre", "id": "led-5mm"},
+    {"ref": "right", "id": "led-5mm"},
+    {"ref": "zero", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "left:A", "to": "D2", "via": "220 Ohm"},
+    {"from": "left:K", "to": "GND_1"},
+    {"from": "centre:A", "to": "D3", "via": "220 Ohm"},
+    {"from": "centre:K", "to": "GND_1"},
+    {"from": "right:A", "to": "D4", "via": "220 Ohm"},
+    {"from": "right:K", "to": "GND_1"},
+    {"from": "zero:1a", "to": "D5"},
+    {"from": "zero:2b", "to": "GND_1"}
+  ],
+  "steps": [
+    "Wire three LEDs in a row: the left LED to D2, the centre LED to D3, and the right LED to D4, each through 220 Ohm, with cathodes on GND_1. Wire the zero button between D5 and GND_1.",
+    "The motion sensor (LSM6DSOX) is on the board, so you do not wire it. Select the board Arduino Nano RP2040 Connect (rp2040:rp2040:arduino_nano_connect). Install the Arduino_LSM6DSOX library, then upload.",
+    "Put the board on a flat surface and press the zero button. The centre LED lights, which means the surface is level.",
+    "Tilt the board to one side. The LED on that side lights. Tilt it the other way and the other side lights.",
+    "Press the zero button on a sloped surface. The sketch stores the current tilt as the new level, so the centre LED lights there. The stored value is lost when the board resets.",
+    "Next: use the tilt amount to fade the side LEDs, so the brighter the LED, the further off level you are."
+  ],
+  "code": {"file": "code/nano_rp2040_connect_imu_spirit_level/nano_rp2040_connect_imu_spirit_level.ino", "fqbn": "rp2040:rp2040:arduino_nano_connect", "libraries": ["Arduino_LSM6DSOX"]}
+}

@@ -1,0 +1,80 @@
+{
+  "id": "esp32-s3-bh1750-blind-servo",
+  "title": "Light-sensing blind on ESP32-S3",
+  "summary": "A BH1750 measures the light in the room and a servo tilts a blind. In the dark the blind opens, in bright sun it closes. A button switches between automatic and manual.",
+  "level": "intermediate",
+  "board": "esp32-s3-devkitc-1",
+  "parts": [
+    {
+      "ref": "eye",
+      "id": "bh1750"
+    },
+    {
+      "ref": "tilt",
+      "id": "servo-sg90"
+    },
+    {
+      "ref": "mode",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "eye:VIN",
+      "to": "J1_1"
+    },
+    {
+      "from": "eye:GND",
+      "to": "J3_21"
+    },
+    {
+      "from": "eye:SCL",
+      "to": "J1_15"
+    },
+    {
+      "from": "eye:SDA",
+      "to": "J1_16"
+    },
+    {
+      "from": "eye:ADDR",
+      "to": "J3_21",
+      "tie": true
+    },
+    {
+      "from": "tilt:VCC",
+      "to": "J1_21"
+    },
+    {
+      "from": "tilt:GND",
+      "to": "J3_21"
+    },
+    {
+      "from": "tilt:SIG",
+      "to": "J3_4"
+    },
+    {
+      "from": "mode:1a",
+      "to": "J1_6"
+    },
+    {
+      "from": "mode:2b",
+      "to": "J3_21"
+    }
+  ],
+  "steps": [
+    "Wire the BH1750 on the I2C bus: VIN to 3.3 V (J1_1), GND to GND (J3_21), SCL to GPIO9 (J1_15), SDA to GPIO10 (J1_16). Tie ADDR to GND so the sensor answers at 0x23.",
+    "Wire the servo: VCC to the 5 V pin (J1_21), GND to GND (J3_21) and SIG to GPIO1 (J3_4). The SG90 needs 5 V; its signal line can be at 3.3 V.",
+    "Wire the mode button: leg 1a to GPIO6 (J1_6) and leg 2b to GND. Install the BH1750 library and select ESP32S3 Dev Module, then upload.",
+    "Open the Serial Monitor at 115200 baud. It prints the lux reading, the blind angle and whether it is in auto or manual mode.",
+    "Cover the sensor with your hand: the lux drops and the blind opens. Shine a torch on it: the blind closes.",
+    "Press the button once to take manual control. Each short press then swings the blind open or shut. Hold the button for more than one second to return to automatic.",
+    "Next: change the BRIGHT_LUX and DARK_LUX limits so the blind changes at the light level you want. Keep a gap between them so the servo does not buzz."
+  ],
+  "code": {
+    "file": "code/esp32_s3_bh1750_blind_servo/esp32_s3_bh1750_blind_servo.ino",
+    "fqbn": "esp32:esp32:esp32s3",
+    "libraries": [
+      "BH1750"
+    ]
+  }
+}

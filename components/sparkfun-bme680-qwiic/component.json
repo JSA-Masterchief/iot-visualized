@@ -1,0 +1,199 @@
+{
+ "id": "sparkfun-bme680-qwiic",
+ "name": "BME680 environmental sensor (SparkFun Qwiic)",
+ "category": "sensor",
+ "summary": "A Bosch sensor that measures air temperature, humidity, pressure and volatile organic compounds (VOCs) in one chip, over I2C or SPI.",
+ "interfaces": [
+  "I2C",
+  "SPI"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Supply",
+   "VDD 1.71 V to 3.6 V and VDDIO 1.2 V to 3.6 V (datasheet)"
+  ],
+  [
+   "Humidity",
+   "+/-3% (product page)"
+  ],
+  [
+   "Pressure",
+   "+/-60 Pa (product page)"
+  ],
+  [
+   "I2C address",
+   "0x77 default, 0x76 alternate (guide)"
+  ],
+  [
+   "Current",
+   "0.15 uA in sleep mode (product page)"
+  ],
+  [
+   "Board",
+   "25.4 x 25.4 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND_P",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "3V3",
+   "name": "3V3_P",
+   "kind": "power",
+   "text": "3.3 V supply in. The chip's VDD range is 1.71 V to 3.6 V (datasheet).",
+   "tags": [],
+   "accepts": [
+    1.71,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA_IO",
+   "kind": "io",
+   "text": "I2C data, also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL_IO",
+   "kind": "sig_in",
+   "text": "I2C clock, also on both Qwiic connectors.",
+   "tags": []
+  },
+  {
+   "id": "CS",
+   "name": "!CS_I",
+   "kind": "sig_in",
+   "text": "SPI chip select (CSB, datasheet). Leave it alone for I2C.",
+   "tags": []
+  },
+  {
+   "id": "MOSI",
+   "name": "MOSI_I",
+   "kind": "sig_in",
+   "text": "SPI data in (SDI, datasheet).",
+   "tags": []
+  },
+  {
+   "id": "MISO",
+   "name": "MISO_O",
+   "kind": "sig_out",
+   "text": "SPI data out (SDO); in I2C mode SDO sets the address: ground gives 0x76, VDDIO gives 0x77 (datasheet).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "SCK",
+   "name": "SCK_I",
+   "kind": "sig_in",
+   "text": "SPI clock.",
+   "tags": []
+  },
+  {
+   "id": "3V3_B",
+   "name": "3V3_P",
+   "kind": "power",
+   "text": "3.3 V supply in. The chip's VDD range is 1.71 V to 3.6 V (datasheet).",
+   "tags": [],
+   "accepts": [
+    1.71,
+    3.6
+   ]
+  },
+  {
+   "id": "GND_B",
+   "name": "GND_P",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "BME680",
+   "text": "The BME680 from Bosch Sensortec: gas, pressure, humidity and temperature sensing in one package (product page)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V part. The Qwiic connectors and the I2C header carry I2C at 3.3 V: do not give it 5 V.",
+  "Calculating real indoor air quality from the raw gas reading is complex; Bosch's BSEC software does it (product page).",
+  "The BME680 board answers on 0x77; the BME688 board answers on 0x76 (guide).",
+  "CSB high selects I2C, and pulling CSB low once switches the chip to SPI until power is cycled (datasheet). The board's header has an SPI group (CS, MOSI, MISO, SCK)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic Environmental BME680.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 14570: BME680 environmental sensor (SparkFun Qwiic)",
+   "url": "https://www.sparkfun.com/products/14570",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/1168",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (Qwiic Environmental BME680.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Environmental_Sensor_Breakout_BME680/ff6f1f269c195a209b036d0325c8b94deaeae1ab/Hardware/Qwiic%20Environmental%20BME680.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: SparkFun_Environmental_Sensor_Breakout_BME680",
+   "url": "https://github.com/sparkfun/SparkFun_Environmental_Sensor_Breakout_BME680",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Bosch BME680 datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/6/a/6/e/9/bst-bme680-ds001.pdf",
+   "used_for": "supply range, CSB selects I2C or SPI, SDO sets the address"
+  },
+  {
+   "label": "SparkFun BME680 Qwiic schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/learn_tutorials/1/1/6/8/Environmental_Sensor_Breakout_BME680.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

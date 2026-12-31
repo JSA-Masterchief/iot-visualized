@@ -1,0 +1,28 @@
+{
+  "id": "feather-m0-usb-mouse-joystick",
+  "title": "Joystick mouse on the Feather M0",
+  "summary": "A DFRobot analog joystick moves the PC's mouse pointer, and its press button clicks the left mouse button. The Feather M0 shows up as a USB mouse.",
+  "level": "intermediate",
+  "board": "adafruit-feather-m0-express",
+  "parts": [{"ref": "stick", "id": "dfrobot-joystick-dfr0061"}],
+  "wiring": [
+    {"from": "stick:X_VCC", "to": "3V3"},
+    {"from": "stick:X_GND", "to": "GND_1"},
+    {"from": "stick:X_S", "to": "A0"},
+    {"from": "stick:Y_VCC", "to": "3V3"},
+    {"from": "stick:Y_GND", "to": "GND_1"},
+    {"from": "stick:Y_S", "to": "A1"},
+    {"from": "stick:Z_VCC", "to": "3V3"},
+    {"from": "stick:Z_GND", "to": "GND_1"},
+    {"from": "stick:Z_DATA", "to": "D5"}
+  ],
+  "steps": [
+    "Wire the joystick to the 3V3 pin (not 5V, because the M0 pins are 3.3 V logic). Connect its three GND pins to GND_1, X_S to A0, Y_S to A1 and Z_DATA to D5.",
+    "Select the board Adafruit Feather M0 Express (adafruit:samd:adafruit_feather_m0_express). The Mouse library is needed, so install it when the Library Manager asks.",
+    "Upload the sketch with the joystick centred and untouched. The sketch reads the centre position at start-up, so a joystick that is pushed while the board boots will drift.",
+    "Move the stick. The pointer moves in the same direction and faster the further you push it. Press the stick down to click.",
+    "If the pointer drifts when the stick is centred, the dead-zone value DEAD_ZONE in the sketch is too small for your module. Raise it a little and upload again.",
+    "Next: make a second press of the stick double-click, or change the speed scale so the pointer slows down near the centre."
+  ],
+  "code": {"file": "code/feather_m0_usb_mouse_joystick/feather_m0_usb_mouse_joystick.ino", "fqbn": "adafruit:samd:adafruit_feather_m0_express", "libraries": ["Mouse"]}
+}

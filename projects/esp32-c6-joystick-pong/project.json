@@ -1,0 +1,46 @@
+{
+  "id": "esp32-c6-joystick-pong",
+  "title": "Pong on a joystick and OLED with ESP32-C6",
+  "summary": "A small Pong game on a 128x32 OLED: a joystick moves the paddle, a bouncing ball scores points, three lives, a buzzer and LED for hits, and the best score is saved in flash.",
+  "level": "advanced",
+  "board": "esp32-c6-devkitc-1",
+  "parts": [
+    {"ref": "stick", "id": "dfrobot-joystick-dfr0061"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "beep", "id": "passive-buzzer"},
+    {"ref": "hit", "id": "led-5mm"},
+    {"ref": "start", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "stick:X_VCC", "to": "J1_1"},
+    {"from": "stick:X_GND", "to": "J1_15"},
+    {"from": "stick:X_S", "to": "J1_12"},
+    {"from": "stick:Y_VCC", "to": "J1_1"},
+    {"from": "stick:Y_GND", "to": "J3_1"},
+    {"from": "stick:Y_S", "to": "J1_13"},
+    {"from": "stick:Z_VCC", "to": "J1_1"},
+    {"from": "stick:Z_GND", "to": "J3_12"},
+    {"from": "stick:Z_DATA", "to": "J1_7"},
+    {"from": "screen:VIN", "to": "J1_1"},
+    {"from": "screen:GND", "to": "J3_1"},
+    {"from": "screen:SCL", "to": "J3_5"},
+    {"from": "screen:SDA", "to": "J3_6"},
+    {"from": "beep:PLUS", "to": "J1_11"},
+    {"from": "beep:MINUS", "to": "J3_12"},
+    {"from": "hit:A", "to": "J3_9", "via": "220 Ohm"},
+    {"from": "hit:K", "to": "J3_12"},
+    {"from": "start:1a", "to": "J1_8"},
+    {"from": "start:2b", "to": "J1_15"}
+  ],
+  "steps": [
+    "Wire the joystick: its three VCC pins to 3.3 V (J1_1), its GND pins to GND (J1_15, J3_1 and J3_12). X to GPIO2 (J1_12), Y to GPIO3 (J1_13) and the press switch Z to GPIO0 (J1_7).",
+    "Wire the OLED: VIN to 3.3 V (J1_1), GND (J3_1), SCL to GPIO23 (J3_5) and SDA to GPIO22 (J3_6).",
+    "Wire the buzzer (PLUS to GPIO11 at J1_11, MINUS to GND) and the hit LED (anode to GPIO19 at J3_9 through 220 Ohm, cathode to GND).",
+    "Wire the start button: leg 1a to GPIO1 (J1_8) and leg 2b to GND (J1_15). Install Adafruit SSD1306 and Adafruit GFX Library, select ESP32C6 Dev Module and upload.",
+    "The title screen shows PONG and the best score. Press the start button. Move the stick left and right to move the paddle at the bottom.",
+    "Hit the ball with the paddle: the score goes up, the LED blinks and the buzzer chirps. Miss and you lose a life. Press the button during play to pause.",
+    "After three lives the game ends. Press the stick down to play again. The best score is saved, so it stays after a power cut.",
+    "Next: make the ball faster after every ten hits, or add a second paddle controlled by the Y axis."
+  ],
+  "code": {"file": "code/esp32_c6_joystick_pong/esp32_c6_joystick_pong.ino", "fqbn": "esp32:esp32:esp32c6", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

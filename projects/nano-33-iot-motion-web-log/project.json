@@ -1,0 +1,39 @@
+{
+  "id": "nano-33-iot-motion-web-log",
+  "title": "Motion log web page on the Nano 33 IoT",
+  "summary": "A PIR motion sensor on a Nano 33 IoT counts movements and serves a web page with the count and the time since the last one. A buzzer chirps and an LED lights for a hold time set by a pot, and a button clears the count.",
+  "level": "advanced",
+  "board": "arduino-nano-33-iot",
+  "parts": [
+    {"ref": "eye", "id": "hc-sr501"},
+    {"ref": "hold", "id": "potentiometer"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "chirp", "id": "passive-buzzer"},
+    {"ref": "clear", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "eye:VCC", "to": "5V"},
+    {"from": "eye:OUT", "to": "D2"},
+    {"from": "eye:GND", "to": "GND_1"},
+    {"from": "hold:CCW", "to": "GND_1"},
+    {"from": "hold:WIPER", "to": "A0"},
+    {"from": "hold:CW", "to": "3V3"},
+    {"from": "lamp:A", "to": "D4", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"},
+    {"from": "chirp:PLUS", "to": "D5"},
+    {"from": "chirp:MINUS", "to": "GND_2"},
+    {"from": "clear:1a", "to": "D6"},
+    {"from": "clear:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the PIR sensor: VCC to 5V, OUT to D2, GND to GND_1. Its output is a 3.3 V signal, which the Nano 33 IoT reads safely. Turn the sensor's sensitivity and delay screws to the middle first.",
+    "Wire the hold pot: CCW to GND_1, wiper to A0, CW to 3V3. It sets how many seconds the LED stays lit after motion, from 5 to 60.",
+    "Wire the LED from D4 through 220 Ohm to GND_2, the buzzer between D5 and GND_2, and the clear button between D6 and GND_2.",
+    "In the sketch, set YOUR_WIFI_NAME and YOUR_WIFI_PASSWORD. Select the board Arduino Nano 33 IoT (arduino:samd:nano_33_iot) and install the WiFiNINA library, then upload.",
+    "Open the Serial Monitor at 115200 baud and copy the IP address it prints. Open that address in a browser on the same network.",
+    "Walk in front of the sensor. The count goes up, the LED lights for the hold time, and the buzzer chirps once.",
+    "Press the clear button to set the count back to zero. The web page refreshes itself every five seconds.",
+    "Next: add a second page at /history that lists the last ten motion times in seconds since start-up."
+  ],
+  "code": {"file": "code/nano_33_iot_motion_web_log/nano_33_iot_motion_web_log.ino", "fqbn": "arduino:samd:nano_33_iot", "libraries": ["WiFiNINA"]}
+}

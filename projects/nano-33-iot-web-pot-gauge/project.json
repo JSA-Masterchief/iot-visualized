@@ -1,0 +1,27 @@
+{
+  "id": "nano-33-iot-web-pot-gauge",
+  "title": "Pot gauge web page on the Nano 33 IoT",
+  "summary": "A potentiometer on the Nano 33 IoT's A0 pin shows on a web page as a bar with a percentage. An LED lights above 75 percent.",
+  "level": "beginner",
+  "board": "arduino-nano-33-iot",
+  "parts": [
+    {"ref": "knob", "id": "potentiometer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "knob:CCW", "to": "GND_1"},
+    {"from": "knob:WIPER", "to": "A0"},
+    {"from": "knob:CW", "to": "3V3"},
+    {"from": "lamp:A", "to": "D2", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the pot: CCW to GND_1, the wiper to A0 and CW to 3V3. Wire the LED from D2, through 220 Ohm, to GND_2.",
+    "In the sketch, replace YOUR_WIFI_NAME and YOUR_WIFI_PASSWORD with your 2.4 GHz network. Select the board Arduino Nano 33 IoT (arduino:samd:nano_33_iot) and upload with the WiFiNINA library installed.",
+    "Open the Serial Monitor at 115200 baud and copy the IP address it prints. Open that address in a browser on the same network.",
+    "Turn the knob. The bar on the page and the percentage follow it. Reload the page if the number looks old: the page refreshes once a second on its own.",
+    "Turn the knob past 75 percent and the LED lights. Below that it goes dark.",
+    "Next: change the threshold to 50 percent and write the percentage to the Serial Monitor only when it changes by more than two points."
+  ],
+  "code": {"file": "code/nano_33_iot_web_pot_gauge/nano_33_iot_web_pot_gauge.ino", "fqbn": "arduino:samd:nano_33_iot", "libraries": ["WiFiNINA"]}
+}

@@ -1,0 +1,128 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-capacitive-fingerprint-sensor",
+  "name": "Grove capacitive fingerprint sensor",
+  "category": "sensor",
+  "summary": "A capacitive fingerprint module with an onboard GD32 microcontroller. It stores up to 100 templates and talks over a UART (Grove UART wiring).",
+  "interfaces": [
+   "UART"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.3V/5V (wiki Parameter table)"
+   ],
+   [
+    "Fingerprint template storage",
+    "Max. 100 (wiki Parameter table)"
+   ],
+   [
+    "Sensor resolution",
+    "508 DPI (wiki Parameter table)"
+   ],
+   [
+    "Sensor pixel",
+    "160*160 (wiki Parameter table)"
+   ],
+   [
+    "Match response time (1:N mode)",
+    "<350ms (wiki Parameter table)"
+   ],
+   [
+    "Match response time (1:1 mode)",
+    "<7ms (wiki Parameter table)"
+   ],
+   [
+    "Power consumption",
+    "Full speed: ≤40 mA; Sleep: ≤12uA (wiki Parameter table)"
+   ],
+   [
+    "Wiring (wiki table)",
+    "GND black, 5V or 3.3V red VCC, D3 white RX, D2 yellow TX"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (black lead).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply 3.3 V or 5 V (wiki Parameter table: Operating Voltage 3.3V/5V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "RX",
+    "name": "RX",
+    "kind": "sig_in",
+    "text": "Module serial input, white lead. The wiki's table puts it on D3 (the board's TX in the sketch).",
+    "tags": []
+   },
+   {
+    "id": "TX",
+    "name": "TX",
+    "kind": "sig_out",
+    "text": "Module serial output, yellow lead. The wiki's table puts it on D2 (the board's RX in the sketch).",
+    "tags": [],
+    "drives_v": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "fp_sensor",
+    "name": "Capacitive fingerprint sensor",
+    "text": "Capacitive fingerprint scanner (wiki name: Capacitive Fingerprint Sensor, GD32 controller)."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives the module's logic side as 3.3 V/5 V, but its UART signals are not stated as a level. Check the module's own datasheet before connecting it to a 5 V board without level shifting.",
+   "The wiki does not give the command protocol. The sketch only prints the bytes it receives; write the protocol from the vendor's manual before you expect enrolment or matching.",
+   "The white lead is the module's RX and the yellow lead is its TX. Cross them to the board: module TX to the board RX, module RX to the board TX."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "RX",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "TX",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove Capacitive Fingerprint Sensor",
+    "url": "https://wiki.seeedstudio.com/Grove-Capacitive-Fingerprint-Sensor/",
+    "used_for": "CPU GD32; Fingerprint Template Storage Max. 100; Connector Grove UART; Sensor Resolution 508 DPI; Sensor Pixel 160*160; Match Response Time(1 :N Mode) <350ms; Match Response Time(1:1 Mode) <7ms; Sensor Size Φ14.9mm; Frame Size Φ19mm; Power Consumption Full speed: ≤40 mA; Sleep: ≤12uA; Operating Voltage 3.3V/5V; wiring table GND black, 5V or 3.3V red VCC, D3 white RX, D2 yellow TX"
+   }
+  ],
+  "model_notes": "The wiki gives a 508 DPI sensor with a 160 x 160 pixel array, sensor size phi 14.9 mm and frame phi 19 mm. The board size is not given, so the outline is approximate. The sensor window is drawn as a disc. [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+  "code": {
+   "title": "Dump the fingerprint module's serial bytes",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/fingerprint_serial_dump/fingerprint_serial_dump.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-capacitive-fingerprint-sensor/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-capacitive-fingerprint-sensor/model.glb"
+ }
+}

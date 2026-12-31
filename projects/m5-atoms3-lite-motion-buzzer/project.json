@@ -1,0 +1,30 @@
+{
+  "id": "m5-atoms3-lite-motion-buzzer",
+  "title": "Motion chirp on M5AtomS3 Lite",
+  "summary": "A PIR sensor on an M5AtomS3 Lite chirps a buzzer and lights a LED for two seconds each time someone walks into view.",
+  "level": "beginner",
+  "board": "m5-atoms3-lite",
+  "parts": [
+    {"ref": "eye", "id": "seeed-grove-digital-pir"},
+    {"ref": "siren", "id": "passive-buzzer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "eye:VCC", "to": "P3V3"},
+    {"from": "eye:GND", "to": "GND_R"},
+    {"from": "eye:SIG", "to": "G5"},
+    {"from": "siren:PLUS", "to": "G6"},
+    {"from": "siren:MINUS", "to": "GND_G"},
+    {"from": "lamp:A", "to": "G2", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_G"}
+  ],
+  "steps": [
+    "Wire the PIR sensor: VCC to P3V3, GND to GND_R and SIG to G5. Wait about 30 seconds after power-up for it to settle.",
+    "Wire the buzzer: PLUS to G6 and MINUS to GND_G. Wire the LED: anode to G2 through 220 Ohm, cathode to GND_G.",
+    "Select the board M5 AtomS3 (esp32:esp32:m5stack_atoms3) and upload. No library is needed. The on-board button and RGB LED are not used.",
+    "Walk into view of the sensor. The buzzer chirps and the LED lights for two seconds.",
+    "Stay still: the sketch waits before it chirps again, so a person standing still does not keep it going.",
+    "Next: add a different chirp for each new movement, or count the movements on the Serial Monitor."
+  ],
+  "code": {"file": "code/m5_atoms3_lite_motion_buzzer/m5_atoms3_lite_motion_buzzer.ino", "fqbn": "esp32:esp32:m5stack_atoms3", "libraries": []}
+}

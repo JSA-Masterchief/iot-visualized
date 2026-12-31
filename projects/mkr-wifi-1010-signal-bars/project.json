@@ -1,0 +1,29 @@
+{
+  "id": "mkr-wifi-1010-signal-bars",
+  "title": "Wi-Fi signal bars on the MKR WiFi 1010",
+  "summary": "The MKR WiFi 1010 reads its own Wi-Fi signal strength and lights one, two or three LEDs like a phone's signal bars.",
+  "level": "beginner",
+  "board": "arduino-mkr-wifi-1010",
+  "parts": [
+    {"ref": "bar1", "id": "led-5mm"},
+    {"ref": "bar2", "id": "led-5mm"},
+    {"ref": "bar3", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "bar1:A", "to": "D2", "via": "220 Ohm"},
+    {"from": "bar1:K", "to": "GND"},
+    {"from": "bar2:A", "to": "D3", "via": "220 Ohm"},
+    {"from": "bar2:K", "to": "GND"},
+    {"from": "bar3:A", "to": "D4", "via": "220 Ohm"},
+    {"from": "bar3:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire three LEDs, each with a 220 Ohm resistor on the anode: the first to D2, the second to D3, the third to D4. All three cathodes go to GND.",
+    "In the sketch, set YOUR_WIFI_NAME and YOUR_WIFI_PASSWORD. Select the board Arduino MKR WiFi 1010 (arduino:samd:mkrwifi1010) and upload with the WiFiNINA library installed.",
+    "Open the Serial Monitor at 115200 baud. The board prints its signal strength in dBm every two seconds, for example -58 dBm.",
+    "Move the board closer to the router, or farther away behind a wall. More LEDs light as the signal gets stronger.",
+    "The sketch lights one LED at -75 dBm or better, two at -67 dBm or better, and three at -55 dBm or better. Check the thresholds against what you see in the monitor.",
+    "Next: if the board loses the network, the first LED blinks while it reconnects. Unplug the router for a moment to see it."
+  ],
+  "code": {"file": "code/mkr_wifi_1010_signal_bars/mkr_wifi_1010_signal_bars.ino", "fqbn": "arduino:samd:mkrwifi1010", "libraries": ["WiFiNINA"]}
+}

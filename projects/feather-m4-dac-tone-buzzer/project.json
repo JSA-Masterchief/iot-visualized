@@ -1,0 +1,27 @@
+{
+  "id": "feather-m4-dac-tone-buzzer",
+  "title": "DAC sine tones on the Feather M4",
+  "summary": "The Feather M4 Express's A0 DAC writes a sine wave into a passive buzzer. A pot on A1 sets the pitch from about 200 Hz to 1 kHz.",
+  "level": "intermediate",
+  "board": "adafruit-feather-m4-express",
+  "parts": [
+    {"ref": "speaker", "id": "passive-buzzer"},
+    {"ref": "pitch", "id": "potentiometer"}
+  ],
+  "wiring": [
+    {"from": "speaker:PLUS", "to": "A0"},
+    {"from": "speaker:MINUS", "to": "GND"},
+    {"from": "pitch:CCW", "to": "GND"},
+    {"from": "pitch:WIPER", "to": "A1"},
+    {"from": "pitch:CW", "to": "3V"}
+  ],
+  "steps": [
+    "Wire the passive buzzer from A0 (the DAC output) to GND. Wire the pot with its ends on GND and 3V, and its wiper on A1.",
+    "Select the board Adafruit Feather M4 Express (adafruit:samd:adafruit_feather_m4). No library is needed; the sketch writes the DAC directly.",
+    "Open the Serial Monitor at 115200 baud. The frequency in hertz prints as you turn the pot.",
+    "Turn the pot. The buzzer gives a tone that rises with the pot. The tone is quiet, because a passive buzzer has no amplifier and the DAC output is small.",
+    "The sketch sets analogWriteResolution(10), so the DAC has 1024 levels and the sine curve stays smooth.",
+    "Next: add a button on D5 that switches the wave between sine and a stepped square shape by changing the table."
+  ],
+  "code": {"file": "code/feather_m4_dac_tone_buzzer/feather_m4_dac_tone_buzzer.ino", "fqbn": "adafruit:samd:adafruit_feather_m4", "libraries": []}
+}

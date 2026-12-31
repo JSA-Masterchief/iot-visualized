@@ -1,0 +1,28 @@
+{
+  "id": "um-feathers3-pir-nightlight",
+  "title": "Motion night light on FeatherS3",
+  "summary": "A PIR sensor lights a WS2812 pixel on the FeatherS3 with a soft fade in when someone walks past, then fades it out again after about twenty seconds.",
+  "level": "beginner",
+  "board": "um-feathers3",
+  "parts": [
+    {"ref": "eye", "id": "seeed-grove-digital-pir"},
+    {"ref": "glow", "id": "dfrobot-ws2812-rgb"}
+  ],
+  "wiring": [
+    {"from": "eye:VCC", "to": "3V3_1"},
+    {"from": "eye:GND", "to": "GND_1"},
+    {"from": "eye:SIG", "to": "IO5"},
+    {"from": "glow:VCC", "to": "3V3_2"},
+    {"from": "glow:GND", "to": "GND_1"},
+    {"from": "glow:DI", "to": "IO6"}
+  ],
+  "steps": [
+    "Wire the PIR sensor: VCC to the 3V3_1 pad, GND to GND_1 and SIG to IO5. Wait about 30 seconds after power-up for it to settle.",
+    "Wire the WS2812 pixel: VCC to 3V3_2, GND to GND_1 and DI to IO6. The pixel is the night light.",
+    "Install Adafruit NeoPixel. Select the board UM FeatherS3 (esp32:esp32:um_feathers3) and upload the sketch.",
+    "Walk past the sensor. The pixel fades up to a warm glow over about one second.",
+    "Stay out of the way. The pixel fades down after roughly twenty seconds, so it does not stay on all night.",
+    "Next: change HOLD_MS in the sketch, or use a second pixel for a light that comes on at the door and another at the bed."
+  ],
+  "code": {"file": "code/um_feathers3_pir_nightlight/um_feathers3_pir_nightlight.ino", "fqbn": "esp32:esp32:um_feathers3", "libraries": ["Adafruit NeoPixel"]}
+}

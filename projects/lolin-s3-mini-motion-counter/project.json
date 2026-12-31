@@ -1,0 +1,29 @@
+{
+  "id": "lolin-s3-mini-motion-counter",
+  "title": "Motion counter on LOLIN S3 Mini",
+  "summary": "A Grove PIR motion sensor counts how many times someone walks past. The count and the time since the last motion show on a small OLED, and each new event is printed on the Serial Monitor.",
+  "level": "beginner",
+  "board": "lolin-s3-mini",
+  "parts": [
+    {"ref": "eye", "id": "seeed-grove-digital-pir"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "eye:VCC", "to": "3V3"},
+    {"from": "eye:GND", "to": "GND_1"},
+    {"from": "eye:SIG", "to": "4"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_2"},
+    {"from": "screen:SCL", "to": "9"},
+    {"from": "screen:SDA", "to": "8"}
+  ],
+  "steps": [
+    "Wire the PIR sensor: VCC to 3V3, GND to GND_1 and SIG to pin 4. The sensor needs a few seconds to settle after power-up.",
+    "Wire the OLED: VIN to 3V3, GND to GND_2, SCL to pin 9 and SDA to pin 8.",
+    "Install Adafruit SSD1306 and Adafruit GFX Library. Select the board LOLIN S3 Mini (esp32:esp32:lolin_s3_mini) and upload.",
+    "Wait about 30 seconds after power-up while the PIR settles, then walk in front of it. The count goes up by one.",
+    "Stand still for a while. The OLED shows the seconds since the last motion, which keeps growing.",
+    "Next: count only movements that last more than one second, or log the time of each event with millis()."
+  ],
+  "code": {"file": "code/lolin_s3_mini_motion_counter/lolin_s3_mini_motion_counter.ino", "fqbn": "esp32:esp32:lolin_s3_mini", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

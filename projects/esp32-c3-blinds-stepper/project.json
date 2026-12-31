@@ -1,0 +1,47 @@
+{
+  "id": "esp32-c3-blinds-stepper",
+  "title": "Motorised blind on ESP32-C3",
+  "summary": "A 28BYJ-48 stepper winds a roller blind up and down. Two buttons drive it, a reed switch on the bottom rail sets the zero point, and a LED shows it is moving.",
+  "level": "advanced",
+  "board": "esp32-c3-devkitm-1",
+  "parts": [
+    {"ref": "motor", "id": "stepper-28byj48"},
+    {"ref": "driver", "id": "uln2003a"},
+    {"ref": "up", "id": "push-button"},
+    {"ref": "down", "id": "push-button"},
+    {"ref": "zero", "id": "adafruit-reed-door-sensor"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "driver:IN1", "to": "J3_11"},
+    {"from": "driver:IN2", "to": "J3_10"},
+    {"from": "driver:IN3", "to": "J3_9"},
+    {"from": "driver:IN4", "to": "J3_8"},
+    {"from": "driver:E", "to": "J1_6"},
+    {"from": "driver:COM", "to": "J1_13"},
+    {"from": "driver:OUT1", "to": "motor:BLUE"},
+    {"from": "driver:OUT2", "to": "motor:PINK"},
+    {"from": "driver:OUT3", "to": "motor:YELLOW"},
+    {"from": "driver:OUT4", "to": "motor:ORANGE"},
+    {"from": "motor:RED", "to": "J1_14"},
+    {"from": "up:1a", "to": "J1_9"},
+    {"from": "up:2b", "to": "J1_1"},
+    {"from": "down:1a", "to": "J1_10"},
+    {"from": "down:2b", "to": "J1_1"},
+    {"from": "zero:WIRE_A", "to": "J1_5"},
+    {"from": "zero:WIRE_B", "to": "J1_8"},
+    {"from": "lamp:A", "to": "J1_11", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J1_12"}
+  ],
+  "steps": [
+    "Wire the driver: IN1 to GPIO4 (J3_11), IN2 to GPIO5 (J3_10), IN3 to GPIO6 (J3_9), IN4 to GPIO7 (J3_8). Connect COM to the 5 V pin (J1_13) and E to GND (J1_6).",
+    "Wire the motor to the driver's OUT pins: OUT1 to BLUE, OUT2 to PINK, OUT3 to YELLOW, OUT4 to ORANGE. The RED wire goes to 5 V (J1_14). Check the colour order on your motor's sticker; if it turns the wrong way, swap two wires.",
+    "Wire the up button (1a to GPIO0 at J1_9) and down button (1a to GPIO1 at J1_10), each with leg 2b to GND. Wire the reed switch between GPIO3 (J1_5) and GND (J1_8).",
+    "Wire the status LED: anode to GPIO10 (J1_11) through 220 Ohm, cathode to GND (J1_12). GPIO2, GPIO8 and GPIO9 are strapping pins, so none are used here.",
+    "Upload with ESP32C3 Dev Module selected. No library is needed. Open the Serial Monitor at 115200 baud to see the step count.",
+    "Hold the down button until the reed switch closes against a magnet on the bottom rail. The count resets to zero there, so the bottom is the zero point.",
+    "Hold up to wind the blind open. The LED lights while the motor moves. The sketch stops at the top limit so the cord cannot go past its end.",
+    "Next: save the step count in flash so the blind remembers its position after a power cut, or add a button that moves it to a set height."
+  ],
+  "code": {"file": "code/esp32_c3_blinds_stepper/esp32_c3_blinds_stepper.ino", "fqbn": "esp32:esp32:esp32c3", "libraries": []}
+}

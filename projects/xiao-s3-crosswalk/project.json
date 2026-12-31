@@ -1,0 +1,43 @@
+{
+  "id": "xiao-s3-crosswalk",
+  "title": "Pedestrian crossing on XIAO ESP32-S3",
+  "summary": "A pedestrian crossing with a request button, a DON'T WALK and WALK light, a 24-segment bargraph that counts the walk time down, and a buzzer that speeds up near the end. A pot sets how long the walk phase lasts.",
+  "level": "advanced",
+  "board": "seeed-xiao-esp32s3",
+  "parts": [
+    {"ref": "ask", "id": "push-button"},
+    {"ref": "stop", "id": "led-5mm"},
+    {"ref": "go", "id": "led-5mm"},
+    {"ref": "beep", "id": "passive-buzzer"},
+    {"ref": "bars", "id": "adafruit-bicolor-24-bargraph"},
+    {"ref": "dial", "id": "potentiometer"}
+  ],
+  "wiring": [
+    {"from": "ask:1a", "to": "D0"},
+    {"from": "ask:2b", "to": "GND"},
+    {"from": "stop:A", "to": "D1", "via": "220 Ohm"},
+    {"from": "stop:K", "to": "GND"},
+    {"from": "go:A", "to": "D3", "via": "220 Ohm"},
+    {"from": "go:K", "to": "GND"},
+    {"from": "beep:PLUS", "to": "D4"},
+    {"from": "beep:MINUS", "to": "GND"},
+    {"from": "bars:VCC", "to": "3V3"},
+    {"from": "bars:GND", "to": "GND"},
+    {"from": "bars:SDA", "to": "D8"},
+    {"from": "bars:SCL", "to": "D9"},
+    {"from": "dial:CW", "to": "3V3"},
+    {"from": "dial:CCW", "to": "GND"},
+    {"from": "dial:WIPER", "to": "D10"}
+  ],
+  "steps": [
+    "Wire the request button (leg 1a to D0, leg 2b to GND), the DON'T WALK LED (anode to D1 through 220 Ohm, cathode to GND) and the WALK LED (anode to D3 through 220 Ohm, cathode to GND). D2 is a strapping pin, so it is not used.",
+    "Wire the buzzer: PLUS to D4, MINUS to GND. Wire the bargraph: VCC to 3V3, GND to GND, SDA to D8 and SCL to D9.",
+    "Wire the pot: CW to 3V3, CCW to GND and the wiper to D10. It sets the walk time between 5 and 15 seconds.",
+    "Install Adafruit LED Backpack Library and Adafruit GFX Library. Select the board XIAO_ESP32S3 (esp32:esp32:XIAO_ESP32S3) and upload the sketch.",
+    "At rest the DON'T WALK LED is lit and the bargraph is empty. Press the request button. After three seconds the WALK LED lights and the bargraph counts down.",
+    "Watch the buzzer: it beeps slowly during the walk and faster in the last three seconds. Then DON'T WALK returns and the button is ignored for ten seconds.",
+    "Turn the pot and press the button again to hear a different walk time. The sketch reads the pot only when a walk starts, so one walk is never cut short.",
+    "Next: add a second request button for the other side of the road, or a daytime mode that turns the buzzer off."
+  ],
+  "code": {"file": "code/xiao_s3_crosswalk/xiao_s3_crosswalk.ino", "fqbn": "esp32:esp32:XIAO_ESP32S3", "libraries": ["Adafruit LED Backpack Library", "Adafruit GFX Library"]}
+}

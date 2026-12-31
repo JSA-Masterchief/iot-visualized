@@ -1,0 +1,33 @@
+{
+  "id": "nucleo-l476rg-bme280-oled-pages",
+  "title": "Weather pages on the Nucleo L476RG",
+  "summary": "A BME280 and a 128 x 32 OLED share the Nucleo-64 L476RG's I2C pins. A button on D2 flips the screen between temperature and humidity, and pressure with altitude.",
+  "level": "intermediate",
+  "board": "nucleo-l476rg",
+  "parts": [
+    {"ref": "air", "id": "bme280"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "page", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "air:VIN", "to": "3V3"},
+    {"from": "air:GND", "to": "GND_1"},
+    {"from": "air:SCK", "to": "D15"},
+    {"from": "air:SDI", "to": "D14"},
+    {"from": "oled:VIN", "to": "3V3"},
+    {"from": "oled:GND", "to": "GND_2"},
+    {"from": "oled:SCL", "to": "D15"},
+    {"from": "oled:SDA", "to": "D14"},
+    {"from": "page:1a", "to": "D2"},
+    {"from": "page:2b", "to": "GND_3"}
+  ],
+  "steps": [
+    "Wire the BME280 and the OLED to 3V3 and GND. Both share the I2C pins: D15 is SCL and D14 is SDA on the L476RG, which are the core's default Wire pins.",
+    "Wire the page button between D2 and GND_3. The sketch turns on the internal pull-up, so no resistor is needed.",
+    "Select the board Nucleo-64 L476RG (STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_L476RG) and install the Adafruit BME280 Library, Adafruit SSD1306 and Adafruit GFX Library when the Library Manager asks.",
+    "The screen shows temperature and humidity on page 1. Press the button and page 2 shows pressure and an estimated altitude.",
+    "Warm the sensor with your fingers. The temperature climbs on page 1 within a few seconds.",
+    "Next: set SEA_LEVEL_HPA to the local sea-level pressure from a weather report, so the altitude on page 2 becomes accurate for your town."
+  ],
+  "code": {"file": "code/nucleo_l476rg_bme280_oled_pages/nucleo_l476rg_bme280_oled_pages.ino", "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_L476RG", "libraries": ["Adafruit BME280 Library", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

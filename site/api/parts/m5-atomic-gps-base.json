@@ -1,0 +1,179 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-atomic-gps-base",
+  "name": "M5Stack Atomic GPS Base",
+  "category": "sensor",
+  "summary": "A GPS receiver base for the Atom hosts: an M8030-KT GNSS chip with built-in flash and a coin cell, sending NMEA-0183 sentences at 9600 baud on the Atomic bus.",
+  "interfaces": [
+   "UART"
+  ],
+  "specs": [
+   [
+    "SKU",
+    "A134"
+   ],
+   [
+    "GNSS chip",
+    "M8030-KT"
+   ],
+   [
+    "Number of Channels",
+    "72 search channels"
+   ],
+   [
+    "Update Rate",
+    "1-10Hz"
+   ],
+   [
+    "Accuracy",
+    "Horizontal: 2m"
+   ],
+   [
+    "Start Time",
+    "Cold Start: 26 seconds, Hot Start: 1 second"
+   ],
+   [
+    "Baud Rate",
+    "9600bps"
+   ],
+   [
+    "Output Protocol",
+    "NMEA-0183"
+   ],
+   [
+    "Product Size",
+    "48.0 x 24.0 x 17.5mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V on the Atomic bus (docs PinMap, bus position 1).",
+    "tags": [
+     "bus pin 1"
+    ],
+    "accepts": [
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "id": "NC_2",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Bus position 2: not connected on this base (docs PinMap: blank or NC).",
+    "tags": []
+   },
+   {
+    "id": "UART_TX",
+    "name": "UART_TX",
+    "kind": "io",
+    "text": "UART from the GNSS chip to the host (docs PinMap, bus position 3).",
+    "tags": [
+     "bus pin 3"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "NC_4",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Bus position 4: not connected on this base (docs PinMap: blank or NC).",
+    "tags": []
+   },
+   {
+    "id": "SPI_MOSI",
+    "name": "SPI_MOSI",
+    "kind": "io",
+    "text": "SPI line on the bus (docs PinMap, bus position 5). The docs' PinMap lists it; the GPS sketch does not use it.",
+    "tags": [
+     "bus pin 5"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V on the Atomic bus (docs PinMap, bus position 6). The Atom host supplies it.",
+    "tags": [
+     "bus pin 6"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "SPI_CLK",
+    "name": "SPI_CLK",
+    "kind": "io",
+    "text": "SPI line on the bus (docs PinMap, bus position 7). The GPS sketch does not use it.",
+    "tags": [
+     "bus pin 7"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground on the Atomic bus (docs PinMap, bus position 8).",
+    "tags": [
+     "bus pin 8"
+    ]
+   },
+   {
+    "id": "SPI_MISO",
+    "name": "SPI_MISO",
+    "kind": "io",
+    "text": "SPI line on the bus (docs PinMap, bus position 9). The GPS sketch does not use it.",
+    "tags": [
+     "bus pin 9"
+    ],
+    "drives_v": 0
+   }
+  ],
+  "parts": [
+   {
+    "id": "gnss",
+    "name": "M8030-KT GNSS chip",
+    "text": "The positioning chip with built-in flash and a coin cell (docs: M8030-KT). It keeps its settings when the power is off."
+   }
+  ],
+  "gotchas": [
+   "The docs give a cold start of 26 seconds: the first fix outdoors from a cold start takes that long.",
+   "The docs name the bus line UART_TX only: this base sends NMEA sentences and does not read commands in the docs' PinMap."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "esp32-devkitc:J2_1"
+   },
+   {
+    "pin": "GND",
+    "to": "esp32-devkitc:J3_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Atomic GPS Base",
+    "url": "https://docs.m5stack.com/en/atom/Atomic_GPS_Base",
+    "used_for": "SKU, Product Size, specifications and the Atomic-Bus PinMap table read from this page"
+   }
+  ],
+  "model_notes": "Overall size 48 x 24 x 17.5 mm is exact, from the docs Product Size. The nine Atomic-Bus pins are the docs' PinMap table in its order (odd numbers on the right, even on the left; the docs leave the top-left position blank). Their spacing and the parts on the board are placed by eye.",
+  "code": {
+   "title": "Atomic GPS Base: read NMEA sentences at 9600 baud",
+   "fqbn": "esp32:esp32:esp32",
+   "libraries": [],
+   "file": "code/atomic_gps_base_nmea/atomic_gps_base_nmea.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-atomic-gps-base/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-atomic-gps-base/model.glb"
+ }
+}

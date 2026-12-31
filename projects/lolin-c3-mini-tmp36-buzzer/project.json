@@ -1,0 +1,27 @@
+{
+  "id": "lolin-c3-mini-tmp36-buzzer",
+  "title": "Heat warning with a TMP36 on LOLIN C3 Mini",
+  "summary": "A TMP36 reads the room temperature on a LOLIN C3 Mini and the Serial Monitor prints it each second. Above 30 C a passive buzzer beeps as a heat warning.",
+  "level": "beginner",
+  "board": "lolin-c3-mini",
+  "parts": [
+    {"ref": "air", "id": "tmp36"},
+    {"ref": "siren", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "air:VS", "to": "3V3"},
+    {"from": "air:VOUT", "to": "0"},
+    {"from": "air:GND", "to": "GND"},
+    {"from": "siren:PLUS", "to": "4"},
+    {"from": "siren:MINUS", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the TMP36: VS to 3V3, VOUT to pin 0 (an analog input on this board) and GND to GND. Its flat face points toward you.",
+    "Wire the passive buzzer: PLUS to pin 4 and MINUS to GND.",
+    "Select the board LOLIN C3 Mini (esp32:esp32:lolin_c3_mini) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. It prints the temperature every second. A room near 22 C reads about 22.",
+    "Hold the sensor in your fingers: the number climbs. Above 30 C the buzzer beeps every two seconds.",
+    "Next: change WARN_C in the sketch, or average ten readings before you print them so the number is steadier."
+  ],
+  "code": {"file": "code/lolin_c3_mini_tmp36_buzzer/lolin_c3_mini_tmp36_buzzer.ino", "fqbn": "esp32:esp32:lolin_c3_mini", "libraries": []}
+}

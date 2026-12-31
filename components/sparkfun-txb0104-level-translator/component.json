@@ -1,0 +1,227 @@
+{
+ "id": "sparkfun-txb0104-level-translator",
+ "name": "TXB0104 voltage-level translator (SparkFun)",
+ "category": "module",
+ "summary": "A four-channel bidirectional level shifter with automatic direction sensing: connect a 1.2 V to 3.6 V device on side A and a 1.65 V to 5.5 V device on side B.",
+ "interfaces": [
+  "Level shifting"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "A port supply (VccA)",
+   "1.2 V to 3.6 V, never above VccB (product page, datasheet)"
+  ],
+  [
+   "B port supply (VccB)",
+   "1.65 V to 5.5 V (product page, datasheet)"
+  ],
+  [
+   "Channels",
+   "four, bidirectional, automatic direction (product page)"
+  ],
+  [
+   "Data rate",
+   "20 Mbps to 100 Mbps depending on the voltages (guide)"
+  ],
+  [
+   "Supply current",
+   "5 uA max (product page)"
+  ],
+  [
+   "Board",
+   "12.7 x 17.78 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "VCCA",
+   "name": "VccA",
+   "kind": "power",
+   "text": "Supply for the A port: 1.2 V to 3.6 V and not above VccB (product page).",
+   "tags": [],
+   "accepts": [
+    1.2,
+    3.6
+   ]
+  },
+  {
+   "id": "A4",
+   "name": "A4",
+   "kind": "io",
+   "text": "A port channel 4, referenced to VccA.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "A3",
+   "name": "A3",
+   "kind": "io",
+   "text": "A port channel 3, referenced to VccA.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "io",
+   "text": "A port channel 2, referenced to VccA.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "io",
+   "text": "A port channel 1, referenced to VccA.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "OE",
+   "name": "OE",
+   "kind": "sig_in",
+   "text": "Output enable, the same signal on both headers. The board's jumper holds it enabled by default (guide); low puts the outputs in high impedance.",
+   "tags": []
+  },
+  {
+   "id": "GND_B",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "VCCB",
+   "name": "VccB",
+   "kind": "power",
+   "text": "Supply for the B port: 1.65 V to 5.5 V (product page).",
+   "tags": [],
+   "accepts": [
+    1.65,
+    5.5
+   ]
+  },
+  {
+   "id": "B4",
+   "name": "B4",
+   "kind": "io",
+   "text": "B port channel 4, referenced to VccB.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "B3",
+   "name": "B3",
+   "kind": "io",
+   "text": "B port channel 3, referenced to VccB.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "B2",
+   "name": "B2",
+   "kind": "io",
+   "text": "B port channel 2, referenced to VccB.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "B1",
+   "name": "B1",
+   "kind": "io",
+   "text": "B port channel 1, referenced to VccB.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "OE_B",
+   "name": "OE",
+   "kind": "sig_in",
+   "text": "Output enable, the same signal on both headers. The board's jumper holds it enabled by default (guide); low puts the outputs in high impedance.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TXB0104",
+   "text": "The TXB0104 from Texas Instruments: a 4-bit bidirectional voltage-level translator with automatic direction sensing (product page)."
+  }
+ ],
+ "gotchas": [
+  "VccA must not exceed VccB (product page, datasheet).",
+  "The output enable jumper is closed by default, so both sides drive their signals all the time. Make sure both sides never drive one signal in opposite directions (guide).",
+  "If either supply is at GND, all outputs go high-impedance (datasheet).",
+  "The translator uses edge accelerators rather than a plain pull-up, so it does not suit open-drain buses such as I2C with heavy pull-ups."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file TXB0104_breakout.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 11771: TXB0104 voltage-level translator (SparkFun)",
+   "url": "https://www.sparkfun.com/products/11771",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/txb0104-level-shifter-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (TXB0104_breakout.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/TXB0104_breakout/c8bf609f801a894d4af649a7134cd0ecddab8fa3/Hardware/TXB0104_breakout.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: TXB0104_breakout",
+   "url": "https://github.com/sparkfun/TXB0104_breakout",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "TI TXB0104 datasheet (SparkFun copy)",
+   "url": "http://cdn.sparkfun.com/datasheets/BreakoutBoards/txb0104.pdf",
+   "used_for": "VCCA and VCCB ranges, pin functions"
+  },
+  {
+   "label": "SparkFun TXB0104 schematic (PDF)",
+   "url": "http://cdn.sparkfun.com/datasheets/BreakoutBoards/TXB0104_breakout.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Shift a 5 V signal down to 3.3 V",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/shift_signal/shift_signal.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCCA",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "VCCB",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "B1",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

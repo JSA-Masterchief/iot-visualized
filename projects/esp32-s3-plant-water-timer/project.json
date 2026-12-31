@@ -1,0 +1,48 @@
+{
+  "id": "esp32-s3-plant-water-timer",
+  "title": "Plant watering timer on ESP32-S3",
+  "summary": "A capacitive soil sensor and a BME280 watch a plant. When the soil gets dry, a relay switches a small pump from a 5 V pin on for a few seconds. A button waters by hand, and an OLED shows the readings.",
+  "level": "advanced",
+  "board": "esp32-s3-devkitc-1",
+  "parts": [
+    {"ref": "soil", "id": "dfrobot-capacitive-soil-sen0193"},
+    {"ref": "air", "id": "bme280"},
+    {"ref": "switch", "id": "dfrobot-gravity-digital-relay"},
+    {"ref": "pump", "id": "adafruit-submersible-pump"},
+    {"ref": "hand", "id": "push-button"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "soil:VCC", "to": "J1_1"},
+    {"from": "soil:GND_1", "to": "J1_22"},
+    {"from": "soil:SIG", "to": "J1_4"},
+    {"from": "air:VIN", "to": "J1_2"},
+    {"from": "air:GND", "to": "J3_21"},
+    {"from": "air:SCK", "to": "J1_15"},
+    {"from": "air:SDI", "to": "J1_16"},
+    {"from": "air:CS", "to": "J1_1", "tie": true},
+    {"from": "switch:VCC", "to": "J1_21"},
+    {"from": "switch:GND", "to": "J3_21"},
+    {"from": "switch:D", "to": "J1_5"},
+    {"from": "switch:COM", "to": "J3_21"},
+    {"from": "switch:NO", "to": "pump:LEAD_B"},
+    {"from": "pump:LEAD_A", "to": "J1_21"},
+    {"from": "hand:1a", "to": "J1_6"},
+    {"from": "hand:2b", "to": "J3_21"},
+    {"from": "screen:VIN", "to": "J1_1"},
+    {"from": "screen:GND", "to": "J1_22"},
+    {"from": "screen:SCL", "to": "J1_15"},
+    {"from": "screen:SDA", "to": "J1_16"}
+  ],
+  "steps": [
+    "Wire the soil sensor: VCC to 3.3 V (J1_1), GND to GND (J1_22) and SIG to GPIO4 (J1_4). GPIO4 is an ADC1 pin, so analogRead works while Wi-Fi is off.",
+    "Wire the BME280 on the shared I2C bus: VIN to 3.3 V (J1_2), GND to GND, SCK to GPIO9 (J1_15) and SDI to GPIO10 (J1_16). Tie CS to 3.3 V so the chip stays in I2C mode. It uses address 0x77.",
+    "Wire the relay module: VCC to the 5 V pin (J1_21), GND to GND, and the D input to GPIO5 (J1_5). Its contacts: COM to GND, and NO to the pump's LEAD_B. The pump's LEAD_A goes to 5 V.",
+    "Test the relay before you connect the pump. Put a meter across COM and NO, or run the sketch with the pump leads disconnected, and check that the relay clicks when you set RELAY_ON. Change RELAY_ON in the sketch if it clicks the wrong way round.",
+    "Wire the button (leg 1a to GPIO6, leg 2b to GND) and the OLED (VIN to 3.3 V, GND, SCL to GPIO9, SDA to GPIO10). Install Adafruit BME280 Library, Adafruit SSD1306 and Adafruit GFX Library.",
+    "Calibrate the soil sensor. Note the number on the Serial Monitor in air, then in a glass of water. Put those two numbers in AIR_RAW and WET_RAW, and the OLED shows a moisture percentage.",
+    "Upload and watch the OLED. Press the button to water for 5 seconds by hand. The pump only runs automatically when the soil is below 35 percent and it has been at least 10 minutes since the last watering.",
+    "Next: log each watering with its time from millis(), or use the BME280 humidity to skip watering on a very humid day."
+  ],
+  "code": {"file": "code/esp32_s3_plant_water_timer/esp32_s3_plant_water_timer.ino", "fqbn": "esp32:esp32:esp32s3", "libraries": ["Adafruit BME280 Library", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

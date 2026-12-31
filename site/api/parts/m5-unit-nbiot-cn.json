@@ -1,0 +1,138 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-unit-nbiot-cn",
+  "name": "M5Stack Unit NBIoT-CN",
+  "category": "wireless",
+  "summary": "A China NB-IoT Unit: a SIM7020C cellular module on PORT C, controlled over UART at 115200 baud with TCP, UDP, CoAP, MQTT and HTTP in its firmware.",
+  "interfaces": [
+   "UART",
+   "NB-IoT"
+  ],
+  "specs": [
+   [
+    "SKU",
+    "U112"
+   ],
+   [
+    "Communication module",
+    "SIM7020C"
+   ],
+   [
+    "Supported Cat-NB bands",
+    "B1/B3/B5/B8"
+   ],
+   [
+    "Network protocols",
+    "TCP/UDP/LWM2M/COAP/ MQTT/HTTP/HTTPS/ TLS/DTLS/DNS/NTP/ PING/OneNET/Telecom Cloud/Ayla Cloud*"
+   ],
+   [
+    "Communication method",
+    "UART 115200bps"
+   ],
+   [
+    "Net weight",
+    "12.8g"
+   ],
+   [
+    "Product Size",
+    "71.5 x 24 x 8mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give the port's 5V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "UART_RX",
+    "name": "UART_RX",
+    "kind": "sig_in",
+    "text": "UART receive on the Unit (yellow wire, docs: UART_RX). Connect it to the host's TX.",
+    "tags": [
+     "yellow wire"
+    ]
+   },
+   {
+    "id": "UART_TX",
+    "name": "UART_TX",
+    "kind": "sig_out",
+    "text": "UART transmit from the Unit (white wire, docs: UART_TX). Connect it to the host's RX.",
+    "tags": [
+     "white wire"
+    ],
+    "drives_v": 0
+   }
+  ],
+  "parts": [
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket for the port."
+   },
+   {
+    "id": "chip",
+    "name": "SIM7020C module",
+    "text": "The NB-IoT cellular module on the Unit (docs: SIM7020C, SIM7020 Series datasheet)."
+   }
+  ],
+  "gotchas": [
+   "The docs list bands B1, B3, B5 and B8 for Cat-NB. A network outside those bands will not register.",
+   "The module needs a SIM card and a network. The docs' application notes cover the AT command flow.",
+   "115200 baud is too fast for SoftwareSerial on an Uno to be reliable: use a board with a second hardware UART for real traffic."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "UART_TX",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "UART_RX",
+    "to": "arduino-uno-r3:D3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit NBIoT-CN",
+    "url": "https://docs.m5stack.com/en/unit/Unit_NBIoT-CN",
+    "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+   }
+  ],
+  "model_notes": "Overall size 71.5 x 24 x 8 mm: the width, depth and height are exact from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The chip on top and the port are placed by eye.",
+  "code": {
+   "title": "Unit NBIoT-CN: UART pins at 115200 baud (echo demo)",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/nbiot_cn_uart_echo/nbiot_cn_uart_echo.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-nbiot-cn/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-nbiot-cn/model.glb"
+ }
+}

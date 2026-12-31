@@ -1,0 +1,46 @@
+{
+  "id": "esp32-s3-rfid-attendance",
+  "title": "RFID attendance board on ESP32-S3",
+  "summary": "An RC522 card reader lets known cards open a green light and a short beep, while unknown cards get a red light. A button puts the board in learn mode to add a new card, and the list of cards is kept in flash.",
+  "level": "advanced",
+  "board": "esp32-s3-devkitc-1",
+  "parts": [
+    {"ref": "reader", "id": "joyit-rc522"},
+    {"ref": "learn", "id": "push-button"},
+    {"ref": "ok", "id": "led-5mm"},
+    {"ref": "no", "id": "led-5mm"},
+    {"ref": "beep", "id": "passive-buzzer"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "reader:VCC", "to": "J1_1"},
+    {"from": "reader:GND", "to": "J3_21"},
+    {"from": "reader:RST", "to": "J1_4"},
+    {"from": "reader:NSS", "to": "J1_5"},
+    {"from": "reader:MOSI", "to": "J1_17"},
+    {"from": "reader:MISO", "to": "J1_19"},
+    {"from": "reader:SCK", "to": "J1_18"},
+    {"from": "learn:1a", "to": "J1_6"},
+    {"from": "learn:2b", "to": "J3_21"},
+    {"from": "ok:A", "to": "J1_7", "via": "220 Ohm"},
+    {"from": "ok:K", "to": "J3_21"},
+    {"from": "no:A", "to": "J1_8", "via": "220 Ohm"},
+    {"from": "no:K", "to": "J3_21"},
+    {"from": "beep:PLUS", "to": "J1_9"},
+    {"from": "beep:MINUS", "to": "J3_21"},
+    {"from": "screen:VIN", "to": "J1_1"},
+    {"from": "screen:GND", "to": "J1_22"},
+    {"from": "screen:SCL", "to": "J1_15"},
+    {"from": "screen:SDA", "to": "J1_16"}
+  ],
+  "steps": [
+    "Wire the RC522 reader to the 3.3 V pin (J1_1) and GND (J3_21). Its SPI lines: RST to GPIO4 (J1_4), SDA/NSS to GPIO5 (J1_5), MOSI to GPIO11 (J1_17), MISO to GPIO13 (J1_19) and SCK to GPIO12 (J1_18). Leave IRQ open.",
+    "Wire the learn button (leg 1a to GPIO6, leg 2b to GND), the green LED on GPIO7 (J1_7), the red LED on GPIO15 (J1_8), each through 220 Ohm to GND, and the buzzer PLUS to GPIO16 (J1_9).",
+    "Wire the OLED: VIN to 3.3 V (J1_1), GND (J1_22), SCL to GPIO9 (J1_15) and SDA to GPIO10 (J1_16).",
+    "Install the MFRC522 library and Adafruit SSD1306 and Adafruit GFX Library. Select ESP32S3 Dev Module and upload. Hold a card to the reader: the OLED shows its ID.",
+    "Press the learn button, then hold a card. It is saved, and the OLED says ADDED. A card already in the list is not saved twice.",
+    "Hold a saved card: the green LED lights, the buzzer chirps and the OLED says WELCOME. An unknown card lights the red LED.",
+    "Next: write the time from the card scan into the saved record, or hold the learn button for 3 seconds to clear all cards."
+  ],
+  "code": {"file": "code/esp32_s3_rfid_attendance/esp32_s3_rfid_attendance.ino", "fqbn": "esp32:esp32:esp32s3", "libraries": ["MFRC522", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

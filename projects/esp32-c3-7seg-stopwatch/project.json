@@ -1,0 +1,32 @@
+{
+  "id": "esp32-c3-7seg-stopwatch",
+  "title": "Seven-segment stopwatch on ESP32-C3",
+  "summary": "A stopwatch with a 1.2 inch seven-segment display. One button starts and stops it, a second button resets it. The display shows minutes, seconds and a blinking colon.",
+  "level": "intermediate",
+  "board": "esp32-c3-devkitm-1",
+  "parts": [
+    {"ref": "digits", "id": "adafruit-7seg-backpack-1-2in"},
+    {"ref": "go", "id": "push-button"},
+    {"ref": "reset", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "digits:SCL", "to": "J3_10"},
+    {"from": "digits:SDA", "to": "J3_11"},
+    {"from": "digits:GND", "to": "J1_6"},
+    {"from": "digits:5V", "to": "J1_2"},
+    {"from": "digits:V_IO", "to": "J1_2"},
+    {"from": "go:1a", "to": "J3_8"},
+    {"from": "go:2b", "to": "J1_8"},
+    {"from": "reset:1a", "to": "J3_9"},
+    {"from": "reset:2b", "to": "J1_8"}
+  ],
+  "steps": [
+    "Wire the display backpack: SCL to GPIO5 (J3_10), SDA to GPIO4 (J3_11), GND to GND (J1_6) and both power pins (5V and V_IO) to 3.3 V (J1_2). The backpack accepts 3.3 V.",
+    "Wire the start/stop button: leg 1a to GPIO7 (J3_8) and leg 2b to GND (J1_8). Wire the reset button: leg 1a to GPIO6 (J3_9) and leg 2b to GND.",
+    "Install Adafruit LED Backpack Library and Adafruit GFX Library. Select ESP32C3 Dev Module and upload the sketch.",
+    "The display shows 0:00 with the colon. Press the start button: the seconds count up and the colon blinks.",
+    "Press start again to stop. Press the reset button while stopped to clear the display to 0:00.",
+    "Next: add a lap button that freezes the display for one second, or count down from a set time and beep at zero."
+  ],
+  "code": {"file": "code/esp32_c3_7seg_stopwatch/esp32_c3_7seg_stopwatch.ino", "fqbn": "esp32:esp32:esp32c3", "libraries": ["Adafruit LED Backpack Library", "Adafruit GFX Library"]}
+}

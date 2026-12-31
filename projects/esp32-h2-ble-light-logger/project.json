@@ -1,0 +1,28 @@
+{
+  "id": "esp32-h2-ble-light-logger",
+  "title": "Bluetooth light meter on ESP32-H2",
+  "summary": "A TEMT6000 light sensor on an ESP32-H2 sends the room brightness over Bluetooth Low Energy once a second. A phone app shows the number, and an LED lights while a phone is connected.",
+  "level": "beginner",
+  "board": "esp32-h2-devkitm-1",
+  "parts": [
+    {"ref": "eye", "id": "temt6000"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "eye:C", "to": "J1_1"},
+    {"from": "eye:E", "to": "J1_5"},
+    {"from": "eye:E", "to": "J1_13", "via": "10 kOhm"},
+    {"from": "lamp:A", "to": "J1_9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J1_15"}
+  ],
+  "steps": [
+    "Wire the TEMT6000: C (collector) to 3.3 V (J1_1), E (emitter) to GPIO2 (J1_5, an ADC pin), and E again to GND (J1_13) through a 10 kOhm resistor. The resistor turns the light current into a voltage.",
+    "Wire the status LED: anode to GPIO4 (J1_9) through 220 Ohm, cathode to GND (J1_15).",
+    "Select the board ESP32H2 Dev Module (esp32:esp32:esp32h2) and upload. The sketch uses the built-in BLE stack, so no library is needed.",
+    "On a phone, open nRF Connect and look for the name LightNode. Connect and read the characteristic. Turn on notify to see the value update each second.",
+    "Cover the sensor with your hand: the number drops. Shine a torch at it: the number rises to near 100.",
+    "The LED stays on while a phone is connected. If it stays off, check the pairing request on the phone.",
+    "Next: add a second characteristic that sends the lux estimate, or change the update rate with the delay at the end of loop()."
+  ],
+  "code": {"file": "code/esp32_h2_ble_light_logger/esp32_h2_ble_light_logger.ino", "fqbn": "esp32:esp32:esp32h2", "libraries": []}
+}

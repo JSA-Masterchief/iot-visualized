@@ -1,0 +1,132 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-xiao-rs485-expansion-board",
+  "name": "Seeed XIAO RS-485 expansion board V1.2",
+  "category": "module",
+  "summary": "An RS-485 expansion board for the Seeed XIAO. It uses a TP8485E-SR transceiver, runs on 5 V or 12 V input, and reaches up to 1,200 m on the bus. The XIAO drives it through D4 (TX), D5 (RX) and D2 (direction).",
+  "interfaces": [
+   "UART",
+   "RS-485"
+  ],
+  "max_input_v": 3.3,
+  "specs": [
+   [
+    "Transceiver",
+    "TP8485E-SR (wiki text)"
+   ],
+   [
+    "Distance",
+    "up to 1,200 m (wiki text)"
+   ],
+   [
+    "Power input",
+    "5V or 12V DC (wiki text)"
+   ],
+   [
+    "Signal map",
+    "RS485_TX to D4, RS485_RX to D5, RS485_DE to D2 (wiki text)"
+   ],
+   [
+    "Size",
+    "about the size of two XIAO boards (wiki text)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "io",
+    "text": "RS-485 A (non-inverting) terminal (wiki: three-pin terminal A, B, GND).",
+    "tags": []
+   },
+   {
+    "id": "B",
+    "name": "B",
+    "kind": "io",
+    "text": "RS-485 B (inverting) terminal (wiki: three-pin terminal A, B, GND).",
+    "tags": []
+   },
+   {
+    "id": "GND_RS485",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "RS-485 ground terminal (wiki: three-pin terminal A, B, GND).",
+    "tags": []
+   },
+   {
+    "id": "V5",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V terminal; output when the board supplies a device, input when it receives 5 V (wiki: 5V OUT/IN switch).",
+    "tags": [],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "V12",
+    "name": "12V",
+    "kind": "power",
+    "text": "12 V DC input terminal (wiki: supports 5V or 12V DC input; onboard circuit converts 12 V to 5 V).",
+    "tags": [],
+    "accepts": [
+     12.0,
+     12.0
+    ]
+   },
+   {
+    "id": "D2",
+    "name": "D2",
+    "kind": "io",
+    "text": "Direction control to the XIAO (wiki: RS485_DE to D2). LOW selects receive mode.",
+    "tags": []
+   },
+   {
+    "id": "D4",
+    "name": "D4",
+    "kind": "uart",
+    "text": "XIAO TX into the transceiver (wiki: RS485_TX to D4).",
+    "tags": []
+   },
+   {
+    "id": "D5",
+    "name": "D5",
+    "kind": "uart",
+    "text": "XIAO RX from the transceiver (wiki: RS485_RX to D5).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "rs485_board",
+    "name": "RS-485 expansion board",
+    "text": "Seeed XIAO RS-485 expansion board V1.2 with a TP8485E-SR transceiver."
+   }
+  ],
+  "gotchas": [
+   "The wiki says the direction pin D2 must be LOW to receive. Set it HIGH before you send, or use the board's hardware auto-direction (the wiki says the sketch then does not need to drive DE).",
+   "The wiki's example uses Serial1 on an ESP32-C3 with D5 as RX and D4 as TX. On an Uno or a SAMD21 XIAO the pins and the serial object differ.",
+   "The wiki says the 5V terminal is OUT or IN depending on the switch. Set the switch to match the wiring before you connect a supply to the 5V terminal."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "Seeed wiki: XIAO RS485 Expansion Board",
+    "url": "https://wiki.seeedstudio.com/XIAO-RS485-Expansion-Board/",
+    "used_for": "The XIAO RS-485 Expansion Board V1.2 uses the TP8485E-SR transceiver; RS485_TX to D4, RS485_RX to D5, RS485_DE to D2; up to 1,200 m (approximately 3,937 ft); 5V or 12V DC Input; two 3-Pin Terminals: RS-485 signals (A, B, GND) and power (INT, 5V, 12V); 5V OUT/IN switch; approximately the size of two XIAO boards; pinMode D2 OUTPUT, LOW selects receive mode"
+   }
+  ],
+  "model_notes": "The wiki names an INT terminal next to 5V and 12V but gives no voltage or function for it, so it is left out of the model. The wiki gives the signal map and the terminal names but no dimensioned drawing, so the outline (40 x 40 mm) and terminal positions are approximate. The XIAO header is not modelled; the three signal pins are placed in a row for the XIAO side. The transceiver is drawn as a block.",
+  "code": {
+   "title": "Receive RS-485 bytes on the XIAO ESP32-C3",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/rs485_xiao_esp32c3/rs485_xiao_esp32c3.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-xiao-rs485-expansion-board/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-xiao-rs485-expansion-board/model.glb"
+ }
+}

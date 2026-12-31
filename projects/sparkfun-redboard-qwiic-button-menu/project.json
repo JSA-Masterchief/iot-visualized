@@ -1,0 +1,40 @@
+{
+  "id": "sparkfun-redboard-qwiic-button-menu",
+  "title": "Button menu on the RedBoard Qwiic",
+  "summary": "A 16 x 2 RGB LCD on a SparkFun RedBoard Qwiic makes a three-screen menu. A button steps through the screens, a pot sets a servo's angle, and the buzzer clicks on every press.",
+  "level": "advanced",
+  "board": "sparkfun-redboard-qwiic",
+  "parts": [
+    {"ref": "screen", "id": "dfrobot-lcd1602-i2c"},
+    {"ref": "menu", "id": "push-button"},
+    {"ref": "knob", "id": "potentiometer"},
+    {"ref": "arm", "id": "servo-sg90"},
+    {"ref": "click", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "screen:VCC", "to": "5V"},
+    {"from": "screen:GND", "to": "GND_1"},
+    {"from": "screen:SCL", "to": "SCL"},
+    {"from": "screen:SDA", "to": "SDA"},
+    {"from": "menu:1a", "to": "D2"},
+    {"from": "menu:2b", "to": "GND_2"},
+    {"from": "knob:CCW", "to": "GND_2"},
+    {"from": "knob:WIPER", "to": "A0"},
+    {"from": "knob:CW", "to": "5V"},
+    {"from": "arm:VCC", "to": "5V"},
+    {"from": "arm:SIG", "to": "D9"},
+    {"from": "arm:GND", "to": "GND_3"},
+    {"from": "click:PLUS", "to": "D8"},
+    {"from": "click:MINUS", "to": "GND_3"}
+  ],
+  "steps": [
+    "Wire the LCD to 5V, GND_1, SCL and SDA. Wire the menu button between D2 and GND_2. The sketch turns on the internal pull-up, so no resistor is needed.",
+    "Wire the pot: CCW to GND_2, wiper to A0, CW to 5V. Wire the servo: red to 5V, signal to D9, brown to GND_3. Wire the passive buzzer between D8 and GND_3.",
+    "Select the board SparkFun RedBoard Qwiic (arduino:avr:uno). Install DFRobot_RGBLCD1602 and Servo when the Library Manager asks.",
+    "Upload the sketch. The LCD shows MENU. Press the button to step to the SERVO screen and then the READINGS screen, and back to MENU. The buzzer clicks on each press.",
+    "On the SERVO screen, turn the pot. The servo arm follows it, and the LCD shows the angle from 0 to 180 degrees.",
+    "On the READINGS screen the LCD shows the raw A0 value from 0 to 1023. Compare it with the angle to see how the sketch scales the pot.",
+    "Hold the button for one second to jump back to the MENU screen from any screen. The LCD backlight changes colour on each screen."
+  ],
+  "code": {"file": "code/sparkfun_redboard_qwiic_button_menu/sparkfun_redboard_qwiic_button_menu.ino", "fqbn": "arduino:avr:uno", "libraries": ["DFRobot_RGBLCD1602", "Servo"]}
+}

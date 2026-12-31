@@ -1,0 +1,27 @@
+{
+  "id": "nucleo-g431rb-timer-breathing-led",
+  "title": "Timer-driven breathing LED on the Nucleo G431RB",
+  "summary": "A hardware timer on the Nucleo-64 G431RB ticks a thousand times a second and steps an LED's brightness up and down. A pot on A0 sets how fast it breathes.",
+  "level": "intermediate",
+  "board": "nucleo-g431rb",
+  "parts": [
+    {"ref": "speed", "id": "potentiometer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "speed:CCW", "to": "GND_1"},
+    {"from": "speed:WIPER", "to": "A0"},
+    {"from": "speed:CW", "to": "3V3"},
+    {"from": "lamp:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the pot: CCW to GND_1, wiper to A0, CW to 3V3. Wire the LED from D9, through 220 Ohm, to GND_2. D9 is a PWM pin on this board.",
+    "Select the board Nucleo-64 G431RB (STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_G431RB) and upload the sketch. The STM32 core already includes the timer library.",
+    "The timer interrupt runs every millisecond and moves the brightness one step. The main loop only reads the pot and writes the PWM value, so the timing does not depend on the loop.",
+    "Turn the pot to the left for a fast breath and to the right for a slow one. The Serial Monitor at 115200 baud prints the approximate length of a half breath, from about 255 ms up to about 1530 ms.",
+    "If the LED never changes, check the wiper wire on A0 and that the pot's two ends are on GND_1 and 3V3.",
+    "Next: change setOverflow to 100 Hz. Each brightness step now takes 10 ms instead of 1 ms, so the breath becomes slower and more jerky."
+  ],
+  "code": {"file": "code/nucleo_g431rb_timer_breathing_led/nucleo_g431rb_timer_breathing_led.ino", "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_G431RB", "libraries": []}
+}

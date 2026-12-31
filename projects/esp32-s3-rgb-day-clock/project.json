@@ -1,0 +1,23 @@
+{
+  "id": "esp32-s3-rgb-day-clock",
+  "title": "Time-of-day light on ESP32-S3",
+  "summary": "A DS3231 keeps the time, and the ESP32-S3's own RGB LED shows the time of day as a colour: deep blue at night, warm at breakfast, white at midday and orange in the evening.",
+  "level": "intermediate",
+  "board": "esp32-s3-devkitc-1",
+  "parts": [{"ref": "clock", "id": "ds3231"}],
+  "wiring": [
+    {"from": "clock:Vin", "to": "J1_1"},
+    {"from": "clock:GND", "to": "J3_21"},
+    {"from": "clock:SCL", "to": "J1_15"},
+    {"from": "clock:SDA", "to": "J1_16"}
+  ],
+  "steps": [
+    "Wire the DS3231: Vin to 3.3 V (J1_1), GND to GND (J3_21), SCL to GPIO9 (J1_15) and SDA to GPIO10 (J1_16). The module has its own pull-ups.",
+    "Install the RTClib library. Select the board ESP32S3 Dev Module (esp32:esp32:esp32s3) and upload the sketch. No other wiring is needed: the colour LED is on the board, on GPIO48.",
+    "The first upload sets the RTC clock to the computer's time. Open the Serial Monitor at 115200 baud to see the time it reads back.",
+    "Watch the board LED. Its colour follows the hour: deep blue at night, warm orange-white at breakfast, white during the day and orange in the evening.",
+    "Unplug the USB cable for a minute and plug it in again. The DS3231 keeps time on its own coin-cell battery, so the clock is still right if the coin cell is fitted.",
+    "Next: change the colour ranges in the sketch to match your own day, or add a second DS3231 reading and compare the two clocks."
+  ],
+  "code": {"file": "code/esp32_s3_rgb_day_clock/esp32_s3_rgb_day_clock.ino", "fqbn": "esp32:esp32:esp32s3", "libraries": ["RTClib"]}
+}

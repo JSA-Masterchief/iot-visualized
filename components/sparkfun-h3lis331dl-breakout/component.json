@@ -1,0 +1,174 @@
+{
+ "id": "sparkfun-h3lis331dl-breakout",
+ "name": "H3LIS331DL high-g accelerometer breakout (SparkFun)",
+ "category": "sensor",
+ "summary": "A high-g three-axis accelerometer from ST that reads up to 400 g and survives 10,000 g shocks, over I2C or SPI.",
+ "interfaces": [
+  "I2C",
+  "SPI"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.16 V to 3.6 V (product page, datasheet)"
+  ],
+  [
+   "Full scales",
+   "+/-100, +/-200 and +/-400 g, dynamically selectable (product page)"
+  ],
+  [
+   "Output",
+   "16-bit data output, up to 1 kHz (product page)"
+  ],
+  [
+   "Shock survivability",
+   "10000 g (product page)"
+  ],
+  [
+   "Board",
+   "20.32 x 20.32 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "3V3",
+   "name": "3.3V",
+   "kind": "power",
+   "text": "3.3 V supply in. This board has no regulator: give it 3.3 V, not 5 V.",
+   "tags": [],
+   "accepts": [
+    2.16,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": []
+  },
+  {
+   "id": "INT1",
+   "name": "INT1",
+   "kind": "sig_out",
+   "text": "Interrupt 1 output (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "INT2",
+   "name": "INT2",
+   "kind": "sig_out",
+   "text": "Interrupt 2 output (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "SA0",
+   "name": "SA0",
+   "kind": "io",
+   "text": "I2C address select (SA0, datasheet); in SPI mode it is the MISO pin (guide). Leave it alone for I2C.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "SPI chip select; unused in I2C mode, where it must be tied high (datasheet, guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "H3LIS331DL",
+   "text": "The H3LIS331DL from STMicroelectronics: a low-power high-g 3-axis accelerometer (product page)."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V part (2.16 V to 3.6 V). Without a level shifter do not use it with 5 V signals; the guide says it needs voltage translation on 5 V boards.",
+  "The board has I2C pull-ups with an isolation jumper (guide). When using I2C, CS must be tied high (datasheet): the CS jumper does this and stays closed unless you want SPI.",
+  "SA0 is the I2C address select: with the datasheet's SA0 grounded the address is 0x18, high it is 0x19. In SPI mode it becomes MISO (guide).",
+  "It reads 100 to 400 g and is not good at detecting small changes (product page): use a normal accelerometer for tilt."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Tri_Axis_Accel_Breakout-H3LIS331DL.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 14480: H3LIS331DL high-g accelerometer breakout (SparkFun)",
+   "url": "https://www.sparkfun.com/products/14480",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/h3lis331dl-accelerometer-breakout-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Tri_Axis_Accel_Breakout-H3LIS331DL.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/Triple_Axis_Accelerometer_Breakout-H3LIS331DL/590c1f0456ccbf6477d14c1ba242aed148eae6fb/Hardware/SparkFun_Tri_Axis_Accel_Breakout-H3LIS331DL.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: Triple_Axis_Accelerometer_Breakout-H3LIS331DL",
+   "url": "https://github.com/sparkfun/Triple_Axis_Accelerometer_Breakout-H3LIS331DL",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "ST H3LIS331DL datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/c/6/5/8/d/en.DM00053090.pdf",
+   "used_for": "supply range, I2C address, CS high for I2C"
+  },
+  {
+   "label": "SparkFun H3LIS331DL breakout schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/d/2/c/d/3/SparkFun_Tri_Axis_Accel_Breakout-H3LIS331DL.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

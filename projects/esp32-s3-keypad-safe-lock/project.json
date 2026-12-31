@@ -1,0 +1,49 @@
+{
+  "id": "esp32-s3-keypad-safe-lock",
+  "title": "Keypad safe lock on ESP32-S3",
+  "summary": "A 4x4 keypad opens a servo latch when the PIN is right. Three wrong tries lock the keypad for 10 seconds, the PIN can be changed from a menu, and the PIN is saved in flash so it survives a power cut.",
+  "level": "advanced",
+  "board": "esp32-s3-devkitc-1",
+  "parts": [
+    {"ref": "pad", "id": "adafruit-keypad-4x4"},
+    {"ref": "latch", "id": "servo-sg90"},
+    {"ref": "beep", "id": "passive-buzzer"},
+    {"ref": "ok", "id": "led-5mm"},
+    {"ref": "no", "id": "led-5mm"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "pad:R1", "to": "J1_4"},
+    {"from": "pad:R2", "to": "J1_5"},
+    {"from": "pad:R3", "to": "J1_6"},
+    {"from": "pad:R4", "to": "J1_7"},
+    {"from": "pad:C1", "to": "J1_8"},
+    {"from": "pad:C2", "to": "J1_9"},
+    {"from": "pad:C3", "to": "J1_10"},
+    {"from": "pad:C4", "to": "J1_11"},
+    {"from": "latch:VCC", "to": "J1_21"},
+    {"from": "latch:GND", "to": "J1_22"},
+    {"from": "latch:SIG", "to": "J3_4"},
+    {"from": "beep:PLUS", "to": "J3_5"},
+    {"from": "beep:MINUS", "to": "J3_1"},
+    {"from": "ok:A", "to": "J3_6", "via": "220 Ohm"},
+    {"from": "ok:K", "to": "J3_1"},
+    {"from": "no:A", "to": "J3_7", "via": "220 Ohm"},
+    {"from": "no:K", "to": "J3_1"},
+    {"from": "screen:VIN", "to": "J1_1"},
+    {"from": "screen:GND", "to": "J1_22"},
+    {"from": "screen:SCL", "to": "J1_15"},
+    {"from": "screen:SDA", "to": "J1_16"}
+  ],
+  "steps": [
+    "Wire the keypad first. Rows R1 to R4 go to GPIO4, GPIO5, GPIO6 and GPIO7 (J1_4 to J1_7). Columns C1 to C4 go to GPIO15, GPIO16, GPIO17 and GPIO18 (J1_8 to J1_11). The keypad has no power pin.",
+    "Wire the servo latch: VCC to the 5 V pin (J1_21), GND to GND (J1_22) and SIG to GPIO1 (J3_4). The SG90 needs 5 V; its signal line can stay at 3.3 V.",
+    "Wire the buzzer (PLUS to GPIO2 at J3_5, MINUS to GND) and the two LEDs: the green LED anode to GPIO42 (J3_6) and the red LED anode to GPIO41 (J3_7), each through 220 Ohm, with both cathodes to GND (J3_1).",
+    "Wire the OLED: VIN to 3.3 V (J1_1), GND to GND, SCL to GPIO9 (J1_15) and SDA to GPIO10 (J1_16). Install Keypad, Adafruit SSD1306 and Adafruit GFX Library, select ESP32S3 Dev Module and upload.",
+    "Test the keypad alone first: type 1234 then # and the screen should show UNLOCKED, the servo should turn to 90 degrees and the green LED should light. The door relocks by itself after 5 seconds.",
+    "Test a wrong PIN three times. The red LED lights, the buzzer sounds, and the keypad refuses input for 10 seconds. Stop the servo from pushing hard against the latch while you test.",
+    "Change the PIN: press C, type the old PIN and #, then type the new PIN and # twice. The new PIN is saved in flash with Preferences, so it stays after a reset.",
+    "Next: add a log of wrong tries in the Preferences store, or a second code for a guest that only opens the lock but cannot change the PIN."
+  ],
+  "code": {"file": "code/esp32_s3_keypad_safe_lock/esp32_s3_keypad_safe_lock.ino", "fqbn": "esp32:esp32:esp32s3", "libraries": ["Keypad", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

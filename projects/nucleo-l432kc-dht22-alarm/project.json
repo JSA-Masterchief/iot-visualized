@@ -1,0 +1,31 @@
+{
+  "id": "nucleo-l432kc-dht22-alarm",
+  "title": "Humidity alarm on the Nucleo L432KC",
+  "summary": "A DHT22 on a Nucleo-32 L432KC reads the room. When the humidity goes over 65 percent, an LED lights and a passive buzzer beeps.",
+  "level": "beginner",
+  "board": "nucleo-l432kc",
+  "parts": [
+    {"ref": "sensor", "id": "dht22"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "beeper", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "sensor:VDD", "to": "3V3"},
+    {"from": "sensor:DATA", "to": "D2"},
+    {"from": "sensor:DATA", "to": "3V3", "via": "10 kOhm"},
+    {"from": "sensor:GND", "to": "GND_1"},
+    {"from": "lamp:A", "to": "D3", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"},
+    {"from": "beeper:PLUS", "to": "D9"},
+    {"from": "beeper:MINUS", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the DHT22: VDD to 3V3, DATA to D2, GND to GND_1. Add the 10 kOhm pull-up between DATA and 3V3. Wire the LED from D3, through 220 Ohm, to GND_2 and the passive buzzer between D9 and GND_2.",
+    "Select the board Nucleo-32 L432KC (STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC) and install the DHT sensor library and Adafruit Unified Sensor when the Library Manager asks.",
+    "Open the Serial Monitor at 115200 baud. The humidity and temperature print about every two seconds.",
+    "Breathe on the sensor. Above 65 % the LED lights and the buzzer beeps. Let the humidity fall below 60 % and both stop.",
+    "The 60 to 65 % gap is deliberate. Without it, the alarm would switch on and off each time the reading wobbled around one value.",
+    "Next: add a second, quieter tone for the first 5 % above the limit, so you can tell a warning from an alarm."
+  ],
+  "code": {"file": "code/nucleo_l432kc_dht22_alarm/nucleo_l432kc_dht22_alarm.ino", "fqbn": "STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC", "libraries": ["DHT sensor library", "Adafruit Unified Sensor"]}
+}

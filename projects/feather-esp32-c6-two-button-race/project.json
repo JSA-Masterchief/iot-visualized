@@ -1,0 +1,33 @@
+{
+  "id": "feather-esp32-c6-two-button-race",
+  "title": "Two-player reaction race on Feather ESP32-C6",
+  "summary": "Two players each have a button and an LED. After a random wait the LEDs light, and the first press wins. The Serial Monitor prints each player's reaction time in milliseconds.",
+  "level": "beginner",
+  "board": "adafruit-feather-esp32-c6",
+  "parts": [
+    {"ref": "p1", "id": "push-button"},
+    {"ref": "p2", "id": "push-button"},
+    {"ref": "l1", "id": "led-5mm"},
+    {"ref": "l2", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "p1:1a", "to": "D14"},
+    {"from": "p1:2b", "to": "GND"},
+    {"from": "p2:1a", "to": "D7"},
+    {"from": "p2:2b", "to": "GND"},
+    {"from": "l1:A", "to": "D0", "via": "220 Ohm"},
+    {"from": "l1:K", "to": "GND"},
+    {"from": "l2:A", "to": "A4", "via": "220 Ohm"},
+    {"from": "l2:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire player 1's button: leg 1a to D14 and leg 2b to GND. Wire player 2's button: leg 1a to D7 and leg 2b to GND.",
+    "Wire player 1's LED: anode to D0 through 220 Ohm, cathode to GND. Wire player 2's LED: anode to A4 through 220 Ohm, cathode to GND.",
+    "Select the board Adafruit Feather ESP32-C6 (esp32:esp32:adafruit_feather_esp32c6) and upload. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Wait for READY, then watch both LEDs. After a random wait both light up: press your button as fast as you can.",
+    "The first player to press wins. The winner's LED stays on and the Serial Monitor prints the reaction time in milliseconds.",
+    "A press before the lights come on is a false start, and the round is cancelled.",
+    "Next: track the best time for each player in a variable, or add a third player on another pin."
+  ],
+  "code": {"file": "code/feather_esp32_c6_two_button_race/feather_esp32_c6_two_button_race.ino", "fqbn": "esp32:esp32:adafruit_feather_esp32c6", "libraries": []}
+}

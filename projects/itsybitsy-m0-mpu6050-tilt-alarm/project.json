@@ -1,0 +1,31 @@
+{
+  "id": "itsybitsy-m0-mpu6050-tilt-alarm",
+  "title": "Tilt alarm on the ItsyBitsy M0",
+  "summary": "An MPU-6050 motion sensor on an ItsyBitsy M0 measures how far a box or drawer is tilted. Past 45 degrees an LED lights and a buzzer sounds.",
+  "level": "beginner",
+  "board": "adafruit-itsybitsy-m0-express",
+  "parts": [
+    {"ref": "motion", "id": "mpu6050"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "beeper", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "motion:VIN", "to": "3V3"},
+    {"from": "motion:GND", "to": "GND"},
+    {"from": "motion:SCL", "to": "SCL"},
+    {"from": "motion:SDA", "to": "SDA"},
+    {"from": "lamp:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"},
+    {"from": "beeper:PLUS", "to": "D10"},
+    {"from": "beeper:MINUS", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the MPU-6050 to 3V3, GND, SCL and SDA. Wire the LED from D9 through 220 Ohm to GND, and the passive buzzer between D10 and GND.",
+    "Select the board Adafruit ItsyBitsy M0 Express (adafruit:samd:adafruit_itsybitsy_m0). Install Adafruit MPU6050 and Adafruit Unified Sensor when the Library Manager asks.",
+    "Lay the board flat and open the Serial Monitor at 115200 baud. The tilt angle prints as zero.",
+    "Tilt the board slowly. The angle grows, and at 45 degrees the LED lights and the buzzer beeps.",
+    "The sketch takes the angle from the accelerometer alone, so it ignores spin. Shake the board and the angle may jump a little, which is expected.",
+    "Next: stop the alarm only after the board has been flat for two seconds, so it does not flicker at the limit."
+  ],
+  "code": {"file": "code/itsybitsy_m0_mpu6050_tilt_alarm/itsybitsy_m0_mpu6050_tilt_alarm.ino", "fqbn": "adafruit:samd:adafruit_itsybitsy_m0", "libraries": ["Adafruit MPU6050", "Adafruit Unified Sensor"]}
+}

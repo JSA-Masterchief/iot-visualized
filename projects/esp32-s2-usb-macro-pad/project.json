@@ -1,0 +1,35 @@
+{
+  "id": "esp32-s2-usb-macro-pad",
+  "title": "USB macro pad on ESP32-S2",
+  "summary": "Four buttons on an ESP32-S2 act as a USB keyboard: each press sends a shortcut such as copy or paste. The S2 uses its own USB port, so no driver is needed on the computer.",
+  "level": "intermediate",
+  "board": "esp32-s2-devkitm-1",
+  "parts": [
+    {"ref": "b1", "id": "push-button"},
+    {"ref": "b2", "id": "push-button"},
+    {"ref": "b3", "id": "push-button"},
+    {"ref": "b4", "id": "push-button"},
+    {"ref": "led", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "b1:1a", "to": "J1_3"},
+    {"from": "b1:2b", "to": "J1_21"},
+    {"from": "b2:1a", "to": "J1_4"},
+    {"from": "b2:2b", "to": "J1_21"},
+    {"from": "b3:1a", "to": "J1_5"},
+    {"from": "b3:2b", "to": "J1_21"},
+    {"from": "b4:1a", "to": "J1_6"},
+    {"from": "b4:2b", "to": "J1_21"},
+    {"from": "led:A", "to": "J1_7", "via": "220 Ohm"},
+    {"from": "led:K", "to": "J1_21"}
+  ],
+  "steps": [
+    "Wire the four buttons: leg 1a of each button goes to GPIO1 (J1_3), GPIO2 (J1_4), GPIO3 (J1_5) and GPIO4 (J1_6). The opposite leg 2b of every button goes to GND (J1_21).",
+    "Wire the status LED: its anode goes to GPIO5 (J1_7) through 220 Ohm, and its cathode goes to GND. The LED lights while a key is being sent.",
+    "Select the board ESP32S2 Dev Module (esp32:esp32:esp32s2). Set Tools > USB Mode to USB-OTG (TinyUSB) so the board acts as a keyboard, then upload the sketch.",
+    "Unplug and plug the board back in. Open a text editor on the computer. Press button 4 and it types a short line of text. The other buttons press Ctrl+C, Ctrl+V and Ctrl+Z.",
+    "Serial output is off in this mode, so check the behaviour in an editor instead. If the board types nothing, re-check that USB Mode is set to USB-OTG and upload again.",
+    "Next: change the keys in the switch statement. You can send F5, the arrow keys, or a whole word, and you can add a fifth button on GPIO7."
+  ],
+  "code": {"file": "code/esp32_s2_usb_macro_pad/esp32_s2_usb_macro_pad.ino", "fqbn": "esp32:esp32:esp32s2", "libraries": []}
+}

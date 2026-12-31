@@ -1,0 +1,21 @@
+{
+  "id": "zero-dac-breathing-lamp",
+  "title": "Breathing lamp on the Zero's DAC",
+  "summary": "An LED on the Arduino Zero's A0 pin fades up and down in a smooth sine curve, driven by the board's real 10-bit DAC.",
+  "level": "beginner",
+  "board": "arduino-zero",
+  "parts": [{"ref": "lamp", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "lamp:A", "to": "A0", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_1"}
+  ],
+  "steps": [
+    "Wire the LED: its long leg (anode) goes to A0 through a 220 Ohm resistor, and its short leg (cathode) goes to GND_1.",
+    "A0 on the Arduino Zero is a real DAC, not a PWM pin. It gives a voltage between 0 and 3.3 V, so the LED fades smoothly without flicker.",
+    "Select the board Arduino Zero (Programming Port) (arduino:samd:arduino_zero_edbg) and upload the sketch. The Arduino SAMD core is already installed. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Each line shows one of the 64 steps of the sine curve, from step 0 to step 63, and the cycle repeats every three seconds.",
+    "The sketch calls analogWriteResolution(10) first. The DAC then takes values from 0 to 1023. With the default 8 bits, the values above 255 would be clipped and the top of the breath would look flat.",
+    "Next: change PERIOD_MS to 6000 for a slower breath, then add a second LED on a PWM pin to see the difference between DAC and PWM."
+  ],
+  "code": {"file": "code/zero_dac_breathing_lamp/zero_dac_breathing_lamp.ino", "fqbn": "arduino:samd:arduino_zero_edbg", "libraries": []}
+}

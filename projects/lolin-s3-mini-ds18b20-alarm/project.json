@@ -1,0 +1,45 @@
+{
+  "id": "lolin-s3-mini-ds18b20-alarm",
+  "title": "Temperature alarm on LOLIN S3 Mini",
+  "summary": "A DS18B20 probe reads the temperature, a pot sets the alarm limit, and an OLED shows the reading. Above the limit a red LED lights and the buzzer sounds. A button shows the limit and saves it to flash.",
+  "level": "advanced",
+  "board": "lolin-s3-mini",
+  "parts": [
+    {"ref": "probe", "id": "ds18b20"},
+    {"ref": "dial", "id": "potentiometer"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "warn", "id": "led-5mm"},
+    {"ref": "siren", "id": "passive-buzzer"},
+    {"ref": "save", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "probe:VDD", "to": "3V3"},
+    {"from": "probe:GND", "to": "GND_1"},
+    {"from": "probe:DQ", "to": "4"},
+    {"from": "probe:DQ", "to": "3V3", "via": "4.7 kOhm"},
+    {"from": "dial:CW", "to": "3V3"},
+    {"from": "dial:CCW", "to": "GND_1"},
+    {"from": "dial:WIPER", "to": "1"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_2"},
+    {"from": "screen:SCL", "to": "9"},
+    {"from": "screen:SDA", "to": "8"},
+    {"from": "warn:A", "to": "5", "via": "220 Ohm"},
+    {"from": "warn:K", "to": "GND_1"},
+    {"from": "siren:PLUS", "to": "6"},
+    {"from": "siren:MINUS", "to": "GND_1"},
+    {"from": "save:1a", "to": "7"},
+    {"from": "save:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the DS18B20 probe: VDD to 3V3, GND to GND_1 and DQ to pin 4. Add a 4.7 kOhm pull-up from DQ to 3V3, which the one-wire bus needs.",
+    "Wire the pot for the alarm limit: CW to 3V3, CCW to GND_1 and the wiper to pin 1, which is an analog input on this board.",
+    "Wire the OLED: VIN to 3V3, GND to GND_2, SCL to pin 9 and SDA to pin 8. Wire the warning LED (anode to pin 5 through 220 Ohm, cathode to GND_1) and the buzzer (PLUS to pin 6, MINUS to GND_1).",
+    "Wire the save button: leg 1a to pin 7 and leg 2b to GND_2. Install OneWire, DallasTemperature, Adafruit SSD1306 and Adafruit GFX Library. Select the board LOLIN S3 Mini (esp32:esp32:lolin_s3_mini) and upload.",
+    "The OLED shows the probe temperature and the limit. Turn the pot: the limit changes between 15 and 40 C. Warm the probe in your fingers and the reading climbs.",
+    "When the temperature passes the limit, the red LED lights and the buzzer beeps. Cool the probe to clear the alarm.",
+    "Press the button to show the saved limit, then hold it for two seconds to save the pot's current value. The value stays after a reset.",
+    "Next: add a second alarm for a low limit, or change the buzzer to a rising tone so it is easier to notice."
+  ],
+  "code": {"file": "code/lolin_s3_mini_ds18b20_alarm/lolin_s3_mini_ds18b20_alarm.ino", "fqbn": "esp32:esp32:lolin_s3_mini", "libraries": ["OneWire", "DallasTemperature", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

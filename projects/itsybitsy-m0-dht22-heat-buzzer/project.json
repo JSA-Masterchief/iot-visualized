@@ -1,0 +1,31 @@
+{
+  "id": "itsybitsy-m0-dht22-heat-buzzer",
+  "title": "Heat warning on the ItsyBitsy M0",
+  "summary": "A DHT22 reads the room temperature on an ItsyBitsy M0. Above 28 C an LED lights and a buzzer beeps.",
+  "level": "beginner",
+  "board": "adafruit-itsybitsy-m0-express",
+  "parts": [
+    {"ref": "sensor", "id": "dht22"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "beeper", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "sensor:VDD", "to": "3V3"},
+    {"from": "sensor:DATA", "to": "D2"},
+    {"from": "sensor:DATA", "to": "3V3", "via": "10 kOhm"},
+    {"from": "sensor:GND", "to": "GND"},
+    {"from": "lamp:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"},
+    {"from": "beeper:PLUS", "to": "D10"},
+    {"from": "beeper:MINUS", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the DHT22: VDD to 3V3, DATA to D2, and GND to GND. Add the 10 kOhm pull-up between DATA and 3V3 that the sensor needs.",
+    "Wire the LED with its anode to D9 through 220 Ohm and its cathode to GND. Wire the passive buzzer's plus leg to D10 and its minus leg to GND.",
+    "Select the board Adafruit ItsyBitsy M0 Express (adafruit:samd:adafruit_itsybitsy_m0). Install the DHT sensor library and Adafruit Unified Sensor when the Library Manager asks.",
+    "Upload and open the Serial Monitor at 115200 baud. A reading prints about every two seconds, with the temperature in Celsius.",
+    "Warm the sensor gently with your fingers. Above 28 C the LED lights and the buzzer beeps. Let it cool and both stop.",
+    "Do not use D5 for this build. On this board D5 is an output-only pin shifted up to the VHI voltage, so it is not a plain 3.3 V pin."
+  ],
+  "code": {"file": "code/itsybitsy_m0_heat_buzzer/itsybitsy_m0_heat_buzzer.ino", "fqbn": "adafruit:samd:adafruit_itsybitsy_m0", "libraries": ["DHT sensor library", "Adafruit Unified Sensor"]}
+}

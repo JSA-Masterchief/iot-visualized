@@ -1,0 +1,29 @@
+{
+  "id": "nucleo-f401re-reaction-timer",
+  "title": "Reaction timer on the Nucleo F401RE",
+  "summary": "An LED on the Nucleo-64 F401RE lights after a random wait. Press the button as fast as you can, and the board prints your reaction time in milliseconds. Pressing early makes the buzzer sound a false start.",
+  "level": "intermediate",
+  "board": "nucleo-f401re",
+  "parts": [
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "press", "id": "push-button"},
+    {"ref": "beeper", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "lamp:A", "to": "D8", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_1"},
+    {"from": "press:1a", "to": "D2"},
+    {"from": "press:2b", "to": "GND_1"},
+    {"from": "beeper:PLUS", "to": "D9"},
+    {"from": "beeper:MINUS", "to": "GND_1"}
+  ],
+  "steps": [
+    "Wire the LED from D8, through 220 Ohm, to GND_1. Wire the button between D2 and GND_1. Wire the passive buzzer between D9 and GND_1.",
+    "Select the board Nucleo-64 F401RE (STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE) and upload. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Press the button to start a round. The LED lights after a random wait of two to five seconds.",
+    "Press the button as soon as the LED lights. The monitor prints the reaction time in milliseconds, and the buzzer gives a short click.",
+    "Press the button before the LED lights and the buzzer sounds a false start. The round restarts.",
+    "Next: keep the best time in a variable and print it with each new round, so you can try to beat your record."
+  ],
+  "code": {"file": "code/nucleo_f401re_reaction_timer/nucleo_f401re_reaction_timer.ino", "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE", "libraries": []}
+}

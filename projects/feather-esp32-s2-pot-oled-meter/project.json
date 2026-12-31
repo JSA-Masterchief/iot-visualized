@@ -1,0 +1,46 @@
+{
+  "id": "feather-esp32-s2-pot-oled-meter",
+  "title": "Pot meter with modes on Feather ESP32-S2",
+  "summary": "A potentiometer is a meter on a Feather ESP32-S2: its position shows as a bar on the OLED and as three LEDs. A button cycles between a live bar, a percent view and a min/max view. The buzzer warns near the top.",
+  "level": "advanced",
+  "board": "adafruit-feather-esp32-s2",
+  "parts": [
+    {"ref": "dial", "id": "potentiometer"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "lamp1", "id": "led-5mm"},
+    {"ref": "lamp2", "id": "led-5mm"},
+    {"ref": "lamp3", "id": "led-5mm"},
+    {"ref": "mode", "id": "push-button"},
+    {"ref": "beep", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "dial:CW", "to": "3V"},
+    {"from": "dial:CCW", "to": "GND"},
+    {"from": "dial:WIPER", "to": "A0"},
+    {"from": "screen:VIN", "to": "3V"},
+    {"from": "screen:GND", "to": "GND"},
+    {"from": "screen:SCL", "to": "SCL"},
+    {"from": "screen:SDA", "to": "SDA"},
+    {"from": "lamp1:A", "to": "13", "via": "220 Ohm"},
+    {"from": "lamp1:K", "to": "GND"},
+    {"from": "lamp2:A", "to": "12", "via": "220 Ohm"},
+    {"from": "lamp2:K", "to": "GND"},
+    {"from": "lamp3:A", "to": "11", "via": "220 Ohm"},
+    {"from": "lamp3:K", "to": "GND"},
+    {"from": "mode:1a", "to": "9"},
+    {"from": "mode:2b", "to": "GND"},
+    {"from": "beep:PLUS", "to": "6"},
+    {"from": "beep:MINUS", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the pot: CW to 3V, CCW to GND and the wiper to A0. The pot is the only input, so turning it is the whole test.",
+    "Wire the OLED: VIN to 3V, GND, SCL to SCL and SDA to SDA. These are the Feather's I2C pins, so the sketch uses the default Wire bus.",
+    "Wire three LEDs (13, 12 and 11, each anode through 220 Ohm, cathodes to GND), the mode button (leg 1a to pin 9, leg 2b to GND) and the buzzer (PLUS to pin 6, MINUS to GND).",
+    "Install Adafruit SSD1306 and Adafruit GFX Library. Select the board Adafruit Feather ESP32-S2 (esp32:esp32:adafruit_feather_esp32s2) and upload.",
+    "Turn the pot. The OLED shows a bar that follows it, and the LEDs light at one third, two thirds and full.",
+    "Press the mode button to switch to the percent view, then to the min and max view. Hold the button for two seconds in the min/max view to clear the minimum and maximum.",
+    "Turn the pot above 90 percent: the buzzer chirps. This is a simple over-range warning you can use for any sensor range.",
+    "Next: change the LED pins to a bar of ten LEDs with a shift register, or save the min and max to flash so they survive a reset."
+  ],
+  "code": {"file": "code/feather_esp32_s2_pot_oled_meter/feather_esp32_s2_pot_oled_meter.ino", "fqbn": "esp32:esp32:adafruit_feather_esp32s2", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

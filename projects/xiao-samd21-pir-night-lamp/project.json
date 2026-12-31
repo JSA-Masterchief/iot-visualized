@@ -1,0 +1,41 @@
+{
+  "id": "xiao-samd21-pir-night-lamp",
+  "title": "PIR night lamp on the XIAO SAMD21",
+  "summary": "A PIR sensor lights a lamp for a set time when someone walks in after dark. A light sensor stops it in daylight, a pot sets the on time from 5 to 60 seconds, and a button holds the lamp on.",
+  "level": "advanced",
+  "board": "seeed-xiao-samd21",
+  "parts": [
+    {"ref": "eye", "id": "hc-sr501"},
+    {"ref": "light", "id": "bh1750"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "timer", "id": "potentiometer"},
+    {"ref": "hold", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "eye:VCC", "to": "5V"},
+    {"from": "eye:OUT", "to": "D0"},
+    {"from": "eye:GND", "to": "GND"},
+    {"from": "light:VIN", "to": "3V3"},
+    {"from": "light:GND", "to": "GND"},
+    {"from": "light:SCL", "to": "D5"},
+    {"from": "light:SDA", "to": "D4"},
+    {"from": "lamp:A", "to": "D2", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"},
+    {"from": "timer:CCW", "to": "GND"},
+    {"from": "timer:WIPER", "to": "D1"},
+    {"from": "timer:CW", "to": "3V3"},
+    {"from": "hold:1a", "to": "D3"},
+    {"from": "hold:2b", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the PIR sensor: VCC to the 5V pin, OUT to D0, GND to GND. The sensor's output is 3.3 V, which the XIAO reads safely.",
+    "Wire the BH1750 to 3V3, GND, D5 (SCL) and D4 (SDA). Wire the lamp from D2 through 220 Ohm to GND.",
+    "Wire the timer pot: CCW to GND, wiper to D1, CW to 3V3. Wire the hold button between D3 and GND.",
+    "Select the board Seeed XIAO SAMD21 (Seeeduino:samd:seeed_XIAO_m0). Install the BH1750 library when the Library Manager asks, then upload.",
+    "Cover the light sensor and wave a hand in front of the PIR. The lamp lights for the time the pot sets, then goes out.",
+    "Uncover the light sensor and wave again. The lamp stays off, because it is daylight and there is no need for it.",
+    "Press the hold button to keep the lamp on whatever the sensors say. Press again to return to automatic.",
+    "Next: make the lamp fade out over the last five seconds of its on time, so it does not switch off in one step."
+  ],
+  "code": {"file": "code/xiao_samd21_pir_night_lamp/xiao_samd21_pir_night_lamp.ino", "fqbn": "Seeeduino:samd:seeed_XIAO_m0", "libraries": ["BH1750"]}
+}

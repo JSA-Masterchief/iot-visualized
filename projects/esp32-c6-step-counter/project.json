@@ -1,0 +1,42 @@
+{
+  "id": "esp32-c6-step-counter",
+  "title": "Step counter on ESP32-C6",
+  "summary": "A LIS3DH accelerometer on the wrist or belt counts steps from the peaks of the motion. The OLED shows steps and distance, a button resets the count, and the buzzer and LED celebrate when the daily goal is reached.",
+  "level": "advanced",
+  "board": "esp32-c6-devkitc-1",
+  "parts": [
+    {"ref": "motion", "id": "lis3dh"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "beep", "id": "passive-buzzer"},
+    {"ref": "cheer", "id": "led-5mm"},
+    {"ref": "reset", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "motion:Vin", "to": "J1_1"},
+    {"from": "motion:GND", "to": "J3_1"},
+    {"from": "motion:SCL", "to": "J3_5"},
+    {"from": "motion:SDA", "to": "J3_6"},
+    {"from": "motion:CS", "to": "J1_1", "tie": true},
+    {"from": "screen:VIN", "to": "J1_1"},
+    {"from": "screen:GND", "to": "J3_1"},
+    {"from": "screen:SCL", "to": "J3_5"},
+    {"from": "screen:SDA", "to": "J3_6"},
+    {"from": "beep:PLUS", "to": "J1_11"},
+    {"from": "beep:MINUS", "to": "J3_12"},
+    {"from": "cheer:A", "to": "J3_9", "via": "220 Ohm"},
+    {"from": "cheer:K", "to": "J3_12"},
+    {"from": "reset:1a", "to": "J1_8"},
+    {"from": "reset:2b", "to": "J1_15"}
+  ],
+  "steps": [
+    "Wire the LIS3DH on the I2C bus: Vin to 3.3 V (J1_1), GND to GND (J3_1), SCL to GPIO23 (J3_5) and SDA to GPIO22 (J3_6). Tie CS to 3.3 V so the chip uses I2C.",
+    "Wire the OLED on the same two I2C lines: VIN to 3.3 V, GND, SCL and SDA as above.",
+    "Wire the buzzer (PLUS to GPIO11 at J1_11, MINUS to GND), the goal LED (anode to GPIO19 at J3_9 through 220 Ohm, cathode to GND) and the reset button (leg 1a to GPIO1 at J1_8, leg 2b to GND).",
+    "Install Adafruit LIS3DH, Adafruit Unified Sensor, Adafruit SSD1306 and Adafruit GFX Library. Select ESP32C6 Dev Module and upload. Keep the board still for two seconds at start.",
+    "Clip the board to a belt or put it in a pocket. Walk ten steps. The OLED should count each step once; the threshold stops a single bump from counting twice.",
+    "Press the reset button to clear the count. The count and the goal are saved in flash, so they survive a restart. The distance is steps times the stride length in the sketch.",
+    "When the count reaches the goal (1000 steps), the buzzer plays a short tune and the LED stays on until you reset.",
+    "Next: change STRIDE_M to match your own stride, or add a second display page that shows the last seven days of counts."
+  ],
+  "code": {"file": "code/esp32_c6_step_counter/esp32_c6_step_counter.ino", "fqbn": "esp32:esp32:esp32c6", "libraries": ["Adafruit LIS3DH", "Adafruit Unified Sensor", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

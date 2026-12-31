@@ -1,0 +1,45 @@
+{
+  "id": "feather-m4-minmax-climate-logger",
+  "title": "Min and max climate logger on the Feather M4",
+  "summary": "An SHT31 and a BH1750 on a Feather M4 Express record the lowest and highest temperature, humidity and light since the last reset. A 128 x 32 OLED pages through them, a button resets the records, and an LED blinks whenever a new record is set.",
+  "level": "advanced",
+  "board": "adafruit-feather-m4-express",
+  "parts": [
+    {"ref": "air", "id": "sht31"},
+    {"ref": "light", "id": "bh1750"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "page", "id": "push-button"},
+    {"ref": "reset", "id": "push-button"},
+    {"ref": "flash", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "air:VIN", "to": "3V"},
+    {"from": "air:GND", "to": "GND"},
+    {"from": "air:SCL", "to": "SCL"},
+    {"from": "air:SDA", "to": "SDA"},
+    {"from": "light:VIN", "to": "3V"},
+    {"from": "light:GND", "to": "GND"},
+    {"from": "light:SCL", "to": "SCL"},
+    {"from": "light:SDA", "to": "SDA"},
+    {"from": "screen:VIN", "to": "3V"},
+    {"from": "screen:GND", "to": "GND"},
+    {"from": "screen:SCL", "to": "SCL"},
+    {"from": "screen:SDA", "to": "SDA"},
+    {"from": "page:1a", "to": "D5"},
+    {"from": "page:2b", "to": "GND"},
+    {"from": "reset:1a", "to": "D6"},
+    {"from": "reset:2b", "to": "GND"},
+    {"from": "flash:A", "to": "D11", "via": "220 Ohm"},
+    {"from": "flash:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the SHT31, the BH1750 and the OLED to 3V, GND, SCL and SDA. All three share the I2C bus, and each has its own address.",
+    "Wire the page button between D5 and GND, the reset button between D6 and GND, and the flash LED from D11 through 220 Ohm to GND.",
+    "Select the board Adafruit Feather M4 Express (adafruit:samd:adafruit_feather_m4). Install the Adafruit SHT31 Library and BH1750 and the Adafruit SSD1306 and Adafruit GFX Library, then upload.",
+    "The OLED shows page 1 with the current and record temperatures, and page 2 with humidity and light. Press the page button to move between them.",
+    "Warm the SHT31 with your fingers. The maximum temperature climbs and the flash LED blinks once for each new record.",
+    "Press the reset button. The records go back to the current values, so the minimum and maximum start again from now.",
+    "Next: add a microSD breakout and save the records to a file, so they survive a power cut. Until then they reset every time the board restarts."
+  ],
+  "code": {"file": "code/feather_m4_minmax_climate_logger/feather_m4_minmax_climate_logger.ino", "fqbn": "adafruit:samd:adafruit_feather_m4", "libraries": ["Adafruit SHT31 Library", "BH1750", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

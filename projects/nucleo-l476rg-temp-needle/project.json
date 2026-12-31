@@ -1,0 +1,29 @@
+{
+  "id": "nucleo-l476rg-temp-needle",
+  "title": "Temperature needle on the Nucleo L476RG",
+  "summary": "A DHT22 reads the room on a Nucleo-64 L476RG, and an SG90 servo turns a needle to show the temperature on a dial, from 15 C at the left stop to 35 C at the right.",
+  "level": "beginner",
+  "board": "nucleo-l476rg",
+  "parts": [
+    {"ref": "sensor", "id": "dht22"},
+    {"ref": "needle", "id": "servo-sg90"}
+  ],
+  "wiring": [
+    {"from": "sensor:VDD", "to": "3V3"},
+    {"from": "sensor:DATA", "to": "D2"},
+    {"from": "sensor:DATA", "to": "3V3", "via": "10 kOhm"},
+    {"from": "sensor:GND", "to": "GND_1"},
+    {"from": "needle:VCC", "to": "5V"},
+    {"from": "needle:SIG", "to": "D9"},
+    {"from": "needle:GND", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the DHT22: VDD to 3V3, DATA to D2, GND to GND_1, and the 10 kOhm pull-up between DATA and 3V3.",
+    "Wire the servo: red to 5V, signal to D9, brown to GND_2. The servo needs 5 V, and the sensor stays on 3V3.",
+    "Select the board Nucleo-64 L476RG (STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_L476RG). Install the DHT sensor library, Adafruit Unified Sensor and Servo when the Library Manager asks.",
+    "Upload and open the Serial Monitor at 115200 baud. The temperature prints about every two seconds, and the needle moves to match it.",
+    "Warm the sensor with your fingers. The needle turns towards the right; at 35 C or more it stops at the far end of the dial.",
+    "Next: mark the dial with paper numbers at 15, 20, 25, 30 and 35 C, and adjust TEMP_LOW and TEMP_HIGH until the needle lines up with them."
+  ],
+  "code": {"file": "code/nucleo_l476rg_temp_needle/nucleo_l476rg_temp_needle.ino", "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_L476RG", "libraries": ["DHT sensor library", "Adafruit Unified Sensor", "Servo"]}
+}

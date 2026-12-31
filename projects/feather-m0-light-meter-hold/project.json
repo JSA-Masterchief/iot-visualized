@@ -1,0 +1,33 @@
+{
+  "id": "feather-m0-light-meter-hold",
+  "title": "Light meter with hold button",
+  "summary": "A BH1750 light sensor and a 128 x 32 OLED share the Feather M0's I2C bus. A button freezes the reading on the screen.",
+  "level": "intermediate",
+  "board": "adafruit-feather-m0-express",
+  "parts": [
+    {"ref": "lux", "id": "bh1750"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "hold", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "lux:VIN", "to": "3V3"},
+    {"from": "lux:GND", "to": "GND_1"},
+    {"from": "lux:SCL", "to": "SCL"},
+    {"from": "lux:SDA", "to": "SDA"},
+    {"from": "oled:VIN", "to": "3V3"},
+    {"from": "oled:GND", "to": "GND_2"},
+    {"from": "oled:SCL", "to": "SCL"},
+    {"from": "oled:SDA", "to": "SDA"},
+    {"from": "hold:1a", "to": "D6"},
+    {"from": "hold:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the BH1750 and the OLED to the same two I2C pins, SCL and SDA. Both take power from 3V3 and ground from GND. Each device has its own address, so they do not clash.",
+    "Wire the hold button between D6 and GND_2. The sketch turns on the internal pull-up, so no resistor is needed.",
+    "Select the board Adafruit Feather M0 Express (adafruit:samd:adafruit_feather_m0_express) and upload the sketch. Install the libraries the Library Manager asks for.",
+    "The screen shows the lux value in large numbers and updates twice a second. Cover the sensor with your hand: the number should drop to near zero.",
+    "Press the hold button. The screen shows HOLD and the reading stops changing. Press again to go back to live readings.",
+    "Next: draw a bar under the number that fills up to 1000 lux, so you can read the light level without reading the digits."
+  ],
+  "code": {"file": "code/feather_m0_light_meter_hold/feather_m0_light_meter_hold.ino", "fqbn": "adafruit:samd:adafruit_feather_m0_express", "libraries": ["BH1750", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

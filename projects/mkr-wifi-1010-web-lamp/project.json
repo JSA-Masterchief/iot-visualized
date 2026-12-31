@@ -1,0 +1,30 @@
+{
+  "id": "mkr-wifi-1010-web-lamp",
+  "title": "Web-controlled lamp on the MKR WiFi 1010",
+  "summary": "An MKR WiFi 1010 runs a small web page on your home network. The page switches an LED on and off, and a potentiometer sets its brightness. A button on the board does the same from the wall.",
+  "level": "intermediate",
+  "board": "arduino-mkr-wifi-1010",
+  "parts": [
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "switch", "id": "push-button"},
+    {"ref": "dimmer", "id": "potentiometer"}
+  ],
+  "wiring": [
+    {"from": "lamp:A", "to": "D5", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"},
+    {"from": "switch:1a", "to": "D4"},
+    {"from": "switch:2b", "to": "GND"},
+    {"from": "dimmer:CCW", "to": "GND"},
+    {"from": "dimmer:WIPER", "to": "A0"},
+    {"from": "dimmer:CW", "to": "3V3"}
+  ],
+  "steps": [
+    "Wire the LED to D5 through 220 Ohm, with its cathode on GND. Wire the button between D4 and GND. Wire the pot with CCW on GND, the wiper on A0 and CW on 3V3.",
+    "In the sketch, replace YOUR_WIFI_NAME and YOUR_WIFI_PASSWORD with your own network. The MKR WiFi 1010 only works on 2.4 GHz networks.",
+    "Select the board Arduino MKR WiFi 1010 (arduino:samd:mkrwifi1010) and upload the sketch. Install the WiFiNINA library when the Library Manager asks.",
+    "Open the Serial Monitor at 115200 baud. When the board joins your network it prints its IP address. Type that address into a browser on the same network.",
+    "On the web page, press ON and OFF to switch the LED. Turn the pot and reload the page: the brightness value changes with it. The button on D4 toggles the lamp too.",
+    "Next: add a /status path that returns the brightness as plain text, so a script on your PC can read it."
+  ],
+  "code": {"file": "code/mkr_wifi_1010_web_lamp/mkr_wifi_1010_web_lamp.ino", "fqbn": "arduino:samd:mkrwifi1010", "libraries": ["WiFiNINA"]}
+}

@@ -1,0 +1,28 @@
+{
+  "id": "esp32-h2-ble-servo-remote",
+  "title": "Bluetooth servo remote on ESP32-H2",
+  "summary": "A phone app writes an angle to the ESP32-H2 over Bluetooth Low Energy, and a micro servo turns to it. The status LED shows the link, and the sketch moves the servo slowly so it does not jerk.",
+  "level": "intermediate",
+  "board": "esp32-h2-devkitm-1",
+  "parts": [
+    {"ref": "arm", "id": "servo-sg90"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "arm:VCC", "to": "J1_14"},
+    {"from": "arm:GND", "to": "J1_15"},
+    {"from": "arm:SIG", "to": "J1_6"},
+    {"from": "lamp:A", "to": "J1_9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J1_13"}
+  ],
+  "steps": [
+    "Wire the servo: VCC to the 5 V pin (J1_14), GND to GND (J1_15) and SIG to GPIO3 (J1_6). The servo needs 5 V; its signal line can stay at 3.3 V.",
+    "Wire the status LED: anode to GPIO4 (J1_9) through 220 Ohm, cathode to GND (J1_13).",
+    "Select ESP32H2 Dev Module (esp32:esp32:esp32h2) and upload. No library is needed.",
+    "On a phone, open nRF Connect, look for ServoNode, connect and open the write characteristic. Write a value from 0 to 180 as a hex byte: 00 for the left end, B4 for the right end, 5A for the middle.",
+    "The servo turns to that angle slowly. The LED lights while the phone is connected.",
+    "Write a value outside 0 to 180: the sketch clamps it to the limit, so the servo never goes past its stop.",
+    "Next: send a second characteristic with the last angle so the app can show it, or save the last angle to flash so the servo starts there after a reset."
+  ],
+  "code": {"file": "code/esp32_h2_ble_servo_remote/esp32_h2_ble_servo_remote.ino", "fqbn": "esp32:esp32:esp32h2", "libraries": []}
+}

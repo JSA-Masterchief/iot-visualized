@@ -1,0 +1,33 @@
+{
+  "id": "m5-stamp-c3-soil-bargraph",
+  "title": "Soil level lights on M5Stamp C3",
+  "summary": "A capacitive soil sensor on an M5Stamp C3 lights one, two or three LEDs to show how wet the soil is: all three lit means the soil is wet, none means dry and time to water.",
+  "level": "beginner",
+  "board": "m5-stamp-c3",
+  "parts": [
+    {"ref": "soil", "id": "dfrobot-capacitive-soil-sen0193"},
+    {"ref": "l1", "id": "led-5mm"},
+    {"ref": "l2", "id": "led-5mm"},
+    {"ref": "l3", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "soil:GND_1", "to": "GND_L"},
+    {"from": "soil:VCC", "to": "3V3"},
+    {"from": "soil:SIG", "to": "G1"},
+    {"from": "l1:A", "to": "G4", "via": "220 Ohm"},
+    {"from": "l1:K", "to": "GND_L2"},
+    {"from": "l2:A", "to": "G5", "via": "220 Ohm"},
+    {"from": "l2:K", "to": "GND_L2"},
+    {"from": "l3:A", "to": "G6", "via": "220 Ohm"},
+    {"from": "l3:K", "to": "GND_L2"}
+  ],
+  "steps": [
+    "Wire the soil sensor: GND to GND_L, VCC to 3V3 and SIG to G1, an analog input on the Stamp C3.",
+    "Wire three LEDs: anodes to G4, G5 and G6, each through 220 Ohm, cathodes to GND_L2. G8 and G9 are boot pins, so they are not used.",
+    "Select the board M5Stack Stamp C3 (esp32:esp32:m5stack_stamp_c3) and upload. No library is needed.",
+    "Put the sensor in dry air: no LED lights and the Serial Monitor shows a low percent.",
+    "Dip it in a glass of water: all three LEDs light. Between those, one or two LEDs show the middle levels.",
+    "Next: calibrate AIR_RAW and WET_RAW to your own sensor, or change the thresholds to suit the plant."
+  ],
+  "code": {"file": "code/m5_stamp_c3_soil_bargraph/m5_stamp_c3_soil_bargraph.ino", "fqbn": "esp32:esp32:m5stack_stamp_c3", "libraries": []}
+}

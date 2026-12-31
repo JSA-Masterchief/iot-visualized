@@ -1,0 +1,30 @@
+{
+  "id": "xiao-s3-ultrasonic-bargraph",
+  "title": "Distance bar on XIAO ESP32-S3",
+  "summary": "A Grove ultrasonic ranger measures how far away something is, and a 24-segment bargraph fills up as it gets closer. Green far, yellow near, red very close.",
+  "level": "intermediate",
+  "board": "seeed-xiao-esp32s3",
+  "parts": [
+    {"ref": "eye", "id": "seeed-grove-ultrasonic-ranger"},
+    {"ref": "bars", "id": "adafruit-bicolor-24-bargraph"}
+  ],
+  "wiring": [
+    {"from": "eye:GND", "to": "GND"},
+    {"from": "eye:VCC", "to": "3V3"},
+    {"from": "eye:SIG", "to": "D1"},
+    {"from": "bars:VCC", "to": "3V3"},
+    {"from": "bars:GND", "to": "GND"},
+    {"from": "bars:SDA", "to": "D4"},
+    {"from": "bars:SCL", "to": "D5"}
+  ],
+  "steps": [
+    "Wire the ultrasonic ranger: GND to GND, VCC to 3V3 and SIG to D1. It is a single-wire module that sends and receives on one pin.",
+    "Wire the bargraph: VCC to 3V3, GND to GND, SDA to D4 and SCL to D5. These are the pads the sketch uses for Wire.begin().",
+    "Install Adafruit LED Backpack Library and Adafruit GFX Library. Select the board XIAO_ESP32S3 (esp32:esp32:XIAO_ESP32S3) and upload.",
+    "Put a hand about 60 cm in front of the ranger. A few segments light up in green.",
+    "Move the hand closer. More segments light, turning yellow and then red as it gets within 15 cm.",
+    "Move the hand past 100 cm. The bar empties. The Serial Monitor prints the distance in centimetres.",
+    "Next: change NEAR_CM and FAR_CM in the sketch to match the space you are measuring."
+  ],
+  "code": {"file": "code/xiao_s3_ultrasonic_bargraph/xiao_s3_ultrasonic_bargraph.ino", "fqbn": "esp32:esp32:XIAO_ESP32S3", "libraries": ["Adafruit LED Backpack Library", "Adafruit GFX Library"]}
+}

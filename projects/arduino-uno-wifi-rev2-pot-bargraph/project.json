@@ -1,0 +1,42 @@
+{
+  "id": "arduino-uno-wifi-rev2-pot-bargraph",
+  "title": "Pot bar graph on the Uno WiFi Rev2",
+  "summary": "Five LEDs on an Arduino Uno WiFi Rev2 show a potentiometer's position as a bar, or as a single moving dot. A button switches between the two modes.",
+  "level": "beginner",
+  "board": "arduino-uno-wifi-rev2",
+  "parts": [
+    {"ref": "knob", "id": "potentiometer"},
+    {"ref": "bar1", "id": "led-5mm"},
+    {"ref": "bar2", "id": "led-5mm"},
+    {"ref": "bar3", "id": "led-5mm"},
+    {"ref": "bar4", "id": "led-5mm"},
+    {"ref": "bar5", "id": "led-5mm"},
+    {"ref": "mode", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "knob:CCW", "to": "GND_1"},
+    {"from": "knob:WIPER", "to": "A0"},
+    {"from": "knob:CW", "to": "5V"},
+    {"from": "bar1:A", "to": "D2", "via": "220 Ohm"},
+    {"from": "bar1:K", "to": "GND_2"},
+    {"from": "bar2:A", "to": "D3", "via": "220 Ohm"},
+    {"from": "bar2:K", "to": "GND_2"},
+    {"from": "bar3:A", "to": "D4", "via": "220 Ohm"},
+    {"from": "bar3:K", "to": "GND_2"},
+    {"from": "bar4:A", "to": "D5", "via": "220 Ohm"},
+    {"from": "bar4:K", "to": "GND_2"},
+    {"from": "bar5:A", "to": "D6", "via": "220 Ohm"},
+    {"from": "bar5:K", "to": "GND_2"},
+    {"from": "mode:1a", "to": "D7"},
+    {"from": "mode:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the pot with CCW on GND_1, the wiper on A0 and CW on 5V. This board is a 5 V board, so the pot's full range is 0 to 5 V.",
+    "Wire five LEDs from D2 to D6, each with a 220 Ohm resistor on the anode and the cathode on GND_2. Wire the mode button between D7 and GND_2.",
+    "Select the board Arduino Uno WiFi Rev2 (arduino:megaavr:uno2018) and upload the sketch. No library is needed.",
+    "Turn the pot. The bar fills from the left as you turn it right, one LED for each fifth of the range.",
+    "Press the mode button. The display switches to a single dot that moves across the five LEDs with the pot.",
+    "Next: add a peak-hold dot that stays lit at the highest level reached and falls back slowly."
+  ],
+  "code": {"file": "code/arduino_uno_wifi_rev2_pot_bargraph/arduino_uno_wifi_rev2_pot_bargraph.ino", "fqbn": "arduino:megaavr:uno2018", "libraries": []}
+}

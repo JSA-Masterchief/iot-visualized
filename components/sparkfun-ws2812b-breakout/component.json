@@ -1,0 +1,158 @@
+{
+ "id": "sparkfun-ws2812b-breakout",
+ "name": "WS2812B RGB LED breakout (SparkFun)",
+ "category": "module",
+ "summary": "One WS2812B addressable RGB LED on a breadboard-friendly board, with data in and data out so you can chain more.",
+ "interfaces": [
+  "One-wire LED"
+ ],
+ "logic_v": 5.0,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Colours",
+   "16,777,216 (256 levels per channel) (product page)"
+  ],
+  [
+   "Supply",
+   "4.5 V to 5.5 V (datasheet electrical characteristics)"
+  ],
+  [
+   "Viewing angle",
+   "120 degrees (product page)"
+  ],
+  [
+   "Control",
+   "one-wire serial (product page)"
+  ],
+  [
+   "Board",
+   "17.78 x 12.7 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "DI",
+   "name": "DI",
+   "kind": "sig_in",
+   "text": "Control data in (DIN).",
+   "tags": []
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply: 4.5 V to 5.5 V (datasheet electrical characteristics).",
+   "tags": [],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  },
+  {
+   "id": "GND_B",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "DO",
+   "name": "DO",
+   "kind": "sig_out",
+   "text": "Control data out (DOUT): the LED re-times and passes the signal to the next LED.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "5V_B",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply: 4.5 V to 5.5 V (datasheet electrical characteristics).",
+   "tags": [],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "WS2812B",
+   "text": "The WS2812B: an RGB LED with a built-in one-wire controller (product page)."
+  }
+ ],
+ "gotchas": [
+  "It is a 5 V part: the datasheet's electrical characteristics are given at 4.5 V to 5.5 V.",
+  "A WS2812B wants its data input at least 0.7 x VDD for a high (datasheet), so a 3.3 V microcontroller driving a 5 V LED may need a level shifter.",
+  "Data goes in on DI and the same LED passes it on to DO, so you can chain boards (product page).",
+  "The board ships without headers: you solder your own (product page)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFunws2812bBreakout.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The 5 V pin of the second header is the same supply as the first.",
+ "sources": [
+  {
+   "label": "SparkFun product 11820: WS2812B RGB LED breakout (SparkFun)",
+   "url": "https://www.sparkfun.com/products/11820",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/ws2812-breakout-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFunws2812bBreakout.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/WS2812_Breakout/80e00a06f2763d089633d80b3d5870311750e7d3/Hardware/SparkFunws2812bBreakout.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: WS2812_Breakout",
+   "url": "https://github.com/sparkfun/WS2812_Breakout",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Worldsemi WS2812B datasheet (SparkFun copy)",
+   "url": "http://cdn.sparkfun.com/datasheets/BreakoutBoards/WS2812B.pdf",
+   "used_for": "VDD 4.5 V to 5.5 V, DIN threshold 0.7 VDD"
+  },
+  {
+   "label": "SparkFun WS2812B breakout schematic (PDF)",
+   "url": "http://cdn.sparkfun.com/datasheets/BreakoutBoards/ws2812b_Breakout_v11.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Cycle red, green and blue",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "Adafruit NeoPixel"
+  ],
+  "file": "code/colour_cycle/colour_cycle.ino"
+ },
+ "wiring": [
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "DI",
+   "to": "arduino-uno-r3:D6"
+  }
+ ]
+}

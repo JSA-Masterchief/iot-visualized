@@ -1,0 +1,135 @@
+{
+ "id": "sparkfun-mems-mic-sph8878",
+ "name": "Analog MEMS microphone SPH8878LR5H-1 (SparkFun)",
+ "category": "module",
+ "summary": "A Knowles analog MEMS microphone on a small board with an op-amp that boosts its output and centres it at half the supply, ready for an ADC.",
+ "interfaces": [
+  "Analog audio"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Supply",
+   "2.3 V to 3.6 V (guide)"
+  ],
+  [
+   "Supply current",
+   "about 265 uA (guide)"
+  ],
+  [
+   "Output",
+   "about 200 mV peak to peak for normal speech a few feet away (product page)"
+  ],
+  [
+   "Op-amp",
+   "OPA344, adds a bias of 1/2 VCC (product page)"
+  ],
+  [
+   "Acoustic overload point",
+   "134 dB SPL (guide)"
+  ],
+  [
+   "Board",
+   "13.97 x 10.16 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply in: 2.3 V to 3.6 V (guide).",
+   "tags": [],
+   "accepts": [
+    2.3,
+    3.6
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "AUD",
+   "name": "AUD",
+   "kind": "sig_out",
+   "text": "Audio output, biased at half of VCC (product page). About 200 mV peak to peak for normal speech.",
+   "tags": [],
+   "drives_v": 1.65
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "SPH8878",
+   "text": "The SPH8878LR5H-1 from Knowles: a bottom-port analog MEMS microphone (product page)."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V part: the guide gives 2.3 V to 3.6 V. Do not give it 5 V.",
+  "The output sits at half of VCC with the audio riding on it, so read the swing, not the absolute value (product page).",
+  "The microphone port is on the bottom of the board, so mount it over a hole (product page).",
+  "The board has a second test pad (OUT-) that is not modelled as a pin."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Analog_MEMS_Microphone_Breakout_SPH8878LR5H-1.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 19389: Analog MEMS microphone SPH8878LR5H-1 (SparkFun)",
+   "url": "https://www.sparkfun.com/products/19389",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/analog-mems-microphone-breakout---sph8878lr5h-1-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Analog_MEMS_Microphone_Breakout_SPH8878LR5H-1.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Analog_MEMS_Microphone_Breakout_SPH8878LR5H-1/4d01f22a9be9f5e66b14664ec486083617988b34/Hardware/SparkFun_Analog_MEMS_Microphone_Breakout_SPH8878LR5H-1.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: SparkFun_Analog_MEMS_Microphone_Breakout_SPH8878LR5H-1",
+   "url": "https://github.com/sparkfun/SparkFun_Analog_MEMS_Microphone_Breakout_SPH8878LR5H-1",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Knowles SPH8878LR5H-1 datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/0/5/8/b/1/SPH8878LR5H-1_Lovato_DS.pdf",
+   "used_for": "the microphone chip"
+  },
+  {
+   "label": "SparkFun SPH8878LR5H-1 microphone schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/7/5/6/e/d/SparkFun_Analog_MEMS_Microphone_Breakout_SPH8878LR5H-1.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Measure the loudness",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_loudness/read_loudness.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "AUD",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

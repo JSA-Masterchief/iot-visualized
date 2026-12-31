@@ -1,0 +1,36 @@
+{
+  "id": "dfrobot-beetle-esp32-c3-pot-led-bar",
+  "title": "Pot level bar on Beetle ESP32-C3",
+  "summary": "A potentiometer on a DFRobot Beetle ESP32-C3 lights one to four LEDs as you turn it, a simple level bar for a volume knob or a speed setting.",
+  "level": "beginner",
+  "board": "dfrobot-beetle-esp32-c3",
+  "parts": [
+    {"ref": "dial", "id": "potentiometer"},
+    {"ref": "l1", "id": "led-5mm"},
+    {"ref": "l2", "id": "led-5mm"},
+    {"ref": "l3", "id": "led-5mm"},
+    {"ref": "l4", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "dial:CW", "to": "3V3"},
+    {"from": "dial:CCW", "to": "GND_1"},
+    {"from": "dial:WIPER", "to": "IO0"},
+    {"from": "l1:A", "to": "IO4", "via": "220 Ohm"},
+    {"from": "l1:K", "to": "GND_2"},
+    {"from": "l2:A", "to": "IO5", "via": "220 Ohm"},
+    {"from": "l2:K", "to": "GND_2"},
+    {"from": "l3:A", "to": "IO6", "via": "220 Ohm"},
+    {"from": "l3:K", "to": "GND_2"},
+    {"from": "l4:A", "to": "IO7", "via": "220 Ohm"},
+    {"from": "l4:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the pot: CW to 3V3, CCW to GND_1 and the wiper to IO0, an analog input on the Beetle.",
+    "Wire four LEDs: anodes to IO4, IO5, IO6 and IO7, each through 220 Ohm, and all cathodes to GND_2. Avoid IO2, IO8 and IO9, which are boot pins.",
+    "Select the board DFRobot Beetle ESP32-C3 (esp32:esp32:dfrobot_beetle_esp32c3) and upload. No library is needed.",
+    "Turn the pot fully one way: all LEDs are off. Turn it the other way: all four light up, one more at each quarter turn.",
+    "Open the Serial Monitor at 115200 baud to see the raw reading and the number of LEDs lit.",
+    "Next: use the same pot to set a PWM brightness on one LED instead, or add a second pot for a second bar."
+  ],
+  "code": {"file": "code/dfrobot_beetle_esp32_c3_pot_led_bar/dfrobot_beetle_esp32_c3_pot_led_bar.ino", "fqbn": "esp32:esp32:dfrobot_beetle_esp32c3", "libraries": []}
+}

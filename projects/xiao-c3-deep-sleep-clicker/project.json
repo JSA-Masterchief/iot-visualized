@@ -1,0 +1,27 @@
+{
+  "id": "xiao-c3-deep-sleep-clicker",
+  "title": "Deep sleep click counter on XIAO ESP32-C3",
+  "summary": "A button wakes a XIAO ESP32-C3 from deep sleep. Each press adds one to a count that is kept in the chip's RTC memory, and the board goes back to sleep after five quiet seconds, drawing very little power.",
+  "level": "beginner",
+  "board": "seeed-xiao-esp32c3",
+  "parts": [
+    {"ref": "click", "id": "push-button"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "click:1a", "to": "D2"},
+    {"from": "click:2b", "to": "GND"},
+    {"from": "lamp:A", "to": "D3", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the button: leg 1a to D2 (GPIO4) and leg 2b to GND. The sketch wakes the chip when D2 is pulled LOW by the press.",
+    "Wire the LED: anode to D3 (GPIO5) through 220 Ohm, cathode to GND.",
+    "Select the board XIAO_ESP32C3 (esp32:esp32:XIAO_ESP32C3) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Press the button: the LED blinks and the count goes up by one. Each wake-up prints its cause.",
+    "Wait five seconds without pressing. The board goes into deep sleep: the Serial Monitor stops and the LED is dark.",
+    "Press the button to wake it up. The count keeps going because it is stored in RTC memory, which survives deep sleep.",
+    "Next: unplug the USB cable and power the board from a battery. The count resets only when the board loses power."
+  ],
+  "code": {"file": "code/xiao_c3_deep_sleep_clicker/xiao_c3_deep_sleep_clicker.ino", "fqbn": "esp32:esp32:XIAO_ESP32C3", "libraries": []}
+}

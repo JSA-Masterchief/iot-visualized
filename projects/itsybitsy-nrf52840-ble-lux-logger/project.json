@@ -1,0 +1,28 @@
+{
+  "id": "itsybitsy-nrf52840-ble-lux-logger",
+  "title": "Wireless lux logger on the ItsyBitsy nRF52840",
+  "summary": "A BH1750 light sensor on an ItsyBitsy nRF52840 sends one lux reading a second over Bluetooth LE. An LED shows when a phone is listening.",
+  "level": "intermediate",
+  "board": "adafruit-itsybitsy-nrf52840-express",
+  "parts": [
+    {"ref": "lux", "id": "bh1750"},
+    {"ref": "status", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "lux:VIN", "to": "3V"},
+    {"from": "lux:GND", "to": "GND"},
+    {"from": "lux:SCL", "to": "SCL"},
+    {"from": "lux:SDA", "to": "SDA"},
+    {"from": "status:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "status:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the BH1750 to the 3V pin, GND, SCL and SDA. Its address pin stays unconnected, so it uses the default address. Wire the status LED from D9, through 220 Ohm, to GND.",
+    "Select the board Adafruit ItsyBitsy nRF52840 Express (adafruit:nrf52:itsybitsy52840). Install the BH1750 library when the Library Manager asks, then upload.",
+    "On a phone, open a BLE UART app such as Adafruit Bluefruit Connect and connect to the device named Lux Logger.",
+    "Cover and uncover the sensor. The phone shows a line such as lux 312.5 once every second.",
+    "The status LED lights while a phone is connected and goes dark when it disconnects.",
+    "Next: add a line that prints the highest reading of the last minute, so you can see how bright the day gets."
+  ],
+  "code": {"file": "code/itsybitsy_nrf52840_ble_lux_logger/itsybitsy_nrf52840_ble_lux_logger.ino", "fqbn": "adafruit:nrf52:itsybitsy52840", "libraries": ["BH1750"]}
+}

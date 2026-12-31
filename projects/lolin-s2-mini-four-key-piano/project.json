@@ -1,0 +1,36 @@
+{
+  "id": "lolin-s2-mini-four-key-piano",
+  "title": "Four-key piano on LOLIN S2 Mini",
+  "summary": "Four push buttons play the notes C, D, E and G on a passive buzzer. Hold a key to repeat its note, and press two keys together for a chord-like pair of notes.",
+  "level": "beginner",
+  "board": "lolin-s2-mini",
+  "parts": [
+    {"ref": "k1", "id": "push-button"},
+    {"ref": "k2", "id": "push-button"},
+    {"ref": "k3", "id": "push-button"},
+    {"ref": "k4", "id": "push-button"},
+    {"ref": "beep", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "k1:1a", "to": "10"},
+    {"from": "k1:2b", "to": "GND_1"},
+    {"from": "k2:1a", "to": "11"},
+    {"from": "k2:2b", "to": "GND_1"},
+    {"from": "k3:1a", "to": "12"},
+    {"from": "k3:2b", "to": "GND_1"},
+    {"from": "k4:1a", "to": "13"},
+    {"from": "k4:2b", "to": "GND_1"},
+    {"from": "beep:PLUS", "to": "14"},
+    {"from": "beep:MINUS", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the four buttons: leg 1a of each button goes to pins 10, 11, 12 and 13. The opposite leg 2b of every button goes to GND_1. The sketch turns on the internal pull-ups, so no resistors are needed.",
+    "Wire the passive buzzer: PLUS to pin 14 and MINUS to GND_2.",
+    "Select the board LOLIN S2 Mini (esp32:esp32:lolin_s2_mini) and upload the sketch. No library is needed.",
+    "Press each button: you hear C, D, E and G, and the Serial Monitor prints the key name.",
+    "Hold a key down: the note repeats slowly so you can play a long note.",
+    "Press two keys at once: the buzzer plays the lower note and then the higher one, which makes a simple two-note phrase.",
+    "Next: change the NOTES array to play a different scale, or add a fifth button for a higher C."
+  ],
+  "code": {"file": "code/lolin_s2_mini_four_key_piano/lolin_s2_mini_four_key_piano.ino", "fqbn": "esp32:esp32:lolin_s2_mini", "libraries": []}
+}

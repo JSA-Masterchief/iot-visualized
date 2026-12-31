@@ -1,0 +1,44 @@
+{
+  "id": "nucleo-f401re-door-alarm-keypad",
+  "title": "Door alarm with keypad on the Nucleo F401RE",
+  "summary": "A PIR sensor watches a room. Arm it with the keypad, and a movement starts a 15-second entry delay. Enter the code 1234 and # in time to disarm, or the siren sounds. Two LEDs show armed and alarm.",
+  "level": "advanced",
+  "board": "nucleo-f401re",
+  "parts": [
+    {"ref": "pir", "id": "hc-sr501"},
+    {"ref": "pad", "id": "adafruit-keypad-4x4"},
+    {"ref": "siren", "id": "passive-buzzer"},
+    {"ref": "armed", "id": "led-5mm"},
+    {"ref": "alarm", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "pir:VCC", "to": "5V"},
+    {"from": "pir:OUT", "to": "D2"},
+    {"from": "pir:GND", "to": "GND_1"},
+    {"from": "pad:R1", "to": "D3"},
+    {"from": "pad:R2", "to": "D4"},
+    {"from": "pad:R3", "to": "D5"},
+    {"from": "pad:R4", "to": "D6"},
+    {"from": "pad:C1", "to": "D7"},
+    {"from": "pad:C2", "to": "D8"},
+    {"from": "pad:C3", "to": "D10"},
+    {"from": "pad:C4", "to": "D11"},
+    {"from": "siren:PLUS", "to": "D9"},
+    {"from": "siren:MINUS", "to": "GND_1"},
+    {"from": "armed:A", "to": "D12", "via": "220 Ohm"},
+    {"from": "armed:K", "to": "GND_2"},
+    {"from": "alarm:A", "to": "D14", "via": "220 Ohm"},
+    {"from": "alarm:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the PIR sensor to the 5V pin, GND_1 and D2. The HC-SR501 needs 5 V, but its output is a 3.3 V logic signal, which the board reads safely.",
+    "Wire the 4x4 keypad: rows R1 to R4 go to D3, D4, D5 and D6, and columns C1 to C4 go to D7, D8, D10 and D11. The sketch uses the Keypad library, so no other wiring is needed.",
+    "Wire the siren to D9 and GND_1. Wire the armed LED from D12 and the alarm LED from D14, each through 220 Ohm, to GND_2.",
+    "Select the board Nucleo-64 F401RE (STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE). Install the Keypad library when the Library Manager asks, then upload.",
+    "Press A to arm. The armed LED blinks for five seconds while you leave, then stays on. Wave a hand in front of the PIR: the buzzer beeps for fifteen seconds while the entry timer runs.",
+    "Type 1234 and then #. The alarm disarms and the armed LED goes off. A wrong code clears the entry; * clears what you typed by mistake.",
+    "Let the entry timer run out. The alarm LED lights, the siren sounds, and only the correct code silences it.",
+    "Next: allow three wrong codes before the alarm, and store the code in a variable you can change from the keypad."
+  ],
+  "code": {"file": "code/nucleo_f401re_door_alarm_keypad/nucleo_f401re_door_alarm_keypad.ino", "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE", "libraries": ["Keypad"]}
+}

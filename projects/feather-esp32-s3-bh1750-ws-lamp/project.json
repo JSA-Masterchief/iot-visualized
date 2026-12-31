@@ -1,0 +1,30 @@
+{
+  "id": "feather-esp32-s3-bh1750-ws-lamp",
+  "title": "Night lamp that follows the light on Feather ESP32-S3",
+  "summary": "A BH1750 light sensor tells the Feather ESP32-S3 how dark the room is, and a WS2812 pixel glows warmer and brighter as it gets darker. In daylight the pixel turns off.",
+  "level": "intermediate",
+  "board": "adafruit-feather-esp32-s3",
+  "parts": [
+    {"ref": "eye", "id": "bh1750"},
+    {"ref": "pixel", "id": "dfrobot-ws2812-rgb"}
+  ],
+  "wiring": [
+    {"from": "eye:VIN", "to": "3V"},
+    {"from": "eye:GND", "to": "GND"},
+    {"from": "eye:SCL", "to": "SCL"},
+    {"from": "eye:SDA", "to": "SDA"},
+    {"from": "eye:ADDR", "to": "GND", "tie": true},
+    {"from": "pixel:VCC", "to": "3V"},
+    {"from": "pixel:GND", "to": "GND"},
+    {"from": "pixel:DI", "to": "6"}
+  ],
+  "steps": [
+    "Wire the BH1750 to the Feather's I2C pins: VIN to 3V, GND to GND, SCL to SCL and SDA to SDA. Tie ADDR to GND so the sensor answers at 0x23.",
+    "Wire the WS2812 pixel: VCC to 3V, GND to GND and DI to pin 6. The pixel is the lamp.",
+    "Install BH1750 and Adafruit NeoPixel. Select the board Adafruit Feather ESP32-S3 No PSRAM (esp32:esp32:adafruit_feather_esp32s3_nopsram) and upload.",
+    "Cover the sensor with your hand: the pixel turns warm and bright. Uncover it in a lit room: the pixel is dim and cool.",
+    "In bright daylight the pixel turns off. The Serial Monitor prints the lux value so you can see the thresholds.",
+    "Next: change DARK_LUX and BRIGHT_LUX in the sketch to match your room, or add a button that turns the lamp off for the night."
+  ],
+  "code": {"file": "code/feather_esp32_s3_bh1750_ws_lamp/feather_esp32_s3_bh1750_ws_lamp.ino", "fqbn": "esp32:esp32:adafruit_feather_esp32s3_nopsram", "libraries": ["BH1750", "Adafruit NeoPixel"]}
+}

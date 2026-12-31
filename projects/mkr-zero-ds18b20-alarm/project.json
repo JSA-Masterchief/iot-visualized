@@ -1,0 +1,31 @@
+{
+  "id": "mkr-zero-ds18b20-alarm",
+  "title": "Fridge temperature alarm on the MKR Zero",
+  "summary": "A waterproof DS18B20 probe on an Arduino MKR Zero watches the temperature of a fridge or a cool box. An LED and a buzzer warn when it climbs above 8 C.",
+  "level": "beginner",
+  "board": "arduino-mkr-zero",
+  "parts": [
+    {"ref": "probe", "id": "ds18b20"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "beeper", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "probe:VDD", "to": "3V3"},
+    {"from": "probe:DQ", "to": "D2"},
+    {"from": "probe:DQ", "to": "3V3", "via": "4.7 kOhm"},
+    {"from": "probe:GND", "to": "GND"},
+    {"from": "lamp:A", "to": "D3", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"},
+    {"from": "beeper:PLUS", "to": "D4"},
+    {"from": "beeper:MINUS", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the DS18B20: VDD to 3V3, DQ to D2, GND to GND. Add the 4.7 kOhm pull-up between DQ and 3V3.",
+    "Wire the LED from D3 through 220 Ohm to GND, and the passive buzzer between D4 and GND.",
+    "Select the board Arduino MKR Zero (arduino:samd:mkrzero). Install the OneWire and DallasTemperature libraries when the Library Manager asks, then upload.",
+    "Open the Serial Monitor at 115200 baud. The temperature prints every two seconds. Hold the probe in your hand and it climbs.",
+    "Above 8 C the LED lights and the buzzer chirps. Below 7 C both stop: the gap between the two limits keeps the alarm steady.",
+    "Next: send a second reading from a probe in a cup of ice water, and check that both readings agree within half a degree."
+  ],
+  "code": {"file": "code/mkr_zero_ds18b20_alarm/mkr_zero_ds18b20_alarm.ino", "fqbn": "arduino:samd:mkrzero", "libraries": ["OneWire", "DallasTemperature"]}
+}

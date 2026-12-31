@@ -1,0 +1,43 @@
+{
+  "id": "xiao-c6-tilt-bike-alarm",
+  "title": "Bike tilt alarm on XIAO ESP32-C6",
+  "summary": "A Grove tilt switch watches a parked bike. Arm it with the button and a five-second countdown starts. If the bike is moved, a buzzer sounds and the red LED flashes until it is disarmed on the button.",
+  "level": "advanced",
+  "board": "seeed-xiao-esp32c6",
+  "parts": [
+    {"ref": "lean", "id": "seeed-grove-tilt-switch"},
+    {"ref": "arm", "id": "push-button"},
+    {"ref": "siren", "id": "passive-buzzer"},
+    {"ref": "red", "id": "led-5mm"},
+    {"ref": "green", "id": "led-5mm"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "lean:VCC", "to": "3V3"},
+    {"from": "lean:GND", "to": "GND"},
+    {"from": "lean:SIG", "to": "D3"},
+    {"from": "arm:1a", "to": "D4"},
+    {"from": "arm:2b", "to": "GND"},
+    {"from": "siren:PLUS", "to": "D5"},
+    {"from": "siren:MINUS", "to": "GND"},
+    {"from": "red:A", "to": "D10", "via": "220 Ohm"},
+    {"from": "red:K", "to": "GND"},
+    {"from": "green:A", "to": "D6", "via": "220 Ohm"},
+    {"from": "green:K", "to": "GND"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND"},
+    {"from": "screen:SCL", "to": "D9"},
+    {"from": "screen:SDA", "to": "D8"}
+  ],
+  "steps": [
+    "Wire the tilt switch: VCC to the 3V3 pad, GND to GND and SIG to D3. Mount it on the frame so it sits level when the bike is parked.",
+    "Wire the arm button (leg 1a to D4, leg 2b to GND), the siren (PLUS to D5, MINUS to GND) and the two LEDs: red anode to D10 and green anode to D6, each through 220 Ohm to GND.",
+    "Wire the OLED: VIN to 3V3, GND, SCL to D9 and SDA to D8. The sketch starts the I2C bus on those two pins.",
+    "Install Adafruit SSD1306 and Adafruit GFX Library. Select the board XIAO_ESP32C6 (esp32:esp32:XIAO_ESP32C6) and upload the sketch.",
+    "Press the button. The OLED counts down five seconds and the green LED lights when the bike is armed. The sketch records the level position at that moment.",
+    "Tilt or move the tilt switch past its position. The siren sounds and the red LED flashes. The OLED says ALARM.",
+    "Press the button again to disarm. The alarm stops and the sketch returns to the disarmed screen.",
+    "Next: add a quiet mode that only beeps for the first ten seconds, or use the on-board LED to show the arm state when the OLED is off."
+  ],
+  "code": {"file": "code/xiao_c6_tilt_bike_alarm/xiao_c6_tilt_bike_alarm.ino", "fqbn": "esp32:esp32:XIAO_ESP32C6", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

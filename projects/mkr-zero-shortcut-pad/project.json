@@ -1,0 +1,29 @@
+{
+  "id": "mkr-zero-shortcut-pad",
+  "title": "Three-button typing pad on the MKR Zero",
+  "summary": "Three buttons on an Arduino MKR Zero type three phrases into whatever window the PC has open. The board's USB port acts as a keyboard.",
+  "level": "beginner",
+  "board": "arduino-mkr-zero",
+  "parts": [
+    {"ref": "b1", "id": "push-button"},
+    {"ref": "b2", "id": "push-button"},
+    {"ref": "b3", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "b1:1a", "to": "D2"},
+    {"from": "b1:2b", "to": "GND"},
+    {"from": "b2:1a", "to": "D3"},
+    {"from": "b2:2b", "to": "GND"},
+    {"from": "b3:1a", "to": "D4"},
+    {"from": "b3:2b", "to": "GND"}
+  ],
+  "steps": [
+    "Wire each button: one leg to pins D2, D3 and D4, and the opposite leg of each button to GND. The sketch turns on the built-in pull-up, so no resistors are needed.",
+    "Select the board Arduino MKR Zero (arduino:samd:mkrzero) and upload the sketch. The Arduino SAMD core already has the USB keyboard library.",
+    "Before you press anything, open a plain text editor such as Notepad and click into the empty page. Every press types into the window that has focus.",
+    "Press each button once. The three phrases appear in the order you press them, and nothing is typed while a button is held down.",
+    "If the board ever types in the wrong place, double-tap the reset button on the MKR Zero to get back to the bootloader and reupload a fixed sketch.",
+    "Next: change the phrase for button 2 to your email address, then add a fourth button on D5 that types a closing line."
+  ],
+  "code": {"file": "code/mkr_zero_shortcut_pad/mkr_zero_shortcut_pad.ino", "fqbn": "arduino:samd:mkrzero", "libraries": ["Keyboard"]}
+}

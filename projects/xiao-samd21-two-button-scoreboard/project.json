@@ -1,0 +1,34 @@
+{
+  "id": "xiao-samd21-two-button-scoreboard",
+  "title": "Two-team scoreboard on the XIAO SAMD21",
+  "summary": "Two buttons add points for each team on a 16 x 2 I2C LCD. A third button resets the match, and the first team to reach 11 wins.",
+  "level": "intermediate",
+  "board": "seeed-xiao-samd21",
+  "parts": [
+    {"ref": "screen", "id": "dfrobot-lcd1602-i2c"},
+    {"ref": "red", "id": "push-button"},
+    {"ref": "blue", "id": "push-button"},
+    {"ref": "reset", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "screen:VCC", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND"},
+    {"from": "screen:SCL", "to": "D5"},
+    {"from": "screen:SDA", "to": "D4"},
+    {"from": "red:1a", "to": "D0"},
+    {"from": "red:2b", "to": "GND"},
+    {"from": "blue:1a", "to": "D1"},
+    {"from": "blue:2b", "to": "GND"},
+    {"from": "reset:1a", "to": "D2"},
+    {"from": "reset:2b", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the LCD to 3V3, GND, D5 (SCL) and D4 (SDA). The XIAO's I2C pins are D4 for SDA and D5 for SCL.",
+    "Wire the red team button between D0 and GND, the blue team button between D1 and GND, and the reset button between D2 and GND.",
+    "Select the board Seeed XIAO SAMD21 (Seeeduino:samd:seeed_XIAO_m0) and install the DFRobot_RGBLCD1602 library when the Library Manager asks. Upload the sketch.",
+    "The LCD shows the score as RED 0 and BLUE 0. Press red: the first number goes up. Press blue: the second number goes up.",
+    "Reach 11 points and the bottom line shows the winner. Presses are ignored until you press reset.",
+    "Next: add a rule that a team must lead by two points to win, so a match cannot end 11 to 10."
+  ],
+  "code": {"file": "code/xiao_samd21_two_button_scoreboard/xiao_samd21_two_button_scoreboard.ino", "fqbn": "Seeeduino:samd:seeed_XIAO_m0", "libraries": ["DFRobot_RGBLCD1602"]}
+}

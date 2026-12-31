@@ -1,0 +1,137 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-unit-midi",
+  "name": "M5Stack Unit MIDI",
+  "category": "output",
+  "summary": "A MIDI channel and synthesis Unit: a SAM2695 synthesizer chip with two 5-pin DIN MIDI ports and 3.5 mm headphone jacks, driven over UART at 31250 baud on PORT C.",
+  "interfaces": [
+   "UART"
+  ],
+  "specs": [
+   [
+    "SKU",
+    "U187"
+   ],
+   [
+    "MIDI Processing Chip",
+    "SAM2695"
+   ],
+   [
+    "Communication Protocol",
+    "MIDI 1.0 standard protocol (16 channels)"
+   ],
+   [
+    "Polyphony",
+    "64 voices (without effects) / 38 voices (with effects)"
+   ],
+   [
+    "Communication Interface",
+    "Serial communication (UART) Baud rate: 31250 bps"
+   ],
+   [
+    "Audio Output Interface",
+    "3x3.5mm stereo headphone jack + 2xDIN 5-pin female socket"
+   ],
+   [
+    "Standby Current",
+    "DC 5V@18.59mA"
+   ],
+   [
+    "Product Size",
+    "48.0 x 40.0 x 25.0mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give the port's 5V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "UART_RX",
+    "name": "UART_RX",
+    "kind": "sig_in",
+    "text": "UART receive on the Unit (yellow wire, docs: UART_RX). The docs connect it to the SAM2695 digital input. Connect it to the host's TX.",
+    "tags": [
+     "yellow wire"
+    ]
+   },
+   {
+    "id": "UART_TX",
+    "name": "UART_TX",
+    "kind": "sig_out",
+    "text": "UART transmit from the Unit (white wire, docs: UART_TX). The docs connect it to the left MIDI port.",
+    "tags": [
+     "white wire"
+    ],
+    "drives_v": 0
+   }
+  ],
+  "parts": [
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket for the port."
+   },
+   {
+    "id": "chip",
+    "name": "SAM2695 synthesizer",
+    "text": "The MIDI audio synthesis chip with 64 voices (docs: SAM2695)."
+   }
+  ],
+  "gotchas": [
+   "MIDI runs at 31250 baud (docs). The sketch sends with SoftwareSerial on D3 and keeps the Uno's hardware UART free for USB. It only transmits: the receive side is not read.",
+   "The docs name the Grove wires from the Unit's side (UART_RX is the input). The docs give no logic level for these lines: check the Unit's schematic before you wire a 3.3 V board.",
+   "The docs give 64 voices without effects and 38 with effects (docs): the effects setting is not in this sketch."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "UART_RX",
+    "to": "arduino-uno-r3:D3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit MIDI",
+    "url": "https://docs.m5stack.com/en/unit/Unit_MIDI",
+    "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+   }
+  ],
+  "model_notes": "Overall size 48 x 40 x 25 mm: the width, depth and height are exact from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The chip on top and the port are placed by eye.",
+  "code": {
+   "title": "Unit MIDI: play a note on the hardware UART at 31250 baud",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/midi_note_on/midi_note_on.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-midi/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-midi/model.glb"
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "esp32-s2-ultrasonic-tone-park",
+  "title": "Parking beeper on ESP32-S2",
+  "summary": "A Grove ultrasonic ranger measures the distance to the wall behind a car. The buzzer beeps faster as the car gets closer, and a red LED lights when it is very close.",
+  "level": "intermediate",
+  "board": "esp32-s2-devkitm-1",
+  "parts": [
+    {"ref": "eye", "id": "seeed-grove-ultrasonic-ranger"},
+    {"ref": "beep", "id": "passive-buzzer"},
+    {"ref": "stop", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "eye:VCC", "to": "J1_1"},
+    {"from": "eye:GND", "to": "J1_21"},
+    {"from": "eye:SIG", "to": "J1_10"},
+    {"from": "beep:PLUS", "to": "J1_11"},
+    {"from": "beep:MINUS", "to": "J1_21"},
+    {"from": "stop:A", "to": "J1_12", "via": "220 Ohm"},
+    {"from": "stop:K", "to": "J1_21"}
+  ],
+  "steps": [
+    "Wire the ultrasonic ranger: VCC to the 3.3 V pin (J1_1), GND to GND (J1_21), and SIG to GPIO8 (J1_10). Its supply range covers 3.3 V, so no level shifter is needed.",
+    "Wire the passive buzzer: PLUS to GPIO9 (J1_11) and MINUS to GND. Wire the red LED: anode to GPIO10 (J1_12) through 220 Ohm, cathode to GND.",
+    "Select the board ESP32S2 Dev Module (esp32:esp32:esp32s2) and upload the sketch. No library is needed.",
+    "Hold a book about 40 cm from the sensor. The buzzer beeps slowly and the LED stays off.",
+    "Move the book closer. The beeps speed up. Under 15 cm the buzzer holds a steady tone and the LED lights.",
+    "Next: change the distance bands in the sketch to suit a real car space, or add a second buzzer beep pattern for the last 5 cm."
+  ],
+  "code": {"file": "code/esp32_s2_ultrasonic_tone_park/esp32_s2_ultrasonic_tone_park.ino", "fqbn": "esp32:esp32:esp32s2", "libraries": []}
+}

@@ -1,0 +1,40 @@
+{
+  "id": "itsybitsy-nrf52840-plant-monitor",
+  "title": "Plant monitor on the ItsyBitsy nRF52840",
+  "summary": "A capacitive soil probe and a BH1750 light sensor on an ItsyBitsy nRF52840 report to a phone over Bluetooth LE. A pump LED waters the plant when the soil is dry in daylight, and a button waters it by hand.",
+  "level": "advanced",
+  "board": "adafruit-itsybitsy-nrf52840-express",
+  "parts": [
+    {"ref": "soil", "id": "dfrobot-capacitive-soil-sen0193"},
+    {"ref": "light", "id": "bh1750"},
+    {"ref": "pump", "id": "led-5mm"},
+    {"ref": "water", "id": "push-button"},
+    {"ref": "status", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "soil:VCC", "to": "3V"},
+    {"from": "soil:GND_1", "to": "GND"},
+    {"from": "soil:SIG", "to": "A0"},
+    {"from": "light:VIN", "to": "3V"},
+    {"from": "light:GND", "to": "GND"},
+    {"from": "light:SCL", "to": "SCL"},
+    {"from": "light:SDA", "to": "SDA"},
+    {"from": "pump:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "pump:K", "to": "GND"},
+    {"from": "water:1a", "to": "D7"},
+    {"from": "water:2b", "to": "GND"},
+    {"from": "status:A", "to": "D13", "via": "220 Ohm"},
+    {"from": "status:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the soil probe to 3V, GND and A0. Wire the BH1750 to 3V, GND, SCL and SDA. The pump LED stands in for a pump relay: wire it from D9 through 220 Ohm to GND.",
+    "Wire the water button between D7 and GND, and the status LED from D13 through 220 Ohm to GND. The sketch blinks this LED while a phone is connected.",
+    "Select the board Adafruit ItsyBitsy nRF52840 Express (adafruit:nrf52:itsybitsy52840). Install the BH1750 library when the Library Manager asks, then upload.",
+    "Put the probe in dry air and note the raw soil value on the Serial Monitor at 115200 baud. Put it in a glass of water and note the second value. Set SOIL_DRY and SOIL_WET to those numbers and upload again.",
+    "On a phone, connect with Adafruit Bluefruit Connect to Plant Monitor. Each line reports the soil percent and the lux.",
+    "The pump LED comes on for eight seconds when the soil is below 30 percent in daylight (over 200 lux). Then it waits ten minutes before it can water again.",
+    "Press the water button to run the pump LED for eight seconds whatever the soil says. The status LED on D13 blinks while the phone is connected.",
+    "Next: send a warning line to the phone when the soil stays dry for two readings in a row, so you hear about it before the plant wilts."
+  ],
+  "code": {"file": "code/itsybitsy_nrf52840_plant_monitor/itsybitsy_nrf52840_plant_monitor.ino", "fqbn": "adafruit:nrf52:itsybitsy52840", "libraries": ["BH1750"]}
+}

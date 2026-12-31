@@ -1,0 +1,38 @@
+{
+  "id": "esp32-s3-motor-speed-dial",
+  "title": "Motor speed dial on ESP32-S3",
+  "summary": "A potentiometer sets the speed of a geared DC motor through a dual H-bridge driver, and a button reverses the direction. The motor runs from the 5 V pin.",
+  "level": "intermediate",
+  "board": "esp32-s3-devkitc-1",
+  "parts": [
+    {"ref": "dial", "id": "potentiometer"},
+    {"ref": "drive", "id": "dfrobot-hr8833"},
+    {"ref": "wheel", "id": "adafruit-tt-motor"},
+    {"ref": "flip", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "dial:CW", "to": "J1_1"},
+    {"from": "dial:CCW", "to": "J1_22"},
+    {"from": "dial:WIPER", "to": "J3_4"},
+    {"from": "drive:VCC", "to": "J1_2"},
+    {"from": "drive:GND_1", "to": "J1_22"},
+    {"from": "drive:GND_2", "to": "J3_21"},
+    {"from": "drive:VM", "to": "J1_21"},
+    {"from": "drive:IA1", "to": "J1_6"},
+    {"from": "drive:IA2", "to": "J1_7"},
+    {"from": "drive:MA1", "to": "wheel:LEAD_A"},
+    {"from": "drive:MA2", "to": "wheel:LEAD_B"},
+    {"from": "flip:1a", "to": "J1_8"},
+    {"from": "flip:2b", "to": "J3_21"}
+  ],
+  "steps": [
+    "Wire the pot: one end to GND (J1_22), the other end to 3.3 V (J1_1) and the middle pin (wiper) to GPIO1 (J3_4). GPIO1 is an ADC1 pin.",
+    "Wire the H-bridge: VCC to 3.3 V (J1_2), VM to the 5 V pin (J1_21), both GND pins to GND, IA1 to GPIO6 (J1_6) and IA2 to GPIO7 (J1_7). The VM pin is the motor supply.",
+    "Connect the motor to the MA1 and MA2 outputs of the driver. Leave the B channel open; this build uses only one motor.",
+    "Wire the direction button: leg 1a to GPIO15 (J1_8) and leg 2b to GND. Upload the sketch with ESP32S3 Dev Module selected. No library is needed.",
+    "Turn the pot. The motor should speed up from stop to full speed. Below the dead zone the motor stays off so the pot's noise does not make it twitch.",
+    "Press the button. The motor reverses. Press again to go forward. Check the motor is not stalled: a stalled motor draws a lot of current, so stop if the board gets hot.",
+    "Next: add a short ramp so the motor speeds up gradually, or print the duty cycle on the Serial Monitor."
+  ],
+  "code": {"file": "code/esp32_s3_motor_speed_dial/esp32_s3_motor_speed_dial.ino", "fqbn": "esp32:esp32:esp32s3", "libraries": []}
+}

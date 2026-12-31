@@ -1,0 +1,36 @@
+{
+  "id": "lolin-s2-mini-light-bar",
+  "title": "Light level bar on LOLIN S2 Mini",
+  "summary": "A BH1750 reads the room light in lux, and one, two or three LEDs light as the room gets brighter, like a three-step light meter for a photo or a plant shelf.",
+  "level": "intermediate",
+  "board": "lolin-s2-mini",
+  "parts": [
+    {"ref": "eye", "id": "bh1750"},
+    {"ref": "l1", "id": "led-5mm"},
+    {"ref": "l2", "id": "led-5mm"},
+    {"ref": "l3", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "eye:VIN", "to": "3V3"},
+    {"from": "eye:GND", "to": "GND_1"},
+    {"from": "eye:SCL", "to": "9"},
+    {"from": "eye:SDA", "to": "8"},
+    {"from": "eye:ADDR", "to": "GND_2", "tie": true},
+    {"from": "l1:A", "to": "4", "via": "220 Ohm"},
+    {"from": "l1:K", "to": "GND_1"},
+    {"from": "l2:A", "to": "5", "via": "220 Ohm"},
+    {"from": "l2:K", "to": "GND_1"},
+    {"from": "l3:A", "to": "6", "via": "220 Ohm"},
+    {"from": "l3:K", "to": "GND_1"}
+  ],
+  "steps": [
+    "Wire the BH1750: VIN to 3V3, GND to GND_1, SCL to pin 9 and SDA to pin 8. Tie ADDR to GND_2 so the sensor uses address 0x23.",
+    "Wire three LEDs: each anode goes to pin 4, 5 or 6 through 220 Ohm, and each cathode goes to GND_1.",
+    "Install the BH1750 library. Select the board LOLIN S2 Mini (esp32:esp32:lolin_s2_mini) and upload the sketch.",
+    "Open the Serial Monitor at 115200 baud to read the lux value once a second.",
+    "Dim the room: no LED lights. Normal room light: one LED. Bright window light: two or three LEDs light.",
+    "Shine a torch on the sensor. All three LEDs should light and the lux value rises above 1000.",
+    "Next: change the lux thresholds in the sketch to match the light level your plant needs."
+  ],
+  "code": {"file": "code/lolin_s2_mini_light_bar/lolin_s2_mini_light_bar.ino", "fqbn": "esp32:esp32:lolin_s2_mini", "libraries": ["BH1750"]}
+}

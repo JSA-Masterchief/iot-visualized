@@ -1,0 +1,122 @@
+{
+ "id": "seeed-grove-i2c-thermocouple-amplifier-mcp9600",
+ "name": "Grove I2C thermocouple amplifier (MCP9600)",
+ "category": "sensor",
+ "summary": "An MCP9600 thermocouple amplifier on a Grove board. It reads a K-type (or other) thermocouple and reports hot and cold junction temperatures over I2C.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3V/5V (wiki Item table)"
+  ],
+  [
+   "Ambient temperature",
+   "-40℃ ~ +125℃ (wiki Item table)"
+  ],
+  [
+   "Hot-junction accuracy",
+   "±1.5°C (Max.) (wiki Item table)"
+  ],
+  [
+   "Resolution",
+   "0.0625°C (typical) (wiki Item table)"
+  ],
+  [
+   "I2C address",
+   "0x60 (default) / 0x67 (optional) (wiki Item table)"
+  ],
+  [
+   "Size",
+   "L 40 mm, W 20 mm, H 18 mm (wiki Item table)"
+  ],
+  [
+   "Wiring (wiki table)",
+   "GND black, 5V / 3.3V red VCC, SDA white, SCL yellow"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply 3.3 V or 5 V (wiki Item table: operating voltage 3.3V/5V). The wiki says the MCP9600's own range is 2.7V ~ 5.5V behind an on-board 3.3 V regulator.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (white lead in the wiki's wiring table). Connect to the board's SDA pin.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (yellow lead in the wiki's wiring table). Connect to the board's SCL pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "mcp9600",
+   "name": "MCP9600 thermocouple amplifier",
+   "text": "Microchip MCP9600 thermocouple EMF to temperature converter (wiki: I2C Thermocouple Amplifier MCP9600)."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the module has four alert pads that can drive an interrupt. They are not Grove pins; use them only if you wire them yourself.",
+  "The wiki says the default address is 0x60 and 0x67 is optional. Scan first to see which one this board uses.",
+  "The wiki gives ±1.5°C hot-junction accuracy (max). Treat it as the module's error, not as a calibration standard."
+ ],
+ "model_notes": "The wiki gives L 40 mm, W 20 mm, H 18 mm. The outline is drawn to those numbers; the thermocouple screw terminals are not modelled. Pin order is the Grove socket order from the wiki's wiring table. [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove I2C Thermocouple Amplifier MCP9600",
+   "url": "https://wiki.seeedstudio.com/Grove-I2C_Thermocouple_Amplifier-MCP9600/",
+   "used_for": "Operating Voltage 3.3V/5V; Hot-Junction Accuracy ±1.5°C (Max.); Measurement Resolution 0.0625°C (typical); I2C Address 0x60(default) / 0x67(optional); Size L: 40mm W: 20mm H: 18mm; wiring table GND black, 5V / 3.3V red VCC, SDA white, SCL yellow; four alert pads"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the MCP9600 at 0x60",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/mcp9600_scan/mcp9600_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "esp32-s3-storm-barometer",
+  "title": "Storm barometer on ESP32-S3",
+  "summary": "A BME280 reads air pressure every minute and keeps three hours of readings. When the pressure falls quickly, the OLED says STORM COMING, the LED blinks and the buzzer sounds.",
+  "level": "intermediate",
+  "board": "esp32-s3-devkitc-1",
+  "parts": [
+    {"ref": "air", "id": "bme280"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "warn", "id": "led-5mm"},
+    {"ref": "beep", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "air:VIN", "to": "J1_1"},
+    {"from": "air:GND", "to": "J1_22"},
+    {"from": "air:SCK", "to": "J1_15"},
+    {"from": "air:SDI", "to": "J1_16"},
+    {"from": "air:CS", "to": "J1_1", "tie": true},
+    {"from": "screen:VIN", "to": "J1_1"},
+    {"from": "screen:GND", "to": "J1_22"},
+    {"from": "screen:SCL", "to": "J1_15"},
+    {"from": "screen:SDA", "to": "J1_16"},
+    {"from": "warn:A", "to": "J1_7", "via": "220 Ohm"},
+    {"from": "warn:K", "to": "J1_22"},
+    {"from": "beep:PLUS", "to": "J1_8"},
+    {"from": "beep:MINUS", "to": "J1_22"}
+  ],
+  "steps": [
+    "Wire the BME280 and the OLED on the same I2C bus: both VIN pins to 3.3 V (J1_1), both GND to GND (J1_22), SCK and SCL to GPIO9 (J1_15), SDI and SDA to GPIO10 (J1_16). Tie the BME280 CS pin to 3.3 V.",
+    "Wire the warning LED: anode to GPIO7 (J1_7) through 220 Ohm, cathode to GND. Wire the passive buzzer: PLUS to GPIO15 (J1_8), MINUS to GND.",
+    "Install Adafruit BME280 Library, Adafruit SSD1306 and Adafruit GFX Library. Select ESP32S3 Dev Module and upload the sketch.",
+    "The OLED shows the pressure in hPa and the trend. Wait ten minutes for the first trend: the sketch needs a few readings before it can compare them.",
+    "To test the alarm, put the sensor under a plastic bag and squeeze gently, or lower the STORM_DROP limit in the sketch to 0.1 hPa. Pressure changes of 1 hPa in three hours are a real warning sign.",
+    "The sketch keeps one reading a minute for three hours. Restarting the board clears the history, which is why the trend starts again from zero.",
+    "Next: add a line to the OLED that shows the highest and lowest pressure of the last three hours."
+  ],
+  "code": {"file": "code/esp32_s3_storm_barometer/esp32_s3_storm_barometer.ino", "fqbn": "esp32:esp32:esp32s3", "libraries": ["Adafruit BME280 Library", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

@@ -1,0 +1,27 @@
+{
+  "id": "nano-33-ble-rev2-ble-pot-sender",
+  "title": "Bluetooth pot sender on the Nano 33 BLE Rev2",
+  "summary": "A potentiometer on the Nano 33 BLE Rev2 publishes its position as a Bluetooth LE value from 0 to 100. A phone app reads it live, and an LED shows when a phone is connected.",
+  "level": "intermediate",
+  "board": "arduino-nano-33-ble-rev2",
+  "parts": [
+    {"ref": "knob", "id": "potentiometer"},
+    {"ref": "link", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "knob:CCW", "to": "GND_1"},
+    {"from": "knob:WIPER", "to": "A0"},
+    {"from": "knob:CW", "to": "3V3"},
+    {"from": "link:A", "to": "D2", "via": "220 Ohm"},
+    {"from": "link:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the pot: CCW to GND_1, the wiper to A0 and CW to 3V3. Wire the LED from D2, through 220 Ohm, to GND_2.",
+    "Select the board Arduino Nano 33 BLE Rev2 (arduino:mbed_nano:nano33ble). Install the ArduinoBLE library when the Library Manager asks, then upload.",
+    "On a phone, open a Bluetooth LE scanner app such as nRF Connect. Look for the device named Nano Pot and connect to it.",
+    "The LED on D2 lights while a phone is connected. Open the level characteristic in the app and turn the knob: the value moves from 0 to 100.",
+    "Disconnect in the app. The LED goes dark, and the board starts advertising again so you can connect later.",
+    "Next: send the value only when it changes by two or more, so the phone is not flooded with updates while the knob is still."
+  ],
+  "code": {"file": "code/nano_33_ble_rev2_ble_pot_sender/nano_33_ble_rev2_ble_pot_sender.ino", "fqbn": "arduino:mbed_nano:nano33ble", "libraries": ["ArduinoBLE"]}
+}

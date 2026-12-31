@@ -1,0 +1,38 @@
+{
+  "id": "itsybitsy-m4-tof-parking-beeper",
+  "title": "Parking beeper on the ItsyBitsy M4",
+  "summary": "A VL53L0X laser distance sensor on an ItsyBitsy M4 beeps faster as an object gets closer. Green means clear, red means stop, and a mute button silences the buzzer.",
+  "level": "advanced",
+  "board": "adafruit-itsybitsy-m4",
+  "parts": [
+    {"ref": "eye", "id": "vl53l0x"},
+    {"ref": "beeper", "id": "passive-buzzer"},
+    {"ref": "clear", "id": "led-5mm"},
+    {"ref": "stop", "id": "led-5mm"},
+    {"ref": "mute", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "eye:VIN", "to": "3V"},
+    {"from": "eye:GND", "to": "GND"},
+    {"from": "eye:SCL", "to": "SCL"},
+    {"from": "eye:SDA", "to": "SDA"},
+    {"from": "beeper:PLUS", "to": "D9"},
+    {"from": "beeper:MINUS", "to": "GND"},
+    {"from": "clear:A", "to": "D10", "via": "220 Ohm"},
+    {"from": "clear:K", "to": "GND"},
+    {"from": "stop:A", "to": "D11", "via": "220 Ohm"},
+    {"from": "stop:K", "to": "GND"},
+    {"from": "mute:1a", "to": "D2"},
+    {"from": "mute:2b", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the VL53L0X to 3V, GND, SCL and SDA. Wire the passive buzzer between D9 and GND, the green LED from D10 and the red LED from D11, each through 220 Ohm to GND, and the mute button between D2 and GND.",
+    "Select the board Adafruit ItsyBitsy M4 Express (adafruit:samd:adafruit_itsybitsy_m4). Install the Adafruit_VL53L0X library when the Library Manager asks, then upload.",
+    "Point the sensor at a wall about a metre away. The green LED is on and the buzzer is silent. The Serial Monitor at 115200 baud prints the distance in millimetres.",
+    "Walk towards the wall. Under 600 mm the buzzer beeps, faster as you get closer. Under 150 mm the red LED lights and the beeping is continuous.",
+    "Press the mute button. The buzzer stays silent until you press it again, while the LEDs keep showing the distance.",
+    "If the distance reads 8190 mm, nothing is in range. Keep the sensor at least 5 cm from the wall and out of direct sunlight.",
+    "Next: change the beep spacing so the buzzer also speeds up when the distance changes faster, not only when it is near."
+  ],
+  "code": {"file": "code/itsybitsy_m4_tof_parking_beeper/itsybitsy_m4_tof_parking_beeper.ino", "fqbn": "adafruit:samd:adafruit_itsybitsy_m4", "libraries": ["Adafruit_VL53L0X"]}
+}

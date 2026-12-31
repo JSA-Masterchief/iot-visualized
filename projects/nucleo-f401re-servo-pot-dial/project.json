@@ -1,0 +1,28 @@
+{
+  "id": "nucleo-f401re-servo-pot-dial",
+  "title": "Servo dial on the Nucleo F401RE",
+  "summary": "A potentiometer on the Nucleo-64 F401RE's A0 pin sets the angle of an SG90 servo on D9. The servo runs from the board's 5 V pin.",
+  "level": "beginner",
+  "board": "nucleo-f401re",
+  "parts": [
+    {"ref": "knob", "id": "potentiometer"},
+    {"ref": "arm", "id": "servo-sg90"}
+  ],
+  "wiring": [
+    {"from": "knob:CCW", "to": "GND_1"},
+    {"from": "knob:WIPER", "to": "A0"},
+    {"from": "knob:CW", "to": "3V3"},
+    {"from": "arm:VCC", "to": "5V"},
+    {"from": "arm:SIG", "to": "D9"},
+    {"from": "arm:GND", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the pot: CCW to GND_1, wiper to A0, CW to 3V3. Wire the servo: its red wire to 5V, its orange (signal) wire to D9, and its brown wire to GND_2.",
+    "The servo needs 5 V, so it gets it from the 5V pin. Keep the pot on 3V3, because the A0 input must stay at 3.3 V or less.",
+    "Select the board Nucleo-64 F401RE (STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE) and upload the sketch. The Servo class is part of the STM32 core.",
+    "Turn the knob slowly. The servo arm should follow from 0 to 180 degrees. Serial Monitor at 115200 baud prints the angle each time it changes.",
+    "If the servo jitters at the ends, the pot is near 0 or 1023. The sketch clamps the angle to 0..180 to keep it inside the servo's range.",
+    "Next: add a second pot on A1 and make it set a speed limit, so the servo moves towards its new angle in small steps."
+  ],
+  "code": {"file": "code/nucleo_f401re_servo_pot_dial/nucleo_f401re_servo_pot_dial.ino", "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE", "libraries": []}
+}

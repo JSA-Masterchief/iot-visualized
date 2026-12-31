@@ -1,0 +1,160 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-stts22h-qwiic",
+  "name": "STTS22H temperature sensor (SparkFun Qwiic)",
+  "category": "sensor",
+  "summary": "A high-accuracy digital temperature sensor from ST on a Qwiic board, with a one-shot mode for battery projects and a programmable alert pin.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Supply",
+    "1.5 V to 3.6 V (product page, datasheet); typically 3.3 V on the Qwiic cable (product page)"
+   ],
+   [
+    "Accuracy",
+    "+/-0.5 C max from -10 C to 60 C (product page)"
+   ],
+   [
+    "Operating temperature",
+    "-40 C to +125 C (product page)"
+   ],
+   [
+    "One-shot current",
+    "1.75 uA (product page)"
+   ],
+   [
+    "I2C address",
+    "0x3C default, with 0x3E, 0x38 and 0x3F selectable by jumpers (product page)"
+   ],
+   [
+    "Board",
+    "25.4 x 25.4 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "V3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V supply in. This board has no regulator: give it 3.3 V, not 5 V.",
+    "tags": [],
+    "accepts": [
+     1.5,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt (alert) output: signals when the high or low temperature threshold is exceeded (product page).",
+    "tags": [],
+    "drives_v": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "STTS22H",
+    "text": "The STTS22H from STMicroelectronics: an ultralow-power digital temperature sensor in a 2 mm UDFN package (product page)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V part (1.5 V to 3.6 V): do not give it 5 V.",
+   "The board has 2.2 kOhm I2C pull-ups built in (product page); disable them if other boards on the bus already have pull-ups.",
+   "The address jumpers on the back select 0x3C, 0x3E, 0x38 or 0x3F, so up to four sensors can share a bus (product page).",
+   "INT is the alert output that flags the user-selected high or low temperature threshold (product page)."
+  ],
+  "wiring": [
+   {
+    "pin": "V3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 21262: STTS22H temperature sensor (SparkFun Qwiic)",
+    "url": "https://www.sparkfun.com/products/21262",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/2757",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_Temperature_Sensor-STTS22H.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Temperature_Sensor-STTS22H/9d0e0f48df40bdf507b0101b32ba3f23b96b763a/Hardware/Qwiic/SparkFun_Temperature_Sensor-STTS22H.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: SparkFun_Temperature_Sensor-STTS22H",
+    "url": "https://github.com/sparkfun/SparkFun_Temperature_Sensor-STTS22H",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "ST STTS22H datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/3/0/b/7/6/STTS22h-Datasheet.pdf",
+    "used_for": "supply range 1.5 V to 3.6 V, four I2C addresses"
+   },
+   {
+    "label": "SparkFun STTS22H schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/1/a/7/2/1/SparkFun_Temperature_Sensor-STTS22H-Schematic.pdf",
+    "used_for": "header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Temperature_Sensor-STTS22H.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-stts22h-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-stts22h-qwiic/model.glb"
+ }
+}

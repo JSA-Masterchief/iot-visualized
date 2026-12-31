@@ -1,0 +1,202 @@
+{
+ "id": "sparkfun-lis3dh-breakout",
+ "name": "LIS3DH accelerometer breakout (SparkFun)",
+ "category": "sensor",
+ "summary": "A low-power three-axis accelerometer from ST with three extra analog inputs, over I2C or SPI, with motion detection and a FIFO.",
+ "interfaces": [
+  "I2C",
+  "SPI"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Supply",
+   "1.7 V to 3.6 V (product page); chip 1.71 V to 3.6 V (datasheet)"
+  ],
+  [
+   "Ranges",
+   "+/-2, +/-4, +/-8, +/-16 g, dynamically selectable (product page)"
+  ],
+  [
+   "I2C address",
+   "0x19 default, 0x18 with the address jumper bridged (guide)"
+  ],
+  [
+   "Output",
+   "12-bit resolution, 32-level FIFO (product page)"
+  ],
+  [
+   "Board",
+   "22.86 x 12.7 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "3.3 V supply in: 1.7 V to 3.6 V (product page).",
+   "tags": [],
+   "accepts": [
+    1.7,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": []
+  },
+  {
+   "id": "SDO",
+   "name": "SDO",
+   "kind": "sig_out",
+   "text": "SPI data out (MISO). Not used in I2C mode (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "CS",
+   "name": "!CS",
+   "kind": "sig_in",
+   "text": "Chip select for SPI (guide). Not used in I2C mode.",
+   "tags": []
+  },
+  {
+   "id": "GND_B",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "ADC1",
+   "name": "A1",
+   "kind": "sig_in",
+   "text": "Analog input 1 (ADC1, guide). Optional.",
+   "tags": []
+  },
+  {
+   "id": "ADC2",
+   "name": "A2",
+   "kind": "sig_in",
+   "text": "Analog input 2 (ADC2, guide). Optional.",
+   "tags": []
+  },
+  {
+   "id": "ADC3",
+   "name": "A3",
+   "kind": "sig_in",
+   "text": "Analog input 3 (ADC3, guide); the guide says it is unused for temperature readings. Optional.",
+   "tags": []
+  },
+  {
+   "id": "INT1",
+   "name": "I1",
+   "kind": "sig_out",
+   "text": "Primary interrupt output: FIFO and motion events (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "INT2",
+   "name": "I2",
+   "kind": "sig_out",
+   "text": "Secondary interrupt output: motion events (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "LIS3DH",
+   "text": "The LIS3DH from STMicroelectronics: a 3-axis MEMS accelerometer with three auxiliary analog inputs (guide)."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V device. The guide says supplying more than about 3.6 V can permanently damage it; with I2C a 3.3 V supply is fine, but SPI on a 5 V board needs a level shifter.",
+  "The I2C pull-ups are on the board and closed by default through a jumper (guide). The I2C address jumper picks 0x18 when bridged, otherwise 0x19.",
+  "In I2C mode the guide leaves !CS and SDO unconnected; in SPI mode they are the chip select and MISO.",
+  "A1, A2 and A3 are the chip's analog inputs; A3 is unused for temperature readings (guide). I1 is the primary interrupt (FIFO and motion) and I2 the secondary (motion)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_LIS3DH-Breakout.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The SDA pad name comes from the Eagle schematic nets.",
+ "sources": [
+  {
+   "label": "SparkFun product 13963: LIS3DH accelerometer breakout (SparkFun)",
+   "url": "https://www.sparkfun.com/products/13963",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/lis3dh-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_LIS3DH-Breakout.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/LIS3DH_Breakout/a57ba3b3d98e85724a43635a34a181869db26e82/Hardware/SparkFun_LIS3DH-Breakout.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: LIS3DH_Breakout",
+   "url": "https://github.com/sparkfun/LIS3DH_Breakout",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "ST LIS3DH datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/learn_tutorials/5/9/6/LIS3DH_Datasheet_DocID_17530rev1.pdf",
+   "used_for": "supply range 1.71 V to 3.6 V"
+  },
+  {
+   "label": "SparkFun LIS3DH breakout schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/datasheets/Sensors/Accelerometers/SparkFun_LIS3DH-Breakout.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

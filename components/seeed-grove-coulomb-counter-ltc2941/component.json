@@ -1,0 +1,118 @@
+{
+ "id": "seeed-grove-coulomb-counter-ltc2941",
+ "name": "Grove coulomb counter 3.3 V to 5 V (LTC2941)",
+ "category": "sensor",
+ "summary": "A battery coulomb counter on a Grove board. It measures charge in and out of a battery through an LTC2941 and reports it over I2C at address 0x64.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "2.7V to 5.5V (wiki Item table)"
+  ],
+  [
+   "Operating temperature",
+   "0℃ to +70℃ (wiki Item table)"
+  ],
+  [
+   "Interface",
+   "I2C (wiki Item table)"
+  ],
+  [
+   "I2C address",
+   "0x64 (wiki Item table)"
+  ],
+  [
+   "Battery input",
+   "3.7-4.2 V Li-PO, JST 2.0 (wiki Pin Out)"
+  ],
+  [
+   "Wiring (wiki table)",
+   "GND black, 5V or 3.3V red VCC, SDA white, SCL yellow"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply 3.3 V or 5 V (wiki pin out: connect to the 5V or 3.3V supply). The wiki's Item table gives the supply range 2.7V to 5.5V.",
+   "tags": [],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (white lead in the wiki's wiring table). Connect to the board's SDA pin.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (yellow lead in the wiki's wiring table). Connect to the board's SCL pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "ltc2941",
+   "name": "LTC2941 coulomb counter",
+   "text": "Linear Technology LTC2941 battery gas gauge (wiki: Coulomb Counter LTC2941)."
+  }
+ ],
+ "gotchas": [
+  "The wiki says do not use the two power inputs (the Grove VCC and the battery input) at the same time, and that the supply must not exceed 5 V.",
+  "The wiki says the alarm pad connects to the LTC2941's AL/CC pin, but its software does not support the alert function. Do not rely on it without your own code.",
+  "The wiki gives the I2C address 0x64. Use the scan sketch to confirm it before you write register code."
+ ],
+ "model_notes": "The wiki gives no board size, so the outline is approximate (Grove standard board). The battery input and alarm pad are not drawn as separate pins. Pin order is the Grove socket order from the wiki's wiring table. [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove Coulomb Counter 3.3V to 5V LTC2941",
+   "url": "https://wiki.seeedstudio.com/Grove-Coulomb_Counter_3.3V_to_5V-LTC2941/",
+   "used_for": "Operating Voltage 2.7V to 5.5V; operating temperature 0℃ to +70℃; interface I2C; I2C address 0x64; battery input 3.7-4.2v Li-PO Jst2.0; wiring table GND black, 5V or 3.3V red VCC, SDA white, SCL yellow; alert pin AL/CC not supported by the software"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the LTC2941 at 0x64",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ltc2941_scan/ltc2941_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

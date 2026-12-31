@@ -1,0 +1,42 @@
+{
+  "id": "nucleo-l476rg-auto-night-lamp",
+  "title": "Auto night lamp on the Nucleo L476RG",
+  "summary": "A BH1750 light sensor and a 128 x 32 OLED on a Nucleo-64 L476RG control a dimmable lamp. The lamp fades up as the room gets darker than a threshold set by a pot. A button cycles AUTO, ON and OFF.",
+  "level": "advanced",
+  "board": "nucleo-l476rg",
+  "parts": [
+    {"ref": "light", "id": "bh1750"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "limit", "id": "potentiometer"},
+    {"ref": "mode", "id": "push-button"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "light:VIN", "to": "3V3"},
+    {"from": "light:GND", "to": "GND_1"},
+    {"from": "light:SCL", "to": "D15"},
+    {"from": "light:SDA", "to": "D14"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_2"},
+    {"from": "screen:SCL", "to": "D15"},
+    {"from": "screen:SDA", "to": "D14"},
+    {"from": "limit:CCW", "to": "GND_2"},
+    {"from": "limit:WIPER", "to": "A0"},
+    {"from": "limit:CW", "to": "3V3"},
+    {"from": "mode:1a", "to": "D2"},
+    {"from": "mode:2b", "to": "GND_3"},
+    {"from": "lamp:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_3"}
+  ],
+  "steps": [
+    "Wire the BH1750 and the OLED to 3V3 and GND, and to the shared I2C pins D15 (SCL) and D14 (SDA). Each device has its own address.",
+    "Wire the threshold pot: CCW to GND_2, wiper to A0, CW to 3V3. Wire the mode button between D2 and GND_3, and the lamp from D9 through 220 Ohm to GND_3.",
+    "Select the board Nucleo-64 L476RG (STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_L476RG). Install the BH1750, Adafruit SSD1306 and Adafruit GFX Library packages, then upload.",
+    "The OLED shows the mode (AUTO, ON or OFF), the lux reading and the threshold. In AUTO the lamp is off in bright light and glows as the room gets darker.",
+    "Turn the pot to set the threshold. The threshold is the lux level at which the lamp starts to glow. Cover the sensor to see the lamp come on.",
+    "Press the mode button to cycle AUTO, ON and OFF. ON and OFF ignore the light sensor.",
+    "The lamp fades over half a second so it does not flicker when a cloud passes. The fade is set by the FADE_STEP constant.",
+    "Next: add a minimum on time of 30 seconds, so the lamp does not switch off the moment the room is lit by a flash."
+  ],
+  "code": {"file": "code/nucleo_l476rg_auto_night_lamp/nucleo_l476rg_auto_night_lamp.ino", "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_L476RG", "libraries": ["BH1750", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

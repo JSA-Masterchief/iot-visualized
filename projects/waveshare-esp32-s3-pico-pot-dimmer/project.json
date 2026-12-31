@@ -1,0 +1,30 @@
+{
+  "id": "waveshare-esp32-s3-pico-pot-dimmer",
+  "title": "Pot dimmer with a blink mode on Waveshare ESP32-S3-Pico",
+  "summary": "A pot sets the brightness of an LED on the ESP32-S3-Pico with PWM, and a button switches between steady light and a 2 Hz blink.",
+  "level": "intermediate",
+  "board": "waveshare-esp32-s3-pico",
+  "parts": [
+    {"ref": "dial", "id": "potentiometer"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "mode", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "dial:CW", "to": "3V3"},
+    {"from": "dial:CCW", "to": "GND_2"},
+    {"from": "dial:WIPER", "to": "GP6"},
+    {"from": "lamp:A", "to": "GP11", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_1"},
+    {"from": "mode:1a", "to": "GP13"},
+    {"from": "mode:2b", "to": "GND_1"}
+  ],
+  "steps": [
+    "Wire the pot: CW to 3V3, CCW to GND (GND_2) and the wiper to GP6, an analog input on this board.",
+    "Wire the LED: anode to GP11 through 220 Ohm, cathode to GND (GND_1). Wire the mode button: leg 1a to GP13 and leg 2b to GND_1.",
+    "Select the board ESP32S3 Dev Module (esp32:esp32:esp32s3) and upload. No library is needed. Pin 1 is at the top left of the board front, as the Waveshare wiki shows.",
+    "Turn the pot: the LED brightness follows it. Turn it fully down to switch the LED off.",
+    "Press the button: the LED blinks twice a second at the set brightness. Press again to return to steady light.",
+    "Next: add a fade that moves gradually when the pot is turned quickly, so the light does not jump."
+  ],
+  "code": {"file": "code/waveshare_esp32_s3_pico_pot_dimmer/waveshare_esp32_s3_pico_pot_dimmer.ino", "fqbn": "esp32:esp32:esp32s3", "libraries": []}
+}

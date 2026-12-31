@@ -1,0 +1,44 @@
+{
+  "id": "mkr-wifi-1010-greenhouse-web",
+  "title": "Greenhouse watering station on the MKR WiFi 1010",
+  "summary": "An MKR WiFi 1010 reads air temperature and humidity with an SHT31 and soil moisture with a capacitive probe. When the soil is dry it runs the pump for ten seconds, then waits a minute. A web page shows everything and waters on demand.",
+  "level": "advanced",
+  "board": "arduino-mkr-wifi-1010",
+  "parts": [
+    {"ref": "air", "id": "sht31"},
+    {"ref": "soil", "id": "dfrobot-capacitive-soil-sen0193"},
+    {"ref": "pump", "id": "led-5mm"},
+    {"ref": "alarm", "id": "passive-buzzer"},
+    {"ref": "water", "id": "push-button"},
+    {"ref": "limit", "id": "potentiometer"}
+  ],
+  "wiring": [
+    {"from": "air:VIN", "to": "3V3"},
+    {"from": "air:GND", "to": "GND"},
+    {"from": "air:SCL", "to": "D12"},
+    {"from": "air:SDA", "to": "D11"},
+    {"from": "soil:VCC", "to": "3V3"},
+    {"from": "soil:GND_1", "to": "GND"},
+    {"from": "soil:SIG", "to": "A1"},
+    {"from": "pump:A", "to": "D5", "via": "220 Ohm"},
+    {"from": "pump:K", "to": "GND"},
+    {"from": "alarm:PLUS", "to": "D4"},
+    {"from": "alarm:MINUS", "to": "GND"},
+    {"from": "water:1a", "to": "D7"},
+    {"from": "water:2b", "to": "GND"},
+    {"from": "limit:CCW", "to": "GND"},
+    {"from": "limit:WIPER", "to": "A2"},
+    {"from": "limit:CW", "to": "3V3"}
+  ],
+  "steps": [
+    "Wire the SHT31 to 3V3, GND, and to the board's I2C pins D12 (SCL) and D11 (SDA). Wire the soil probe to 3V3, GND and A1.",
+    "Wire the pump LED (the stand-in for a pump relay) from D5 through 220 Ohm to GND. Wire the buzzer to D4 and GND, the water button to D7 and GND, and the threshold pot to A2 with its ends on GND and 3V3.",
+    "In the sketch, set YOUR_WIFI_NAME and YOUR_WIFI_PASSWORD. Select the board Arduino MKR WiFi 1010 (arduino:samd:mkrwifi1010) and install the WiFiNINA and Adafruit SHT31 Library packages.",
+    "Calibrate the soil probe. Hold it in air and note the Serial Monitor's raw soil value, then put it in a glass of water and note the second value. Set SOIL_DRY_RAW and SOIL_WET_RAW to those numbers, and upload again.",
+    "Open the IP address the monitor prints in a browser on the same network. The page shows air temperature, humidity, soil percent, the threshold and the station state.",
+    "Press WATER on the page or the button on D7. The pump LED lights for ten seconds, then the station waits a minute before it can water again. Requests during that wait are ignored.",
+    "Turn the threshold pot. When the soil percent falls below the threshold, the station waters by itself. Above 30 C the buzzer beeps every five seconds.",
+    "Next: log the soil and air values to the Serial Monitor every minute, and use the log to decide a better threshold for your plant."
+  ],
+  "code": {"file": "code/mkr_wifi_1010_greenhouse_web/mkr_wifi_1010_greenhouse_web.ino", "fqbn": "arduino:samd:mkrwifi1010", "libraries": ["WiFiNINA", "Adafruit SHT31 Library"]}
+}

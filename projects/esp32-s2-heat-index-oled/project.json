@@ -1,0 +1,33 @@
+{
+  "id": "esp32-s2-heat-index-oled",
+  "title": "Feels-like display on ESP32-S2",
+  "summary": "A DHT22 reads temperature and humidity, the ESP32-S2 works out the heat index (the temperature the air feels like), and a small OLED shows the numbers. A red LED warns above 32 C.",
+  "level": "intermediate",
+  "board": "esp32-s2-devkitm-1",
+  "parts": [
+    {"ref": "air", "id": "dht22"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "warn", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "air:VDD", "to": "J1_1"},
+    {"from": "air:DATA", "to": "J1_14"},
+    {"from": "air:DATA", "to": "J1_1", "via": "10 kOhm"},
+    {"from": "air:GND", "to": "J1_21"},
+    {"from": "screen:VIN", "to": "J1_1"},
+    {"from": "screen:GND", "to": "J1_21"},
+    {"from": "screen:SCL", "to": "J1_9"},
+    {"from": "screen:SDA", "to": "J1_8"},
+    {"from": "warn:A", "to": "J1_13", "via": "220 Ohm"},
+    {"from": "warn:K", "to": "J1_21"}
+  ],
+  "steps": [
+    "Wire the DHT22: VDD to the 3.3 V pin (J1_1), GND to GND (J1_21) and the DATA pin to GPIO12 (J1_14). Add a 10 kOhm pull-up from DATA to 3.3 V, as the sensor data line needs one.",
+    "Wire the OLED: VIN to 3.3 V, GND to GND, SDA to GPIO6 (J1_8) and SCL to GPIO7 (J1_9). The sketch starts the I2C bus on these two pins.",
+    "Wire the warning LED: anode to GPIO11 (J1_13) through 220 Ohm, cathode to GND.",
+    "Install the DHT sensor library and the Adafruit SSD1306 and Adafruit GFX libraries. Select the board ESP32S2 Dev Module and upload the sketch.",
+    "Open the Serial Monitor at 115200 baud, or read the OLED. It shows the air temperature, the humidity and the feels-like value.",
+    "Breathe on the DHT22 or hold a warm cup near it. The feels-like value rises faster than the temperature when the humidity is high. Above 32 C the LED lights."
+  ],
+  "code": {"file": "code/esp32_s2_heat_index_oled/esp32_s2_heat_index_oled.ino", "fqbn": "esp32:esp32:esp32s2", "libraries": ["DHT sensor library", "Adafruit Unified Sensor", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

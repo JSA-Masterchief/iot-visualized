@@ -1,0 +1,41 @@
+{
+  "id": "feather-m4-altimeter-tracker",
+  "title": "Altimeter tracker on the Feather M4",
+  "summary": "A BME280 on a Feather M4 Express measures altitude. Press ZERO to set the current height as zero, then read how many metres or feet you have climbed on a 128 x 32 OLED. An LED lights when you are more than three metres above the zero point.",
+  "level": "advanced",
+  "board": "adafruit-feather-m4-express",
+  "parts": [
+    {"ref": "air", "id": "bme280"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "zero", "id": "push-button"},
+    {"ref": "units", "id": "push-button"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "air:VIN", "to": "3V"},
+    {"from": "air:GND", "to": "GND"},
+    {"from": "air:SCK", "to": "SCL"},
+    {"from": "air:SDI", "to": "SDA"},
+    {"from": "screen:VIN", "to": "3V"},
+    {"from": "screen:GND", "to": "GND"},
+    {"from": "screen:SCL", "to": "SCL"},
+    {"from": "screen:SDA", "to": "SDA"},
+    {"from": "zero:1a", "to": "D5"},
+    {"from": "zero:2b", "to": "GND"},
+    {"from": "units:1a", "to": "D6"},
+    {"from": "units:2b", "to": "GND"},
+    {"from": "lamp:A", "to": "D11", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the BME280 and the OLED to 3V, GND, SCL and SDA. Both devices share the two I2C pins, and each has its own address. The Feather M4 has no I2C pull-ups, but the Adafruit BME280 and OLED breakouts carry their own. If you use bare chips, add 4.7 kOhm pull-ups from SCL and from SDA to 3V.",
+    "Wire the ZERO button between D5 and GND, the UNITS button between D6 and GND, and the warning LED from D11 through 220 Ohm to GND.",
+    "Select the board Adafruit Feather M4 Express (adafruit:samd:adafruit_feather_m4) and install the Adafruit BME280 Library, Adafruit SSD1306 and Adafruit GFX Library, then upload.",
+    "Stand where you are and press ZERO. The screen shows a climb of 0.0 m. The zero point is the altitude at the moment of the press, so each press resets it.",
+    "Carry the board up a step or a stair. The screen shows the climb in metres, and the LED lights once it is more than 3 m above the zero point.",
+    "Press UNITS to switch between metres and feet. Press ZERO again at the bottom of the stairs, and the zero point moves to where you stand.",
+    "If the numbers jump by several metres when you do nothing, the sensor is still warming up. Wait a minute and press ZERO again.",
+    "Next: keep the last ten readings in an array and show the change over the last minute as an arrow beside the number."
+  ],
+  "code": {"file": "code/feather_m4_altimeter_tracker/feather_m4_altimeter_tracker.ino", "fqbn": "adafruit:samd:adafruit_feather_m4", "libraries": ["Adafruit BME280 Library", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

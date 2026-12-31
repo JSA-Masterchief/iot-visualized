@@ -1,0 +1,30 @@
+{
+  "id": "qt-py-samd21-pressure-trend",
+  "title": "Pressure trend on the QT Py SAMD21",
+  "summary": "A BME280 on the QT Py's I2C pins reads air pressure every minute. A 128 x 32 OLED shows whether the pressure is rising, falling or steady over the last ten minutes.",
+  "level": "intermediate",
+  "board": "adafruit-qt-py-samd21",
+  "parts": [
+    {"ref": "bme", "id": "bme280"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "bme:VIN", "to": "3V3"},
+    {"from": "bme:GND", "to": "GND"},
+    {"from": "bme:SCK", "to": "SCL"},
+    {"from": "bme:SDI", "to": "SDA"},
+    {"from": "oled:VIN", "to": "3V3"},
+    {"from": "oled:GND", "to": "GND"},
+    {"from": "oled:SCL", "to": "SCL"},
+    {"from": "oled:SDA", "to": "SDA"}
+  ],
+  "steps": [
+    "Wire the BME280 and the OLED to the QT Py's 3V3, GND, SCL and SDA pins. The BME280 breakout's SCK pin is its SCL line and its SDI pin is its SDA line.",
+    "Select the board Adafruit QT Py M0 (SAMD21) (adafruit:samd:adafruit_qtpy_m0) and upload the sketch. Install the libraries the Library Manager asks for.",
+    "The screen says COLLECTING for the first ten minutes, because the trend needs ten samples. For a quick test, set SAMPLE_MS to 5000 and wait about a minute.",
+    "Breathe on the sensor or blow gently across it. Pressure changes are small, so the trend will not move much. Watch the number in the Serial Monitor at 115200 baud instead.",
+    "Once it shows a trend, compare the arrow with the weather. Falling pressure often comes before rain, and rising pressure often means clearing skies.",
+    "Next: change STEADY_HPA from 0.5 to 0.2 and then to 2.0. A small number makes the screen flip between words, and a large one hides real changes."
+  ],
+  "code": {"file": "code/qt_py_samd21_pressure_trend/qt_py_samd21_pressure_trend.ino", "fqbn": "adafruit:samd:adafruit_qtpy_m0", "libraries": ["Adafruit BME280 Library", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

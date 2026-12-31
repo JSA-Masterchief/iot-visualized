@@ -1,0 +1,42 @@
+{
+  "id": "esp32-c6-colour-temp-strip",
+  "title": "Temperature colour strip on ESP32-C6",
+  "summary": "A DHT22 reads the room, and one WS2812 pixel changes colour from blue when cold to red when hot. An OLED shows the readings with the minimum and maximum, a button switches Celsius and Fahrenheit, and a buzzer warns when the feels-like temperature is dangerous.",
+  "level": "advanced",
+  "board": "esp32-c6-devkitc-1",
+  "parts": [
+    {"ref": "air", "id": "dht22"},
+    {"ref": "pixel", "id": "dfrobot-ws2812-rgb"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "unit", "id": "push-button"},
+    {"ref": "alarm", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "air:VDD", "to": "J1_1"},
+    {"from": "air:DATA", "to": "J1_5"},
+    {"from": "air:DATA", "to": "J1_1", "via": "10 kOhm"},
+    {"from": "air:GND", "to": "J1_15"},
+    {"from": "pixel:VCC", "to": "J1_1"},
+    {"from": "pixel:GND", "to": "J3_12"},
+    {"from": "pixel:DI", "to": "J1_6"},
+    {"from": "screen:VIN", "to": "J1_1"},
+    {"from": "screen:GND", "to": "J3_1"},
+    {"from": "screen:SCL", "to": "J3_5"},
+    {"from": "screen:SDA", "to": "J3_6"},
+    {"from": "unit:1a", "to": "J1_8"},
+    {"from": "unit:2b", "to": "J3_12"},
+    {"from": "alarm:PLUS", "to": "J1_10"},
+    {"from": "alarm:MINUS", "to": "J3_15"}
+  ],
+  "steps": [
+    "Wire the DHT22: VDD to 3.3 V (J1_1), GND to GND (J1_15) and DATA to GPIO6 (J1_5). Add a 10 kOhm pull-up from DATA to 3.3 V.",
+    "Wire the WS2812 pixel: VCC to 3.3 V, GND to GND (J3_12) and DI to GPIO7 (J1_6). The pixel is the colour strip; one pixel is enough to read at a glance.",
+    "Wire the OLED on the I2C bus: VIN to 3.3 V, GND (J3_1), SCL to GPIO23 (J3_5) and SDA to GPIO22 (J3_6).",
+    "Wire the unit button (leg 1a to GPIO1 at J1_8, leg 2b to GND) and the buzzer (PLUS to GPIO10 at J1_10, MINUS to GND at J3_15).",
+    "Install DHT sensor library, Adafruit Unified Sensor, Adafruit NeoPixel, Adafruit SSD1306 and Adafruit GFX Library. Select ESP32C6 Dev Module and upload.",
+    "Watch the pixel: blue below 18 C, green around 22 C, amber from 26 C and red from 30 C. The OLED shows the reading and the min and max since start.",
+    "Press the button for a short time to switch to Fahrenheit. Hold it for more than 1.5 seconds to clear the minimum and maximum.",
+    "Warm the sensor with your hand. When the feels-like value reaches 32 C the buzzer beeps every two seconds. Next: add a second colour for humidity, or log min and max to flash."
+  ],
+  "code": {"file": "code/esp32_c6_colour_temp_strip/esp32_c6_colour_temp_strip.ino", "fqbn": "esp32:esp32:esp32c6", "libraries": ["DHT sensor library", "Adafruit Unified Sensor", "Adafruit NeoPixel", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

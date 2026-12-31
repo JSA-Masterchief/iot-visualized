@@ -1,0 +1,44 @@
+{
+  "id": "um-tinys3-ultrasonic-theremin",
+  "title": "Ultrasonic theremin on TinyS3",
+  "summary": "A hand moved in front of an ultrasonic ranger changes the pitch of a buzzer. A pot picks the octave, a button mutes, a LED lights while a note plays, and an OLED shows the note name and the distance.",
+  "level": "advanced",
+  "board": "um-tinys3",
+  "parts": [
+    {"ref": "eye", "id": "seeed-grove-ultrasonic-ranger"},
+    {"ref": "dial", "id": "potentiometer"},
+    {"ref": "beep", "id": "passive-buzzer"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "mute", "id": "push-button"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "eye:VCC", "to": "3V3"},
+    {"from": "eye:GND", "to": "GND_1"},
+    {"from": "eye:SIG", "to": "IO1"},
+    {"from": "dial:CW", "to": "3V3"},
+    {"from": "dial:CCW", "to": "GND_1"},
+    {"from": "dial:WIPER", "to": "IO2"},
+    {"from": "beep:PLUS", "to": "IO4"},
+    {"from": "beep:MINUS", "to": "GND_2"},
+    {"from": "lamp:A", "to": "IO5", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"},
+    {"from": "mute:1a", "to": "IO6"},
+    {"from": "mute:2b", "to": "GND_2"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_1"},
+    {"from": "screen:SCL", "to": "IO9"},
+    {"from": "screen:SDA", "to": "IO8"}
+  ],
+  "steps": [
+    "Wire the ultrasonic ranger: VCC to 3V3, GND to GND_1 and its SIG pin to IO1. It is a single-wire module, so one signal pin is enough.",
+    "Wire the pot for the octave: CW to 3V3, CCW to GND_1 and the wiper to IO2. Wire the buzzer (PLUS to IO4, MINUS to GND_2) and the play LED (anode to IO5 through 220 Ohm, cathode to GND_2).",
+    "Wire the mute button: leg 1a to IO6, leg 2b to GND_2. Wire the OLED: VIN to 3V3, GND to GND_1, SCL to IO9 and SDA to IO8.",
+    "Install Adafruit SSD1306 and Adafruit GFX Library. Select the board for the TinyS3 (esp32:esp32:um_tinys3) and upload. No other library is needed.",
+    "Hold a hand 30 cm from the ranger. The buzzer plays a note, the LED lights and the OLED shows the note name and the distance.",
+    "Move the hand closer: the pitch rises. Move it past 80 cm or hold it behind the ranger: the note stops.",
+    "Turn the pot to pick the octave. The OLED shows which octave you are in, and the scale is a C major scale so every note sounds in tune.",
+    "Press the mute button to silence the buzzer and the LED. Press again to play. Next: add a second ranger for a bass note, or change the scale in the NOTES array."
+  ],
+  "code": {"file": "code/um_tinys3_ultrasonic_theremin/um_tinys3_ultrasonic_theremin.ino", "fqbn": "esp32:esp32:um_tinys3", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

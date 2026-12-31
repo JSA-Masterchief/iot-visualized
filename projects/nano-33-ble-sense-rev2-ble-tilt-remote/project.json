@@ -1,0 +1,40 @@
+{
+  "id": "nano-33-ble-sense-rev2-ble-tilt-remote",
+  "title": "Tilt gesture remote on the Nano 33 BLE Sense Rev2",
+  "summary": "The Nano 33 BLE Sense Rev2 reads its own motion sensor and sends tilt and flip gestures to a phone over Bluetooth LE. An RGB LED shows the last gesture, a buzzer clicks, and a pot sets how hard the board has to tilt.",
+  "level": "advanced",
+  "board": "arduino-nano-33-ble-sense-rev2",
+  "parts": [
+    {"ref": "glow", "id": "rgb-led"},
+    {"ref": "click", "id": "passive-buzzer"},
+    {"ref": "calibrate", "id": "push-button"},
+    {"ref": "link", "id": "led-5mm"},
+    {"ref": "sensitivity", "id": "potentiometer"}
+  ],
+  "wiring": [
+    {"from": "glow:R", "to": "D3", "via": "220 Ohm"},
+    {"from": "glow:G", "to": "D5", "via": "220 Ohm"},
+    {"from": "glow:B", "to": "D6", "via": "220 Ohm"},
+    {"from": "glow:K", "to": "GND_1"},
+    {"from": "click:PLUS", "to": "D9"},
+    {"from": "click:MINUS", "to": "GND_1"},
+    {"from": "calibrate:1a", "to": "D2"},
+    {"from": "calibrate:2b", "to": "GND_1"},
+    {"from": "link:A", "to": "D4", "via": "220 Ohm"},
+    {"from": "link:K", "to": "GND_1"},
+    {"from": "sensitivity:CCW", "to": "GND_2"},
+    {"from": "sensitivity:WIPER", "to": "A0"},
+    {"from": "sensitivity:CW", "to": "3V3"}
+  ],
+  "steps": [
+    "Wire the RGB LED: red to D3, green to D5, blue to D6, each through 220 Ohm, and the common cathode to GND_1. Wire the buzzer between D9 and GND_1, the calibrate button between D2 and GND_1, and the link LED from D4 through 220 Ohm to GND_1.",
+    "Wire the sensitivity pot: CCW to GND_2, wiper to A0, CW to 3V3. The motion sensor is on the board, so you do not wire it.",
+    "Select the board Arduino Nano 33 BLE Sense Rev2 (arduino:mbed_nano:nano33ble). Install the ArduinoBLE and Arduino_BMI270_BMM150 libraries, then upload.",
+    "Lay the board flat and press calibrate. The sketch stores that pose as level. Each later gesture is measured from that level, and the RGB LED shows green.",
+    "On a phone, open a BLE scanner such as nRF Connect, connect to Tilt Remote and subscribe to the gesture characteristic. The link LED lights while connected.",
+    "Tilt the board sharply left or right: the phone gets 1 or 2, the RGB LED turns red or blue, and the buzzer clicks. Flip it face down to send 3 and light the LED yellow.",
+    "Turn the sensitivity pot. A low setting triggers on a small tilt, and a high setting needs a steeper one. The value prints on the Serial Monitor at 115200 baud.",
+    "Next: add a fourth gesture, a shake, when the acceleration changes sharply in both directions within half a second."
+  ],
+  "code": {"file": "code/nano_33_ble_sense_rev2_ble_tilt_remote/nano_33_ble_sense_rev2_ble_tilt_remote.ino", "fqbn": "arduino:mbed_nano:nano33ble", "libraries": ["ArduinoBLE", "Arduino_BMI270_BMM150"]}
+}

@@ -1,0 +1,28 @@
+{
+  "id": "xiao-c6-soil-chirp",
+  "title": "Thirsty plant chirp on XIAO ESP32-C6",
+  "summary": "A capacitive soil sensor reads the plant every few seconds. When the soil is dry, a passive buzzer chirps twice to say the plant needs water.",
+  "level": "beginner",
+  "board": "seeed-xiao-esp32c6",
+  "parts": [
+    {"ref": "soil", "id": "dfrobot-capacitive-soil-sen0193"},
+    {"ref": "beep", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "soil:GND_1", "to": "GND"},
+    {"from": "soil:VCC", "to": "3V3"},
+    {"from": "soil:SIG", "to": "D0"},
+    {"from": "beep:PLUS", "to": "D1"},
+    {"from": "beep:MINUS", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the soil sensor: GND to GND, VCC to the 3V3 pad and SIG to D0. D0 is an ADC pin on the XIAO ESP32-C6.",
+    "Wire the buzzer: PLUS to D1 and MINUS to GND. It is a passive buzzer, so it needs a tone, not a plain on or off voltage.",
+    "Select the board XIAO_ESP32C6 (esp32:esp32:XIAO_ESP32C6) and upload. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. It prints the moisture percent every three seconds.",
+    "Put the sensor in a glass of water: the percent goes to about 100. Leave it in dry air: the percent falls.",
+    "When the soil is below 30 percent the buzzer chirps twice every 10 seconds until you water the plant.",
+    "Next: change DRY_PERCENT, or chirp a different tune when the soil is wet enough again."
+  ],
+  "code": {"file": "code/xiao_c6_soil_chirp/xiao_c6_soil_chirp.ino", "fqbn": "esp32:esp32:XIAO_ESP32C6", "libraries": []}
+}

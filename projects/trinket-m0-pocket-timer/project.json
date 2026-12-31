@@ -1,0 +1,29 @@
+{
+  "id": "trinket-m0-pocket-timer",
+  "title": "Pocket timer on the Trinket M0",
+  "summary": "A one-minute countdown on the Trinket M0. A short press starts or stops it, a long press resets it, and a buzzer sounds at zero.",
+  "level": "beginner",
+  "board": "adafruit-trinket-m0",
+  "parts": [
+    {"ref": "button", "id": "push-button"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "beeper", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "button:1a", "to": "D0"},
+    {"from": "button:2b", "to": "GND"},
+    {"from": "lamp:A", "to": "D2", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"},
+    {"from": "beeper:PLUS", "to": "D1"},
+    {"from": "beeper:MINUS", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the button between D0 and GND. Wire the LED with its anode to D2 through 220 Ohm and its cathode to GND. Wire the passive buzzer between D1 and GND.",
+    "Select the board Adafruit Trinket M0 (SAMD21) (adafruit:samd:adafruit_trinket_m0) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. A short press prints start, and the seconds count down. Press again to pause.",
+    "Hold the button for more than one second to reset the timer to one minute. The reset line prints in the monitor.",
+    "Let the timer run out. The buzzer beeps three times and the LED stays on until you reset the timer.",
+    "Next: change TOTAL_MS to 300000 for a five-minute tea timer, and add a second beep that sounds one minute before the end."
+  ],
+  "code": {"file": "code/trinket_m0_pocket_timer/trinket_m0_pocket_timer.ino", "fqbn": "adafruit:samd:adafruit_trinket_m0", "libraries": []}
+}

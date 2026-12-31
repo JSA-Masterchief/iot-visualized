@@ -1,0 +1,30 @@
+{
+  "id": "m5-stamp-s3-ultrasonic-alarm",
+  "title": "Distance alarm on M5Stamp S3",
+  "summary": "A Grove ultrasonic ranger on an M5Stamp S3 sounds a buzzer and lights an LED when something comes closer than 30 cm, like a gate or a shelf that should stay clear.",
+  "level": "intermediate",
+  "board": "m5-stamp-s3",
+  "parts": [
+    {"ref": "eye", "id": "seeed-grove-ultrasonic-ranger"},
+    {"ref": "siren", "id": "passive-buzzer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "eye:VCC", "to": "3V3"},
+    {"from": "eye:GND", "to": "GND_L"},
+    {"from": "eye:SIG", "to": "G5"},
+    {"from": "siren:PLUS", "to": "G6"},
+    {"from": "siren:MINUS", "to": "GND_R"},
+    {"from": "lamp:A", "to": "G7", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_L"}
+  ],
+  "steps": [
+    "Wire the ultrasonic ranger: VCC to 3V3, GND to GND_L and SIG to G5. Mount it facing the gate or shelf.",
+    "Wire the buzzer: PLUS to G6 and MINUS to GND_R. Wire the LED: anode to G7 through 220 Ohm, cathode to GND_L.",
+    "Select the board M5Stack Stamp S3 (esp32:esp32:m5stack_stamp_s3) and upload. No library is needed. The on-board RGB LED and button are not used here.",
+    "Stand 60 cm away: the buzzer is quiet and the LED is off. The Serial Monitor prints the distance in centimetres.",
+    "Walk to within 30 cm of the sensor: the buzzer sounds and the LED lights until you move away.",
+    "Next: change ALARM_CM for a different distance, or add a second ranger on the other side of the gate."
+  ],
+  "code": {"file": "code/m5_stamp_s3_ultrasonic_alarm/m5_stamp_s3_ultrasonic_alarm.ino", "fqbn": "esp32:esp32:m5stack_stamp_s3", "libraries": []}
+}

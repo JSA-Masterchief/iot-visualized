@@ -1,0 +1,30 @@
+{
+  "id": "nano-33-ble-sense-rev2-climate-alarm",
+  "title": "Humidity alarm on the Nano 33 BLE Sense Rev2",
+  "summary": "The Nano 33 BLE Sense Rev2's on-board humidity and pressure sensors feed a serial display. A button cycles the readings, and an LED and buzzer warn when the air gets too humid.",
+  "level": "intermediate",
+  "board": "arduino-nano-33-ble-sense-rev2",
+  "parts": [
+    {"ref": "alarm", "id": "led-5mm"},
+    {"ref": "siren", "id": "passive-buzzer"},
+    {"ref": "mode", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "alarm:A", "to": "D4", "via": "220 Ohm"},
+    {"from": "alarm:K", "to": "GND_1"},
+    {"from": "siren:PLUS", "to": "D9"},
+    {"from": "siren:MINUS", "to": "GND_1"},
+    {"from": "mode:1a", "to": "D2"},
+    {"from": "mode:2b", "to": "GND_1"}
+  ],
+  "steps": [
+    "Wire the LED from D4 through 220 Ohm to GND_1. Wire the passive buzzer between D9 and GND_1. Wire the mode button between D2 and GND_1.",
+    "The humidity and pressure sensors (HS3003 and LPS22HB) are on the board. You do not wire them. The sketch reads them over the board's internal I2C bus.",
+    "Select the board Arduino Nano 33 BLE Sense Rev2 (arduino:mbed_nano:nano33ble). Install the Arduino_HS300x and Arduino_LPS22HB libraries, then upload.",
+    "Open the Serial Monitor at 115200 baud. Every two seconds it prints temperature, humidity and pressure in kPa.",
+    "Press the mode button to change what the monitor line shows: all three readings, temperature only, humidity only, then pressure only. The alarm keeps working in every mode.",
+    "Breathe on the sensor. When the humidity goes above 70 % the LED lights and the buzzer chirps. It turns off again below 65 % so it does not flicker.",
+    "Next: add a slow pressure check that warns when the pressure falls by more than 0.2 kPa in a minute, which can mean a storm is coming."
+  ],
+  "code": {"file": "code/nano_33_ble_sense_rev2_climate_alarm/nano_33_ble_sense_rev2_climate_alarm.ino", "fqbn": "arduino:mbed_nano:nano33ble", "libraries": ["Arduino_HS300x", "Arduino_LPS22HB"]}
+}

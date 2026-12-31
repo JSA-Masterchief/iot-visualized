@@ -1,0 +1,33 @@
+{
+  "id": "esp32-c3-door-counter-tof",
+  "title": "Doorway people counter on ESP32-C3",
+  "summary": "A VL53L0X laser distance sensor looks across a doorway. Each time something crosses the beam, the count goes up on a small OLED. The LED blinks on every count.",
+  "level": "intermediate",
+  "board": "esp32-c3-devkitm-1",
+  "parts": [
+    {"ref": "eye", "id": "vl53l0x"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "tick", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "eye:VIN", "to": "J1_2"},
+    {"from": "eye:GND", "to": "J1_6"},
+    {"from": "eye:SCL", "to": "J3_10"},
+    {"from": "eye:SDA", "to": "J3_11"},
+    {"from": "screen:VIN", "to": "J1_2"},
+    {"from": "screen:GND", "to": "J1_6"},
+    {"from": "screen:SCL", "to": "J3_10"},
+    {"from": "screen:SDA", "to": "J3_11"},
+    {"from": "tick:A", "to": "J3_9", "via": "220 Ohm"},
+    {"from": "tick:K", "to": "J1_8"}
+  ],
+  "steps": [
+    "Wire the VL53L0X and the OLED on one I2C bus: VIN to 3.3 V (J1_2), GND to GND (J1_6), SCL to GPIO5 (J3_10) and SDA to GPIO4 (J3_11). Both parts have a 3.3 V supply range.",
+    "Wire the blink LED: anode to GPIO6 (J3_9) through 220 Ohm, cathode to GND (J1_8).",
+    "Install Adafruit_VL53L0X, Adafruit SSD1306 and Adafruit GFX Library. Select ESP32C3 Dev Module (esp32:esp32:esp32c3) and upload the sketch.",
+    "Mount the sensor on one side of a doorway, pointing across to a wall about 1 m away. Wait for the OLED to show a distance of around 1000 mm when nothing crosses.",
+    "Walk through the doorway (or wave a book through the beam). The count goes up by one and the LED blinks. The sketch needs the beam to clear before it counts again.",
+    "Next: tune TRIGGER_MM for your doorway. Add a second sensor on the other side to tell people going in from people going out."
+  ],
+  "code": {"file": "code/esp32_c3_door_counter_tof/esp32_c3_door_counter_tof.ino", "fqbn": "esp32:esp32:esp32c3", "libraries": ["Adafruit_VL53L0X", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

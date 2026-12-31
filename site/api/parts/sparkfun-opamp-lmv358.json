@@ -1,0 +1,133 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-opamp-lmv358",
+  "name": "OpAmp breakout LMV358 (SparkFun)",
+  "category": "module",
+  "summary": "A small 5 V op-amp board set up as a two-stage amplifier with a gain of 100, built on the LMV358.",
+  "interfaces": [
+   "Analog"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Gain",
+    "100 total, 10 per stage (product page)"
+   ],
+   [
+    "Bandwidth",
+    "15.9 kHz as built, over 100 kHz with the feedback capacitors removed (product page)"
+   ],
+   [
+    "Output current",
+    "source up to 160 mA (product page)"
+   ],
+   [
+    "Chip supply",
+    "2.7 V to 5.5 V (datasheet)"
+   ],
+   [
+    "Board",
+    "12.7 x 24.13 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply in: the product page calls it a 5 V board; the LMV358 accepts 2.7 V to 5.5 V (datasheet).",
+    "tags": [],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "Out",
+    "name": "Out",
+    "kind": "sig_out",
+    "text": "Amplifier output (gain of 100 in total).",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "In",
+    "name": "In",
+    "kind": "sig_in",
+    "text": "Signal input to the first stage.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "LMV358",
+    "text": "The LMV358 from Texas Instruments: a dual low-voltage rail-to-rail output op-amp (product page)."
+   }
+  ],
+  "gotchas": [
+   "The trim pot sets the signal level between the two stages, not the feedback path (product page).",
+   "With a gain of 100, a small input clips at the rails: use a millivolt-level signal.",
+   "The LMV358 is a rail-to-rail output op-amp for 2.7 V to 5.5 V (datasheet); the board is described as a 5 V part."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "Out",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 9816: OpAmp breakout LMV358 (SparkFun)",
+    "url": "https://www.sparkfun.com/products/9816",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_OpAmp_Breakout-LMV358.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/OpAmp_Breakout-LMV358/0a805d06e228d5c3a6631d51dfaceebe121e18a8/Hardware/SparkFun_OpAmp_Breakout-LMV358.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: OpAmp_Breakout-LMV358",
+    "url": "https://github.com/sparkfun/OpAmp_Breakout-LMV358",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "TI LMV358 datasheet (ti.com)",
+    "url": "https://www.ti.com/lit/ds/symlink/lmv358.pdf",
+    "used_for": "2.7 V to 5.5 V supply, rail-to-rail output"
+   },
+   {
+    "label": "SparkFun OpAmp Breakout schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/datasheets/BreakoutBoards/SparkFun_OpAmp_Breakout-LMV358.pdf",
+    "used_for": "header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_OpAmp_Breakout-LMV358.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The trim pot and the feedback capacitors are drawn as simple boxes.",
+  "code": {
+   "title": "Read the amplified signal",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_output/read_output.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-opamp-lmv358/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-opamp-lmv358/model.glb"
+ }
+}

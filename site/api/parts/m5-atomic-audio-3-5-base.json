@@ -1,0 +1,197 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-atomic-audio-3-5-base",
+  "name": "M5Stack Atomic Audio-3.5 Base",
+  "category": "module",
+  "summary": "An audio base for the Atom series with a 3.5 mm headphone jack and a 4-pole TRRS plug: an ES8311 codec, an ME1502AM5G microphone and an NS4150B amplifier on the Atomic bus.",
+  "interfaces": [
+   "I2S",
+   "I2C"
+  ],
+  "specs": [
+   [
+    "SKU",
+    "A166"
+   ],
+   [
+    "Audio Codec",
+    "ES8311"
+   ],
+   [
+    "MEMS Microphone",
+    "ME1502AM5G"
+   ],
+   [
+    "Speaker",
+    "1W @ 8Ω NS4150B"
+   ],
+   [
+    "Audio Interface",
+    "3.5mm headphone jack, 4-pole TRRS interface (CTIA standard)"
+   ],
+   [
+    "Voltage Regulator",
+    "TPS7A2033PDQNR"
+   ],
+   [
+    "GPIO Expander",
+    "PI4IOE5V6408ZTAEX"
+   ],
+   [
+    "Standby Mode",
+    "5V@1.83mA"
+   ],
+   [
+    "Product Size",
+    "48.0 x 24.0 x 17.5mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V on the Atomic bus (docs PinMap, bus position 1).",
+    "tags": [
+     "bus pin 1"
+    ],
+    "accepts": [
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock on the bus (docs PinMap, bus position 2): the GPIO expander and codec sit on it.",
+    "tags": [
+     "bus pin 2"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "DSDIN",
+    "name": "DSDIN",
+    "kind": "io",
+    "text": "I2S data into the codec (docs PinMap, bus position 3).",
+    "tags": [
+     "bus pin 3"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data on the bus (docs PinMap, bus position 4).",
+    "tags": [
+     "bus pin 4"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "LRCK",
+    "name": "LRCK",
+    "kind": "io",
+    "text": "I2S word select (docs PinMap, bus position 5).",
+    "tags": [
+     "bus pin 5"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V on the Atomic bus (docs PinMap, bus position 6). The Atom host supplies it.",
+    "tags": [
+     "bus pin 6"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "ASDOUT",
+    "name": "ASDOUT",
+    "kind": "io",
+    "text": "I2S data out of the codec (docs PinMap, bus position 7).",
+    "tags": [
+     "bus pin 7"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground on the Atomic bus (docs PinMap, bus position 8).",
+    "tags": [
+     "bus pin 8"
+    ]
+   },
+   {
+    "id": "SCLK",
+    "name": "SCLK",
+    "kind": "io",
+    "text": "I2S bit clock (docs PinMap, bus position 9).",
+    "tags": [
+     "bus pin 9"
+    ],
+    "drives_v": 0
+   }
+  ],
+  "parts": [
+   {
+    "id": "codec",
+    "name": "ES8311 audio codec",
+    "text": "The mono audio codec (docs: ES8311)."
+   },
+   {
+    "id": "amp",
+    "name": "NS4150B amplifier",
+    "text": "The Class D amplifier for the 1 W speaker (docs: NS4150B)."
+   },
+   {
+    "id": "jack",
+    "name": "3.5 mm TRRS jack",
+    "text": "The 4-pole headphone jack (CTIA standard). It takes a 15 mm standard plug (docs)."
+   }
+  ],
+  "gotchas": [
+   "The docs' PinMap puts the GPIO expander PI4IOE5V6408 at address 0x43: the I2C scan shows it if the base is on the host.",
+   "The docs' microphone switch changes whether the built-in microphone stays on when a speaker is plugged in. Read the docs' Learn section before you rely on it.",
+   "The base is not compatible with the Atom Voice (docs)."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "esp32-devkitc:J2_1"
+   },
+   {
+    "pin": "GND",
+    "to": "esp32-devkitc:J3_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Atomic Audio-3.5 Base",
+    "url": "https://docs.m5stack.com/en/atom/Atomic_Audio-3.5_Base",
+    "used_for": "SKU, Product Size, specifications and the Atomic-Bus PinMap table read from this page"
+   }
+  ],
+  "model_notes": "Overall size 48 x 24 x 17.5 mm is exact, from the docs Product Size. The nine Atomic-Bus pins are the docs' PinMap table in its order (odd numbers on the right, even on the left; the docs leave the top-left position blank). Their spacing and the parts on the board are placed by eye.",
+  "code": {
+   "title": "Atomic Audio-3.5 Base: I2C scan on the Atom host",
+   "fqbn": "esp32:esp32:esp32",
+   "libraries": [],
+   "file": "code/atomic_audio35_scan/atomic_audio35_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-atomic-audio-3-5-base/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-atomic-audio-3-5-base/model.glb"
+ }
+}

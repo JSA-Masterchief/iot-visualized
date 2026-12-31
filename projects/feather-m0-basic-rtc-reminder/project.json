@@ -1,0 +1,35 @@
+{
+  "id": "feather-m0-basic-rtc-reminder",
+  "title": "Daily reminder on the Feather M0 Basic",
+  "summary": "A DS3231 clock on a Feather M0 Basic counts the day. At the set time of 18:30 an LED lights and a buzzer chimes until a button is pressed.",
+  "level": "intermediate",
+  "board": "adafruit-feather-m0-basic",
+  "parts": [
+    {"ref": "clock", "id": "ds3231"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "beeper", "id": "passive-buzzer"},
+    {"ref": "ack", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "clock:Vin", "to": "3V3"},
+    {"from": "clock:GND", "to": "GND_1"},
+    {"from": "clock:SCL", "to": "SCL"},
+    {"from": "clock:SDA", "to": "SDA"},
+    {"from": "lamp:A", "to": "D10", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"},
+    {"from": "beeper:PLUS", "to": "D11"},
+    {"from": "beeper:MINUS", "to": "GND_2"},
+    {"from": "ack:1a", "to": "D6"},
+    {"from": "ack:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the DS3231 to 3V3, GND_1, SCL and SDA. Wire the LED from D10 through 220 Ohm to GND_2, the passive buzzer between D11 and GND_2, and the acknowledge button between D6 and GND_2.",
+    "Select the board Adafruit Feather M0 Basic Proto (adafruit:samd:adafruit_feather_m0). Install the RTClib library when the Library Manager asks.",
+    "Upload with the DS3231 connected. The sketch sets the clock from the time the sketch was compiled, if the clock has lost power. Set the computer's clock first, so the compile time is right.",
+    "Open the Serial Monitor at 115200 baud. It prints the time every ten seconds.",
+    "Change REMINDER_HOUR and REMINDER_MINUTE to a time a few minutes ahead, and upload again. At that time the LED lights and the buzzer chimes.",
+    "Press the acknowledge button. The chime stops and the LED stays off until the next day.",
+    "Next: add a second reminder at 08:00 with a different chime, and store which reminders have been acknowledged today."
+  ],
+  "code": {"file": "code/feather_m0_basic_rtc_reminder/feather_m0_basic_rtc_reminder.ino", "fqbn": "adafruit:samd:adafruit_feather_m0", "libraries": ["RTClib"]}
+}

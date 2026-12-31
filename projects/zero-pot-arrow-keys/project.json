@@ -1,0 +1,27 @@
+{
+  "id": "zero-pot-arrow-keys",
+  "title": "Pot arrow keys on the Arduino Zero",
+  "summary": "A pot on the Arduino Zero's native USB port steers the arrow keys on a PC. Turn it left to press Up repeatedly, right to press Down, and a button presses Enter.",
+  "level": "intermediate",
+  "board": "arduino-zero",
+  "parts": [
+    {"ref": "steer", "id": "potentiometer"},
+    {"ref": "enter", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "steer:CCW", "to": "GND_1"},
+    {"from": "steer:WIPER", "to": "A1"},
+    {"from": "steer:CW", "to": "3V3"},
+    {"from": "enter:1a", "to": "D2"},
+    {"from": "enter:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the pot: CCW to GND_1, wiper to A1, CW to 3V3. Wire the Enter button between D2 and GND_2.",
+    "Select the board Arduino Zero (Native USB Port) (arduino:samd:arduino_zero_native). The keyboard feature only works on the native USB port, not on the programming port.",
+    "Open a plain text editor and click in it. Turn the pot left: the Up arrow repeats. Turn it right: the Down arrow repeats. Centre the pot to stop.",
+    "Press the Enter button. The editor starts a new line.",
+    "The further you turn the pot from the centre, the faster the key repeats. Leave the pot in the dead zone to stop.",
+    "If the board types in the wrong place, double-tap the reset button to enter the bootloader, then upload a sketch that does nothing."
+  ],
+  "code": {"file": "code/zero_pot_arrow_keys/zero_pot_arrow_keys.ino", "fqbn": "arduino:samd:arduino_zero_native", "libraries": ["Keyboard"]}
+}

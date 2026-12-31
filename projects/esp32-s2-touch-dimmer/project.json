@@ -1,0 +1,21 @@
+{
+  "id": "esp32-s2-touch-dimmer",
+  "title": "Touch dimmer on ESP32-S2",
+  "summary": "A bare wire on a GPIO works as a touch pad. Each touch steps an LED through four brightness levels, using the chip's built-in touch sensor.",
+  "level": "beginner",
+  "board": "esp32-s2-devkitm-1",
+  "parts": [{"ref": "lamp", "id": "led-5mm"}],
+  "wiring": [
+    {"from": "lamp:A", "to": "J1_7", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J1_21"}
+  ],
+  "steps": [
+    "Wire the LED: its anode goes to GPIO5 (J1_7) through 220 Ohm, and its cathode goes to GND (J1_21).",
+    "Make a touch pad: strip 3 cm of insulation from a jumper wire, tape the bare end to a piece of card, and connect the other end to GPIO7 (J1_9). The wire is the pad. No other part is needed.",
+    "Select the board ESP32S2 Dev Module (esp32:esp32:esp32s2), set Tools > USB Mode to USB-OTG (TinyUSB) if you want USB serial, and upload the sketch.",
+    "Open the Serial Monitor at 115200 baud. It prints the touch reading when you start, and the baseline it compares against.",
+    "Touch the pad with a finger. The LED steps to the next brightness: off, low, medium, full. The Serial Monitor prints TOUCH each time.",
+    "Next: if touches are missed, change TOUCH_RATIO in the sketch. A higher value needs a harder touch."
+  ],
+  "code": {"file": "code/esp32_s2_touch_dimmer/esp32_s2_touch_dimmer.ino", "fqbn": "esp32:esp32:esp32s2", "libraries": []}
+}

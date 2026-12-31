@@ -1,0 +1,162 @@
+{
+ "id": "sparkfun-qwiic-nfc-tag-st25dv64kc",
+ "name": "Qwiic Dynamic NFC/RFID Tag ST25DV64KC (SparkFun)",
+ "category": "sensor",
+ "summary": "A 64-kbit EEPROM that you can read and write both over I2C and wirelessly from a phone, even when your own circuit is off.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Memory",
+   "64 kbit (8 kbytes) EEPROM (product page)"
+  ],
+  [
+   "Chip supply",
+   "1.8 V to 5.5 V; 3.3 V in a Qwiic circuit (guide)"
+  ],
+  [
+   "RF standard",
+   "ISO/IEC 15693 and NFC Forum Type 5 (product page)"
+  ],
+  [
+   "Read range",
+   "a few centimetres with a phone (product page)"
+  ],
+  [
+   "Board",
+   "25.4 x 25.4 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "V3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V supply in. This board has no regulator: give it 3.3 V, not 5 V.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": []
+  },
+  {
+   "id": "GPO",
+   "name": "GPO",
+   "kind": "sig_out",
+   "text": "General-purpose interrupt output; pulled up to VCC through 10 kOhm by a jumper (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "VEH",
+   "name": "VEH",
+   "kind": "lead",
+   "text": "Energy-harvesting output: an analog voltage when harvesting mode is on and the RF field is strong enough (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "ST25DV64",
+   "text": "The ST25DV64KC from STMicroelectronics: a dynamic NFC/RFID tag with 64 kbit of EEPROM (product page)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "The tag can be read and written over NFC while the board is unpowered (product page).",
+  "GPO is an open interrupt-style output, pulled up through 10 kOhm by a jumper that is closed by default (guide).",
+  "VEH is the energy-harvesting output: it gives an analog voltage when harvesting is enabled and a strong RF field is present (guide).",
+  "The I2C pull-ups come through a jumper that is closed by default (guide). The datasheet SparkFun links is the ST25DV-KC family datasheet."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic_RFID_Tag.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 19035: Qwiic Dynamic NFC/RFID Tag ST25DV64KC (SparkFun)",
+   "url": "https://www.sparkfun.com/products/19035",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/qwiic-dynamic-nfcrfid-tag-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (Qwiic_RFID_Tag.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_RFID_Tag_ST25DV64KC/3769d5a44c71c0aa3b8b94126b3d8e426dc7eeb4/Hardware/Qwiic_RFID_Tag.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: SparkFun_Qwiic_RFID_Tag_ST25DV64KC",
+   "url": "https://github.com/sparkfun/SparkFun_Qwiic_RFID_Tag_ST25DV64KC",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "ST ST25DV-KC datasheet (SparkFun copy, ST25DV04KC)",
+   "url": "https://cdn.sparkfun.com/assets/f/5/4/e/d/st25dv04kc-2450072.pdf",
+   "used_for": "supply range 1.8 V to 5.5 V, I2C interface"
+  },
+  {
+   "label": "SparkFun Qwiic RFID tag schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/c/a/a/7/b/Qwiic_RFID_Tag.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "V3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

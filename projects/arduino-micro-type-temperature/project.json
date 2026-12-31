@@ -1,0 +1,28 @@
+{
+  "id": "arduino-micro-type-temperature",
+  "title": "Type the temperature on the Arduino Micro",
+  "summary": "An Arduino Micro with a DS18B20 probe types the current temperature into any open window when its button is pressed. The Micro's USB port works as a keyboard.",
+  "level": "intermediate",
+  "board": "arduino-micro",
+  "parts": [
+    {"ref": "probe", "id": "ds18b20"},
+    {"ref": "type", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "probe:VDD", "to": "5V"},
+    {"from": "probe:DQ", "to": "D2"},
+    {"from": "probe:DQ", "to": "5V", "via": "4.7 kOhm"},
+    {"from": "probe:GND", "to": "GND_1"},
+    {"from": "type:1a", "to": "D4"},
+    {"from": "type:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the DS18B20: VDD to 5V, DQ to D2, GND to GND_1. Add the 4.7 kOhm pull-up between DQ and 5V. Wire the type button between D4 and GND_2.",
+    "Select the board Arduino Micro (arduino:avr:micro). Install the OneWire, DallasTemperature and Keyboard libraries when the Library Manager asks, then upload.",
+    "Open a plain text editor and click in it. Press the button: the line reads Temperature: 21.4 C with the reading at that moment, and the Enter key at the end starts a new line.",
+    "Leave the sensor in your hand for a minute, then type again. The number rises as the probe warms up.",
+    "If nothing types, the board is still in the bootloader or the button is wired to the wrong pin. Reset the Micro and check D4.",
+    "Next: add a second button on D5 that types the lowest reading since the board started, and keep that value in a variable."
+  ],
+  "code": {"file": "code/arduino_micro_type_temperature/arduino_micro_type_temperature.ino", "fqbn": "arduino:avr:micro", "libraries": ["OneWire", "DallasTemperature", "Keyboard"]}
+}

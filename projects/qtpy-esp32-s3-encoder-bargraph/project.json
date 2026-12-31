@@ -1,0 +1,41 @@
+{
+  "id": "qtpy-esp32-s3-encoder-bargraph",
+  "title": "Rotary level bar on QT Py ESP32-S3",
+  "summary": "A STEMMA QT rotary encoder sets a level from 0 to 24, shown on a 24-segment bargraph. Pressing the encoder saves the level to flash and beeps, and a second button mutes the alarm that sounds at the top.",
+  "level": "advanced",
+  "board": "adafruit-qt-py-esp32-s3",
+  "parts": [
+    {"ref": "knob", "id": "adafruit-qt-rotary-encoder"},
+    {"ref": "bars", "id": "adafruit-bicolor-24-bargraph"},
+    {"ref": "mute", "id": "push-button"},
+    {"ref": "beep", "id": "passive-buzzer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "knob:VIN", "to": "3V3"},
+    {"from": "knob:GND", "to": "GND"},
+    {"from": "knob:SCL", "to": "SCL"},
+    {"from": "knob:SDA", "to": "SDA"},
+    {"from": "bars:VCC", "to": "3V3"},
+    {"from": "bars:GND", "to": "GND"},
+    {"from": "bars:SCL", "to": "SCL"},
+    {"from": "bars:SDA", "to": "SDA"},
+    {"from": "mute:1a", "to": "A0"},
+    {"from": "mute:2b", "to": "GND"},
+    {"from": "beep:PLUS", "to": "A2"},
+    {"from": "beep:MINUS", "to": "GND"},
+    {"from": "lamp:A", "to": "A3", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"}
+  ],
+  "steps": [
+    "Plug the STEMMA QT rotary encoder into the QT Py's STEMMA port, or wire it by hand: VIN to 3V3, GND to GND, SCL to SCL and SDA to SDA. Its built-in NeoPixel is not used here.",
+    "Connect the 24-segment bargraph to the same two I2C pins: VCC to 3V3, GND to GND, SCL to SCL and SDA to SDA. The bargraph and the encoder have different addresses, so they share the bus.",
+    "Wire the mute button (leg 1a to A0, leg 2b to GND), the buzzer (PLUS to A2, MINUS to GND) and the alarm lamp (anode to A3 through 220 Ohm, cathode to GND).",
+    "Install Adafruit seesaw Library, Adafruit LED Backpack Library and Adafruit GFX Library. Select the board Adafruit QT Py ESP32-S3 (esp32:esp32:adafruit_qtpy_esp32s3_nopsram) and upload.",
+    "Turn the encoder. The bargraph fills and empties, one segment per click, and the Serial Monitor prints the level.",
+    "Press the encoder knob. The level is saved to flash and the buzzer beeps. Unplug the board and plug it back in: the saved level comes back.",
+    "Turn the level up to 22 and above. The lamp lights and the buzzer beeps. Press the mute button to silence the beep until the level drops below 20.",
+    "Next: send the level over Serial as a volume number, or add a second bargraph on the same bus for a stereo style pair."
+  ],
+  "code": {"file": "code/qtpy_esp32_s3_encoder_bargraph/qtpy_esp32_s3_encoder_bargraph.ino", "fqbn": "esp32:esp32:adafruit_qtpy_esp32s3_nopsram", "libraries": ["Adafruit seesaw Library", "Adafruit LED Backpack Library", "Adafruit GFX Library"]}
+}

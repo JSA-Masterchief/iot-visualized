@@ -1,0 +1,34 @@
+{
+  "id": "um-tinyc6-sound-meter",
+  "title": "Three-LED sound meter on TinyC6",
+  "summary": "A Grove sound sensor reads how loud the room is, and three LEDs light one, two or three steps as the sound gets louder. Quiet rooms light nothing.",
+  "level": "beginner",
+  "board": "um-tinyc6",
+  "parts": [
+    {"ref": "ear", "id": "dfrobot-sound-sensor"},
+    {"ref": "l1", "id": "led-5mm"},
+    {"ref": "l2", "id": "led-5mm"},
+    {"ref": "l3", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "ear:VCC", "to": "3V3"},
+    {"from": "ear:GND", "to": "GND_1"},
+    {"from": "ear:A", "to": "IO2"},
+    {"from": "l1:A", "to": "IO1", "via": "220 Ohm"},
+    {"from": "l1:K", "to": "GND_2"},
+    {"from": "l2:A", "to": "IO3", "via": "220 Ohm"},
+    {"from": "l2:K", "to": "GND_2"},
+    {"from": "l3:A", "to": "IO11", "via": "220 Ohm"},
+    {"from": "l3:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the sound sensor: VCC to 3V3, GND to GND_1 and the analog output A to IO2.",
+    "Wire three LEDs: anodes to IO1, IO3 and IO11, each through 220 Ohm, cathodes to GND_2.",
+    "Select the board UM TinyC6 (esp32:esp32:um_tinyc6) and upload. No library is needed.",
+    "Keep the room quiet for two seconds at start: the sketch measures the quiet level while nothing is happening.",
+    "Clap once. The first LED lights for a moment. Clap louder and the second and third LEDs light too.",
+    "Open the Serial Monitor at 115200 baud to see the level number. Use it to choose the LEVEL_STEP value for your room.",
+    "Next: make the LEDs hold their level for one second after a clap, so you can read a loud sound you missed."
+  ],
+  "code": {"file": "code/um_tinyc6_sound_meter/um_tinyc6_sound_meter.ino", "fqbn": "esp32:esp32:um_tinyc6", "libraries": []}
+}

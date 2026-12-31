@@ -1,0 +1,119 @@
+{
+ "id": "seeed-grove-ultrasonic-sms812",
+ "name": "Grove ultrasonic sensor (SMS812)",
+ "category": "sensor",
+ "summary": "A miniature ultrasonic ranging sensor (SMS812) with a serial UART interface. The wiki gives a four-pin PH1.0 connector: GND, Tx, Rx and VCC at 3.3 V.",
+ "interfaces": [
+  "UART"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Interface",
+   "PH1.0-4P plug connector (wiki Pin table)"
+  ],
+  [
+   "Pin: GND",
+   "Power supply negative, 0 V (wiki Pin table)"
+  ],
+  [
+   "Pin: Tx",
+   "System serial port output, to peripherals (wiki Pin table)"
+  ],
+  [
+   "Pin: Rx",
+   "System serial port input, from peripherals (wiki Pin table)"
+  ],
+  [
+   "Pin: VCC",
+   "Power supply positive, 3.3V (wiki Pin table)"
+  ],
+  [
+   "Detection",
+   "the wiki states an ultra-low power ranging sensor based on ultrasonic time-of-flight (wiki text)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki Pin table: power supply negative, 0 V).",
+   "tags": []
+  },
+  {
+   "id": "TX",
+   "name": "Tx",
+   "kind": "sig_out",
+   "text": "System serial output from the sensor to the board's RX (wiki Pin table: output to peripherals). Level is not stated on the wiki page.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "RX",
+   "name": "Rx",
+   "kind": "sig_in",
+   "text": "System serial input to the sensor from the board's TX (wiki Pin table: input from peripherals).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power supply positive, 3.3V (wiki Pin table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "sms812_radar",
+   "name": "SMS812 ultrasonic radar",
+   "text": "Miniature ultrasonic time-of-flight ranging sensor with UART (wiki name: Grove Ultrasonic Sensor SMS812)."
+  }
+ ],
+ "gotchas": [
+  "The wiki's pin table says VCC is 3.3 V. Connect the sensor to the Uno's 3V3 pin, not 5 V.",
+  "The wiki's getting-started uses a XIAO SAMD21 with a Grove expansion board; its pin order is not the Uno's. The sketch uses SoftwareSerial on D2 and D3.",
+  "The wiki's example switches the sensor to UART REQ mode, where the sensor only replies to query commands. Send the query command the wiki describes before you expect data."
+ ],
+ "model_notes": "The wiki gives the pin names and voltage but no board drawing. The outline and the pin row are approximate (20 x 20 mm). The pin order in the model is the wiki's table order (GND, Tx, Rx, VCC), not a printed pinout.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove Ultrasonic Sensor SMS812",
+   "url": "https://wiki.seeedstudio.com/Grove_Ultrasonic_Sensor_SMS812/",
+   "used_for": "This interface is PH1.0-4P plug connector; Pin Type Description Defaults: GND power supply negative 0V; Tx output system serial port output; Rx input system serial port input; VCC power supply positive 3.3V; setUARTREQMode function sets UART REQ mode"
+  }
+ ],
+ "code": {
+  "title": "Read the SMS812 over SoftwareSerial",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/sms812_serial/sms812_serial.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "TX",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "RX",
+   "to": "arduino-uno-r3:D3"
+  }
+ ]
+}

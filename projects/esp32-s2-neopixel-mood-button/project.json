@@ -1,0 +1,27 @@
+{
+  "id": "esp32-s2-neopixel-mood-button",
+  "title": "Mood light with a button on ESP32-S2",
+  "summary": "A single WS2812 RGB module changes mood each time you press a button: a warm glow, a cool blue, a slow breathing pulse, and a rainbow.",
+  "level": "beginner",
+  "board": "esp32-s2-devkitm-1",
+  "parts": [
+    {"ref": "pixel", "id": "dfrobot-ws2812-rgb"},
+    {"ref": "mode", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "pixel:VCC", "to": "J1_1"},
+    {"from": "pixel:GND", "to": "J1_21"},
+    {"from": "pixel:DI", "to": "J1_15"},
+    {"from": "mode:1a", "to": "J1_16"},
+    {"from": "mode:2b", "to": "J1_21"}
+  ],
+  "steps": [
+    "Wire the WS2812 module: VCC to the 3.3 V pin (J1_1), GND to GND (J1_21) and DI to GPIO13 (J1_15). Its supply range includes 3.3 V, so the data line is driven at the right level.",
+    "Wire the button: leg 1a to GPIO14 (J1_16) and the opposite leg 2b to GND. The sketch turns on the internal pull-up, so no resistor is needed.",
+    "Install the Adafruit NeoPixel library. Select the board ESP32S2 Dev Module and upload the sketch.",
+    "The pixel shows a warm glow at first. Press the button to move on to cool blue, the breathing pulse and the rainbow, then back to warm.",
+    "Watch the brightness. The sketch limits the pixel to BRIGHTNESS 60 so it does not glare; raise it only if you need more light.",
+    "Next: add a second mode that reads the temperature of the board with the chip's own sensor, or add a fifth colour to the list."
+  ],
+  "code": {"file": "code/esp32_s2_neopixel_mood_button/esp32_s2_neopixel_mood_button.ino", "fqbn": "esp32:esp32:esp32s2", "libraries": ["Adafruit NeoPixel"]}
+}

@@ -1,0 +1,138 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-unit-mqtt",
+  "name": "M5Stack Unit MQTT",
+  "category": "wireless",
+  "summary": "An MQTT Unit: a Cortex-M3 module with an RJ45 10/100M Ethernet port that takes UART commands and publishes MQTT topics, on PORT C at 9600 baud.",
+  "interfaces": [
+   "UART",
+   "Ethernet"
+  ],
+  "specs": [
+   [
+    "SKU",
+    "U129"
+   ],
+   [
+    "Module Processor",
+    "ARM Cortex-M3"
+   ],
+   [
+    "Communication Interface",
+    "UART: baud 9600bps 8N1 default"
+   ],
+   [
+    "MQTT",
+    "Supports 4x Topic subscriptions, does not support MQTTS"
+   ],
+   [
+    "Ethernet Port",
+    "RJ45 adaptive 10/100M Ethernet port"
+   ],
+   [
+    "Standby Current",
+    "40.4mA"
+   ],
+   [
+    "Product Size",
+    "72 x 26 x 19mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give the port's 5V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "UART_RX",
+    "name": "UART_RX",
+    "kind": "sig_in",
+    "text": "UART receive on the Unit (yellow wire, docs: UART_RX). Connect it to the host's TX.",
+    "tags": [
+     "yellow wire"
+    ]
+   },
+   {
+    "id": "UART_TX",
+    "name": "UART_TX",
+    "kind": "sig_out",
+    "text": "UART transmit from the Unit (white wire, docs: UART_TX). Connect it to the host's RX.",
+    "tags": [
+     "white wire"
+    ],
+    "drives_v": 0
+   }
+  ],
+  "parts": [
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket for the port."
+   },
+   {
+    "id": "chip",
+    "name": "ARM Cortex-M3 module",
+    "text": "The Cortex-M3 module that runs the MQTT stack and the RJ45 port (docs: Module Processor ARM Cortex-M3)."
+   }
+  ],
+  "gotchas": [
+   "The docs give 9600 baud, 8N1 as the default. Each command must end with a carriage return and a line feed (docs Protocol note).",
+   "The module takes 4 topic subscriptions and does not support MQTTS (docs). Plan the topics before you write the sketch.",
+   "The docs give no logic level for the UART lines: check the Unit's schematic before you wire a 3.3 V board."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "UART_TX",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "UART_RX",
+    "to": "arduino-uno-r3:D3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit MQTT",
+    "url": "https://docs.m5stack.com/en/unit/Unit_MQTT",
+    "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+   }
+  ],
+  "model_notes": "Overall size 72 x 26 x 19 mm: the width, depth and height are exact from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The chip on top and the port are placed by eye.",
+  "code": {
+   "title": "Unit MQTT: UART pins at 9600 baud (echo demo)",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mqtt_uart_echo/mqtt_uart_echo.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-mqtt/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-mqtt/model.glb"
+ }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "blackpill-f411-two-zone-soil-timer",
+  "title": "Two-zone watering timer on the Black Pill F411",
+  "summary": "Two capacitive soil probes water two zones on a WeAct Black Pill F411. Each zone's pump LED runs for ten seconds when its soil is dry, with a cooldown, and an OLED shows both zones. A button waters the selected zone by hand.",
+  "level": "advanced",
+  "board": "weact-black-pill-f411",
+  "parts": [
+    {"ref": "soilA", "id": "dfrobot-capacitive-soil-sen0193"},
+    {"ref": "soilB", "id": "dfrobot-capacitive-soil-sen0193"},
+    {"ref": "pumpA", "id": "led-5mm"},
+    {"ref": "pumpB", "id": "led-5mm"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "water", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "soilA:VCC", "to": "3V3_1"},
+    {"from": "soilA:GND_1", "to": "GND_1"},
+    {"from": "soilA:SIG", "to": "PA0"},
+    {"from": "soilB:VCC", "to": "3V3_1"},
+    {"from": "soilB:GND_1", "to": "GND_1"},
+    {"from": "soilB:SIG", "to": "PA1"},
+    {"from": "pumpA:A", "to": "PB4", "via": "220 Ohm"},
+    {"from": "pumpA:K", "to": "GND_2"},
+    {"from": "pumpB:A", "to": "PB5", "via": "220 Ohm"},
+    {"from": "pumpB:K", "to": "GND_2"},
+    {"from": "screen:VIN", "to": "3V3_2"},
+    {"from": "screen:GND", "to": "GND_2"},
+    {"from": "screen:SCL", "to": "PB6"},
+    {"from": "screen:SDA", "to": "PB7"},
+    {"from": "water:1a", "to": "PB12"},
+    {"from": "water:2b", "to": "GND_3"}
+  ],
+  "steps": [
+    "Wire both soil probes to 3V3_1 and GND_1. Probe A's signal goes to PA0 and probe B's to PA1. Both are analog inputs, so they read 0 to 3.3 V.",
+    "Wire the two pump LEDs from PB4 and PB5, each through 220 Ohm, to GND_2. They stand in for two pump relays.",
+    "Wire the OLED to 3V3_2, GND_2, PB6 (SCL) and PB7 (SDA). Wire the water button between PB12 and GND_3.",
+    "Select the board WeAct Black Pill F411CE (STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE). Install Adafruit SSD1306 and Adafruit GFX Library, then upload.",
+    "Calibrate each probe in dry air and in a glass of water. Set SOIL_DRY and SOIL_WET in the sketch to those raw values. Both probes share the same numbers, so match them by hand if they differ a lot.",
+    "Each zone waters for ten seconds when its soil is under 35 percent, and then waits five minutes before it can water again.",
+    "Press the water button to switch the highlighted zone. Hold it for one second to water the highlighted zone now, whatever the soil says.",
+    "Next: skip a zone's watering when its reading jumps by more than 40 points between two checks, because a sudden jump often means a loose wire."
+  ],
+  "code": {"file": "code/blackpill_f411_two_zone_soil_timer/blackpill_f411_two_zone_soil_timer.ino", "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}
