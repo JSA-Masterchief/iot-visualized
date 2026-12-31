@@ -1,0 +1,243 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquarium controller · IoT Visualized projects</title><meta name="description" content="A DS18B20 in the tank drives a heater relay with a set-point and hysteresis, a second relay runs the filter pump for 10 minutes of every hour, and an LCD and buzzer show the temperature and warn when it leaves a safe range."><meta name="theme-color" content="#09090b"><link rel="icon" href="../../assets/favicon.svg"><link rel="canonical" href="https://jsa-masterchief.github.io/iot-visualized/projects/mega-aquarium-controller/"><meta property="og:type" content="website"><meta property="og:site_name" content="IoT Visualized"><meta property="og:title" content="Aquarium controller · IoT Visualized projects"><meta property="og:description" content="A DS18B20 in the tank drives a heater relay with a set-point and hysteresis, a second relay runs the filter pump for 10 minutes of every hour, and an LCD and buzzer show the temperature and warn when it leaves a safe range."><meta property="og:url" content="https://jsa-masterchief.github.io/iot-visualized/projects/mega-aquarium-controller/"><meta property="og:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Aquarium controller · IoT Visualized projects"><meta name="twitter:description" content="A DS18B20 in the tank drives a heater relay with a set-point and hysteresis, a second relay runs the filter pump for 10 minutes of every hour, and an LCD and buzzer show the temperature and warn when it leaves a safe range."><meta name="twitter:image" content="https://jsa-masterchief.github.io/iot-visualized/assets/og.png"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("../../sw.js");import("../../assets/offline.js").catch(()=>0)})</script></head><body><header class="bar"><div class="wrap"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><form class="hsearch" action="../../parts/" role="search"><input type="search" name="q" placeholder="Search 2,520 parts" aria-label="Search parts" autocomplete="off"></form><nav aria-label="Main"><a href="../../parts/">Parts</a><a href="../../projects/">Projects</a><a class="hl" href="../../build/">Build</a><a href="../../pins/">Pins</a><details class="menu"><summary>Tools</summary><div class="menu-pop mega"><div class="mgroup"><h4>Build and simulate</h4><a href="../../build/"><img src="../../assets/tools/builder-320.webp" alt="" width="72" height="45" loading="lazy" decoding="async"><span><b>Circuit Builder</b><small>Wire real parts together in 3D and see every mistake before you build.</small></span></a><a href="../../projects/bme280-oled-weather/#sim"><img src="../../assets/tools/simulate-320.webp" alt="" width="72" height="45" loading="lazy" decoding="async"><span><b>Simulate it</b><small>Press play on a project: the real code runs and the 3D scene reacts.</small></span></a><a href="../../projects/knight-rider-595/#code-edit"><img src="../../assets/tools/code-320.webp" alt="" width="72" height="45" loading="lazy" decoding="async"><span><b>Edit and run your code</b><small>Change the sketch, compile it in your browser, watch it run.</small></span></a><a href="../../projects/ldr-night-light/#code-edit"><img src="../../assets/tools/blocks-320.webp" alt="" width="72" height="45" loading="lazy" decoding="async"><span><b>Blocks editor</b><small>Build the program from blocks named after your own parts.</small></span></a><a href="../../projects/knight-rider-595/#code-edit"><img src="../../assets/tools/debugger-320.webp" alt="" width="72" height="45" loading="lazy" decoding="async"><span><b>Step debugger</b><small>Pause on a line, step through, read the variables.</small></span></a><a href="../../projects/knight-rider-595/#sim"><img src="../../assets/tools/instruments-320.webp" alt="" width="72" height="45" loading="lazy" decoding="async"><span><b>Instruments</b><small>Logic analyzer, multimeter and oscilloscope on the simulated circuit.</small></span></a></div><div class="mgroup"><h4>Know your board</h4><a href="../../pins/"><img src="../../assets/tools/pins-320.webp" alt="" width="72" height="45" loading="lazy" decoding="async"><span><b>Pin guides</b><small>Which pins can I use? Filter by job, with the datasheet&#x27;s traps spelled out.</small></span></a><a href="../../compare/"><img src="../../assets/tools/compare-320.webp" alt="" width="72" height="45" loading="lazy" decoding="async"><span><b>Board comparisons</b><small>Specs, pin counts and traps side by side.</small></span></a><a href="../../wire/"><img src="../../assets/tools/wiring-320.webp" alt="" width="72" height="45" loading="lazy" decoding="async"><span><b>Wiring guides</b><small>A part on a board: every wire, checked, with 3D view and code.</small></span></a><a href="../../plan/"><img src="../../assets/tools/plan-320.webp" alt="" width="72" height="45" loading="lazy" decoding="async"><span><b>Plan a build</b><small>Pick a board and parts; get pins, checks and a starter sketch.</small></span></a><a href="../../compat/"><img src="../../assets/tools/compat-320.webp" alt="" width="72" height="45" loading="lazy" decoding="async"><span><b>Will it work?</b><small>One part, one board: voltage, logic level and what to change.</small></span></a></div><div class="mgroup"><h4>Share and keep</h4><a href="../../embed/"><img src="../../assets/tools/embed-320.webp" alt="" width="72" height="45" loading="lazy" decoding="async"><span><b>Embeds</b><small>Put a live 3D project or circuit in your own page.</small></span></a><a href="../../tools/#offline"><img src="../../assets/tools/offline-320.webp" alt="" width="72" height="45" loading="lazy" decoding="async"><span><b>Offline and install</b><small>Save the Builder, simulator and compiler for a workshop with no signal.</small></span></a></div><a class="mall" href="../../tools/">See every tool with screenshots →</a></div></details><a class="gh" href="https://github.com/JSA-Masterchief/iot-visualized">GitHub</a></nav></div></header><main class="wrap tool">
+<div class="crumbs"><a href="../">Projects</a> / Aquarium controller</div>
+<div class="eyebrow"><b>●</b> advanced project</div><h1>Aquarium controller</h1><p class="lead">A DS18B20 in the tank drives a heater relay with a set-point and hysteresis, a second relay runs the filter pump for 10 minutes of every hour, and an LCD and buzzer show the temperature and warn when it leaves a safe range.</p>
+<div class="actbar" role="group" aria-label="What you can do with this project"><button type="button" class="act primary" data-act="sim"><i>▶</i><span><b>Simulate</b><small>Run it in 3D</small></span></button><button type="button" class="act" data-act="code"><i>{ }</i><span><b>Edit the code</b><small>Compile in your browser</small></span></button><a class="act" href="../../build/?project=mega-aquarium-controller"><i>◫</i><span><b>Open in Builder</b><small>Edit the circuit</small></span></a><button type="button" class="act" data-act="embed"><i>&lt;/&gt;</i><span><b>Embed</b><small>Put it in your page</small></span></button></div>
+<div class="pchips"><a class="pchip" href="../../components/arduino-mega-2560/"><img src="../../components/arduino-mega-2560/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>Arduino Mega 2560 Rev3</span></a><a class="pchip" href="../../components/ds18b20/"><img src="../../components/ds18b20/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>DS18B20 temperature sensor</span></a><a class="pchip" href="../../components/keyestudio-relay-2ch/"><img src="../../components/keyestudio-relay-2ch/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>Keyestudio dual relay module (Ks0057)</span></a><a class="pchip" href="../../components/joyit-lcd16x2/"><img src="../../components/joyit-lcd16x2/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD</span></a><a class="pchip" href="../../components/push-button/"><img src="../../components/push-button/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>Push button (6 x 6 mm)</span></a><a class="pchip" href="../../components/passive-buzzer/"><img src="../../components/passive-buzzer/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>Passive buzzer (CEM-1203(42))</span></a><a class="pchip" href="../../components/led-5mm/"><img src="../../components/led-5mm/thumb.webp" alt="" width="96" height="72" loading="lazy"><span>LED, 5 mm red</span></a></div>
+<nav class="subnav" aria-label="On this page"><a href="#wiring">Wiring</a><a href="#wiring" data-go="sim">Simulate</a><a href="#wires">Every wire</a><a href="#steps">Steps</a><a href="#code">Code</a><a href="#simulate">Wokwi</a></nav>
+<section class="sec wiring-views" id="wiring"><div class="eyebrow"><b>●</b> Wiring</div><h2>Wiring diagram</h2>
+<div class="vtabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="2d">Diagram</button><button type="button" role="tab" aria-selected="false" data-v="3d">3D wiring</button></div>
+<div class="wview" data-v="2d"><svg class="wdiag" viewBox="0 0 760 832" role="img" aria-label="Wiring diagram: Arduino Mega 2560 Rev3 and DS18B20 temperature sensor, Keyestudio dual relay module (Ks0057), Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD, Push button (6 x 6 mm), Passive buzzer (CEM-1203(42)), LED, 5 mm red" xmlns="http://www.w3.org/2000/svg"><rect class="blk" x="16" y="0" width="210" height="336" rx="10"/><text class="bt" x="30" y="26">Arduino Mega 2560 Rev3</text><text class="pn" x="212" y="58" text-anchor="end">+5V</text><circle class="pd" cx="226" cy="54" r="4"/><text class="pn" x="212" y="84" text-anchor="end">GND</text><circle class="pd" cx="226" cy="80" r="4"/><text class="pn" x="212" y="110" text-anchor="end">D4</text><circle class="pd" cx="226" cy="106" r="4"/><text class="pn" x="212" y="136" text-anchor="end">GND</text><circle class="pd" cx="226" cy="132" r="4"/><text class="pn" x="212" y="162" text-anchor="end">D22</text><circle class="pd" cx="226" cy="158" r="4"/><text class="pn" x="212" y="188" text-anchor="end">D23</text><circle class="pd" cx="226" cy="184" r="4"/><text class="pn" x="212" y="214" text-anchor="end">D20</text><circle class="pd" cx="226" cy="210" r="4"/><text class="pn" x="212" y="240" text-anchor="end">D21</text><circle class="pd" cx="226" cy="236" r="4"/><text class="pn" x="212" y="266" text-anchor="end">D2</text><circle class="pd" cx="226" cy="262" r="4"/><text class="pn" x="212" y="292" text-anchor="end">D8</text><circle class="pd" cx="226" cy="288" r="4"/><text class="pn" x="212" y="318" text-anchor="end">D9</text><circle class="pd" cx="226" cy="314" r="4"/><rect class="blk" x="534" y="0" width="210" height="126" rx="10"/><text class="bt" x="548" y="26">DS18B20 temperature sensor</text><text class="pn" x="548" y="58">VDD</text><circle class="pd" cx="534" cy="54" r="4"/><text class="pn" x="548" y="84">GND</text><circle class="pd" cx="534" cy="80" r="4"/><text class="pn" x="548" y="110">DQ</text><circle class="pd" cx="534" cy="106" r="4"/><rect class="blk" x="534" y="144" width="210" height="152" rx="10"/><text class="bt" x="548" y="170">Keyestudio dual relay module (Ks0057)</text><text class="pn" x="548" y="202">VCC</text><circle class="pd" cx="534" cy="198" r="4"/><text class="pn" x="548" y="228">GND</text><circle class="pd" cx="534" cy="224" r="4"/><text class="pn" x="548" y="254">IN1</text><circle class="pd" cx="534" cy="250" r="4"/><text class="pn" x="548" y="280">IN2</text><circle class="pd" cx="534" cy="276" r="4"/><rect class="blk" x="534" y="314" width="210" height="152" rx="10"/><text class="bt" x="548" y="340">Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD</text><text class="pn" x="548" y="372">VCC</text><circle class="pd" cx="534" cy="368" r="4"/><text class="pn" x="548" y="398">GND</text><circle class="pd" cx="534" cy="394" r="4"/><text class="pn" x="548" y="424">SDA</text><circle class="pd" cx="534" cy="420" r="4"/><text class="pn" x="548" y="450">SCL</text><circle class="pd" cx="534" cy="446" r="4"/><rect class="blk" x="534" y="484" width="210" height="100" rx="10"/><text class="bt" x="548" y="510">Push button (6 x 6 mm)</text><text class="pn" x="548" y="542">1</text><circle class="pd" cx="534" cy="538" r="4"/><text class="pn" x="548" y="568">2</text><circle class="pd" cx="534" cy="564" r="4"/><rect class="blk" x="534" y="602" width="210" height="100" rx="10"/><text class="bt" x="548" y="628">Passive buzzer (CEM-1203(42))</text><text class="pn" x="548" y="660">+</text><circle class="pd" cx="534" cy="656" r="4"/><text class="pn" x="548" y="686">-</text><circle class="pd" cx="534" cy="682" r="4"/><rect class="blk" x="534" y="720" width="210" height="100" rx="10"/><text class="bt" x="548" y="746">LED, 5 mm red</text><text class="pn" x="548" y="778">Anode (+)</text><circle class="pd" cx="534" cy="774" r="4"/><text class="pn" x="548" y="804">Cathode (-)</text><circle class="pd" cx="534" cy="800" r="4"/><g class="wr"><title>DS18B20 temperature sensor VDD to Arduino Mega 2560 Rev3 +5V</title><path d="M226,54 C376,54 384,54 534,54" stroke="#e5484d"/></g><g class="wr"><title>DS18B20 temperature sensor GND to Arduino Mega 2560 Rev3 GND</title><path d="M226,80 C376,80 384,80 534,80" stroke="#8a8f98"/></g><g class="wr"><title>DS18B20 temperature sensor DQ to Arduino Mega 2560 Rev3 D4</title><path d="M226,106 C376,106 384,106 534,106" stroke="#4fb3ff"/></g><g class="wr"><title>DS18B20 temperature sensor DQ to Arduino Mega 2560 Rev3 +5V, through a 4.7 kOhm resistor</title><path d="M226,54 C376,54 384,106 534,106" stroke="#e5484d"/><g transform="translate(380.0,80.0)"><rect class="res" x="-15" y="-6" width="30" height="12" rx="4"/><rect x="-8" y="-6" width="3" height="12" fill="#8b5a2b"/><rect x="-1" y="-6" width="3" height="12" fill="#c0392b"/><rect x="6" y="-6" width="3" height="12" fill="#d4a017"/><text class="rv" y="-11" text-anchor="middle">4.7 kOhm</text></g></g><g class="wr"><title>Keyestudio dual relay module (Ks0057) VCC to Arduino Mega 2560 Rev3 +5V</title><path d="M226,54 C376,54 384,198 534,198" stroke="#e5484d"/></g><g class="wr"><title>Keyestudio dual relay module (Ks0057) GND to Arduino Mega 2560 Rev3 GND</title><path d="M226,132 C376,132 384,224 534,224" stroke="#8a8f98"/></g><g class="wr"><title>Keyestudio dual relay module (Ks0057) IN1 to Arduino Mega 2560 Rev3 D22</title><path d="M226,158 C376,158 384,250 534,250" stroke="#f5a524"/></g><g class="wr"><title>Keyestudio dual relay module (Ks0057) IN2 to Arduino Mega 2560 Rev3 D23</title><path d="M226,184 C376,184 384,276 534,276" stroke="#3ccf91"/></g><g class="wr"><title>Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD VCC to Arduino Mega 2560 Rev3 +5V</title><path d="M226,54 C376,54 384,368 534,368" stroke="#e5484d"/></g><g class="wr"><title>Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD GND to Arduino Mega 2560 Rev3 GND</title><path d="M226,80 C376,80 384,394 534,394" stroke="#8a8f98"/></g><g class="wr"><title>Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD SDA to Arduino Mega 2560 Rev3 D20</title><path d="M226,210 C376,210 384,420 534,420" stroke="#c47bff"/></g><g class="wr"><title>Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD SCL to Arduino Mega 2560 Rev3 D21</title><path d="M226,236 C376,236 384,446 534,446" stroke="#ff7ab6"/></g><g class="wr"><title>Push button (6 x 6 mm) 1 to Arduino Mega 2560 Rev3 D2</title><path d="M226,262 C376,262 384,538 534,538" stroke="#2dd4bf"/></g><g class="wr"><title>Push button (6 x 6 mm) 2 to Arduino Mega 2560 Rev3 GND</title><path d="M226,132 C376,132 384,564 534,564" stroke="#8a8f98"/></g><g class="wr"><title>Passive buzzer (CEM-1203(42)) + to Arduino Mega 2560 Rev3 D8</title><path d="M226,288 C376,288 384,656 534,656" stroke="#facc15"/></g><g class="wr"><title>Passive buzzer (CEM-1203(42)) - to Arduino Mega 2560 Rev3 GND</title><path d="M226,132 C376,132 384,682 534,682" stroke="#8a8f98"/></g><g class="wr"><title>LED, 5 mm red Anode (+) to Arduino Mega 2560 Rev3 D9, through a 220 Ohm resistor</title><path d="M226,314 C376,314 384,774 534,774" stroke="#fb923c"/><g transform="translate(380.0,544.0)"><rect class="res" x="-15" y="-6" width="30" height="12" rx="4"/><rect x="-8" y="-6" width="3" height="12" fill="#8b5a2b"/><rect x="-1" y="-6" width="3" height="12" fill="#c0392b"/><rect x="6" y="-6" width="3" height="12" fill="#d4a017"/><text class="rv" y="-11" text-anchor="middle">220 Ohm</text></g></g><g class="wr"><title>LED, 5 mm red Cathode (-) to Arduino Mega 2560 Rev3 GND</title><path d="M226,132 C376,132 384,800 534,800" stroke="#8a8f98"/></g></svg></div>
+<div class="wview" data-v="3d" hidden><div class="w3d"><div class="loading">LOADING MODELS</div></div><p class="note">Drag to rotate, scroll to zoom. Hover a wire in the list below to light it up.</p></div>
+<script type="application/json" class="wbuild">{"models": [{"key": "@board", "id": "arduino-mega-2560", "name": "Arduino Mega 2560 Rev3"}, {"key": "probe", "id": "ds18b20", "name": "DS18B20 temperature sensor"}, {"key": "relays", "id": "keyestudio-relay-2ch", "name": "Keyestudio dual relay module (Ks0057)"}, {"key": "lcd", "id": "joyit-lcd16x2", "name": "Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD"}, {"key": "menu", "id": "push-button", "name": "Push button (6 x 6 mm)"}, {"key": "alarm", "id": "passive-buzzer", "name": "Passive buzzer (CEM-1203(42))"}, {"key": "lamp", "id": "led-5mm", "name": "LED, 5 mm red"}], "wires": [{"a": ["probe", "VDD"], "b": ["@board", "5V"], "color": "#e5484d", "via": null, "tie": false, "an": "DS18B20 temperature sensor VDD", "bn": "Arduino Mega 2560 Rev3 +5V", "apin": "VDD", "bpin": "+5V"}, {"a": ["probe", "GND"], "b": ["@board", "GND_B1"], "color": "#8a8f98", "via": null, "tie": false, "an": "DS18B20 temperature sensor GND", "bn": "Arduino Mega 2560 Rev3 GND", "apin": "GND", "bpin": "GND"}, {"a": ["probe", "DQ"], "b": ["@board", "D4"], "color": "#4fb3ff", "via": null, "tie": false, "an": "DS18B20 temperature sensor DQ", "bn": "Arduino Mega 2560 Rev3 D4", "apin": "DQ", "bpin": "D4"}, {"a": ["probe", "DQ"], "b": ["@board", "5V"], "color": "#e5484d", "via": "4.7 kOhm", "tie": false, "an": "DS18B20 temperature sensor DQ", "bn": "Arduino Mega 2560 Rev3 +5V", "apin": "DQ", "bpin": "+5V"}, {"a": ["relays", "VCC"], "b": ["@board", "5V"], "color": "#e5484d", "via": null, "tie": false, "an": "Keyestudio dual relay module (Ks0057) VCC", "bn": "Arduino Mega 2560 Rev3 +5V", "apin": "VCC", "bpin": "+5V"}, {"a": ["relays", "GND"], "b": ["@board", "GND_B2"], "color": "#8a8f98", "via": null, "tie": false, "an": "Keyestudio dual relay module (Ks0057) GND", "bn": "Arduino Mega 2560 Rev3 GND", "apin": "GND", "bpin": "GND"}, {"a": ["relays", "IN1"], "b": ["@board", "D22"], "color": "#f5a524", "via": null, "tie": false, "an": "Keyestudio dual relay module (Ks0057) IN1", "bn": "Arduino Mega 2560 Rev3 D22", "apin": "IN1", "bpin": "D22"}, {"a": ["relays", "IN2"], "b": ["@board", "D23"], "color": "#3ccf91", "via": null, "tie": false, "an": "Keyestudio dual relay module (Ks0057) IN2", "bn": "Arduino Mega 2560 Rev3 D23", "apin": "IN2", "bpin": "D23"}, {"a": ["lcd", "VCC"], "b": ["@board", "5V"], "color": "#e5484d", "via": null, "tie": false, "an": "Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD VCC", "bn": "Arduino Mega 2560 Rev3 +5V", "apin": "VCC", "bpin": "+5V"}, {"a": ["lcd", "GND"], "b": ["@board", "GND_B1"], "color": "#8a8f98", "via": null, "tie": false, "an": "Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD GND", "bn": "Arduino Mega 2560 Rev3 GND", "apin": "GND", "bpin": "GND"}, {"a": ["lcd", "SDA"], "b": ["@board", "D20"], "color": "#c47bff", "via": null, "tie": false, "an": "Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD SDA", "bn": "Arduino Mega 2560 Rev3 D20", "apin": "SDA", "bpin": "D20"}, {"a": ["lcd", "SCL"], "b": ["@board", "D21"], "color": "#ff7ab6", "via": null, "tie": false, "an": "Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD SCL", "bn": "Arduino Mega 2560 Rev3 D21", "apin": "SCL", "bpin": "D21"}, {"a": ["menu", "1a"], "b": ["@board", "D2"], "color": "#2dd4bf", "via": null, "tie": false, "an": "Push button (6 x 6 mm) 1", "bn": "Arduino Mega 2560 Rev3 D2", "apin": "1", "bpin": "D2"}, {"a": ["menu", "2b"], "b": ["@board", "GND_B2"], "color": "#8a8f98", "via": null, "tie": false, "an": "Push button (6 x 6 mm) 2", "bn": "Arduino Mega 2560 Rev3 GND", "apin": "2", "bpin": "GND"}, {"a": ["alarm", "PLUS"], "b": ["@board", "D8"], "color": "#facc15", "via": null, "tie": false, "an": "Passive buzzer (CEM-1203(42)) +", "bn": "Arduino Mega 2560 Rev3 D8", "apin": "+", "bpin": "D8"}, {"a": ["alarm", "MINUS"], "b": ["@board", "GND_B2"], "color": "#8a8f98", "via": null, "tie": false, "an": "Passive buzzer (CEM-1203(42)) -", "bn": "Arduino Mega 2560 Rev3 GND", "apin": "-", "bpin": "GND"}, {"a": ["lamp", "A"], "b": ["@board", "D9"], "color": "#fb923c", "via": "220 Ohm", "tie": false, "an": "LED, 5 mm red Anode (+)", "bn": "Arduino Mega 2560 Rev3 D9", "apin": "Anode (+)", "bpin": "D9"}, {"a": ["lamp", "K"], "b": ["@board", "GND_B2"], "color": "#8a8f98", "via": null, "tie": false, "an": "LED, 5 mm red Cathode (-)", "bn": "Arduino Mega 2560 Rev3 GND", "apin": "Cathode (-)", "bpin": "GND"}]}</script></section>
+<section class="sec" id="wires"><h2>Every wire</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to (Arduino Mega 2560 Rev3 pin or another part)</th></tr></thead><tbody><tr data-wi="0"><td><span class="k"><i style="background:#e5484d"></i>DS18B20 temperature sensor</span></td><td>VDD</td><td>+5V</td></tr><tr data-wi="1"><td><span class="k"><i style="background:#8a8f98"></i>DS18B20 temperature sensor</span></td><td>GND</td><td>GND</td></tr><tr data-wi="2"><td><span class="k"><i style="background:#4fb3ff"></i>DS18B20 temperature sensor</span></td><td>DQ</td><td>D4</td></tr><tr data-wi="3"><td><span class="k"><i style="background:#e5484d"></i>DS18B20 temperature sensor</span></td><td>DQ</td><td>+5V <span class="via">via 4.7 kOhm</span></td></tr><tr data-wi="4"><td><span class="k"><i style="background:#e5484d"></i>Keyestudio dual relay module (Ks0057)</span></td><td>VCC</td><td>+5V</td></tr><tr data-wi="5"><td><span class="k"><i style="background:#8a8f98"></i>Keyestudio dual relay module (Ks0057)</span></td><td>GND</td><td>GND</td></tr><tr data-wi="6"><td><span class="k"><i style="background:#f5a524"></i>Keyestudio dual relay module (Ks0057)</span></td><td>IN1</td><td>D22</td></tr><tr data-wi="7"><td><span class="k"><i style="background:#3ccf91"></i>Keyestudio dual relay module (Ks0057)</span></td><td>IN2</td><td>D23</td></tr><tr data-wi="8"><td><span class="k"><i style="background:#e5484d"></i>Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD</span></td><td>VCC</td><td>+5V</td></tr><tr data-wi="9"><td><span class="k"><i style="background:#8a8f98"></i>Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD</span></td><td>GND</td><td>GND</td></tr><tr data-wi="10"><td><span class="k"><i style="background:#c47bff"></i>Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD</span></td><td>SDA</td><td>D20</td></tr><tr data-wi="11"><td><span class="k"><i style="background:#ff7ab6"></i>Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD</span></td><td>SCL</td><td>D21</td></tr><tr data-wi="12"><td><span class="k"><i style="background:#2dd4bf"></i>Push button (6 x 6 mm)</span></td><td>1</td><td>D2</td></tr><tr data-wi="13"><td><span class="k"><i style="background:#8a8f98"></i>Push button (6 x 6 mm)</span></td><td>2</td><td>GND</td></tr><tr data-wi="14"><td><span class="k"><i style="background:#facc15"></i>Passive buzzer (CEM-1203(42))</span></td><td>+</td><td>D8</td></tr><tr data-wi="15"><td><span class="k"><i style="background:#8a8f98"></i>Passive buzzer (CEM-1203(42))</span></td><td>-</td><td>GND</td></tr><tr data-wi="16"><td><span class="k"><i style="background:#fb923c"></i>LED, 5 mm red</span></td><td>Anode (+)</td><td>D9 <span class="via">via 220 Ohm</span></td></tr><tr data-wi="17"><td><span class="k"><i style="background:#8a8f98"></i>LED, 5 mm red</span></td><td>Cathode (-)</td><td>GND</td></tr></tbody></table></div>
+<p class="note">Every wire is run through the same checker that guards the part pages. <a href="../../plan/?board=arduino-mega-2560&parts=ds18b20,keyestudio-relay-2ch,joyit-lcd16x2,push-button,passive-buzzer,led-5mm">Open this build in the planner</a> to change pins.</p></section>
+<section class="sec" id="steps"><h2>Steps</h2><ol class="steps"><li>Wire the DS18B20: VDD to 5V, GND to GND_B1, DQ to D4, with the 4.7 kOhm pull-up between DQ and 5V. Put the probe in a sealed tube in the tank, away from the heater.</li><li>Wire the two-channel relay module: VCC to 5V, GND to GND_B2, IN1 to D22 (heater) and IN2 to D23 (filter pump). Its inputs are active HIGH. Mains wiring for a heater or pump belongs to a qualified person in an enclosure. For practice, use a 5 V load on the relay&#x27;s contacts.</li><li>Wire the LCD on the Mega&#x27;s I2C pins: VCC to 5V, GND to GND_B1, SDA to D20, SCL to D21. Wire the menu button: one leg to D2, a leg from the opposite pair to GND_B2 (INPUT_PULLUP, press reads LOW).</li><li>Wire the passive buzzer (+ to D8, - to GND_B2) and the alarm LED (anode through 220 Ohm to D9, cathode to GND_B2).</li><li>Upload mega_aquarium_controller.ino. The LCD shows the tank temperature, the set-point (25.0 C by default) and the pump state. Heat switches on below set-point minus 0.3 C and off above set-point plus 0.3 C.</li><li>Hold the menu button for two seconds to edit the set-point: each short press adds 0.5 C, and a two-second hold saves it. A short press with the alarm sounding silences it until the temperature is back in the safe range.</li><li>For a quick test, set PUMP_CYCLE_MS and PUMP_ON_MS to shorter values (for example 60000 and 10000) to see the pump switch on and off, then set them back to one hour and ten minutes.</li><li>Try: change SAFE_LOW and SAFE_HIGH to the range your fish need. The pump timer uses millis(), so it restarts when the board restarts; a real controller would use a real-time clock module.</li></ol></section>
+
+<section class="sec" id="code"><h2>Code</h2><div class="code"><header>mega_aquarium_controller.ino<span>OneWire, DallasTemperature, LiquidCrystal I2C</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// Aquarium controller: heater with hysteresis, timed filter pump, temperature alarm.</span>
+<span class="c">// Wiring: DS18B20 VDD -&gt; 5V, GND -&gt; GND_B1, DQ -&gt; D4, 4.7 kOhm from DQ to 5V</span>
+<span class="c">//         relay module VCC -&gt; 5V, GND -&gt; GND_B2, IN1 -&gt; D22 (heater), IN2 -&gt; D23 (pump), active HIGH</span>
+<span class="c">//         LCD (I2C, 0x27) VCC -&gt; 5V, GND -&gt; GND_B1, SDA -&gt; D20, SCL -&gt; D21</span>
+<span class="c">//         menu button one leg -&gt; D2, diagonal leg -&gt; GND_B2 (INPUT_PULLUP, press reads LOW)</span>
+<span class="c">//         passive buzzer + -&gt; D8, - -&gt; GND_B2</span>
+<span class="c">//         alarm LED anode through 220 Ohm -&gt; D9, cathode -&gt; GND_B2</span>
+<span class="pp">
+#include &lt;Wire.h&gt;</span>
+<span class="pp">#include &lt;LiquidCrystal_I2C.h&gt;</span>
+<span class="pp">#include &lt;OneWire.h&gt;</span>
+<span class="pp">#include &lt;DallasTemperature.h&gt;</span>
+
+<span class="kw">const</span> <span class="kw">int</span> PROBE_PIN = <span class="n">4</span>;
+<span class="kw">const</span> <span class="kw">int</span> HEATER_RELAY = <span class="n">22</span>;
+<span class="kw">const</span> <span class="kw">int</span> PUMP_RELAY = <span class="n">23</span>;
+<span class="kw">const</span> <span class="kw">int</span> MENU_PIN = <span class="n">2</span>;
+<span class="kw">const</span> <span class="kw">int</span> BUZZER_PIN = <span class="n">8</span>;
+<span class="kw">const</span> <span class="kw">int</span> ALARM_LED = <span class="n">9</span>;
+
+<span class="kw">const</span> <span class="kw">float</span> SAFE_<span class="kw">LOW</span> = <span class="n">18.0</span>;
+<span class="kw">const</span> <span class="kw">float</span> SAFE_<span class="kw">HIGH</span> = <span class="n">30.0</span>;
+<span class="kw">const</span> <span class="kw">float</span> HYSTERESIS_C = <span class="n">0.3</span>;
+<span class="kw">const</span> <span class="kw">float</span> SETPOINT_STEP = <span class="n">0.5</span>;
+<span class="kw">const</span> <span class="kw">float</span> SETPOINT_MIN = <span class="n">20.0</span>;
+<span class="kw">const</span> <span class="kw">float</span> SETPOINT_MAX = <span class="n">30.0</span>;
+
+<span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">long</span> PUMP_CYCLE_MS = <span class="n">3600000UL</span>;   <span class="c">// one hour</span>
+<span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">long</span> PUMP_ON_MS = <span class="n">600000UL</span>;       <span class="c">// the pump runs for the first 10 minutes</span>
+<span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">long</span> READ_EVERY_MS = <span class="n">2000</span>;
+<span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">long</span> HOLD_MS = <span class="n">2000</span>;
+<span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">long</span> DEBOUNCE_MS = <span class="n">30</span>;
+<span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">long</span> BEEP_EVERY_MS = <span class="n">1000</span>;
+
+OneWire oneWire(PROBE_PIN);
+DallasTemperature sensors(&amp;oneWire);
+LiquidCrystal_I2C lcd(0x27, <span class="n">16</span>, <span class="n">2</span>);
+
+<span class="kw">float</span> setpo<span class="kw">int</span> = <span class="n">25.0</span>;
+<span class="kw">float</span> tempC = <span class="n">25.0</span>;
+<span class="kw">bool</span> heaterOn = <span class="kw">false</span>;
+<span class="kw">bool</span> editing = <span class="kw">false</span>;
+<span class="kw">bool</span> alarmActive = <span class="kw">false</span>;
+<span class="kw">bool</span> alarmSilenced = <span class="kw">false</span>;
+<span class="kw">unsigned</span> <span class="kw">long</span> lastRead = <span class="n">0</span>;
+<span class="kw">unsigned</span> <span class="kw">long</span> lastBeep = <span class="n">0</span>;
+
+<span class="c">// Menu button: returns 1 for a short press (on release), 2 for a hold of HOLD_MS (once).</span>
+<span class="kw">int</span> menuEvent(<span class="kw">unsigned</span> <span class="kw">long</span> now) {
+  static <span class="kw">bool</span> lastRaw = <span class="kw">false</span>;
+  static <span class="kw">bool</span> stable = <span class="kw">false</span>;
+  static <span class="kw">unsigned</span> <span class="kw">long</span> changedAt = <span class="n">0</span>;
+  static <span class="kw">unsigned</span> <span class="kw">long</span> pressedAt = <span class="n">0</span>;
+  static <span class="kw">bool</span> holdFired = <span class="kw">false</span>;
+
+  <span class="kw">bool</span> raw = (digitalRead(MENU_PIN) == <span class="kw">LOW</span>);
+  <span class="kw">if</span> (raw != lastRaw) {
+    lastRaw = raw;
+    changedAt = now;
+  }
+  <span class="kw">if</span> (now - changedAt &gt;= DEBOUNCE_MS &amp;&amp; raw != stable) {
+    stable = raw;
+    <span class="kw">if</span> (stable) {
+      pressedAt = now;
+      holdFired = <span class="kw">false</span>;
+    } <span class="kw">else</span> <span class="kw">if</span> (!holdFired) {
+      <span class="kw">return</span> <span class="n">1</span>;
+    }
+  }
+  <span class="kw">if</span> (stable &amp;&amp; !holdFired &amp;&amp; now - pressedAt &gt;= HOLD_MS) {
+    holdFired = <span class="kw">true</span>;
+    <span class="kw">return</span> <span class="n">2</span>;
+  }
+  <span class="kw">return</span> <span class="n">0</span>;
+}
+
+<span class="kw">void</span> setRelay(<span class="kw">int</span> pin, <span class="kw">bool</span> on) {
+  digitalWrite(pin, on ? <span class="kw">HIGH</span> : <span class="kw">LOW</span>);   <span class="c">// the module&#x27;s inputs are active HIGH</span>
+}
+
+<span class="c">// Each line is padded to 16 characters so old text is wiped out.</span>
+<span class="kw">void</span> showScreen() {
+  lcd.setCursor(<span class="n">0</span>, <span class="n">0</span>);
+  <span class="kw">if</span> (alarmActive &amp;&amp; !alarmSilenced) {
+    lcd.pr<span class="kw">int</span>(<span class="s">&quot;ALARM &quot;</span>);
+    lcd.pr<span class="kw">int</span>(tempC, <span class="n">1</span>);
+    lcd.pr<span class="kw">int</span>(<span class="s">&quot;C      &quot;</span>);
+  } <span class="kw">else</span> {
+    lcd.pr<span class="kw">int</span>(<span class="s">&quot;T &quot;</span>);
+    lcd.pr<span class="kw">int</span>(tempC, <span class="n">1</span>);
+    lcd.pr<span class="kw">int</span>(<span class="s">&quot;C heat &quot;</span>);
+    lcd.pr<span class="kw">int</span>(heaterOn ? <span class="s">&quot;ON &quot;</span> : <span class="s">&quot;off&quot;</span>);
+  }
+
+  lcd.setCursor(<span class="n">0</span>, <span class="n">1</span>);
+  <span class="kw">if</span> (editing) {
+    lcd.pr<span class="kw">int</span>(<span class="s">&quot;SET &quot;</span>);
+    lcd.pr<span class="kw">int</span>(setpo<span class="kw">int</span>, <span class="n">1</span>);
+    lcd.pr<span class="kw">int</span>(<span class="s">&quot; (edit)    &quot;</span>);
+  } <span class="kw">else</span> {
+    <span class="kw">bool</span> pumpOn = (millis() % PUMP_CYCLE_MS) &lt; PUMP_ON_MS;
+    lcd.pr<span class="kw">int</span>(<span class="s">&quot;S &quot;</span>);
+    lcd.pr<span class="kw">int</span>(setpo<span class="kw">int</span>, <span class="n">1</span>);
+    lcd.pr<span class="kw">int</span>(pumpOn ? <span class="s">&quot; pump on &quot;</span> : <span class="s">&quot; pump off&quot;</span>);
+  }
+}
+
+<span class="kw">void</span> setup() {
+  pinMode(HEATER_RELAY, <span class="kw">OUTPUT</span>);
+  pinMode(PUMP_RELAY, <span class="kw">OUTPUT</span>);
+  pinMode(MENU_PIN, <span class="kw">INPUT</span>_PULLUP);
+  pinMode(BUZZER_PIN, <span class="kw">OUTPUT</span>);
+  pinMode(ALARM_LED, <span class="kw">OUTPUT</span>);
+  setRelay(HEATER_RELAY, <span class="kw">false</span>);
+  setRelay(PUMP_RELAY, <span class="kw">false</span>);
+  sensors.begin();
+  lcd.init();
+  lcd.backlight();
+  Serial.begin(<span class="n">9600</span>);
+}
+
+<span class="kw">void</span> loop() {
+  <span class="kw">unsigned</span> <span class="kw">long</span> now = millis();
+
+  <span class="c">// Menu: a short press silences the alarm or edits the set-point; a hold toggles editing.</span>
+  <span class="kw">int</span> event = menuEvent(now);
+  <span class="kw">if</span> (event == <span class="n">2</span>) {
+    editing = !editing;
+  } <span class="kw">else</span> <span class="kw">if</span> (event == <span class="n">1</span>) {
+    <span class="kw">if</span> (editing) {
+      setpo<span class="kw">int</span> += SETPOINT_STEP;
+      <span class="kw">if</span> (setpo<span class="kw">int</span> &gt; SETPOINT_MAX + <span class="n">0.01</span>) {
+        setpo<span class="kw">int</span> = SETPOINT_MIN;
+      }
+    } <span class="kw">else</span> <span class="kw">if</span> (alarmActive) {
+      alarmSilenced = <span class="kw">true</span>;
+    }
+  }
+
+  <span class="kw">if</span> (now - lastRead &gt;= READ_EVERY_MS) {
+    lastRead = now;
+    sensors.requestTemperatures();
+    <span class="kw">float</span> reading = sensors.getTempCByIndex(<span class="n">0</span>);
+    <span class="kw">if</span> (reading &gt; -<span class="n">100.0</span> &amp;&amp; reading &lt; <span class="n">84.0</span>) {     <span class="c">// -127 is &quot;no sensor&quot;, 85 is the power-up value</span>
+      tempC = reading;
+    }
+
+    <span class="c">// Heater with hysteresis: on below set-point minus the band, off above set-point plus the band.</span>
+    <span class="kw">if</span> (!heaterOn &amp;&amp; tempC &lt; setpo<span class="kw">int</span> - HYSTERESIS_C) {
+      heaterOn = <span class="kw">true</span>;
+    } <span class="kw">else</span> <span class="kw">if</span> (heaterOn &amp;&amp; tempC &gt; setpo<span class="kw">int</span> + HYSTERESIS_C) {
+      heaterOn = <span class="kw">false</span>;
+    }
+    setRelay(HEATER_RELAY, heaterOn);
+
+    <span class="c">// The alarm holds until the temperature is back inside the safe range.</span>
+    <span class="kw">bool</span> outOfRange = (tempC &lt; SAFE_<span class="kw">LOW</span> || tempC &gt; SAFE_<span class="kw">HIGH</span>);
+    alarmActive = outOfRange;
+    <span class="kw">if</span> (!outOfRange) {
+      alarmSilenced = <span class="kw">false</span>;
+    }
+    Serial.pr<span class="kw">int</span>(<span class="s">&quot;temp &quot;</span>);
+    Serial.pr<span class="kw">int</span>(tempC, <span class="n">1</span>);
+    Serial.pr<span class="kw">int</span>(<span class="s">&quot; set &quot;</span>);
+    Serial.pr<span class="kw">int</span>(setpo<span class="kw">int</span>, <span class="n">1</span>);
+    Serial.pr<span class="kw">int</span>(heaterOn ? <span class="s">&quot; heat on&quot;</span> : <span class="s">&quot; heat off&quot;</span>);
+    Serial.pr<span class="kw">int</span>ln(alarmActive ? <span class="s">&quot; ALARM&quot;</span> : <span class="s">&quot;&quot;</span>);
+  }
+
+  <span class="c">// The filter pump runs for the first part of every cycle.</span>
+  setRelay(PUMP_RELAY, (now % PUMP_CYCLE_MS) &lt; PUMP_ON_MS);
+
+  <span class="kw">bool</span> sounding = alarmActive &amp;&amp; !alarmSilenced;
+  digitalWrite(ALARM_LED, sounding ? <span class="kw">HIGH</span> : <span class="kw">LOW</span>);
+  <span class="kw">if</span> (sounding &amp;&amp; now - lastBeep &gt;= BEEP_EVERY_MS) {
+    lastBeep = now;
+    tone(BUZZER_PIN, <span class="n">2000</span>, <span class="n">300</span>);
+  }
+
+  static <span class="kw">unsigned</span> <span class="kw">long</span> lastScreen = <span class="n">0</span>;
+  <span class="kw">if</span> (now - lastScreen &gt;= <span class="n">250</span>) {
+    lastScreen = now;
+    showScreen();
+  }
+}
+</code></pre></div>
+<p class="note">Compiled for arduino:avr:mega with arduino-cli on every build.</p></section>
+</main><footer class="site-foot"><div class="wrap fcols"><div class="fbrand"><a class="brand" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><circle cx="12" cy="12" r="2.2" fill="#c9a45c" stroke="none"/></svg>IoT Visualized</a><p>Interactive 3D pinouts. Every pin from a datasheet, every wire checked, every sketch compiled.</p></div><div><h4>Explore</h4><ul><li><a href="../../parts/">All parts</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../parts/?cat=board">Boards</a></li><li><a href="../../parts/?cat=sensor">Sensors</a></li><li><a href="../../parts/?cat=module">Modules</a></li><li><a href="../../parts/?cat=output">Outputs</a></li><li><a href="../../parts/?cat=display">Displays</a></li><li><a href="../../parts/?cat=wireless">Wireless</a></li></ul></div><div><h4>Tools</h4><ul><li><a href="../../build/">Circuit Builder</a></li><li><a href="../../projects/bme280-oled-weather/#sim">Simulate it</a></li><li><a href="../../projects/knight-rider-595/#code-edit">Edit and run your code</a></li><li><a href="../../projects/ldr-night-light/#code-edit">Blocks editor</a></li><li><a href="../../projects/knight-rider-595/#code-edit">Step debugger</a></li><li><a href="../../projects/knight-rider-595/#sim">Instruments</a></li><li><a href="../../plan/">Plan a build</a></li><li><a href="../../compat/">Will it work?</a></li><li><a href="../../embed/">Embeds</a></li><li><a href="../../tools/#offline">Offline and install</a></li><li><a href="../../tools/">All tools →</a></li></ul></div><div><h4>Guides</h4><ul><li><a href="../../pins/">Which pins can I use?</a></li><li><a href="../../wire/">Part + board wiring</a></li><li><a href="../../compare/">Compare boards</a></li><li><a href="../../contributors/">Contributors</a></li></ul></div><div><h4>About</h4><ul><li><a href="../../#how">How it stays right</a></li><li><a href="https://github.com/JSA-Masterchief/iot-visualized#using-this-project">How to credit</a></li><li><a href="https://github.com/JSA-Masterchief/iot-visualized/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="https://github.com/JSA-Masterchief/iot-visualized/issues/new/choose">Report a mistake</a></li></ul></div></div><div class="wrap flegal"><span>© JSA-Masterchief · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, code MIT</span><a href="https://github.com/JSA-Masterchief/iot-visualized">Source on GitHub</a></div></footer>
+<script>document.querySelector('.copy').onclick=e=>{navigator.clipboard.writeText(document.querySelector('.code pre').innerText);e.target.textContent='copied';setTimeout(()=>e.target.textContent='copy',1400)}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script type="module">
+const sec = document.querySelector('.wiring-views');
+const build = JSON.parse(sec.querySelector('.wbuild').textContent);
+let api = null, loading = false;
+sec.querySelectorAll('.vtabs button').forEach(b => b.onclick = async () => {
+  sec.querySelectorAll('.vtabs button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  sec.querySelectorAll('.wview').forEach(v => v.hidden = v.dataset.v !== b.dataset.v);
+  if (b.dataset.v === '3d' && !api && !loading) {
+    loading = true;     // three.js (1.3 MB) and the models are fetched here, on the first click, not when the page opens
+    const { mountWiring } = await import('../../assets/wire3d.js');
+    api = mountWiring({ el: sec.querySelector('.w3d'), build, base: '../../' });
+    import('../../assets/sim-ui.js').then(m => m.attachSim({ api, build, base: '../../', pid: "mega-aquarium-controller", el: sec.querySelector('.wview[data-v="3d"]') }));
+  }
+});
+if (new URLSearchParams(location.search).get('view') === '3d') { sec.querySelector('.vtabs [data-v="3d"]').click(); sec.scrollIntoView({ block: 'start' }); }
+document.querySelectorAll('[data-wi]').forEach(li => {
+  li.onmouseenter = () => { api && api.highlight(+li.dataset.wi); sec.querySelectorAll('.wr')[+li.dataset.wi]?.classList.add('hot'); };
+  li.onmouseleave = () => { api && api.highlight(-1); sec.querySelectorAll('.wr.hot').forEach(x => x.classList.remove('hot')); };
+});
+</script><script>
+(()=>{const bar=document.querySelector('.actbar'),sec=document.querySelector('.wiring-views');if(!bar||!sec)return;
+const $=(s,r=document)=>r.querySelector(s),pid=location.pathname.replace(/\/index\.html$/,'/').split('/').filter(Boolean).pop();
+const until=(f,ms)=>new Promise(r=>{const t=Date.now();(function p(){const v=f();if(v||Date.now()-t>ms)return r(v);setTimeout(p,150)})()});
+const to=e=>e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+async function run(go){const w=$('.wview[data-v="3d"]',sec);if(w.hidden)$('.vtabs [data-v="3d"]',sec).click();to(sec);
+ const b=await until(()=>$('.simbar button.primary',sec),20000);if(!b)return;
+ if(/Simulate this build/.test(b.textContent)&&!b.disabled)b.click();
+ if(go==='code'){const p=await until(()=>$('.codepanel'),60000);if(p){if(p.tagName==='DETAILS')p.open=true;to(p)}}}
+bar.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;
+ if(a==='embed'){const e=document.getElementById('embed-btn');e?e.click():window.open('../../embed/?project='+pid,'_blank','noopener')}else run(a)});
+fetch('../../sim/index.json').then(r=>r.json()).then(d=>{const e=d[pid];
+ if(!e||!e.file){const s=$('[data-act=sim]',bar),c=$('[data-act=code]',bar);c&&c.remove();document.querySelectorAll('[data-go]').forEach(a=>a.remove());
+  if(s){const a=document.createElement('a');a.className='act primary';a.href='#simulate';a.innerHTML='<i>▶</i><span><b>Simulate</b><small>Export to Wokwi</small></span>';s.replaceWith(a)}}
+ else if(e.mcu!=='avr'&&e.mcu!=='rp2040'){$('[data-act=code]',bar)?.remove()}
+ else if(e.mcu==='rp2040'){const c=$('[data-act=code] b',bar);if(c)c.textContent='Edit the script'}}).catch(()=>{});
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{if(a.dataset.go)run(a.dataset.go)}));
+const hs={'#sim':'sim','#code-edit':'code'};if(hs[location.hash])setTimeout(()=>run(hs[location.hash]),400);
+})();
+</script></body></html>

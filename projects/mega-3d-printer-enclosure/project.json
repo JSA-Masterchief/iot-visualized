@@ -1,0 +1,49 @@
+{
+  "id": "mega-3d-printer-enclosure",
+  "title": "3D printer enclosure monitor",
+  "summary": "A probe in a printer enclosure reads the air temperature. A relay runs an extractor fan with hysteresis, a reed switch reports when the door is open, and an LCD and buzzer warn when the box gets too hot.",
+  "level": "advanced",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {"ref": "probe", "id": "ds18b20"},
+    {"ref": "door", "id": "keyestudio-reed-switch"},
+    {"ref": "fan", "id": "keyestudio-relay-2ch"},
+    {"ref": "lcd", "id": "joyit-lcd16x2"},
+    {"ref": "silence", "id": "push-button"},
+    {"ref": "alarm", "id": "passive-buzzer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "probe:VDD", "to": "5V"},
+    {"from": "probe:GND", "to": "GND_B1"},
+    {"from": "probe:DQ", "to": "D4"},
+    {"from": "probe:DQ", "to": "5V", "via": "4.7 kOhm"},
+    {"from": "door:POS", "to": "5V"},
+    {"from": "door:NEG", "to": "GND_B2"},
+    {"from": "door:SIG", "to": "D5"},
+    {"from": "fan:VCC", "to": "5V"},
+    {"from": "fan:GND", "to": "GND_B2"},
+    {"from": "fan:IN1", "to": "D22"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_B1"},
+    {"from": "lcd:SDA", "to": "D20"},
+    {"from": "lcd:SCL", "to": "D21"},
+    {"from": "silence:1a", "to": "D3"},
+    {"from": "silence:2b", "to": "GND_B2"},
+    {"from": "alarm:PLUS", "to": "D8"},
+    {"from": "alarm:MINUS", "to": "GND_B2"},
+    {"from": "lamp:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_B2"}
+  ],
+  "steps": [
+    "Wire the DS18B20: VDD to 5V, GND to GND_B1, DQ to D4, with the 4.7 kOhm pull-up between DQ and 5V. Tape the probe inside the enclosure, away from the hotend and the heated bed.",
+    "Wire the reed switch module: POS to 5V, NEG to GND_B2, SIG to D5. Fix the magnet to the door and the switch to the frame so the contacts close when the door is shut.",
+    "Wire the relay module: VCC to 5V, GND to GND_B2, IN1 to D22. Its input is active HIGH. The fan is a separate supply wired to the relay's contacts. Mains wiring belongs to a qualified person in an enclosure; a 5 V fan is enough to practise with.",
+    "Wire the LCD on the Mega's I2C pins: VCC to 5V, GND to GND_B1, SDA to D20, SCL to D21. Wire the silence button: one leg to D3, a leg from the opposite pair to GND_B2.",
+    "Wire the buzzer (+ to D8, - to GND_B2) and the alarm LED (anode through 220 Ohm to D9, cathode to GND_B2).",
+    "Upload mega_3d_printer_enclosure.ino. The LCD shows the box temperature, the fan state and whether the door is closed. Open the door: after five seconds the LCD says DOOR OPEN.",
+    "Check the reed switch's level: if the LCD says DOOR OPEN when the door is shut, change DOOR_CLOSED_LEVEL to the other level and upload again. The module's page does not state which way round it works.",
+    "Warm the probe in your hand: the fan starts above 38 C and stops below 34 C. Above 50 C the alarm sounds until you press the silence button; it re-arms once the box is below 45 C."
+  ],
+  "code": {"file": "code/mega_3d_printer_enclosure/mega_3d_printer_enclosure.ino", "fqbn": "arduino:avr:mega", "libraries": ["OneWire", "DallasTemperature", "LiquidCrystal I2C"]}
+}

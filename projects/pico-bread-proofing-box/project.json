@@ -1,0 +1,46 @@
+{
+  "id": "pico-bread-proofing-box",
+  "title": "Bread proofing box",
+  "summary": "An SHT31 sensor in a small box reads temperature and humidity. A heater relay holds the dough at a chosen temperature, a fan relay circulates the air, and an OLED shows the readings, the stage and the time since the box started.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "sht", "id": "sht31"},
+    {"ref": "heater", "id": "dfrobot-gravity-digital-relay"},
+    {"ref": "fan", "id": "dfrobot-gravity-digital-relay"},
+    {"ref": "oled", "id": "dfrobot-oled-128x64-i2c"},
+    {"ref": "stage", "id": "push-button"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "sht:VIN", "to": "3V3"},
+    {"from": "sht:GND", "to": "GND_3"},
+    {"from": "sht:SCL", "to": "GP5"},
+    {"from": "sht:SDA", "to": "GP4"},
+    {"from": "heater:VCC", "to": "VBUS"},
+    {"from": "heater:GND", "to": "GND_8"},
+    {"from": "heater:D", "to": "GP15"},
+    {"from": "fan:VCC", "to": "VBUS"},
+    {"from": "fan:GND", "to": "GND_8"},
+    {"from": "fan:D", "to": "GP16"},
+    {"from": "oled:VCC", "to": "3V3"},
+    {"from": "oled:GND", "to": "GND_13"},
+    {"from": "oled:SDA", "to": "GP4"},
+    {"from": "oled:SCL", "to": "GP5"},
+    {"from": "stage:1a", "to": "GP14"},
+    {"from": "stage:2b", "to": "GND_13"},
+    {"from": "lamp:A", "to": "GP13", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_18"}
+  ],
+  "steps": [
+    "Wire the SHT31 sensor and the OLED on the Pico's I2C pins: both take 3V3 and GND, and both use SDA on GP4 and SCL on GP5. They have different addresses (0x44 and 0x3C), so they share the bus.",
+    "Wire the stage button: one leg to GP14, a leg from the opposite pair to GND_13. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Wire the two relay modules: VCC to VBUS (5 V), GND to GND_8, and the signal to GP15 (heater) and GP16 (fan). The relays' inputs are driven from 3.3 V logic. Check each module's active level before you rely on it.",
+    "Wire the status LED: anode through 220 Ohm to GP13, cathode to GND_18. It is on while the heater is on.",
+    "Upload pico_bread_proofing_box.ino. The OLED shows the temperature, humidity, the target and the stage, with the time since start. Keep the sensor away from the heater's surface so it measures the air.",
+    "Press the stage button to move between the presets: a warm rise at 24 C and a proof at 28 C. The heater turns on below the target minus 0.5 C and off above the target plus 0.5 C.",
+    "The fan runs for two minutes every ten minutes to even out the temperature. Watch the OLED: the fan line changes state on that cycle.",
+    "Try: change the presets in STAGE_TEMP_C and the cycle lengths in FAN_ON_MS and FAN_CYCLE_MS. The heater can only add heat, so a target below the room temperature will never be reached: that is a limit of this design, not a bug."
+  ],
+  "code": {"file": "code/pico_bread_proofing_box/pico_bread_proofing_box.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit SHT31 Library", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

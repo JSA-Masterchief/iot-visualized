@@ -1,0 +1,31 @@
+{
+  "id": "nano-bottle-empty-reminder",
+  "title": "Bottle empty reminder",
+  "summary": "A non-contact liquid sensor clipped to the outside of a bottle tells the Nano when the liquid has dropped below it. The LED blinks and the buzzer chirps every half minute until the bottle is topped up.",
+  "level": "beginner",
+  "board": "arduino-nano",
+  "parts": [
+    {"ref": "level", "id": "dfrobot-liquid-level-noncontact"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "chirp", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "level:VCC", "to": "5V"},
+    {"from": "level:GND", "to": "GND_1"},
+    {"from": "level:OUT", "to": "D2"},
+    {"from": "lamp:A", "to": "D8", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"},
+    {"from": "chirp:PLUS", "to": "D9"},
+    {"from": "chirp:MINUS", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the liquid sensor: VCC to 5V, GND to GND_1, OUT to D2. It works from 5 V to 24 V, so the Nano's 5 V pin is enough.",
+    "Wire the LED (anode through 220 Ohm to D8, cathode to GND_2) and the passive buzzer (+ to D9, - to GND_2).",
+    "Clip the sensor to the outside of an empty, dry bottle at the height where you want the warning. The sensor only sees liquid within about 13 mm of its face, so keep the bottle wall within that range.",
+    "Upload nano_bottle_empty_reminder.ino and open the Serial Monitor at 9600 baud. Note what the monitor says with the bottle empty, then fill it to the sensor's height and note it again.",
+    "The two readings should differ. If the monitor says EMPTY when the bottle is full, set FULL_LEVEL to the other value (LOW instead of HIGH) and upload again. The wiki does not say which way round the output works, so test it first.",
+    "Leave the bottle empty for three seconds: the LED blinks and the buzzer chirps every 30 seconds until you fill the bottle. Fill it and the reminder stops.",
+    "Try: change STABLE_MS so a splash or a slosh does not trigger the reminder, or change CHIRP_EVERY_MS. This is a simple reminder, not a food-safety or medical device."
+  ],
+  "code": {"file": "code/nano_bottle_empty_reminder/nano_bottle_empty_reminder.ino", "fqbn": "arduino:avr:nano", "libraries": []}
+}

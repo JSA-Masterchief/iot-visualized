@@ -1,0 +1,40 @@
+{
+  "id": "esp32-marble-dispenser-counter",
+  "title": "Bead dispenser with a drop counter",
+  "summary": "A servo gate releases small beads one batch at a time. An infrared slot counts each bead as it falls, the OLED shows the count against the batch size, a chime sounds when the batch is done, and a jam timeout closes the gate if nothing has dropped for ten seconds.",
+  "level": "advanced",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "slot", "id": "dfrobot-photo-interrupter"},
+    {"ref": "gate", "id": "servo-sg90"},
+    {"ref": "start", "id": "push-button"},
+    {"ref": "oled", "id": "dfrobot-oled-128x64-i2c"},
+    {"ref": "chime", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "slot:VCC", "to": "J2_1"},
+    {"from": "slot:GND", "to": "J2_14"},
+    {"from": "slot:D", "to": "J2_11"},
+    {"from": "gate:GND", "to": "J3_1"},
+    {"from": "gate:VCC", "to": "J2_19"},
+    {"from": "gate:SIG", "to": "J2_10"},
+    {"from": "start:1a", "to": "J2_7"},
+    {"from": "start:2b", "to": "J3_7"},
+    {"from": "oled:VCC", "to": "J2_1"},
+    {"from": "oled:GND", "to": "J2_14"},
+    {"from": "oled:SDA", "to": "J3_6"},
+    {"from": "oled:SCL", "to": "J3_3"},
+    {"from": "chime:PLUS", "to": "J2_9"},
+    {"from": "chime:MINUS", "to": "J3_1"}
+  ],
+  "steps": [
+    "Wire the photo interrupter: VCC to 3V3, GND to a GND pin, D to GPIO27. Its slot is 5.0 mm wide, so the items must be narrower than that to fall through it: use 4 mm glass beads, not marbles. Mount the module so the falling bead crosses the slot.",
+    "Wire the servo gate: brown to GND, red to the 5V pin, orange to GPIO26. The gate's arm should block the outlet when it is shut and clear it when it is open.",
+    "Wire the start button: one leg to GPIO32, the other to GND. The code uses INPUT_PULLUP, so a press reads LOW. Wire the OLED on the default I2C pins: VCC to 3V3, GND to GND, SDA to GPIO21, SCL to GPIO22.",
+    "Wire the passive buzzer: + to GPIO25, - to GND.",
+    "Upload esp32_marble_dispenser_counter.ino and open the Serial Monitor at 115200 baud. The OLED shows Ready 0 / 10. Press start: the gate opens and the count rises as beads fall.",
+    "When the count reaches TARGET the gate closes and the chime plays. If nothing drops for ten seconds the gate closes and the screen says JAM: check the outlet, then press start to begin again.",
+    "Try: if the count goes up when nothing falls, check BLOCKED_LEVEL against your module (its page does not say which level means blocked). Change TARGET for a different batch size, and keep the beads smaller than the 5 mm slot."
+  ],
+  "code": {"file": "code/esp32_marble_dispenser_counter/esp32_marble_dispenser_counter.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

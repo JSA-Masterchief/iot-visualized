@@ -1,0 +1,46 @@
+{
+  "id": "mega-aquarium-controller",
+  "title": "Aquarium controller",
+  "summary": "A DS18B20 in the tank drives a heater relay with a set-point and hysteresis, a second relay runs the filter pump for 10 minutes of every hour, and an LCD and buzzer show the temperature and warn when it leaves a safe range.",
+  "level": "advanced",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {"ref": "probe", "id": "ds18b20"},
+    {"ref": "relays", "id": "keyestudio-relay-2ch"},
+    {"ref": "lcd", "id": "joyit-lcd16x2"},
+    {"ref": "menu", "id": "push-button"},
+    {"ref": "alarm", "id": "passive-buzzer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "probe:VDD", "to": "5V"},
+    {"from": "probe:GND", "to": "GND_B1"},
+    {"from": "probe:DQ", "to": "D4"},
+    {"from": "probe:DQ", "to": "5V", "via": "4.7 kOhm"},
+    {"from": "relays:VCC", "to": "5V"},
+    {"from": "relays:GND", "to": "GND_B2"},
+    {"from": "relays:IN1", "to": "D22"},
+    {"from": "relays:IN2", "to": "D23"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_B1"},
+    {"from": "lcd:SDA", "to": "D20"},
+    {"from": "lcd:SCL", "to": "D21"},
+    {"from": "menu:1a", "to": "D2"},
+    {"from": "menu:2b", "to": "GND_B2"},
+    {"from": "alarm:PLUS", "to": "D8"},
+    {"from": "alarm:MINUS", "to": "GND_B2"},
+    {"from": "lamp:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_B2"}
+  ],
+  "steps": [
+    "Wire the DS18B20: VDD to 5V, GND to GND_B1, DQ to D4, with the 4.7 kOhm pull-up between DQ and 5V. Put the probe in a sealed tube in the tank, away from the heater.",
+    "Wire the two-channel relay module: VCC to 5V, GND to GND_B2, IN1 to D22 (heater) and IN2 to D23 (filter pump). Its inputs are active HIGH. Mains wiring for a heater or pump belongs to a qualified person in an enclosure. For practice, use a 5 V load on the relay's contacts.",
+    "Wire the LCD on the Mega's I2C pins: VCC to 5V, GND to GND_B1, SDA to D20, SCL to D21. Wire the menu button: one leg to D2, a leg from the opposite pair to GND_B2 (INPUT_PULLUP, press reads LOW).",
+    "Wire the passive buzzer (+ to D8, - to GND_B2) and the alarm LED (anode through 220 Ohm to D9, cathode to GND_B2).",
+    "Upload mega_aquarium_controller.ino. The LCD shows the tank temperature, the set-point (25.0 C by default) and the pump state. Heat switches on below set-point minus 0.3 C and off above set-point plus 0.3 C.",
+    "Hold the menu button for two seconds to edit the set-point: each short press adds 0.5 C, and a two-second hold saves it. A short press with the alarm sounding silences it until the temperature is back in the safe range.",
+    "For a quick test, set PUMP_CYCLE_MS and PUMP_ON_MS to shorter values (for example 60000 and 10000) to see the pump switch on and off, then set them back to one hour and ten minutes.",
+    "Try: change SAFE_LOW and SAFE_HIGH to the range your fish need. The pump timer uses millis(), so it restarts when the board restarts; a real controller would use a real-time clock module."
+  ],
+  "code": {"file": "code/mega_aquarium_controller/mega_aquarium_controller.ino", "fqbn": "arduino:avr:mega", "libraries": ["OneWire", "DallasTemperature", "LiquidCrystal I2C"]}
+}

@@ -1,0 +1,35 @@
+{
+  "id": "pico-doorbell-oled-log",
+  "title": "Doorbell with visit log and do-not-disturb",
+  "summary": "A Pico doorbell plays a two-note chime and flashes an LED when the button is pressed, logs each visit with its time, and shows the log on an OLED. A long press turns on do-not-disturb, which keeps the log but silences the chime.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "bell", "id": "push-button"},
+    {"ref": "chime", "id": "passive-buzzer"},
+    {"ref": "screen", "id": "dfrobot-oled-128x64-i2c"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "bell:1a", "to": "GP14"},
+    {"from": "bell:2b", "to": "GND_13"},
+    {"from": "chime:PLUS", "to": "GP15"},
+    {"from": "chime:MINUS", "to": "GND_18"},
+    {"from": "screen:VCC", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_3"},
+    {"from": "screen:SDA", "to": "GP4"},
+    {"from": "screen:SCL", "to": "GP5"},
+    {"from": "lamp:A", "to": "GP13", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_23"}
+  ],
+  "steps": [
+    "Wire the doorbell button: one leg to GP14, a leg from the opposite pair to GND_13. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Wire the passive buzzer: + to GP15, - to GND_18. Wire the LED: anode through 220 Ohm to GP13, cathode to GND_23.",
+    "Wire the OLED on the I2C pins: VCC to 3V3, GND to GND_3, SDA to GP4, SCL to GP5.",
+    "Upload pico_doorbell_oled_log.ino. The OLED shows Doorbell, the do-not-disturb state and the visit count, all zero at the start.",
+    "Press the button once: the chime plays, the LED flashes, the count goes to 1 and the time since power-up is recorded. After four seconds the screen switches to the list of recent visits and back.",
+    "Hold the button for 1.5 seconds: do-not-disturb turns on. Press it now: the visit is still logged and shown, but the chime stays silent. Hold again to turn it off.",
+    "Try: the Pico has no clock, so the time is the time since power-up. Add a real-time clock module if you want the time of day, and change LOG_SIZE to keep more visits."
+  ],
+  "code": {"file": "code/pico_doorbell_oled_log/pico_doorbell_oled_log.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

@@ -1,0 +1,45 @@
+{
+  "id": "pico-irrigation-decision",
+  "title": "Irrigation decision with soil, heat and sun",
+  "summary": "A Pico decides whether the garden needs water. It waters only when the soil is dry, the air is not too hot and the sun is not on the bed, and never more often than every six hours. A button gives a manual five-second run.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "soil", "id": "dfrobot-capacitive-soil-sen0193"},
+    {"ref": "probe", "id": "ds18b20"},
+    {"ref": "sun", "id": "seeed-grove-light-sensor"},
+    {"ref": "pump", "id": "dfrobot-gravity-digital-relay"},
+    {"ref": "manual", "id": "push-button"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "soil:VCC", "to": "3V3"},
+    {"from": "soil:GND_1", "to": "GND_3"},
+    {"from": "soil:SIG", "to": "GP26"},
+    {"from": "probe:VDD", "to": "3V3"},
+    {"from": "probe:GND", "to": "GND_8"},
+    {"from": "probe:DQ", "to": "GP2"},
+    {"from": "probe:DQ", "to": "3V3", "via": "4.7 kOhm"},
+    {"from": "sun:VCC", "to": "3V3"},
+    {"from": "sun:GND", "to": "GND_13"},
+    {"from": "sun:SIG", "to": "GP27"},
+    {"from": "pump:VCC", "to": "VBUS"},
+    {"from": "pump:GND", "to": "GND_18"},
+    {"from": "pump:D", "to": "GP15"},
+    {"from": "manual:1a", "to": "GP14"},
+    {"from": "manual:2b", "to": "GND_23"},
+    {"from": "lamp:A", "to": "GP13", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_23"}
+  ],
+  "steps": [
+    "Wire the soil sensor: VCC to 3V3, GND to GND_3, SIG to GP26 (an analog pin). Push it into the soil near the roots, to the depth of the plant's roots.",
+    "Wire the DS18B20 air or soil probe: VDD to 3V3, GND to GND_8, DQ to GP2, with a 4.7 kOhm pull-up between DQ and 3V3.",
+    "Wire the light sensor: VCC to 3V3, GND to GND_13, SIG to GP27. Point it at the bed, not at the sky, so it sees the light that reaches the plants.",
+    "Wire the pump relay: VCC to VBUS (5 V), GND to GND_18, D to GP15. Its contacts drive the pump from a separate supply; check the module's active level before you connect a real pump.",
+    "Wire the manual button: one leg to GP14, a leg from the opposite pair to GND_23. Wire the status LED: anode through 220 Ohm to GP13, cathode to GND_23. The LED is on while the pump runs.",
+    "Upload pico_irrigation_decision.ino and open the Serial Monitor at 115200 baud. Each reading line shows the soil percentage, the temperature and the light, and the reason for the last decision.",
+    "Calibrate the soil reading: note the number with the sensor in dry air, and again with its wet end standing in a glass of water up to the sensor's line. Set SOIL_DRY_RAW and SOIL_WET_RAW to those two numbers. Calibrate SUNNY_RAW the same way, with the light sensor in shade and in sun, and check which way the reading moves.",
+    "Try: change TOO_HOT_C, DRY_PERCENT and MIN_GAP_MS. The reasons printed in the monitor (soil moist, too hot, bed in sun, watered recently) show which rule held the pump back. The pump relay's active level is not on its page, so test it with a load you can afford to switch wrong first."
+  ],
+  "code": {"file": "code/pico_irrigation_decision/pico_irrigation_decision.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["OneWire", "DallasTemperature"]}
+}

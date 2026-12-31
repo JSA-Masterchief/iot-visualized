@@ -1,0 +1,46 @@
+{
+  "id": "mega-darkroom-timer",
+  "title": "Darkroom exposure timer",
+  "summary": "Set a print exposure in half-second steps, press start, and a relay switches the enlarger light on for exactly that time. The LCD counts down, and a chime sounds when the exposure is finished.",
+  "level": "advanced",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {"ref": "up", "id": "push-button"},
+    {"ref": "down", "id": "push-button"},
+    {"ref": "start", "id": "push-button"},
+    {"ref": "lcd", "id": "joyit-lcd16x2"},
+    {"ref": "chime", "id": "passive-buzzer"},
+    {"ref": "relay", "id": "dfrobot-gravity-digital-relay"},
+    {"ref": "light", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "up:1a", "to": "D2"},
+    {"from": "up:2b", "to": "GND_B1"},
+    {"from": "down:1a", "to": "D3"},
+    {"from": "down:2b", "to": "GND_B1"},
+    {"from": "start:1a", "to": "D4"},
+    {"from": "start:2b", "to": "GND_B1"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_B2"},
+    {"from": "lcd:SDA", "to": "D20"},
+    {"from": "lcd:SCL", "to": "D21"},
+    {"from": "chime:PLUS", "to": "D8"},
+    {"from": "chime:MINUS", "to": "GND_B2"},
+    {"from": "relay:VCC", "to": "5V"},
+    {"from": "relay:GND", "to": "GND_B2"},
+    {"from": "relay:D", "to": "D22"},
+    {"from": "relay:COM", "to": "5V"},
+    {"from": "relay:NO", "to": "light:A", "via": "220 Ohm"},
+    {"from": "light:K", "to": "GND_B2"}
+  ],
+  "steps": [
+    "Wire the three buttons: up to D2, down to D3 and start to D4. Each has its other leg, from the opposite pair, on GND_B1. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Wire the LCD on the Mega's I2C pins: VCC to 5V, GND to GND_B2, SDA to D20, SCL to D21. Wire the passive buzzer: + to D8, - to GND_B2.",
+    "Wire the relay: VCC to 5V, GND to GND_B2, D (signal) to D22. Its COM terminal goes to 5V, and its NO terminal goes through 220 Ohm to the anode of the test LED, with the LED cathode on GND_B2. The LED stands in for the enlarger lamp. A real lamp goes on the relay's terminals, and only a qualified person should wire mains.",
+    "Upload mega_darkroom_timer.ino. The LCD shows Exposure 10.0 s. Press up or down to change it in half-second steps between 1.0 and 99.0 seconds.",
+    "Press start: the test LED lights for the exposure time, the LCD counts down in tenths of a second, and the relay clicks on and off. When it finishes, the chime sounds three times.",
+    "Press start during an exposure to cut it short. The relay turns off at once.",
+    "Try: the relay's active level is not in its page. If the test LED is on when it should be off, change RELAY_ON to LOW. Change the step size with STEP_MS, or the chime with CHIME_HZ."
+  ],
+  "code": {"file": "code/mega_darkroom_timer/mega_darkroom_timer.ino", "fqbn": "arduino:avr:mega", "libraries": ["LiquidCrystal I2C"]}
+}

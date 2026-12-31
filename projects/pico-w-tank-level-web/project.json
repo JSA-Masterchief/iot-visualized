@@ -1,0 +1,29 @@
+{
+  "id": "pico-w-tank-level-web",
+  "title": "Water tank level on a web page",
+  "summary": "A VL53L0X laser sensor above a water tank measures the distance to the surface. The Pico W turns that into a percentage, serves it as a web page on your Wi-Fi, and lights an LED when the tank drops below a fifth.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico-w",
+  "parts": [
+    {"ref": "dist", "id": "vl53l0x"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "dist:VIN", "to": "3V3"},
+    {"from": "dist:GND", "to": "GND_3"},
+    {"from": "dist:SCL", "to": "GP5"},
+    {"from": "dist:SDA", "to": "GP4"},
+    {"from": "lamp:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_8"}
+  ],
+  "steps": [
+    "Wire the VL53L0X on the Pico's I2C pins: VIN to 3V3, GND to GND_3, SDA to GP4, SCL to GP5. Peel the protective film off the sensor windows first.",
+    "Wire the low-level LED: anode through 220 Ohm to GP15, cathode to GND_8. It is on when the tank is below 20 percent.",
+    "Open pico_w_tank_level_web.ino and set WIFI_SSID and WIFI_PASS to your network. Set TANK_FULL_MM (the distance to the water when the tank is full) and TANK_EMPTY_MM (the distance when it is empty), measured with a ruler.",
+    "Upload the sketch and open the Serial Monitor at 115200 baud. It prints dots while it joins Wi-Fi, then the IP address, for example 192.168.1.50.",
+    "Open that address in a browser on the same network. The page shows the tank percentage, the distance in millimetres and the LED state, and it refreshes every five seconds.",
+    "Move your hand over the sensor, or raise and lower the water level. The percentage follows, and the LED lights below 20 percent.",
+    "Try: the sensor only sees the surface straight below it, and a very dark or shiny surface shortens the range, so compare the reading with your ruler before you trust it. For a second tank, a second VL53L0X needs its own address, set with its XSHUT pin, as the sensor's gotchas explain."
+  ],
+  "code": {"file": "code/pico_w_tank_level_web/pico_w_tank_level_web.ino", "fqbn": "rp2040:rp2040:rpipicow", "libraries": ["Adafruit_VL53L0X"]}
+}

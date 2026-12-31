@@ -1,0 +1,35 @@
+{
+  "id": "esp32-oled-dodge-game",
+  "title": "Dodge game on an OLED",
+  "summary": "Blocks fall down an 8-column OLED and you steer a ship along the bottom with two buttons. Every row you survive adds a point, the blocks fall faster as the score climbs, and a crash ends the game with a buzz.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "screen", "id": "dfrobot-oled-128x64-i2c"},
+    {"ref": "left", "id": "push-button"},
+    {"ref": "right", "id": "push-button"},
+    {"ref": "buzz", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "screen:VCC", "to": "J2_1"},
+    {"from": "screen:GND", "to": "J2_14"},
+    {"from": "screen:SDA", "to": "J3_6"},
+    {"from": "screen:SCL", "to": "J3_3"},
+    {"from": "left:1a", "to": "J2_7"},
+    {"from": "left:2b", "to": "J3_7"},
+    {"from": "right:1a", "to": "J2_8"},
+    {"from": "right:2b", "to": "J2_14"},
+    {"from": "buzz:PLUS", "to": "J2_9"},
+    {"from": "buzz:MINUS", "to": "J3_1"}
+  ],
+  "steps": [
+    "Wire the OLED on the default I2C pins: VCC to 3V3, GND to GND, SDA to GPIO21, SCL to GPIO22.",
+    "Wire the left button: one leg to GPIO32, the other to GND. Wire the right button: one leg to GPIO33, the other to GND. The code uses INPUT_PULLUP, so a press reads LOW. GPIO32 and GPIO33 are ADC1 pins and are fine with Wi-Fi off.",
+    "Wire the passive buzzer: + to GPIO25, - to GND.",
+    "Upload esp32_oled_dodge_game.ino. The ship sits in the middle of the bottom row. Press either button to start the game.",
+    "Press left or right to move the ship one column. Each click chirps. Blocks fall one row at a time; a row you get past scores a point, shown on the serial monitor at 115200 baud.",
+    "Hit a block and the buzzer sounds, the game-over screen shows your score, and pressing any button starts again.",
+    "Try: change the falling speed in tickMs(), or the chance of a block in each new row (BLOCK_CHANCE). Make the game harder by letting two blocks fall in one row."
+  ],
+  "code": {"file": "code/esp32_oled_dodge_game/esp32_oled_dodge_game.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

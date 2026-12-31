@@ -1,0 +1,40 @@
+{
+  "id": "esp32-battery-ina219-monitor",
+  "title": "18650 cell monitor with an INA219",
+  "summary": "An INA219 in series with an 18650 cell measures its voltage and the current drawn by a small LED load. The OLED shows the voltage, the current, the charge used and the time left at this current, and warns when the cell gets low.",
+  "level": "advanced",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "cell", "id": "battery-18650"},
+    {"ref": "meter", "id": "ina219"},
+    {"ref": "load", "id": "led-5mm"},
+    {"ref": "screen", "id": "dfrobot-oled-128x64-i2c"},
+    {"ref": "reset", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "meter:VIN", "to": "J2_1"},
+    {"from": "meter:GND", "to": "J2_14"},
+    {"from": "meter:SDA", "to": "J3_6"},
+    {"from": "meter:SCL", "to": "J3_3"},
+    {"from": "cell:PLUS", "to": "meter:VINP"},
+    {"from": "meter:VINM", "to": "load:A", "via": "220 Ohm"},
+    {"from": "load:K", "to": "J3_1"},
+    {"from": "cell:MINUS", "to": "J2_14"},
+    {"from": "screen:VCC", "to": "J2_1"},
+    {"from": "screen:GND", "to": "J3_7"},
+    {"from": "screen:SDA", "to": "J3_6"},
+    {"from": "screen:SCL", "to": "J3_3"},
+    {"from": "reset:1a", "to": "J2_7"},
+    {"from": "reset:2b", "to": "J3_7"}
+  ],
+  "steps": [
+    "Wire the INA219 on the ESP32's default I2C pins: VIN to 3V3, GND to GND, SDA to GPIO21, SCL to GPIO22. Its own supply comes from the board; the cell is the thing it measures.",
+    "Put the cell in series with the load. The cell's + end goes to the INA219's VIN+ (VINP) pin, and its VIN- (VINM) pin goes to the LED load: anode through 220 Ohm, cathode to GND. The cell's - end goes to GND, so the INA219 and the cell share a ground.",
+    "Wire the OLED on the same I2C pins: VCC to 3V3, GND to GND, SDA to GPIO21, SCL to GPIO22.",
+    "Wire the reset button: one leg to GPIO32, the other to GND. A press clears the charge count and the minimum voltage.",
+    "Use a protected 18650 cell with its protection circuit, and charge it only with a proper Li-ion charger. Never short the cell. Upload esp32_battery_ina219_monitor.ino and open the Serial Monitor at 115200 baud.",
+    "The OLED shows the cell voltage, the current through the LED, the charge used and the minimum voltage seen. The LED is always on in this build, so the current should read about 8 mA: (3.7 V - 1.85 V LED drop) / 220 Ohm.",
+    "Try: the time left uses the cell's minimum capacity from its datasheet (3,250 mAh), assumes the cell started full, and divides what is left by the current you measure, so it is a rough guide only. Below 3.2 V the screen says LOW and you should stop using the cell; the datasheet's cut-off is 2.5 V."
+  ],
+  "code": {"file": "code/esp32_battery_ina219_monitor/esp32_battery_ina219_monitor.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit INA219", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

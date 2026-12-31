@@ -1,0 +1,34 @@
+{
+  "id": "esp32-magnet-hunter",
+  "title": "Magnet hunter: hot and cold game",
+  "summary": "Hide a magnet somewhere in the room, then walk around with a linear Hall sensor. The closer you get, the faster the buzzer clicks and the LED blinks, until you find it and the game stops and reports the time.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "field", "id": "dfrobot-linear-hall"},
+    {"ref": "start", "id": "push-button"},
+    {"ref": "clicker", "id": "passive-buzzer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "field:VCC", "to": "J2_1"},
+    {"from": "field:GND", "to": "J2_14"},
+    {"from": "field:SIG", "to": "J2_5"},
+    {"from": "start:1a", "to": "J2_7"},
+    {"from": "start:2b", "to": "J2_14"},
+    {"from": "clicker:PLUS", "to": "J2_9"},
+    {"from": "clicker:MINUS", "to": "J3_1"},
+    {"from": "lamp:A", "to": "J2_10", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J3_7"}
+  ],
+  "steps": [
+    "Wire the linear Hall sensor: VCC to 3V3, GND to GND, SIG to GPIO34. GPIO34 is an ADC1 input, so it still reads when Wi-Fi is off.",
+    "Wire the start button: one leg to GPIO32, the other to GND. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Wire the passive buzzer: + to GPIO25, - to GND. Wire the LED: anode through 220 Ohm to GPIO26, cathode to GND.",
+    "Upload esp32_magnet_hunter.ino and open the Serial Monitor at 115200 baud. Keep the magnet at least a metre from the sensor, then press start. The game calibrates for two seconds: it reads the room's background field and prints the baseline.",
+    "Hide the magnet and walk with the sensor. The buzzer clicks faster and the LED blinks faster as the reading moves away from the baseline. The serial line says cold, warm, hot or very hot.",
+    "When the reading reaches FOUND_COUNTS the game stops and prints the time it took. Press start to hide a new magnet and play again.",
+    "Try: find FOUND_COUNTS by holding the magnet at the distance you want to count as found and noting the reading. The module's page gives a short detection distance, so use a strong magnet and test how far away the reading still moves before you hide it. Then search in a smaller area, or put a few tape markers on the table."
+  ],
+  "code": {"file": "code/esp32_magnet_hunter/esp32_magnet_hunter.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}
