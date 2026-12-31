@@ -1,0 +1,45 @@
+{
+  "id": "esp32-wifi-thermostat",
+  "title": "Wi-Fi thermostat with a relay",
+  "summary": "A DS18B20 reads the room, a relay switches a heater, and a small web page on the ESP32 shows the temperature and lets you change the set point from a phone. The set point is saved in flash.",
+  "level": "advanced",
+  "board": "dfrobot-firebeetle-esp32",
+  "parts": [
+    {"ref": "probe", "id": "ds18b20"},
+    {"ref": "heater", "id": "dfrobot-gravity-digital-relay"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "up", "id": "push-button"},
+    {"ref": "down", "id": "push-button"},
+    {"ref": "on", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "probe:VDD", "to": "3V3"},
+    {"from": "probe:GND", "to": "GND"},
+    {"from": "probe:DQ", "to": "D2"},
+    {"from": "probe:DQ", "to": "3V3", "via": "4.7 kOhm"},
+    {"from": "heater:VCC", "to": "VCC"},
+    {"from": "heater:GND", "to": "GND"},
+    {"from": "heater:D", "to": "D7"},
+    {"from": "oled:VIN", "to": "3V3"},
+    {"from": "oled:GND", "to": "GND"},
+    {"from": "oled:SCL", "to": "SCL"},
+    {"from": "oled:SDA", "to": "SDA"},
+    {"from": "up:1a", "to": "DI"},
+    {"from": "up:2b", "to": "GND"},
+    {"from": "down:1a", "to": "LRCK"},
+    {"from": "down:2b", "to": "GND"},
+    {"from": "on:A", "to": "DO", "via": "220 Ohm"},
+    {"from": "on:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the DS18B20: VDD to 3V3, GND to GND, and the DQ data wire to D2 (GPIO25). Add a 4.7 kOhm pull-up from DQ to 3V3, which the one-wire bus needs.",
+    "Wire the relay module: VCC to the 5 V pin (VCC), GND to GND, and the D input to D7 (GPIO13). Keep the mains side of any relay in an enclosure, and do not touch it with the power on.",
+    "Test the relay before you trust it. The wiki does not give the control level of this module. Set RELAY_ON in the sketch to HIGH or LOW: the setting that makes the relay click on when the sketch starts heating is the right one.",
+    "Wire the two buttons: UP to DI (GPIO16) and DOWN to LRCK (GPIO17), each with its other leg to GND. Wire the OLED (3V3, GND, SCL, SDA) and the status LED (DO through 220 Ohm to GND).",
+    "Edit WIFI_SSID and WIFI_PASS for your 2.4 GHz network. Install DallasTemperature, OneWire, Adafruit SSD1306 and Adafruit GFX Library, then upload with DFRobot FireBeetle ESP32 (esp32:esp32:firebeetle32).",
+    "Read the IP address on the Serial Monitor. Open it in a phone browser on the same network. The page shows the room temperature and the set point, with + and - links.",
+    "Test the control: set the point 2 degrees above the room. The relay and the status LED should turn on. Set it below the room and they turn off.",
+    "Next: add a minimum and maximum to the page, or log the temperature to the Serial Monitor once a minute so you can see how the room warms and cools."
+  ],
+  "code": {"file": "code/esp32_wifi_thermostat/esp32_wifi_thermostat.ino", "fqbn": "esp32:esp32:firebeetle32", "libraries": ["DallasTemperature", "OneWire", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

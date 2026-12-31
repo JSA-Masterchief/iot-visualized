@@ -1,0 +1,75 @@
+{
+  "id": "r4-minima-tmp36-oled-minmax",
+  "title": "Temperature with min and max on an OLED",
+  "summary": "A TMP36 shows the room temperature on an OLED with the lowest and highest readings since the last reset. A button clears them.",
+  "level": "intermediate",
+  "board": "arduino-uno-r4-minima",
+  "parts": [
+    {
+      "ref": "tmp",
+      "id": "tmp36"
+    },
+    {
+      "ref": "oled",
+      "id": "adafruit-oled-128x32-i2c"
+    },
+    {
+      "ref": "btn",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "tmp:VS",
+      "to": "5V"
+    },
+    {
+      "from": "tmp:VOUT",
+      "to": "A0"
+    },
+    {
+      "from": "tmp:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "oled:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "oled:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "oled:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "oled:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "btn:1a",
+      "to": "D2"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the TMP36: flat face toward you, VS to 5V, VOUT to A0, GND to GND_1. Check the pin order before you power it.",
+    "Wire the OLED to the board's SDA and SCL pins, VIN to 5V and GND to GND_2.",
+    "Wire the reset button from D2 to GND_1.",
+    "Install Adafruit SSD1306 and Adafruit GFX Library. Upload minmax_oled.ino.",
+    "The OLED shows the current temperature in large text, and the minimum and maximum below it.",
+    "Warm the sensor with your fingers: the current and maximum rise. Press the button to clear the minimum and maximum."
+  ],
+  "code": {
+    "file": "code/r4_minima_tmp36_oled_minmax/r4_minima_tmp36_oled_minmax.ino",
+    "fqbn": "arduino:renesas_uno:minima",
+    "libraries": [
+      "Adafruit SSD1306",
+      "Adafruit GFX Library"
+    ]
+  }
+}

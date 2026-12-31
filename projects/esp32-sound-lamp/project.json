@@ -1,0 +1,30 @@
+{
+  "id": "esp32-sound-lamp",
+  "title": "Sound-level lamp",
+  "summary": "A DFRobot analog sound sensor measures the loudness of the room. Two LEDs light more of the scale as it gets louder, a clap-friendly little level meter.",
+  "level": "beginner",
+  "board": "lolin-d32",
+  "parts": [
+    {"ref": "mic", "id": "dfrobot-sound-sensor"},
+    {"ref": "low", "id": "led-5mm"},
+    {"ref": "high", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "mic:VCC", "to": "3V3"},
+    {"from": "mic:GND", "to": "GND_1"},
+    {"from": "mic:A", "to": "34"},
+    {"from": "low:A", "to": "25", "via": "220 Ohm"},
+    {"from": "low:K", "to": "GND_2"},
+    {"from": "high:A", "to": "26", "via": "220 Ohm"},
+    {"from": "high:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the sound sensor: VCC to 3V3, GND to GND (GND_1), and A to GPIO34. Its output goes up to about 2.6 V, which the ESP32 reads on this input-only pin.",
+    "Wire the two LEDs: the first anode to GPIO25 through 220 Ohm, the second anode to GPIO26 through 220 Ohm, and both cathodes to GND (GND_2).",
+    "Upload with LOLIN D32 (esp32:esp32:d32). No library is needed. Open the Serial Monitor to see the peak-to-peak value for each 50 ms window.",
+    "Stay quiet. The Serial Monitor shows a small number and both LEDs stay off. Clap once: the number jumps and at least one LED lights.",
+    "Adjust the thresholds LOW_LEVEL and HIGH_LEVEL in the sketch until a normal voice lights the first LED and a clap lights both.",
+    "Next: the sensor is an analog module with a small gain pot on the board. Turn the pot and watch the numbers before you change the code."
+  ],
+  "code": {"file": "code/esp32_sound_lamp/esp32_sound_lamp.ino", "fqbn": "esp32:esp32:d32", "libraries": []}
+}

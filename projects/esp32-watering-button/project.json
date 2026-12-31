@@ -1,0 +1,32 @@
+{
+  "id": "esp32-watering-button",
+  "title": "Press-to-water pump",
+  "summary": "A push button starts a small pump through a logic-level MOSFET. A second press stops it, and it shuts itself off after 30 seconds so a forgotten pot cannot flood the desk.",
+  "level": "beginner",
+  "board": "sparkfun-thing-plus-esp32",
+  "parts": [
+    {"ref": "sw", "id": "irlml2502"},
+    {"ref": "pump", "id": "adafruit-submersible-pump"},
+    {"ref": "btn", "id": "push-button"},
+    {"ref": "run", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "sw:G", "to": "A1", "via": "100 Ohm"},
+    {"from": "sw:S", "to": "GND"},
+    {"from": "sw:D", "to": "pump:LEAD_A"},
+    {"from": "pump:LEAD_B", "to": "V3V3"},
+    {"from": "btn:1a", "to": "GPIO27"},
+    {"from": "btn:2b", "to": "GND"},
+    {"from": "run:A", "to": "GPIO14", "via": "220 Ohm"},
+    {"from": "run:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the MOSFET as a low-side switch: the gate to A1 (GPIO25) through 100 Ohm, the source to GND. Its drain goes to the pump's LEAD_A.",
+    "Connect the pump's LEAD_B to 3V3. The pump is a 3 V part that draws about 100 mA, which the board's 3V3 pin can give for short runs. Keep the pump in water when it runs.",
+    "Wire the button: one leg to GPIO27, the diagonal leg to GND. Wire the run LED: anode to GPIO14 through 220 Ohm, cathode to GND.",
+    "Upload with SparkFun Thing Plus ESP32 (esp32:esp32:esp32thing_plus). Put the pump's tube in a glass of water and press the button: the pump runs and the LED lights.",
+    "Press again to stop. Leave it running: after 30 seconds the sketch stops the pump on its own.",
+    "Next: a pump that runs dry is damaged. Add a second button that you hold to run the pump only while it is held down."
+  ],
+  "code": {"file": "code/esp32_watering_button/esp32_watering_button.ino", "fqbn": "esp32:esp32:esp32thing_plus", "libraries": []}
+}

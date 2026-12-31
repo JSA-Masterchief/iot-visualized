@@ -1,0 +1,49 @@
+{
+  "id": "r4-wifi-ntp-matrix-clock",
+  "title": "Network clock on the LED matrix",
+  "summary": "The UNO R4 WiFi gets the time from an NTP server over Wi-Fi and shows the minutes as big digits on its 12 x 8 LED matrix. A bottom row counts the seconds.",
+  "level": "intermediate",
+  "board": "arduino-uno-r4-wifi",
+  "parts": [
+    {
+      "ref": "btn",
+      "id": "push-button"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "btn:1a",
+      "to": "D2"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "led:A",
+      "to": "D3",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the button from D2 to GND_1. Wire the blink LED on D3 through 470 Ohm to GND_1. The matrix is on the board, so it needs no wiring.",
+    "Open network_clock.ino and set WIFI_SSID, WIFI_PASS and TZ_HOURS (your hours from UTC, for example 5 or -8).",
+    "Upload. The matrix shows dashes until the NTP time arrives, which takes a few seconds, then shows the minutes.",
+    "The bottom row fills across as the seconds go by, and the LED on D3 blinks once a second.",
+    "Press the button to show the hours instead of the minutes.",
+    "Next: make the clock resync every hour instead of every 10 minutes by changing RESYNC_MS."
+  ],
+  "code": {
+    "file": "code/r4_wifi_ntp_matrix_clock/r4_wifi_ntp_matrix_clock.ino",
+    "fqbn": "arduino:renesas_uno:unor4wifi",
+    "libraries": []
+  }
+}

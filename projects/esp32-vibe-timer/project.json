@@ -1,0 +1,33 @@
+{
+  "id": "esp32-vibe-timer",
+  "title": "Silent focus timer with a vibration motor",
+  "summary": "A small vibration motor on a transistor buzzes you instead of beeping. It gives three buzzes at the start of a 25 minute focus block and two at the start of a 5 minute break.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "motor", "id": "adafruit-vibration-motor-disc"},
+    {"ref": "drive", "id": "mmbt2222a"},
+    {"ref": "snubber", "id": "diode-1n4007"},
+    {"ref": "btn", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "drive:B", "to": "J2_9", "via": "1 kOhm"},
+    {"from": "drive:E", "to": "J2_14"},
+    {"from": "drive:C", "to": "motor:RED"},
+    {"from": "snubber:A", "to": "motor:RED"},
+    {"from": "snubber:K", "to": "J2_1"},
+    {"from": "motor:BLUE", "to": "J2_1"},
+    {"from": "btn:1a", "to": "J3_11"},
+    {"from": "btn:2b", "to": "J3_1"}
+  ],
+  "steps": [
+    "Wire the transistor as a switch: base to GPIO25 (J2_9) through 1 kOhm, emitter to GND (J2_14), collector to the motor's RED wire.",
+    "Connect the motor's BLUE wire to 3V3 (J2_1). The disc motor runs from 2 to 5 V and draws about 60 mA at 3 V, which is inside what the 3V3 pin can give.",
+    "Add the flyback diode across the motor, as the motor's page asks: the anode to the RED wire (the transistor side) and the cathode to 3V3 (J2_1). It protects the transistor when the motor switches off.",
+    "Wire the start button: one leg to GPIO17 (J3_11), the diagonal leg to GND (J3_1). Upload with ESP32 Dev Module (esp32:esp32:esp32). No library is needed.",
+    "Press the button. The motor buzzes three times for the start of a focus block, then the timer runs. Hold the board or put it on your desk: you feel the buzzes.",
+    "The motor buzzes twice when the 25 minute block ends and it is time for a break. Press the button again to restart the cycle.",
+    "Next: change FOCUS_MIN and BREAK_MIN in the sketch. For a quick test, set them to 1 and 1."
+  ],
+  "code": {"file": "code/esp32_vibe_timer/esp32_vibe_timer.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

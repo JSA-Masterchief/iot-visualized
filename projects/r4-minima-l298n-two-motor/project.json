@@ -1,0 +1,134 @@
+{
+  "id": "r4-minima-l298n-two-motor",
+  "title": "Two gearmotors with a pot speed",
+  "summary": "An L298N drives two 6 V gearmotors from the board's 9 V VIN input. A pot sets the speed, and two buttons run both motors forward or in reverse.",
+  "level": "advanced",
+  "board": "arduino-uno-r4-minima",
+  "parts": [
+    {
+      "ref": "drv",
+      "id": "dfrobot-l298n-dri0002"
+    },
+    {
+      "ref": "ma",
+      "id": "pololu-micro-metal-gearmotor-hpcb-6v-50"
+    },
+    {
+      "ref": "mb",
+      "id": "pololu-micro-metal-gearmotor-hpcb-6v-50"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "fwd",
+      "id": "push-button"
+    },
+    {
+      "ref": "rev",
+      "id": "push-button"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "drv:E1",
+      "to": "D5"
+    },
+    {
+      "from": "drv:M1",
+      "to": "D4"
+    },
+    {
+      "from": "drv:E2",
+      "to": "D6"
+    },
+    {
+      "from": "drv:M2",
+      "to": "D7"
+    },
+    {
+      "from": "drv:VD",
+      "to": "VIN"
+    },
+    {
+      "from": "drv:VS",
+      "to": "VIN"
+    },
+    {
+      "from": "drv:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "ma:TERM_A",
+      "to": "drv:M1_PLUS"
+    },
+    {
+      "from": "ma:TERM_B",
+      "to": "drv:M1_MINUS"
+    },
+    {
+      "from": "mb:TERM_A",
+      "to": "drv:M2_PLUS"
+    },
+    {
+      "from": "mb:TERM_B",
+      "to": "drv:M2_MINUS"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "ctr:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "fwd:1a",
+      "to": "D2"
+    },
+    {
+      "from": "fwd:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "rev:1a",
+      "to": "D3"
+    },
+    {
+      "from": "rev:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "led:A",
+      "to": "D8",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Connect a 9 V battery or supply to the board's VIN and GND. VIN feeds the L298N's logic supply (VD) and motor supply (VS).",
+    "Wire the L298N: E1 to D5 (PWM), M1 to D4, E2 to D6 (PWM), M2 to D7, GND to GND_1. Its logic input level is 5 V from the board.",
+    "Wire motor A to M1+ and M1-, motor B to M2+ and M2-. Their leads are not marked, so reversing one only reverses its direction.",
+    "Wire the pot (ends to GND_2 and 5V, wiper to A0), the forward button (D2 to GND_2), the reverse button (D3 to GND_2) and the run LED (D8 through 470 Ohm to GND_2).",
+    "Upload two_motors.ino. Hold the forward button: both motors turn. Hold reverse: both turn the other way. Let go and they stop.",
+    "The motors are 6 V parts on a 9 V supply, less the L298N's drop, so keep the pot below full for a long run.",
+    "Next: give each motor its own button so you can drive them separately."
+  ],
+  "code": {
+    "file": "code/r4_minima_l298n_two_motor/r4_minima_l298n_two_motor.ino",
+    "fqbn": "arduino:renesas_uno:minima",
+    "libraries": []
+  }
+}

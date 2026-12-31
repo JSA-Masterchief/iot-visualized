@@ -1,0 +1,27 @@
+{
+  "id": "esp32-touch-piano",
+  "title": "Touch piano",
+  "summary": "Five bare metal pads act as piano keys. Touch one and a passive buzzer plays its note, and an LED flashes as each key is pressed.",
+  "level": "beginner",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "buzz:PLUS", "to": "J2_9"},
+    {"from": "buzz:MINUS", "to": "J3_1"},
+    {"from": "lamp:A", "to": "J2_10", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J2_14"}
+  ],
+  "steps": [
+    "Wire the buzzer: PLUS to GPIO25 (J2_9), MINUS to GND (J3_1). Wire the LED: anode to GPIO26 (J2_10) through 220 Ohm, cathode to GND (J2_14).",
+    "Make five touch pads from short bare wires or foil squares, one for each key, and connect them to GPIO13 (J2_15), GPIO14 (J2_12), GPIO27 (J2_11), GPIO33 (J2_8) and GPIO32 (J2_7). Those pins are touch channels T4, T6, T7, T8 and T9. Keep the pad wires short.",
+    "Upload with ESP32 Dev Module (esp32:esp32:esp32). No library is needed. On start, the sketch waits two seconds: do not touch the pads while it calibrates.",
+    "Open the Serial Monitor. It prints the value of each pad. An untouched pad gives a large number, and a touched pad gives a much smaller one.",
+    "Touch the first pad. It plays the lowest note, C5, and the LED flashes. Touch the next ones: each pad plays a higher note.",
+    "If a key plays by itself, the threshold is too close to the untouched value. Change TOUCH_FRACTION in the sketch, and keep the pads away from the buzzer wires.",
+    "Next: add a sixth pad and a sixth note, and try a short tune: touch the keys in an order you pick."
+  ],
+  "code": {"file": "code/esp32_touch_piano/esp32_touch_piano.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

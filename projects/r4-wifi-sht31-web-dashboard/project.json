@@ -1,0 +1,136 @@
+{
+  "id": "r4-wifi-sht31-web-dashboard",
+  "title": "Climate dashboard on a web page",
+  "summary": "An SHT31 feeds a 16x2 LCD and a Wi-Fi web page with temperature, humidity and the highest reading since start-up. A button switches the LCD between readings and the board's address, and an LED warns when it is hot.",
+  "level": "advanced",
+  "board": "arduino-uno-r4-wifi",
+  "parts": [
+    {
+      "ref": "sht",
+      "id": "sht31"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "btn",
+      "id": "push-button"
+    },
+    {
+      "ref": "warn",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "sht:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "sht:GND",
+      "to": "GND_3"
+    },
+    {
+      "from": "sht:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "sht:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "btn:1a",
+      "to": "D8"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_3"
+    },
+    {
+      "from": "warn:A",
+      "to": "D9",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "warn:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D7"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D6"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the SHT31 to the board's SDA and SCL pins, VIN to 5V, GND to GND_3. Keep it away from the regulator.",
+    "Wire the 16x2 LCD and its pot: RS D7, E D6, D4 to D7 on D5, D4, D3, D2, RW and VSS to GND_1, VDD to 5V, backlight through 220 Ohm, K to GND_2.",
+    "Wire the view button from D8 to GND_3, and the warning LED on D9 through 470 Ohm to GND_3.",
+    "Open climate_dashboard.ino and set WIFI_SSID and WIFI_PASS. Install Adafruit SHT31 Library, then upload.",
+    "Open the Serial Monitor at 115200 baud for the page address, or read it on the LCD after the button press (it shows the address).",
+    "Open the address in a browser: the page shows temperature, humidity and the highest reading since start-up, and refreshes itself every 5 seconds.",
+    "The warning LED lights above 28 C. Next: change HOT_C to the temperature you want as the limit."
+  ],
+  "code": {
+    "file": "code/r4_wifi_sht31_web_dashboard/r4_wifi_sht31_web_dashboard.ino",
+    "fqbn": "arduino:renesas_uno:unor4wifi",
+    "libraries": []
+  }
+}

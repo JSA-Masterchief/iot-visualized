@@ -1,0 +1,146 @@
+{
+  "id": "esp32-robot-car-tof",
+  "title": "Obstacle-avoiding robot car",
+  "summary": "A two-motor robot on a TB6612FNG driver, powered by a 18650 cell. An ultrasonic sensor on a servo looks left and right when something is in the way, and the car turns toward the open side.",
+  "level": "advanced",
+  "board": "lolin-d32",
+  "parts": [
+    {
+      "ref": "drv",
+      "id": "sparkfun-tb6612fng"
+    },
+    {
+      "ref": "left",
+      "id": "adafruit-tt-motor"
+    },
+    {
+      "ref": "right",
+      "id": "adafruit-tt-motor"
+    },
+    {
+      "ref": "cell",
+      "id": "battery-18650"
+    },
+    {
+      "ref": "sweep",
+      "id": "servo-sg90"
+    },
+    {
+      "ref": "eye",
+      "id": "seeed-grove-ultrasonic-ranger"
+    },
+    {
+      "ref": "go",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "drv:VM",
+      "to": "cell:PLUS"
+    },
+    {
+      "from": "drv:GND",
+      "to": "cell:MINUS"
+    },
+    {
+      "from": "drv:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "drv:VCC",
+      "to": "3V3"
+    },
+    {
+      "from": "drv:ST",
+      "to": "3V3",
+      "tie": true
+    },
+    {
+      "from": "drv:AI1",
+      "to": "25"
+    },
+    {
+      "from": "drv:AI2",
+      "to": "33"
+    },
+    {
+      "from": "drv:PWMA",
+      "to": "32"
+    },
+    {
+      "from": "drv:BI1",
+      "to": "27"
+    },
+    {
+      "from": "drv:BI2",
+      "to": "14"
+    },
+    {
+      "from": "drv:PWMB",
+      "to": "26"
+    },
+    {
+      "from": "drv:A01",
+      "to": "left:LEAD_A"
+    },
+    {
+      "from": "drv:A02",
+      "to": "left:LEAD_B"
+    },
+    {
+      "from": "drv:B01",
+      "to": "right:LEAD_A"
+    },
+    {
+      "from": "drv:B02",
+      "to": "right:LEAD_B"
+    },
+    {
+      "from": "sweep:VCC",
+      "to": "USB"
+    },
+    {
+      "from": "sweep:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "sweep:SIG",
+      "to": "23"
+    },
+    {
+      "from": "eye:VCC",
+      "to": "3V3"
+    },
+    {
+      "from": "eye:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "eye:SIG",
+      "to": "19"
+    },
+    {
+      "from": "go:1a",
+      "to": "4"
+    },
+    {
+      "from": "go:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Start with the power. The 18650 cell's plus goes to the driver's VM pin and its minus to GND. The driver's VCC and STBY pins take 3V3 for logic, and the board and the cell share one ground. STBY must be high, or the driver stays off.",
+    "Wire the driver's control pins: AI1 to GPIO25, AI2 to GPIO33, PWMA to GPIO32 for the left motor, BI1 to GPIO27, BI2 to GPIO14, PWMB to GPIO26 for the right motor.",
+    "Wire the two TT motors: left motor to A01 and A02, right motor to B01 and B02. Two wires per motor, and the order does not matter yet: if the car drives backwards, swap the two wires of that motor.",
+    "Wire the sweep servo: red to USB (5 V), brown or black to GND, signal to GPIO23. Mount the ultrasonic sensor on the servo horn, facing forward. Its VCC to 3V3, GND to GND, and SIG to GPIO19. The sketch drives the servo with LEDC, so no servo library is needed.",
+    "Wire the start button: one leg to GPIO4, the diagonal leg to GND. Install no extra libraries and upload with LOLIN D32 (esp32:esp32:d32). Lift the car so the wheels are off the table for the first test.",
+    "Press the button to start. The wheels should turn forward, stop when something is closer than 20 cm, look left and right, and turn toward the side with more room. If a motor runs the wrong way, swap its two wires.",
+    "Next: the two motors do not run at exactly the same speed, so the car drifts. Add a small offset to one PWM value in drive() and test on the floor."
+  ],
+  "code": {
+    "file": "code/esp32_robot_car_tof/esp32_robot_car_tof.ino",
+    "fqbn": "esp32:esp32:d32",
+    "libraries": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "esp32-rgb-thermometer",
+  "title": "Colour thermometer",
+  "summary": "A DS18B20 reads the room, and an RGB LED changes colour from blue when cold to red when hot, so you can read the temperature from across the room.",
+  "level": "beginner",
+  "board": "lolin-d32",
+  "parts": [
+    {"ref": "temp", "id": "ds18b20"},
+    {"ref": "lamp", "id": "rgb-led"}
+  ],
+  "wiring": [
+    {"from": "temp:VDD", "to": "3V3"},
+    {"from": "temp:GND", "to": "GND_2"},
+    {"from": "temp:DQ", "to": "4"},
+    {"from": "temp:DQ", "to": "3V3", "via": "4.7 kOhm"},
+    {"from": "lamp:R", "to": "25", "via": "220 Ohm"},
+    {"from": "lamp:G", "to": "26", "via": "220 Ohm"},
+    {"from": "lamp:B", "to": "27", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_1"}
+  ],
+  "steps": [
+    "Wire the DS18B20: VDD to 3V3, GND to GND (GND_2), and DQ to GPIO4. Add a 4.7 kOhm pull-up from DQ to 3V3.",
+    "Wire the common-cathode RGB LED: red anode to GPIO25 through 220 Ohm, green anode to GPIO26 through 220 Ohm, blue anode to GPIO27 through 220 Ohm, and the cathode (the longest leg, or the common pin) to GND (GND_1).",
+    "Install OneWire and DallasTemperature, then upload with LOLIN D32 (esp32:esp32:d32).",
+    "Hold the probe between your fingers. The LED drifts from blue towards purple and red as the probe warms.",
+    "Put the probe in the fridge or a cup of ice water. The LED goes blue.",
+    "Next: the sketch maps 15 C to blue and 35 C to red. Change COLD_C and HOT_C to the range that suits your room."
+  ],
+  "code": {"file": "code/esp32_rgb_thermometer/esp32_rgb_thermometer.ino", "fqbn": "esp32:esp32:d32", "libraries": ["OneWire", "DallasTemperature"]}
+}

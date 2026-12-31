@@ -1,0 +1,71 @@
+{
+  "id": "leonardo-oled-two-counter",
+  "title": "Two counters on an OLED",
+  "summary": "Two buttons count presses on a 128x32 OLED. The screen shows both totals and the seconds since the last press.",
+  "level": "intermediate",
+  "board": "arduino-leonardo",
+  "parts": [
+    {
+      "ref": "oled",
+      "id": "adafruit-oled-128x32-i2c"
+    },
+    {
+      "ref": "b1",
+      "id": "push-button"
+    },
+    {
+      "ref": "b2",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "oled:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "oled:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "oled:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "oled:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "b1:1a",
+      "to": "D2"
+    },
+    {
+      "from": "b1:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "b2:1a",
+      "to": "D3"
+    },
+    {
+      "from": "b2:2b",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the OLED to the board's SDA and SCL pins, VIN to 5V and GND to GND_1. Its address is 0x3C.",
+    "Wire button 1 from D2 to GND_2 and button 2 from D3 to GND_2.",
+    "Install Adafruit SSD1306 and Adafruit GFX Library from the Library Manager. It also installs Adafruit BusIO.",
+    "Upload two_counter.ino. The screen shows A 0 and B 0 with a timer that starts at zero.",
+    "Press each button: its count goes up. The timer shows the seconds since the last press.",
+    "If the screen stays blank, check the address: the sketch uses 0x3C, the usual value for this board. Change it in the sketch if your scan shows another."
+  ],
+  "code": {
+    "file": "code/leonardo_oled_two_counter/leonardo_oled_two_counter.ino",
+    "fqbn": "arduino:avr:leonardo",
+    "libraries": [
+      "Adafruit SSD1306",
+      "Adafruit GFX Library"
+    ]
+  }
+}

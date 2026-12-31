@@ -1,0 +1,37 @@
+{
+  "id": "esp32-pot-rgb-mixer",
+  "title": "RGB colour mixer with three knobs",
+  "summary": "Three potentiometers set the red, green and blue levels of an RGB LED. Turn them to mix any colour you like.",
+  "level": "beginner",
+  "board": "esp32-devkitm-1",
+  "parts": [
+    {"ref": "red", "id": "potentiometer"},
+    {"ref": "green", "id": "potentiometer"},
+    {"ref": "blue", "id": "potentiometer"},
+    {"ref": "lamp", "id": "rgb-led"}
+  ],
+  "wiring": [
+    {"from": "red:CW", "to": "P2"},
+    {"from": "red:CCW", "to": "P17"},
+    {"from": "red:WIPER", "to": "P3"},
+    {"from": "green:CW", "to": "P2"},
+    {"from": "green:CCW", "to": "P17"},
+    {"from": "green:WIPER", "to": "P6"},
+    {"from": "blue:CW", "to": "P2"},
+    {"from": "blue:CCW", "to": "P17"},
+    {"from": "blue:WIPER", "to": "P8"},
+    {"from": "lamp:R", "to": "P12", "via": "220 Ohm"},
+    {"from": "lamp:G", "to": "P13", "via": "220 Ohm"},
+    {"from": "lamp:B", "to": "P14", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "P1"}
+  ],
+  "steps": [
+    "Wire each knob the same way: CW to 3V3 (P2), CCW to GND (P17), and the middle pin (WIPER) to an input-only ADC pin: red to GPIO36 (P3), green to GPIO39 (P6), blue to GPIO34 (P8).",
+    "Wire the common-cathode RGB LED: red anode to GPIO25 (P12) through 220 Ohm, green to GPIO26 (P13), blue to GPIO27 (P14), each through 220 Ohm. The cathode goes to GND (P1).",
+    "Upload with ESP32 Dev Module (esp32:esp32:esp32). No library is needed. The sketch reads the knobs and sets the three PWM channels.",
+    "Turn the red knob fully. The LED should be red. Turn the others and watch how the colour changes.",
+    "Turn all three to the middle: the colour is a dim grey-white. That is the expected result of mixing half of each channel.",
+    "Next: the Serial Monitor prints the three knob values. Write one down for a colour you like, and set it as a fixed colour in the sketch."
+  ],
+  "code": {"file": "code/esp32_pot_rgb_mixer/esp32_pot_rgb_mixer.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

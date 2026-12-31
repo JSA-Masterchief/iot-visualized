@@ -1,0 +1,49 @@
+{
+  "id": "r4-wifi-web-led-toggle",
+  "title": "LED on a web page",
+  "summary": "The UNO R4 WiFi serves a web page on your home network with On, Off and Toggle links for an LED. A push button on the board also toggles it.",
+  "level": "beginner",
+  "board": "arduino-uno-r4-wifi",
+  "parts": [
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "btn",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "led:A",
+      "to": "D8",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "btn:1a",
+      "to": "D2"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the LED on D8 through 470 Ohm to GND_1, and the button from D2 to GND_1 (it uses the internal pull-up).",
+    "Open web_led.ino and set WIFI_SSID and WIFI_PASS to your network's name and password. The R4 WiFi only joins 2.4 GHz networks.",
+    "Select Arduino UNO R4 WiFi and upload. Open the Serial Monitor at 115200 baud: it prints the address to open, like http://192.168.1.50.",
+    "Open that address on a phone or laptop on the same network. Tap On, Off or Toggle: the LED follows.",
+    "Press the button on the board: the LED toggles and the page shows the new state after you reload it.",
+    "Next: add a fourth link, such as /blink, that flashes the LED five times."
+  ],
+  "code": {
+    "file": "code/r4_wifi_web_led_toggle/r4_wifi_web_led_toggle.ino",
+    "fqbn": "arduino:renesas_uno:unor4wifi",
+    "libraries": []
+  }
+}

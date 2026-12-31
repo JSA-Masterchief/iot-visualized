@@ -1,0 +1,72 @@
+{
+  "id": "r4-minima-oled-reaction-timer",
+  "title": "Reaction timer on an OLED",
+  "summary": "An LED comes on after a random pause. Press the button as fast as you can, and the OLED shows your reaction time and your best so far.",
+  "level": "intermediate",
+  "board": "arduino-uno-r4-minima",
+  "parts": [
+    {
+      "ref": "oled",
+      "id": "adafruit-oled-128x32-i2c"
+    },
+    {
+      "ref": "btn",
+      "id": "push-button"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "oled:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "oled:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "oled:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "oled:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "btn:1a",
+      "to": "D2"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "led:A",
+      "to": "D3",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the OLED to the board's SDA and SCL pins, VIN to 5V, GND to GND_1. Its address is 0x3C.",
+    "Wire the button from D2 to GND_1 and the LED on D3 through 470 Ohm to GND_1.",
+    "Install Adafruit SSD1306 and Adafruit GFX Library. Upload reaction.ino.",
+    "The screen says Get ready. After a random pause the LED lights: press the button as soon as you see it.",
+    "The screen shows your time in milliseconds and your best time. Pressing early shows Too soon and restarts the round.",
+    "Next: change MIN_WAIT_MS and MAX_WAIT_MS to make the pause longer or shorter."
+  ],
+  "code": {
+    "file": "code/r4_minima_oled_reaction_timer/r4_minima_oled_reaction_timer.ino",
+    "fqbn": "arduino:renesas_uno:minima",
+    "libraries": [
+      "Adafruit SSD1306",
+      "Adafruit GFX Library"
+    ]
+  }
+}

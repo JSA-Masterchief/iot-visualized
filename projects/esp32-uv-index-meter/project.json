@@ -1,0 +1,33 @@
+{
+  "id": "esp32-uv-index-meter",
+  "title": "UV index meter",
+  "summary": "An ML8511 UV sensor reads sunlight in millivolts, the ESP32 turns that into a rough UV index, and an OLED shows the value with an LED warning at high levels.",
+  "level": "intermediate",
+  "board": "dfrobot-firebeetle-esp32",
+  "parts": [
+    {"ref": "uv", "id": "dfrobot-ml8511-uv"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "warn", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "uv:VCC", "to": "3V3"},
+    {"from": "uv:GND", "to": "GND"},
+    {"from": "uv:SIG", "to": "A0"},
+    {"from": "oled:VIN", "to": "3V3"},
+    {"from": "oled:GND", "to": "GND"},
+    {"from": "oled:SCL", "to": "SCL"},
+    {"from": "oled:SDA", "to": "SDA"},
+    {"from": "warn:A", "to": "D7", "via": "220 Ohm"},
+    {"from": "warn:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the ML8511: VCC to 3V3, GND to GND, and SIG to A0 (GPIO36). The sensor's output stays between about 1.0 and 2.8 V, which the ESP32 ADC reads directly.",
+    "Wire the OLED on the I2C bus (VIN to 3V3, GND, SCL and SDA). Wire the warning LED: anode to D7 (GPIO13) through 220 Ohm, cathode to GND.",
+    "Install Adafruit SSD1306 and Adafruit GFX Library, then upload with DFRobot FireBeetle ESP32 (esp32:esp32:firebeetle32). The Serial Monitor prints the voltage and the index.",
+    "Cover the sensor with your hand. The voltage reads near 1 V: that is the dark level, not a fault.",
+    "Take the sensor into sunlight. The voltage rises and the index climbs. The LED lights from index 6 up.",
+    "Be honest about the number: the wiki gives no conversion to UV index, so the index here is a rough scale from the voltage range. Compare it with a weather service's UV index for the same hour before you trust it.",
+    "Next: average more readings, or add a second sensor in the shade and show the difference."
+  ],
+  "code": {"file": "code/esp32_uv_index_meter/esp32_uv_index_meter.ino", "fqbn": "esp32:esp32:firebeetle32", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

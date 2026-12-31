@@ -1,0 +1,92 @@
+{
+  "id": "r4-minima-keypad-servo-pan",
+  "title": "Keypad sets a servo angle",
+  "summary": "Type an angle from 0 to 180 on a 4x4 keypad and a servo turns the pan head there. A status LED blinks while the servo moves.",
+  "level": "intermediate",
+  "board": "arduino-uno-r4-minima",
+  "parts": [
+    {
+      "ref": "pad",
+      "id": "keyestudio-keypad-4x4"
+    },
+    {
+      "ref": "pan",
+      "id": "servo-sg90"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pad:R1",
+      "to": "D2"
+    },
+    {
+      "from": "pad:R2",
+      "to": "D3"
+    },
+    {
+      "from": "pad:R3",
+      "to": "D4"
+    },
+    {
+      "from": "pad:R4",
+      "to": "D5"
+    },
+    {
+      "from": "pad:C1",
+      "to": "D6"
+    },
+    {
+      "from": "pad:C2",
+      "to": "D7"
+    },
+    {
+      "from": "pad:C3",
+      "to": "D8"
+    },
+    {
+      "from": "pad:C4",
+      "to": "D9"
+    },
+    {
+      "from": "pan:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pan:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "pan:SIG",
+      "to": "D10"
+    },
+    {
+      "from": "led:A",
+      "to": "D11",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the keypad: rows R1 to R4 on D2 to D5, columns C1 to C4 on D6 to D9. Install the Keypad library.",
+    "Wire the servo: VCC to 5V, GND to GND_2, SIG to D10. A servo can pull the board's 5 V down when it moves; for a real pan head use a separate 5 V supply with the grounds joined.",
+    "Wire the status LED on D11 through 470 Ohm to GND_2. The R4 Minima's pins give only 8 mA, so 470 Ohm is the right size here.",
+    "Upload pan_keypad.ino. Type 090 then # to turn the servo to 90 degrees. Digits are read as three-digit angles, up to 180.",
+    "The LED blinks while the servo moves. * clears what you typed, and A, B and C go straight to 0, 90 and 180.",
+    "Next: change the sketch so the servo moves in steps of 1 degree instead of jumping."
+  ],
+  "code": {
+    "file": "code/r4_minima_keypad_servo_pan/r4_minima_keypad_servo_pan.ino",
+    "fqbn": "arduino:renesas_uno:minima",
+    "libraries": [
+      "Keypad",
+      "Servo"
+    ]
+  }
+}

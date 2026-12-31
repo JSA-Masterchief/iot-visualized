@@ -1,0 +1,23 @@
+{
+  "id": "esp32-touch-wake-sleep",
+  "title": "Touch to wake from deep sleep",
+  "summary": "The ESP32 sleeps with almost no power. Touching a metal pad wakes it, blinks an LED three times, and sends it back to sleep after a few seconds.",
+  "level": "beginner",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "lamp:A", "to": "J2_9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J2_14"}
+  ],
+  "steps": [
+    "Wire the LED: anode to GPIO25 (J2_9) through 220 Ohm, cathode to GND (J2_14).",
+    "Make a touch pad: solder or tape a 2 cm square of foil, or a bare wire loop, to a jumper wire and connect it to GPIO4 (J3_13). That pin is touch channel T0.",
+    "Upload with ESP32 Dev Module (esp32:esp32:esp32). No library is needed. The board prints the touch value for a few seconds, then goes to sleep and the Serial Monitor goes quiet.",
+    "Touch the pad. The board wakes, the LED blinks three times, and the sketch goes back to sleep after five seconds. Press RESET to see the normal start-up message again.",
+    "If it never wakes, read the touch value printed on the Serial Monitor before sleeping. Set TOUCH_THRESHOLD a little below the untouched value, and above the touched value.",
+    "Next: deep sleep uses only a few tens of microamps on a bare board, so this kind of wake is good for a doorbell that is always on but almost never used."
+  ],
+  "code": {"file": "code/esp32_touch_wake_sleep/esp32_touch_wake_sleep.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

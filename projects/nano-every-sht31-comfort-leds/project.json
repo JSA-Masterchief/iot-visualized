@@ -1,0 +1,83 @@
+{
+  "id": "nano-every-sht31-comfort-leds",
+  "title": "Comfort lights for humidity",
+  "summary": "An SHT31 reads the room's humidity. Three LEDs show dry, comfortable or damp, and the Serial Monitor prints the numbers.",
+  "level": "intermediate",
+  "board": "arduino-nano-every",
+  "parts": [
+    {
+      "ref": "sht",
+      "id": "sht31"
+    },
+    {
+      "ref": "dry",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "ok",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "damp",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "sht:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "sht:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "sht:SCL",
+      "to": "A5"
+    },
+    {
+      "from": "sht:SDA",
+      "to": "A4"
+    },
+    {
+      "from": "dry:A",
+      "to": "D2",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "dry:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "ok:A",
+      "to": "D3",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "ok:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "damp:A",
+      "to": "D4",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "damp:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the SHT31 to A4 (SDA) and A5 (SCL), VIN to 5V, GND to GND_1. Keep it away from the board's regulator, which warms the air around it.",
+    "Wire three LEDs, each on a pin through 220 Ohm to GND_2: dry on D2, comfortable on D3, damp on D4.",
+    "Upload comfort_lights.ino and open the Serial Monitor at 115200 baud. It prints temperature and humidity every two seconds.",
+    "Breathe on the sensor: humidity rises and the damp LED lights. Wait for it to fall back: the comfortable LED comes on between 35 and 60 percent.",
+    "Below 35 percent the dry LED lights. The thresholds are set in the sketch; change them to suit your room.",
+    "Next: add a fan on a transistor on another pin for the damp case. Do not drive a fan straight from a pin."
+  ],
+  "code": {
+    "file": "code/nano_every_sht31_comfort_leds/nano_every_sht31_comfort_leds.ino",
+    "fqbn": "arduino:megaavr:nona4809",
+    "libraries": []
+  }
+}

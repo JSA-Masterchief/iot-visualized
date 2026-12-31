@@ -1,0 +1,28 @@
+{
+  "id": "esp32-wifi-relay-switch",
+  "title": "Wi-Fi relay switch",
+  "summary": "A relay module on the ESP32 switches a lamp or a fan from a web page. Three links on the page turn the relay on, off, or toggle it, and an LED shows its state.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "relay", "id": "dfrobot-gravity-digital-relay"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "relay:VCC", "to": "J2_19"},
+    {"from": "relay:GND", "to": "J3_1"},
+    {"from": "relay:D", "to": "J2_9"},
+    {"from": "lamp:A", "to": "J2_10", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J2_14"}
+  ],
+  "steps": [
+    "Wire the relay module: VCC to the 5 V pin (J2_19), GND to GND (J3_1), and the D input to GPIO25 (J2_9). The relay needs 5 V for its coil, and the signal from the 3.3 V board is fine.",
+    "Wire the status LED: anode to GPIO26 (J2_10) through 220 Ohm, cathode to GND (J2_14). It shows the relay state, so you can check it before you connect a mains load.",
+    "Keep mains-voltage wiring out of this build: use a 5 V or 12 V lamp, or a battery-powered fan, on the relay's contacts. Mains needs a competent electrician and an enclosure.",
+    "Set WIFI_SSID and WIFI_PASS for your 2.4 GHz network. Upload with ESP32 Dev Module (esp32:esp32:esp32). No library is needed.",
+    "Test the control level. The wiki does not state whether the module switches on HIGH or LOW. Set RELAY_ON to HIGH and upload. If the relay is clicking on at boot when it should be off, change RELAY_ON to LOW.",
+    "Open the IP address from the Serial Monitor in a browser. Tap ON, OFF and TOGGLE: the relay clicks and the LED follows.",
+    "Next: the state is lost on reset. Save it in flash with Preferences, so the relay comes back in the same state after a power cut."
+  ],
+  "code": {"file": "code/esp32_wifi_relay_switch/esp32_wifi_relay_switch.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

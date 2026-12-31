@@ -1,0 +1,42 @@
+{
+  "id": "esp32-solar-tracker",
+  "title": "Two-sensor solar tracker",
+  "summary": "Two TEMT6000 light sensors, one on each side of a small panel, drive a servo that turns the panel toward the brighter side. At night it parks the panel flat, and a button switches to manual.",
+  "level": "advanced",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "pan", "id": "servo-sg90"},
+    {"ref": "west", "id": "temt6000"},
+    {"ref": "east", "id": "temt6000"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "btn", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "pan:VCC", "to": "J2_19"},
+    {"from": "pan:GND", "to": "J3_1"},
+    {"from": "pan:SIG", "to": "J3_2"},
+    {"from": "west:C", "to": "J2_1"},
+    {"from": "west:E", "to": "J2_5"},
+    {"from": "west:E", "to": "J2_14", "via": "10 kOhm"},
+    {"from": "east:C", "to": "J2_1"},
+    {"from": "east:E", "to": "J2_6"},
+    {"from": "east:E", "to": "J2_14", "via": "10 kOhm"},
+    {"from": "oled:VIN", "to": "J2_1"},
+    {"from": "oled:GND", "to": "J3_7"},
+    {"from": "oled:SCL", "to": "J3_3"},
+    {"from": "oled:SDA", "to": "J3_6"},
+    {"from": "btn:1a", "to": "J3_11"},
+    {"from": "btn:2b", "to": "J3_1"}
+  ],
+  "steps": [
+    "Mount the two TEMT6000 sensors on the panel frame, one on the west edge and one on the east edge, both facing up. Each one needs its C pin on 3V3 and its E pin to a board pin.",
+    "Wire the west sensor: C to 3V3 (J2_1), E to GPIO34 (J2_5), and a 10 kOhm resistor from E to GND (J2_14). Wire the east sensor the same way with E to GPIO35 (J2_6).",
+    "Wire the servo: red to 5V (J2_19), brown or black to GND (J3_1), signal to GPIO23 (J3_2). Mount the panel on the servo horn so the servo turns it sideways.",
+    "Wire the OLED on the I2C bus (VIN to 3V3, GND, SCL to GPIO22, SDA to GPIO21). Wire the mode button: one leg to GPIO17 (J3_11), the diagonal leg to GND (J3_1).",
+    "Install Adafruit SSD1306 and Adafruit GFX Library, then upload with ESP32 Dev Module (esp32:esp32:esp32). The screen shows W and E light values and the angle.",
+    "Shine a torch on the west sensor. The panel should turn west until both values match. Then move the torch east and the panel follows.",
+    "Cover both sensors. After a short time the panel parks at 90 degrees, and the screen shows NIGHT. Press the button to switch between AUTO and MANUAL.",
+    "Next: the two readings need a ratio, not a difference, when the light changes a lot in the day. Change the DEAD value and the comparison to use a ratio and check which one holds steady in sun and cloud."
+  ],
+  "code": {"file": "code/esp32_solar_tracker/esp32_solar_tracker.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

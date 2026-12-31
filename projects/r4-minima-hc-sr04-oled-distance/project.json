@@ -1,0 +1,67 @@
+{
+  "id": "r4-minima-hc-sr04-oled-distance",
+  "title": "Distance on an OLED",
+  "summary": "An HC-SR04 measures distance and an OLED shows it in centimetres, with a bar that fills as an object gets closer.",
+  "level": "intermediate",
+  "board": "arduino-uno-r4-minima",
+  "parts": [
+    {
+      "ref": "hc",
+      "id": "hc-sr04"
+    },
+    {
+      "ref": "oled",
+      "id": "adafruit-oled-128x32-i2c"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "hc:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "hc:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "hc:TRIG",
+      "to": "D2"
+    },
+    {
+      "from": "hc:ECHO",
+      "to": "D3"
+    },
+    {
+      "from": "oled:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "oled:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "oled:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "oled:SDA",
+      "to": "SDA"
+    }
+  ],
+  "steps": [
+    "Wire the HC-SR04: VCC to 5V, GND to GND_1, TRIG to D2, ECHO to D3. The ECHO pin outputs 5 V, which this board's input accepts.",
+    "Wire the OLED: VIN to 5V, GND to GND_2, SCL and SDA to the board's SCL and SDA pins.",
+    "Install Adafruit SSD1306 and Adafruit GFX Library. Upload distance_oled.ino.",
+    "Hold a flat card 20 cm from the sensor: the OLED shows about 20 cm and the bar is half full.",
+    "Move the card closer: the number drops and the bar fills. Very close objects under 2 cm read unreliably.",
+    "Next: change MAX_CM to set the distance at which the bar is empty."
+  ],
+  "code": {
+    "file": "code/r4_minima_hc_sr04_oled_distance/r4_minima_hc_sr04_oled_distance.ino",
+    "fqbn": "arduino:renesas_uno:minima",
+    "libraries": [
+      "Adafruit SSD1306",
+      "Adafruit GFX Library"
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "id": "r4-minima-clock-keypad-set",
+  "title": "Clock and alarm set from a keypad",
+  "summary": "A DS3231 clock shows the time on a 20x4 LCD. You set the time and an alarm with a 3x4 keypad, and the buzzer and LED go off when the alarm rings.",
+  "level": "advanced",
+  "board": "arduino-uno-r4-minima",
+  "parts": [
+    {
+      "ref": "rtc",
+      "id": "ds3231"
+    },
+    {
+      "ref": "lcd",
+      "id": "adafruit-lcd-20x4"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "pad",
+      "id": "adafruit-keypad-3x4-membrane"
+    },
+    {
+      "ref": "buzz",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "alarm",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "rtc:Vin",
+      "to": "5V"
+    },
+    {
+      "from": "rtc:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "rtc:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "rtc:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "pad:R1",
+      "to": "D6"
+    },
+    {
+      "from": "pad:R2",
+      "to": "D7"
+    },
+    {
+      "from": "pad:R3",
+      "to": "D8"
+    },
+    {
+      "from": "pad:R4",
+      "to": "D9"
+    },
+    {
+      "from": "pad:C1",
+      "to": "A0"
+    },
+    {
+      "from": "pad:C2",
+      "to": "A1"
+    },
+    {
+      "from": "pad:C3",
+      "to": "A2"
+    },
+    {
+      "from": "buzz:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buzz:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "buzz:SIG",
+      "to": "D10"
+    },
+    {
+      "from": "alarm:A",
+      "to": "A3",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "alarm:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the DS3231 to the board's SDA and SCL pins, Vin to 5V, GND to GND_2. Fit a CR1220 coin cell.",
+    "Wire the 20x4 LCD and its pot as in the other 20x4 builds: RS D12, E D11, D4 to D7 on D5, D4, D3, D2.",
+    "Wire the 3x4 keypad: rows R1 to R4 on D6 to D9, columns C1 to C3 on A0 to A2. Install the Keypad and RTClib libraries.",
+    "Wire the buzzer (VCC 5V, GND GND_2, SIG D10) and the alarm lamp LED on A3 through 470 Ohm to GND_2.",
+    "Uncomment the rtc.adjust line once to set the clock, upload, then comment it out and upload again.",
+    "Set the time: press * and type HHMM then #. Set the alarm: press 1, type HHMM, then #. Press * before the last # to cancel a setting. The LCD shows both.",
+    "When the alarm time comes, the buzzer and LED run for a minute. Press # with nothing being set to silence them."
+  ],
+  "code": {
+    "file": "code/r4_minima_clock_keypad_set/r4_minima_clock_keypad_set.ino",
+    "fqbn": "arduino:renesas_uno:minima",
+    "libraries": [
+      "RTClib",
+      "Keypad"
+    ]
+  }
+}

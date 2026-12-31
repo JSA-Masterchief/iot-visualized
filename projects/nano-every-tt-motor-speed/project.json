@@ -1,0 +1,93 @@
+{
+  "id": "nano-every-tt-motor-speed",
+  "title": "Pot-controlled gear motor with a direction button",
+  "summary": "A pot sets the speed of a TT gearbox motor through a DRV8833 driver, and a button flips its direction.",
+  "level": "intermediate",
+  "board": "arduino-nano-every",
+  "parts": [
+    {
+      "ref": "drv",
+      "id": "drv8833"
+    },
+    {
+      "ref": "mot",
+      "id": "adafruit-tt-motor"
+    },
+    {
+      "ref": "pot",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "btn",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "drv:VM",
+      "to": "5V"
+    },
+    {
+      "from": "drv:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "drv:PPAD",
+      "to": "GND_2"
+    },
+    {
+      "from": "drv:NSLEEP",
+      "to": "5V",
+      "tie": true
+    },
+    {
+      "from": "drv:AIN1",
+      "to": "D9"
+    },
+    {
+      "from": "drv:AIN2",
+      "to": "D10"
+    },
+    {
+      "from": "mot:LEAD_A",
+      "to": "drv:AOUT1"
+    },
+    {
+      "from": "mot:LEAD_B",
+      "to": "drv:AOUT2"
+    },
+    {
+      "from": "pot:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "pot:CW",
+      "to": "5V"
+    },
+    {
+      "from": "pot:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "btn:1a",
+      "to": "D2"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the DRV8833: VM to 5V, GND to GND_1, PPAD to GND_2, NSLEEP tied to 5V, AIN1 to D9 and AIN2 to D10 (both PWM pins on this board).",
+    "Wire the TT motor to AOUT1 and AOUT2 (LEAD_A and LEAD_B). Use a separate 5 to 6 V pack for real loads and join its ground to GND_1.",
+    "Wire the pot: ends to GND_2 and 5V, wiper to A0. Wire the direction button from D2 to GND_2.",
+    "Upload gear_motor.ino. Turn the pot: the motor speeds up from stop. Very low settings may not start the motor.",
+    "Press the button: the motor reverses at the same speed. Press again to go forward.",
+    "Next: change the minimum speed in the sketch so the motor always starts when you turn the pot up from zero."
+  ],
+  "code": {
+    "file": "code/nano_every_tt_motor_speed/nano_every_tt_motor_speed.ino",
+    "fqbn": "arduino:megaavr:nona4809",
+    "libraries": []
+  }
+}
