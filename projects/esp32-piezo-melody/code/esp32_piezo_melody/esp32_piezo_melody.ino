@@ -5,11 +5,11 @@ const int TUNE1_BTN = 13;
 const int TUNE2_BTN = 14;
 const int PIEZO_PIN = 25;
 
-const int C5 = 523, D5 = 587, E5 = 659, F5 = 698, G5 = 784, A5 = 880;
+const int NOTE_C5 = 523, NOTE_D5 = 587, NOTE_E5 = 659, NOTE_F5 = 698, NOTE_G5 = 784, NOTE_A5 = 880;
 
 struct Note { int freq; int ms; };
-const Note TUNE1[] = {{C5, 150}, {E5, 150}, {G5, 150}, {E5, 150}, {G5, 300}, {0, 80}, {G5, 300}};
-const Note TUNE2[] = {{G5, 120}, {A5, 120}, {G5, 120}, {F5, 120}, {E5, 120}, {D5, 120}, {C5, 360}};
+const Note TUNE1[] = {{NOTE_C5, 150}, {NOTE_E5, 150}, {NOTE_G5, 150}, {NOTE_E5, 150}, {NOTE_G5, 300}, {0, 80}, {NOTE_G5, 300}};
+const Note TUNE2[] = {{NOTE_G5, 120}, {NOTE_A5, 120}, {NOTE_G5, 120}, {NOTE_F5, 120}, {NOTE_E5, 120}, {NOTE_D5, 120}, {NOTE_C5, 360}};
 const int TUNE1_LEN = sizeof(TUNE1) / sizeof(TUNE1[0]);
 const int TUNE2_LEN = sizeof(TUNE2) / sizeof(TUNE2[0]);
 

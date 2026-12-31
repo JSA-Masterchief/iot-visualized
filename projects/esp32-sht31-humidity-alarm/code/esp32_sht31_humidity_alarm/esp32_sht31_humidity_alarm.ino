@@ -13,10 +13,10 @@ const int CONFIRM_READINGS = 10;  // readings in a row above the limit
 
 Adafruit_SHT31 sht;
 int highCount = 0;
-bool alarm = false;
+bool alarmOn = false;
 
 void setAlarm(bool on) {
-  alarm = on;
+  alarmOn = on;
   digitalWrite(LED_PIN, on ? HIGH : LOW);
   if (on) ledcWriteTone(BUZZ_PIN, 2000);
   else ledcWriteTone(BUZZ_PIN, 0);
@@ -50,8 +50,8 @@ void loop() {
   } else {
     highCount = 0;
   }
-  if (!alarm && highCount >= CONFIRM_READINGS) setAlarm(true);
-  if (alarm && rh < HUMID_LIMIT - CLEAR_MARGIN) setAlarm(false);
+  if (!alarmOn && highCount >= CONFIRM_READINGS) setAlarm(true);
+  if (alarmOn && rh < HUMID_LIMIT - CLEAR_MARGIN) setAlarm(false);
 
   Serial.print("T=");
   Serial.print(t, 1);

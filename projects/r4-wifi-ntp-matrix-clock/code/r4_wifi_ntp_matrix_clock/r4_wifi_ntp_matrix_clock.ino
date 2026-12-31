@@ -2,7 +2,7 @@
 // adds TZ_HOURS, and shows minutes (or hours with the button on D2) as digits.
 // The bottom row fills as the seconds go by. The LED on D3 blinks once a second.
 #include <WiFiS3.h>
-#include <WiFiUDP.h>
+#include <WiFiUdp.h>
 #include <string.h>
 #include "Arduino_LED_Matrix.h"
 

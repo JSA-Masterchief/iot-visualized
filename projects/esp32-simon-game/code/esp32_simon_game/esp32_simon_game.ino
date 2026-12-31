@@ -11,7 +11,7 @@ const int MAX_ROUND = 20;
 const int STEP_MS = 500;
 
 int sequence[MAX_ROUND];
-int round = 0;
+int roundNo = 0;
 
 void padOn(int pad, int ms) {
   digitalWrite(LED[pad], HIGH);
@@ -24,7 +24,7 @@ void padOn(int pad, int ms) {
 
 void playSequence() {
   delay(500);
-  for (int i = 0; i <= round; i++) padOn(sequence[i], STEP_MS);
+  for (int i = 0; i <= roundNo; i++) padOn(sequence[i], STEP_MS);
 }
 
 // Returns the pad index (0..3) of a button press, or -1 if none.
@@ -48,8 +48,8 @@ void gameOver() {
     delay(150);
   }
   Serial.print("Game over. Score: ");
-  Serial.println(round);
-  round = 0;
+  Serial.println(roundNo);
+  roundNo = 0;
 }
 
 void waitForAnyButton() {
@@ -67,7 +67,7 @@ void waitForAnyButton() {
 
 void newGame() {
   randomSeed(analogRead(34) + micros());   // GPIO34 floats, so its noise seeds the game
-  round = 0;
+  roundNo = 0;
   for (int i = 0; i < MAX_ROUND; i++) sequence[i] = random(PADS);
 }
 
@@ -87,7 +87,7 @@ void setup() {
 
 void loop() {
   playSequence();
-  for (int i = 0; i <= round; i++) {
+  for (int i = 0; i <= roundNo; i++) {
     int p = readPress();
     if (p != sequence[i]) {
       gameOver();
@@ -97,10 +97,10 @@ void loop() {
       return;
     }
   }
-  round++;
+  roundNo++;
   Serial.print("Round ");
-  Serial.println(round);
-  if (round >= MAX_ROUND) {
+  Serial.println(roundNo);
+  if (roundNo >= MAX_ROUND) {
     Serial.println("You win!");
     waitForAnyButton();
     newGame();

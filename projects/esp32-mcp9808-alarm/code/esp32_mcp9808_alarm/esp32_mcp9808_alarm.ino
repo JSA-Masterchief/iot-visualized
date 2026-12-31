@@ -11,10 +11,10 @@ const float LIMIT_C = 28.0;
 const float HYST_C = 1.0;
 
 Adafruit_MCP9808 sensor;
-bool alarm = false;
+bool alarmOn = false;
 
 void setAlarm(bool on) {
-  alarm = on;
+  alarmOn = on;
   digitalWrite(LED_PIN, on ? HIGH : LOW);
   if (on) ledcWriteTone(BUZZ_PIN, 2000);
   else ledcWriteTone(BUZZ_PIN, 0);
@@ -39,7 +39,7 @@ void loop() {
   Serial.print(t, 2);
   Serial.println(" C");
 
-  if (!alarm && t > LIMIT_C) setAlarm(true);
-  if (alarm && t < LIMIT_C - HYST_C) setAlarm(false);
+  if (!alarmOn && t > LIMIT_C) setAlarm(true);
+  if (alarmOn && t < LIMIT_C - HYST_C) setAlarm(false);
   delay(1000);
 }
