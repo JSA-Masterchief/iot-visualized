@@ -11,43 +11,48 @@
 <script type="application/json" class="wbuild">{"models": [{"key": "@board", "id": "esp32-h2-devkitm-1", "name": "ESP32-H2-DevKitM-1"}, {"key": "lamp", "id": "led-5mm", "name": "LED, 5 mm red"}], "wires": [{"a": ["lamp", "A"], "b": ["@board", "J1_4"], "color": "#4fb3ff", "via": "220 Ohm", "tie": false, "an": "LED, 5 mm red Anode (+)", "bn": "ESP32-H2-DevKitM-1 IO1", "apin": "Anode (+)", "bpin": "IO1"}, {"a": ["lamp", "K"], "b": ["@board", "J1_13"], "color": "#8a8f98", "via": null, "tie": false, "an": "LED, 5 mm red Cathode (-)", "bn": "ESP32-H2-DevKitM-1 GND", "apin": "Cathode (-)", "bpin": "GND"}]}</script></section>
 <section class="sec" id="wires"><h2>Every wire</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to (ESP32-H2-DevKitM-1 pin or another part)</th></tr></thead><tbody><tr data-wi="0"><td><span class="k"><i style="background:#4fb3ff"></i>LED, 5 mm red</span></td><td>Anode (+)</td><td>IO1 <span class="via">via 220 Ohm</span></td></tr><tr data-wi="1"><td><span class="k"><i style="background:#8a8f98"></i>LED, 5 mm red</span></td><td>Cathode (-)</td><td>GND</td></tr></tbody></table></div>
 <p class="note">Every wire is run through the same checker that guards the part pages. <a href="../../plan/?board=esp32-h2-devkitm-1&parts=led-5mm">Open this build in the planner</a> to change pins.</p></section>
-<section class="sec" id="steps"><h2>Steps</h2><ol class="steps"><li>Wire the LED: anode to GPIO1 (J1_4) through 220 Ohm, cathode to GND (J1_13).</li><li>Select the board ESP32H2 Dev Module (esp32:esp32:esp32h2) and upload the sketch. No library is needed: the Bluetooth library is part of the ESP32 board package. The sketch uses its version 4.0 API (BLE.begin()), so install board package 4.0 or newer.</li><li>Open the Serial Monitor at 115200 baud. It prints Advertising as ESP32-H2 LED.</li><li>On a phone, open a Bluetooth scanner app such as nRF Connect, connect to ESP32-H2 LED and open the service with the UUID 7a1c0001.</li><li>Write the text 1 to characteristic 7a1c0002 and the LED lights. Write 0 and it goes dark. The Serial Monitor prints each change.</li><li>Next: add a read on the characteristic that returns the LED state, so the phone can show whether the LED is on before it writes.</li></ol></section>
+<section class="sec" id="steps"><h2>Steps</h2><ol class="steps"><li>Wire the LED: anode to GPIO1 (J1_4) through 220 Ohm, cathode to GND (J1_13).</li><li>Select the board ESP32H2 Dev Module (esp32:esp32:esp32h2) and upload the sketch. No library is needed: the Bluetooth library is part of the ESP32 board package.</li><li>Open the Serial Monitor at 115200 baud. It prints Advertising as ESP32-H2 LED.</li><li>On a phone, open a Bluetooth scanner app such as nRF Connect, connect to ESP32-H2 LED and open the service with the UUID 7a1c0001.</li><li>Write the text 1 to characteristic 7a1c0002 and the LED lights. Write 0 and it goes dark. The Serial Monitor prints each change.</li><li>Next: add a read on the characteristic that returns the LED state, so the phone can show whether the LED is on before it writes.</li></ol></section>
 
 <section class="sec" id="code"><h2>Code</h2><div class="code"><header>esp32_h2_ble_led.ino<span>esp32:esp32:esp32h2</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// Bluetooth LED switch on an ESP32-H2: a writable BLE characteristic turns the LED on GPIO1 on and off.</span>
 <span class="c">// Write &quot;1&quot; to switch the LED on, &quot;0&quot; to switch it off.</span>
 <span class="c">// Wiring: LED anode to GPIO1 through 220 Ohm, cathode to GND.</span>
-<span class="c">// Needs the ESP32 board package 4.0 or newer (its BLE library uses BLE.begin()).</span>
-<span class="pp">#include &lt;BLE.h&gt;</span>
-
-static <span class="kw">const</span> BLEUUID SERVICE_UUID(<span class="s">&quot;7a1c0001-5b2e-4f8d-9a10-2b6c1e0f0a01&quot;</span>);
-static <span class="kw">const</span> BLEUUID LED_CHAR_UUID(<span class="s">&quot;7a1c0002-5b2e-4f8d-9a10-2b6c1e0f0a01&quot;</span>);
+<span class="c">// Uses the BLE library that ships with the ESP32 board package (BLEDevice API).</span>
+<span class="pp">#include &lt;BLEDevice.h&gt;</span>
+<span class="pp">#include &lt;BLEServer.h&gt;</span>
+<span class="pp">
+#define SERVICE_UUID  &quot;7a1c0001-5b2e-4f8d-9a10-2b6c1e0f0a01&quot;</span>
+<span class="pp">#define LED_CHAR_UUID &quot;7a1c0002-5b2e-4f8d-9a10-2b6c1e0f0a01&quot;</span>
 <span class="kw">const</span> <span class="kw">int</span> LED_PIN = <span class="n">1</span>;
+
+class Restart : public BLEServerCallbacks {
+  <span class="kw">void</span> onDisconnect(BLEServer *s) override { BLEDevice::startAdvertising(); }
+};
+
+class LedWrite : public BLECharacteristicCallbacks {
+  <span class="kw">void</span> onWrite(BLECharacteristic *c) override {
+    String value = c-&gt;getValue();
+    <span class="kw">if</span> (value.length() == <span class="n">0</span>) <span class="kw">return</span>;
+    <span class="kw">bool</span> on = value[<span class="n">0</span>] == &#x27;<span class="n">1</span>&#x27;;
+    digitalWrite(LED_PIN, on ? <span class="kw">HIGH</span> : <span class="kw">LOW</span>);
+    Serial.pr<span class="kw">int</span>ln(on ? <span class="s">&quot;LED on&quot;</span> : <span class="s">&quot;LED off&quot;</span>);
+  }
+};
 
 <span class="kw">void</span> setup() {
   Serial.begin(<span class="n">115200</span>);
   pinMode(LED_PIN, <span class="kw">OUTPUT</span>);
   digitalWrite(LED_PIN, <span class="kw">LOW</span>);
 
-  <span class="kw">if</span> (!BLE.begin(<span class="s">&quot;ESP32-H2 LED&quot;</span>)) {
-    Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;Bluetooth did not start.&quot;</span>);
-    <span class="kw">while</span> (<span class="kw">true</span>) delay(<span class="n">1000</span>);
-  }
-  BLEServer server = BLE.createServer();
-  server.advertiseOnDisconnect(<span class="kw">true</span>);
-  BLEService service = server.createService(SERVICE_UUID);
-  BLECharacteristic ledChar = service.createCharacteristic(LED_CHAR_UUID, BLEProperty::Write,
-                                                           BLEPermission::WriteOpen);
-  ledChar.onWrite([](BLECharacteristic &amp;c, <span class="kw">const</span> BLEConnInfo &amp;conn) {
-    String value = c.getStringValue();
-    <span class="kw">if</span> (value.length() == <span class="n">0</span>) <span class="kw">return</span>;
-    <span class="kw">bool</span> on = value[<span class="n">0</span>] == &#x27;<span class="n">1</span>&#x27;;
-    digitalWrite(LED_PIN, on ? <span class="kw">HIGH</span> : <span class="kw">LOW</span>);
-    Serial.pr<span class="kw">int</span>ln(on ? <span class="s">&quot;LED on&quot;</span> : <span class="s">&quot;LED off&quot;</span>);
-  });
-  server.start();
+  BLEDevice::init(<span class="s">&quot;ESP32-H2 LED&quot;</span>);
+  BLEServer *server = BLEDevice::createServer();
+  server-&gt;setCallbacks(new Restart());
+  BLEService *service = server-&gt;createService(SERVICE_UUID);
+  BLECharacteristic *ledChar = service-&gt;createCharacteristic(LED_CHAR_UUID, BLECharacteristic::PROPERTY_WRITE);
+  ledChar-&gt;setCallbacks(new LedWrite());
+  service-&gt;start();
 
-  BLE.getAdvertising().addServiceUUID(SERVICE_UUID);
-  BLE.startAdvertising();
+  BLEDevice::getAdvertising()-&gt;addServiceUUID(SERVICE_UUID);
+  BLEDevice::startAdvertising();
   Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;Advertising as ESP32-H2 LED&quot;</span>);
 }
 

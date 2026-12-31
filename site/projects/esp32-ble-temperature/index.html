@@ -11,23 +11,34 @@
 <script type="application/json" class="wbuild">{"models": [{"key": "@board", "id": "esp32-devkitc", "name": "ESP32-DevKitC V4"}, {"key": "bme", "id": "bme280", "name": "BME280 sensor (Adafruit)"}], "wires": [{"a": ["bme", "VIN"], "b": ["@board", "J2_1"], "color": "#e5484d", "via": null, "tie": false, "an": "BME280 sensor (Adafruit) VIN", "bn": "ESP32-DevKitC V4 3V3", "apin": "VIN", "bpin": "3V3"}, {"a": ["bme", "GND"], "b": ["@board", "J2_14"], "color": "#8a8f98", "via": null, "tie": false, "an": "BME280 sensor (Adafruit) GND", "bn": "ESP32-DevKitC V4 GND", "apin": "GND", "bpin": "GND"}, {"a": ["bme", "SCK"], "b": ["@board", "J3_3"], "color": "#4fb3ff", "via": null, "tie": false, "an": "BME280 sensor (Adafruit) SCK", "bn": "ESP32-DevKitC V4 IO22", "apin": "SCK", "bpin": "IO22"}, {"a": ["bme", "SDI"], "b": ["@board", "J3_6"], "color": "#f5a524", "via": null, "tie": false, "an": "BME280 sensor (Adafruit) SDI", "bn": "ESP32-DevKitC V4 IO21", "apin": "SDI", "bpin": "IO21"}]}</script></section>
 <section class="sec" id="wires"><h2>Every wire</h2><div class="box scroll"><table class="pins"><thead><tr><th>Part</th><th>Pin</th><th>Connects to (ESP32-DevKitC V4 pin or another part)</th></tr></thead><tbody><tr data-wi="0"><td><span class="k"><i style="background:#e5484d"></i>BME280 sensor (Adafruit)</span></td><td>VIN</td><td>3V3</td></tr><tr data-wi="1"><td><span class="k"><i style="background:#8a8f98"></i>BME280 sensor (Adafruit)</span></td><td>GND</td><td>GND</td></tr><tr data-wi="2"><td><span class="k"><i style="background:#4fb3ff"></i>BME280 sensor (Adafruit)</span></td><td>SCK</td><td>IO22</td></tr><tr data-wi="3"><td><span class="k"><i style="background:#f5a524"></i>BME280 sensor (Adafruit)</span></td><td>SDI</td><td>IO21</td></tr></tbody></table></div>
 <p class="note">Every wire is run through the same checker that guards the part pages. <a href="../../plan/?board=esp32-devkitc&parts=bme280">Open this build in the planner</a> to change pins.</p></section>
-<section class="sec" id="steps"><h2>Steps</h2><ol class="steps"><li>Wire the BME280 in I2C mode: VIN to 3V3 (J2_1), GND to GND (J2_14), SCK to GPIO22 (J3_3, the I2C clock), SDI to GPIO21 (J3_6, the I2C data). Leave SDO and CS open.</li><li>In the Arduino IDE Library Manager, install Adafruit BME280 Library and Adafruit Unified Sensor.</li><li>Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. The Bluetooth library is part of the ESP32 board package; the sketch uses its version 4.0 API (BLE.begin()), so install board package 4.0 or newer.</li><li>Open the Serial Monitor at 115200 baud. It prints Advertising as ESP32 Temp and the temperature every two seconds.</li><li>On a phone, open a Bluetooth scanner app such as nRF Connect, connect to ESP32 Temp, and open the service 181A. Read characteristic 2A6E: the value is the temperature in hundredths of a degree.</li><li>Warm the sensor with your hand. The value rises within a few seconds, and the Serial Monitor shows the same change.</li><li>Next: turn on notifications for characteristic 2A6E in the scanner app, so the phone gets a new value each time the sketch sends one.</li></ol></section>
+<section class="sec" id="steps"><h2>Steps</h2><ol class="steps"><li>Wire the BME280 in I2C mode: VIN to 3V3 (J2_1), GND to GND (J2_14), SCK to GPIO22 (J3_3, the I2C clock), SDI to GPIO21 (J3_6, the I2C data). Leave SDO and CS open.</li><li>In the Arduino IDE Library Manager, install Adafruit BME280 Library and Adafruit Unified Sensor.</li><li>Select the board ESP32 Dev Module (esp32:esp32:esp32) and upload the sketch. The Bluetooth library is part of the ESP32 board package, so nothing else needs installing.</li><li>Open the Serial Monitor at 115200 baud. It prints Advertising as ESP32 Temp and the temperature every two seconds.</li><li>On a phone, open a Bluetooth scanner app such as nRF Connect, connect to ESP32 Temp, and open the service 181A. Read characteristic 2A6E: the value is the temperature in hundredths of a degree.</li><li>Warm the sensor with your hand. The value rises within a few seconds, and the Serial Monitor shows the same change.</li><li>Next: turn on notifications for characteristic 2A6E in the scanner app, so the phone gets a new value each time the sketch sends one.</li></ol></section>
 
 <section class="sec" id="code"><h2>Code</h2><div class="code"><header>esp32_ble_temperature.ino<span>Adafruit BME280 Library, Adafruit Unified Sensor</span><button class="copy" type="button">copy</button></header><pre><code><span class="c">// BLE temperature sensor: a BME280 temperature is published on the standard</span>
 <span class="c">// Environmental Sensing service (0x181A), characteristic Temperature (0x2A6E).</span>
 <span class="c">// The value is a signed 16-bit number in hundredths of a degree Celsius.</span>
 <span class="c">// Wiring: BME280 VIN to 3V3, GND to GND, SCK to GPIO22, SDI to GPIO21. SDO left open (address 0x77).</span>
-<span class="c">// Needs the ESP32 board package 4.0 or newer (its BLE library uses BLE.begin()).</span>
+<span class="c">// Uses the BLE library that ships with the ESP32 board package (BLEDevice API).</span>
 <span class="pp">#include &lt;Wire.h&gt;</span>
 <span class="pp">#include &lt;Adafruit_BME280.h&gt;</span>
-<span class="pp">#include &lt;BLE.h&gt;</span>
-
-static <span class="kw">const</span> BLEUUID ESS_SERVICE_UUID((u<span class="kw">int</span>16_t)0x181A);
-static <span class="kw">const</span> BLEUUID TEMP_CHAR_UUID((u<span class="kw">int</span>16_t)0x2A6E);
+<span class="pp">#include &lt;BLEDevice.h&gt;</span>
+<span class="pp">#include &lt;BLEServer.h&gt;</span>
+<span class="pp">#include &lt;BLE2902.h&gt;</span>
 
 Adafruit_BME280 bme;
-BLECharacteristic tempChar;
+BLECharacteristic *tempChar = nullptr;
 <span class="kw">bool</span> phoneConnected = <span class="kw">false</span>;
+
+class Connection : public BLEServerCallbacks {
+  <span class="kw">void</span> onConnect(BLEServer *s) override {
+    phoneConnected = <span class="kw">true</span>;
+    Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;Phone connected&quot;</span>);
+  }
+  <span class="kw">void</span> onDisconnect(BLEServer *s) override {
+    phoneConnected = <span class="kw">false</span>;
+    Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;Phone disconnected, advertising again&quot;</span>);
+    BLEDevice::startAdvertising();
+  }
+};
 
 <span class="kw">void</span> setup() {
   Serial.begin(<span class="n">115200</span>);
@@ -37,37 +48,26 @@ BLECharacteristic tempChar;
     <span class="kw">while</span> (<span class="kw">true</span>) delay(<span class="n">1000</span>);
   }
 
-  <span class="kw">if</span> (!BLE.begin(<span class="s">&quot;ESP32 Temp&quot;</span>)) {
-    Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;Bluetooth did not start.&quot;</span>);
-    <span class="kw">while</span> (<span class="kw">true</span>) delay(<span class="n">1000</span>);
-  }
-  BLEServer server = BLE.createServer();
-  server.onConnect([](BLEServer &amp;s, <span class="kw">const</span> BLEConnInfo &amp;conn) {
-    phoneConnected = <span class="kw">true</span>;
-    Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;Phone connected&quot;</span>);
-  });
-  server.onDisconnect([](BLEServer &amp;s, <span class="kw">const</span> BLEConnInfo &amp;conn, u<span class="kw">int</span>8_t reason) {
-    phoneConnected = <span class="kw">false</span>;
-    Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;Phone disconnected, advertising again&quot;</span>);
-  });
-  server.advertiseOnDisconnect(<span class="kw">true</span>);
+  BLEDevice::init(<span class="s">&quot;ESP32 Temp&quot;</span>);
+  BLEServer *server = BLEDevice::createServer();
+  server-&gt;setCallbacks(new Connection());
+  BLEService *service = server-&gt;createService(BLEUUID((u<span class="kw">int</span>16_t)0x181A));
+  tempChar = service-&gt;createCharacteristic(BLEUUID((u<span class="kw">int</span>16_t)0x2A6E),
+                                           BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY);
+  tempChar-&gt;addDescriptor(new BLE2902());   <span class="c">// lets a phone switch notifications on</span>
+  service-&gt;start();
 
-  BLEService service = server.createService(ESS_SERVICE_UUID);
-  <span class="c">// Notify makes the library add the descriptor a phone uses to switch notifications on</span>
-  tempChar = service.createCharacteristic(TEMP_CHAR_UUID, BLEProperty::Read | BLEProperty::Not<span class="kw">if</span>y,
-                                          BLEPermission::ReadOpen);
-  server.start();
-
-  BLE.getAdvertising().addServiceUUID(ESS_SERVICE_UUID);
-  BLE.startAdvertising();
+  BLEAdvertising *adv = BLEDevice::getAdvertising();
+  adv-&gt;addServiceUUID(BLEUUID((u<span class="kw">int</span>16_t)0x181A));
+  BLEDevice::startAdvertising();
   Serial.pr<span class="kw">int</span>ln(<span class="s">&quot;Advertising as ESP32 Temp&quot;</span>);
 }
 
 <span class="kw">void</span> loop() {
   <span class="kw">float</span> celsius = bme.readTemperature();
   <span class="kw">int</span>16_t raw = (<span class="kw">int</span>16_t)lround(celsius * <span class="n">100.0</span>);
-  tempChar.setValue((u<span class="kw">int</span>8_t*)&amp;raw, sizeof(raw));
-  <span class="kw">if</span> (phoneConnected) tempChar.not<span class="kw">if</span>y();
+  tempChar-&gt;setValue((u<span class="kw">int</span>8_t *)&amp;raw, sizeof(raw));
+  <span class="kw">if</span> (phoneConnected) tempChar-&gt;not<span class="kw">if</span>y();
 
   Serial.pr<span class="kw">int</span>(<span class="s">&quot;Temperature: &quot;</span>);
   Serial.pr<span class="kw">int</span>(celsius, <span class="n">2</span>);
