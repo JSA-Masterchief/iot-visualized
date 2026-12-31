@@ -10,12 +10,12 @@ void setup() {
 }
 
 void loop() {
-  midi.write(0x90);  // Note On, channel 1
-  midi.write(60);    // middle C
-  midi.write(100);   // velocity
+  midi.write((uint8_t)0x90);  // Note On, channel 1
+  midi.write((uint8_t)60);    // middle C
+  midi.write((uint8_t)100);   // velocity
   delay(1000);
-  midi.write(0x80);  // Note Off, channel 1
-  midi.write(60);
-  midi.write(0);
+  midi.write((uint8_t)0x80);  // Note Off, channel 1
+  midi.write((uint8_t)60);
+  midi.write((uint8_t)0);
   delay(1000);
 }

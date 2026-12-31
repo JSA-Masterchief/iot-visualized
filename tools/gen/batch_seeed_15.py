@@ -76,7 +76,7 @@ void loop() {
 
 
 def module_entry(cid, *, name, category, summary, interfaces, specs, pins, parts_, gotchas, notes, sources,
-                 build, code_title, libraries, wiring, sketch_name, sketch, max_input_v=None):
+                 build, code_title, libraries, wiring, sketch_name, sketch, max_input_v=None, fqbn=None):
     if 'pin_anchor("NC"' in build and not any(p["id"] == "NC" for p in pins):
         pins = list(pins) + [P_("NC", "NC", "nc", "Not connected (the white lead of the Grove socket).")]
     for p in parts_:
@@ -84,7 +84,7 @@ def module_entry(cid, *, name, category, summary, interfaces, specs, pins, parts
             build = build.replace("kit.export()", f'kit.part_anchor("{p["id"]}", 0, 0, BT + 2.0)\nkit.export()')
     data = dict(name=name, category=category, summary=summary, interfaces=interfaces, camera=CAMERA,
                 specs=specs, pins=pins, parts=parts_, gotchas=gotchas, model_notes=notes, sources=sources,
-                code=dict(title=code_title, fqbn=FQBN, libraries=libraries), wiring=wiring)
+                code=dict(title=code_title, fqbn=fqbn or FQBN, libraries=libraries), wiring=wiring)
     if max_input_v is not None:
         data["max_input_v"] = max_input_v
     emit(cid, build, data, sketch_name, sketch)
@@ -447,7 +447,7 @@ kit.export()
 
 
 module_entry(
-    "seeed-xiao-rs485-expansion-board", name="Seeed XIAO RS-485 expansion board V1.2", category="module",
+    "seeed-xiao-rs485-expansion-board", name="Seeed XIAO RS-485 expansion board V1.2", category="module", fqbn="esp32:esp32:XIAO_ESP32C3",
     summary="An RS-485 expansion board for the Seeed XIAO. It uses a TP8485E-SR transceiver, runs on 5 V or 12 V input, and reaches up to 1,200 m on the bus. The XIAO drives it through D4 (TX), D5 (RX) and D2 (direction).",
     interfaces=["UART", "RS-485"],
     specs=[["Transceiver", "TP8485E-SR (wiki text)"],
