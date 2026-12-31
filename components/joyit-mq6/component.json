@@ -1,0 +1,143 @@
+{
+ "id": "joyit-mq6",
+ "name": "Joy-IT SEN-MQ6 liquefied petroleum gas gas sensor module",
+ "category": "sensor",
+ "summary": "An analog liquefied petroleum gas (LPG) sensor module with an adjustable digital alarm output. The sensor heats itself.",
+ "interfaces": [
+  "Analog",
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Measurement range",
+   "300 - 10'000 ppm (datasheet)"
+  ],
+  [
+   "Measurable substances",
+   "Liquefied petrol gas (LPG), propane, methane, butane and other combustible gas (datasheet)"
+  ],
+  [
+   "Heating voltage",
+   "5.0 V +- 0.2 V (datasheet)"
+  ],
+  [
+   "Heating resistance",
+   "31 Ohm +-3 Ohm (room temp.) (datasheet)"
+  ],
+  [
+   "Heating power",
+   "<= 900 mW (datasheet)"
+  ],
+  [
+   "Surface resistance of sensitive material",
+   "2 -20 KOhm in 2000ppm LPG (datasheet)"
+  ],
+  [
+   "Operation temperature",
+   "-10 - 50 C (datasheet)"
+  ],
+  [
+   "Dimensions",
+   "32 x 20 x 22 mm (datasheet)"
+  ],
+  [
+   "Supply voltage",
+   "5 V (datasheet)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 5 V (datasheet pin list: voltage supply 5 V).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (datasheet pin list).",
+   "tags": []
+  },
+  {
+   "id": "AOUT",
+   "name": "AOUT",
+   "kind": "analog",
+   "text": "Analog output (datasheet pin list). It rises with the gas concentration.",
+   "tags": []
+  },
+  {
+   "id": "DOUT",
+   "name": "DOUT",
+   "kind": "sig_out",
+   "text": "Digital output (datasheet pin list); the threshold is set with the potentiometer (manual).",
+   "tags": [],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "gas_sensor",
+   "name": "MQ-6 sensor",
+   "text": "The metal-capped gas sensing element with a small heater inside."
+  },
+  {
+   "id": "pot_threshold",
+   "name": "Sensitivity potentiometer",
+   "text": "The potentiometer that sets the trigger level of the digital output (manual)."
+  }
+ ],
+ "gotchas": [
+  "The sensor needs a warm-up phase before it gives accurate readings, and it gets hot while in use (datasheet caution).",
+  "The analog value is not a ppm number: convert it with the sensitivity curve in the datasheet and calibrate in clean air.",
+  "The pin assignment may differ between the individual MQ sensors: follow the labels printed on your board (manual).",
+  "On a Raspberry Pi you need an ADC and a 3 V to 5 V logic level converter (the manual uses COM-KY053 and COM-KY051)."
+ ],
+ "model_notes": "Pin order (VCC, GND, AOUT, DOUT) is the datasheet's pin list; the manual's wiring picture shows no readable board labels. Specs and the dimensions are from the datasheet. The sensor can and potentiometer are placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+ "sources": [
+  {
+   "label": "Joy-IT SEN-MQ6 datasheet",
+   "url": "https://joy-it.net/files/files/Produkte/SEN-MQ6/SEN-MQ6_Datasheet_2023-09-26.pdf",
+   "used_for": "pin list (VCC, GND, AOUT, DOUT), range, specs, dimensions"
+  },
+  {
+   "label": "Joy-IT SEN-MQ combination manual",
+   "url": "https://joy-it.net/files/files/Produkte/SEN-MQ2/SEN-MQ_Manual_2024-12-20.pdf",
+   "used_for": "warm-up note, potentiometer, wiring of VCC, GND, D0, A0"
+  }
+ ],
+ "code": {
+  "title": "Read the MQ-6 analog and digital outputs",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_mq6/read_mq6.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "AOUT",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "DOUT",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

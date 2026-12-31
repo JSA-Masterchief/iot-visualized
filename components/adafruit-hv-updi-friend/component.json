@@ -1,0 +1,117 @@
+{
+ "id": "adafruit-hv-updi-friend",
+ "name": "High Voltage UPDI Friend USB serial programmer (Adafruit)",
+ "category": "module",
+ "summary": "A CH340E USB serial UPDI programmer for ATtiny chips with a 12V boost and analog switch for high-voltage UPDI, a 3V or 5V select switch, a JST SH cable port and a 3-pin 0.1 inch header.",
+ "interfaces": [
+  "UART",
+  "USB"
+ ],
+ "specs": [
+  [
+   "Logic and power",
+   "3V or 5V, picked with a switch; the 3V regulator can source up to 500mA (guide, product page)"
+  ],
+  [
+   "Serial chip",
+   "CH340E USB serial converter (product page)"
+  ],
+  [
+   "High voltage",
+   "internal 12V boost converter and analog switch that pulses the UPDI line when RTS is toggled low (product page)"
+  ],
+  [
+   "Board",
+   "29.0mm x 17.7mm x 4.9mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "UPDI",
+   "name": "UPDI",
+   "kind": "sig_out",
+   "text": "Logic output to the UPDI data pin of the board you are programming; the level is 3V or 5V per the switch (guide).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "PWR",
+   "name": "PWR",
+   "kind": "power",
+   "text": "Power output from the USB-C port at 3V or 5V per the switch. Do not feed power into it (guide).",
+   "tags": [],
+   "volts": 5.0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "usb",
+   "name": "USB Type C connector (Eagle file X2)",
+   "text": "The USB Type C receptacle (Eagle file X2)."
+  },
+  {
+   "id": "serial",
+   "name": "CH340E USB serial chip (Eagle file U1)",
+   "text": "The CH340E USB serial converter (Eagle file U1)."
+  },
+  {
+   "id": "boost",
+   "name": "MT3608 12V boost (Eagle file U3)",
+   "text": "The MT3608 boost converter that makes the high-voltage pulse (Eagle file U3)."
+  },
+  {
+   "id": "reg",
+   "name": "3.3V regulator (Eagle file U2)",
+   "text": "The AP2112K-3.3 regulator for 3V mode (Eagle file U2)."
+  },
+  {
+   "id": "switch",
+   "name": "3V / 5V select switch (Eagle file SW1)",
+   "text": "The slide switch that picks 3V or 5V power and logic (guide)."
+  }
+ ],
+ "gotchas": [
+  "The high-voltage pulse is for chips configured to use the UPDI pin as reset or GPIO, and to unbrick chips set for HV so they can be reset to low-voltage programming (product page).",
+  "A 1K resistor links RX and TX on the board so the single UPDI line works with the serial port (product page).",
+  "UPDI is the logic output to the target's UPDI pin; its level follows the 3V / 5V switch (guide).",
+  "PWR is an output from the USB-C port at 3V or 5V, not an input (guide).",
+  "In the Arduino IDE use the megaTinyCore package and the 'Serial UPDI' programmer: 230Kbps works, 56Kbps is also good (product page).",
+  "The product page links two guides; pin facts here come from the Adafruit UPDI Friend guide's pinouts page, which describes the same UPDI, PWR, GND pins and voltage switch."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-High-Voltage-UPDI-Friend-PCB (Adafruit High Voltage UPDI Friend.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names where the silkscreen is drawn as shapes. No Uno wiring: this board talks to a computer over USB. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): USB_C_CUSB31-CFM2AX-01-X (top layer): USB-C receptacle 8.94 x 7.35 x 3.2 mm (CUSB31-CFM2AX footprint).",
+ "sources": [
+  {
+   "label": "Adafruit product 5893: Adafruit High Voltage UPDI Friend - USB Serial UPDI Programmer",
+   "url": "https://www.adafruit.com/product/5893",
+   "used_for": "CH340E, 12V boost, 3V or 5V select, 500mA regulator, board dimensions"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit UPDI Friend: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-updi-friend/pinouts",
+   "used_for": "PWR, GND, UPDI pins, voltage selector switch, LEDs"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-High-Voltage-UPDI-Friend-PCB, Adafruit High Voltage UPDI Friend.brd)",
+   "url": "https://github.com/adafruit/Adafruit-High-Voltage-UPDI-Friend-PCB",
+   "used_for": "board outline, holes, the 3-pin header (labels from the guide and Eagle nets) and the USB-C, CH340E, boost and switch positions"
+  }
+ ],
+ "code": {
+  "title": "Send a test byte (USB serial board, no wiring)",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/updi_test_byte/updi_test_byte.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ]
+}

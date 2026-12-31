@@ -1,0 +1,181 @@
+{
+  "id": "mega-sd-weather-logger",
+  "title": "Weather logger to a microSD card",
+  "summary": "A BME280 and a DS3231 clock add one line to a CSV file on a microSD card every minute. A 20x4 LCD shows the live reading, and a button flips it to the last saved line.",
+  "level": "advanced",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {
+      "ref": "bme",
+      "id": "bme280"
+    },
+    {
+      "ref": "rtc",
+      "id": "ds3231"
+    },
+    {
+      "ref": "sd",
+      "id": "adafruit-microsd-breakout"
+    },
+    {
+      "ref": "lcd",
+      "id": "adafruit-lcd-20x4"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "show",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "bme:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "bme:GND",
+      "to": "GND_T"
+    },
+    {
+      "from": "bme:SCK",
+      "to": "D21_SCL"
+    },
+    {
+      "from": "bme:SDI",
+      "to": "D20_SDA"
+    },
+    {
+      "from": "bme:CS",
+      "to": "5V",
+      "tie": true
+    },
+    {
+      "from": "rtc:Vin",
+      "to": "5V"
+    },
+    {
+      "from": "rtc:GND",
+      "to": "GND_B2"
+    },
+    {
+      "from": "rtc:SCL",
+      "to": "D21_SCL"
+    },
+    {
+      "from": "rtc:SDA",
+      "to": "D20_SDA"
+    },
+    {
+      "from": "sd:5v",
+      "to": "5V"
+    },
+    {
+      "from": "sd:GND",
+      "to": "GND_L"
+    },
+    {
+      "from": "sd:CLK",
+      "to": "D52"
+    },
+    {
+      "from": "sd:DO",
+      "to": "D50"
+    },
+    {
+      "from": "sd:DI",
+      "to": "D51"
+    },
+    {
+      "from": "sd:CS",
+      "to": "D53"
+    },
+    {
+      "from": "show:1a",
+      "to": "D34"
+    },
+    {
+      "from": "show:2b",
+      "to": "GND_L"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_T"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D40"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_B1",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D41"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D42"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D43"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D44"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D45"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_B2"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_L"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the BME280 in I2C mode: SDI to D20_SDA, SCK to D21_SCL, CS tied to 5V (high selects I2C), VIN to 5V, GND to GND_T. Install the Adafruit BME280 Library, which brings Adafruit Unified Sensor.",
+    "Wire the DS3231 on the same two pins (Vin to 5V, GND to GND_B2). Install RTClib. Uncomment the rtc.adjust line once to set the time, upload, and then comment it out again.",
+    "Wire the microSD breakout: CS to D53, DI to D51, DO to D50, CLK to D52, 5v to 5V, GND to GND_L. Format a card as FAT32 and insert it. The card is not included.",
+    "Wire the 20x4 LCD and its pot as in the other 20x4 builds, and the show button from D34 to GND_L.",
+    "Upload. The LCD shows the time, temperature, humidity and pressure. The SD line reads SD OK when the card is found.",
+    "Wait a minute. LOG.CSV appears on the card with a header line and one row per minute. Take the card out, power the board off first, and open the file on your computer.",
+    "Press the button to see the last line that was saved. Power-cycle the board: the file keeps growing because the sketch appends to it.",
+    "Next: change LOG_EVERY_MS to 600000 to log every ten minutes and check the card fills more slowly."
+  ],
+  "code": {
+    "file": "code/mega_sd_weather_logger/mega_sd_weather_logger.ino",
+    "fqbn": "arduino:avr:mega",
+    "libraries": [
+      "Adafruit BME280 Library",
+      "Adafruit Unified Sensor",
+      "RTClib"
+    ]
+  }
+}

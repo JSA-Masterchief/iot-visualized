@@ -1,0 +1,27 @@
+{
+  "id": "pico-pir-night-light",
+  "title": "Motion night light with a hold timer",
+  "summary": "A PIR sensor lights an LED for 15 seconds each time it sees movement, so a hallway lamp comes on as you walk past and switches itself off.",
+  "level": "beginner",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "eye", "id": "keyestudio-pir"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "eye:POS", "to": "3V3"},
+    {"from": "eye:NEG", "to": "GND_3"},
+    {"from": "eye:SIG", "to": "GP14"},
+    {"from": "lamp:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_3"}
+  ],
+  "steps": [
+    "Wire the PIR module: POS to 3V3 (pin 36), NEG to GND (pin 3), SIG to GP14 (pin 19).",
+    "Wire the LED: anode to GP15 (pin 20) through 220 Ohm, cathode to GND (pin 3).",
+    "Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload. No library is needed.",
+    "Wait about 30 seconds after power-up for the PIR to settle. Walk in front of it: the LED lights and the Serial Monitor at 115200 baud prints MOTION.",
+    "Stand still. The LED stays on for 15 seconds after the last movement, then goes off.",
+    "Next: change HOLD_MS to 5000 and see the difference in how long the light stays on."
+  ],
+  "code": {"file": "code/pir_night_light/pir_night_light.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": []}
+}

@@ -1,0 +1,298 @@
+{
+ "id": "74hct257",
+ "name": "74HCT257 quad 2-to-1 data selector/multiplexer, 3-state (DIP-16)",
+ "category": "ic",
+ "summary": "Four 2-input multiplexers that share one select line and one enable. Each output follows A when SELECT is LOW and B when SELECT is HIGH.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.5 V to 5.5 V (HCT)"
+  ],
+  [
+   "Inputs",
+   "TTL-compatible (VIL 0.8 V max, VIH 2 V min, datasheet)"
+  ],
+  [
+   "Select",
+   "LOW: A inputs, HIGH: B inputs"
+  ],
+  [
+   "Output enable",
+   "G active LOW"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "ABSEL",
+   "name": "ABSEL",
+   "kind": "sig_in",
+   "text": "Select. LOW passes the A inputs, HIGH passes the B inputs (to all four channels).",
+   "tags": [
+    "pin 1"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1A",
+   "name": "1A",
+   "kind": "sig_in",
+   "text": "Input 1A.",
+   "tags": [
+    "pin 2"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1B",
+   "name": "1B",
+   "kind": "sig_in",
+   "text": "Input 1B.",
+   "tags": [
+    "pin 3"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1Y",
+   "name": "1Y",
+   "kind": "sig_out",
+   "text": "Output 1Y.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "2A",
+   "name": "2A",
+   "kind": "sig_in",
+   "text": "Input 2A.",
+   "tags": [
+    "pin 5"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "2B",
+   "name": "2B",
+   "kind": "sig_in",
+   "text": "Input 2B.",
+   "tags": [
+    "pin 6"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "2Y",
+   "name": "2Y",
+   "kind": "sig_out",
+   "text": "Output 2Y.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "3Y",
+   "name": "3Y",
+   "kind": "sig_out",
+   "text": "Output 3Y.",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "3B",
+   "name": "3B",
+   "kind": "sig_in",
+   "text": "Input 3B.",
+   "tags": [
+    "pin 10"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "3A",
+   "name": "3A",
+   "kind": "sig_in",
+   "text": "Input 3A.",
+   "tags": [
+    "pin 11"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "4Y",
+   "name": "4Y",
+   "kind": "sig_out",
+   "text": "Output 4Y.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "4B",
+   "name": "4B",
+   "kind": "sig_in",
+   "text": "Input 4B.",
+   "tags": [
+    "pin 13"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "4A",
+   "name": "4A",
+   "kind": "sig_in",
+   "text": "Input 4A.",
+   "tags": [
+    "pin 14"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "G",
+   "name": "G",
+   "kind": "sig_in",
+   "text": "Output enable, active LOW. LOW enables the outputs; HIGH puts them in high impedance.",
+   "tags": [
+    "pin 15"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply, 4.5 V to 5.5 V (HCT). Put a 100 nF capacitor between this pin and GND, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four 2-to-1 multiplexer stages with 3-state outputs and a shared select."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Pin 1 is the select (A/B-bar in the datasheet). Pin 15 is the active-LOW enable G.",
+  "Pin 4 is channel 1 output 1Y and pin 5 is channel 2 input 2A: the channel numbers are not in pin order.",
+  "The unused channels' inputs are tied LOW so they do not float."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD74HCT257 datasheet (pin drawing), checked against the 74HC part of the same function on this site.",
+ "sources": [
+  {
+   "label": "TI CD74HCT257 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hct257.pdf",
+   "used_for": "pin drawing (Pinout, top view), function table (A/B-bar, G, A, B, Y)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Pick A or B with a select line",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/test_74hct257/test_74hct257.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "ABSEL",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "1A",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "1B",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "1Y",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "2A",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "2B",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "3A",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "3B",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "4A",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "4B",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  }
+ ]
+}

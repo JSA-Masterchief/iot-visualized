@@ -1,0 +1,136 @@
+{
+ "id": "joyit-ccs811",
+ "name": "Joy-IT SEN-CCS811V1 air quality sensor (CCS811)",
+ "category": "sensor",
+ "summary": "A CCS811 gas sensor board for equivalent CO2 (eCO2) and total volatile organic compounds (TVOC) over I2C.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Burn-in",
+   "first 48 hours of measurements (manual)"
+  ],
+  [
+   "Run-in",
+   "20 minutes after long idle or a mode change (manual)"
+  ],
+  [
+   "Mode 1",
+   "IAQ measurement every second (manual)"
+  ],
+  [
+   "Mode 2",
+   "IAQ measurement every 10 seconds (manual)"
+  ],
+  [
+   "Mode 3",
+   "IAQ measurement every 60 seconds (manual)"
+  ],
+  [
+   "Mode 4",
+   "raw data, one measurement every 250 ms (manual)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Supply input; the manual's picture takes the Raspberry Pi's 3,3 V here (table: 3v3 to VCC).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "V3V3",
+   "name": "3v3",
+   "kind": "power",
+   "text": "A pin labelled 3v3 next to VIN; the manual does not describe it and leaves it unconnected in the wiring.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (manual table: SDA).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (manual table: SCL).",
+   "tags": []
+  },
+  {
+   "id": "WAKE",
+   "name": "WAKE",
+   "kind": "sig_in",
+   "text": "Wake input: the manual's table ties it to GND.",
+   "tags": []
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "Reset input (label only; the manual does not use it).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt output (label only; the manual does not use it).",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "ccs811_chip",
+   "name": "CCS811 chip",
+   "text": "The air quality sensor chip (manual: CCS811)."
+  }
+ ],
+ "gotchas": [
+  "Burn-in: take measurements for the first 48 hours before trusting the values. After a long idle or mode change give it a 20 minute run-in (manual).",
+  "Going to a slower mode: switch to mode 0 (idle) for at least 10 minutes first (manual).",
+  "The manual wires 3,3 V and ties WAKE to GND. This board is shown at 3,3 V only, so no Uno wiring is given.",
+  "The manual does not explain the 3v3 pin next to VIN; check the silkscreen on your board before powering it from both."
+ ],
+ "model_notes": "Pin order (VIN, 3v3, GND, SDA, SCL, WAKE, RST, INT) is read from the board picture in the manual (page 3, rendered at 6x); the table beneath it uses VCC, GND, SCL, SDA, Wake. Joy-IT publishes no datasheet for this product, so the specs are the operating modes from the manual and the board outline is placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+ "sources": [
+  {
+   "label": "Joy-IT SEN-CCS811V1 manual",
+   "url": "https://joy-it.net/files/files/Produkte/SEN-CCS811V1/SEN-CCS811V1_Manual_2024-04-16.pdf",
+   "used_for": "board picture pin labels, Raspberry Pi wiring table, burn-in and mode description"
+  }
+ ],
+ "code": {
+  "title": "Read eCO2 and TVOC",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "Adafruit CCS811 Library"
+  ],
+  "file": "code/ccs811_read/ccs811_read.ino"
+ }
+}

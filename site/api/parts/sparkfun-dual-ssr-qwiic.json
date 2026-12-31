@@ -1,0 +1,151 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-dual-ssr-qwiic",
+  "name": "Qwiic Dual Solid State Relay (SparkFun)",
+  "category": "output",
+  "summary": "Switches two AC loads from a microcontroller over I2C, using solid state relays that turn on at the zero crossing of the mains wave. An ATtiny84 on the board takes the I2C commands.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Load voltage",
+    "12 V to 280 VAC (product page)"
+   ],
+   [
+    "Current",
+    "25 A through the relay with forced air cooling; 10 A recommended without it (product page)"
+   ],
+   [
+    "Logic supply",
+    "2.5 V to 3.6 V, 3.3 V recommended (product page)"
+   ],
+   [
+    "I2C address",
+    "0x0A default, 0x0B by jumper (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V supply in; the product page gives 2.5 V to 3.6 V and recommends 3.3 V.",
+    "tags": [],
+    "accepts": [
+     2.5,
+     3.6
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "RST",
+    "name": "RST",
+    "kind": "sig_in",
+    "text": "Reset input of the ATtiny84 (schematic net !RESET). Leave it alone for normal use.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "ATTINY84",
+    "text": "The ATtiny84 microcontroller that takes I2C commands and drives the solid state relays (product page)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "This board switches mains AC. The model here shows only the low-voltage control pins; the AC screw terminals and the relays are drawn as plain parts. Only people who know how to work safely with mains should wire it, and it should be in an enclosure (product page).",
+   "The control side runs from 3.3 V (2.5 V to 3.6 V, product page): use 3V3 or Qwiic, never 5 V. Switching many relays on a 3.3 V bus can cause voltage spikes, so use a separate supply for big setups (product page).",
+   "Each relay is rated 25 A with forced air cooling and 10 A without (product page).",
+   "The relays are zero-cross, normally open types, so they only switch on at a zero crossing and cannot dim a load (product page)."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 16810: Qwiic Dual Solid State Relay (SparkFun)",
+    "url": "https://www.sparkfun.com/products/16810",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/sparkfun-qwiic-dual-solid-state-relay-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (Qwiic Solid State Relay.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_Dual_Solid_State_Relay/f9fa87f14ecabf325691b4dac59270415eae224c/Hardware/Qwiic%20Solid%20State%20Relay.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: Qwiic_Dual_Solid_State_Relay",
+    "url": "https://github.com/sparkfun/Qwiic_Dual_Solid_State_Relay",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "SparkFun Qwiic Solid State Relay Eagle schematic",
+    "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_Dual_Solid_State_Relay/f9fa87f14ecabf325691b4dac59270415eae224c/Hardware/Qwiic%20Solid%20State%20Relay.sch",
+    "used_for": "net names of the control header (SCL, SDA, 3.3V, GND, !RESET)"
+   },
+   {
+    "label": "SparkFun Qwiic Dual Solid State Relay schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/6/8/4/0/a/Qwiic_Dual_Solid_State_Relay_Schematic.pdf",
+    "used_for": "board circuit"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic Solid State Relay.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. Only the low-voltage control header and reset pad are modelled; the AC terminals, the relays and the test points are drawn as plain parts or left out.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-dual-ssr-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-dual-ssr-qwiic/model.glb"
+ }
+}

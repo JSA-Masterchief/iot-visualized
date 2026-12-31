@@ -1,0 +1,185 @@
+{
+ "id": "m5-atomic-spk-base",
+ "name": "M5Stack Atomic SPK Base",
+ "category": "output",
+ "summary": "An audio output base for the Atom hosts: an NS4168 class-D amplifier on an I2S input, with a 3.5 mm jack and a 1 W speaker.",
+ "interfaces": [
+  "I2S"
+ ],
+ "camera": [
+  46.4,
+  72.0,
+  34
+ ],
+ "specs": [
+  [
+   "SKU",
+   "A098"
+  ],
+  [
+   "Amplifier chip",
+   "NS4168"
+  ],
+  [
+   "Amplifier output",
+   "1W (VDD=3.3V)"
+  ],
+  [
+   "Sampling rate",
+   "8kHz ~ 96kHz"
+  ],
+  [
+   "Headphone jack",
+   "3.5mm"
+  ],
+  [
+   "Speaker interface",
+   "1.25mm-2P"
+  ],
+  [
+   "Speaker power",
+   "1W @ 8Ω"
+  ],
+  [
+   "Product Size",
+   "24.0 x 48.0 x 18.0mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V on the Atomic bus (docs PinMap, bus position 1).",
+   "tags": [
+    "bus pin 1"
+   ],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "LRCLK",
+   "name": "LRCLK",
+   "kind": "io",
+   "text": "I2S word clock from the host (docs PinMap, bus position 2).",
+   "tags": [
+    "bus pin 2"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "BLCK",
+   "name": "BLCK",
+   "kind": "io",
+   "text": "I2S bit clock from the host (docs PinMap, bus position 3).",
+   "tags": [
+    "bus pin 3"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "DATA",
+   "name": "DATA",
+   "kind": "io",
+   "text": "I2S data from the host (docs PinMap, bus position 4).",
+   "tags": [
+    "bus pin 4"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SPI_MOSI",
+   "name": "SPI_MOSI",
+   "kind": "io",
+   "text": "Bus position 5 (docs name it SPI_MOSI). The base's I2S input uses the lines above.",
+   "tags": [
+    "bus pin 5"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V on the Atomic bus (docs PinMap, bus position 6). The Atom host supplies it.",
+   "tags": [
+    "bus pin 6"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SPI_CLK",
+   "name": "SPI_CLK",
+   "kind": "io",
+   "text": "Bus position 7 (docs name it SPI_CLK).",
+   "tags": [
+    "bus pin 7"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground on the Atomic bus (docs PinMap, bus position 8).",
+   "tags": [
+    "bus pin 8"
+   ]
+  },
+  {
+   "id": "SPI_MISO",
+   "name": "SPI_MISO",
+   "kind": "io",
+   "text": "Bus position 9 (docs name it SPI_MISO).",
+   "tags": [
+    "bus pin 9"
+   ],
+   "drives_v": 0
+  }
+ ],
+ "parts": [
+  {
+   "id": "ns4168",
+   "name": "NS4168 amplifier",
+   "text": "The I2S input class-D amplifier (docs: NS4168)."
+  },
+  {
+   "id": "jack",
+   "name": "3.5 mm headphone jack",
+   "text": "The audio jack (docs: Headphone Jack 3.5mm)."
+  }
+ ],
+ "gotchas": [
+  "The docs give the amplifier output as 1W at VDD = 3.3V. The 1 W speaker is the base's own; a louder output needs a different speaker.",
+  "The base takes I2S digital audio, not analog: the host needs an I2S output, as the sketch makes."
+ ],
+ "model_notes": "Overall size 48 x 24 x 18 mm is exact, from the docs Product Size. The nine Atomic-Bus pins are the docs' PinMap table in its order (odd numbers on the right, even on the left; the docs leave the top-left position blank). Their spacing and the parts on the board are placed by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Atomic SPK Base",
+   "url": "https://docs.m5stack.com/en/atom/Atomic_SPK_Base",
+   "used_for": "SKU, Product Size, specifications and the Atomic-Bus PinMap table read from this page"
+  }
+ ],
+ "code": {
+  "title": "Atomic SPK Base: play a tone over I2S",
+  "fqbn": "esp32:esp32:esp32",
+  "libraries": [],
+  "file": "code/atomic_spk_tone/atomic_spk_tone.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "esp32-devkitc:J2_1"
+  },
+  {
+   "pin": "GND",
+   "to": "esp32-devkitc:J3_1"
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-ch423-io-expander-dfr0979",
+  "name": "DFRobot Gravity CH423 I2C 24-channel IO expansion (DFR0979)",
+  "category": "module",
+  "summary": "A 45 x 37 mm CH423 I2C I/O expander with 24 channels, for LEDs and switches. It occupies the I2C addresses 0x20 to 0x3F.",
+  "interfaces": [
+   "I2C",
+   "GPIO"
+  ],
+  "specs": [
+   [
+    "Power supply",
+    "3.3V-5.5V (wiki)"
+   ],
+   [
+    "Static current",
+    "1mA (wiki)"
+   ],
+   [
+    "IO continuous drive current",
+    "15mA (wiki)"
+   ],
+   [
+    "Communication mode",
+    "I2C (wiki)"
+   ],
+   [
+    "I2C address",
+    "0x20-0x3F (This module will occupy the I2C addresses of 0x20-0x3F and can't be used with other I2C devices in the address range.) (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "-20℃-60℃ (wiki)"
+   ],
+   [
+    "Dimension",
+    "45x37mm/1.77x1.46\" (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "Power +",
+    "kind": "power",
+    "text": "Power + (wiki pin 1: Power +). Power supply 3.3V-5.5V.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "Power -",
+    "kind": "gnd",
+    "text": "Power - (wiki pin 2: Power -).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "I2C clock",
+    "kind": "io",
+    "text": "I2C Clock Line (wiki pin 3: C).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "I2C data",
+    "kind": "io",
+    "text": "I2C Data Line (wiki pin 4: D).",
+    "tags": []
+   },
+   {
+    "id": "GPIO",
+    "name": "GPIO",
+    "kind": "io",
+    "text": "Input and output pin (wiki pin 5: GPIO). Pull-up input in the pin mode table.",
+    "tags": []
+   },
+   {
+    "id": "GPO",
+    "name": "GPO output",
+    "kind": "sig_out",
+    "text": "Output pin (wiki pin 6: GPO). Default mode is open-drain or push-pull output.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "ch423_chip",
+    "name": "CH423 IO expander chip",
+    "text": "The I2C expander chip that adds 24 channels (wiki: CH423 I2C 24 Digital IO Expansion Module)."
+   },
+   {
+    "id": "led_strip",
+    "name": "Output LED row",
+    "text": "Shown as a row of LEDs at the outputs. The wiki says the outputs drive LEDs at up to 15mA each."
+   }
+  ],
+  "gotchas": [
+   "The wiki says the module takes the whole I2C address range 0x20 to 0x3F, so no other I2C device can share it.",
+   "The wiki gives 15mA as the continuous drive current on each IO. Keep the load within that figure.",
+   "The wiki gives a pin mode table: the pins in one group must use the same mode at the same time, and different groups may differ."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR0979 wiki",
+    "url": "https://wiki.dfrobot.com/dfr0979/",
+    "used_for": "specs (3.3V-5.5V, 1mA, 15mA, I2C, 0x20-0x3F, -20℃-60℃, 45x37mm), pinout table (1 +, 2 -, 3 C, 4 D, 5 GPIO, 6 GPO)"
+   }
+  ],
+  "model_notes": "Supply, static current, drive current, interface, address range, temperature and dimension are from the wiki's specification table; the six pins and their numbered order are from its pinout table. The chip and LED row are shapes placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus for the CH423",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_ch423/scan_ch423.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-ch423-io-expander-dfr0979/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-ch423-io-expander-dfr0979/model.glb"
+ }
+}

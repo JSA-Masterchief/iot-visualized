@@ -1,0 +1,28 @@
+{
+  "id": "esp32-matrix-scroller",
+  "title": "LED matrix text scroller",
+  "summary": "A bi-colour 8 x 8 LED matrix scrolls a message. A button changes the colour and the scroll speed.",
+  "level": "beginner",
+  "board": "adafruit-feather-esp32-v2",
+  "parts": [
+    {"ref": "matrix", "id": "adafruit-bicolor-8x8-backpack"},
+    {"ref": "btn", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "matrix:VCC", "to": "3V"},
+    {"from": "matrix:GND", "to": "GND"},
+    {"from": "matrix:SCL", "to": "SCL"},
+    {"from": "matrix:SDA", "to": "SDA"},
+    {"from": "btn:1a", "to": "E14"},
+    {"from": "btn:2b", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the backpack: VCC to 3V (the feather's 3.3 V pin), GND to GND, SCL and SDA to the board's SCL and SDA pins. The backpack's I2C address is 0x70 by default.",
+    "Wire the button: one leg to GPIO14 (E14), the diagonal leg to GND.",
+    "Install Adafruit LED Backpack Library and Adafruit GFX Library. Upload with Adafruit ESP32 V2 Feather (esp32:esp32:adafruit_feather_esp32_v2).",
+    "The matrix shows the message sliding from right to left in green. The Serial Monitor prints each frame.",
+    "Press the button: the colour changes from green to red to amber. Press again to cycle.",
+    "Next: put your own message in the MESSAGE string. Long messages keep scrolling, so a sentence works."
+  ],
+  "code": {"file": "code/esp32_matrix_scroller/esp32_matrix_scroller.ino", "fqbn": "esp32:esp32:adafruit_feather_esp32_v2", "libraries": ["Adafruit LED Backpack Library", "Adafruit GFX Library"]}
+}

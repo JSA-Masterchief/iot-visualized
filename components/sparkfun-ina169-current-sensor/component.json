@@ -1,0 +1,144 @@
+{
+ "id": "sparkfun-ina169-current-sensor",
+ "name": "INA169 current sensor breakout (SparkFun)",
+ "category": "sensor",
+ "summary": "A high-side current monitor: the current to your load flows through a shunt resistor on the board and the INA169 gives out a voltage that rises with that current.",
+ "interfaces": [
+  "Analog"
+ ],
+ "logic_v": 5.0,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Supply and common mode",
+   "2.7 V to 60 V, independent (product page)"
+  ],
+  [
+   "Quiescent current",
+   "60 uA (product page)"
+  ],
+  [
+   "Transconductance",
+   "1000 uA per V (INA169 datasheet)"
+  ],
+  [
+   "Shunt resistor Rs",
+   "10 ohm as shipped (guide)"
+  ],
+  [
+   "Output resistor Rl",
+   "10 kOhm as shipped (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN_P",
+   "name": "VIN+",
+   "kind": "lead",
+   "text": "High side of the shunt resistor (schematic net VIN+). The supply side of the current goes here.",
+   "tags": []
+  },
+  {
+   "id": "VOUT",
+   "name": "VOUT",
+   "kind": "analog",
+   "text": "Output voltage across the output resistor Rl; proportional to the current through the shunt (guide).",
+   "tags": []
+  },
+  {
+   "id": "VIN_N",
+   "name": "VIN-",
+   "kind": "lead",
+   "text": "Load side of the shunt resistor (schematic net VIN-).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply for the INA169: 2.7 V to 60 V (product page).",
+   "tags": [],
+   "accepts": [
+    2.7,
+    60.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "INA169",
+   "text": "The INA169 from Texas Instruments: a high-side, unipolar current-shunt monitor in a SOT23-5 package (product page)."
+  }
+ ],
+ "gotchas": [
+  "It measures DC only: VIN+ must be at a higher potential than VIN- (guide).",
+  "The current is I = Vout x 1000 / (Rs x Rl). With the shipped 10 ohm and 10 kOhm, that is Vout divided by 100 in amps (guide). The 10 ohm shunt drops 10 mV per mA, so it is for small currents; change Rs for larger ones.",
+  "The shunt sits on the positive rail (high side), between VIN+ and VIN-. The load's ground does not go through the board.",
+  "The output swings only up to the supply. Check that Vout stays below VCC minus about 1 V for the readings to be linear (datasheet)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file INA169_Breakout.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The single pads JP1, JP2, JP5, JP6 and JP7 are drawn as one row.",
+ "sources": [
+  {
+   "label": "SparkFun product 12040: INA169 current sensor breakout (SparkFun)",
+   "url": "https://www.sparkfun.com/products/12040",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/ina169-breakout-board-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (INA169_Breakout.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/INA169_Breakout/42a78dbe618fe314bf3a39a4d541c42765d4087b/Hardware/INA169_Breakout.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: INA169_Breakout",
+   "url": "https://github.com/sparkfun/INA169_Breakout",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "TI INA169 datasheet (SparkFun copy)",
+   "url": "http://cdn.sparkfun.com/datasheets/Sensors/Current/ina169.pdf",
+   "used_for": "supply range, transconductance"
+  },
+  {
+   "label": "SparkFun INA169 breakout Eagle schematic",
+   "url": "https://raw.githubusercontent.com/sparkfun/INA169_Breakout/42a78dbe618fe314bf3a39a4d541c42765d4087b/Hardware/INA169_Breakout.sch",
+   "used_for": "net names of the five pads"
+  }
+ ],
+ "code": {
+  "title": "Read current from VOUT",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_current/read_current.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "VOUT",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

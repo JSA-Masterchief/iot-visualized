@@ -1,0 +1,27 @@
+{
+  "id": "xiao-rp2040-pot-fade",
+  "title": "Potentiometer dimmer on a XIAO RP2040",
+  "summary": "A potentiometer on the XIAO's analog pin D0 sets how bright an LED on D6 glows, using PWM.",
+  "level": "beginner",
+  "board": "seeed-xiao-rp2040",
+  "parts": [
+    {"ref": "knob", "id": "potentiometer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "knob:CCW", "to": "GND"},
+    {"from": "knob:CW", "to": "3V3"},
+    {"from": "knob:WIPER", "to": "D0"},
+    {"from": "lamp:A", "to": "D6", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the potentiometer: CCW end to GND, CW end to 3V3, and the middle wiper to D0. D0 is the XIAO's analog pin.",
+    "Wire the LED: anode to D6 through 220 Ohm, cathode to GND.",
+    "Select Seeed XIAO RP2040 (rp2040:rp2040:seeed_xiao_rp2040) and upload. No library is needed.",
+    "Turn the knob to one end: the LED is off. Turn it to the other end: the LED is at full brightness.",
+    "Open the Serial Monitor at 115200 baud to see the raw reading (0 to 1023) change as you turn the knob.",
+    "Next: change the sketch so the LED is brightest in the middle of the knob's travel, for a soft glow effect."
+  ],
+  "code": {"file": "code/pot_fade/pot_fade.ino", "fqbn": "rp2040:rp2040:seeed_xiao_rp2040", "libraries": []}
+}

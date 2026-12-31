@@ -1,0 +1,128 @@
+{
+ "id": "joyit-oled01",
+ "name": "Joy-IT SBC-OLED01 0.96 inch I2C OLED display (SSD1306)",
+ "category": "display",
+ "summary": "A 0.96 inch 128 x 64 blue-on-black OLED with an SSD1306 controller and I2C, on a four-pin header.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Display size",
+   "0.96 inch (datasheet)"
+  ],
+  [
+   "Resolution",
+   "128 x 64 pixel (datasheet)"
+  ],
+  [
+   "Chip",
+   "SSD1306 (datasheet)"
+  ],
+  [
+   "Interface",
+   "I2C (datasheet)"
+  ],
+  [
+   "Operating voltage",
+   "3,3 - 5 V (datasheet)"
+  ],
+  [
+   "Logic level",
+   "3,3 V (datasheet)"
+  ],
+  [
+   "I2C address",
+   "0x3C as delivered, 0x3D by resoldering (datasheet)"
+  ],
+  [
+   "Display color",
+   "Blue (datasheet)"
+  ],
+  [
+   "Connection",
+   "4 pin 2.54 mm (datasheet)"
+  ],
+  [
+   "Dimensions",
+   "27.4 x 27.8 x 11.2 mm (datasheet)"
+  ],
+  [
+   "Weight",
+   "4 g (datasheet)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (manual wiring table).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply, 3,3 - 5 V (datasheet operating voltage).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, 3,3 V logic (datasheet logic level 3,3 V).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, 3,3 V logic.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "oled_panel",
+   "name": "OLED panel",
+   "text": "The 0.96 inch 128 x 64 OLED glass with the SSD1306 controller."
+  }
+ ],
+ "gotchas": [
+  "The logic level is 3,3 V, so with an Arduino Uno a level shifter is required (datasheet and manual: COM-KY051VT). No direct Uno wiring is given here.",
+  "The I2C address is 0x3C as delivered; resolder the marked resistor on the back to move it to 0x3D (manual).",
+  "The controller is an SSD1306: use the Adafruit SSD1306 and Adafruit GFX libraries (manual)."
+ ],
+ "model_notes": "Pin order (GND, VCC, SCL, SDA) is the manual's wiring tables (page 3 and 4). Specs and the 27.4 x 27.8 x 11.2 mm size are from the datasheet. The glass panel is placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+ "sources": [
+  {
+   "label": "Joy-IT SBC-OLED01 manual",
+   "url": "https://joy-it.net/files/files/Produkte/SBC-OLED01/SBC-OLED01_Manual_2024-03-22.pdf",
+   "used_for": "Arduino and Raspberry Pi wiring tables (GND, VCC, SCL, SDA), address change, libraries"
+  },
+  {
+   "label": "Joy-IT SBC-OLED01 datasheet",
+   "url": "https://joy-it.net/files/files/Produkte/SBC-OLED01/SBC-OLED01_Datasheet-EN_2026-12-30.pdf",
+   "used_for": "specs (0.96 inch, 128 x 64, SSD1306, 3,3 - 5 V, 0x3C, dimensions)"
+  }
+ ],
+ "code": {
+  "title": "Print text on the 0.96 inch OLED",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "Adafruit SSD1306",
+   "Adafruit GFX Library"
+  ],
+  "file": "code/oled096_hello/oled096_hello.ino"
+ }
+}

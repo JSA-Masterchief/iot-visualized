@@ -1,0 +1,178 @@
+{
+  "id": "mega-arm-pose-memory",
+  "title": "Three-servo arm with pose memory",
+  "summary": "Three servos move a small arm. A keypad nudges one joint at a time, saves the pose into one of three slots and plays it back smoothly.",
+  "level": "advanced",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {
+      "ref": "base",
+      "id": "servo-sg90"
+    },
+    {
+      "ref": "elbow",
+      "id": "servo-sg90"
+    },
+    {
+      "ref": "grip",
+      "id": "servo-sg90"
+    },
+    {
+      "ref": "pad",
+      "id": "adafruit-keypad-4x4"
+    },
+    {
+      "ref": "lcd",
+      "id": "adafruit-lcd-20x4"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "base:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "base:GND",
+      "to": "GND_T"
+    },
+    {
+      "from": "base:SIG",
+      "to": "D2"
+    },
+    {
+      "from": "elbow:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "elbow:GND",
+      "to": "GND_B1"
+    },
+    {
+      "from": "elbow:SIG",
+      "to": "D3"
+    },
+    {
+      "from": "grip:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "grip:GND",
+      "to": "GND_B2"
+    },
+    {
+      "from": "grip:SIG",
+      "to": "D4"
+    },
+    {
+      "from": "pad:R1",
+      "to": "D22"
+    },
+    {
+      "from": "pad:R2",
+      "to": "D23"
+    },
+    {
+      "from": "pad:R3",
+      "to": "D24"
+    },
+    {
+      "from": "pad:R4",
+      "to": "D25"
+    },
+    {
+      "from": "pad:C1",
+      "to": "D26"
+    },
+    {
+      "from": "pad:C2",
+      "to": "D27"
+    },
+    {
+      "from": "pad:C3",
+      "to": "D28"
+    },
+    {
+      "from": "pad:C4",
+      "to": "D29"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_T"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D40"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_B1",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D41"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D42"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D43"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D44"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D45"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_B2"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_L"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Mount the three servos: base on D2, elbow on D3, gripper on D4. Each servo's VCC goes to 5V and GND to a ground pin.",
+    "Three servos can make the Mega's 5V pin brown out and reset when they move. For a real arm, power the servos from a separate 5 V supply and join its ground to the Mega's ground.",
+    "Wire the keypad: rows R1 to R4 on D22 to D25, columns C1 to C4 on D26 to D29. Install the Keypad library. The Servo library is built into the IDE.",
+    "Wire the 20x4 LCD and its contrast pot as in the other 20x4 builds (D40 to D45).",
+    "Upload. The LCD shows the selected joint, the three angles and the slot. Press A, B or C to pick Base, Elbow or Grip, then 2 or 8 to move it 5 degrees.",
+    "Build a pose, then press * until the LCD shows the slot you want and press # to save it. Make two more poses in the other slots.",
+    "Press D to play the slot on the LCD. The arm moves all joints together to the saved pose.",
+    "Next: lower STEP_DELAY_MS in the sketch for a faster move, or add a fourth slot."
+  ],
+  "code": {
+    "file": "code/mega_arm_pose_memory/mega_arm_pose_memory.ino",
+    "fqbn": "arduino:avr:mega",
+    "libraries": [
+      "Keypad"
+    ]
+  }
+}

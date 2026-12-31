@@ -1,0 +1,48 @@
+{
+  "id": "pico-2-shed-alarm",
+  "title": "Garden shed alarm with entry delay",
+  "summary": "A keypad arms a shed alarm. A door reed switch and a PIR start a 15-second entry delay, so you can type the code before the siren sounds.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico-2",
+  "parts": [
+    {"ref": "keys", "id": "adafruit-keypad-4x4"},
+    {"ref": "door", "id": "adafruit-reed-door-sensor"},
+    {"ref": "pir", "id": "keyestudio-pir"},
+    {"ref": "siren", "id": "passive-buzzer"},
+    {"ref": "armed", "id": "led-5mm"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "keys:R1", "to": "GP6"},
+    {"from": "keys:R2", "to": "GP7"},
+    {"from": "keys:R3", "to": "GP8"},
+    {"from": "keys:R4", "to": "GP9"},
+    {"from": "keys:C1", "to": "GP10"},
+    {"from": "keys:C2", "to": "GP11"},
+    {"from": "keys:C3", "to": "GP12"},
+    {"from": "keys:C4", "to": "GP13"},
+    {"from": "door:WIRE_A", "to": "GP14"},
+    {"from": "door:WIRE_B", "to": "GND_3"},
+    {"from": "pir:POS", "to": "3V3"},
+    {"from": "pir:NEG", "to": "GND_8"},
+    {"from": "pir:SIG", "to": "GP15"},
+    {"from": "siren:PLUS", "to": "GP16"},
+    {"from": "siren:MINUS", "to": "GND_8"},
+    {"from": "armed:A", "to": "GP17", "via": "220 Ohm"},
+    {"from": "armed:K", "to": "GND_13"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_13"},
+    {"from": "screen:SCL", "to": "GP5"},
+    {"from": "screen:SDA", "to": "GP4"}
+  ],
+  "steps": [
+    "Wire the keypad: rows R1 to R4 to GP6 to GP9 (pins 9 to 12), columns C1 to C4 to GP10 to GP13 (pins 14 to 17). The pad has no power pin.",
+    "Wire the door switch: WIRE_A to GP14 (pin 19), WIRE_B to GND (pin 3). The reed is normally open, so an open door reads HIGH and a closed door reads LOW. Mount the magnet within a few millimetres of it.",
+    "Wire the PIR: POS to 3V3 (pin 36), NEG to GND (pin 8), SIG to GP15 (pin 20). Wait about 30 seconds after power-up before you trust it.",
+    "Wire the siren buzzer: PLUS to GP16 (pin 21), MINUS to GND (pin 8). Wire the red armed LED: anode to GP17 (pin 22) through 220 Ohm, cathode to GND (pin 13). Wire the OLED: VIN to 3V3, GND to GND, SCL to GP5, SDA to GP4.",
+    "Install Keypad, Adafruit SSD1306 and Adafruit GFX Library. Select Raspberry Pi Pico 2 (rp2040:rp2040:rpipico2) and upload. The code is 1234.",
+    "Press A to arm. You have 20 seconds to leave. Open the door or walk past the PIR: the screen counts 15 seconds. Type 1234 and # to disarm. If you do not, the siren sounds until you disarm.",
+    "Next: change ENTRY_MS to 5000 and test again. Then add a second reed switch to a window, sharing the same input with a second pull-up."
+  ],
+  "code": {"file": "code/shed_alarm/shed_alarm.ino", "fqbn": "rp2040:rp2040:rpipico2", "libraries": ["Keypad", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

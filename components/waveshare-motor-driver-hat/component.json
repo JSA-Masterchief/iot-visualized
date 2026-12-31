@@ -1,0 +1,193 @@
+{
+ "id": "waveshare-motor-driver-hat",
+ "name": "Waveshare Motor Driver HAT",
+ "summary": "A Raspberry Pi HAT with a PCA9685 PWM chip and a TB6612FNG dual H-bridge on I2C, running two DC motors from a 6-12 V supply and powering the Pi from a 5 V regulator.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "PWM chip",
+   "PCA9685, 12-bit hardware PWM (wiki)"
+  ],
+  [
+   "Motor driver",
+   "TB6612FNG dual H-bridge (wiki)"
+  ],
+  [
+   "Address jumpers",
+   "5, stackable up to 32 modules (wiki)"
+  ],
+  [
+   "VIN",
+   "6-12V (wiki interface table)"
+  ],
+  [
+   "Regulator",
+   "5V, up to 3A output current (wiki)"
+  ],
+  [
+   "Regulator input range",
+   "MP1854, 4.5V to 28V input (wiki)"
+  ]
+ ],
+ "gotchas": [
+  "VIN is also the 5 V regulator's input and powers the Raspberry Pi through it (wiki): the Pi runs from VIN when this HAT is fitted.",
+  "The wiki says the MP1854 chip accepts 4.5V to 28V but VIN also supplies the motors, so keep to the 6-12V the table gives.",
+  "The wiki's interface table lists 5V, 3V3, GND, SDA and SCL without header pin numbers; the standard Raspberry Pi header positions are used."
+ ],
+ "model_notes": "The wiki gives no board outline, so the 65 x 56.5 mm HAT outline is assumed. The five screw-terminal pins sit along the lower edge at positions chosen by eye. Chip bodies are boxes placed by eye.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: Motor Driver HAT",
+   "url": "https://www.waveshare.com/wiki/Motor_Driver_HAT",
+   "used_for": "features (PCA9685, TB6612FNG, 5 address jumpers, 32 modules, 3A 5V regulator), interface table 5V 3V3 GND SDA SCL VIN(6-12V) A1 A2 B1 B2, MP1854 4.5V to 28V"
+  },
+  {
+   "label": "Raspberry Pi 4 datasheet (40-pin header)",
+   "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+   "used_for": "physical pin numbers of the 40-pin header (GPIO to pin number)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the PCA9685",
+  "fqbn": "python",
+  "libraries": [
+   "smbus2"
+  ],
+  "file": "code/i2c_scan/i2c_scan.py"
+ },
+ "category": "module",
+ "pins": [
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "lead",
+   "text": "5 V pin of the header. The wiki's interface table lists 5V; its MP1854 regulator makes this rail and powers the Pi (wiki).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "lead",
+   "text": "3.3 V pin of the header (wiki interface table: 3V3).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "GND_6",
+   "name": "GND_6",
+   "kind": "gnd",
+   "text": "Ground (wiki interface table: GND).",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data to the PCA9685 (wiki interface table: I2C Data Pin; header pin 3 is SDA on the Pi).",
+   "tags": [
+    "pin 3",
+    "I2C SDA"
+   ]
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock to the PCA9685 (wiki interface table: I2C Clock Pin; header pin 5 is SCL on the Pi).",
+   "tags": [
+    "pin 5",
+    "I2C SCL"
+   ]
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Driver voltage for the motors, 6-12V (wiki interface table). The wiki also says it feeds the 5V regulator.",
+   "tags": [],
+   "accepts": [
+    6.0,
+    12.0
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "lead",
+   "text": "Positive pole of motor A (wiki).",
+   "tags": []
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "lead",
+   "text": "Negative pole of motor A (wiki).",
+   "tags": []
+  },
+  {
+   "id": "B1",
+   "name": "B1",
+   "kind": "lead",
+   "text": "Positive pole of motor B (wiki).",
+   "tags": []
+  },
+  {
+   "id": "B2",
+   "name": "B2",
+   "kind": "lead",
+   "text": "Negative pole of motor B (wiki).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "pca9685",
+   "name": "PCA9685 PWM driver",
+   "text": "12-bit hardware PWM over I2C; 5 address jumpers allow 32 boards (wiki)."
+  },
+  {
+   "id": "tb6612",
+   "name": "TB6612FNG motor driver",
+   "text": "Dual H-bridge for motors A and B (wiki)."
+  },
+  {
+   "id": "terminal",
+   "name": "Screw terminals",
+   "text": "VIN, A1, A2, B1 and B2 (wiki interface table)."
+  },
+  {
+   "id": "socket",
+   "name": "2 x 20 socket",
+   "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+  }
+ ],
+ "wiring": [
+  {
+   "pin": "5V",
+   "to": "raspberry-pi-4-model-b:P2"
+  },
+  {
+   "pin": "3V3",
+   "to": "raspberry-pi-4-model-b:P1"
+  },
+  {
+   "pin": "GND_6",
+   "to": "raspberry-pi-4-model-b:P6"
+  },
+  {
+   "pin": "SDA",
+   "to": "raspberry-pi-4-model-b:P3"
+  },
+  {
+   "pin": "SCL",
+   "to": "raspberry-pi-4-model-b:P5"
+  }
+ ]
+}

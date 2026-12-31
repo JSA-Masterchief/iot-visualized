@@ -1,0 +1,43 @@
+{
+  "id": "pico-w-weather-minmax",
+  "title": "Weather station with daily min and max",
+  "summary": "A BME280 and a DS3231 clock on a Pico W record the day's highest and lowest temperature with timestamps. A button flips the OLED between readings, and a buzzer warns on a heat spike.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico-w",
+  "parts": [
+    {"ref": "air", "id": "bme280"},
+    {"ref": "clock", "id": "ds3231"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "mode", "id": "push-button"},
+    {"ref": "alarm", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "air:VIN", "to": "3V3"},
+    {"from": "air:GND", "to": "GND_3"},
+    {"from": "air:SCK", "to": "GP5"},
+    {"from": "air:SDI", "to": "GP4"},
+    {"from": "air:CS", "to": "3V3", "tie": true},
+    {"from": "clock:Vin", "to": "3V3"},
+    {"from": "clock:GND", "to": "GND_8"},
+    {"from": "clock:SCL", "to": "GP5"},
+    {"from": "clock:SDA", "to": "GP4"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_8"},
+    {"from": "screen:SCL", "to": "GP5"},
+    {"from": "screen:SDA", "to": "GP4"},
+    {"from": "mode:1a", "to": "GP14"},
+    {"from": "mode:2b", "to": "GND_13"},
+    {"from": "alarm:PLUS", "to": "GP15"},
+    {"from": "alarm:MINUS", "to": "GND_13"}
+  ],
+  "steps": [
+    "Wire the BME280: VIN to 3V3 (pin 36), GND to GND (pin 3), SCK to GP5 (pin 7), SDI to GP4 (pin 6), and CS tied to 3V3 so the chip uses I2C.",
+    "Wire the DS3231, the OLED and the BME280 onto the same bus: VIN or VCC to 3V3, GND to GND (pin 8), SCL to GP5 and SDA to GP4 on each module. Put a coin cell in the clock so it keeps time when the power goes off.",
+    "Wire the button: leg 1a to GP14 (pin 19), leg 2b to GND (pin 13). Wire the buzzer: PLUS to GP15 (pin 20), MINUS to GND (pin 13).",
+    "In the Arduino IDE, install Adafruit BME280 Library, Adafruit Unified Sensor, RTClib, Adafruit SSD1306 and Adafruit GFX Library. Select Raspberry Pi Pico W (rp2040:rp2040:rpipicow) and upload. The first upload sets the clock from the time of compiling.",
+    "The OLED shows the time and the current temperature. Press the button to see the day's minimum and maximum, with the time of each.",
+    "Warm the BME280 by holding your fingers near it. The maximum rises, and the buzzer sounds above 30 C.",
+    "Next: set the clock to the real time with the adjust line in the sketch, then let it run overnight. The min and max reset at midnight."
+  ],
+  "code": {"file": "code/weather_minmax/weather_minmax.ino", "fqbn": "rp2040:rp2040:rpipicow", "libraries": ["Adafruit BME280 Library", "Adafruit Unified Sensor", "RTClib", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

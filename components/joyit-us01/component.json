@@ -1,0 +1,152 @@
+{
+ "id": "joyit-us01",
+ "name": "Joy-IT SEN-US01 ultrasonic distance sensor",
+ "category": "sensor",
+ "summary": "An HC-SR04 style ultrasonic range finder that works over GPIO, UART or I2C, selected by solder resistors. Delivered for GPIO.",
+ "interfaces": [
+  "Digital",
+  "UART",
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Range",
+   "2 - 450 cm (datasheet)"
+  ],
+  [
+   "Frequency",
+   "40 kHz (datasheet)"
+  ],
+  [
+   "Accuracy",
+   "+-2% (datasheet)"
+  ],
+  [
+   "Operating voltage",
+   "3 - 5,5 V (datasheet)"
+  ],
+  [
+   "Operating current",
+   "3 mA (datasheet)"
+  ],
+  [
+   "Logic level",
+   "3,3 V / 5 V (datasheet)"
+  ],
+  [
+   "Measuring cycle",
+   "200 ms (datasheet)"
+  ],
+  [
+   "Operating temperature",
+   "-10 to 60 C (datasheet)"
+  ],
+  [
+   "Chip",
+   "HC-SR04 (datasheet)"
+  ],
+  [
+   "Dimensions",
+   "45.5 x 20.3 x 15.5 mm (datasheet)"
+  ],
+  [
+   "Weight",
+   "7 g (datasheet)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply (datasheet operating voltage 3 - 5,5 V).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.5
+   ]
+  },
+  {
+   "id": "TRIG",
+   "name": "Trig",
+   "kind": "sig_in",
+   "text": "GPIO mode: trigger input. The same pad is Rx in UART mode and SCL in I2C mode (manual tables).",
+   "tags": []
+  },
+  {
+   "id": "ECHO",
+   "name": "Echo",
+   "kind": "sig_out",
+   "text": "GPIO mode: echo output. The same pad is Tx in UART mode and SDA in I2C mode (manual tables). Logic level 3,3 V / 5 V (datasheet).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "transducer_tx",
+   "name": "Transmitter",
+   "text": "One ultrasonic transducer can, drawn as a simple cylinder."
+  },
+  {
+   "id": "transducer_rx",
+   "name": "Receiver",
+   "text": "The other ultrasonic transducer can, drawn as a simple cylinder."
+  }
+ ],
+ "gotchas": [
+  "The interface is chosen by which 10 k resistors are fitted at R4 and R5 (manual): GPIO is both empty, UART R5 only, I2C R4 only. A newer version also has R2/R3 for 1-Wire.",
+  "In GPIO mode the pins are Trig and Echo exactly as on an HC-SR04. In UART mode they become Rx and Tx.",
+  "The range is 2 - 450 cm; closer than 2 cm gives no valid reading.",
+  "The manual wires the module to a 3,3 V Raspberry Pi; the datasheet allows 3 - 5,5 V, so an Uno's 5 V works too."
+ ],
+ "model_notes": "Pin order (VCC, Trig, Echo, GND) is the manual's connection table and the datasheet pin order for HC-SR04-type modules shown in the manual's wiring pictures. Specs and the 45.5 x 20.3 x 15.5 mm size are from the datasheet. The transducer cans are placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+ "sources": [
+  {
+   "label": "Joy-IT SEN-US01 manual",
+   "url": "https://joy-it.net/files/files/Produkte/SEN-US01/SEN-US01_Manual_2024-04-15.pdf",
+   "used_for": "interface selection (R4/R5), pin names in the GPIO/UART/I2C tables"
+  },
+  {
+   "label": "Joy-IT SEN-US01 datasheet",
+   "url": "https://joy-it.net/files/files/Produkte/SEN-US01/SEN-US01_Datasheet_2023-08-25.pdf",
+   "used_for": "specs (2 - 450 cm, 40 kHz, 3 - 5,5 V, 3 mA, HC-SR04, dimensions)"
+  }
+ ],
+ "code": {
+  "title": "Measure distance in GPIO mode",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/us01_distance/us01_distance.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "TRIG",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "ECHO",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

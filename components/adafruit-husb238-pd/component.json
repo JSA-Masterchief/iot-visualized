@@ -1,0 +1,143 @@
+{
+ "id": "adafruit-husb238-pd",
+ "name": "USB Type C Power Delivery dummy breakout, HUSB238 (Adafruit)",
+ "category": "module",
+ "summary": "A HUSB238 USB PD sink board that negotiates 5V to 20V from a USB C PD adapter, picked by solder jumpers or over I2C, with a terminal block output.",
+ "interfaces": [
+  "I2C",
+  "power"
+ ],
+ "specs": [
+  [
+   "Voltage options",
+   "5V, 9V, 12V, 15V, 18V jumpers; 20V or the highest available with all open (guide)"
+  ],
+  [
+   "Current options",
+   "1A, 2A jumpers; 3A with both open (guide)"
+  ],
+  [
+   "Default",
+   "5V and 1A jumpers closed (guide)"
+  ],
+  [
+   "Address",
+   "0x08 (guide)"
+  ],
+  [
+   "Board",
+   "24.5mm x 20.2mm x 4.9mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VPLUS",
+   "name": "V+",
+   "kind": "power",
+   "text": "Voltage output (Vout): the voltage selected from the HUSB238, 5V by default, up to 20V. Also on the + terminal (guide).",
+   "tags": [],
+   "volts": 5.0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock, no pullup on the board (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, no pullup on the board (guide).",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "DM",
+   "name": "D-",
+   "kind": "io",
+   "text": "USB data minus from the Type C port (guide).",
+   "tags": []
+  },
+  {
+   "id": "DP",
+   "name": "D+",
+   "kind": "io",
+   "text": "USB data plus from the Type C port (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "HUSB238 PD sink (Eagle file X3)",
+   "text": "The HUSB238 USB PD sink chip in a 10-pin DFN (Eagle file X3)."
+  },
+  {
+   "id": "usb",
+   "name": "USB Type C connector (Eagle file X1)",
+   "text": "The USB Type C receptacle for the PD adapter (Eagle file X1)."
+  },
+  {
+   "id": "fet",
+   "name": "Pass FET (Eagle file Q1)",
+   "text": "The AONR21307 power FET that switches the output (Eagle file Q1)."
+  }
+ ],
+ "gotchas": [
+  "Vout can be as high as 20V and the board has no regulator and no I2C pullups: connect SCL and SDA only to a microcontroller with its own power supply and I2C pullups (guide).",
+  "The jumper settings are used at startup until the I2C commands come over (guide).",
+  "V+ is also on the + pin of the terminal block and GND on the - pin (guide).",
+  "To pick 3A leave both the 1A and 2A jumpers open; to pick 20V leave all voltage jumpers open (guide)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-USB-Type-C-Power-Delivery-Dummy-Breakout-PCB (Adafruit HUSB238 USB-C PD Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names where the silkscreen is drawn as shapes. The terminal block is on the back of the board and is drawn as pads. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): USB_C_CUSB31-CFM2AX-01-X (top layer): USB-C receptacle 8.94 x 7.35 x 3.2 mm (CUSB31-CFM2AX footprint); TERMBLOCK_1X2-3.5MM (bottom layer, drawn under the board): 3.5 mm pitch PCB screw terminal ~8.5 mm: typical.",
+ "sources": [
+  {
+   "label": "Adafruit product 5807: Adafruit USB Type C Power Delivery Dummy Breakout - I2C or Fixed - HUSB238",
+   "url": "https://www.adafruit.com/product/5807",
+   "used_for": "HUSB238 USB PD sink, board dimensions"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit HUSB238 USB Type C PD Breakout: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-husb238-usb-type-c-power-delivery-breakout/pinouts",
+   "used_for": "V+, GND, SCL, SDA, D+, D-, voltage and amp jumpers, address 0x08"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-USB-Type-C-Power-Delivery-Dummy-Breakout-PCB, Adafruit HUSB238 USB-C PD Breakout.brd)",
+   "url": "https://github.com/adafruit/Adafruit-USB-Type-C-Power-Delivery-Dummy-Breakout-PCB",
+   "used_for": "board outline, holes, both 3-pin headers (labels from the guide and Eagle nets), the terminal block and the HUSB238 and USB-C positions"
+  }
+ ],
+ "code": {
+  "title": "Scan for the HUSB238 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_husb238/scan_husb238.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

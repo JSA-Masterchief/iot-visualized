@@ -1,0 +1,171 @@
+{
+ "id": "sparkfun-tmag5273-mini-qwiic",
+ "name": "TMAG5273 3D Hall-effect sensor Mini (SparkFun Qwiic)",
+ "category": "sensor",
+ "summary": "The same three-axis Hall-effect sensor as the standard Qwiic TMAG5273 board, on a half-size 0.5 by 1 inch board with two Qwiic connectors and six pins.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Magnetic range",
+   "+/-40 mT or +/-80 mT (product page)"
+  ],
+  [
+   "Voltage range",
+   "1.7 V to 3.6 V (product page)"
+  ],
+  [
+   "Current",
+   "2.3 mA active, 1 uA wake-up and sleep, 5 nA sleep (product page)"
+  ],
+  [
+   "Rotational accuracy",
+   "+/-0.5 degrees per 360 degrees (product page)"
+  ],
+  [
+   "I2C address",
+   "0x35 default (product page)"
+  ],
+  [
+   "Operating temperature",
+   "-40 to 125 C (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V supply in (schematic net 3.3V). The sensor's range is 1.7 V to 3.6 V; the guide recommends 2.3 V to 3.6 V.",
+   "tags": [],
+   "accepts": [
+    1.7,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": []
+  },
+  {
+   "id": "DISABLE",
+   "name": "DISABLE",
+   "kind": "sig_in",
+   "text": "Resets the TMAG5273 by switching its power without interrupting the Qwiic supply (guide). Leave it alone for normal use.",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt output (schematic net !INT): configurable to trigger on a wake-up or threshold setting, or on a new measurement (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TMAG5273",
+   "text": "The TMAG5273 from Texas Instruments: a low-power 3D Hall-effect sensor with an angle calculation engine (guide)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "The guide says the sensor may not respond below 2.3 V, so use 2.3 V to 3.6 V, not 1.7 V (guide).",
+  "The sensor has no software reset. The DISABLE pin power-cycles just this sensor without cutting the Qwiic supply (guide). The Mini has no disable button.",
+  "The red PWR LED can glow dimly at a voltage too low for the sensor to run (guide), so a lit LED does not prove it works.",
+  "This is the Mini board (SEN-23881). The standard 1 inch board is a separate part on this site."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic_Hall_Effect_Sensor_TMAG5273_Mini.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The pad names come from the net names in the Eagle schematic, because the silkscreen labels in the Eagle file are not placed beside their pads.",
+ "sources": [
+  {
+   "label": "SparkFun product 23881: TMAG5273 3D Hall-effect sensor Mini (SparkFun Qwiic)",
+   "url": "https://www.sparkfun.com/products/23881",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_Hall_Effect_Sensor_TMAG5273/d07050cddc7b813a3a273d384f90ada5aa5a642f/docs/hardware_overview.md",
+   "used_for": "TMAG5273 features, power, DISABLE pin and jumpers (the guide's hardware overview page)"
+  },
+  {
+   "label": "SparkFun Eagle files (Qwiic_Hall_Effect_Sensor_TMAG5273_Mini.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_Hall_Effect_Sensor_TMAG5273/d07050cddc7b813a3a273d384f90ada5aa5a642f/Hardware/Mini/Qwiic_Hall_Effect_Sensor_TMAG5273_Mini.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: SparkFun_Qwiic_Hall_Effect_Sensor_TMAG5273",
+   "url": "https://github.com/sparkfun/SparkFun_Qwiic_Hall_Effect_Sensor_TMAG5273",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "TI TMAG5273 datasheet (SparkFun copy)",
+   "url": "https://docs.sparkfun.com/SparkFun_Qwiic_Hall_Effect_Sensor_TMAG5273/assets/component_documentation/tmag5273.pdf",
+   "used_for": "the chip itself"
+  },
+  {
+   "label": "SparkFun TMAG5273 Mini Eagle schematic",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_Hall_Effect_Sensor_TMAG5273/d07050cddc7b813a3a273d384f90ada5aa5a642f/Hardware/Mini/Qwiic_Hall_Effect_Sensor_TMAG5273_Mini.sch",
+   "used_for": "net names of the six pins"
+  },
+  {
+   "label": "SparkFun TMAG5273 Mini schematic (PDF)",
+   "url": "https://docs.sparkfun.com/SparkFun_Qwiic_Hall_Effect_Sensor_TMAG5273/assets/board_files/schematic-mini.pdf",
+   "used_for": "board circuit"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

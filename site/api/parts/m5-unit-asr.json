@@ -1,0 +1,132 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-unit-asr",
+  "name": "M5Stack Unit ASR",
+  "category": "sensor",
+  "summary": "An offline speech recognition Unit: a CI-03T AI module with an analog microphone and a speaker, read over UART at 115200 baud on PORT C.",
+  "interfaces": [
+   "UART"
+  ],
+  "specs": [
+   [
+    "SKU",
+    "U194"
+   ],
+   [
+    "Microphone",
+    "Analog microphone"
+   ],
+   [
+    "Communication",
+    "UART serial communication, default Baud rate: 115200@8N1"
+   ],
+   [
+    "Standby power",
+    "DC 5V / 47.73mA"
+   ],
+   [
+    "Working power",
+    "DC 5V / 250.12mA"
+   ],
+   [
+    "Product Size",
+    "48.0 x 24.0 x 16.0mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give the port's 5V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "UART_RX",
+    "name": "UART_RX",
+    "kind": "sig_in",
+    "text": "UART receive for the Unit (yellow wire, docs: UART_RX).",
+    "tags": [
+     "yellow wire"
+    ]
+   },
+   {
+    "id": "UART_TX",
+    "name": "UART_TX",
+    "kind": "sig_out",
+    "text": "UART transmit from the Unit (white wire, docs: UART_TX). Level as the docs' 5V supply implies.",
+    "tags": [
+     "white wire"
+    ],
+    "drives_v": 0
+   }
+  ],
+  "parts": [
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket for the port."
+   },
+   {
+    "id": "chip",
+    "name": "CI-03T module",
+    "text": "The CI-03T AI offline speech module with its own microphone and speaker (docs: CI-03T AI Module Specification)."
+   }
+  ],
+  "gotchas": [
+   "The docs give 115200 baud 8N1 by default. SoftwareSerial on an Uno may drop bytes at that rate: use a board with a second hardware UART for reliable results.",
+   "The docs' wire labels are from the Unit's view: yellow is UART_RX (the Unit receives), white is UART_TX (the Unit sends)."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "UART_TX",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "UART_RX",
+    "to": "arduino-uno-r3:D3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit ASR",
+    "url": "https://docs.m5stack.com/en/unit/Unit_ASR",
+    "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+   }
+  ],
+  "model_notes": "Overall size 48 x 24 x 16 mm: the width, depth and height are exact from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The chip on top and the port are placed by eye.",
+  "code": {
+   "title": "Unit ASR: print what the speech module sends",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/asr_uart_echo/asr_uart_echo.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-asr/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-asr/model.glb"
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "id": "dfrobot-ultrasonic-urm09-i2c-sen0304",
+ "name": "DFRobot Gravity URM09 ultrasonic distance sensor, I2C (SEN0304)",
+ "category": "sensor",
+ "summary": "A 47 x 22 mm URM09 ultrasonic distance sensor on an I2C board. It measures 2 to 500 cm at 1 cm resolution over a 60 degree beam.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply voltage",
+   "3.3V～5.5V DC (wiki)"
+  ],
+  [
+   "Operating current",
+   "20mA (wiki)"
+  ],
+  [
+   "Operating temperature range",
+   "-10℃～＋70℃ (wiki)"
+  ],
+  [
+   "Measurement ranges",
+   "2cm～500cm (can be set) (wiki)"
+  ],
+  [
+   "Resolution",
+   "1cm (wiki)"
+  ],
+  [
+   "Precision",
+   "1% (wiki)"
+  ],
+  [
+   "Direction angle",
+   "60° (wiki)"
+  ],
+  [
+   "Frequency",
+   "50Hz (wiki)"
+  ],
+  [
+   "Max dimension",
+   "47mm × 22 mm/1.85”× 0.87” (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "Power",
+   "kind": "power",
+   "text": "Power Supply (3.3V-5.5V) (wiki pin table: VCC).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "Ground",
+   "kind": "gnd",
+   "text": "Ground (wiki pin table: GND).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "I2C clock",
+   "kind": "io",
+   "text": "I2C SLC (wiki pin table: C).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "I2C data",
+   "kind": "io",
+   "text": "I2C SDA (wiki pin table: D).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "transducer_a",
+   "name": "Transmitter",
+   "text": "The ultrasonic transmitter (wiki: 40 kHz acoustic frequency on the URM09 range)."
+  },
+  {
+   "id": "transducer_b",
+   "name": "Receiver",
+   "text": "The ultrasonic receiver for the echo."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives a 60 degree direction angle, so objects off the beam centre may not be seen.",
+  "The wiki gives 2cm to 500cm as the measurement range, and the range can be set.",
+  "The wiki gives a 50Hz frequency. The I2C scan finds the sensor on its address."
+ ],
+ "model_notes": "Voltage, current, temperature, ranges, resolution, precision, angle, frequency and size are from the wiki's specification table; the four pins and their order are from its pin table. The transducers are shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0304 wiki",
+   "url": "https://wiki.dfrobot.com/sen0304/",
+   "used_for": "specs (3.3V～5.5V DC, 20mA, -10℃～＋70℃, 2cm～500cm (can be set), 1cm, 1%, 60°, 50Hz, 47mm × 22 mm), pin table (VCC, GND, C I2C SLC, D I2C SDA)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the URM09",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_urm09_i2c/scan_urm09_i2c.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

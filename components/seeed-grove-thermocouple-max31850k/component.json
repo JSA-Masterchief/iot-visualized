@@ -1,0 +1,117 @@
+{
+ "id": "seeed-grove-thermocouple-max31850k",
+ "name": "Grove 1-wire thermocouple amplifier (MAX31850K)",
+ "category": "sensor",
+ "summary": "A K-type thermocouple amplifier on a Grove board. It reports the probe temperature over a 1-wire line on the yellow Grove lead, wired to D2 here.",
+ "interfaces": [
+  "1-Wire"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V / 5 V (wiki Specification table)"
+  ],
+  [
+   "Temperature resolution",
+   "14 bits, 0.25 °C (wiki Features and Specification table)"
+  ],
+  [
+   "Temperature accuracy",
+   "±2 °C (wiki Specification table)"
+  ],
+  [
+   "Conversion range",
+   "-270 °C to +1768 °C (wiki Features); the probe limits the real range"
+  ],
+  [
+   "Thermocouple type",
+   "K type only (wiki Features)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Operating voltage 3.3 V / 5 V (wiki Specification table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected (white lead).",
+   "tags": []
+  },
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "io",
+   "text": "1-wire data (yellow lead), wired to D2 in this model.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "max31850k",
+   "name": "MAX31850K amplifier",
+   "text": "MAX31850K K-type thermocouple amplifier on a Grove board (wiki name)."
+  }
+ ],
+ "gotchas": [
+  "The wiki says it works only with K-type thermocouples. Other types will read wrong.",
+  "The wiki gives 0.25 °C resolution and ±2 °C accuracy. Expect that error from the amplifier alone, before the probe's own error.",
+  "The wiki's conversion range runs to 1768 °C, but the probe's limits set the usable range. Check the probe's rating."
+ ],
+ "model_notes": "The wiki gives no board size, so the 20 x 40 mm outline is approximate. The probe is not modelled. Pin order follows the Grove socket order on the Grove System page. The sketch uses the OneWire library to find the device; it does not decode the temperature. [W9 review] The 20 x 40 mm board has Seeed's Grove outline from the 40.0 x 20.0 mm drawing rotated to put the socket at the bottom: R0.8 corners, three R2.0 ears round 2.2 mm holes and two 1.7 mm notches. The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove 1 Wire Thermocouple Amplifier MAX31850K",
+   "url": "https://wiki.seeedstudio.com/Grove-1-Wire_Thermocouple_Amplifier-MAX31850K/",
+   "used_for": "operating voltage 3.3V/5V; temperature resolution 14 bits 0.25 °C; accuracy ± 2 °C; conversion range -270 °C to +1768 °C; K type thermocouple only; detects shorts and open thermocouples"
+  },
+  {
+   "label": "Seeed wiki: Grove System",
+   "url": "https://wiki.seeedstudio.com/Grove_System/",
+   "used_for": "Grove socket order: pin 1 yellow, pin 2 white, pin 3 red VCC, pin 4 black GND; I2C modules: SCL yellow, SDA white"
+  }
+ ],
+ "code": {
+  "title": "Find 1-wire devices on D2",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "OneWire"
+  ],
+  "file": "code/find_max31850k_d2/find_max31850k_d2.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "id": "dfrobot-tts-voice-v2-dfr0760",
+ "name": "DFRobot Gravity text-to-speech module V2.0 (DFR0760)",
+ "category": "module",
+ "summary": "A 42 x 32 mm bilingual text-to-speech synthesizer on a Gravity board. It speaks text sent over I2C through a differential audio output, so a small speaker can be connected directly.",
+ "interfaces": [
+  "I2C",
+  "Audio"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Power supply",
+   "3.3V~5V (wiki)"
+  ],
+  [
+   "Operating current",
+   "160mA (wiki)"
+  ],
+  [
+   "I2C address",
+   "0x40 (wiki)"
+  ],
+  [
+   "Operating temperature range",
+   "-40 C~85 C (wiki)"
+  ],
+  [
+   "Dimension",
+   "42*32mm/1.65*1.26 in (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SDA",
+   "name": "D/T",
+   "kind": "io",
+   "text": "I2C data line, or TX (wiki pin table: I2C data line/TX). The wiki's I2C address is 0x40.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "C/T",
+   "kind": "io",
+   "text": "I2C clock line, or RX (wiki pin table: I2C clock line/RX).",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki pin table: GND).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power, 3.3V~5V (wiki specification table: Power Supply 3.3V~5V).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "AOP",
+   "name": "AOP",
+   "kind": "analog",
+   "text": "Audio output positive (wiki pin table: Audio Output Positive).",
+   "tags": []
+  },
+  {
+   "id": "AON",
+   "name": "AON",
+   "kind": "analog",
+   "text": "Audio output negative (wiki pin table: Audio Output Negative).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "speech_chip",
+   "name": "Speech synthesis chip",
+   "text": "The chip that turns text into audio. It sends the audio out on the AOP and AON pins."
+  },
+  {
+   "id": "speaker_pad",
+   "name": "Speaker pad",
+   "text": "The speaker connection area. The wiki says the module drives a speaker directly through AOP and AON."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 160 mA as the operating current. A speaker that draws more than that from the same supply can reset the module.",
+  "The wiki gives the I2C address as 0x40. The D/T and C/T pins are I2C or UART depending on how the module is set up, so check the tutorial before you wire it.",
+  "The audio output is a differential pair (AOP and AON). Do not connect either pin to ground."
+ ],
+ "model_notes": "Board size (42 x 32 mm), supply, current, I2C address, temperature range and the six pin names and order are from the wiki's specification table and pinout table. The speech chip and speaker pad are shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0760 text to speech module V2 wiki",
+   "url": "https://wiki.dfrobot.com/dfr0760/",
+   "used_for": "specs (3.3V~5V, 160mA, 0x40, -40 C~85 C, 42*32mm), pinout table (1 D/T I2C data line/TX, 2 C/T I2C clock line/RX, 3 GND, 4 VCC, 5 AOP, 6 AON)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the speech module",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_tts/scan_tts.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

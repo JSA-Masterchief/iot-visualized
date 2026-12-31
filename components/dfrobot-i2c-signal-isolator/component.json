@@ -1,0 +1,164 @@
+{
+ "id": "dfrobot-i2c-signal-isolator",
+ "name": "DFRobot Gravity I2C digital signal isolator (DFR0565)",
+ "category": "module",
+ "summary": "A 42 x 32 mm module that copies an I2C bus across an isolation barrier. The sensor side gets its own 5 V supply and ground, so a noisy sensor cannot pull the Uno's ground around.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "5.0V (wiki)"
+  ],
+  [
+   "Connector type",
+   "PH2.0-4P (wiki)"
+  ],
+  [
+   "Interface protocol",
+   "I2C (wiki)"
+  ],
+  [
+   "Interface signal level",
+   "High 3.3V, Low 0V (wiki)"
+  ],
+  [
+   "Controller side supply",
+   "5.0 +/-0.15V (wiki)"
+  ],
+  [
+   "Controller side no-load current",
+   "15mA (TYP) (wiki)"
+  ],
+  [
+   "Module side output voltage",
+   "5.0 +/-0.15V (wiki)"
+  ],
+  [
+   "Module side output current",
+   "150mA (MAX) (wiki)"
+  ],
+  [
+   "Dimension",
+   "42 * 32mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power input VCC, 5.0 V +/-0.15 V (wiki pinout 1; controller side).",
+   "tags": [],
+   "accepts": [
+    4.85,
+    5.15
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Power input GND (wiki pinout 2; controller side).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "C",
+   "kind": "io",
+   "text": "I2C SCL on the controller side (wiki pinout 3).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "D",
+   "kind": "io",
+   "text": "I2C SDA on the controller side (wiki pinout 4).",
+   "tags": []
+  },
+  {
+   "id": "ISO_VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Isolation power output VCC, 5.0 V +/-0.15 V (wiki pinout 5; isolated side). Feeds the sensor.",
+   "tags": [],
+   "volts": 5.0
+  },
+  {
+   "id": "ISO_GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Isolation power output GND (wiki pinout 6; isolated side). Not the controller's GND.",
+   "tags": []
+  },
+  {
+   "id": "ISO_SCL",
+   "name": "C",
+   "kind": "io",
+   "text": "Isolated I2C SCL (wiki pinout 7; isolated side).",
+   "tags": []
+  },
+  {
+   "id": "ISO_SDA",
+   "name": "D",
+   "kind": "io",
+   "text": "Isolated I2C SDA (wiki pinout 8; isolated side).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "controller_side",
+   "name": "Controller side",
+   "text": "The side that connects to the Uno: supply and the I2C pins (wiki pins 1 to 4)."
+  },
+  {
+   "id": "isolated_side",
+   "name": "Isolated side",
+   "text": "The side that connects to the sensor: isolated VCC, GND and the I2C pins (wiki pins 5 to 8)."
+  }
+ ],
+ "gotchas": [
+  "The isolated GND is not the Uno's GND. Do not join them, because that removes the isolation.",
+  "The module side is rated 150 mA maximum (wiki). A sensor that draws more than that needs its own supply.",
+  "The interface signal level is 3.3V high (wiki). Check that the sensor on the isolated side works with a 3.3V high level."
+ ],
+ "model_notes": "Board size, both supply ratings, output current, connector, level and the eight pin names and numbers are from the wiki's specification table and pinout table. The two sides are drawn as blocks placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0565 I2C signal isolator wiki",
+   "url": "https://wiki.dfrobot.com/dfr0565/",
+   "used_for": "specs (5.0V, PH2.0-4P, I2C, 3.3V/0V level, 5.0 +/-0.15V, 15mA, 150mA, 42 * 32mm), pinout table (1 + , 2 -, 3 C, 4 D, 5 + isolation VCC, 6 - isolation GND, 7 C, 8 D)"
+  }
+ ],
+ "code": {
+  "title": "Scan the isolated I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_isolated/scan_isolated.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

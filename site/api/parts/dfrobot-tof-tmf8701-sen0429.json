@@ -1,0 +1,161 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-tof-tmf8701-sen0429",
+  "name": "DFRobot Fermion TMF8701 ToF distance sensor (SEN0429)",
+  "category": "sensor",
+  "summary": "A 21 x 14.5 mm TMF8701 time-of-flight sensor on an 8-pin I2C breakout. It senses proximity from 1 to 10 cm and ranging from 10 to 60 cm, and runs from 2.7 V to 3.3 V.",
+  "interfaces": [
+   "I2C",
+   "Interrupt"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "2.7~3.3V (wiki)"
+   ],
+   [
+    "Operating current",
+    "<1.5mA (wiki)"
+   ],
+   [
+    "Proximity detection range",
+    "1-10cm (wiki)"
+   ],
+   [
+    "Distance sensing range",
+    "10-60cm (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "-30 ~70℃ (wiki)"
+   ],
+   [
+    "Communication interface",
+    "Breakout 2.54mm-8Pin I2C (wiki)"
+   ],
+   [
+    "Dimension",
+    "21×14.5mm/0.83×0.57inch (wiki)"
+   ],
+   [
+    "Mounting hole pitch",
+    "17mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "Power +",
+    "kind": "power",
+    "text": "+ (wiki pin table: VCC). Operating voltage 2.7~3.3V.",
+    "tags": [],
+    "accepts": [
+     2.7,
+     3.3
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "Power -",
+    "kind": "gnd",
+    "text": "- (wiki pin table: GND).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "I2C clock",
+    "kind": "io",
+    "text": "Clock line (wiki pin table: SCL).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "I2C data",
+    "kind": "io",
+    "text": "Data line (wiki pin table: SDA).",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "Interrupt",
+    "kind": "sig_out",
+    "text": "Alert Interrupt (wiki pin table: INT).",
+    "tags": []
+   },
+   {
+    "id": "EN",
+    "name": "Reset / enable",
+    "kind": "io",
+    "text": "Reset (wiki pin table: EN).",
+    "tags": []
+   },
+   {
+    "id": "PIN0",
+    "name": "Interrupt output 0",
+    "kind": "sig_out",
+    "text": "Interrupt output pin0 (wiki pin table: PIN0).",
+    "tags": []
+   },
+   {
+    "id": "PIN1",
+    "name": "Interrupt output 1",
+    "kind": "sig_out",
+    "text": "Interrupt output pin1 (wiki pin table: PIN1).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "tmf_chip",
+    "name": "TMF8701 ToF chip",
+    "text": "The time-of-flight sensor chip. It works from 2.7 V to 3.3 V (wiki)."
+   },
+   {
+    "id": "tmf_window",
+    "name": "Optical window",
+    "text": "The window the emitter and receiver look through."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives an operating voltage of 2.7~3.3V. Power it from the Uno's 3V3 pin, not 5V.",
+   "The wiki gives a proximity range of 1-10cm and a distance range of 10-60cm.",
+   "The wiki lists INT, PIN0 and PIN1 as interrupt outputs. The I2C scan finds the sensor on its address."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0429 wiki",
+    "url": "https://wiki.dfrobot.com/sen0429/",
+    "used_for": "specs (2.7~3.3V, <1.5mA, 1-10cm, 10-60cm, -30 ~70℃, Breakout 2.54mm-8Pin I2C, 21×14.5mm, 17mm), pin table (VCC, GND, SCL, SDA, INT, EN, PIN0, PIN1)"
+   }
+  ],
+  "model_notes": "Voltage, current, ranges, temperature, interface and dimension are from the wiki's specification table; the eight pins and their order are from its pin table. The chip and window are shapes placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus for the TMF8701",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_tmf8701/scan_tmf8701.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-tof-tmf8701-sen0429/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-tof-tmf8701-sen0429/model.glb"
+ }
+}

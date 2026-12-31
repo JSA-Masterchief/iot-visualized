@@ -1,0 +1,159 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-co2-uart-sen0220",
+  "name": "DFRobot UART infrared CO2 sensor (SEN0220)",
+  "category": "sensor",
+  "summary": "A 21 x 27 mm infrared CO2 sensor that reports over a serial UART. It reads 0 to 50000 ppm and needs a 3-minute warm-up.",
+  "interfaces": [
+   "UART"
+  ],
+  "specs": [
+   [
+    "Gas detection",
+    "Carbon Dioxide (CO2) (wiki)"
+   ],
+   [
+    "Operating voltage",
+    "4.5 ~ 5.5V DC (wiki)"
+   ],
+   [
+    "Average current",
+    "<85mA (wiki)"
+   ],
+   [
+    "Output signal",
+    "UART (wiki)"
+   ],
+   [
+    "Measuring range",
+    "0 ~ 50000ppm (wiki)"
+   ],
+   [
+    "Accuracy",
+    "+/- (50ppm + 5% reading) (wiki)"
+   ],
+   [
+    "Preheating time",
+    "3min (wiki)"
+   ],
+   [
+    "Response time",
+    "T90 < 30s (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "0 ~ 50 C (wiki)"
+   ],
+   [
+    "Operating humidity",
+    "0 ~ 95% RH, no condensation (wiki)"
+   ],
+   [
+    "Service life",
+    ">5 years (wiki)"
+   ],
+   [
+    "Board dimension",
+    "21 * 27.11 mm (wiki)"
+   ],
+   [
+    "Weight",
+    "42 g (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "RX",
+    "name": "RX",
+    "kind": "uart",
+    "text": "Sensor serial receive (wiki pinout 1). Connect to the Uno's TX side through the crossover rule: the Uno TX goes to this pin.",
+    "tags": []
+   },
+   {
+    "id": "TX",
+    "name": "TX",
+    "kind": "uart",
+    "text": "Sensor serial transmit (wiki pinout 2). Connect to the Uno's RX side.",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (wiki pinout 3).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power, 4.5 V to 5.5 V DC (wiki specification table: Operating Voltage 4.5 ~ 5.5V DC).",
+    "tags": [],
+    "accepts": [
+     4.5,
+     5.5
+    ]
+   },
+   {
+    "id": "DET",
+    "name": "Detector connection",
+    "kind": "io",
+    "text": "Detector connection (wiki pinout 5). The wiki gives no further detail on this pin.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "optical_cell",
+    "name": "Optical cell",
+    "text": "The infrared gas cell. Its reading only settles after the 3-minute warm-up the wiki gives."
+   },
+   {
+    "id": "driver_ic",
+    "name": "Driver chip",
+    "text": "The board's electronics that drive the infrared source and read the detector."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives a 3-minute preheat. Readings taken in the first minutes are not valid.",
+   "The serial lines cross: the sensor's TX goes to the Uno's RX side and the sensor's RX to the Uno's TX side. Mirror the wiring on the Uno when you change boards.",
+   "The wiki gives 4.5 V to 5.5 V. The Uno's 5 V pin is inside the range, the 3V3 pin is not."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "TX",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "RX",
+    "to": "arduino-uno-r3:D3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0220 UART CO2 sensor wiki",
+    "url": "https://wiki.dfrobot.com/sen0220/",
+    "used_for": "specs (CO2, 4.5 ~ 5.5V DC, <85mA, UART, 0 ~ 50000ppm, +/- (50ppm + 5%), 3min, T90 < 30s, 0 ~ 50 C, 0 ~ 95% RH, >5 years, 21 * 27.11 mm, 42 g), pinout table (1 RX, 2 TX, 3 GND, 4 VCC, 5 Detector connection)"
+   }
+  ],
+  "model_notes": "Board size (21 x 27.11 mm), supply, current, range, accuracy, preheat, response, environment, service life and the five pin names and numbers are from the wiki's specification table and pinout table. The optical cell and driver chip are simple shapes placed by eye.",
+  "code": {
+   "title": "Dump the CO2 sensor's serial bytes",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/dump_co2_uart/dump_co2_uart.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-co2-uart-sen0220/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-co2-uart-sen0220/model.glb"
+ }
+}

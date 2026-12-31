@@ -1,0 +1,185 @@
+{
+ "id": "sparkfun-energy-harvester-ltc3588",
+ "name": "Energy harvester breakout LTC3588 (SparkFun)",
+ "category": "power",
+ "summary": "A nanopower energy-harvesting power supply: it collects charge from a piezo element or a solar cell and delivers a steady 3.3 V (by default) for a small low-power load.",
+ "interfaces": [
+  "DC power"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Input operating range",
+   "2.7 V to 20 V (datasheet)"
+  ],
+  [
+   "Output voltages",
+   "1.8, 2.5, 3.3 or 3.6 V, selectable (product page)"
+  ],
+  [
+   "Output current",
+   "up to 100 mA continuous (product page)"
+  ],
+  [
+   "Quiescent current",
+   "950 nA in regulation, 450 nA in UVLO (datasheet)"
+  ],
+  [
+   "Input clamp",
+   "20 V (product page)"
+  ],
+  [
+   "Board",
+   "20.32 x 12.7 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Regulated output (VOUT): 3.3 V as shipped, selectable to 1.8, 2.5 or 3.6 V (product page). Up to 100 mA.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_out",
+   "text": "Silkscreen EN; schematic net to the chip's PGOOD: high when VOUT is above 92% of target, referenced to the VOUT rail (datasheet).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "sig_in",
+   "text": "Output voltage select bit D1 (datasheet): tie high to VIN2 or low to GND. Normally set by the solder jumper.",
+   "tags": []
+  },
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "sig_in",
+   "text": "Output voltage select bit D0 (datasheet): tie high to VIN2 or low to GND. Normally set by the solder jumper.",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Rectified input voltage (VIN): 2.7 V to 20 V operating (datasheet), clamped to 20 V.",
+   "tags": [],
+   "accepts": [
+    2.7,
+    20
+   ]
+  },
+  {
+   "id": "PZ2",
+   "name": "PZ2",
+   "kind": "lead",
+   "text": "Piezo or other AC source input 2 (PZ2, datasheet); used together with PZ1.",
+   "tags": []
+  },
+  {
+   "id": "PZ1",
+   "name": "PZ1",
+   "kind": "lead",
+   "text": "Piezo or other AC source input 1 (PZ1, datasheet); used together with PZ2.",
+   "tags": []
+  },
+  {
+   "id": "GND_B",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "GND_C",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "LTC3588",
+   "text": "The LTC3588-1 from Linear Technology: a piezoelectric energy harvesting power supply with a hysteretic buck converter (product page)."
+  }
+ ],
+ "gotchas": [
+  "The board comes set to 3.3 V output (product page). D0 and D1 are set by two solder jumpers; D0 and D1 must each be tied high to VIN2 or low to GND (datasheet).",
+  "The input is clamped to 20 V by a shunt, up to 25 mA, so a source that can supply more current will overheat it (datasheet).",
+  "The VCC pin is the regulated output (the chip's VOUT), not an input. EN on the silkscreen is the chip's PGOOD output, high when the output is above 92% of its target (datasheet).",
+  "For a piezo element use PZ1 and PZ2 (they feed a full-wave bridge); for a DC or solar source use VIN (product page)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Energy_Harvester_Breakout-LTC3588.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The inductor and capacitors are drawn as simple boxes. The two output-select solder jumpers are not modelled as pins.",
+ "sources": [
+  {
+   "label": "SparkFun product 9946: Energy harvester breakout LTC3588 (SparkFun)",
+   "url": "https://www.sparkfun.com/products/9946",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Energy_Harvester_Breakout-LTC3588.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/Energy_Harvester_Breakout-LTC3588/bc2d0ff7491171c5d922b5caa85ce6d91347c837/Hardware/SparkFun_Energy_Harvester_Breakout-LTC3588.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: Energy_Harvester_Breakout-LTC3588",
+   "url": "https://github.com/sparkfun/Energy_Harvester_Breakout-LTC3588",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Linear Technology LTC3588-1 datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/datasheets/BreakoutBoards/35881fc.pdf",
+   "used_for": "pins, PGOOD, input range, output selection"
+  },
+  {
+   "label": "SparkFun Energy Harvester schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/3/7/e/2/6/energy_harvester-v12.pdf",
+   "used_for": "header pins and jumpers"
+  },
+  {
+   "label": "SparkFun Energy Harvester Eagle schematic",
+   "url": "https://raw.githubusercontent.com/sparkfun/Energy_Harvester_Breakout-LTC3588/bc2d0ff7491171c5d922b5caa85ce6d91347c837/Hardware/SparkFun_Energy_Harvester_Breakout-LTC3588.sch",
+   "used_for": "net names: VCC (VOUT), EN (PGOOD), D0, D1"
+  }
+ ],
+ "code": {
+  "title": "Watch the power-good output",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_pgood/read_pgood.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "EN",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+"""U3V50ALV adjustable step-up regulator (Pololu 2570). Units: mm. Z up, board bottom at z=0."""
+import kit, fam
+kit.start()
+P = kit.palette()
+BT = 1.6
+kit.box("pcb", 48.0, 15.0, BT, 0, 0, 0, kit.mat("pcb", (0.04, 0.32, 0.1), 0, .5), 0.0)
+kit.cyl("pad", 0.85, 0.04, -21.000, 4.700, BT, P["gold"], 20)
+kit.pin_anchor("GND_L", -23.500, 4.700, BT + 0.8)
+kit.cyl("pad", 0.85, 0.04, -21.000, -0.300, BT, P["gold"], 20)
+kit.pin_anchor("VIN", -23.500, -0.300, BT + 0.8)
+kit.cyl("pad", 0.85, 0.04, -15.700, -6.000, BT, P["gold"], 20)
+kit.pin_anchor("ENABLE", -15.700, -8.500, BT + 0.8)
+kit.cyl("pad", 0.85, 0.04, 21.300, 0.200, BT, P["gold"], 20)
+kit.pin_anchor("GND_R", 23.800, 0.200, BT + 0.8)
+kit.cyl("pad", 0.85, 0.04, 21.300, -4.500, BT, P["gold"], 20)
+kit.pin_anchor("VOUT", 23.800, -4.500, BT + 0.8)
+kit.box("boost", 4.0, 4.0, 0.9, 4.0, 0.0, BT, P["ic"], 0.05)
+kit.box("coil", 14.0, 11.0, 7.0, -9.0, 0.0, BT, P["ic"], 0.05)
+kit.part_anchor("boost", 4.0, 0.0, 2.5)
+kit.part_anchor("coil", -9.0, 0.0, 8.6)
+kit.part_anchor("pot", 7.0, -5.0, 3.6)
+kit.export()

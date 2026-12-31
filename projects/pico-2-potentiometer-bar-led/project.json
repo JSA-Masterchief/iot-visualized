@@ -1,0 +1,39 @@
+{
+  "id": "pico-2-potentiometer-bar-led",
+  "title": "Five-LED level bar from a knob",
+  "summary": "A potentiometer lights a bar of five LEDs, one more LED for each fifth of the knob's travel, like a volume bar.",
+  "level": "beginner",
+  "board": "raspberry-pi-pico-2",
+  "parts": [
+    {"ref": "knob", "id": "potentiometer"},
+    {"ref": "led1", "id": "led-5mm"},
+    {"ref": "led2", "id": "led-5mm"},
+    {"ref": "led3", "id": "led-5mm"},
+    {"ref": "led4", "id": "led-5mm"},
+    {"ref": "led5", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "knob:CCW", "to": "GND_3"},
+    {"from": "knob:CW", "to": "3V3"},
+    {"from": "knob:WIPER", "to": "GP26"},
+    {"from": "led1:A", "to": "GP10", "via": "220 Ohm"},
+    {"from": "led1:K", "to": "GND_8"},
+    {"from": "led2:A", "to": "GP11", "via": "220 Ohm"},
+    {"from": "led2:K", "to": "GND_8"},
+    {"from": "led3:A", "to": "GP12", "via": "220 Ohm"},
+    {"from": "led3:K", "to": "GND_8"},
+    {"from": "led4:A", "to": "GP13", "via": "220 Ohm"},
+    {"from": "led4:K", "to": "GND_8"},
+    {"from": "led5:A", "to": "GP14", "via": "220 Ohm"},
+    {"from": "led5:K", "to": "GND_8"}
+  ],
+  "steps": [
+    "Wire the knob: CCW to GND (pin 3), CW to 3V3 (pin 36), wiper to GP26 (pin 31).",
+    "Wire the five LEDs: each anode goes to its pin through 220 Ohm (LED 1 to GP10, LED 2 to GP11, LED 3 to GP12, LED 4 to GP13, LED 5 to GP14). All five cathodes go to GND (pin 8).",
+    "Select Raspberry Pi Pico 2 (rp2040:rp2040:rpipico2) and upload. No library is needed.",
+    "Turn the knob to the far left: no LED is on. Turn it to the far right: all five light.",
+    "The bar climbs one LED for each fifth of the knob. Open the Serial Monitor at 115200 baud to see the raw value.",
+    "Next: change the sketch so the bar goes green for the first three LEDs and red for the last two."
+  ],
+  "code": {"file": "code/pot_bar/pot_bar.ino", "fqbn": "rp2040:rp2040:rpipico2", "libraries": []}
+}

@@ -1,0 +1,276 @@
+{
+ "id": "74hct221",
+ "name": "74HCT221 dual monostable multivibrator with reset (DIP-16)",
+ "category": "ic",
+ "summary": "Two monostable multivibrators with reset. Each makes a pulse whose length is set by an external resistor and capacitor. Only the first one is used here.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.5 V to 5.5 V (HCT)"
+  ],
+  [
+   "Inputs",
+   "TTL-compatible (VIL 0.8 V max, VIH 2 V min, datasheet)"
+  ],
+  [
+   "Trigger",
+   "A active LOW (falling edge), B active HIGH"
+  ],
+  [
+   "Timing",
+   "external R and C on the Cx and Rx/Cx pins"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "1AN",
+   "name": "1AN",
+   "kind": "sig_in",
+   "text": "Trigger 1, active LOW (falling edge starts the pulse when B is HIGH).",
+   "tags": [
+    "pin 1"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1B",
+   "name": "1B",
+   "kind": "sig_in",
+   "text": "Input 1B.",
+   "tags": [
+    "pin 2"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1RN",
+   "name": "1RN",
+   "kind": "sig_in",
+   "text": "Reset 1, active LOW. Tie HIGH to let the pulse run.",
+   "tags": [
+    "pin 3"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "1QN",
+   "name": "1QN",
+   "kind": "sig_out",
+   "text": "Output 1QN.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "2Q",
+   "name": "2Q",
+   "kind": "sig_out",
+   "text": "Output 2Q.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "2CX",
+   "name": "2CX",
+   "kind": "analog",
+   "text": "Analog switch or timing terminal 2CX.",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "2RCX",
+   "name": "2RCX",
+   "kind": "analog",
+   "text": "Analog switch or timing terminal 2RCX.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "2AN",
+   "name": "2AN",
+   "kind": "sig_in",
+   "text": "Input 2AN.",
+   "tags": [
+    "pin 9"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "2B",
+   "name": "2B",
+   "kind": "sig_in",
+   "text": "Input 2B.",
+   "tags": [
+    "pin 10"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "2RN",
+   "name": "2RN",
+   "kind": "sig_in",
+   "text": "Input 2RN.",
+   "tags": [
+    "pin 11"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "2QN",
+   "name": "2QN",
+   "kind": "sig_out",
+   "text": "Output 2QN.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "1Q",
+   "name": "1Q",
+   "kind": "sig_out",
+   "text": "Output 1Q.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "1CX",
+   "name": "1CX",
+   "kind": "analog",
+   "text": "Timing capacitor node 1 (external C between this pin and pin 15).",
+   "tags": [
+    "pin 14"
+   ]
+  },
+  {
+   "id": "1RCX",
+   "name": "1RCX",
+   "kind": "analog",
+   "text": "Timing resistor and capacitor node 1 (external R to VCC, C to pin 14).",
+   "tags": [
+    "pin 15"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply, 4.5 V to 5.5 V (HCT). Put a 100 nF capacitor between this pin and GND, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Two monostable cells with external timing pins and reset inputs."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "The pulse length is set by the external R and C on pins 14 and 15, which this model does not show. Fit them before you run the sketch.",
+  "Tie B (pin 2) HIGH for the falling-edge trigger on A, or the one-shot never fires.",
+  "Pin order is the same as the 74HCT123 monostable; the 221 has a different internal circuit and a different timing range."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD74HCT221 datasheet (pin drawing), checked against the 74HC part of the same function on this site.",
+ "sources": [
+  {
+   "label": "TI CD74HCT221 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hct221.pdf",
+   "used_for": "pin drawing (Pinout, top view), function table (A, B, R inputs), timing description (Rx, Cx)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Time a one-shot pulse",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/test_74hct221/test_74hct221.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "1AN",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "1Q",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "1B",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "1RN",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "2AN",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "2B",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "2RN",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  }
+ ]
+}

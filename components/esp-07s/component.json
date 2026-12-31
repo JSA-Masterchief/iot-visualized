@@ -1,0 +1,246 @@
+{
+ "id": "esp-07s",
+ "name": "ESP-07S (ESP8266 Wi-Fi module, 16 pads)",
+ "category": "wireless",
+ "summary": "A 16 x 17 mm ESP8266 module with 16 pads at 2 mm pitch and no flash pads: the same pin functions as the ESP-12F on a smaller board.",
+ "interfaces": [
+  "Wi-Fi",
+  "UART",
+  "SPI",
+  "I2C"
+ ],
+ "camera": [
+  20,
+  35,
+  30
+ ],
+ "specs": [
+  [
+   "Size",
+   "17.0 x 16.0 x 3.0 mm (+/-0.3) (manual Table 2.1)"
+  ],
+  [
+   "Pad pitch",
+   "2.0 mm (manual Table 2.1 pin spacing, Figure 2.5)"
+  ],
+  [
+   "SPI flash",
+   "32 Mbit (manual module selection table)"
+  ],
+  [
+   "Supply",
+   "3.0 V to 3.6 V, typical 3.3 V (manual Table 3.2)"
+  ],
+  [
+   "Temperature",
+   "-20 to 85 C operating (manual Table 3.2)"
+  ],
+  [
+   "Package",
+   "SMD-16 (manual module selection table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "ctl",
+   "text": "Reset pin, active low (manual Table 2.2). Pull it up to VCC; pulling it to GND resets the module.",
+   "tags": [
+    "pad 1"
+   ]
+  },
+  {
+   "id": "ADC",
+   "name": "ADC",
+   "kind": "analog",
+   "text": "10-bit analog input. The input range is 0 to 1 V (manual Table 2.2): feeding it 3.3 V directly is too much, use a divider.",
+   "tags": [
+    "pad 2"
+   ]
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "ctl",
+   "text": "Chip enable, active high (manual Table 2.2). Pull it up to VCC (the datasheet names it CH_PD).",
+   "tags": [
+    "pad 3"
+   ]
+  },
+  {
+   "id": "IO16",
+   "name": "IO16",
+   "kind": "io",
+   "text": "GPIO16: connect it to RST to wake from deep sleep (manual Table 2.2). 3.3 V logic.",
+   "tags": [
+    "pad 4"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "IO14",
+   "name": "IO14",
+   "kind": "io",
+   "text": "GPIO14; HSPI_CLK, IR_T, I2C_SCL (manual Table 2.2). 3.3 V logic.",
+   "tags": [
+    "pad 5"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "IO12",
+   "name": "IO12",
+   "kind": "io",
+   "text": "GPIO12; HSPI_MISO (manual Table 2.2). 3.3 V logic.",
+   "tags": [
+    "pad 6"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "IO13",
+   "name": "IO13",
+   "kind": "io",
+   "text": "GPIO13; HSPI_MOSI; UART0_CTS (manual Table 2.2). 3.3 V logic.",
+   "tags": [
+    "pad 7"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Module power supply, 3.0 V to 3.6 V, typically 3.3 V (manual Table 3.2). It needs a supply that can give more than 500 mA peaks (ESP-12F datasheet): a weak 3.3 V pin on a USB-serial adapter often resets the module.",
+   "tags": [
+    "pad 8",
+    "3.0-3.6 V"
+   ],
+   "accepts": [
+    3.0,
+    3.6
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pad 9"
+   ]
+  },
+  {
+   "id": "IO15",
+   "name": "IO15",
+   "kind": "strap",
+   "text": "GPIO15; HSPI_CS, U0_RTS, I2S_BCK (manual Table 2.2). 3.3 V logic. Must be LOW at boot (manual Table 2.3).",
+   "tags": [
+    "pad 10"
+   ],
+   "drives_v": 3.3,
+   "warn": true
+  },
+  {
+   "id": "IO2",
+   "name": "IO2",
+   "kind": "strap",
+   "text": "GPIO2; U1_TXD, I2C_SDA, I2S_WS (manual Table 2.2). 3.3 V logic. Must be HIGH at boot (manual Table 2.3).",
+   "tags": [
+    "pad 11"
+   ],
+   "drives_v": 3.3,
+   "warn": true
+  },
+  {
+   "id": "IO0",
+   "name": "IO0",
+   "kind": "strap",
+   "text": "GPIO0; HSPI_MISO, I2S_DATA (manual Table 2.2). 3.3 V logic. Low at reset enters download mode (manual Table 2.3).",
+   "tags": [
+    "pad 12"
+   ],
+   "drives_v": 3.3,
+   "warn": true
+  },
+  {
+   "id": "IO4",
+   "name": "IO4",
+   "kind": "io",
+   "text": "GPIO4 (manual Table 2.2). 3.3 V logic.",
+   "tags": [
+    "pad 13"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "IO5",
+   "name": "IO5",
+   "kind": "io",
+   "text": "GPIO5; IR_R (manual Table 2.2). 3.3 V logic.",
+   "tags": [
+    "pad 14"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "RXD",
+   "name": "RXD",
+   "kind": "io",
+   "text": "UART0 receive, GPIO3; I2S_DATA (manual Table 2.2). 3.3 V logic. Connect it to the TX of a USB-serial adapter.",
+   "tags": [
+    "pad 15"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "TXD",
+   "name": "TXD",
+   "kind": "io",
+   "text": "UART0 transmit, GPIO1 (manual Table 2.2). 3.3 V logic. Connect it to the RX of a USB-serial adapter.",
+   "tags": [
+    "pad 16"
+   ],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "can",
+   "name": "Metal shield can",
+   "text": "The tin can over the ESP8266 chip, the flash and the crystal."
+  },
+  {
+   "id": "pads",
+   "name": "Castellated pads",
+   "text": "16 pads at 2 mm pitch, 8 down each side. Pin 1 (RST) is top left, pin 9 (GND) is bottom right, pin 16 (TXD) top right."
+  }
+ ],
+ "gotchas": [
+  "3.3 V part: no Uno wiring; the supply is 3.0 V to 3.6 V (manual Table 3.2) and the pins are not 5 V tolerant.",
+  "Pad numbers 1 to 16 here are not the ESP-12F numbers: ESP-07S GND is pad 9, the ESP-12F's GND is pad 15 (manual Table 2.2). Use the right footprint.",
+  "GPIO15 low and GPIO2 high at boot; GPIO0 low at reset enters download mode (manual Table 2.3).",
+  "ADC input range is 0 to 1 V only."
+ ],
+ "model_notes": "Pad pitch (2 mm), span (14 mm) and the 16 x 17 mm outline come from the manual's Figure 2.5; pad size and column x position from KiCad's ESP-07 footprint (the ESP-07S pad column positions are assumed to be the same, approximate). The antenna (ceramic or U.FL connector, per the variant) is not modelled; the shield can is approximate.",
+ "sources": [
+  {
+   "label": "Ai-Thinker ESP-01/07/12 Series Modules User's Manual V1.3 (PDF)",
+   "url": "https://home-assistant-guide.com/wp-content/uploads/2021/04/ESP-01_ESP-07_ESP-12_Series_User_Manual_V1.3.pdf",
+   "used_for": "Table 2.2 pin definitions (07S column), Figure 2.5 ESP-07S pin dimensions (16 x 17 mm, 2 mm pitch), Tables 2.1, 2.3, 3.2"
+  },
+  {
+   "label": "KiCad footprint ESP-07",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/RF_Module.pretty/ESP-07.kicad_mod",
+   "used_for": "pad size 2.5 x 1.0 mm and column x position (the ESP-07S pad span 14 mm and pitch 2 mm are from the manual figure)"
+  }
+ ],
+ "code": {
+  "title": "Blink an LED and print the chip ID",
+  "fqbn": "esp8266:esp8266:generic",
+  "libraries": [],
+  "file": "code/esp_07s_blink/esp_07s_blink.ino"
+ },
+ "logic_v": 3.3
+}

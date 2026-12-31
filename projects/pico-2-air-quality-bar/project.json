@@ -1,0 +1,41 @@
+{
+  "id": "pico-2-air-quality-bar",
+  "title": "CO2 meter with a NeoPixel bar and an alarm",
+  "summary": "An SCD41 reads CO2 every five seconds. An 8-pixel NeoPixel bar turns from green to red as the room gets stuffy, the OLED shows the number, and a buzzer sounds above 1500 ppm.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico-2",
+  "parts": [
+    {"ref": "co2", "id": "adafruit-scd41"},
+    {"ref": "bar", "id": "dfrobot-ws2812-rgb"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "page", "id": "push-button"},
+    {"ref": "alarm", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "co2:VIN", "to": "3V3"},
+    {"from": "co2:GND", "to": "GND_3"},
+    {"from": "co2:SCL", "to": "GP5"},
+    {"from": "co2:SDA", "to": "GP4"},
+    {"from": "bar:VCC", "to": "3V3"},
+    {"from": "bar:GND", "to": "GND_8"},
+    {"from": "bar:DI", "to": "GP2"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_8"},
+    {"from": "screen:SCL", "to": "GP5"},
+    {"from": "screen:SDA", "to": "GP4"},
+    {"from": "page:1a", "to": "GP14"},
+    {"from": "page:2b", "to": "GND_13"},
+    {"from": "alarm:PLUS", "to": "GP15"},
+    {"from": "alarm:MINUS", "to": "GND_13"}
+  ],
+  "steps": [
+    "Wire the SCD41 on the I2C0 bus: VIN to 3V3 (pin 36), GND to GND (pin 3), SCL to GP5 (pin 7), SDA to GP4 (pin 6). The SCD41 draws short current peaks, so use a supply that can give 200 mA.",
+    "Wire the NeoPixel module: VCC to 3V3, GND to GND (pin 8), DI to GP2 (pin 4). The module's DO pin stays free, because you can chain a longer strip from it later.",
+    "Wire the OLED to the same bus: VIN to 3V3, GND to GND, SCL to GP5, SDA to GP4. Wire the page button: leg 1a to GP14 (pin 19), leg 2b to GND (pin 13).",
+    "Wire the buzzer: PLUS to GP15 (pin 20), MINUS to GND (pin 13).",
+    "Install Sensirion I2C SCD4x, Adafruit NeoPixel, Adafruit SSD1306 and Adafruit GFX Library. Select Raspberry Pi Pico 2 (rp2040:rp2040:rpipico2) and upload. The first reading takes about 5 seconds.",
+    "Breathe near the sensor. The bar fills green, then yellow, then red as the CO2 rises. Above 1500 ppm the buzzer beeps.",
+    "Next: press the button to switch the screen between CO2 and temperature, then open a window and watch the number fall."
+  ],
+  "code": {"file": "code/air_quality_bar/air_quality_bar.ino", "fqbn": "rp2040:rp2040:rpipico2", "libraries": ["Sensirion I2C SCD4x", "Adafruit NeoPixel", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

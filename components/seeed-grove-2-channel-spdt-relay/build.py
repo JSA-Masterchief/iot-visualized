@@ -1,0 +1,26 @@
+"""Seeed Grove 2-channel SPDT relay. Units: mm. Z up, board bottom at z=0."""
+import kit, fam
+kit.start()
+P = kit.palette()
+BT = 1.6
+kit.box("pcb", 60.0, 40.0, BT, 0, 0, 0, kit.mat("pcb_grove_green", (0.04, 0.32, 0.1), 0, .5), 0.0)
+kit.box("grove_housing", 10.0, 5.0, 6.0, 0, -16.3, BT, P["white"], 0.2)
+kit.box("grove_pin", 0.6, 0.6, 6.2, -3.0, -16.3, BT, P["gold"], 0.05)
+kit.pin_anchor("GND", -3.0, -16.3, BT + 6.4)
+kit.box("grove_pin", 0.6, 0.6, 6.2, -1.0, -16.3, BT, P["gold"], 0.05)
+kit.pin_anchor("VCC", -1.0, -16.3, BT + 6.4)
+kit.box("grove_pin", 0.6, 0.6, 6.2, 1.0, -16.3, BT, P["gold"], 0.05)
+kit.pin_anchor("SIG2", 1.0, -16.3, BT + 6.4)
+kit.box("grove_pin", 0.6, 0.6, 6.2, 3.0, -16.3, BT, P["gold"], 0.05)
+kit.pin_anchor("SIG1", 3.0, -16.3, BT + 6.4)
+kit.box("relay2_body_a", 18.0, 18.0, 16.0, -12, 8, BT, P["red"], 0.6)
+kit.box("relay2_body_b", 18.0, 18.0, 16.0, 12, 8, BT, P["red"], 0.6)
+kit.pin_anchor("COM1", -16, 22, BT + 2.0)
+kit.pin_anchor("NO1", -12, 22, BT + 2.0)
+kit.pin_anchor("NC1", -8, 22, BT + 2.0)
+kit.pin_anchor("COM2", 8, 22, BT + 2.0)
+kit.pin_anchor("NO2", 12, 22, BT + 2.0)
+kit.pin_anchor("NC2", 16, 22, BT + 2.0)
+kit.part_anchor("spdt2", 0, 8, BT + 17.0)
+# W9 review: Grove socket and outline from Seeed's Grove_System wiki drawings
+kit.export()

@@ -1,0 +1,127 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-ky-024",
+  "name": "Joy-IT KY-024 linear Hall sensor module (SEN-KY024LM)",
+  "category": "sensor",
+  "summary": "A linear magnetic Hall sensor with an analog output that follows the magnetic field, and a digital output. Good for detecting a magnet's presence or its strength.",
+  "interfaces": [
+   "Analog",
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3 V - 5 V (datasheet)"
+   ],
+   [
+    "Voltage levels",
+    "3,3 V / 5 V (datasheet)"
+   ],
+   [
+    "Colour",
+    "red (datasheet)"
+   ],
+   [
+    "Dimensions",
+    "45 x 15 x 14 mm (datasheet)"
+   ],
+   [
+    "Sensing element",
+    "49E Hall sensor (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "analog",
+    "text": "Analog output. Its voltage follows the magnetic field (manual: pin A0 to analog input).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "G",
+    "kind": "gnd",
+    "text": "Ground (manual: GND).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Supply (manual: 5 V). Datasheet operating voltage 3 V - 5 V.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "D0",
+    "name": "D0",
+    "kind": "sig_out",
+    "text": "Digital output. Manual wiring: pin 7. Its logic level follows the supply (datasheet: 3,3 V / 5 V voltage levels).",
+    "tags": [],
+    "drives_v": "vcc"
+   }
+  ],
+  "parts": [
+   {
+    "id": "hall_sensor",
+    "name": "Hall sensor element",
+    "text": "The 49E-type linear Hall sensor. Drawn as a simple chip (datasheet: based on a 49E Hall sensor)."
+   },
+   {
+    "id": "pot_threshold",
+    "name": "Sensitivity potentiometer",
+    "text": "The blue potentiometer on the board, drawn as a simple block. The manual does not describe what it sets; check the board."
+   }
+  ],
+  "gotchas": [
+   "The digital output's trigger point is set on the board. Turn the potentiometer and watch the D0 LED.",
+   "The analog output needs a 5 V reference to read volts; the sketch assumes 5 V and a 10-bit ADC.",
+   "The sensor reacts to a magnet's field, so keep steel parts away when you test it."
+  ],
+  "wiring": [
+   {
+    "pin": "A0",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "D0",
+    "to": "arduino-uno-r3:D7"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT KY-024 manual (SEN-KY024LM)",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-KY024LM/SEN-KY024LM_Manual_2024-04-24.pdf",
+    "used_for": "pin list (A0, GND, 5 V, Pin 7 to D0) and sketch pins A0 and 7"
+   },
+   {
+    "label": "Joy-IT KY-024 datasheet (SEN-KY024LM)",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-KY024LM/SEN-KY024LM_Datasheet_2021-02-23.pdf",
+    "used_for": "specs (3 V - 5 V, 3,3 V / 5 V, red, 45 x 15 x 14 mm, 49E Hall sensor)"
+   }
+  ],
+  "model_notes": "Pin order (A0, G, +, D0) is the order of the labels on the module, as printed in the manual's Arduino wiring table (A0, GND, 5 V, Pin 7). Specs (3 V - 5 V, 3,3 V / 5 V levels, 45 x 15 x 14 mm, 49E Hall sensor) are from the datasheet. The Hall element and potentiometer are placed by eye.",
+  "code": {
+   "title": "Read the KY-024 Hall sensor on A0 and D7",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_hall/read_hall.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-024/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-024/model.glb"
+ }
+}

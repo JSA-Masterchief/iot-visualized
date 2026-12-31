@@ -1,0 +1,127 @@
+{
+  "id": "leonardo-press-counter-lcd",
+  "title": "Three-button counter with saved totals",
+  "summary": "Three buttons each keep a count on a 16x2 LCD. The totals are saved to EEPROM every few presses, so they survive a power cut. A long press resets them.",
+  "level": "advanced",
+  "board": "arduino-leonardo",
+  "parts": [
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "b1",
+      "id": "push-button"
+    },
+    {
+      "ref": "b2",
+      "id": "push-button"
+    },
+    {
+      "ref": "b3",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "b1:1a",
+      "to": "A0"
+    },
+    {
+      "from": "b1:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "b2:1a",
+      "to": "A1"
+    },
+    {
+      "from": "b2:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "b3:1a",
+      "to": "A2"
+    },
+    {
+      "from": "b3:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D8"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D9"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D6"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D7"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the 16x2 LCD: RS to D8, E to D9, D4 to D7 on D4 to D7, VSS to GND_1, VDD to 5V, RW tied to GND_2, backlight through 220 Ohm to 5V, K to GND_3.",
+    "Wire the contrast pot: ends to GND_3 and 5V, wiper to V0. Turn it until the text shows.",
+    "Wire the three buttons: A0, A1 and A2 each to one leg, and the diagonal leg of each to GND_2. They use the internal pull-ups.",
+    "Upload counter.ino. The LCD shows three counts at zero. Press each button: its count goes up by one.",
+    "Power the board off and on: the counts are still there, because the sketch saves them to EEPROM every 10 presses.",
+    "Hold button 3 for 2 seconds to reset all three counts to zero.",
+    "Next: change SAVE_EVERY to 1 to save on every press, and count how this affects the EEPROM's life."
+  ],
+  "code": {
+    "file": "code/leonardo_press_counter_lcd/leonardo_press_counter_lcd.ino",
+    "fqbn": "arduino:avr:leonardo",
+    "libraries": []
+  }
+}

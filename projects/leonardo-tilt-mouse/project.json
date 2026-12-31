@@ -1,0 +1,71 @@
+{
+  "id": "leonardo-tilt-mouse",
+  "title": "Tilt mouse with an accelerometer",
+  "summary": "Tilt a small ADXL345 breakout to steer the mouse pointer. A button clicks, and a long press pauses tilt control so you can put the board down.",
+  "level": "intermediate",
+  "board": "arduino-leonardo",
+  "parts": [
+    {
+      "ref": "acc",
+      "id": "adxl345"
+    },
+    {
+      "ref": "click",
+      "id": "push-button"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "acc:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "acc:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "acc:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "acc:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "click:1a",
+      "to": "D2"
+    },
+    {
+      "from": "click:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "led:A",
+      "to": "D3",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the ADXL345: VIN to 5V, GND to GND_1, SCL to the board's SCL pin and SDA to its SDA pin. Use the two pins marked SDA and SCL, not the analog pins.",
+    "Wire the click button from D2 to GND_2 and the LED on D3 through 220 Ohm to GND_2.",
+    "Upload tilt_mouse.ino with the board flat on the desk. The LED is on while tilt control is active.",
+    "Tilt the breakout forward and back, then left and right: the pointer moves in that direction. Flat on the desk, it should stay still.",
+    "Press the button for a click. Hold it for more than a second to pause tilt control: the LED goes off and the pointer stops.",
+    "Next: change TILT_RANGE in the sketch. A smaller number makes the pointer quicker to move."
+  ],
+  "code": {
+    "file": "code/leonardo_tilt_mouse/leonardo_tilt_mouse.ino",
+    "fqbn": "arduino:avr:leonardo",
+    "libraries": [
+      "Mouse"
+    ]
+  }
+}

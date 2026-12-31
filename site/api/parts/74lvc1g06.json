@@ -1,0 +1,142 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74lvc1g06",
+  "name": "SN74LVC1G06 single inverter, open-drain output (SOT-23-5, DBV)",
+  "category": "ic",
+  "summary": "Single inverter with an open-drain output in a 5-pin package. Y is LOW when A is HIGH; when A is LOW, Y is high impedance.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Supply",
+    "1.65 V to 5.5 V (datasheet recommended range)"
+   ],
+   [
+    "Logic family",
+    "LVC (low-voltage CMOS)"
+   ],
+   [
+    "Output",
+    "Open drain, VO 0 V to 5.5 V (datasheet Recommended Operating Conditions)"
+   ],
+   [
+    "Function",
+    "Y = NOT A (L: Hi-Z, H: L, function table)"
+   ],
+   [
+    "Package",
+    "SOT-23-5"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "No internal connection. Leave it open.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "A",
+    "kind": "sig_in",
+    "text": "Logic input. Any voltage from GND up to the supply is read as a 0 or 1 by the device's input thresholds.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "Y",
+    "name": "Y",
+    "kind": "sig_out",
+    "text": "Open-drain output. It pulls LOW when A is HIGH and is high impedance when A is LOW; a pull-up holds it HIGH.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 1.65 V to 5.5 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND, close to the chip.",
+    "tags": [
+     "pin 5"
+    ],
+    "accepts": [
+     1.65,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "One CMOS inverter whose output stage is an open-drain NMOS (no pull-up device)."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "Open drain: the output can only pull LOW. The sketch uses the Uno's internal pull-up on Y, which holds Y HIGH when A is LOW.",
+   "Pin 1 is not connected. Pins 2 to 5 are A, GND, Y, VCC."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "A",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "Y",
+    "to": "arduino-uno-r3:D3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI SN74LVC1G06 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g06.pdf",
+    "used_for": "pin table (Pin Functions, DBV column), function table, Recommended Operating Conditions (VCC, VO)"
+   },
+   {
+    "label": "KiCad footprint SOT-23-5",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's SOT-23-5 footprint (exact pad geometry). The body is the nominal SOT-23-5 outline; the marking and the exact lead shape are approximate. Pin numbers and names follow the TI datasheet's Pin Functions table.",
+  "code": {
+   "title": "Test an open-drain inverter",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/test_74lvc1g06/test_74lvc1g06.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74lvc1g06/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74lvc1g06/model.glb"
+ }
+}

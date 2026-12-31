@@ -1,0 +1,145 @@
+{
+ "id": "dfrobot-k-type-thermocouple-i2c",
+ "name": "DFRobot Gravity I2C K-type thermocouple module (DFR0558)",
+ "category": "sensor",
+ "summary": "A 44 x 22 mm module that reads a K-type thermocouple probe over I2C. The probe runs from -270 C to 1372 C, and the module reports the reading digitally.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Input voltage (VCC)",
+   "3.3V~5.5V (wiki)"
+  ],
+  [
+   "Probe",
+   "K type thermocouple (wiki)"
+  ],
+  [
+   "Temperature range",
+   "-270 C to 1372 C (wiki)"
+  ],
+  [
+   "Resolution",
+   "0.25 C (wiki)"
+  ],
+  [
+   "Error",
+   "within +/-2 C (-200 C to 700 C), +/-4 C (700 C to 1350 C) (wiki)"
+  ],
+  [
+   "Interface",
+   "Gravity I2C, logic level 0-3.3V (wiki)"
+  ],
+  [
+   "Dimension",
+   "44.0 mm x 22.0 mm (wiki)"
+  ],
+  [
+   "Probe length / diameter",
+   "50mm / 4mm (wiki, probe sold with the module)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power VCC, 3.3V to 5.5V (wiki pinout 1 and specification table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Power GND (wiki pinout 2).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock signal (wiki pinout 3). Logic level 0-3.3V on the Gravity I2C line (wiki specification table).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data signal (wiki pinout 4). Logic level 0-3.3V on the Gravity I2C line (wiki specification table).",
+   "tags": []
+  },
+  {
+   "id": "TCN",
+   "name": "BLUE-",
+   "kind": "analog",
+   "text": "K-type thermocouple negative electrode (blue wire, wiki pinout 5).",
+   "tags": []
+  },
+  {
+   "id": "TCP",
+   "name": "RED+",
+   "kind": "analog",
+   "text": "K-type thermocouple positive electrode (red wire, wiki pinout 6).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "converter",
+   "name": "Digital converter",
+   "text": "The chip that reads the thermocouple voltage and sends the temperature over I2C."
+  },
+  {
+   "id": "probe_amp",
+   "name": "Thermocouple amplifier",
+   "text": "The analog front end that takes the BLUE- and RED+ leads from the probe."
+  }
+ ],
+ "gotchas": [
+  "The probe's leads are the BLUE- and RED+ pins. Connect them in polarity: the wiki names blue as negative and red as positive.",
+  "The wiki gives a logic level of 0-3.3V on the I2C pins. Use a module-to-Uno connection with the Uno's own pull-ups; if a 5V pull-up is used, check the level.",
+  "The wiki gives a 1.5 m wire length and a 50 mm probe with a 4 mm diameter. Keep the probe away from the module's board when measuring hot air."
+ ],
+ "model_notes": "Board size, supply, resolution, temperature range, error bands, interface and the six pin names are from the wiki's specification table and pinout table. The probe is a cable with a tip and is not drawn. The two chips are simple boxes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0558 K-type thermocouple I2C wiki",
+   "url": "https://wiki.dfrobot.com/dfr0558/",
+   "used_for": "specs (3.3V~5.5V, K type, -270 C to 1372 C, 0.25 C, +/-2 C and +/-4 C, 0-3.3V, 44.0 mm x 22.0 mm, probe 50mm, 4mm), pinout table (1 VCC, 2 GND, 3 SCL, 4 SDA, 5 BLUE-, 6 RED+)"
+  }
+ ],
+ "code": {
+  "title": "Print the thermocouple temperature",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_k_type/scan_k_type.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

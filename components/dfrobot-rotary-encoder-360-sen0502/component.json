@@ -1,0 +1,131 @@
+{
+ "id": "dfrobot-rotary-encoder-360-sen0502",
+ "name": "DFRobot Gravity 360-degree rotary encoder module (SEN0502)",
+ "category": "sensor",
+ "summary": "A 360-degree rotary encoder with 20 pulses per turn, on a Gravity I2C board. Up to four can share one bus through two Gravity connectors.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3V~5V (wiki)"
+  ],
+  [
+   "Total rotating angle",
+   "360° (wiki)"
+  ],
+  [
+   "Pulses per revolution",
+   "20 (wiki)"
+  ],
+  [
+   "Interface",
+   "two Gravity connectors; I2C (wiki)"
+  ],
+  [
+   "Cascadable device number",
+   "4 (wiki)"
+  ],
+  [
+   "Rotation lifespan",
+   "30000±200 Cycles (wiki)"
+  ],
+  [
+   "Contact resistance",
+   "≤100mΩ (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-30℃~+80℃ (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "Power +",
+   "kind": "power",
+   "text": "Power+ (wiki pin 1: VCC/+). Operating voltage 3.3V~5V.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "Power -",
+   "kind": "gnd",
+   "text": "Power- (wiki pin 2: GND/-).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "I2C clock",
+   "kind": "io",
+   "text": "I2C Clock line (wiki pin 3: SCL/C).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "I2C data",
+   "kind": "io",
+   "text": "I2C Data line (wiki pin 4: SDA/D).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "knob",
+   "name": "Rotary knob",
+   "text": "The 360-degree knob with 20 pulses per turn (wiki)."
+  },
+  {
+   "id": "enc_chip",
+   "name": "Encoder chip",
+   "text": "The chip that counts the pulses and answers on I2C."
+  }
+ ],
+ "gotchas": [
+  "The wiki says up to four of these can share one I2C bus, and it gives each a Gravity connector in and out.",
+  "The wiki gives 20 pulses per revolution and a rotation life of 30000 cycles.",
+  "The wiki gives no board size, so the outline is a placeholder."
+ ],
+ "model_notes": "Voltage, angle, pulses, interface, cascade count, lifespan, contact resistance and temperature are from the wiki's specification table; the four pins and their order are from its pinout table. The wiki gives no board size, so the outline is a placeholder. The knob and chip are shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0502 wiki",
+   "url": "https://wiki.dfrobot.com/sen0502/",
+   "used_for": "specs (3.3V~5V, 360°, 20, two Gravity connectors; I2C, 4, 30000±200 Cycles, ≤100mΩ, -30℃~+80℃), pinout table (1 VCC/+, 2 GND/-, 3 SCL/C, 4 SDA/D)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the encoder",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_rotary_360/scan_rotary_360.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

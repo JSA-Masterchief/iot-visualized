@@ -1,0 +1,127 @@
+{
+ "id": "dfrobot-lcd1602-rgb-i2c-dfr0554",
+ "name": "DFRobot Gravity I2C 16x2 LCD with RGB backlight V2.0 (DFR0554)",
+ "category": "display",
+ "summary": "A 16 x 2 character LCD with an RGB backlight on an I2C board, 87 x 32 mm. It runs from 3.3 V to 5 V and draws up to 60 mA.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3V~5.0V (wiki)"
+  ],
+  [
+   "Operating current",
+   "≤60mA (wiki)"
+  ],
+  [
+   "Display description",
+   "16*2 (wiki)"
+  ],
+  [
+   "Communication mode",
+   "IIC/I2C (wiki)"
+  ],
+  [
+   "Backlight",
+   "RGB can adjust backlight (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-20 to 70℃ (wiki)"
+  ],
+  [
+   "Dimension",
+   "87.0*32.0*13.0mm/3.43*1.26*0.51in (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "Power +",
+   "kind": "power",
+   "text": "Positive Pole (wiki pin 1: VCC). Operating voltage 3.3V~5.0V.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "Power -",
+   "kind": "gnd",
+   "text": "Negative Pole (wiki pin 2: GND).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "I2C clock",
+   "kind": "io",
+   "text": "IIC Clock Line (wiki pin 3: SCL).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "I2C data",
+   "kind": "io",
+   "text": "IIC Data Line (wiki pin 4: SDA).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "lcd_panel",
+   "name": "16x2 LCD panel",
+   "text": "The character display with the RGB backlight (wiki: 16*2, RGB can adjust backlight)."
+  },
+  {
+   "id": "lcd_driver",
+   "name": "I2C driver chip",
+   "text": "The chip that turns the I2C bytes into characters and drives the backlight."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives a current of up to 60 mA. That is within the Uno's 5 V supply.",
+  "The wiki gives an operating temperature of -20 to 70 degrees C and a storage temperature of -30 to 80 degrees C.",
+  "The wiki gives no I2C address in its table, so the scan in this sketch is the way to find it."
+ ],
+ "model_notes": "Voltage, current, display, interface, backlight, temperature and dimension are from the wiki's specification table; the four pins and their numbered order are from its pinout table. The LCD and driver are shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0554 wiki",
+   "url": "https://wiki.dfrobot.com/dfr0554/",
+   "used_for": "specs (3.3V~5.0V, ≤60mA, 16*2, IIC/I2C, RGB, -20 to 70℃, 87.0*32.0*13.0mm), pinout table (1 VCC, 2 GND, 3 SCL, 4 SDA)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the LCD",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_lcd_rgb/scan_lcd_rgb.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "id": "pololu-u5z9f12",
+ "name": "12V, 125mA Isolated Step-Up Voltage Regulator U5Z9F12 (Pololu 5767)",
+ "category": "power",
+ "summary": "Galvanically isolated 5 V to 12 V converter: 125 mA at 12 V, with the isolated 5 V and 10 V rails also brought out.",
+ "interfaces": [],
+ "camera": [
+  20,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Input",
+   "4.5 V to 5.5 V (product page)"
+  ],
+  [
+   "Output",
+   "12 V with 4% accuracy, up to 125 mA continuous when the other outputs are unused (product page)"
+  ],
+  [
+   "Isolated 5 V output",
+   "up to 300 mA continuous when the other outputs are unused (product page)"
+  ],
+  [
+   "Isolated 10 V output",
+   "up to 175 mA continuous when the other outputs are unused (product page)"
+  ],
+  [
+   "Isolation",
+   "3000 V RMS basic isolation rating, 820 V RMS maximum working isolation voltage (UCC33420, product page)"
+  ],
+  [
+   "No-load quiescent current",
+   "typically 10 mA (product page)"
+  ],
+  [
+   "Efficiency",
+   "typically 50% (product page)"
+  ],
+  [
+   "Boost switching frequency",
+   "about 1.6 MHz under heavy loads (product page)"
+  ],
+  [
+   "Size",
+   "0.45 x 1.0 in, breadboard-compatible 0.1 in pitch holes (product page)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "iso",
+   "name": "UCC33420 isolated DC-DC modules",
+   "text": "Texas Instruments isolated power module, two stacked in series, that crosses the isolation barrier (product page)."
+  },
+  {
+   "id": "boost",
+   "name": "Boost regulator",
+   "text": "Raises the isolated rail to the output voltage on the output side."
+  }
+ ],
+ "gotchas": [
+  "GNDI and GNDO are not connected. That is the point: do not tie them together if you need the isolation, and tie GNDO to the ground of what you power.",
+  "It has no reverse-voltage protection. A reversed 5 V input can destroy it (product page).",
+  "Efficiency is only about 50%, so it draws far more input current than output (about 600 mA in for 125 mA out).",
+  "Output currents are shared: the maximum for one output assumes the others are unused."
+ ],
+ "model_notes": "Pin names and order from Pololu's pinout picture 0J14254 (left EN/FLT, VIN, GNDI; right 10V (out), 5V (out), VOUT, GNDO) on a 0.1 in pitch. Board size is from the product page; the rows are placed by eye from the picture so they may be shifted up to 1 mm. The modules and boost IC are placed by eye: approximate.",
+ "sources": [
+  {
+   "label": "Pololu product 5767: U5Z9F12",
+   "url": "https://www.pololu.com/product/5767",
+   "used_for": "input, outputs, isolation, quiescent current, pin table, size"
+  },
+  {
+   "label": "Pololu U5Z pinout (picture 0J14254)",
+   "url": "https://a.pololu-files.com/picture/0J14254.1200.jpg",
+   "used_for": "pin names and positions"
+  }
+ ],
+ "code": {
+  "title": "Read the isolated 5 V output",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_5v_out/read_5v_out.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GNDO",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "V5",
+   "to": "arduino-uno-r3:A0"
+  }
+ ],
+ "pins": [
+  {
+   "id": "EN_FLT",
+   "name": "EN/FLT",
+   "kind": "io",
+   "text": "Enable input and fault output, pulled up to VIN through 100 kOhm. Low disables the regulator (under 230 uA); the UCC33420 also pulls it low for 200 us on an under-voltage or thermal fault (product page pin table).",
+   "tags": []
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "5 V input supply, 4.5 V to 5.5 V. Input current is about 600 mA to get 125 mA at 12 V out. No reverse-voltage protection (product page).",
+   "tags": [],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  },
+  {
+   "id": "GNDI",
+   "name": "GNDI",
+   "kind": "gnd",
+   "text": "Ground for VIN and EN/FLT. Not connected to GNDO (product page).",
+   "tags": []
+  },
+  {
+   "id": "V10",
+   "name": "10V (out)",
+   "kind": "power",
+   "text": "Isolated 10 V output from the two stacked UCC33420 modules, up to 175 mA when the other outputs are unused (product page).",
+   "tags": [],
+   "volts": 10.0
+  },
+  {
+   "id": "V5",
+   "name": "5V (out)",
+   "kind": "power",
+   "text": "Isolated 5 V output straight from the UCC33420, up to 300 mA when the other outputs are unused. Using it cuts the current available at VOUT (product page).",
+   "tags": [],
+   "volts": 5.0
+  },
+  {
+   "id": "VOUT",
+   "name": "VOUT",
+   "kind": "power",
+   "text": "Regulated and isolated 12 V output with 4% accuracy, up to 125 mA (product page).",
+   "tags": [],
+   "volts": 12.0
+  },
+  {
+   "id": "GNDO",
+   "name": "GNDO",
+   "kind": "gnd",
+   "text": "Ground for VOUT and the other outputs. Not connected to GNDI (product page).",
+   "tags": []
+  }
+ ]
+}

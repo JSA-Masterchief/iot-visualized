@@ -1,0 +1,138 @@
+{
+ "id": "dfrobot-bmm350-magnetometer-sen0619",
+ "name": "DFRobot Gravity BMM350 triple-axis magnetometer (SEN0619)",
+ "category": "sensor",
+ "summary": "A BMM350 triple-axis magnetometer on a Gravity I2C board with an interrupt pin. It reads ±2000 µT with 0.1 µT resolution.",
+ "interfaces": [
+  "I2C",
+  "Interrupt"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Working voltage",
+   "3.3V-5V (wiki)"
+  ],
+  [
+   "Working temperature",
+   "-40~85°C (wiki)"
+  ],
+  [
+   "Protocol",
+   "I2C (wiki)"
+  ],
+  [
+   "Resolution",
+   "0.1uT (wiki)"
+  ],
+  [
+   "Zero drift",
+   "±40uT (wiki)"
+  ],
+  [
+   "Detection range",
+   "±2000μT (wiki)"
+  ],
+  [
+   "Working current",
+   "200uA(Normal mode) (wiki)"
+  ],
+  [
+   "Noise",
+   "190nT rms@xy axes 450nT rms@z axes (wiki)"
+  ],
+  [
+   "Startup time",
+   "3ms (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "Power",
+   "kind": "power",
+   "text": "DC3.3V-5V (wiki pin table: VCC).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "Ground",
+   "kind": "gnd",
+   "text": "Ground (wiki pin table: GND).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "I2C clock",
+   "kind": "io",
+   "text": "I2C Clock (wiki pin table: SCL).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "I2C data",
+   "kind": "io",
+   "text": "I2C Data (wiki pin table: SDA).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "Interrupt",
+   "kind": "sig_out",
+   "text": "Interrupt (wiki pin table: INT).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "bmm350_chip",
+   "name": "BMM350 magnetometer chip",
+   "text": "The three-axis magnetic sensing chip (wiki: triple-axis magnetometer for AR/VR)."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives a detection range of ±2000μT and a resolution of 0.1uT, with a zero drift of ±40uT.",
+  "The wiki lists an INT pin as an interrupt. Connect it only if you use the interrupt; the I2C reads work without it.",
+  "The wiki gives no board size, so the outline is a placeholder."
+ ],
+ "model_notes": "Voltage, temperature, protocol, resolution, range, current, noise and startup time are from the wiki's specification table; the five pins and their order are from its pin table. The wiki gives no board size, so the outline is a placeholder. The chip is a shape placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0619 wiki",
+   "url": "https://wiki.dfrobot.com/sen0619/",
+   "used_for": "specs (3.3V-5V, -40~85°C, I2C, 0.1uT, ±40uT, ±2000μT, 200uA, 190nT rms, 3ms), pin table (VCC, GND, SCL, SDA, INT)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the BMM350",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_bmm350/scan_bmm350.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

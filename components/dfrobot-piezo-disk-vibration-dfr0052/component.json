@@ -1,0 +1,105 @@
+{
+ "id": "dfrobot-piezo-disk-vibration-dfr0052",
+ "name": "DFRobot piezo disk vibration sensor V2 (DFR0052)",
+ "category": "sensor",
+ "summary": "A piezo disk on a small board that turns vibration into an analog voltage. It needs no supply, so the output moves only when the disk is shaken or tapped.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Power supply",
+   "Not necessary to power the module (wiki)"
+  ],
+  [
+   "Interface",
+   "Analog (wiki)"
+  ],
+  [
+   "Supply voltage",
+   "3.3V to 5V (wiki)"
+  ],
+  [
+   "Current",
+   "less than 1mA (wiki)"
+  ],
+  [
+   "Weight",
+   "10g (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki pinout image label: GND).",
+   "tags": []
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected (wiki pinout image label: NC (empty)).",
+   "tags": []
+  },
+  {
+   "id": "AOUT",
+   "name": "Analog",
+   "kind": "analog",
+   "text": "Analog output (wiki pinout image label: Analog). The piezo voltage rises with vibration strength (wiki).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "piezo_disk",
+   "name": "Piezo disk",
+   "text": "The piezoelectric disk. It is wired to the screw terminal by two leads; the wiki says it needs no power."
+  },
+  {
+   "id": "screw_terminal",
+   "name": "Screw terminal",
+   "text": "The two-screw terminal that takes the disk's leads."
+  },
+  {
+   "id": "buffer_ic",
+   "name": "Buffer",
+   "text": "The buffer circuit on the board that feeds the analog pin."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the module needs no power. Read the analog pin with the Uno's ADC; do not expect a steady output at rest.",
+  "The piezo output is a voltage spike, not a level. Read peaks over a short window, not one sample.",
+  "The board outline here is a placeholder; the wiki page gives no size."
+ ],
+ "model_notes": "Supply, interface, current and weight are from the wiki's specification table. The three pins follow the wiki's pinout image (GND, NC, Analog). The board outline is a PLACEHOLDER. The piezo disk, screw terminal and buffer are shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0052 piezo disk vibration sensor V2 wiki",
+   "url": "https://wiki.dfrobot.com/dfr0052/",
+   "used_for": "specs (not necessary to power the module, Analog, 3.3V to 5V, less than 1mA, 10g), pinout image (GND, NC (empty), Analog)"
+  }
+ ],
+ "code": {
+  "title": "Read vibration peaks on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_piezo/read_piezo.ino"
+ },
+ "wiring": [
+  {
+   "pin": "AOUT",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

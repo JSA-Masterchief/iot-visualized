@@ -1,0 +1,49 @@
+{
+  "id": "esp32-home-alarm-keypad",
+  "title": "Home alarm with keypad arming",
+  "summary": "A small home alarm on a Lolin D32: press D on the keypad to arm, a motion sensor and a door switch watch the room, a 15 second entry delay gives you time to type the code, and a siren sounds if you do not.",
+  "level": "advanced",
+  "board": "lolin-d32",
+  "parts": [
+    {"ref": "motion", "id": "adafruit-mini-pir-4871"},
+    {"ref": "door", "id": "adafruit-reed-door-sensor"},
+    {"ref": "pad", "id": "adafruit-keypad-4x4"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "siren", "id": "passive-buzzer"},
+    {"ref": "armed", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "motion:VCC", "to": "3V3"},
+    {"from": "motion:GND", "to": "GND_1"},
+    {"from": "motion:OUT", "to": "VP"},
+    {"from": "door:WIRE_A", "to": "23"},
+    {"from": "door:WIRE_B", "to": "GND_2"},
+    {"from": "pad:R1", "to": "13"},
+    {"from": "pad:R2", "to": "14"},
+    {"from": "pad:R3", "to": "27"},
+    {"from": "pad:R4", "to": "26"},
+    {"from": "pad:C1", "to": "25"},
+    {"from": "pad:C2", "to": "33"},
+    {"from": "pad:C3", "to": "32"},
+    {"from": "pad:C4", "to": "4"},
+    {"from": "oled:VIN", "to": "3V3"},
+    {"from": "oled:GND", "to": "GND_1"},
+    {"from": "oled:SCL", "to": "22"},
+    {"from": "oled:SDA", "to": "21"},
+    {"from": "siren:PLUS", "to": "19"},
+    {"from": "siren:MINUS", "to": "GND_2"},
+    {"from": "armed:A", "to": "18", "via": "220 Ohm"},
+    {"from": "armed:K", "to": "GND_1"}
+  ],
+  "steps": [
+    "Wire the motion sensor: VCC to 3V3, GND to GND, and OUT to the VP pin (GPIO36). The Adafruit mini PIR takes 3 to 12 V, so 3.3 V works, and its output is a 3.3 V signal that the ESP32 reads as HIGH.",
+    "Wire the door switch: one wire to GPIO23, the other to GND. The sketch turns on an internal pull-up, so the switch reads LOW when the door is shut and the magnet is near it.",
+    "Wire the 4 x 4 keypad. Rows R1 to R4 go to GPIO13, GPIO14, GPIO27 and GPIO26. Columns C1 to C4 go to GPIO25, GPIO33, GPIO32 and GPIO4. Install the Keypad library, plus Adafruit SSD1306 and Adafruit GFX Library for the screen.",
+    "Wire the OLED on the I2C bus: VIN to 3V3, GND, SCL to GPIO22, SDA to GPIO21. Upload the sketch with the board set to LOLIN D32 (esp32:esp32:d32). The screen should say DISARMED.",
+    "Wire the siren: PLUS to GPIO19, MINUS to GND. Wire the armed LED: anode to GPIO18 through 220 Ohm, cathode to GND.",
+    "Arm the alarm: press D. You have 10 seconds to leave. Walk past the motion sensor and the screen should say ENTRY. Type 1 2 3 4 then # within 15 seconds to disarm it.",
+    "Let the entry delay run out without typing the code. The siren sounds and the screen says ALARM. Only the correct code silences it.",
+    "Next: change CODE in the sketch and test that a wrong code keeps the alarm going. Think about whether the entry delay should be longer for a front door than for a back door."
+  ],
+  "code": {"file": "code/esp32_home_alarm_keypad/esp32_home_alarm_keypad.ino", "fqbn": "esp32:esp32:d32", "libraries": ["Keypad", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

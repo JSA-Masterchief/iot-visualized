@@ -1,0 +1,134 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-pressure10",
+  "name": "Joy-IT SEN-Pressure10 thin-film pressure sensor",
+  "category": "sensor",
+  "summary": "A flexible, waterproof force strip that changes resistance when pressed. The board turns that into an analog voltage.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Measurement range",
+    "0 - 10 kilograms (datasheet)"
+   ],
+   [
+    "Thickness of thin-film strip",
+    "< 0.25 mm (datasheet)"
+   ],
+   [
+    "Response point of weight",
+    "200 g - 250 g (datasheet)"
+   ],
+   [
+    "Accuracy",
+    "+- 2,5% (datasheet)"
+   ],
+   [
+    "Response time",
+    "< 1 ms (datasheet)"
+   ],
+   [
+    "Recovery time",
+    "< 15 ms (datasheet)"
+   ],
+   [
+    "Power supply",
+    "3.3 - 5V (datasheet)"
+   ],
+   [
+    "Resistor on the PCB",
+    "510 kOhm (datasheet)"
+   ],
+   [
+    "Dimensions",
+    "75 x 20 x 9 mm (datasheet)"
+   ],
+   [
+    "Contact area size",
+    "7.5 mm (datasheet)"
+   ],
+   [
+    "Operation temperature",
+    "-20 to 60 C (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "G",
+    "name": "G",
+    "kind": "gnd",
+    "text": "Ground (manual: GND to G).",
+    "tags": []
+   },
+   {
+    "id": "V",
+    "name": "V",
+    "kind": "power",
+    "text": "Supply (manual: 3V3 to V on a Raspberry Pi; datasheet power supply 3.3 - 5V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "S",
+    "name": "S",
+    "kind": "analog",
+    "text": "Analog output: a voltage that rises with the pressure on the strip (datasheet).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "pressure_strip",
+    "name": "Pressure strip",
+    "text": "The thin flexible film whose resistance falls as force is applied; only the 7.5 mm round contact area measures (manual)."
+   }
+  ],
+  "gotchas": [
+   "Only the 7.5 mm round spot at the end of the strip senses force (manual). Pressing elsewhere gives nothing.",
+   "It does not respond below a response point of about 200 g - 250 g (datasheet).",
+   "The datasheet says all data is without guarantee and real values must be tested after installation.",
+   "The manual shows only a Raspberry Pi with the KY-053 ADC; the datasheet lists Arduino as compatible, so the Uno wiring here follows the V, G, S pins."
+  ],
+  "wiring": [
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "S",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT SEN-Pressure manual",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-Pressure02/SEN-Pressure_Manual_2024-11-18.pdf",
+    "used_for": "pin labels G, V, S and Raspberry Pi wiring, contact area, 510 kOhm"
+   },
+   {
+    "label": "Joy-IT SEN-Pressure10 datasheet",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-Pressure10/SEN-Pressure10_Datasheet_2022-11-02.pdf",
+    "used_for": "specs (0 - 10 kilograms, response, accuracy, supply, temperature, dimensions)"
+   }
+  ],
+  "model_notes": "Pin order (G, V, S) is read from the labels on the board picture in the manual (page 4). Specs and the 75 x 20 x 9 mm size are from the datasheet. The strip is drawn as a flat box placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+  "code": {
+   "title": "Read the pressure strip on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_pressure/read_pressure.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-pressure10/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-pressure10/model.glb"
+ }
+}

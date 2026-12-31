@@ -1,0 +1,94 @@
+{
+ "id": "ss34",
+ "name": "SS34 Schottky rectifier (3 A, 40 V, SMC)",
+ "category": "basic",
+ "summary": "A 40 V, 3 A surface-mount Schottky rectifier in an SMC package. Low forward drop for reverse-polarity protection and DC/DC freewheeling.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Repetitive peak reverse voltage (VRRM)",
+   "40 V (table, Vishay 88751)"
+  ],
+  [
+   "Average forward current (IF(AV))",
+   "3.0 A (table)"
+  ],
+  [
+   "Peak forward surge (IFSM)",
+   "100 A, 8.3 ms half sine (table)"
+  ],
+  [
+   "Forward voltage (VF)",
+   "0.5 V max at 3.0 A (electrical table)"
+  ],
+  [
+   "Reverse current (IR)",
+   "0.5 mA at 25 C, 20 mA at 100 C, rated blocking voltage (electrical table)"
+  ],
+  [
+   "Device marking code",
+   "S4 (table)"
+  ],
+  [
+   "Package",
+   "SMC (DO-214AB)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "A",
+   "name": "Anode",
+   "kind": "anode",
+   "text": "The end without the colour band.",
+   "tags": [
+    "no band"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Cathode",
+   "kind": "cathode",
+   "text": "The end with the colour band. Current flows from anode to cathode.",
+   "tags": [
+    "band"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "band",
+   "name": "Cathode band",
+   "text": "The stripe on the package marks the cathode end."
+  },
+  {
+   "id": "die",
+   "name": "Schottky junction",
+   "text": "A metal-silicon barrier with a low forward drop and more leakage than a PN diode."
+  }
+ ],
+ "gotchas": [
+  "The stripe is the cathode (the sheet says 'color band denotes the cathode end'). A reversed diode in a protection circuit blocks nothing.",
+  "Leakage rises about 30 times from 25 C to 100 C: a Schottky is a poor choice for a hot, high-voltage, low-current node.",
+  "The SS32-SS36 family shares one datasheet: the 40 V parts have a different forward drop from the lower-voltage ones. Check the column for your part."
+ ],
+ "model_notes": "Body and overall length from the Vishay SMC outline (mid-range of the dimension tolerances); the foot shape is simplified.",
+ "sources": [
+  {
+   "label": "Vishay SS32-SS36 datasheet (doc 88751, PDF)",
+   "url": "https://www.vishay.com/docs/88751/ss32.pdf",
+   "used_for": "VRRM 40 V, IF(AV) 3.0 A, IFSM 100 A, VF 0.5 V, IR, marking S4, SMC (DO-214AB) outline, cathode band"
+  }
+ ],
+ "code": {
+  "title": "Polarity protection",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/schottky_ss34/schottky_ss34.ino"
+ },
+ "wiring": []
+}

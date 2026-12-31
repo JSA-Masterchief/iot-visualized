@@ -1,0 +1,117 @@
+{
+ "id": "adafruit-ch9328",
+ "name": "CH9328 UART to HID keyboard breakout (Adafruit)",
+ "category": "module",
+ "summary": "A WCH CH9328 that turns serial text from any UART into USB HID keystrokes, on a USB-C board with a JST SH port, four mode switches and activity LEDs.",
+ "interfaces": [
+  "UART",
+  "USB"
+ ],
+ "specs": [
+  [
+   "Serial input",
+   "9600 baud 3V logic (product page)"
+  ],
+  [
+   "Modes",
+   "0 to 3 chosen with switches 2, 3 and 4; mode 3 sends raw 8-byte HID reports (guide)"
+  ],
+  [
+   "VCC output",
+   "5V from USB by default; a back jumper can switch it to 3V (guide)"
+  ],
+  [
+   "Board",
+   "26.4mm x 20.3mm x 4.6mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power output from the USB-C port, 5V by default. Do not feed power into it (guide).",
+   "tags": [],
+   "volts": 5.0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "RX",
+   "name": "RX",
+   "kind": "sig_in",
+   "text": "UART receive input: connect to the UART TX output of your microcontroller (guide).",
+   "tags": []
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "Reset line: set low for a hard reset (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "CH9328 (Eagle file IC2)",
+   "text": "The WCH CH9328 UART to HID chip in a narrow SO-16 (Eagle file IC2)."
+  },
+  {
+   "id": "usb",
+   "name": "USB Type C connector (Eagle file X6)",
+   "text": "The USB Type C receptacle (Eagle file X6)."
+  },
+  {
+   "id": "dip",
+   "name": "Mode DIP switch (Eagle file SW2)",
+   "text": "The four-way switch: switch 1 is upload speed, switches 2 to 4 pick the mode (guide)."
+  },
+  {
+   "id": "jst",
+   "name": "JST SH 3-pin port (Eagle file X1)",
+   "text": "The JST SH port with GND, VCC and RX (guide)."
+  }
+ ],
+ "gotchas": [
+  "Choose the mode with the switches before powering the board up (product page).",
+  "RX is the input: connect it to the UART TX pin of your microcontroller. The serial signal is 9600 baud, 3V logic (product page, guide).",
+  "VCC is a power output taken from the USB-C port, not an input: it is 5V by default. Cutting the 5V pad and closing the 3V pad on the back changes it to 3V (guide).",
+  "The yellow HID LED lights when USB setup is complete; the red USB LED lights when serial data arrives on RX (guide).",
+  "The JST SH port carries GND (black), VCC (red) and RX (white) (guide)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-CH9328-Breakout-PCB (Adafruit CH9328 UART to HID Keyboard Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names where the silkscreen is drawn as shapes. No Uno wiring: the serial input is 3V logic. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): USB_C_CUSB31-CFM2AX-01-X (top layer): USB-C receptacle 8.94 x 7.35 x 3.2 mm (CUSB31-CFM2AX footprint).",
+ "sources": [
+  {
+   "label": "Adafruit product 5973: Adafruit CH9328 UART to HID Keyboard Breakout",
+   "url": "https://www.adafruit.com/product/5973",
+   "used_for": "UART to HID keyboard, 9600 baud 3V logic, mode switches, board dimensions"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit CH9328 UART to HID Keyboard Breakout: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-ch9328-uart-to-hid-keyboard-breakout/pinouts",
+   "used_for": "VCC, GND, RX, RST, JST SH port, mode switches, VCC jumper, status LEDs"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-CH9328-Breakout-PCB, Adafruit CH9328 UART to HID Keyboard Breakout.brd)",
+   "url": "https://github.com/adafruit/Adafruit-CH9328-Breakout-PCB",
+   "used_for": "board outline, holes, the 4-pin header (labels from the guide and Eagle nets), USB-C, chip and switch positions"
+  }
+ ],
+ "code": {
+  "title": "Type a line over the CH9328 (ESP32)",
+  "fqbn": "esp32:esp32:esp32",
+  "libraries": [],
+  "file": "code/ch9328_hello/ch9328_hello.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "pico-button-melody",
+  "title": "Button melody with a passive buzzer",
+  "summary": "Two buttons step up and down a scale of eight notes. Each press plays the note on a passive buzzer, and a third button plays the whole tune.",
+  "level": "beginner",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "up", "id": "push-button"},
+    {"ref": "down", "id": "push-button"},
+    {"ref": "play", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "buzz:PLUS", "to": "GP15"},
+    {"from": "buzz:MINUS", "to": "GND_13"},
+    {"from": "up:1a", "to": "GP14"},
+    {"from": "up:2b", "to": "GND_13"},
+    {"from": "down:1a", "to": "GP16"},
+    {"from": "down:2b", "to": "GND_13"},
+    {"from": "play:1a", "to": "GP17"},
+    {"from": "play:2b", "to": "GND_13"}
+  ],
+  "steps": [
+    "Wire the buzzer: PLUS to GP15 (pin 20), MINUS to GND (pin 13). A passive buzzer makes its pitch from the signal, so it can play notes.",
+    "Wire the three buttons: each leg 1a goes to its pin (up to GP14, down to GP16, play to GP17), and each leg 2b goes to GND (pin 13). The Pico's internal pull-ups hold each pin high until you press.",
+    "Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload. No library is needed.",
+    "Press UP: the buzzer plays the next note and the Serial Monitor (115200 baud) prints the note name. Press DOWN to step back.",
+    "Press PLAY: the buzzer plays the tune once, and the note names print in order.",
+    "Next: change the TUNE array in the sketch to write your own four-note tune."
+  ],
+  "code": {"file": "code/button_melody/button_melody.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": []}
+}

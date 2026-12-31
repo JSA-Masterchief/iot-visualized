@@ -1,0 +1,57 @@
+{
+  "id": "leonardo-ir-remote-typer",
+  "title": "Type with a TV remote",
+  "summary": "A TSOP38238 receiver reads button codes from a TV or media remote. The Leonardo prints each code and types a letter you choose for it.",
+  "level": "intermediate",
+  "board": "arduino-leonardo",
+  "parts": [
+    {
+      "ref": "ir",
+      "id": "tsop38238"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "ir:VS",
+      "to": "5V"
+    },
+    {
+      "from": "ir:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "ir:OUT",
+      "to": "D2"
+    },
+    {
+      "from": "led:A",
+      "to": "D3",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the IR receiver: VS to 5V, GND to GND_1, OUT to D2. Its three pins are OUT, GND and VS, so check the pin order on your part.",
+    "Wire the status LED from D3 through 220 Ohm to GND_1. It blinks when a code arrives.",
+    "Install the IRremote library (version 4 API). Upload remote_typer.ino and open the Serial Monitor at 115200 baud.",
+    "Point any remote at the receiver and press a button. The Serial Monitor prints a hex code for each press.",
+    "Copy the codes you want into the CODES table in the sketch, one letter per code. Upload again.",
+    "Open a text editor, click into it, and press the remote's buttons: the letters you set are typed.",
+    "Remotes differ: the same button can send a different code on another remote. Some send a repeat code while held; the sketch ignores repeats."
+  ],
+  "code": {
+    "file": "code/leonardo_ir_remote_typer/leonardo_ir_remote_typer.ino",
+    "fqbn": "arduino:avr:leonardo",
+    "libraries": [
+      "IRremote",
+      "Keyboard"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "esp32-ds3231-alarm-clock",
+  "title": "Alarm clock with a DS3231",
+  "summary": "A DS3231 keeps the time through power cuts. At the alarm time a buzzer and an LED go off until you press the button, and a press in the first minute gives a five-minute snooze.",
+  "level": "intermediate",
+  "board": "esp32-devkitm-1",
+  "parts": [
+    {"ref": "rtc", "id": "ds3231"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "btn", "id": "push-button"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "rtc:Vin", "to": "P2"},
+    {"from": "rtc:GND", "to": "P1"},
+    {"from": "rtc:SCL", "to": "P30"},
+    {"from": "rtc:SDA", "to": "P31"},
+    {"from": "btn:1a", "to": "P19"},
+    {"from": "btn:2b", "to": "P17"},
+    {"from": "buzz:PLUS", "to": "P12"},
+    {"from": "buzz:MINUS", "to": "P34"},
+    {"from": "lamp:A", "to": "P13", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "P1"}
+  ],
+  "steps": [
+    "Wire the DS3231: Vin to 3V3 (P2), GND (P1), SCL to GPIO22 (P30), SDA to GPIO21 (P31). Fit a coin cell in the module's holder if it has one, so the clock keeps time when the board is off.",
+    "Wire the button: one leg to GPIO13 (P19), the diagonal leg to GND (P17). Wire the buzzer: PLUS to GPIO25 (P12), MINUS to GND (P34). Wire the LED: anode to GPIO26 (P13) through 220 Ohm, cathode to GND (P1).",
+    "Set ALARM_HOUR and ALARM_MIN in the sketch. Upload with ESP32 Dev Module (esp32:esp32:esp32). Hold the button while the board starts to set the clock to the compile time.",
+    "Open the Serial Monitor: the time prints every second. Check it against your phone.",
+    "Wait for the alarm time, or set it a minute ahead. The buzzer and the LED start. Press the button to stop it.",
+    "Press the button in the first minute after the alarm starts to snooze for five minutes instead.",
+    "Next: a second alarm for the weekend is a small change: compare the day of the week before the alarm check."
+  ],
+  "code": {"file": "code/esp32_ds3231_alarm_clock/esp32_ds3231_alarm_clock.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

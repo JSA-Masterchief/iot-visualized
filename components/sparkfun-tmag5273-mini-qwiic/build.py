@@ -1,0 +1,21 @@
+"""TMAG5273 3D Hall-effect sensor Mini (SparkFun Qwiic). Units: mm. Board outline, holes, header pads and component positions extracted from
+SparkFun's published Eagle file (Qwiic_Hall_Effect_Sensor_TMAG5273_Mini.brd); component shapes are simplified boxes."""
+import kit, fam
+kit.start()
+g = {'width': 25.4, 'height': 12.7, 'holes': [{'x': 10.16, 'y': -3.81, 'drill': 3.302}, {'x': -10.16, 'y': -3.81, 'drill': 3.302}], 'header': [{'x': -6.35, 'y': -5.08, 'id': 'GND', 'label': 'GND'}, {'x': -3.81, 'y': -5.08, 'id': '3V3', 'label': '3V3'}, {'x': -1.27, 'y': -5.08, 'id': 'SDA', 'label': 'SDA'}, {'x': 1.27, 'y': -5.08, 'id': 'SCL', 'label': 'SCL'}, {'x': 3.81, 'y': -5.08, 'id': 'DISABLE', 'label': 'DISABLE'}, {'x': 6.35, 'y': -5.08, 'id': 'INT', 'label': 'INT'}], 'other_th': [], 'smd': [{'name': 'I2C', 'value': 'JUMPER-SMT_3_2-NC_TRACE_SILK', 'package': 'SMT-JUMPER_3_2-NC_TRACE_SILK', 'pads': [{'x': 0.864, 'y': -2.54, 'dx': 0.66, 'dy': 1.27}, {'x': 1.905, 'y': -2.54, 'dx': 0.66, 'dy': 1.27}, {'x': 2.946, 'y': -2.54, 'dx': 0.66, 'dy': 1.27}]}, {'name': 'INT', 'value': 'JUMPER-SMT_2_NC_TRACE_SILK', 'package': 'SMT-JUMPER_2_NC_TRACE_SILK', 'pads': [{'x': -6.871, 'y': -2.794, 'dx': 0.66, 'dy': 1.27}, {'x': -5.829, 'y': -2.794, 'dx': 0.66, 'dy': 1.27}]}, {'name': 'LED', 'value': 'JUMPER-SMT_2_NC_TRACE_SILK', 'package': 'SMT-JUMPER_2_NC_TRACE_SILK', 'pads': [{'x': 2.4, 'y': -0.127, 'dx': 0.66, 'dy': 1.27}, {'x': 3.442, 'y': -0.127, 'dx': 0.66, 'dy': 1.27}]}, {'name': 'R2', 'value': '2.2k', 'package': '0603', 'pads': [{'x': 0.42, 'y': 3.937, 'dx': 1.1, 'dy': 1.0}, {'x': 2.12, 'y': 3.937, 'dx': 1.1, 'dy': 1.0}]}, {'name': 'R4', 'value': '10k', 'package': '0603', 'pads': [{'x': -2.501, 'y': -1.778, 'dx': 1.1, 'dy': 1.0}, {'x': -0.801, 'y': -1.778, 'dx': 1.1, 'dy': 1.0}]}, {'name': 'R5', 'value': '2.2k', 'package': '0603', 'pads': [{'x': 2.12, 'y': 2.032, 'dx': 1.1, 'dy': 1.0}, {'x': 0.42, 'y': 2.032, 'dx': 1.1, 'dy': 1.0}]}, {'name': 'J1', 'value': 'Vertical Qwiic Connector', 'package': 'JST04_1MM_VERT JST', 'pads': [{'x': -8.776, 'y': 1.04, 'dx': 1.55, 'dy': 0.6}, {'x': -8.776, 'y': 2.04, 'dx': 1.55, 'dy': 0.6}, {'x': -8.776, 'y': 3.04, 'dx': 1.55, 'dy': 0.6}, {'x': -8.776, 'y': 4.04, 'dx': 1.55, 'dy': 0.6}, {'x': -11.201, 'y': -0.26, 'dx': 2.0, 'dy': 1.2}, {'x': -11.201, 'y': 5.34, 'dx': 2.0, 'dy': 1.2}]}, {'name': 'J2', 'value': 'Vertical Qwiic Connector', 'package': 'JST04_1MM_VERT JST', 'pads': [{'x': 8.776, 'y': 4.04, 'dx': 1.55, 'dy': 0.6}, {'x': 8.776, 'y': 3.04, 'dx': 1.55, 'dy': 0.6}, {'x': 8.776, 'y': 2.04, 'dx': 1.55, 'dy': 0.6}, {'x': 8.776, 'y': 1.04, 'dx': 1.55, 'dy': 0.6}, {'x': 11.201, 'y': 5.34, 'dx': 2.0, 'dy': 1.2}, {'x': 11.201, 'y': -0.26, 'dx': 2.0, 'dy': 1.2}]}, {'name': 'C1', 'value': '0.1uF', 'package': '0603', 'pads': [{'x': -0.85, 'y': 0.127, 'dx': 1.1, 'dy': 1.0}, {'x': 0.85, 'y': 0.127, 'dx': 1.1, 'dy': 1.0}]}, {'name': 'D1', 'value': 'Red', 'package': 'LED-0603', 'pads': [{'x': 4.699, 'y': 1.663, 'dx': 1.0, 'dy': 1.0}, {'x': 4.699, 'y': 3.417, 'dx': 1.0, 'dy': 1.0}]}, {'name': 'R3', 'value': '4.7k', 'package': '0603', 'pads': [{'x': 6.096, 'y': 3.39, 'dx': 1.0, 'dy': 1.1}, {'x': 6.096, 'y': 1.69, 'dx': 1.0, 'dy': 1.1}]}, {'name': 'Q1', 'value': '20V/4.2A/52mΩ/1.4W', 'package': 'SOT23-3', 'pads': [{'x': -6.08, 'y': 2.22, 'dx': 0.9, 'dy': 0.8}, {'x': -6.08, 'y': 0.32, 'dx': 0.9, 'dy': 0.8}, {'x': -3.98, 'y': 1.27, 'dx': 0.9, 'dy': 0.8}]}, {'name': 'R7', 'value': '10k', 'package': '0603', 'pads': [{'x': -6.311, 'y': 3.81, 'dx': 1.1, 'dy': 1.0}, {'x': -4.611, 'y': 3.81, 'dx': 1.1, 'dy': 1.0}]}]}
+fam.eagle_board(g, colour=(0.55, 0.0, 0.0), main='J1', parts_at={'chip': 'J1', 'qwiic': 'J1'})
+extra = []
+P = fam._p()
+for r, row in enumerate(extra):
+    horiz = (max(h["x"] for h in row) - min(h["x"] for h in row)) >= (max(h["y"] for h in row) - min(h["y"] for h in row))
+    edge = sum(h["y"] if horiz else h["x"] for h in row) / len(row)
+    out = -1 if edge < 0 else 1
+    for i, h in enumerate(row):
+        kit.cyl("pad", 0.85, 0.04, h["x"], h["y"], 1.6, P["gold"], 20)
+        kit.male_pin(f"r{r}h{i}", h["x"], h["y"], 1.6, P["gold"], P["plastic"])
+        st = 3.0 if i % 2 == 0 else 6.2
+        if horiz:
+            kit.pin_anchor(h["id"], h["x"], h["y"] + out * st, 2.4)
+        else:
+            kit.pin_anchor(h["id"], h["x"] + out * st, h["y"], 2.4)
+kit.export()

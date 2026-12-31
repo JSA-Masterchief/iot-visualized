@@ -1,0 +1,272 @@
+{
+ "id": "74hct4040",
+ "name": "74HCT4040 12-stage binary ripple counter (DIP-16)",
+ "category": "ic",
+ "summary": "A 12-stage binary ripple counter. Each stage divides the clock by two, so Q1 is the first output and Q12 divides by 4096.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.5 V to 5.5 V (HCT)"
+  ],
+  [
+   "Inputs",
+   "TTL-compatible (VIL 0.8 V max, VIH 2 V min, datasheet)"
+  ],
+  [
+   "Clock",
+   "falling edge of CP"
+  ],
+  [
+   "Reset",
+   "MR active HIGH"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "Q12",
+   "name": "Q12",
+   "kind": "sig_out",
+   "text": "Output Q12.",
+   "tags": [
+    "pin 1"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q6",
+   "name": "Q6",
+   "kind": "sig_out",
+   "text": "Output Q6.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q5",
+   "name": "Q5",
+   "kind": "sig_out",
+   "text": "Output Q5.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q7",
+   "name": "Q7",
+   "kind": "sig_out",
+   "text": "Output Q7.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q4",
+   "name": "Q4",
+   "kind": "sig_out",
+   "text": "Output Q4.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q3",
+   "name": "Q3",
+   "kind": "sig_out",
+   "text": "Output Q3.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q2",
+   "name": "Q2",
+   "kind": "sig_out",
+   "text": "Output Q2.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "Q1",
+   "name": "Q1",
+   "kind": "sig_out",
+   "text": "Output of stage 1 (divide by 2). It is the least significant bit of the count.",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CP",
+   "name": "CP",
+   "kind": "sig_in",
+   "text": "Clock. The count advances on the falling edge of CP (HIGH to LOW).",
+   "tags": [
+    "pin 10"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "MR",
+   "name": "MR",
+   "kind": "sig_in",
+   "text": "Master reset, active HIGH. Tie LOW to count.",
+   "tags": [
+    "pin 11"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "Q9",
+   "name": "Q9",
+   "kind": "sig_out",
+   "text": "Output Q9.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q8",
+   "name": "Q8",
+   "kind": "sig_out",
+   "text": "Output Q8.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q10",
+   "name": "Q10",
+   "kind": "sig_out",
+   "text": "Output Q10.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q11",
+   "name": "Q11",
+   "kind": "sig_out",
+   "text": "Output Q11.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply, 4.5 V to 5.5 V (HCT). Put a 100 nF capacitor between this pin and GND, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Twelve toggle flip-flops in a ripple chain."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Counts on the FALLING edge of CP. A HIGH to LOW transition moves the count on by one.",
+  "Pin 9 is Q1 (the least significant bit). Pins 5, 6, 7 are Q4, Q3, Q2 in that order, so do not read them in pin order.",
+  "The ripple outputs settle a little after each clock edge; read them after a short delay, as the sketch does."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD74HCT4040 datasheet (pin drawing), checked against the 74HC part of the same function on this site.",
+ "sources": [
+  {
+   "label": "TI CD74HCT4040 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hct4040.pdf",
+   "used_for": "pin drawing (Pinout, top view), function (ripple counter, falling-edge clock)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Count falling edges",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/test_74hct4040/test_74hct4040.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "CP",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "Q1",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "Q2",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "Q3",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "Q4",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "MR",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  }
+ ]
+}

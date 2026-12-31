@@ -35,6 +35,8 @@ def mkpins(c):
             d = pin(p["pid"], nm, "sig_out", p["text"] or GEN_TEXT["od"], tags)
         elif kind == "an":
             d = pin(p["pid"], nm, "analog", p["text"], tags)
+        elif kind == "io":
+            d = pin(p["pid"], nm, "io", p["text"], tags, drives_v="vcc")
         elif kind == "nc":
             d = pin(p["pid"], nm, "nc", p["text"] or GEN_TEXT["nc"], tags)
         else:
@@ -225,7 +227,7 @@ add(cid="74lvc1g27", name="SN74LVC1G27 single 3-input NOR gate (SOT-23-6, DBV)",
 add(cid="74lvc1g34", name="SN74LVC1G34 single buffer (SOT-23-5, DBV)", pkg="SOT-23-5", pdf="sn74lvc1g34.pdf",
     label="SN74LVC1G34", label_size=0.36, pins=P(["NC", "A", "GND", "Y", "VCC"]),
     wires=[("A", "D2"), ("Y", "D3")], summary="Single non-inverting buffer in a 5-pin package. Y follows A.",
-    specs=[["Function", "Y = A"], ["Output drive", "24 mA at 3 V (datasheet Recommended Operating Conditions, IOH and IOL)"]],
+    specs=[["Function", "Y = A"], ["Output drive", "IOH and IOL by supply voltage: see the datasheet Recommended Operating Conditions"]],
     gotchas=["Pin 1 is not connected. Pins 2 to 5 are A, GND, Y, VCC.", "Unlike the 1G04 inverter, Y is the same logic level as A."],
     inside="Two CMOS inverters in series (a non-inverting buffer).",
     sketch_name="test_74lvc1g34", sketch=sk_gates1("SN74LVC1G34 buffer", "A on D2, Y read on D3.", "a", [(2, 3)], notes="VCC on 3V3, GND on GND."),

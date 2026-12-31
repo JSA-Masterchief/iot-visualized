@@ -1,0 +1,124 @@
+{
+ "id": "adafruit-sunken-usb-c-breakout",
+ "name": "Sunken USB Type C breakout, downstream connection (Adafruit)",
+ "category": "module",
+ "summary": "A sunken USB Type C socket that straddles the PCB for a slim build, with two 5.1K CC resistors that mimic a classic USB 2.0 downstream connection, on an 8-pin breakout.",
+ "interfaces": [
+  "USB"
+ ],
+ "specs": [
+  [
+   "CC resistors",
+   "two 5.1K on the CC pins: the upstream port provides 5V and up to 1.5A, if it can (product page)"
+  ],
+  [
+   "Board",
+   "20.4mm x 14.7mm x 3.3mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "VBUS",
+   "name": "VBUS",
+   "kind": "power",
+   "text": "5V from the USB port (product page). An output of the breakout when the plug is in a powered port: do not feed another supply into it.",
+   "tags": [],
+   "volts": 5.0
+  },
+  {
+   "id": "SBU2",
+   "name": "SBU2",
+   "kind": "io",
+   "text": "Sideband use pin 2 (product page, Eagle net SBU2).",
+   "tags": []
+  },
+  {
+   "id": "CC1",
+   "name": "CC1",
+   "kind": "io",
+   "text": "Configuration channel 1, with a 5.1K pulldown (product page).",
+   "tags": []
+  },
+  {
+   "id": "DM",
+   "name": "D-",
+   "kind": "io",
+   "text": "USB data minus (Eagle net D-).",
+   "tags": []
+  },
+  {
+   "id": "DP",
+   "name": "D+",
+   "kind": "io",
+   "text": "USB data plus (Eagle net D+).",
+   "tags": []
+  },
+  {
+   "id": "SBU1",
+   "name": "SBU1",
+   "kind": "io",
+   "text": "Sideband use pin 1 (product page, Eagle net SBU1).",
+   "tags": []
+  },
+  {
+   "id": "CC2",
+   "name": "CC2",
+   "kind": "io",
+   "text": "Configuration channel 2, with a 5.1K pulldown (product page).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "usb",
+   "name": "USB Type C sunken socket (Eagle file X1)",
+   "text": "The sunken USB Type C receptacle (Eagle file X1)."
+  }
+ ],
+ "gotchas": [
+  "The sunken connector sits lower than the classic horizontal USB C breakout and the vertical version (product page).",
+  "For most uses connect VBUS to your 5V input, GND to ground, and D+ and D- as you expect; CC and SBU pins can be used to find the cable polarity or for side-band data, or left disconnected (product page).",
+  "The pad order here follows the Eagle net names (Eagle file); the product page does not print a pin table."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-Sunken-USB-Type-C-Breakout-PCB (Adafruit Sunken USB Type C Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pad labels are the Eagle net names. The socket is a simplified box. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): USB_C_SINK (top layer): USB-C receptacle 8.94 x 7.35 x 3.2 mm (CUSB31-CFM2AX footprint).",
+ "sources": [
+  {
+   "label": "Adafruit product 6050: Adafruit Sunken USB Type C Breakout Board - Downstream Connection",
+   "url": "https://www.adafruit.com/product/6050",
+   "used_for": "5.1K CC resistors, sunken connector, board dimensions"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-Sunken-USB-Type-C-Breakout-PCB, Adafruit Sunken USB Type C Breakout.brd)",
+   "url": "https://github.com/adafruit/Adafruit-Sunken-USB-Type-C-Breakout-PCB",
+   "used_for": "board outline, holes, header pads (labels from the Eagle net names) and the connector position"
+  }
+ ],
+ "code": {
+  "title": "Read the VBUS voltage",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/usb_vbus_read/usb_vbus_read.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VBUS",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

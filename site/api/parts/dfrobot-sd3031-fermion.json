@@ -1,0 +1,128 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-sd3031-fermion",
+  "name": "DFRobot Fermion SD3031 precision RTC breakout (DFR0998)",
+  "category": "module",
+  "summary": "A 22.5 x 21 mm SD3031 real-time clock for 3.3 V boards. It has 70 bytes of SRAM, a +/-3.8 ppm accuracy and an interrupt pin.",
+  "interfaces": [
+   "I2C",
+   "Interrupt"
+  ],
+  "specs": [
+   [
+    "Supply voltage",
+    "3.3V (wiki)"
+   ],
+   [
+    "I2C address",
+    "0x32 (wiki)"
+   ],
+   [
+    "SRAM",
+    "70 Byte (0x2C-0x71) (wiki)"
+   ],
+   [
+    "Timing range",
+    "2000 - 2099 year (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "-10 C to +70 C (wiki)"
+   ],
+   [
+    "Timing accuracy",
+    "+/-3.8ppm @ 25 C (wiki)"
+   ],
+   [
+    "Dimension",
+    "22.5x21mm/0.89x0.83 in (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power + (wiki pin 1). Supply voltage 3.3V (wiki specification table).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Power - (wiki pin 2).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock line (wiki pin 3).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data line (wiki pin 4).",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Active-low interrupt, or 1Hz square-wave output (wiki pin 5).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "rtc_chip",
+    "name": "RTC chip",
+    "text": "The SD3031 clock chip with its SRAM. The wiki gives the I2C address as 0x32."
+   },
+   {
+    "id": "crystal",
+    "name": "Crystal",
+    "text": "The timing crystal, drawn as a small cylinder placed by eye."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives 3.3V as the supply. Power it from the Uno's 3V3 pin, not 5V.",
+   "The I2C address is 0x32 (wiki), not the 0x68 used by the DS3231. Both can share a bus only if the addresses differ.",
+   "The wiki's timing range ends at 2099, and the accuracy is +/-3.8 ppm at 25 C. Keep the board away from heat sources to hold that accuracy."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR0998 SD3031 Fermion RTC wiki",
+    "url": "https://wiki.dfrobot.com/dfr0998/",
+    "used_for": "specs (3.3V, 0x32, 70 Byte (0x2C-0x71), 2000 - 2099 year, -10 C to +70 C, +/-3.8ppm @ 25 C, 22.5x21mm), pinout table (1 VCC, 2 GND, 3 SCL, 4 SDA, 5 INT)"
+   }
+  ],
+  "model_notes": "Board size (22.5 x 21 mm), supply, address, SRAM, timing range, temperature, accuracy and the five pin names and numbers are from the wiki's specification table and pinout table. The clock chip and crystal are blocks placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus for the SD3031",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_sd3031/scan_sd3031.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-sd3031-fermion/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-sd3031-fermion/model.glb"
+ }
+}

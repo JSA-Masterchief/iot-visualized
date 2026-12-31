@@ -1,0 +1,37 @@
+{
+  "id": "esp32-bubble-level",
+  "title": "Electronic bubble level",
+  "summary": "An ADXL345 accelerometer finds which way the board is tilted, and the LED on the low side lights, like a bubble that rolls downhill.",
+  "level": "intermediate",
+  "board": "esp32-devkitm-1",
+  "parts": [
+    {"ref": "accel", "id": "adxl345"},
+    {"ref": "north", "id": "led-5mm"},
+    {"ref": "east", "id": "led-5mm"},
+    {"ref": "south", "id": "led-5mm"},
+    {"ref": "west", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "accel:VIN", "to": "P2"},
+    {"from": "accel:GND", "to": "P1"},
+    {"from": "accel:SCL", "to": "P30"},
+    {"from": "accel:SDA", "to": "P31"},
+    {"from": "north:A", "to": "P12", "via": "220 Ohm"},
+    {"from": "north:K", "to": "P17"},
+    {"from": "east:A", "to": "P13", "via": "220 Ohm"},
+    {"from": "east:K", "to": "P34"},
+    {"from": "south:A", "to": "P14", "via": "220 Ohm"},
+    {"from": "south:K", "to": "P1"},
+    {"from": "west:A", "to": "P15", "via": "220 Ohm"},
+    {"from": "west:K", "to": "P17"}
+  ],
+  "steps": [
+    "Wire the ADXL345: VIN to 3V3 (P2), GND (P1), SCL to GPIO22 (P30), SDA to GPIO21 (P31). The breakout has its own pull-ups, and the sensor needs only these four wires.",
+    "Wire the four LEDs, each with 220 Ohm on the anode: north to GPIO25 (P12), east to GPIO26 (P13), south to GPIO27 (P14), west to GPIO14 (P15). The cathodes go to GND (P17, P34 and P1).",
+    "Install Adafruit ADXL345 and Adafruit Unified Sensor, then upload with ESP32 Dev Module (esp32:esp32:esp32).",
+    "Lay the board flat. Nothing lights, or the centre light blinks if you add one. Tilt the board to the left: the LED on the low side lights.",
+    "Check each direction against a spirit level you trust. If the LEDs point the wrong way, swap the north and south pins in the code or turn the board round.",
+    "Next: a level window of plus or minus 1 degree is more useful than a single LED. Light two LEDs when the board is close to level."
+  ],
+  "code": {"file": "code/esp32_bubble_level/esp32_bubble_level.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit ADXL345", "Adafruit Unified Sensor"]}
+}

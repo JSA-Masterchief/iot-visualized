@@ -1,0 +1,159 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pololu-d24v90f5",
+  "name": "5V, 9A Step-Down Voltage Regulator D24V90F5 (Pololu 2866)",
+  "category": "power",
+  "summary": "High-current buck regulator: 5 V to 38 V in, fixed 5 V out, with enable, power-good and feedback pins and reverse-voltage protection.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Input",
+    "5 V to 38 V (product page)"
+   ],
+   [
+    "Output",
+    "fixed 5 V with 4% accuracy (product page)"
+   ],
+   [
+    "Output current",
+    "typically 4 A to 8 A continuous depending on input voltage (product page)"
+   ],
+   [
+    "Efficiency",
+    "typically 80% to 95% (product page)"
+   ],
+   [
+    "Quiescent current",
+    "800 uA typical with no load; 10 uA to 20 uA per volt on VIN when disabled (product page)"
+   ],
+   [
+    "Protections",
+    "reverse voltage, over-current, short circuit, thermal shutdown (about 160 C), under-voltage lockout (4.2 V typical) (product page)"
+   ],
+   [
+    "Size",
+    "1.6 x 0.8 x 0.3 in, 40.6 x 20.3 x 7.6 mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "ENABLE",
+    "name": "ENABLE",
+    "kind": "sig_in",
+    "text": "Enable, pulled up to the reverse-protected VIN through 100 kOhm. Drive it below 0.6 V to put the board in a low-power state; leave it open if you do not need the feature (product page).",
+    "tags": []
+   },
+   {
+    "id": "PG",
+    "name": "PG",
+    "kind": "io",
+    "text": "Power good: open-drain output that goes low when VOUT falls below 90% of its set value (4.5 V at the default 5 V). Needs an external pull-up resistor (product page).",
+    "tags": []
+   },
+   {
+    "id": "FB",
+    "name": "FB",
+    "kind": "analog",
+    "text": "Feedback node. A resistor from FB to VOUT lowers the output voltage below 5 V (product page, 'Decreasing the output voltage'). Leave open for 5 V.",
+    "tags": []
+   },
+   {
+    "id": "VOUT_T",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "VOUT on the small 0.1 in header strip (top edge). Same net as the VOUT terminal pad; fixed 5 V with 4% accuracy.",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "GND_L",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground at the VIN end (large terminal-block hole). All GND pads are one net.",
+    "tags": []
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input, 5 V to 38 V. The practical minimum is VOUT plus the dropout voltage, about 0.5 V to 1.5 V rising with load. Has reverse-voltage protection (product page).",
+    "tags": [],
+    "accepts": [
+     5,
+     38
+    ]
+   },
+   {
+    "id": "GND_R",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground at the VOUT end (large terminal-block hole).",
+    "tags": []
+   },
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Regulated 5 V output with 4% accuracy, typically 4 A to 8 A continuous depending on input voltage (product page).",
+    "tags": [],
+    "volts": 5.0
+   }
+  ],
+  "parts": [
+   {
+    "id": "buck",
+    "name": "Buck regulator IC",
+    "text": "The switching regulator. Its switching frequency drops at light loads to keep efficiency high."
+   },
+   {
+    "id": "coil",
+    "name": "Inductor",
+    "text": "The large power inductor (marked 1R5) that carries the output current."
+   },
+   {
+    "id": "holes",
+    "name": "Mounting holes",
+    "text": "Four 0.086 in holes for #2 or M2 screws, 1.4 in apart horizontally and 0.6 in vertically (product page)."
+   }
+  ],
+  "gotchas": [
+   "The page lists 9 A as the best case. Real continuous output is 4 A to 8 A depending on input voltage, so check the output-current graph before you load it hard.",
+   "PG is open-drain: it reads low or floating, never high, until you add a pull-up resistor.",
+   "The two VOUT points and the GND points are the same nets. Use the large pads for heavy current and the small header holes for light signals.",
+   "A resistor from FB to VOUT only lowers the output; it cannot raise it above 5 V."
+  ],
+  "wiring": [
+   {
+    "pin": "GND_L",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VOUT",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pololu product 2866: D24V90F5",
+    "url": "https://www.pololu.com/product/2866",
+    "used_for": "input, output, efficiency, protections, size, connections"
+   },
+   {
+    "label": "Pololu D24V90F5 top view with labeled pinout (picture 0J5587)",
+    "url": "https://a.pololu-files.com/picture/0J5587.1200.jpg",
+    "used_for": "pin names and positions"
+   }
+  ],
+  "model_notes": "Pin names and positions from Pololu's labelled top-view picture 0J5587: GND and VIN as large holes at the left end, GND and VOUT at the right end, and ENABLE, PG, FB, VOUT as four small holes on a 0.1 in pitch along the top edge. Hole positions were scaled by eye against the 1.6 x 0.8 in board size, so they are within about 1 mm. The coil and chip are placed by eye: approximate.",
+  "code": {
+   "title": "Print the output voltage",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_vout/read_vout.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-d24v90f5/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-d24v90f5/model.glb"
+ }
+}

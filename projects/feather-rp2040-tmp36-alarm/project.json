@@ -1,0 +1,30 @@
+{
+  "id": "feather-rp2040-tmp36-alarm",
+  "title": "Temperature alarm on a Feather RP2040",
+  "summary": "A TMP36 on the Feather's A0 reads the temperature in Celsius. An LED and a buzzer warn when it passes 28 C.",
+  "level": "beginner",
+  "board": "adafruit-feather-rp2040",
+  "parts": [
+    {"ref": "sensor", "id": "tmp36"},
+    {"ref": "warn", "id": "led-5mm"},
+    {"ref": "beep", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "sensor:VS", "to": "3V"},
+    {"from": "sensor:VOUT", "to": "A0"},
+    {"from": "sensor:GND", "to": "GND"},
+    {"from": "warn:A", "to": "D5", "via": "220 Ohm"},
+    {"from": "warn:K", "to": "GND"},
+    {"from": "beep:PLUS", "to": "D6"},
+    {"from": "beep:MINUS", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the TMP36 with its flat face toward you: left pin VS to 3V (3.3 V), middle pin VOUT to A0, right pin GND to GND. Swapping VS and GND gets the part hot.",
+    "Wire the warning LED: anode to D5 through 220 Ohm, cathode to GND. Wire the buzzer: PLUS to D6, MINUS to GND.",
+    "Select Adafruit Feather RP2040 (rp2040:rp2040:adafruit_feather) and upload. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. The temperature prints about once a second. Pinch the sensor between your fingers to see it rise.",
+    "Above 28 C the LED lights and the buzzer beeps. Below 28 C both stop.",
+    "Next: change ALARM_C to 25 and see the alarm trigger at room temperature."
+  ],
+  "code": {"file": "code/tmp36_alarm/tmp36_alarm.ino", "fqbn": "rp2040:rp2040:adafruit_feather", "libraries": []}
+}

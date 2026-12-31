@@ -1,0 +1,48 @@
+{
+  "id": "pico-seed-tray-monitor",
+  "title": "Seed tray monitor with grow lamp and watering",
+  "summary": "A capacitive probe, a BME280 and a BH1750 watch a seed tray. A relay waters the tray when the soil dries, and a lamp relay lights it when the room gets dark.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "soil", "id": "dfrobot-capacitive-soil-sen0193"},
+    {"ref": "air", "id": "bme280"},
+    {"ref": "light", "id": "bh1750"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "pump", "id": "dfrobot-relay-16a"},
+    {"ref": "dry", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "soil:GND_1", "to": "GND_3"},
+    {"from": "soil:VCC", "to": "3V3"},
+    {"from": "soil:SIG", "to": "GP26"},
+    {"from": "air:VIN", "to": "3V3"},
+    {"from": "air:GND", "to": "GND_8"},
+    {"from": "air:SCK", "to": "GP5"},
+    {"from": "air:SDI", "to": "GP4"},
+    {"from": "air:CS", "to": "3V3", "tie": true},
+    {"from": "light:VIN", "to": "3V3"},
+    {"from": "light:GND", "to": "GND_8"},
+    {"from": "light:SCL", "to": "GP5"},
+    {"from": "light:SDA", "to": "GP4"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_13"},
+    {"from": "screen:SCL", "to": "GP5"},
+    {"from": "screen:SDA", "to": "GP4"},
+    {"from": "pump:VCC", "to": "3V3"},
+    {"from": "pump:GND", "to": "GND_13"},
+    {"from": "pump:D", "to": "GP14"},
+    {"from": "dry:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "dry:K", "to": "GND_18"}
+  ],
+  "steps": [
+    "Wire the probe: GND to GND (pin 3), VCC to 3V3 (pin 36), SIG to GP26 (pin 31, ADC0). Its output stops near 3.0 V, so the Pico's 3.3 V ADC reads it safely.",
+    "Wire the sensors on the I2C0 bus: BME280 VIN to 3V3, SCK to GP5 (pin 7), SDI to GP4 (pin 6), CS tied to 3V3 to select I2C. The BH1750 and the OLED share the same SDA and SCL. Wire VIN, GND, SCL and SDA on each.",
+    "Wire the relay: VCC to 3V3, GND to GND (pin 13), D to GP14 (pin 19). The relay's COM and NO contacts switch the pump on its own supply. Keep the pump's power off the Pico.",
+    "Wire the dry LED: anode to GP15 (pin 20) through 220 Ohm, cathode to GND (pin 18).",
+    "Install the Adafruit BME280 Library, Adafruit Unified Sensor, BH1750, Adafruit SSD1306 and Adafruit GFX Library. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload.",
+    "Open the Serial Monitor at 115200 baud. Hold the probe in air and note the raw value, then stand it in a glass of water to the line and note that value too. Put both into AIR_RAW and WATER_RAW and upload again.",
+    "Let the screen run for a minute. When the soil reads below 30 percent, the pump relay clicks on for 6 seconds and then waits 10 minutes before it can water again. Next: change SOAK_MS to see how long the tray rests between waterings."
+  ],
+  "code": {"file": "code/seed_tray_monitor/seed_tray_monitor.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit BME280 Library", "Adafruit Unified Sensor", "BH1750", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

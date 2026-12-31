@@ -1,0 +1,261 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-high-precision-ad-hat",
+  "name": "Waveshare High-Precision AD HAT",
+  "category": "module",
+  "summary": "A Raspberry Pi HAT with an ADS1263 10-channel 32-bit ADC on SPI, with DRDY, RESET, CS and four digital inputs.",
+  "interfaces": [
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Resolution",
+    "32 bits (wiki)"
+   ],
+   [
+    "Input channels",
+    "10 (wiki)"
+   ],
+   [
+    "Sample rate (max)",
+    "38.4 kSPS (wiki)"
+   ],
+   [
+    "PGA magnification (max)",
+    "32 (wiki)"
+   ],
+   [
+    "Input voltage range (max)",
+    "2.5V, 5V (wiki)"
+   ],
+   [
+    "Input voltage range (min)",
+    "-2.5V, 0V (wiki)"
+   ],
+   [
+    "Bus",
+    "SPI (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "lead",
+    "text": "5 V from the header. The wiki says AVDD must be connected to 5 V for the chip to work when used from another controller; it gives no range.",
+    "tags": [
+     "pin 2"
+    ]
+   },
+   {
+    "id": "GND_6",
+    "name": "GND_6",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "DRDY",
+    "name": "DRDY",
+    "kind": "sig_out",
+    "text": "ADS1263 data output ready, low active (wiki: BCM17).",
+    "tags": [
+     "pin 11",
+     "GPIO17"
+    ]
+   },
+   {
+    "id": "RESET",
+    "name": "RESET",
+    "kind": "sig_in",
+    "text": "ADS1263 reset input (wiki: BCM18).",
+    "tags": [
+     "pin 12",
+     "GPIO18"
+    ]
+   },
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "ADS1263 chip select, low active (wiki: BCM22).",
+    "tags": [
+     "pin 15",
+     "GPIO22"
+    ]
+   },
+   {
+    "id": "DIN",
+    "name": "DIN",
+    "kind": "sig_in",
+    "text": "SPI data input (wiki: BCM10, MOSI).",
+    "tags": [
+     "pin 19",
+     "GPIO10",
+     "SPI MOSI"
+    ]
+   },
+   {
+    "id": "DOUT",
+    "name": "DOUT",
+    "kind": "sig_out",
+    "text": "SPI data output (wiki: BCM9, MISO).",
+    "tags": [
+     "pin 21",
+     "GPIO9",
+     "SPI MISO"
+    ]
+   },
+   {
+    "id": "SCK",
+    "name": "SCK",
+    "kind": "sig_in",
+    "text": "SPI clock (wiki: BCM11).",
+    "tags": [
+     "pin 23",
+     "GPIO11",
+     "SPI SCK"
+    ]
+   },
+   {
+    "id": "DIN0",
+    "name": "DIN0",
+    "kind": "sig_in",
+    "text": "Digital input signal (wiki: BCM6).",
+    "tags": [
+     "pin 31",
+     "GPIO6"
+    ]
+   },
+   {
+    "id": "DIN1",
+    "name": "DIN1",
+    "kind": "sig_in",
+    "text": "Digital input signal (wiki: BCM13).",
+    "tags": [
+     "pin 33",
+     "GPIO13"
+    ]
+   },
+   {
+    "id": "DIN2",
+    "name": "DIN2",
+    "kind": "sig_in",
+    "text": "Digital input signal (wiki: BCM19).",
+    "tags": [
+     "pin 35",
+     "GPIO19"
+    ]
+   },
+   {
+    "id": "DIN3",
+    "name": "DIN3",
+    "kind": "sig_in",
+    "text": "Digital input signal (wiki: BCM26).",
+    "tags": [
+     "pin 37",
+     "GPIO26"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "adc",
+    "name": "ADS1263 ADC",
+    "text": "10-channel 32-bit delta-sigma ADC on SPI (wiki)."
+   },
+   {
+    "id": "terminal",
+    "name": "AD screw terminals",
+    "text": "Analog inputs and analog supply (wiki)."
+   },
+   {
+    "id": "socket",
+    "name": "2 x 20 socket",
+    "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+   }
+  ],
+  "gotchas": [
+   "The wiki says that when other controllers drive the 8-pin control header, AVDD must also be connected to 5 V or the chip does not work.",
+   "The board is single-ended by default: AVDD to 5 V, AVSS to GND, COM to GND (wiki). Differential mode needs a software and wiring change described on the wiki.",
+   "The wiki's pin table gives BCM numbers; the physical pin numbers are the standard Raspberry Pi header positions."
+  ],
+  "wiring": [
+   {
+    "pin": "5V",
+    "to": "raspberry-pi-4-model-b:P2"
+   },
+   {
+    "pin": "GND_6",
+    "to": "raspberry-pi-4-model-b:P6"
+   },
+   {
+    "pin": "DRDY",
+    "to": "raspberry-pi-4-model-b:P11"
+   },
+   {
+    "pin": "RESET",
+    "to": "raspberry-pi-4-model-b:P12"
+   },
+   {
+    "pin": "CS",
+    "to": "raspberry-pi-4-model-b:P15"
+   },
+   {
+    "pin": "DIN",
+    "to": "raspberry-pi-4-model-b:P19"
+   },
+   {
+    "pin": "DOUT",
+    "to": "raspberry-pi-4-model-b:P21"
+   },
+   {
+    "pin": "SCK",
+    "to": "raspberry-pi-4-model-b:P23"
+   },
+   {
+    "pin": "DIN0",
+    "to": "raspberry-pi-4-model-b:P31"
+   },
+   {
+    "pin": "DIN1",
+    "to": "raspberry-pi-4-model-b:P33"
+   },
+   {
+    "pin": "DIN2",
+    "to": "raspberry-pi-4-model-b:P35"
+   },
+   {
+    "pin": "DIN3",
+    "to": "raspberry-pi-4-model-b:P37"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: High-Precision AD HAT",
+    "url": "https://www.waveshare.com/wiki/High-Precision_AD_HAT",
+    "used_for": "specification (32 bits, 10 channels, 38.4 kSPS, PGA 32, SPI, input ranges) and Pinout table DRDY P17, RESET P18, CS P22, DIN P10, DOUT P9, SCK P11, DIN0 6, DIN1 13, DIN2 19, DIN3 26"
+   },
+   {
+    "label": "Raspberry Pi 4 datasheet (40-pin header)",
+    "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "used_for": "physical pin numbers of the 40-pin header (GPIO to pin number)"
+   }
+  ],
+  "model_notes": "The wiki gives no board outline, so the 65 x 56.5 mm HAT outline is assumed. The AD input terminals are not named in the pin table and are not modelled as pins. The pin table lists SCK twice; it is modelled once.",
+  "code": {
+   "title": "Read DRDY and reset the ADS1263",
+   "fqbn": "python",
+   "libraries": [
+    "gpiozero"
+   ],
+   "file": "code/ad_drdy/ad_drdy.py"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-high-precision-ad-hat/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-high-precision-ad-hat/model.glb"
+ }
+}

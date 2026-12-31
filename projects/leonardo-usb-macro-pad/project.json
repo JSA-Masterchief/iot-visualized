@@ -1,0 +1,127 @@
+{
+  "id": "leonardo-usb-macro-pad",
+  "title": "USB macro pad with arm switch",
+  "summary": "A 4x4 keypad and a rotary encoder act as a USB keyboard on a Leonardo. A mode button arms the pad, and two LEDs show armed or disarmed.",
+  "level": "advanced",
+  "board": "arduino-leonardo",
+  "parts": [
+    {
+      "ref": "pad",
+      "id": "keyestudio-keypad-4x4"
+    },
+    {
+      "ref": "enc",
+      "id": "rotary-encoder"
+    },
+    {
+      "ref": "mode",
+      "id": "push-button"
+    },
+    {
+      "ref": "armed",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "paused",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pad:R1",
+      "to": "D4"
+    },
+    {
+      "from": "pad:R2",
+      "to": "D5"
+    },
+    {
+      "from": "pad:R3",
+      "to": "D6"
+    },
+    {
+      "from": "pad:R4",
+      "to": "D7"
+    },
+    {
+      "from": "pad:C1",
+      "to": "D8"
+    },
+    {
+      "from": "pad:C2",
+      "to": "D9"
+    },
+    {
+      "from": "pad:C3",
+      "to": "D10"
+    },
+    {
+      "from": "pad:C4",
+      "to": "D11"
+    },
+    {
+      "from": "enc:A",
+      "to": "D2"
+    },
+    {
+      "from": "enc:B",
+      "to": "D3"
+    },
+    {
+      "from": "enc:C",
+      "to": "GND_1"
+    },
+    {
+      "from": "enc:SW1",
+      "to": "D12"
+    },
+    {
+      "from": "enc:SW2",
+      "to": "GND_2"
+    },
+    {
+      "from": "mode:1a",
+      "to": "A0"
+    },
+    {
+      "from": "mode:2b",
+      "to": "GND_3"
+    },
+    {
+      "from": "armed:A",
+      "to": "A1",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "armed:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "paused:A",
+      "to": "A2",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "paused:K",
+      "to": "GND_3"
+    }
+  ],
+  "steps": [
+    "Wire the keypad: rows R1 to R4 on D4 to D7, columns C1 to C4 on D8 to D11. Install the Keypad library.",
+    "Wire the rotary encoder: A to D2, B to D3, C to GND_1, SW1 to D12, SW2 to GND_2. Turn it slowly and check it counts one click per detent.",
+    "Wire the mode button from A0 to GND_3 (it uses the internal pull-up), and the two LEDs on A1 (armed) and A2 (paused), each through 220 Ohm to GND_3.",
+    "Open a text editor and click into it before you upload. Keyboard code types into the window that has focus, so keep the editor active.",
+    "Upload macro_pad.ino. The paused LED is on at start. Press the mode button to arm: the armed LED comes on and the keys start to send.",
+    "With the pad armed, press keypad 1: Ctrl+C. Key 2 is Ctrl+V, 3 is Ctrl+Z, 4 is Ctrl+Y, 5 is Ctrl+A, 6 is Ctrl+S. A is Escape and B is Tab.",
+    "Turn the encoder: the arrow keys move up and down. Press the encoder knob to send Enter.",
+    "Safety: if the pad types something you did not expect, press the mode button to disarm it, or unplug the board. Change the cases in the sketch to your own shortcuts."
+  ],
+  "code": {
+    "file": "code/leonardo_usb_macro_pad/leonardo_usb_macro_pad.ino",
+    "fqbn": "arduino:avr:leonardo",
+    "libraries": [
+      "Keypad",
+      "Keyboard"
+    ]
+  }
+}

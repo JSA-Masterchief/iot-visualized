@@ -1,0 +1,135 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-mma8452q",
+  "name": "Joy-IT SEN-MMA8452Q 3-axis acceleration sensor",
+  "category": "sensor",
+  "summary": "A 3-axis digital accelerometer with +-2 g, +-4 g, +-8 g ranges, I2C and two interrupt pins, for 3.3 V systems.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Dynamic measurement",
+    "+- 2g, +- 4g, +- 8g (datasheet)"
+   ],
+   [
+    "Output data range (ODR)",
+    "1,56 Hz - 800 Hz (datasheet)"
+   ],
+   [
+    "Supply voltage",
+    "1,95 - 3,6 V (datasheet)"
+   ],
+   [
+    "Interface voltage",
+    "1,6 - 3.6 V (datasheet)"
+   ],
+   [
+    "Digital output",
+    "12 Bit and 8 Bit (datasheet)"
+   ],
+   [
+    "I2C interface frequency",
+    "2,25 MHz with 4.7 kOhm Pullup (datasheet)"
+   ],
+   [
+    "Current",
+    "80 uA - 165 uA (datasheet)"
+   ],
+   [
+    "Noise",
+    "99 ug/sqrt(Hz) (datasheet)"
+   ],
+   [
+    "Dimensions",
+    "35 x 20 x 07 mm (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (manual wiring table).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply: datasheet supply voltage 1,95 - 3,6 V; the manual uses 3v3.",
+    "tags": [],
+    "accepts": [
+     1.95,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (manual wiring table).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (manual wiring table).",
+    "tags": []
+   },
+   {
+    "id": "INT2",
+    "name": "INT2",
+    "kind": "sig_out",
+    "text": "Programmable interrupt output 2 (datasheet: two programmable interrupt pins).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "INT1",
+    "name": "INT1",
+    "kind": "sig_out",
+    "text": "Programmable interrupt output 1.",
+    "tags": [],
+    "drives_v": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "mma8452q_chip",
+    "name": "MMA8452Q",
+    "text": "The 3-axis MEMS accelerometer chip (datasheet)."
+   }
+  ],
+  "gotchas": [
+   "Supply is 1,95 - 3,6 V and the interface voltage 1,6 - 3.6 V (datasheet): do not connect it to an Uno's 5 V lines. No Uno wiring is given here.",
+   "The silkscreen in the manual's picture reads INT1 and INT2 (printed upside down); there are two programmable interrupt pins.",
+   "Joy-IT's example reads the chip at address 0x1D (manual code).",
+   "The datasheet names the part MMA8452Q, with typos MMA8352Q and MAA8452Q in the text: all the same sensor."
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT SEN-MMA8452Q manual",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-MMA8452Q/SEN-MMA8452Q_Manual_2024-04-16.pdf",
+    "used_for": "board picture pin labels, Raspberry Pi wiring table, I2C address 0x1D in the example"
+   },
+   {
+    "label": "Joy-IT SEN-MMA8452Q datasheet",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-MMA8452Q/SEN-MMA8452Q_Datasheet_2026-11-19.pdf",
+    "used_for": "specs (ranges, ODR, supply, interface voltage, current, noise, dimensions)"
+   }
+  ],
+  "model_notes": "Pin order (GND, VCC, SDA, SCL, INT2, INT1) is read from the board picture in the manual (page 2, rendered at 7x and rotated). Specs and the 35 x 20 x 7 mm size are from the datasheet. The chip is placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+  "code": {
+   "title": "Read X, Y, Z from the MMA8452Q",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mma8452q_read/mma8452q_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-mma8452q/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-mma8452q/model.glb"
+ }
+}

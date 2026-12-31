@@ -1,0 +1,63 @@
+{
+  "id": "leonardo-slide-clicker",
+  "title": "Slide clicker for presentations",
+  "summary": "Two buttons send Page Down and Page Up to the computer, so you can move through slides from your desk. An LED flashes on each press.",
+  "level": "beginner",
+  "board": "arduino-leonardo",
+  "parts": [
+    {
+      "ref": "next",
+      "id": "push-button"
+    },
+    {
+      "ref": "prev",
+      "id": "push-button"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "next:1a",
+      "to": "D2"
+    },
+    {
+      "from": "next:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "prev:1a",
+      "to": "D3"
+    },
+    {
+      "from": "prev:2b",
+      "to": "GND_1"
+    },
+    {
+      "from": "led:A",
+      "to": "D4",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the next button from D2 to GND_1. Wire the previous button from D3 to GND_1. Both use the internal pull-up, so no resistors are needed.",
+    "Wire the flash LED from D4 through 220 Ohm to GND_2.",
+    "Upload slide_clicker.ino. Open a slide show or a PDF in full screen and click into it first.",
+    "Press the next button: the slide moves forward. The LED flashes.",
+    "Press the previous button: the slide moves back.",
+    "Next: change the keys in the sketch to Right Arrow and Left Arrow if your slide program uses those instead."
+  ],
+  "code": {
+    "file": "code/leonardo_slide_clicker/leonardo_slide_clicker.ino",
+    "fqbn": "arduino:avr:leonardo",
+    "libraries": [
+      "Keyboard"
+    ]
+  }
+}

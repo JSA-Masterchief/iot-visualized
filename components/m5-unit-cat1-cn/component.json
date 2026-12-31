@@ -1,0 +1,131 @@
+{
+ "id": "m5-unit-cat1-cn",
+ "name": "M5Stack Unit Cat1-CN",
+ "category": "module",
+ "summary": "An LTE Cat.1 cellular Unit for China with an ML307R-DL module: TCP, SSL, HTTP and MQTT over AT commands on UART.",
+ "interfaces": [
+  "UART"
+ ],
+ "camera": [
+  65.1,
+  107.1,
+  34
+ ],
+ "specs": [
+  [
+   "SKU",
+   "U204"
+  ],
+  [
+   "Module",
+   "ML307R-DL"
+  ],
+  [
+   "Theoretical speed (LTE-FDD)",
+   "Max downlink 10Mbps, Max uplink 5Mbps"
+  ],
+  [
+   "Theoretical speed (LTE-TDD)",
+   "Max downlink 9.010Mbps, Max uplink 3.096Mbps"
+  ],
+  [
+   "Interface",
+   "UART"
+  ],
+  [
+   "Product Size",
+   "71.4 x 24.0 x 8.0mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give the port's 5V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "UART_RX",
+   "name": "UART_RX",
+   "kind": "sig_in",
+   "text": "UART receive for the Unit (yellow wire, docs: UART_RX).",
+   "tags": [
+    "yellow wire"
+   ]
+  },
+  {
+   "id": "UART_TX",
+   "name": "UART_TX",
+   "kind": "sig_out",
+   "text": "UART transmit from the Unit (white wire, docs: UART_TX).",
+   "tags": [
+    "white wire"
+   ],
+   "drives_v": 0
+  }
+ ],
+ "parts": [
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "The 4-wire cable socket for the port."
+  },
+  {
+   "id": "chip",
+   "name": "ML307R-DL module",
+   "text": "The LTE Cat.1 module for the Chinese networks (docs: ML307R-DL, M307R Hardware Design Manual)."
+  }
+ ],
+ "gotchas": [
+  "The docs do not state the Unit's logic level on this page: check the M307R manual before wiring a 5 V Uno pin to the UART.",
+  "The module needs a SIM card and an antenna; the sketch only sends AT and prints the reply."
+ ],
+ "model_notes": "Overall size 71.4 x 24.0 x 8.0 mm: the width, depth and height are exact from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The chip on top and the port are placed by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit Cat1-CN",
+   "url": "https://docs.m5stack.com/en/unit/Unit_Cat1-CN",
+   "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+  }
+ ],
+ "code": {
+  "title": "Unit Cat1-CN: send AT and read the reply",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/cat1cn_at/cat1cn_at.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "UART_TX",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "UART_RX",
+   "to": "arduino-uno-r3:D3"
+  }
+ ]
+}

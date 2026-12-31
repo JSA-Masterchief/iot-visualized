@@ -1,0 +1,214 @@
+{
+  "id": "mega-keypad-stepper-positioner",
+  "title": "Keypad stepper positioner",
+  "summary": "Type a target angle on a 3x4 keypad and a NEMA 17 stepper turns there through an A4988 driver. A home switch sets zero and a 20x4 LCD shows the target and the position.",
+  "level": "advanced",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {
+      "ref": "pad",
+      "id": "adafruit-keypad-3x4-membrane"
+    },
+    {
+      "ref": "mot",
+      "id": "adafruit-nema17-stepper"
+    },
+    {
+      "ref": "drv",
+      "id": "pololu-a4988"
+    },
+    {
+      "ref": "lcd",
+      "id": "adafruit-lcd-20x4"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "home",
+      "id": "push-button"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pad:R1",
+      "to": "D22"
+    },
+    {
+      "from": "pad:R2",
+      "to": "D23"
+    },
+    {
+      "from": "pad:R3",
+      "to": "D24"
+    },
+    {
+      "from": "pad:R4",
+      "to": "D25"
+    },
+    {
+      "from": "pad:C1",
+      "to": "D26"
+    },
+    {
+      "from": "pad:C2",
+      "to": "D27"
+    },
+    {
+      "from": "pad:C3",
+      "to": "D28"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_T"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D40"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_B1",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D41"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D42"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D43"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D44"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D45"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_B2"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_L"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "drv:VMOT",
+      "to": "VIN"
+    },
+    {
+      "from": "drv:GND_1",
+      "to": "GND_R"
+    },
+    {
+      "from": "drv:GND_2",
+      "to": "GND_R"
+    },
+    {
+      "from": "drv:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "drv:EN",
+      "to": "GND_R",
+      "tie": true
+    },
+    {
+      "from": "drv:RST",
+      "to": "5V",
+      "tie": true
+    },
+    {
+      "from": "drv:SLP",
+      "to": "5V",
+      "tie": true
+    },
+    {
+      "from": "drv:STEP",
+      "to": "D3"
+    },
+    {
+      "from": "drv:DIR",
+      "to": "D4"
+    },
+    {
+      "from": "mot:A1_RED",
+      "to": "drv:1A"
+    },
+    {
+      "from": "mot:A2_YELLOW",
+      "to": "drv:1B"
+    },
+    {
+      "from": "mot:B1_GREEN",
+      "to": "drv:2A"
+    },
+    {
+      "from": "mot:B2_GRAY",
+      "to": "drv:2B"
+    },
+    {
+      "from": "home:1a",
+      "to": "D5"
+    },
+    {
+      "from": "home:2b",
+      "to": "GND_R"
+    },
+    {
+      "from": "led:A",
+      "to": "D6",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_L"
+    }
+  ],
+  "steps": [
+    "Wire the 20x4 LCD and its contrast pot exactly as in the other 20x4 builds: RS D40, E D41, D4 to D7 on D42 to D45, backlight through 220 Ohm to 5V.",
+    "Wire the 3x4 keypad: rows R1 to R4 on D22 to D25, columns C1 to C3 on D26 to D28. Install the Keypad library.",
+    "Wire the A4988 carrier: VMOT to VIN (the board's 9 V input), VDD to 5V, GND to GND_R, STEP to D3, DIR to D4, and tie EN to GND, RST and SLP to 5V. Leave MS1 to MS3 open for full steps.",
+    "Wire the NEMA 17: coil 1 (red and yellow wires) to 1A and 1B, coil 2 (green and grey wires) to 2A and 2B. If the motor only shakes, swap the two wires of one coil.",
+    "Wire the home switch between D5 and GND_R, and the status LED on D6 through 220 Ohm to GND_L. Unplug the motor only while the board and VIN are off.",
+    "Upload the sketch. Press * with nothing typed: the motor backs off until the switch closes, then the LCD reads Position 0.",
+    "Type 90 then #. The motor turns a quarter turn and the LCD shows Target 90 and Position 90. The LED lights when it arrives.",
+    "The motor is a 12 V part on a 9 V supply, so it has less torque. If it skips steps, raise PULSE_US in the sketch to slow it down."
+  ],
+  "code": {
+    "file": "code/mega_keypad_stepper_positioner/mega_keypad_stepper_positioner.ino",
+    "fqbn": "arduino:avr:mega",
+    "libraries": [
+      "Keypad"
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "74lvc3g34",
+  "name": "SN74LVC3G34 triple buffer (VSSOP-8, DCU)",
+  "category": "ic",
+  "summary": "Three non-inverting buffers in an 8-pin package. Each output follows its input.",
+  "interfaces": [
+   "Logic"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Supply",
+    "1.65 V to 5.5 V (datasheet recommended range)"
+   ],
+   [
+    "Logic family",
+    "LVC (low-voltage CMOS)"
+   ],
+   [
+    "Function",
+    "Y = A, three channels"
+   ],
+   [
+    "Package",
+    "VSSOP-8"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "1A",
+    "name": "1A",
+    "kind": "sig_in",
+    "text": "Logic input. Any voltage from GND up to the supply is read as a 0 or 1 by the device's input thresholds.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "3Y",
+    "name": "3Y",
+    "kind": "sig_out",
+    "text": "Logic output. It swings between GND and the VCC pin's voltage (push-pull).",
+    "tags": [
+     "pin 2"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "2A",
+    "name": "2A",
+    "kind": "sig_in",
+    "text": "Logic input. Any voltage from GND up to the supply is read as a 0 or 1 by the device's input thresholds.",
+    "tags": [
+     "pin 3"
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin 4"
+    ]
+   },
+   {
+    "id": "2Y",
+    "name": "2Y",
+    "kind": "sig_out",
+    "text": "Logic output. It swings between GND and the VCC pin's voltage (push-pull).",
+    "tags": [
+     "pin 5"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "3A",
+    "name": "3A",
+    "kind": "sig_in",
+    "text": "Logic input. Any voltage from GND up to the supply is read as a 0 or 1 by the device's input thresholds.",
+    "tags": [
+     "pin 6"
+    ]
+   },
+   {
+    "id": "1Y",
+    "name": "1Y",
+    "kind": "sig_out",
+    "text": "Logic output. It swings between GND and the VCC pin's voltage (push-pull).",
+    "tags": [
+     "pin 7"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 1.65 V to 5.5 V (datasheet recommended range). Put a 100 nF capacitor between this pin and GND, close to the chip.",
+    "tags": [
+     "pin 8"
+    ],
+    "accepts": [
+     1.65,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Silicon die",
+    "text": "Three CMOS buffer stages sharing VCC and GND."
+   },
+   {
+    "id": "notch",
+    "name": "Pin 1 marker",
+    "text": "The dot on the top left of the package marks pin 1. Pin numbers count from it."
+   }
+  ],
+  "gotchas": [
+   "The outputs are on pins 2, 5 and 7 (3Y, 2Y, 1Y); the inputs are on pins 1, 3 and 6 (1A, 2A, 3A).",
+   "Pin 4 is GND and pin 8 is VCC. This is the same pin order as the 3G17 Schmitt buffer."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "1A",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "1Y",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "2A",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "2Y",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "3A",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "3Y",
+    "to": "arduino-uno-r3:D7"
+   }
+  ],
+  "sources": [
+   {
+    "label": "TI SN74LVC3G34 datasheet (PDF)",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lvc3g34.pdf",
+    "used_for": "pin table (Pin Functions, DCU column), function (Y = A), Recommended Operating Conditions (VCC)"
+   },
+   {
+    "label": "KiCad footprint VSSOP-8_2.3x2mm_P0.5mm",
+    "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_SO.pretty/VSSOP-8_2.3x2mm_P0.5mm.kicad_mod",
+    "used_for": "pad centres and sizes"
+   }
+  ],
+  "model_notes": "Pad centres and sizes follow KiCad's VSSOP-8_2.3x2mm_P0.5mm footprint (exact pad geometry). The body is the nominal VSSOP-8 outline; the marking and the exact lead shape are approximate. Pin numbers and names follow the TI datasheet's Pin Functions table.",
+  "code": {
+   "title": "Test three buffers",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/test_74lvc3g34/test_74lvc3g34.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/74lvc3g34/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/74lvc3g34/model.glb"
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "pico-oled-stopwatch",
+  "title": "OLED stopwatch with start, stop and lap",
+  "summary": "Two buttons drive a stopwatch on a 128x32 OLED: one starts and stops it, the other records a lap. The laps list on the screen while it runs.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "start", "id": "push-button"},
+    {"ref": "lap", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_3"},
+    {"from": "screen:SCL", "to": "GP5"},
+    {"from": "screen:SDA", "to": "GP4"},
+    {"from": "start:1a", "to": "GP14"},
+    {"from": "start:2b", "to": "GND_3"},
+    {"from": "lap:1a", "to": "GP15"},
+    {"from": "lap:2b", "to": "GND_3"}
+  ],
+  "steps": [
+    "Wire the OLED: VIN to 3V3 (pin 36), GND to GND (pin 3), SCL to GP5 (pin 7), SDA to GP4 (pin 6).",
+    "Wire the start button: leg 1a to GP14 (pin 19), leg 2b to GND (pin 3). Wire the lap button: leg 1a to GP15 (pin 20), leg 2b to GND.",
+    "In the Arduino IDE, install Adafruit SSD1306 and Adafruit GFX Library. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload.",
+    "Press START: the time counts up in tenths of a second. Press START again to stop it.",
+    "While it runs, press LAP: the time is stored and the last lap shows on the second line. Press LAP while it is stopped to reset.",
+    "Next: add a third line showing the best lap in the sketch, by keeping the smallest lap time you have stored."
+  ],
+  "code": {"file": "code/oled_stopwatch/oled_stopwatch.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

@@ -1,0 +1,108 @@
+{
+ "id": "joyit-ky-004",
+ "name": "Joy-IT KY-004 button module (COM-KY004TM)",
+ "category": "sensor",
+ "summary": "A push-button module with a pull-up resistor on the signal line. Pressing the button connects the signal pin to GND, so the Uno reads LOW while the button is held.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Function",
+   "connects the signal line to ground when pressed (datasheet)"
+  ],
+  [
+   "Special feature",
+   "pull-up resistor on the signal line (datasheet)"
+  ],
+  [
+   "Operating voltage",
+   "max. 12 V DC (datasheet)"
+  ],
+  [
+   "Current carrying capacity",
+   "50 mA (datasheet)"
+  ],
+  [
+   "Overall dimensions",
+   "15 x 26 x 10 mm (datasheet)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SIG",
+   "name": "S",
+   "kind": "input",
+   "text": "Signal. The pull-up on the module holds it HIGH; pressing the button pulls it LOW (manual: 'connects the signal pin to GND when activated').",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Supply, + (manual wiring: 5 V). Datasheet operating voltage: max. 12 V DC.",
+   "tags": [],
+   "accepts": [
+    5.0,
+    12.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground (manual wiring: GND).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "tact_switch",
+   "name": "Tact switch",
+   "text": "The push button. Pressing it joins the signal line to the GND pin."
+  }
+ ],
+ "gotchas": [
+  "The signal idles HIGH and goes LOW when pressed. Test with a sketch before you assume the logic is the other way round.",
+  "The datasheet gives a 50 mA current limit. Do not use the module to switch a load through its signal line.",
+  "The module has a pull-up resistor, so the Uno's internal pull-up is not needed. Using both is harmless but pointless."
+ ],
+ "model_notes": "Pin order (S, +, -) is the photo order on Joy-IT's Equipment Overview (Signal, +V, GND). The 15 x 26 x 10 mm board size is from the datasheet. The tact switch is a simple box placed by eye. This is Joy-IT's version; clones from other sellers may differ.",
+ "sources": [
+  {
+   "label": "Joy-IT KY-004 manual (COM-KY004TM)",
+   "url": "https://joy-it.net/files/files/Produkte/COM-KY004TM/COM-KY004TM_Manual_2024-05-06.pdf",
+   "used_for": "pin order (Signal, +V, GND), Arduino wiring (GND, 5 V, S to pin 10)"
+  },
+  {
+   "label": "Joy-IT KY-004 datasheet (COM-KY004TM)",
+   "url": "https://joy-it.net/files/files/Produkte/COM-KY004TM/COM-KY004TM_Datasheet-EN_2026-12-03.pdf",
+   "used_for": "specs (12 V DC, 50 mA, 15 x 26 x 10 mm, pull-up on signal line)"
+  }
+ ],
+ "code": {
+  "title": "Read the KY-004 button on pin 10",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_button/read_button.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D10"
+  }
+ ]
+}

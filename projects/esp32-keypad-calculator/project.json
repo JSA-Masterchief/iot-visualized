@@ -1,0 +1,35 @@
+{
+  "id": "esp32-keypad-calculator",
+  "title": "Keypad calculator on an OLED",
+  "summary": "A 4 x 4 keypad types numbers and operators into a tiny calculator. The OLED shows the expression and the result, using the A, B, C and D keys for plus, minus, times and divide.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "pad", "id": "adafruit-keypad-4x4"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "pad:R1", "to": "J2_7"},
+    {"from": "pad:R2", "to": "J2_8"},
+    {"from": "pad:R3", "to": "J2_9"},
+    {"from": "pad:R4", "to": "J2_10"},
+    {"from": "pad:C1", "to": "J2_11"},
+    {"from": "pad:C2", "to": "J2_12"},
+    {"from": "pad:C3", "to": "J2_15"},
+    {"from": "pad:C4", "to": "J3_2"},
+    {"from": "oled:VIN", "to": "J2_1"},
+    {"from": "oled:GND", "to": "J3_7"},
+    {"from": "oled:SCL", "to": "J3_3"},
+    {"from": "oled:SDA", "to": "J3_6"}
+  ],
+  "steps": [
+    "Wire the keypad rows: R1 to GPIO32 (J2_7), R2 to GPIO33 (J2_8), R3 to GPIO25 (J2_9), R4 to GPIO26 (J2_10).",
+    "Wire the keypad columns: C1 to GPIO27 (J2_11), C2 to GPIO14 (J2_12), C3 to GPIO13 (J2_15), C4 to GPIO23 (J3_2).",
+    "Wire the OLED: VIN to 3V3 (J2_1), GND (J3_7), SCL to GPIO22 (J3_3), SDA to GPIO21 (J3_6).",
+    "Install the Keypad library, Adafruit SSD1306 and Adafruit GFX Library. Upload with ESP32 Dev Module (esp32:esp32:esp32).",
+    "Type 12 A 8 then #. The screen shows 12+8 and then 20. The # key is equals, * clears the line.",
+    "Try D with 9 and then 3 for a divide. Dividing by zero shows ERR instead of crashing.",
+    "Next: the calculator reads one operator at a time. Make it chain: pressing an operator after a result should keep going with that result."
+  ],
+  "code": {"file": "code/esp32_keypad_calculator/esp32_keypad_calculator.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Keypad", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

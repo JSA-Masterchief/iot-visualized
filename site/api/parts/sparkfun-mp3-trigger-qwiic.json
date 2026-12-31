@@ -1,0 +1,240 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-mp3-trigger-qwiic",
+  "name": "Qwiic MP3 Trigger (SparkFun)",
+  "category": "module",
+  "summary": "Plays MP3 files from a microSD card on command over I2C, or when you pull one of its four trigger pins low, with a headphone jack and a small speaker amplifier on the board.",
+  "interfaces": [
+   "I2C",
+   "Trigger pins"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Supply",
+    "3.3 V; must not be above 3.6 V (guide)"
+   ],
+   [
+    "Standby current",
+    "40 mA, and 40 mA playing over headphones (product page)"
+   ],
+   [
+    "Speaker current",
+    "150 mA to 300 mA into an 8 ohm speaker at full volume (product page)"
+   ],
+   [
+    "Amplifier",
+    "class D mono, up to 1.4 W (guide)"
+   ],
+   [
+    "I2C address",
+    "0x37 default, 0x36 with the ADR jumper closed (guide)"
+   ],
+   [
+    "Tracks",
+    "up to 255 tracks (product page)"
+   ],
+   [
+    "Volume",
+    "32 levels (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "3V3",
+    "name": "3.3V",
+    "kind": "power",
+    "text": "3.3 V supply in. This board has no regulator: give it 3.3 V, not 5 V.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output, open drain (guide): it has a 10 kOhm pull-up connected by the INT jumper.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "RST",
+    "name": "RST",
+    "kind": "sig_in",
+    "text": "Reset input (schematic net !RST).",
+    "tags": []
+   },
+   {
+    "id": "T4",
+    "name": "T4",
+    "kind": "sig_in",
+    "text": "Trigger 4 (schematic net TRIGGER4): pulling a trigger pin low plays the matching file, for example pin 3 plays T003.mp3 and pins 1 and 4 together play T005.mp3 (product page).",
+    "tags": []
+   },
+   {
+    "id": "T3",
+    "name": "T3",
+    "kind": "sig_in",
+    "text": "Trigger 3 (schematic net TRIGGER3).",
+    "tags": []
+   },
+   {
+    "id": "T2",
+    "name": "T2",
+    "kind": "sig_in",
+    "text": "Trigger 2 (schematic net TRIGGER2).",
+    "tags": []
+   },
+   {
+    "id": "T1",
+    "name": "T1",
+    "kind": "sig_in",
+    "text": "Trigger 1 (schematic net TRIGGER1).",
+    "tags": []
+   },
+   {
+    "id": "GND_AUD",
+    "name": "GND AUD",
+    "kind": "gnd",
+    "text": "Ground of the audio output header (schematic net GND).",
+    "tags": []
+   },
+   {
+    "id": "AUD_R",
+    "name": "R",
+    "kind": "analog",
+    "text": "Audio output, schematic net AC-R. The guide says the left and right channels are swapped on the breakout pins and the jack.",
+    "tags": []
+   },
+   {
+    "id": "AUD_L",
+    "name": "L",
+    "kind": "analog",
+    "text": "Audio output, schematic net AC-L. See the note about swapped channels.",
+    "tags": []
+   },
+   {
+    "id": "OUT_P",
+    "name": "OUT+",
+    "kind": "lead",
+    "text": "Speaker output +, to the mono class D amplifier output (schematic net OUT+); the speaker poke-home connector sits beside it.",
+    "tags": []
+   },
+   {
+    "id": "OUT_N",
+    "name": "OUT-",
+    "kind": "lead",
+    "text": "Speaker output - (schematic net OUT-). Do not connect it to ground: the class D output is a bridge.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "WT2003",
+    "text": "The WT2003S MP3 decoder IC: it plays MP3 files from the microSD card and shows the card as a USB drive (guide)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V board and must not be powered above 3.6 V, the microSD limit (guide). The I/O pins are 5 V tolerant (guide).",
+   "The current is higher than the product page says: the guide gives about 35 mA standby and over 400 mA with an 8 ohm speaker at full volume, so make sure your 3.3 V source can deliver it (or power the board from its USB-C port).",
+   "The guide says SparkFun found the datasheet's left and right audio outputs swapped, so the L and R of the breakout pins and the headphone jack are reversed from the chip's labels.",
+   "While the USB-C cable is connected to a computer, playing is disabled and the card shows up as a drive (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 15165: Qwiic MP3 Trigger (SparkFun)",
+    "url": "https://www.sparkfun.com/products/15165",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/qwiic-mp3-trigger-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (Qwiic MP3 Trigger.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_MP3_Trigger/73fe2a4df20b4f077626714a39c7b6fee563fd8a/Hardware/Qwiic%20MP3%20Trigger.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: Qwiic_MP3_Trigger",
+    "url": "https://github.com/sparkfun/Qwiic_MP3_Trigger",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "WT2003S-16S MP3 decoder datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/7/c/0/c/6/WT2003S-16S_Chip_V1.03.pdf",
+    "used_for": "the decoder chip"
+   },
+   {
+    "label": "SparkFun Qwiic MP3 Trigger Eagle schematic",
+    "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_MP3_Trigger/73fe2a4df20b4f077626714a39c7b6fee563fd8a/Hardware/Qwiic%20MP3%20Trigger.sch",
+    "used_for": "net names of the trigger, audio and speaker pads"
+   },
+   {
+    "label": "SparkFun Qwiic MP3 Trigger schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/f/5/4/0/7/SparkFun_Qwiic_MP3_trigger_V2_schematic.pdf",
+    "used_for": "board circuit"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic MP3 Trigger.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The J11 row of ground pads, the ISP header and the two solder jumper rows are not modelled as pins. The USB-C connector, jack and speaker connector are boxes.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-mp3-trigger-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-mp3-trigger-qwiic/model.glb"
+ }
+}

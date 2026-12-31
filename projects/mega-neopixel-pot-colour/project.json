@@ -1,0 +1,72 @@
+{
+  "id": "mega-neopixel-pot-colour",
+  "title": "Potentiometer colour dial",
+  "summary": "Turn a pot and one WS2812B LED slides around the colour wheel. A button freezes the colour so you can keep one you like.",
+  "level": "intermediate",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {
+      "ref": "led",
+      "id": "ws2812b"
+    },
+    {
+      "ref": "pot",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "btn",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "led:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "led:VSS",
+      "to": "GND_T"
+    },
+    {
+      "from": "led:DIN",
+      "to": "D6",
+      "via": "330 Ohm"
+    },
+    {
+      "from": "pot:CCW",
+      "to": "GND_B1"
+    },
+    {
+      "from": "pot:CW",
+      "to": "5V"
+    },
+    {
+      "from": "pot:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "btn:1a",
+      "to": "D7"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_B2"
+    }
+  ],
+  "steps": [
+    "Wire the WS2812B: VDD to 5V, VSS to GND_T, and DIN to D6 through a 330 Ohm resistor. Data flows from DIN to DOUT, so DIN is the pin on the side with no output.",
+    "Wire the pot: one end to GND_B1, the other to 5V, and the wiper to A0.",
+    "Wire the button from D7 to GND_B2 (it uses the internal pull-up).",
+    "Install Adafruit NeoPixel from the Library Manager, then upload the sketch.",
+    "Turn the pot: the LED slides through red, yellow, green, blue and back to red.",
+    "Press the button: the colour freezes. Press it again to follow the pot again.",
+    "Next: change BRIGHTNESS in the sketch. A single LED at full brightness is quite bright, so keep it low for a desk light."
+  ],
+  "code": {
+    "file": "code/mega_neopixel_pot_colour/mega_neopixel_pot_colour.ino",
+    "fqbn": "arduino:avr:mega",
+    "libraries": [
+      "Adafruit NeoPixel"
+    ]
+  }
+}

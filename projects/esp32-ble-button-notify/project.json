@@ -1,0 +1,27 @@
+{
+  "id": "esp32-ble-button-notify",
+  "title": "Bluetooth button notifier",
+  "summary": "The ESP32 advertises as a Bluetooth Low Energy device. Each button press sends a notification to a phone app, and an LED confirms that a press was sent.",
+  "level": "intermediate",
+  "board": "lolin-d32",
+  "parts": [
+    {"ref": "btn", "id": "push-button"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "btn:1a", "to": "17"},
+    {"from": "btn:2b", "to": "GND_1"},
+    {"from": "lamp:A", "to": "16", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the button: one leg to GPIO17, the diagonal leg to GND (GND_1). The sketch turns on the internal pull-up.",
+    "Wire the LED: anode to GPIO16 through 220 Ohm, cathode to GND (GND_2).",
+    "Upload with LOLIN D32 (esp32:esp32:d32). No library is needed: the BLE stack is part of the ESP32 core.",
+    "On a phone, install a BLE scanner app (for example nRF Connect). Look for the device called ESP32 Button, connect, find the service 6e400001-... and turn on notifications on the characteristic 6e400003-....",
+    "Press the button. The phone receives a notification with the count, and the LED flashes once per press.",
+    "If the phone does not see the device, restart the board and check that Bluetooth is on. Only one phone can connect at a time with this sketch.",
+    "Next: add a second characteristic that the phone can write to, to turn the LED on from the app."
+  ],
+  "code": {"file": "code/esp32_ble_button_notify/esp32_ble_button_notify.ino", "fqbn": "esp32:esp32:d32", "libraries": []}
+}

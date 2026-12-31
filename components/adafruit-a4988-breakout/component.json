@@ -1,0 +1,232 @@
+{
+ "id": "adafruit-a4988-breakout",
+ "name": "A4988 stepper motor driver breakout (Adafruit)",
+ "category": "module",
+ "summary": "An A4988 DMOS microstepping driver on a breakout with a 10-pin control header, a 6-pin motor terminal block, a current trimmer and direction and step LEDs.",
+ "interfaces": [
+  "GPIO",
+  "motor"
+ ],
+ "specs": [
+  [
+   "Motor supply",
+   "8V to 35VDC (guide)"
+  ],
+  [
+   "Logic supply",
+   "3.3V to 5V on VDD (guide)"
+  ],
+  [
+   "Output current",
+   "up to 2A max with the current pot all the way to the right (guide)"
+  ],
+  [
+   "Microstepping",
+   "default 1/16 step with MS1, MS2 and MS3 open/high (guide)"
+  ],
+  [
+   "ROSC",
+   "20K to ground by default: off-time about 24.2 us (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Logic voltage input, 3.3V to 5V: give it the same power as your microcontroller's logic (guide).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "DIR",
+   "name": "DIR",
+   "kind": "sig_in",
+   "text": "Direction: high turns the motor clockwise, low counterclockwise (guide).",
+   "tags": []
+  },
+  {
+   "id": "STEP",
+   "name": "STEP",
+   "kind": "sig_in",
+   "text": "Step input: toggle it to take one step or microstep (guide).",
+   "tags": []
+  },
+  {
+   "id": "MS1",
+   "name": "MS1",
+   "kind": "sig_in",
+   "text": "Microstep select 1: open or high by default (1/16 step with all three open) (guide).",
+   "tags": []
+  },
+  {
+   "id": "MS2",
+   "name": "MS2",
+   "kind": "sig_in",
+   "text": "Microstep select 2 (guide).",
+   "tags": []
+  },
+  {
+   "id": "MS3",
+   "name": "MS3",
+   "kind": "sig_in",
+   "text": "Microstep select 3 (guide).",
+   "tags": []
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "Reset: pull low to reset the A4988 (guide).",
+   "tags": []
+  },
+  {
+   "id": "SLP",
+   "name": "SLP",
+   "kind": "sig_in",
+   "text": "Sleep: pull low for low power sleep, high to run (guide).",
+   "tags": []
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Enable: pull high to disable the motor outputs (guide).",
+   "tags": []
+  },
+  {
+   "id": "1B",
+   "name": "1B",
+   "kind": "analog",
+   "text": "Motor output 1B: the first coil of the stepper (guide).",
+   "tags": []
+  },
+  {
+   "id": "1A",
+   "name": "1A",
+   "kind": "analog",
+   "text": "Motor output 1A: the first coil of the stepper (guide).",
+   "tags": []
+  },
+  {
+   "id": "2A",
+   "name": "2A",
+   "kind": "analog",
+   "text": "Motor output 2A: the second coil of the stepper (guide).",
+   "tags": []
+  },
+  {
+   "id": "2B",
+   "name": "2B",
+   "kind": "analog",
+   "text": "Motor output 2B: the second coil of the stepper (guide).",
+   "tags": []
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground of the motor supply on the terminal block (guide).",
+   "tags": []
+  },
+  {
+   "id": "VMOT",
+   "name": "+",
+   "kind": "power",
+   "text": "Motor voltage input, 8V to 35VDC (guide).",
+   "tags": [],
+   "accepts": [
+    8.0,
+    35.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "A4988 driver (Eagle file U1)",
+   "text": "The Allegro A4988 stepper driver in a 28-pin 5mm QFN (Eagle file U1)."
+  },
+  {
+   "id": "pot",
+   "name": "Current trimmer (Eagle file VR1)",
+   "text": "The trimmer that limits the motor current (guide)."
+  }
+ ],
+ "gotchas": [
+  "Higher currents heat up the driver and the stepper, so you may need to add a heatsink and airflow (guide).",
+  "Pull EN high to disable the motor outputs (guide).",
+  "RST low resets the A4988; SLP low puts the board in low power sleep, so keep SLP high to run (guide).",
+  "DIR high turns the motor clockwise, low turns it counterclockwise (guide).",
+  "1A and 1B are the first coil, 2A and 2B the second coil of a bipolar stepper (guide)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-A4988-Breakout-PCB (Adafruit A4988 Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Control header labels are the silkscreen text; the motor terminal labels are the silkscreen text read by position. Motor supply on the 6-pin terminal block.",
+ "sources": [
+  {
+   "label": "Adafruit product 6109: Adafruit A4988 Stepper Motor Driver Breakout Board",
+   "url": "https://www.adafruit.com/product/6109",
+   "used_for": "A4988 stepper driver, 2A max, 8V to 35V motor supply, microstepping"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit A4988 Stepper Motor Driver Breakout Board: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-a4988-stepper-motor-driver-breakout-board/pinouts",
+   "used_for": "VDD, motor +, GND, 1A/1B/2A/2B, DIR, STEP, MS1-MS3, RST, SLP, EN, ROSC jumpers"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-A4988-Breakout-PCB, Adafruit A4988 Breakout.brd)",
+   "url": "https://github.com/adafruit/Adafruit-A4988-Breakout-PCB",
+   "used_for": "board outline, holes, the 10-pin control header (silkscreen labels), the 6-pin motor terminal and the A4988, trimmer and LED positions"
+  }
+ ],
+ "code": {
+  "title": "Turn a stepper one revolution each way",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/a4988_revolution/a4988_revolution.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "STEP",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "DIR",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "EN",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "RST",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "SLP",
+   "to": "arduino-uno-r3:D6"
+  }
+ ]
+}

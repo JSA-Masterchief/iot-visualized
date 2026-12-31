@@ -1,0 +1,146 @@
+{
+ "id": "dfrobot-peristaltic-pump-dfr0523",
+ "name": "DFRobot Gravity digital peristaltic pump controller (DFR0523)",
+ "category": "output",
+ "summary": "A 27 x 29 mm controller that runs a small peristaltic pump from a PPM signal. The pump moves liquid through a tube with no valve to clean.",
+ "interfaces": [
+  "PWM"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Input voltage",
+   "5V-6V (wiki specification table)"
+  ],
+  [
+   "Maximum continuous operating current",
+   "1.8A (wiki)"
+  ],
+  [
+   "Quiescent current",
+   "<1mA, no PPM signal input (wiki)"
+  ],
+  [
+   "PPM signal",
+   "500Hz (wiki); positive pulse width 500us-2500us (wiki)"
+  ],
+  [
+   "Forward pulse width",
+   "500us-1400us; 500us is max forward speed (wiki)"
+  ],
+  [
+   "Stop pulse width",
+   "1400us-1600us (wiki)"
+  ],
+  [
+   "Inverted pulse width",
+   "1600us-2500us (wiki)"
+  ],
+  [
+   "Connector",
+   "Gravity PH2.0-3P (wiki)"
+  ],
+  [
+   "Size",
+   "27.4 x 28.7 mm (wiki)"
+  ],
+  [
+   "Pump motor rated voltage",
+   "6V (wiki)"
+  ],
+  [
+   "Pump flow",
+   "85ml/min (maximum revolution) (wiki)"
+  ],
+  [
+   "Tube",
+   "inner diameter 3mm, outer diameter 5mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "input",
+   "text": "Control signal input, PPM (wiki pinout 1: Control Signal Input (PPM Signal)).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power VCC, 5 V to 6 V (wiki pinout 2 and specification table: Input Voltage 5V-6V).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    6.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Power GND, 0 V (wiki pinout 3).",
+   "tags": []
+  },
+  {
+   "id": "MM",
+   "name": "M-",
+   "kind": "io",
+   "text": "Motor negative pin (wiki pinout 4). Drives the pump motor, not a logic pin.",
+   "tags": []
+  },
+  {
+   "id": "MP",
+   "name": "M",
+   "kind": "io",
+   "text": "Motor positive pin (wiki pinout 5). Drives the pump motor, not a logic pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "controller",
+   "name": "Pump controller",
+   "text": "The driver that turns the PPM pulse width into motor speed and direction. The pump head is a separate part, not drawn here."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives a 500 us to 1400 us forward band and a 1400 us to 1600 us stop band. Send 1500 us to hold the pump still.",
+  "The wiki gives the PPM frequency as 500Hz for this module. Keep the pulse period at 2 ms; a 20 ms servo-style frame is a different product.",
+  "The motor is driven from M- and M, not from the Uno. The Uno only supplies the control pulse (D) and the logic power on + and -.",
+  "The wiki rates the pump motor at 6V. Use a supply that matches the motor, and check the controller's 5V-6V input range too."
+ ],
+ "model_notes": "Board size (27.4 x 28.7 mm), input voltage, currents, pulse widths, PPM frequency, connector and the five-pin order are from the wiki's specification table and pinout table. The pump head is not modelled. The chips on the board are simple boxes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0523 peristaltic pump wiki",
+   "url": "https://wiki.dfrobot.com/dfr0523/",
+   "used_for": "specs (5V-6V, 1.8A, <1mA, 500Hz PPM, 500us-2500us, 500us-1400us forward, 1400us-1600us stop, 27.4 x 28.7 mm, 6V motor, 85ml/min, 3 mm / 5 mm tube), pinout table (1 D, 2 +, 3 -, 4 M-, 5 M)"
+  }
+ ],
+ "code": {
+  "title": "Pulse the pump forward",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/pump_forward/pump_forward.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:D9"
+  }
+ ]
+}

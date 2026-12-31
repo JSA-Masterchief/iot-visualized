@@ -1,0 +1,33 @@
+{
+  "id": "esp32-bmp280-altimeter",
+  "title": "Altimeter with a zero button",
+  "summary": "A BMP280 pressure sensor gives the height above sea level. A button sets the current height as zero, so you can read how far you have climbed from a starting point.",
+  "level": "beginner",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "baro", "id": "bmp280"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "btn", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "baro:VIN", "to": "J2_1"},
+    {"from": "baro:GND", "to": "J2_14"},
+    {"from": "baro:SCK", "to": "J3_3"},
+    {"from": "baro:SDI", "to": "J3_6"},
+    {"from": "oled:VIN", "to": "J2_1"},
+    {"from": "oled:GND", "to": "J3_7"},
+    {"from": "oled:SCL", "to": "J3_3"},
+    {"from": "oled:SDA", "to": "J3_6"},
+    {"from": "btn:1a", "to": "J3_11"},
+    {"from": "btn:2b", "to": "J3_1"}
+  ],
+  "steps": [
+    "Wire the BMP280: VIN to 3V3 (J2_1), GND to GND (J2_14), SCK to GPIO22 (J3_3), SDI to GPIO21 (J3_6). Leave CS and SDO as they are on the breakout, so it answers at 0x77.",
+    "Wire the OLED on the same bus (VIN to 3V3, GND, SCL, SDA). Wire the button: one leg to GPIO17 (J3_11), the diagonal leg to GND (J3_1).",
+    "Install Adafruit BMP280 Library and Adafruit Unified Sensor, then upload with ESP32 Dev Module (esp32:esp32:esp32).",
+    "The screen shows the absolute height and the pressure. The number is only as good as the sea-level pressure in the sketch (1013.25 hPa). Set SEA_LEVEL_HPA to the value from your local weather report to get a closer figure.",
+    "Press the button: the screen shows 0 m relative. Climb a staircase and the relative height rises by about 3 m per floor.",
+    "Next: pressure also changes with the weather. Watch the pressure over an hour and see how far it moves on a dry day."
+  ],
+  "code": {"file": "code/esp32_bmp280_altimeter/esp32_bmp280_altimeter.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit BMP280 Library", "Adafruit Unified Sensor", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

@@ -1,0 +1,25 @@
+{
+  "id": "pico-w-rgb-web-colour",
+  "title": "RGB light set from a web page",
+  "summary": "A Pico W serves a page with three sliders. Move a slider in the browser and the RGB LED on the Pico W changes colour.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico-w",
+  "parts": [
+    {"ref": "lamp", "id": "rgb-led"}
+  ],
+  "wiring": [
+    {"from": "lamp:R", "to": "GP10", "via": "220 Ohm"},
+    {"from": "lamp:G", "to": "GP11", "via": "220 Ohm"},
+    {"from": "lamp:B", "to": "GP12", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_3"}
+  ],
+  "steps": [
+    "Wire the RGB LED: R to GP10 (pin 14), G to GP11 (pin 15), B to GP12 (pin 16), each through its own 220 Ohm. The common cathode K goes to GND (pin 3).",
+    "Open the sketch and set WIFI_SSID and WIFI_PASS to your network. Select Raspberry Pi Pico W (rp2040:rp2040:rpicow) and upload.",
+    "Open the Serial Monitor at 115200 baud and note the IP address once the Pico joins Wi-Fi.",
+    "Open that address in a browser. Move the red, green and blue sliders: the LED changes colour as you drag.",
+    "Each slider sends its value to the Pico in the address bar, so the page is also a control you can bookmark.",
+    "Next: add a preset button on the page that sets the LED to the colour of your choice."
+  ],
+  "code": {"file": "code/rgb_web/rgb_web.ino", "fqbn": "rp2040:rp2040:rpipicow", "libraries": []}
+}

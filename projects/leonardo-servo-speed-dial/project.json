@@ -1,0 +1,71 @@
+{
+  "id": "leonardo-servo-speed-dial",
+  "title": "Servo speed dial for the mouse",
+  "summary": "A pot sets how fast the pointer circles the screen, and a servo points at the same speed on a dial. A button clicks.",
+  "level": "intermediate",
+  "board": "arduino-leonardo",
+  "parts": [
+    {
+      "ref": "pot",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "dial",
+      "id": "servo-sg90"
+    },
+    {
+      "ref": "click",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pot:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "pot:CW",
+      "to": "5V"
+    },
+    {
+      "from": "pot:WIPER",
+      "to": "A0"
+    },
+    {
+      "from": "dial:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "dial:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "dial:SIG",
+      "to": "D9"
+    },
+    {
+      "from": "click:1a",
+      "to": "D2"
+    },
+    {
+      "from": "click:2b",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the pot: one end to GND_1, the other to 5V, the wiper to A0.",
+    "Wire the servo: VCC to 5V, GND to GND_2, SIG to D9. A servo can pull the board's 5 V down when it moves, so use a separate 5 V supply with grounds joined for a real dial.",
+    "Wire the click button from D2 to GND_2.",
+    "Upload speed_dial.ino. Use Mouse.begin in the sketch: nothing else to install.",
+    "Turn the pot: the servo needle swings to show the speed, and the pointer circles faster or slower.",
+    "Press the button for a left click at the pointer's current position.",
+    "Next: change the circle size in the sketch (RADIUS) to make the pointer move in a wider loop."
+  ],
+  "code": {
+    "file": "code/leonardo_servo_speed_dial/leonardo_servo_speed_dial.ino",
+    "fqbn": "arduino:avr:leonardo",
+    "libraries": [
+      "Mouse"
+    ]
+  }
+}

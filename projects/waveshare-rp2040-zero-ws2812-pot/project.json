@@ -1,0 +1,28 @@
+{
+  "id": "waveshare-rp2040-zero-ws2812-pot",
+  "title": "Colour knob on a Waveshare RP2040 Zero",
+  "summary": "A potentiometer turns the hue of one WS2812 pixel around the colour wheel. The Waveshare RP2040 Zero reads the knob and sends the colour to the pixel.",
+  "level": "intermediate",
+  "board": "waveshare-rp2040-zero",
+  "parts": [
+    {"ref": "knob", "id": "potentiometer"},
+    {"ref": "pixel", "id": "dfrobot-ws2812-rgb"}
+  ],
+  "wiring": [
+    {"from": "knob:CCW", "to": "GND"},
+    {"from": "knob:CW", "to": "3V3"},
+    {"from": "knob:WIPER", "to": "GP26"},
+    {"from": "pixel:VCC", "to": "3V3"},
+    {"from": "pixel:GND", "to": "GND"},
+    {"from": "pixel:DI", "to": "GP2"}
+  ],
+  "steps": [
+    "Wire the knob: CCW end to GND, CW end to 3V3, and the wiper to GP26 (the board's analog pin).",
+    "Wire the WS2812 module: VCC to 3V3, GND to GND, DI to GP2. The module's DO pin stays open, because it is the output to a longer chain.",
+    "In the Arduino IDE, install Adafruit NeoPixel. Select Waveshare RP2040 Zero (rp2040:rp2040:waveshare_rp2040_zero) and upload.",
+    "Turn the knob slowly. The pixel moves around red, yellow, green, cyan, blue and magenta, then back to red.",
+    "The 3.3 V supply is enough for one pixel at low brightness. For a longer strip, power it from 5 V and shift the data line.",
+    "Next: change BRIGHTNESS in the sketch to make the pixel softer or stronger."
+  ],
+  "code": {"file": "code/ws2812_pot/ws2812_pot.ino", "fqbn": "rp2040:rp2040:waveshare_rp2040_zero", "libraries": ["Adafruit NeoPixel"]}
+}

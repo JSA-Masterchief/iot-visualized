@@ -1,0 +1,37 @@
+{
+  "id": "esp32-dc-motor-dial",
+  "title": "DC motor direction dial",
+  "summary": "A knob chooses the direction of a small gear motor: turn it left and the motor runs backwards, turn it right and it runs forwards, and the centre stops it. A dual H-bridge does the switching from an 18650 cell.",
+  "level": "intermediate",
+  "board": "adafruit-feather-esp32-v2",
+  "parts": [
+    {"ref": "drv", "id": "dfrobot-hr8833"},
+    {"ref": "motor", "id": "adafruit-tt-motor"},
+    {"ref": "dial", "id": "potentiometer"},
+    {"ref": "batt", "id": "battery-18650"}
+  ],
+  "wiring": [
+    {"from": "drv:VCC", "to": "3V"},
+    {"from": "drv:GND_1", "to": "GND"},
+    {"from": "drv:IA1", "to": "E13"},
+    {"from": "drv:IA2", "to": "E27"},
+    {"from": "drv:VM", "to": "batt:PLUS"},
+    {"from": "drv:GND_2", "to": "batt:MINUS"},
+    {"from": "batt:MINUS", "to": "GND"},
+    {"from": "drv:MA1", "to": "motor:LEAD_A"},
+    {"from": "drv:MA2", "to": "motor:LEAD_B"},
+    {"from": "dial:CCW", "to": "GND"},
+    {"from": "dial:WIPER", "to": "A0"},
+    {"from": "dial:CW", "to": "3V"}
+  ],
+  "steps": [
+    "Power the driver: VCC to 3V (the logic supply) and VM to the cell's plus. Join the cell's minus, the driver's GND_2 and the board's GND. Every ground must be common, or the inputs do nothing.",
+    "Wire the two driver inputs: IA1 to GPIO13 (E13) and IA2 to GPIO27 (E27). Wire the motor's two leads to MA1 and MA2.",
+    "Wire the knob: CCW to GND, WIPER to A0 (GPIO26), CW to 3V. The wiper voltage follows the knob.",
+    "Upload with Adafruit ESP32 V2 Feather (esp32:esp32:adafruit_feather_esp32_v2). The sketch runs the motor with digital levels only, because the driver's wiki does not list PWM speed control.",
+    "Turn the knob fully left: the motor runs one way. Fully right: the other way. Centre: it stops. If the directions are the wrong way round, swap the two motor leads.",
+    "Watch the motor with the cell removed from the driver: the motor stops, which is the safe state. Never leave the cell connected with the leads shorted.",
+    "Next: the TT motor draws about 1 A when it stalls, so press the shaft with your finger gently and see how warm the driver gets. Add a small wait when you change direction, to protect the gears."
+  ],
+  "code": {"file": "code/esp32_dc_motor_dial/esp32_dc_motor_dial.ino", "fqbn": "esp32:esp32:adafruit_feather_esp32_v2", "libraries": []}
+}

@@ -1,0 +1,196 @@
+{
+ "id": "dfrobot-tft-2-0-240x320-dfr0664",
+ "name": "DFRobot Fermion 2.0-inch 240x320 IPS SPI TFT (DFR0664)",
+ "category": "display",
+ "summary": "A 60 x 35.7 mm 2.0-inch IPS colour TFT at 240 x 320 pixels on an ST7789 SPI driver. It takes 3.3 V to 5 V.",
+ "interfaces": [
+  "SPI"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3V~5V (wiki)"
+  ],
+  [
+   "IPS angle of view",
+   "80/80/80/80 (wiki)"
+  ],
+  [
+   "Color depth",
+   "16-bit (RGB565) (wiki)"
+  ],
+  [
+   "Pixels",
+   "240 × 320 (wiki)"
+  ],
+  [
+   "Connection port",
+   "SPI (wiki)"
+  ],
+  [
+   "Driver chip",
+   "ST7789 (wiki)"
+  ],
+  [
+   "Full-screen power consumption",
+   "about 29mA（3.3V）/29mA（5V）（Typ） (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-30℃~+70℃ (wiki)"
+  ],
+  [
+   "Display area",
+   "40.8×30.6 mm (wiki)"
+  ],
+  [
+   "Dimension",
+   "60.00x35.70 mm (wiki)"
+  ],
+  [
+   "Weight",
+   "22g (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "Power +",
+   "kind": "power",
+   "text": "Positive (wiki pin 1: VCC). Operating voltage 3.3V~5V.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "Power -",
+   "kind": "gnd",
+   "text": "Negative (wiki pin 2: GND).",
+   "tags": []
+  },
+  {
+   "id": "SCLK",
+   "name": "SPI clock",
+   "kind": "io",
+   "text": "Clock (wiki pin 3: SCLK).",
+   "tags": []
+  },
+  {
+   "id": "MOSI",
+   "name": "SPI data in",
+   "kind": "io",
+   "text": "Data (master send; slave receive) (wiki pin 4: MOSI).",
+   "tags": []
+  },
+  {
+   "id": "MISO",
+   "name": "SPI data out",
+   "kind": "io",
+   "text": "Data (master receive; slave send) (wiki pin 5: MISO).",
+   "tags": []
+  },
+  {
+   "id": "CS",
+   "name": "Chip select",
+   "kind": "io",
+   "text": "Screen Chip Select (wiki pin 6: CS).",
+   "tags": []
+  },
+  {
+   "id": "RES",
+   "name": "Reset",
+   "kind": "io",
+   "text": "Reset (wiki pin 7: RES).",
+   "tags": []
+  },
+  {
+   "id": "DC",
+   "name": "Data/command",
+   "kind": "io",
+   "text": "Data/Command (wiki pin 8: DC).",
+   "tags": []
+  },
+  {
+   "id": "BL",
+   "name": "Backlight",
+   "kind": "io",
+   "text": "Backlight: default on without the pin; high level brightens it (wiki pin 9: BL).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "tft_panel",
+   "name": "IPS glass panel",
+   "text": "The IPS colour panel that the ST7789 driver draws on (wiki: IPS TFT LCD)."
+  },
+  {
+   "id": "tft_driver",
+   "name": "ST7789 driver chip",
+   "text": "The driver chip the SPI bytes go to (wiki: driver chip ST7789)."
+  }
+ ],
+ "gotchas": [
+  "The wiki's pin 9 is the backlight: it stays on at its default value if you leave the pin unconnected.",
+  "The wiki gives the colour depth as 16-bit RGB565 for this driver.",
+  "The wiki gives 3.3V~5V as the operating voltage, so the Uno's 5V pin is in range."
+ ],
+ "model_notes": "Voltage, IPS angle, colour depth, pixels, interface, driver, power, temperature, display area, dimension and weight are from the wiki's specification table; the nine pins are from its pinout table. The glass and driver are shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0664 wiki",
+   "url": "https://wiki.dfrobot.com/dfr0664/",
+   "used_for": "specs (3.3V~5V, 80/80/80/80, 16-bit (RGB565), 240 × 320, SPI, ST7789, about 29mA（3.3V）/29mA（5V）, -30℃~+70℃, 40.8×30.6 mm, 60.00x35.70 mm, 22g), pinout table (1 VCC ... 9 BL)"
+  }
+ ],
+ "code": {
+  "title": "Draw text on the 2.0-inch TFT",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "Adafruit ST7735 and ST7789 Library"
+  ],
+  "file": "code/draw_tft_20/draw_tft_20.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCLK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "MOSI",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "MISO",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "RES",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "DC",
+   "to": "arduino-uno-r3:D8"
+  }
+ ]
+}

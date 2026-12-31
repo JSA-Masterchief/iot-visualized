@@ -1,0 +1,40 @@
+{
+  "id": "pico-2-w-door-web",
+  "title": "Door and motion status on a Wi-Fi web page",
+  "summary": "A Pico 2 W serves a web page with the door state, the motion state and the room climate. A siren sounds when the door opens while the alarm is armed by the web page.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico-2-w",
+  "parts": [
+    {"ref": "door", "id": "adafruit-reed-door-sensor"},
+    {"ref": "pir", "id": "keyestudio-pir"},
+    {"ref": "air", "id": "bme280"},
+    {"ref": "siren", "id": "passive-buzzer"},
+    {"ref": "status", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "door:WIRE_A", "to": "GP14"},
+    {"from": "door:WIRE_B", "to": "GND_3"},
+    {"from": "pir:POS", "to": "3V3"},
+    {"from": "pir:NEG", "to": "GND_8"},
+    {"from": "pir:SIG", "to": "GP15"},
+    {"from": "air:VIN", "to": "3V3"},
+    {"from": "air:GND", "to": "GND_8"},
+    {"from": "air:SCK", "to": "GP5"},
+    {"from": "air:SDI", "to": "GP4"},
+    {"from": "air:CS", "to": "3V3", "tie": true},
+    {"from": "siren:PLUS", "to": "GP16"},
+    {"from": "siren:MINUS", "to": "GND_13"},
+    {"from": "status:A", "to": "GP17", "via": "220 Ohm"},
+    {"from": "status:K", "to": "GND_13"}
+  ],
+  "steps": [
+    "Wire the door switch: WIRE_A to GP14 (pin 19), WIRE_B to GND (pin 3). The reed is normally open: a closed door reads LOW and an open door reads HIGH.",
+    "Wire the PIR: POS to 3V3 (pin 36), NEG to GND (pin 8), SIG to GP15 (pin 20). Give it 30 seconds after power-up before you trust it.",
+    "Wire the BME280: VIN to 3V3, GND to GND, SCK to GP5 (pin 7), SDI to GP4 (pin 6), CS tied to 3V3 for I2C. Wire the siren buzzer: PLUS to GP16 (pin 21), MINUS to GND (pin 13). Wire the status LED: anode to GP17 (pin 22) through 220 Ohm, cathode to GND (pin 13).",
+    "Install Adafruit BME280 Library and Adafruit Unified Sensor. Open the sketch and set WIFI_SSID and WIFI_PASS to your network. Select Raspberry Pi Pico 2 W (rp2040:rp2040:rpipico2w) and upload.",
+    "Open the Serial Monitor at 115200 baud and note the IP address that prints. Open that address in a browser on the same network: the page shows the door, the motion and the temperature. Refresh it to see new values.",
+    "Click the Arm link on the page, or open /arm. Open the door: the siren sounds and the page says ALARM until you open /disarm.",
+    "Next: add a second page path in the sketch that returns the history of door openings as plain text."
+  ],
+  "code": {"file": "code/door_web/door_web.ino", "fqbn": "rp2040:rp2040:rpipico2w", "libraries": ["Adafruit BME280 Library", "Adafruit Unified Sensor"]}
+}

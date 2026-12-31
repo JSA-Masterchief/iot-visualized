@@ -1,0 +1,29 @@
+{
+  "id": "pimoroni-tiny-2040-doorbell",
+  "title": "Doorbell on a Pimoroni Tiny 2040",
+  "summary": "A push button on the Tiny 2040 plays a two-tone chime on a passive buzzer and lights an LED while the bell is pressed.",
+  "level": "beginner",
+  "board": "pimoroni-tiny-2040",
+  "parts": [
+    {"ref": "chime", "id": "passive-buzzer"},
+    {"ref": "bell", "id": "push-button"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "chime:PLUS", "to": "GP0"},
+    {"from": "chime:MINUS", "to": "GND_1"},
+    {"from": "bell:1a", "to": "GP1"},
+    {"from": "bell:2b", "to": "GND_2"},
+    {"from": "lamp:A", "to": "GP2", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the buzzer: PLUS to GP0, MINUS to GND (GND_1). A passive buzzer needs a tone, so the sketch plays two notes.",
+    "Wire the bell button: leg 1a to GP1, leg 2b to GND_2. The sketch turns on the internal pull-up, so the pin reads high until you press.",
+    "Wire the LED: anode to GP2 through 220 Ohm, cathode to GND_2.",
+    "Select Pimoroni Tiny 2040 (rp2040:rp2040:pimoroni_tiny2040) and upload. No library is needed.",
+    "Press the button: the buzzer plays the chime and the LED lights. Let go and the LED goes off after the chime ends.",
+    "Next: change the two notes in the sketch to a tune you know."
+  ],
+  "code": {"file": "code/tiny_doorbell/tiny_doorbell.ino", "fqbn": "rp2040:rp2040:pimoroni_tiny2040", "libraries": []}
+}

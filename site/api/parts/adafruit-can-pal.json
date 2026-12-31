@@ -1,0 +1,127 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-can-pal",
+  "name": "CAN Pal CAN bus transceiver, TJA1051T/3 (Adafruit)",
+  "category": "module",
+  "summary": "An NXP TJA1051T/3 CAN transceiver with a 5V charge pump so it runs from 3 to 5V logic, with a 3-pin terminal block for the bus.",
+  "interfaces": [
+   "CAN"
+  ],
+  "specs": [
+   [
+    "Transceiver",
+    "TJA1051T/3, ISO 11898-2:2003, up to 5 Mbit/s in the CAN FD fast phase (product page)"
+   ],
+   [
+    "Systems",
+    "suitable for 12 V and 24 V systems (product page)"
+   ],
+   [
+    "Power",
+    "3-5VDC on Vcc (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CANL",
+    "name": "CANL",
+    "kind": "analog",
+    "text": "CAN low bus signal; also on the terminal block (guide).",
+    "tags": []
+   },
+   {
+    "id": "CANH",
+    "name": "CANH",
+    "kind": "analog",
+    "text": "CAN high bus signal; also on the terminal block (guide).",
+    "tags": []
+   },
+   {
+    "id": "SLNT",
+    "name": "SLNT",
+    "kind": "sig_in",
+    "text": "Silent mode: pull high to disable the transmitter (guide).",
+    "tags": []
+   },
+   {
+    "id": "TX",
+    "name": "TX",
+    "kind": "sig_in",
+    "text": "CAN transmit input: connect to your microcontroller's CAN TX pin (guide).",
+    "tags": []
+   },
+   {
+    "id": "RX",
+    "name": "RX",
+    "kind": "sig_out",
+    "text": "CAN receive output: connect to your microcontroller's CAN RX pin (guide).",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power in, 3-5VDC: give it the same power as your microcontroller's logic level (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "TJA1051T/3 transceiver (Eagle file IC1)",
+    "text": "The TJA1051T/3 CAN transceiver in a SOIC-8 (Eagle file IC1)."
+   },
+   {
+    "id": "pump",
+    "name": "Charge pump (Eagle file IC3)",
+    "text": "The AP3602 charge pump that makes the 5V rail (Eagle file IC3)."
+   }
+  ],
+  "gotchas": [
+   "RX and TX are CAN logic pins, not UART: wire them to a microcontroller with a CAN peripheral (guide).",
+   "CANH and CANL are on the terminal block and the header; the middle terminal is a ground shared by the two CAN connections (guide).",
+   "SLNT can be pulled high to put the transceiver into silent mode, disabling the transmitter (guide).",
+   "CAN H and L are connected to a 5V charge-pump voltage generator, so the board makes the 5V the transceiver needs even from 3.3V logic (guide)."
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5708: Adafruit CAN Pal - CAN Bus Transceiver - TJA1051T/3",
+    "url": "https://www.adafruit.com/product/5708",
+    "used_for": "TJA1051T/3 specifications, 12 V and 24 V systems, CAN FD"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit CAN Pal: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-can-pal/pinouts",
+    "used_for": "Vcc, GND, TX, RX, SLNT, CANH, CANL, terminal block"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-CAN-Pal-PCB, Adafruit CAN Pal Breakout.brd)",
+    "url": "https://github.com/adafruit/Adafruit-CAN-Pal-PCB",
+    "used_for": "board outline, holes, the 7-pin header (labels from the guide and Eagle nets), the terminal block and the transceiver position"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-CAN-Pal-PCB (Adafruit CAN Pal Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names where the silkscreen is drawn as shapes. No Uno wiring: the Uno has no CAN peripheral. The terminal block is drawn as pads. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): TERMBLOCK_1X3-3.5MM (top layer): 3.5 mm pitch PCB screw terminal ~8.5 mm: typical.",
+  "code": {
+   "title": "Send a CAN frame once a second (ESP32)",
+   "fqbn": "esp32:esp32:esp32",
+   "libraries": [],
+   "file": "code/can_pal_send/can_pal_send.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-can-pal/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-can-pal/model.glb"
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "id": "dfrobot-thermocouple-k-ct1780-sen0656",
+ "name": "DFRobot Gravity CT1780 1-Wire K-type thermocouple amplifier (SEN0656)",
+ "category": "sensor",
+ "summary": "A CT1780 K-type thermocouple amplifier on a 44 x 22 mm one-wire board. It reads -270 to 1372 degrees C over one data pin, with a probe on the BLUE- and RED+ leads.",
+ "interfaces": [
+  "1-Wire"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Input voltage (VCC)",
+   "3.3V~5.5V (wiki)"
+  ],
+  [
+   "Temperature measurement range",
+   "-270℃~1372℃ (wiki)"
+  ],
+  [
+   "Operating temperature range of the adapter board",
+   "-40~+125℃ (wiki)"
+  ],
+  [
+   "Measurement resolution",
+   "14bit/0.25℃ (wiki)"
+  ],
+  [
+   "Measurement error",
+   "≤±2℃（-200℃~700℃）~ ±4℃（700℃~1350℃） (wiki)"
+  ],
+  [
+   "Communication interface",
+   "Gravity one wire (wiki)"
+  ],
+  [
+   "PCB size",
+   "44.0mm*22.0mm (wiki)"
+  ],
+  [
+   "Probe temperature range",
+   "0℃~800℃ (wiki)"
+  ],
+  [
+   "Probe length",
+   "50 mm (wiki)"
+  ],
+  [
+   "Probe diameter",
+   "Φ4 mm (wiki)"
+  ],
+  [
+   "Line length",
+   "1.5m (Metal-shielded cable) (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "Power +",
+   "kind": "power",
+   "text": "VCC（3.3V~5.5V） (wiki pin 1: +).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "GND (wiki pin 2: -).",
+   "tags": []
+  },
+  {
+   "id": "D",
+   "name": "One-wire data",
+   "kind": "sig_out",
+   "text": "One-wire data (wiki pin 3: D).",
+   "tags": []
+  },
+  {
+   "id": "PROBE_NEG",
+   "name": "Probe negative",
+   "kind": "analog",
+   "text": "K-type thermocouple negative electrode (wiki pin 4: BLUE-).",
+   "tags": []
+  },
+  {
+   "id": "PROBE_POS",
+   "name": "Probe positive",
+   "kind": "analog",
+   "text": "K-type thermocouple positive electrode (wiki pin 5: +RED).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "ct_chip",
+   "name": "Thermocouple amplifier chip",
+   "text": "The amplifier that reads the K-type probe and answers on the one-wire line (wiki: Gravity one wire)."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives no one-wire timing or command set. The sketch below only shows the line level on D3; use the wiki's library or protocol notes to read a temperature.",
+  "The wiki gives a K-type thermocouple range of -270℃~1372℃ for the amplifier and 0℃~800℃ for the probe. Check the probe's rating before you heat it.",
+  "The probe leads are BLUE- and RED+. Their polarity matters for a thermocouple: keep them on the labelled pins."
+ ],
+ "model_notes": "Voltage, ranges, resolution, error, interface, PCB size, probe figures and the five pins in their numbered order are from the wiki's specification tables and pinout table. The amplifier chip is a shape placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0656 wiki",
+   "url": "https://wiki.dfrobot.com/sen0656/",
+   "used_for": "specs (3.3V~5.5V, -270℃~1372℃, -40~+125℃, 14bit/0.25℃, ≤±2℃（-200℃~700℃）~ ±4℃（700℃~1350℃）, Gravity one wire, 44.0mm*22.0mm, 0℃~800℃, 50 mm, Φ4 mm, 1.5m), pinout table (1 +, 2 -, 3 D, 4 BLUE-, 5 +RED)"
+  }
+ ],
+ "code": {
+  "title": "Show the one-wire line level on D3",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_ct1780_line/read_ct1780_line.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:D3"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "id": "dfrobot-liquid-level-capacitive-sen0485",
+ "name": "DFRobot Gravity capacitive non-contact liquid level sensor (SEN0485)",
+ "category": "sensor",
+ "summary": "An IP67 capacitive liquid level sensor that clips to the outside of a non-metallic container. It switches low when liquid is within 3 mm.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply voltage",
+   "5V (wiki)"
+  ],
+  [
+   "Sensing distance",
+   "3mm (wiki)"
+  ],
+  [
+   "Applicable medium",
+   "0-100°C conductive liquid (can only detect non-metallic containers) (wiki)"
+  ],
+  [
+   "Output mode",
+   "high/low(low level output) (wiki)"
+  ],
+  [
+   "Working current",
+   "<5mA (wiki)"
+  ],
+  [
+   "Working temperature",
+   "-5~80°C (wiki)"
+  ],
+  [
+   "Storage temperature",
+   "-20~85°C (wiki)"
+  ],
+  [
+   "Protection level",
+   "IP67 (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "OUT",
+   "name": "Signal output (green)",
+   "kind": "sig_out",
+   "text": "Sensor signal output (wiki pinout: Green, OUT). Low level output when liquid is sensed.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "Power + (red)",
+   "kind": "power",
+   "text": "Power supply + (wiki pinout: Red, VCC). Supply 5V.",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "Power - (black)",
+   "kind": "gnd",
+   "text": "Power supply - (wiki pinout: Black, GND).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sense_pad",
+   "name": "Capacitive sensing pad",
+   "text": "The pad that senses the liquid through the wall of a non-metallic container (wiki: capacitive non-contact liquid level sensor)."
+  }
+ ],
+ "gotchas": [
+  "The wiki says it works only on non-metallic containers, and it senses liquid through the container wall.",
+  "The wiki gives a 3mm sensing distance and a low-level output when liquid is sensed.",
+  "The wiki gives IP67 protection and a working temperature of -5 to 80 degrees C."
+ ],
+ "model_notes": "Supply, sensing distance, medium, output, current, temperature and protection are from the wiki's specification table; the three wire colours and their functions are from its pinout table. The wiki gives no board size, so the outline is a placeholder. The sensing pad is a shape placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0485 wiki",
+   "url": "https://wiki.dfrobot.com/sen0485/",
+   "used_for": "specs (5V, 3mm, 0-100°C conductive liquid (can only detect non-metallic containers), high/low(low level output), <5mA, -5~80°C, -20~85°C, IP67), pinout table (Green OUT, Red VCC, Black GND)"
+  }
+ ],
+ "code": {
+  "title": "Read the liquid level output on D2",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_liquid_level/read_liquid_level.ino"
+ },
+ "wiring": [
+  {
+   "pin": "OUT",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

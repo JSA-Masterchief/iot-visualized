@@ -1,0 +1,115 @@
+{
+ "id": "dfrobot-gravity-to-qwiic-dfr1271",
+ "name": "DFRobot Gravity to Qwiic I2C adapter (DFR1271)",
+ "category": "module",
+ "summary": "A small adapter that takes a Gravity I2C sensor on one side and gives two Qwiic (STEMMA QT) connectors on the other, so Gravity and Qwiic parts can share one bus.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Connector type",
+   "Qwiic: 2 x JST SH 4-pin female connectors (wiki)"
+  ],
+  [
+   "Gravity interface",
+   "2.54 mm, 4-pin header (VCC / GND / SDA / SCL) (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "40 C to +85 C, depending on the connected sensor (wiki)"
+  ],
+  [
+   "Supply voltage",
+   "3.3 V to 5 V (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "3.3~5V DC input (wiki pin table: VCC, 3.3~5V DC Input). Supply voltage 3.3 V to 5 V (wiki specification table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki pin table: GND).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (wiki pin table: SCL, I2C Clock).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (wiki pin table: SDA, I2C Data).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "qwiic_a",
+   "name": "Qwiic connector A",
+   "text": "The first JST SH 4-pin Qwiic connector. Its four pins are shared with the Gravity header."
+  },
+  {
+   "id": "qwiic_b",
+   "name": "Qwiic connector B",
+   "text": "The second JST SH 4-pin Qwiic connector, wired in parallel with the first."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives a 4-pin 2.54 mm Gravity header. The Qwiic connectors are JST SH, not the Gravity PH2.0 connector, so do not plug one into the other.",
+  "The wiki gives 3.3 V to 5 V. Keep the whole bus at one logic level; a 5 V Uno on the bus with 3.3 V Qwiic sensors needs a level shifter.",
+  "The board outline here is a placeholder; the wiki page gives no size."
+ ],
+ "model_notes": "Connector types, Gravity pin order (VCC, GND, SCL, SDA), supply and temperature range are from the wiki's specification table and pin table. The board outline is a PLACEHOLDER. The two Qwiic connectors are blocks placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR1271 Gravity to Qwiic adapter wiki",
+   "url": "https://wiki.dfrobot.com/dfr1271/",
+   "used_for": "specs (2 x JST SH 4-pin, 2.54 mm 4-pin header VCC / GND / SDA / SCL, 40 C to +85 C, 3.3 V to 5 V), pin table (VCC 3.3~5V DC Input, GND, SCL, SDA)"
+  }
+ ],
+ "code": {
+  "title": "Scan the bus behind the adapter",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_qwiic_adapter/scan_qwiic_adapter.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

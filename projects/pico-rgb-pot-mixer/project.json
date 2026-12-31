@@ -1,0 +1,37 @@
+{
+  "id": "pico-rgb-pot-mixer",
+  "title": "RGB colour mixer with three knobs",
+  "summary": "Three potentiometers set the red, green and blue levels of a common-cathode RGB LED, so you mix any colour by turning the knobs.",
+  "level": "beginner",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "red_knob", "id": "potentiometer"},
+    {"ref": "green_knob", "id": "potentiometer"},
+    {"ref": "blue_knob", "id": "potentiometer"},
+    {"ref": "mix", "id": "rgb-led"}
+  ],
+  "wiring": [
+    {"from": "red_knob:CCW", "to": "GND_3"},
+    {"from": "red_knob:CW", "to": "3V3"},
+    {"from": "red_knob:WIPER", "to": "GP26"},
+    {"from": "green_knob:CCW", "to": "GND_3"},
+    {"from": "green_knob:CW", "to": "3V3"},
+    {"from": "green_knob:WIPER", "to": "GP27"},
+    {"from": "blue_knob:CCW", "to": "GND_3"},
+    {"from": "blue_knob:CW", "to": "3V3"},
+    {"from": "blue_knob:WIPER", "to": "GP28"},
+    {"from": "mix:R", "to": "GP10", "via": "220 Ohm"},
+    {"from": "mix:G", "to": "GP11", "via": "220 Ohm"},
+    {"from": "mix:B", "to": "GP12", "via": "220 Ohm"},
+    {"from": "mix:K", "to": "GND_8"}
+  ],
+  "steps": [
+    "Wire each knob the same way: the CCW end to GND (pin 3), the CW end to 3V3 (pin 36), and the middle wiper to its pin. Red uses GP26 (pin 31), green GP27 (pin 32), blue GP28 (pin 34).",
+    "Wire the RGB LED: R to GP10 (pin 14), G to GP11 (pin 15), B to GP12 (pin 16), each through its own 220 Ohm resistor. The common cathode K goes to GND (pin 8).",
+    "Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload the sketch. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Turn each knob to its end: the matching colour goes fully off or fully on.",
+    "Turn all three knobs to the middle. The LED shows a dim mixed colour. Note what each knob's end does.",
+    "Next: change the scale in the sketch so the green knob only goes up to half brightness, and see how the mix changes."
+  ],
+  "code": {"file": "code/rgb_pot_mixer/rgb_pot_mixer.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": []}
+}

@@ -1,0 +1,41 @@
+{
+  "id": "pico-watering-schedule",
+  "title": "Automatic watering with a manual override",
+  "summary": "A soil probe decides when a TB6612-driven submersible pump waters the pot. A button runs a manual watering, and a cooldown stops the pump from running too often.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "soil", "id": "dfrobot-capacitive-soil-sen0193"},
+    {"ref": "driver", "id": "dfrobot-tb6612-dri0044"},
+    {"ref": "pump", "id": "adafruit-submersible-pump"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "button", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "soil:GND_1", "to": "GND_3"},
+    {"from": "soil:VCC", "to": "3V3"},
+    {"from": "soil:SIG", "to": "GP26"},
+    {"from": "driver:VCC", "to": "3V3"},
+    {"from": "driver:VM", "to": "VSYS"},
+    {"from": "driver:GND_1", "to": "GND_8"},
+    {"from": "driver:GND_2", "to": "GND_8"},
+    {"from": "driver:DIR1", "to": "GP10"},
+    {"from": "driver:PWM1", "to": "GP11"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_13"},
+    {"from": "screen:SCL", "to": "GP5"},
+    {"from": "screen:SDA", "to": "GP4"},
+    {"from": "button:1a", "to": "GP14"},
+    {"from": "button:2b", "to": "GND_18"}
+  ],
+  "steps": [
+    "Wire the probe: GND to GND (pin 3), VCC to 3V3 (pin 36), SIG to GP26 (pin 31, ADC0). The output stops near 3.0 V, which the Pico reads safely.",
+    "Wire the TB6612 driver: VCC to 3V3, VM to VSYS (pin 39). GND to GND on both GND pins. DIR1 to GP10 (pin 14) and PWM1 to GP11 (pin 15). The pump goes on channel 1: connect its two leads to M1 and M1N. The pump is rated for 3 V, so keep the driver's VM at 5 V and set the speed in code.",
+    "Wire the OLED: VIN to 3V3, GND to GND (pin 13), SCL to GP5 (pin 7), SDA to GP4 (pin 6). Wire the manual button: leg 1a to GP14 (pin 19), leg 2b to GND (pin 18).",
+    "Put the pump in a jar of water. Never let it run dry: the pump must stay under the water. Put the tube's outlet into the pot.",
+    "Install Adafruit SSD1306 and Adafruit GFX Library. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload. Press the button once: the pump runs for 4 seconds and the screen shows PUMP.",
+    "Dry the probe in the air and wait. Below 35 percent the pump waters the pot once. The screen then shows a cooldown until the next allowed watering.",
+    "Next: change COOLDOWN_MS in the sketch to see how often the pump can run."
+  ],
+  "code": {"file": "code/watering_schedule/watering_schedule.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

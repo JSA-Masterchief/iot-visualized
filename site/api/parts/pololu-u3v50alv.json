@@ -1,0 +1,129 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pololu-u3v50alv",
+  "name": "Adjustable 4 V to 12 V Step-Up Voltage Regulator U3V50ALV (Pololu 2570)",
+  "category": "power",
+  "summary": "Boost regulator with a trimmer: 2.9 V in, output set anywhere from 4 V to 12 V, 5 A switch, reverse-voltage protection.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Input",
+    "2.9 V up to the output voltage (product page)"
+   ],
+   [
+    "Output",
+    "adjustable 4 V to 12 V (product page)"
+   ],
+   [
+    "Switch current",
+    "5 A allows input currents up to 5 A (product page)"
+   ],
+   [
+    "Efficiency",
+    "typically 80% to 95% (product page)"
+   ],
+   [
+    "Protections",
+    "reverse voltage, over-current, over-temperature, under-voltage lockout (product page)"
+   ],
+   [
+    "Size",
+    "1.9 x 0.6 x 0.41 in, 48 x 15 x 10.5 mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND_L",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground at the VIN end (large terminal-block hole with two small 0.1 in holes). Same net as the other GND.",
+    "tags": []
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input, at least 2.9 V and not above VOUT. Reverse-voltage protected (product page).",
+    "tags": [],
+    "accepts": [
+     2.9,
+     12
+    ]
+   },
+   {
+    "id": "ENABLE",
+    "name": "ENABLE",
+    "kind": "sig_in",
+    "text": "Enable, pulled up to reverse-protected VIN through 100 kOhm. Drive it below 0.7 V for a low-power state (product page).",
+    "tags": []
+   },
+   {
+    "id": "GND_R",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground at the VOUT end (square pad). Same net as the other GND.",
+    "tags": []
+   },
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Adjustable output, 4 V to 12 V, set with the potentiometer (product page).",
+    "tags": [],
+    "volts": 12
+   }
+  ],
+  "parts": [
+   {
+    "id": "boost",
+    "name": "Boost converter IC",
+    "text": "The switching regulator."
+   },
+   {
+    "id": "coil",
+    "name": "Inductor",
+    "text": "The large power inductor."
+   },
+   {
+    "id": "pot",
+    "name": "Voltage adjustment potentiometer",
+    "text": "Turn clockwise to raise the output. It has no end stops (product page)."
+   }
+  ],
+  "gotchas": [
+   "The potentiometer has no end stops: turned into the invalid region it sets about 3.9 V (product page). Set the output with an input voltage below your lowest wanted output.",
+   "VIN must not exceed the output setting; a higher input shows up on the output and can damage the load (product page).",
+   "Boards ship with no particular voltage set. Adjust it under a light load and a multimeter before connecting your project.",
+   "A touch of a screwdriver or a finger changes the output reading, so measure with nothing touching the potentiometer."
+  ],
+  "wiring": [
+   {
+    "pin": "GND_L",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pololu product 2570: U3V50ALV",
+    "url": "https://www.pololu.com/product/2570",
+    "used_for": "input, output range, protections, size, enable, potentiometer"
+   },
+   {
+    "label": "Pololu U3V50Ax labeled top view (picture 0J4892)",
+    "url": "https://a.pololu-files.com/picture/0J4892.1200.jpg",
+    "used_for": "pin names and positions"
+   }
+  ],
+  "model_notes": "Pin names from Pololu's labelled top view (picture 0J4892): GND and VIN at the left end, ENABLE as a small hole near the bottom edge, GND and VOUT at the right end. Positions scaled by eye against the 1.9 x 0.6 in size, so within about 1 mm. The small 0.1 in holes beside each terminal hole are not modelled. The coil, chip and potentiometer are placed by eye: approximate.",
+  "code": {
+   "title": "Print the output voltage",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_vout/read_vout.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-u3v50alv/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-u3v50alv/model.glb"
+ }
+}

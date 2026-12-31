@@ -1,0 +1,120 @@
+{
+ "id": "adafruit-lm4040-vref",
+ "name": "Precision LM4040 voltage reference breakout, 2.048V and 4.096V (Adafruit)",
+ "category": "module",
+ "summary": "Two LM4040 shunt voltage references, 2.048V and 4.096V, each with a 750 ohm bias resistor and 0.1% accuracy, on a four-pin breakout for checking meters and ADCs.",
+ "interfaces": [
+  "analog"
+ ],
+ "specs": [
+  [
+   "References",
+   "2.048V and 4.096V, 0.1% accuracy (product page)"
+  ],
+  [
+   "Bias",
+   "750 ohm resistor per reference (product page)"
+  ],
+  [
+   "Power",
+   "about 5V-12V, or 3V if only the 2V reference is used (product page)"
+  ],
+  [
+   "Board",
+   "16mm x 12.5mm x 2.5mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in: about 5V-12V, or 3V if you only use the 2.048V reference (product page).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    12.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "V2048",
+   "name": "2.048",
+   "kind": "analog",
+   "text": "2.048V reference output, 0.1% accuracy; for measuring only, a good reference for 3.3V systems (product page).",
+   "tags": []
+  },
+  {
+   "id": "V4096",
+   "name": "4.096",
+   "kind": "analog",
+   "text": "4.096V reference output, 0.1% accuracy; for measuring only, a good reference for 5V systems (product page).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "ref1",
+   "name": "LM4040 2.048V reference (Eagle file D1)",
+   "text": "The LM4040AIM3-2.0 shunt reference (Eagle file D1)."
+  },
+  {
+   "id": "ref2",
+   "name": "LM4040 4.096V reference (Eagle file D2)",
+   "text": "The LM4040AIM3-4.1 shunt reference (Eagle file D2)."
+  }
+ ],
+ "gotchas": [
+  "These are not regulators: you cannot power anything from the outputs, they are for measuring only (product page).",
+  "The 4.096V reference needs VIN above its voltage plus the drop across the bias resistor: use 5V or more (product page).",
+  "The chips are the LM4040AIM3-2.0 and LM4040AIM3-4.1 in SOT-23 (Eagle file); the product page links the LM4040 datasheet."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-LM4040-Voltage-Reference-PCB (Adafruit LM4040.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the silkscreen text in the Eagle file.",
+ "sources": [
+  {
+   "label": "Adafruit product 2200: Precision LM4040 Voltage Reference Breakout - 2.048V and 4.096V",
+   "url": "https://www.adafruit.com/product/2200",
+   "used_for": "two shunt references, 750 ohm bias resistors, 0.1% accuracy, 5V-12V power, board dimensions"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-LM4040-Voltage-Reference-PCB, Adafruit LM4040.brd)",
+   "url": "https://github.com/adafruit/Adafruit-LM4040-Voltage-Reference-PCB",
+   "used_for": "board outline, 4-pin header (labels are the silkscreen text) and the two SOT-23 references"
+  }
+ ],
+ "code": {
+  "title": "Measure the two references",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lm4040_measure/lm4040_measure.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "V2048",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "V4096",
+   "to": "arduino-uno-r3:A1"
+  }
+ ]
+}

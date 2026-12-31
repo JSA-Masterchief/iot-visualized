@@ -1,0 +1,180 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-joystick-dfr0061",
+  "name": "DFRobot Gravity analog joystick module (DFR0061)",
+  "category": "sensor",
+  "summary": "A 39 x 35 mm joystick with two analog axes (X and Y) and a press switch (Z). It runs from 3.3 V to 5 V and has three Gravity connectors, one per axis plus the switch.",
+  "interfaces": [
+   "Analog",
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Supply voltage",
+    "3.3V to 5V (wiki)"
+   ],
+   [
+    "Interface",
+    "Analog x2, Digital x1 (wiki)"
+   ],
+   [
+    "Size",
+    "39 x 35 x 30mm (wiki)"
+   ],
+   [
+    "Weight",
+    "15g (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "X_S",
+    "name": "S (X)",
+    "kind": "analog",
+    "text": "X axis analog output (wiki pin table: S - Analog OUT on Pin X; pinout image: S).",
+    "tags": []
+   },
+   {
+    "id": "X_GND",
+    "name": "GND (X)",
+    "kind": "gnd",
+    "text": "Ground for the X connector (wiki pinout image).",
+    "tags": []
+   },
+   {
+    "id": "X_VCC",
+    "name": "VCC (X)",
+    "kind": "power",
+    "text": "Supply for the X connector, 3.3V to 5V (wiki specification table: Supply Voltage 3.3V to 5V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "Y_S",
+    "name": "S (Y)",
+    "kind": "analog",
+    "text": "Y axis analog output (wiki pin table: S - Analog OUT on Pin Y; pinout image: S).",
+    "tags": []
+   },
+   {
+    "id": "Y_GND",
+    "name": "GND (Y)",
+    "kind": "gnd",
+    "text": "Ground for the Y connector (wiki pinout image).",
+    "tags": []
+   },
+   {
+    "id": "Y_VCC",
+    "name": "VCC (Y)",
+    "kind": "power",
+    "text": "Supply for the Y connector, 3.3V to 5V (wiki specification table).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "Z_DATA",
+    "name": "DATA (Z)",
+    "kind": "sig_out",
+    "text": "Digital output of the press switch (wiki pin table: D - Digital OUT on Pin Z; the pinout image labels it DATA).",
+    "tags": []
+   },
+   {
+    "id": "Z_VCC",
+    "name": "VCC (Z)",
+    "kind": "power",
+    "text": "Supply for the Z connector, 3.3V to 5V (wiki specification table).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "Z_GND",
+    "name": "GND (Z)",
+    "kind": "gnd",
+    "text": "Ground for the Z connector (wiki pinout image).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "stick",
+    "name": "Joystick stick",
+    "text": "The thumb stick. Moving it changes the X and Y analog voltages; pressing it closes the Z switch."
+   },
+   {
+    "id": "stick_base",
+    "name": "Joystick base",
+    "text": "The round base the stick pivots in."
+   }
+  ],
+  "gotchas": [
+   "The wiki labels the press switch Z as a digital output. Read it with digitalRead, and expect the pin to change only on a press.",
+   "X and Y are analog outputs. Read them with analogRead on the Uno's A0 and A1 pins, not digitalRead.",
+   "The wiki's pin table lists only the S (signal) pins. The GND and VCC pins for each connector come from the pinout image, so check them against your board's labels."
+  ],
+  "wiring": [
+   {
+    "pin": "X_VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "X_GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "X_S",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "Y_VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "Y_GND",
+    "to": "arduino-uno-r3:GND_2"
+   },
+   {
+    "pin": "Y_S",
+    "to": "arduino-uno-r3:A1"
+   },
+   {
+    "pin": "Z_VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "Z_GND",
+    "to": "arduino-uno-r3:GND_3"
+   },
+   {
+    "pin": "Z_DATA",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR0061 analog joystick module wiki",
+    "url": "https://wiki.dfrobot.com/dfr0061/",
+    "used_for": "specs (3.3V to 5V, Analog x2, Digital x1, 39 x 35 x 30mm, 15g), pin table (Pin X S - Analog OUT, Pin Y S - Analog OUT, Pin Z D - Digital OUT), pinout image (X: S, GND, VCC; Y: S, GND, VCC; Z: DATA, VCC, GND)"
+   }
+  ],
+  "model_notes": "Supply, interface, size (39 x 35 x 30 mm) and weight are from the wiki's specification table. The nine pins are the three connectors in the wiki's pinout image (X: S, GND, VCC; Y: S, GND, VCC; Z: DATA, VCC, GND). The stick and base are shapes placed by eye, and the outline is the module's 39 x 35 mm footprint.",
+  "code": {
+   "title": "Print joystick X, Y and press",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_joystick/read_joystick.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-joystick-dfr0061/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-joystick-dfr0061/model.glb"
+ }
+}

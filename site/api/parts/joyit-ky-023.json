@@ -1,0 +1,142 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-ky-023",
+  "name": "Joy-IT KY-023 joystick module (COM-KY023JM)",
+  "category": "sensor",
+  "summary": "A two-axis analog joystick with a push button in the stick. It outputs the X and Y position as an analog voltage, and SW goes HIGH when the stick is pressed.",
+  "interfaces": [
+   "Analog",
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Function",
+    "outputs the X and Y position as an analog voltage (datasheet)"
+   ],
+   [
+    "Special feature",
+    "push button activated by pressing the stick (datasheet)"
+   ],
+   [
+    "Operating voltage",
+    "3.3 - 5 V (datasheet)"
+   ],
+   [
+    "Logic voltage",
+    "0 V - operating voltage (datasheet)"
+   ],
+   [
+    "Overall dimensions",
+    "34 x 39 x 26 mm (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (Equipment Overview picture: GND, top pin).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+5V",
+    "kind": "power",
+    "text": "Supply (Equipment Overview picture: +5V). Datasheet operating voltage 3.3 - 5 V.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "VRX",
+    "name": "VRx",
+    "kind": "analog",
+    "text": "X axis analog output. Its voltage follows the stick position (manual: 'outputs the current positions of the X and Y axes as an analog signal via the VRx and VRy pins').",
+    "tags": []
+   },
+   {
+    "id": "VRY",
+    "name": "VRy",
+    "kind": "analog",
+    "text": "Y axis analog output. Its voltage follows the stick position (manual: 'outputs the current positions of the X and Y axes as an analog signal via the VRx and VRy pins').",
+    "tags": []
+   },
+   {
+    "id": "SW",
+    "name": "SW",
+    "kind": "input",
+    "text": "Push button in the stick. The manual says the status at SW changes from LOW to HIGH when the stick is pressed.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "joystick_stick",
+    "name": "Stick",
+    "text": "The thumb stick. Pressing it closes the push switch."
+   },
+   {
+    "id": "pot_x",
+    "name": "X axis potentiometer",
+    "text": "The potentiometer that makes the X voltage. Drawn as a simple block."
+   },
+   {
+    "id": "pot_y",
+    "name": "Y axis potentiometer",
+    "text": "The potentiometer that makes the Y voltage. Drawn as a simple block."
+   }
+  ],
+  "gotchas": [
+   "The datasheet's pin list names the pins in a different order from the board's silkscreen. Wire by the board labels (GND, +5V, VRx, VRy, SW).",
+   "The analog outputs follow the supply, so do not feed them into a 3.3 V board from a 5 V supply without a check.",
+   "The centre of the stick is not exactly the middle of the range. Read the values at rest and use them as the zero point."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "VRX",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "VRY",
+    "to": "arduino-uno-r3:A1"
+   },
+   {
+    "pin": "SW",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT KY-023 manual (COM-KY023JM)",
+    "url": "https://joy-it.net/files/files/Produkte/COM-KY023JM/COM-KY023JM_Manual_2024-05-07.pdf",
+    "used_for": "pin labels (GND, +5V, VRx, VRy, SW) on the Equipment Overview picture; SW LOW to HIGH on press"
+   },
+   {
+    "label": "Joy-IT KY-023 datasheet (COM-KY023JM)",
+    "url": "https://joy-it.net/files/files/Produkte/COM-KY023JM/COM-KY023JM_Datasheet-EN_2026-12-03.pdf",
+    "used_for": "specs (3.3 - 5 V, logic voltage, 34 x 39 x 26 mm)"
+   }
+  ],
+  "model_notes": "Pin names and order are the labels on the Equipment Overview picture (GND, +5V, VRx, VRy, SW), read from Joy-IT's manual. The datasheet pin list (Pin 1 button, Pin 2 Y, Pin 3 X, Pin 4 +V, Pin 5 GND) uses different names for the same pins. Overall size from the datasheet. Stick and potentiometers are simple shapes placed by eye.",
+  "code": {
+   "title": "Read the KY-023 joystick",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_joystick/read_joystick.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-023/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-023/model.glb"
+ }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "pico-medication-timer",
+  "title": "Medication timer with a four-key NeoKey",
+  "summary": "A DS3231 clock triggers three daily doses. The buzzer and the LED alert you, one NeoKey button confirms a dose, another snoozes for 10 minutes, and the OLED shows the next dose time.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "clock", "id": "ds3231"},
+    {"ref": "keys", "id": "adafruit-neokey-1x4-qt"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "beep", "id": "passive-buzzer"},
+    {"ref": "taken", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "clock:Vin", "to": "3V3"},
+    {"from": "clock:GND", "to": "GND_8"},
+    {"from": "clock:SCL", "to": "GP5"},
+    {"from": "clock:SDA", "to": "GP4"},
+    {"from": "keys:VIN", "to": "3V3"},
+    {"from": "keys:M", "to": "GND_8"},
+    {"from": "keys:C", "to": "GP5"},
+    {"from": "keys:D", "to": "GP4"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_8"},
+    {"from": "screen:SCL", "to": "GP5"},
+    {"from": "screen:SDA", "to": "GP4"},
+    {"from": "beep:PLUS", "to": "GP15"},
+    {"from": "beep:MINUS", "to": "GND_13"},
+    {"from": "taken:A", "to": "GP16", "via": "220 Ohm"},
+    {"from": "taken:K", "to": "GND_13"}
+  ],
+  "steps": [
+    "Wire the DS3231: Vin to 3V3 (pin 36), GND to GND (pin 8), SCL to GP5 (pin 7), SDA to GP4 (pin 6). Put a coin cell in it so the time survives a power cut.",
+    "Wire the NeoKey 1x4 on the same bus: VIN to 3V3, M to GND, C to SCL (GP5), D to SDA (GP4). Its default address is 0x30. Leave INT open.",
+    "Wire the OLED on the same bus: VIN to 3V3, GND to GND, SCL to GP5, SDA to GP4. Wire the buzzer: PLUS to GP15 (pin 20), MINUS to GND (pin 13).",
+    "Wire the taken LED: anode to GP16 (pin 21) through 220 Ohm, cathode to GND (pin 13).",
+    "Install the Adafruit seesaw Library, RTClib, Adafruit SSD1306 and Adafruit GFX Library. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload. Set the clock with the line marked in the sketch if the time is wrong.",
+    "At a dose time (08:00, 14:00 and 20:00 in the sketch) the buzzer beeps and the LED lights. The first key confirms the dose: the LED goes off and the next time shows.",
+    "The second key snoozes for 10 minutes. Next: change DOSE_HOURS to your own times, then test one dose by setting the clock a minute before it."
+  ],
+  "code": {"file": "code/medication_timer/medication_timer.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit seesaw Library", "RTClib", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

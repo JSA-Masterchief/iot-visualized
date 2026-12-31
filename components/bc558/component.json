@@ -1,0 +1,113 @@
+{
+ "id": "bc558",
+ "name": "BC558 PNP transistor (TO-92)",
+ "category": "basic",
+ "summary": "A general-purpose PNP in a TO-92 case: -30 V and -100 mA. The complement of the BC54x NPN series. Pin order is C-B-E.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "PNP epitaxial silicon, TO-92-3"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "-30 V (absolute maximum ratings)"
+  ],
+  [
+   "Collector-base voltage (VCBO)",
+   "-30 V (absolute maximum ratings)"
+  ],
+  [
+   "Emitter-base voltage (VEBO)",
+   "-5 V (absolute maximum ratings)"
+  ],
+  [
+   "Collector current (IC)",
+   "-100 mA DC, -200 mA peak (absolute maximum ratings)"
+  ],
+  [
+   "Power dissipation (PD)",
+   "500 mW (thermal characteristics)"
+  ],
+  [
+   "DC current gain (hFE)",
+   "110 min, 800 max at IC -2 mA, VCE -5 V (A 110-220, B 200-450, C 420-800)"
+  ],
+  [
+   "Collector-emitter saturation (VCE(sat))",
+   "-90 mV typ, -300 mV max at -10 mA / -0.5 mA (electrical table)"
+  ],
+  [
+   "Transition frequency (fT)",
+   "150 MHz at -10 mA, -5 V (electrical table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 1. The load's high side goes here (PNP).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 2. Pull it toward ground through a resistor to switch on.",
+   "tags": [
+    "pin 2"
+   ],
+   "warn": true
+  },
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 3. To the positive supply in a high-side switch.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: pin 1 (collector) is on the left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is C-B-E (1 Collector, 2 Base, 3 Emitter) in this onsemi sheet. Other makers' BC55x parts can be E-B-C: check the drawing of the one you hold.",
+  "A PNP is a high-side switch: pull the base toward ground through a resistor to turn the load on; the emitter goes to the supply.",
+  "The gain grade is a suffix on the part (A, B or C): the sheet covers several grades in one document."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+ "sources": [
+  {
+   "label": "onsemi BC556 / BC557 / BC558 / BC559 / BC560 datasheet (BC556BTA/D Rev 3, PDF)",
+   "url": "https://www.onsemi.com/pdf/datasheet/bc556bta-d.pdf",
+   "used_for": "pin list (1 Collector, 2 Base, 3 Emitter), BC558: VCEO -30 V, VCBO -30 V, VEBO -5 V, IC -100 mA, PD 500 mW, hFE 110-800, VCE(sat), fT 150 MHz"
+  }
+ ],
+ "code": {
+  "title": "High-side switch",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/highside_bc558/highside_bc558.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "1 kOhm"
+  }
+ ]
+}

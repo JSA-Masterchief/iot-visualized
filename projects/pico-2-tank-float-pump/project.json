@@ -1,0 +1,41 @@
+{
+  "id": "pico-2-tank-float-pump",
+  "title": "Tank filler with float switches and a dry-run alarm",
+  "summary": "Two float switches, each a magnet on a reed switch, tell the Pico 2 when a tank is low and when it is full. A TB6612 runs a submersible pump to fill it, stops at full, and sounds an alarm if the level never rises.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico-2",
+  "parts": [
+    {"ref": "low", "id": "adafruit-reed-door-sensor"},
+    {"ref": "high", "id": "adafruit-reed-door-sensor"},
+    {"ref": "driver", "id": "dfrobot-tb6612-dri0044"},
+    {"ref": "pump", "id": "adafruit-submersible-pump"},
+    {"ref": "alarm", "id": "passive-buzzer"},
+    {"ref": "full", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "low:WIRE_A", "to": "GP14"},
+    {"from": "low:WIRE_B", "to": "GND_3"},
+    {"from": "high:WIRE_A", "to": "GP15"},
+    {"from": "high:WIRE_B", "to": "GND_3"},
+    {"from": "driver:VCC", "to": "3V3"},
+    {"from": "driver:VM", "to": "VSYS"},
+    {"from": "driver:GND_1", "to": "GND_8"},
+    {"from": "driver:GND_2", "to": "GND_8"},
+    {"from": "driver:DIR1", "to": "GP10"},
+    {"from": "driver:PWM1", "to": "GP11"},
+    {"from": "alarm:PLUS", "to": "GP16"},
+    {"from": "alarm:MINUS", "to": "GND_13"},
+    {"from": "full:A", "to": "GP17", "via": "220 Ohm"},
+    {"from": "full:K", "to": "GND_13"}
+  ],
+  "steps": [
+    "Fix the two float switches to the tank wall: the low switch at the low mark, the high switch at the full mark. Each float carries a magnet. The reed closes when the magnet is near it.",
+    "Wire the low float: WIRE_A to GP14 (pin 19), WIRE_B to GND (pin 3). Wire the high float: WIRE_A to GP15 (pin 20), WIRE_B to GND. Both use the Pico's internal pull-ups, so a closed reed reads LOW.",
+    "Wire the TB6612: VCC to 3V3 (pin 36), VM to VSYS (pin 39), GND to GND (pin 8) on both GND pins. DIR1 to GP10 (pin 14), PWM1 to GP11 (pin 15). Connect the submersible pump to M1 and M1N. The pump is 3 V and must stay under water.",
+    "Wire the alarm buzzer: PLUS to GP16 (pin 21), MINUS to GND (pin 13). Wire the full LED: anode to GP17 (pin 22) through 220 Ohm, cathode to GND (pin 13).",
+    "Install no libraries. Select Raspberry Pi Pico 2 (rp2040:rp2040:rpipico2) and upload. Open the Serial Monitor at 115200 baud and watch the level state change as you move a magnet.",
+    "Hold the low magnet near its reed: the pump starts. Hold the high magnet near its reed: the pump stops and the full LED lights. Leave the pump running with no water rise for 90 seconds: the alarm sounds and the pump stops.",
+    "Next: change DRY_RUN_MS and see how long the sketch waits before it calls a fault."
+  ],
+  "code": {"file": "code/tank_float_pump/tank_float_pump.ino", "fqbn": "rp2040:rp2040:rpipico2", "libraries": []}
+}

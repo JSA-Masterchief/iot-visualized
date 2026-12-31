@@ -1,0 +1,117 @@
+{
+ "id": "adafruit-tsmp96000",
+ "name": "TSMP96000 code learning IR receiver breakout (Adafruit, STEMMA JST PH)",
+ "category": "sensor",
+ "summary": "A Vishay TSMP96000 infrared receiver that reads IR remote signals from 20 to 60KHz and passes on the carrier for analysis, on a board with a 3-pin header and a STEMMA JST PH port.",
+ "interfaces": [
+  "GPIO"
+ ],
+ "specs": [
+  [
+   "Carrier range",
+   "20 to 60KHz (product page, guide)"
+  ],
+  [
+   "Power",
+   "3~5VDC on V+ (product page)"
+  ],
+  [
+   "Board",
+   "25.4mm x 17.7mm x 7.1mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SIG",
+   "name": "Sig",
+   "kind": "sig_out",
+   "text": "Output signal from the IR receiver: the demodulated signal for carriers of 20 to 60KHz (guide).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "VPLUS",
+   "name": "V+",
+   "kind": "power",
+   "text": "Power in (V+): give it the same power as your microcontroller's logic level, 3 to 5V (guide, product page).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "rx",
+   "name": "TSMP96000 receiver (Eagle file O1)",
+   "text": "The Vishay TSMP96000 IR receiver (Eagle file O1)."
+  },
+  {
+   "id": "sig_led",
+   "name": "Signal LED, red (Eagle file D1)",
+   "text": "The red Sig LED (Eagle file D1)."
+  },
+  {
+   "id": "pwr_led",
+   "name": "Power LED, green (Eagle file D2)",
+   "text": "The green ON LED (Eagle file D2)."
+  }
+ ],
+ "gotchas": [
+  "Unlike the 38KHz STEMMA IR receiver, this one reads any carrier from 20 to 60KHz: use it where you do not know the remote's frequency (product page).",
+  "The Sig pin carries the demodulated signal and the carrier for analysis: your microcontroller still has to decode it (guide).",
+  "The red Sig LED shows received IR; the green ON LED shows power. Each LED has a jumper on the back that can be cut (guide).",
+  "The JST PH port carries GND (black), V+ (red) and Sig (white) (guide). The board has a second 3-pin header on the edge with the same signals; it is drawn but not listed."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-TSMP96000-Breakout-PCB (Adafruit TSMP96000 Code Learning IR Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names where the silkscreen is drawn as shapes.",
+ "sources": [
+  {
+   "label": "Adafruit product 5970: Adafruit TSMP96000 Code Learning Infrared IR Receiver Breakout - STEMMA JST PH 2mm",
+   "url": "https://www.adafruit.com/product/5970",
+   "used_for": "20 to 60KHz IR detection, 3~5VDC power, board dimensions"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit TSMP96000 IR Receiver Breakout: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-tsmp96000-ir-receiver-breakout/pinouts",
+   "used_for": "VIN/V+, GND, SIG, JST PH wire colours, LEDs and jumpers"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-TSMP96000-Breakout-PCB, Adafruit TSMP96000 Code Learning IR Breakout.brd)",
+   "url": "https://github.com/adafruit/Adafruit-TSMP96000-Breakout-PCB",
+   "used_for": "board outline, holes, the 3-pin header (labels from the guide and Eagle nets) and the receiver and LED positions"
+  }
+ ],
+ "code": {
+  "title": "Print IR pulse lengths",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/tsmp96000_pulses/tsmp96000_pulses.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VPLUS",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

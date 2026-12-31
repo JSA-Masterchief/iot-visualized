@@ -1,0 +1,94 @@
+{
+ "id": "joyit-dht22",
+ "name": "Joy-IT SEN-DHT22 temperature and humidity module",
+ "category": "sensor",
+ "summary": "A DHT22 sensor module with a three-pin header. It sends temperature and humidity digitally on one data line.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply voltage range",
+   "3.3 to 6 V (manual)"
+  ],
+  [
+   "Output signal",
+   "digital via the 1-Wire protocol (manual)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Supply: the manual says it works from a voltage range of 3.3 to 6 V.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    6.0
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "out",
+   "kind": "io",
+   "text": "Digital data output (manual: the output signal is digital via the 1-Wire protocol; Arduino pin 2).",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "dht22_sensor",
+   "name": "DHT22 sensor",
+   "text": "The white DHT22 sensor body with its grille."
+  }
+ ],
+ "gotchas": [
+  "The manual says the sensor is not tied to exactly 3.3 V: it can run from 3.3 to 6 V, so it works on both 3.3 V and 5 V boards.",
+  "Wiring in the manual: + to 3.3 V, out to Arduino pin 2 or GPIO4 on a Raspberry Pi, - to GND.",
+  "The Joy-IT manual gives no accuracy or timing figures: for those see the DHT22 datasheet. Read no faster than once every two seconds."
+ ],
+ "model_notes": "Pin order (+, out, -) is read from the module picture in the manual (page 2, rendered at 6x) and its PIN table. The manual has no datasheet for this product and no dimensions: the board and sensor body are placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+ "sources": [
+  {
+   "label": "Joy-IT SEN-DHT22 manual",
+   "url": "https://joy-it.net/files/files/Produkte/SEN-DHT22/SEN-DHT22_Manual_2024-04-11.pdf",
+   "used_for": "board picture (+, out, -), supply range 3.3 to 6 V, wiring table (3.3 V, pin 2, GND), libraries"
+  }
+ ],
+ "code": {
+  "title": "Read the DHT22 on pin 2",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "DHT sensor library",
+   "Adafruit Unified Sensor"
+  ],
+  "file": "code/read_dht22/read_dht22.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "OUT",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

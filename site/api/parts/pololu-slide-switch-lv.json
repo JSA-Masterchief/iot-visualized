@@ -1,0 +1,187 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pololu-slide-switch-lv",
+  "name": "Mini MOSFET Slide Switch with Reverse Voltage Protection, LV (Pololu 2810)",
+  "category": "module",
+  "summary": "High-side MOSFET power switch operated by a small slide switch or a logic signal. LV version for 1.8 V to 16 V.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Recommended operating voltage",
+    "1.8 V to 16 V (product page)"
+   ],
+   [
+    "Absolute maximum voltage",
+    "20 V (product page)"
+   ],
+   [
+    "MOSFET on resistance (max)",
+    "26 mOhm at 1.8 V and 16 mOhm at 4.5 V (product page)"
+   ],
+   [
+    "Continuous current",
+    "3.0 A at 55 C, 6.0 A at 150 C; maximum 12 A (product page)"
+   ],
+   [
+    "On-state current",
+    "about 210 uA per volt (product page; dominated by the indicator LED)"
+   ],
+   [
+    "ON pin",
+    "above about 1 V turns on; maximum 30 V (product page)"
+   ],
+   [
+    "Size",
+    "0.6 x 0.6 x 0.1 in, weight 0.6 g (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN_1",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Switch input, 1.8 V to 16 V recommended (product page). Reverse-voltage protected.",
+    "tags": [],
+    "accepts": [
+     1.8,
+     16
+    ]
+   },
+   {
+    "id": "VIN_2",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Second VIN pad, same net; use both above about 5 A (product page).",
+    "tags": [],
+    "accepts": [
+     1.8,
+     16
+    ]
+   },
+   {
+    "id": "GND_L1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (left side). All GND pads are one net.",
+    "tags": []
+   },
+   {
+    "id": "GND_L2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (left side, second pad).",
+    "tags": []
+   },
+   {
+    "id": "ON",
+    "name": "ON",
+    "kind": "sig_in",
+    "text": "Digital control: above about 1 V turns the switch on, low or open leaves it off. Only works with the on-board slide switch in the off position. Maximum 30 V on this pin, whatever VIN is (product page).",
+    "tags": []
+   },
+   {
+    "id": "VOUT_1",
+    "name": "VOUT",
+    "kind": "lead",
+    "text": "Switched output: follows VIN when the switch is on, open when off.",
+    "tags": []
+   },
+   {
+    "id": "VOUT_2",
+    "name": "VOUT",
+    "kind": "lead",
+    "text": "Second VOUT pad, same net.",
+    "tags": []
+   },
+   {
+    "id": "GND_R1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (right side).",
+    "tags": []
+   },
+   {
+    "id": "GND_R2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (right side, second pad).",
+    "tags": []
+   },
+   {
+    "id": "GND_R3",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, the pad next to SW: connect an external SPST switch between this and SW (product page).",
+    "tags": []
+   },
+   {
+    "id": "SW",
+    "name": "SW",
+    "kind": "sig_in",
+    "text": "Switch control terminal: with the on-board slide switch set to off, an external switch between SW and ground controls the MOSFETs (product page).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "fets",
+    "name": "Power MOSFET pair",
+    "text": "A pair of P-channel MOSFETs wired as a high-side switch with reverse-voltage protection (product page)."
+   },
+   {
+    "id": "slide",
+    "name": "Slide switch",
+    "text": "Small slide switch that sets the on/off state; the load current does not flow through it."
+   },
+   {
+    "id": "led",
+    "name": "red indicator LED",
+    "text": "Lights when the switch is on."
+   }
+  ],
+  "gotchas": [
+   "The state is set only by the physical switch or the ON pin, not by remembered state: it stays correct when power is interrupted (product page).",
+   "The ON pin only controls the switch while the on-board slide switch is in the off position.",
+   "Recommended 1.8 V to 16 V, never above 20 V. Use more than one pad per power node above 5 A (product page).",
+   "Power cannot be switched from VOUT back to VIN: the switch passes current one way only."
+  ],
+  "wiring": [
+   {
+    "pin": "GND_L1",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "ON",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pololu product 2810: Mini MOSFET Slide Switch LV",
+    "url": "https://www.pololu.com/product/2810",
+    "used_for": "specs table, usage text, ON pin"
+   },
+   {
+    "label": "Pololu product 2810: specs page",
+    "url": "https://www.pololu.com/product/2810/specs",
+    "used_for": "board size, weight, key specs table"
+   },
+   {
+    "label": "Pololu Mini MOSFET Slide Switch pinout (picture 0J6541)",
+    "url": "https://a.pololu-files.com/picture/0J6541.1200.jpg",
+    "used_for": "pin names and positions"
+   }
+  ],
+  "model_notes": "Pin names and positions from Pololu's pinout picture 0J6541 (left VIN, VIN, GND, GND, ON; right VOUT, VOUT, GND, GND, GND, SW) on a 0.1 in pitch, scaled against the 0.6 x 0.6 in size. The three centre holes for an external switch are not modelled. The MOSFETs and slide switch are placed by eye: approximate.",
+  "code": {
+   "title": "Switch the load from the Uno",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/on_pin/on_pin.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-slide-switch-lv/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-slide-switch-lv/model.glb"
+ }
+}

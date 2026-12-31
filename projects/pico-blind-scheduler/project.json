@@ -1,0 +1,49 @@
+{
+  "id": "pico-blind-scheduler",
+  "title": "Blind scheduler with a light sensor",
+  "summary": "An A4988 drives a stepper that raises and lowers a roller blind. A DS3231 clock opens it in the morning and closes it at night, a BH1750 closes it on bright afternoons, and a button overrides it.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "drv", "id": "pololu-a4988"},
+    {"ref": "motor", "id": "pololu-stepper-nema17-2267"},
+    {"ref": "clock", "id": "ds3231"},
+    {"ref": "light", "id": "bh1750"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "override", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "drv:VDD", "to": "3V3"},
+    {"from": "drv:GND_1", "to": "GND_3"},
+    {"from": "drv:GND_2", "to": "GND_8"},
+    {"from": "drv:STEP", "to": "GP10"},
+    {"from": "drv:DIR", "to": "GP11"},
+    {"from": "drv:EN", "to": "GND_13", "tie": true},
+    {"from": "drv:RST", "to": "3V3", "tie": true},
+    {"from": "drv:SLP", "to": "3V3", "tie": true},
+    {"from": "clock:Vin", "to": "3V3"},
+    {"from": "clock:GND", "to": "GND_13"},
+    {"from": "clock:SCL", "to": "GP5"},
+    {"from": "clock:SDA", "to": "GP4"},
+    {"from": "light:VIN", "to": "3V3"},
+    {"from": "light:GND", "to": "GND_13"},
+    {"from": "light:SCL", "to": "GP5"},
+    {"from": "light:SDA", "to": "GP4"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_18"},
+    {"from": "screen:SCL", "to": "GP5"},
+    {"from": "screen:SDA", "to": "GP4"},
+    {"from": "override:1a", "to": "GP14"},
+    {"from": "override:2b", "to": "GND_18"}
+  ],
+  "steps": [
+    "Wire the A4988: VDD to 3V3 (pin 36), GND to GND (pin 3) and GND (pin 8). STEP to GP10 (pin 14), DIR to GP11 (pin 15). EN is tied to GND, RST and SLP tied to 3V3.",
+    "Connect the stepper to the coils: black to 1A, green to 1B, red to 2A, blue to 2B. Give the motor VMOT from a separate 12 V supply, not from the Pico. Use a large capacitor across VMOT.",
+    "Wire the clock, the light sensor and the OLED on the I2C0 bus: VIN or VCC to 3V3 (pin 36), GND to GND (pin 13 or 18), SCL to GP5 (pin 7), SDA to GP4 (pin 6). Put a coin cell in the DS3231.",
+    "Wire the override button: leg 1a to GP14 (pin 19), leg 2b to GND (pin 18).",
+    "Install RTClib, BH1750, Adafruit SSD1306 and Adafruit GFX Library. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload. The first upload sets the clock from the compile time, so check the time on the screen.",
+    "Press the button: the blind runs to fully open, then to closed. The screen shows OPEN or CLOSED. The blind starts in the closed position, so move it up by hand first if it is not.",
+    "Next: change OPEN_HOUR or the bright-light level in the sketch. A bright afternoon closes the blind to the shade position."
+  ],
+  "code": {"file": "code/blind_scheduler/blind_scheduler.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["RTClib", "BH1750", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

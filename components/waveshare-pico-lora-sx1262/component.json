@@ -1,0 +1,201 @@
+{
+ "id": "waveshare-pico-lora-sx1262",
+ "name": "Waveshare Pico-LoRa-SX1262",
+ "category": "module",
+ "summary": "A LoRa node add-on for the Raspberry Pi Pico with an SX1262 radio on SPI, the 868 MHz version, with a battery holder and charger.",
+ "interfaces": [
+  "SPI"
+ ],
+ "specs": [
+  [
+   "RF chip",
+   "SX1262 (wiki)"
+  ],
+  [
+   "Working band",
+   "EU868 (863~870MHz) (wiki)"
+  ],
+  [
+   "Signal modulation",
+   "LoRa/(G)FSK (wiki)"
+  ],
+  [
+   "Transmit power",
+   "MAX@22dBm (adjustable)@3.3V (wiki)"
+  ],
+  [
+   "Working voltage",
+   "5V (wiki)"
+  ],
+  [
+   "Transmit current",
+   "45mA@14dBm (wiki)"
+  ],
+  [
+   "Receive current",
+   "5.3mA@125KHz (wiki)"
+  ],
+  [
+   "Communication interface",
+   "SPI (wiki)"
+  ],
+  [
+   "Working temperature",
+   "-40 ~ 85 (wiki)"
+  ],
+  [
+   "Size",
+   "21.00 x 52.00 mm (wiki)"
+  ]
+ ],
+ "gotchas": [
+  "This is the 868 MHz module: the wiki lists the EU868 band for it, so check your region's rules before transmitting.",
+  "The wiki's SPI bus frequency note: keep it below 18 MHz. BUSY high means the chip cannot accept a new SPI command.",
+  "GP2, GP3, GP10 to GP12, GP15, GP20 and GP26 are used by the module."
+ ],
+ "model_notes": "Outline 21 x 52 mm is the wiki's size. Pin names and Pico pins are the wiki's table. The antenna connector and radio chip are boxes placed by eye. The board thickness and socket height are standard values.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: Pico-LoRa-SX1262",
+   "url": "https://www.waveshare.com/wiki/Pico-LoRa-SX1262",
+   "used_for": "specification (SX1262, EU868 863~870MHz, LoRa/(G)FSK, 22dBm, 5V, 45mA, 5.3mA, SPI, -40 ~ 85, 21.00 x 52.00mm) and the LoRa/Pico pin table"
+  },
+  {
+   "label": "Raspberry Pi Pico datasheet (PDF)",
+   "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+   "used_for": "40-pin numbering: which Pico pin is GP8, GP20, VSYS, 3V3 and the GND pins (socket layout)"
+  }
+ ],
+ "code": {
+  "title": "Reset the SX1262 and read BUSY",
+  "fqbn": "rp2040:rp2040:rpipico",
+  "libraries": [],
+  "file": "code/lora_busy/lora_busy.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VSYS",
+   "to": "raspberry-pi-pico:VSYS"
+  },
+  {
+   "pin": "GND_38",
+   "to": "raspberry-pi-pico:GND_38"
+  },
+  {
+   "pin": "GP26",
+   "to": "raspberry-pi-pico:GP26"
+  },
+  {
+   "pin": "GP20",
+   "to": "raspberry-pi-pico:GP20"
+  },
+  {
+   "pin": "GP15",
+   "to": "raspberry-pi-pico:GP15"
+  },
+  {
+   "pin": "GP12",
+   "to": "raspberry-pi-pico:GP12"
+  },
+  {
+   "pin": "GP11",
+   "to": "raspberry-pi-pico:GP11"
+  },
+  {
+   "pin": "GP10",
+   "to": "raspberry-pi-pico:GP10"
+  },
+  {
+   "pin": "GP3",
+   "to": "raspberry-pi-pico:GP3"
+  },
+  {
+   "pin": "GP2",
+   "to": "raspberry-pi-pico:GP2"
+  }
+ ],
+ "pins": [
+  {
+   "id": "VSYS",
+   "name": "VSYS",
+   "kind": "lead",
+   "text": "VCC on the module, fed from VSYS (wiki table: Power Input). The wiki lists a working voltage of 5V.",
+   "tags": []
+  },
+  {
+   "id": "GND_38",
+   "name": "GND_38",
+   "kind": "gnd",
+   "text": "Ground (wiki table: GND).",
+   "tags": []
+  },
+  {
+   "id": "GP26",
+   "name": "GP26",
+   "kind": "sig_out",
+   "text": "BAT_AD: onboard battery ADC pin (wiki table: GP26).",
+   "tags": []
+  },
+  {
+   "id": "GP20",
+   "name": "GP20",
+   "kind": "sig_out",
+   "text": "LoRa_DIO1: SX1262 interrupt output pin or special function pin (wiki table: GP20).",
+   "tags": []
+  },
+  {
+   "id": "GP15",
+   "name": "GP15",
+   "kind": "sig_in",
+   "text": "LoRa_RESET: reset, low active (wiki table: GP15).",
+   "tags": []
+  },
+  {
+   "id": "GP12",
+   "name": "GP12",
+   "kind": "sig_out",
+   "text": "LoRa_MISO: SPI data output from the SX1262 (wiki table: GP12).",
+   "tags": []
+  },
+  {
+   "id": "GP11",
+   "name": "GP11",
+   "kind": "sig_in",
+   "text": "LoRa_MOSI: SPI data input to the SX1262 (wiki table: GP11).",
+   "tags": []
+  },
+  {
+   "id": "GP10",
+   "name": "GP10",
+   "kind": "sig_in",
+   "text": "LoRa_CLK: SPI clock (wiki table: GP10).",
+   "tags": []
+  },
+  {
+   "id": "GP3",
+   "name": "GP3",
+   "kind": "sig_in",
+   "text": "LoRa_CS: SPI chip select, low active (wiki table: GP3).",
+   "tags": []
+  },
+  {
+   "id": "GP2",
+   "name": "GP2",
+   "kind": "sig_out",
+   "text": "LoRa_BUSY: busy status output; high means the chip cannot take an SPI command (wiki table: GP2).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sx1262",
+   "name": "SX1262 LoRa transceiver",
+   "text": "The LoRa radio. It talks to the Pico over SPI (GP10 to GP12) with CS on GP3 (wiki)."
+  },
+  {
+   "id": "socket",
+   "name": "2x20 socket",
+   "text": "A row of female sockets that the board plugs onto. Each pin sits on the Pico pin of the same number."
+  }
+ ]
+}

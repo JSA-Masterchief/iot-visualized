@@ -1,0 +1,157 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-bq25185-charger",
+  "name": "bq25185 USB / DC / Solar lithium ion/polymer charger (Adafruit)",
+  "category": "module",
+  "summary": "A TI bq25185 single-cell lithium charger with USB Type C and a 5 to 18V DC or solar input, power path management, a load output, and a 6-pad control header for thermistor, voltage, current, status and enable.",
+  "interfaces": [
+   "power"
+  ],
+  "specs": [
+   [
+    "Charge rate",
+    "0.5A default; 1A or 250mA by jumper (product page, guide)"
+   ],
+   [
+    "USB input",
+    "Type C with 5.1k CC resistors: 5V and up to 1A (guide)"
+   ],
+   [
+    "DC / solar input",
+    "5 ~ 18V (guide)"
+   ],
+   [
+    "Battery",
+    "1-cell LiPoly or LiIon, 3.7V nominal / 4.2V max by default; LiFePO4 3.2V / 3.65V with a jumper change (guide)"
+   ],
+   [
+    "Load output",
+    "regulated 4.5V max (guide)"
+   ],
+   [
+    "Safety timer",
+    "unmodifiable 6 hour timeout; pulse CE high briefly to reset it (guide)"
+   ],
+   [
+    "Board",
+    "32.0mm x 26.3mm x 7.2mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "TH",
+    "name": "TH",
+    "kind": "analog",
+    "text": "Thermistor pad: after cutting the TH jumper, connect a 10K thermistor to adjust the charge rate (guide).",
+    "tags": []
+   },
+   {
+    "id": "VS",
+    "name": "VS",
+    "kind": "analog",
+    "text": "Voltage setting pad: cut the VS jumper to change the cell voltage range (guide).",
+    "tags": []
+   },
+   {
+    "id": "IS",
+    "name": "IS",
+    "kind": "analog",
+    "text": "Current setting pad: cut the IS jumper to change the charge rate with the back jumpers (guide).",
+    "tags": []
+   },
+   {
+    "id": "S1",
+    "name": "S1",
+    "kind": "io",
+    "text": "Status 1 pad, tied to the red FAULT LED (guide).",
+    "tags": []
+   },
+   {
+    "id": "S2",
+    "name": "S2",
+    "kind": "io",
+    "text": "Status 2 pad, tied to the orange CHRG LED (guide).",
+    "tags": []
+   },
+   {
+    "id": "CE",
+    "name": "/CE",
+    "kind": "sig_in",
+    "text": "Chip enable pad: pull it high to disable the chip (guide). Pulse high briefly to reset the safety timer.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "bq25185 charger (Eagle file IC1)",
+    "text": "The TI bq25185 in a 10-pin WSON (Eagle file IC1)."
+   },
+   {
+    "id": "chg",
+    "name": "Charge LED, orange (Eagle file CHG)",
+    "text": "The orange CHRG LED (Eagle file CHG)."
+   },
+   {
+    "id": "fault",
+    "name": "Fault LED, red (Eagle file FAULT)",
+    "text": "The red FAULT LED (Eagle file FAULT)."
+   },
+   {
+    "id": "batt",
+    "name": "Battery connector JST PH (Eagle file VBAT)",
+    "text": "The JST PH battery connector (Eagle file VBAT)."
+   }
+  ],
+  "gotchas": [
+   "There is an unmodifiable 6 hour safety timeout: if the board charges for 6 hours without interruption, charging stops (guide).",
+   "TH, VS and IS each have a cuttable jumper: cut TH to use a 10K thermistor on the TH pad, cut VS to change the voltage jumper for LiFePO4, cut IS to change the charge rate with the back jumpers (guide).",
+   "S1 is tied to the red FAULT LED and S2 to the orange CHRG LED (guide). Pull /CE high to disable the chip (guide).",
+   "The board's JST PH connectors are the 2mm PH type used on Adafruit's LiPoly batteries (guide).",
+   "The DC / solar input pads, the secondary battery and load monitoring pads (the second 6-pad header) are drawn but not listed as pins: the guide describes them without printing a label for each pad.",
+   "The Eagle file used is the revision with the VSYSOK LED; the product page notes the PCB was revised in Dec 2025."
+  ],
+  "wiring": [
+   {
+    "pin": "S1",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "S2",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "CE",
+    "to": "arduino-uno-r3:D4"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 6091: Adafruit bq25185 USB / DC / Solar Lithium Ion/Polymer charger",
+    "url": "https://www.adafruit.com/product/6091",
+    "used_for": "charge rate options, DC/solar input, board dimensions"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit bq25185 charger: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-bq25185-usb-dc-solar-lithium-ion-polymer-charger/pinouts",
+    "used_for": "TH, VS, IS, S1, S2, /CE pads, DC input, battery and load outputs, jumpers"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-bq25185-Charger-Breakout-PCB, Adafruit bq25185 Breakout.brd)",
+    "url": "https://github.com/adafruit/Adafruit-bq25185-Charger-Breakout-PCB",
+    "used_for": "board outline, holes, the control header (labels from the guide and Eagle nets) and the chip, LED and connector positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-bq25185-Charger-Breakout-PCB (Adafruit bq25185 Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names where the silkscreen is drawn as shapes. The Uno has no GND wire here because the board is powered from its own USB or battery: join the grounds yourself. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): JSTPH2_BATT (top layer): JST PH 2-pin connector ~6 mm: typical; USB_C_CUSB31-CFM2AX-01-X (top layer): USB-C receptacle 8.94 x 7.35 x 3.2 mm (CUSB31-CFM2AX footprint).",
+  "code": {
+   "title": "Read the charger status pads",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/bq25185_status/bq25185_status.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-bq25185-charger/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-bq25185-charger/model.glb"
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "id": "joyit-ky-012",
+ "name": "Joy-IT KY-012 active piezo buzzer module",
+ "category": "output",
+ "summary": "An active piezo buzzer on a three-pin module. It has its own oscillator, so a HIGH level on S makes a fixed tone.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Function",
+   "Generates a tone when voltage is applied (datasheet)"
+  ],
+  [
+   "Operating voltage",
+   "3 - 5.5 V DC (datasheet)"
+  ],
+  [
+   "Minimum sound output",
+   "85 dB (datasheet)"
+  ],
+  [
+   "Resonance frequency",
+   "2500 Hz +- 300 Hz (datasheet)"
+  ],
+  [
+   "Overall dimensions",
+   "15 x 25 x 12 mm (datasheet)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SIG",
+   "name": "S",
+   "kind": "sig_in",
+   "text": "Signal. Apply 3 - 5 V between S and the ground pin and the buzzer sounds (manual).",
+   "tags": []
+  },
+  {
+   "id": "MID",
+   "name": "(middle)",
+   "kind": "nc",
+   "text": "Unlabelled middle pin. The manual and datasheet connect only S and the ground pin.",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground (manual: GND to the - pin).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "piezo_buzzer",
+   "name": "Active piezo buzzer",
+   "text": "The round buzzer with a built-in oscillator (manual: active piezo buzzer)."
+  }
+ ],
+ "gotchas": [
+  "It is an active buzzer: it plays one fixed tone (resonance 2500 Hz +- 300 Hz) whenever S is HIGH. Changing the pulse frequency does not change the pitch.",
+  "Only S and the - pin are used (manual). The middle pin is unlabelled and not part of Joy-IT's wiring.",
+  "The sound output is at least 85 dB: expect it to be loud at close range."
+ ],
+ "model_notes": "Pin order (S, middle, -) is read from the board picture in the manual (page 2). Specs and the 15 x 25 x 12 mm size are from the datasheet. The buzzer can is placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+ "sources": [
+  {
+   "label": "Joy-IT KY-012 manual (COM-KY012APB)",
+   "url": "https://joy-it.net/files/files/Produkte/COM-KY012APB/COM-KY012APB_Manual_2024-05-06.pdf",
+   "used_for": "Equipment Overview picture (S, -), Arduino wiring (S to pin 13)"
+  },
+  {
+   "label": "Joy-IT KY-012 datasheet (COM-KY012APB)",
+   "url": "https://joy-it.net/files/files/Produkte/COM-KY012APB/COM-KY012APB_Datasheet-EN_2026-12-03.pdf",
+   "used_for": "specs (3 - 5.5 V DC, 85 dB, 2500 Hz, dimensions)"
+  }
+ ],
+ "code": {
+  "title": "Beep the KY-012 on pin 13",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/buzzer_beep/buzzer_beep.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

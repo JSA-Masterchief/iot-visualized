@@ -1,0 +1,179 @@
+{
+  "id": "mega-relay-bank-scheduler",
+  "title": "Four-channel relay timer with a clock",
+  "summary": "A DS3231 clock switches four relay channels on and off at hours you set with two buttons. A 20x4 LCD shows the time and the schedule, and the settings are kept in EEPROM.",
+  "level": "advanced",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {
+      "ref": "rtc",
+      "id": "ds3231"
+    },
+    {
+      "ref": "relays",
+      "id": "keyestudio-relay-4ch"
+    },
+    {
+      "ref": "lcd",
+      "id": "adafruit-lcd-20x4"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "next",
+      "id": "push-button"
+    },
+    {
+      "ref": "set",
+      "id": "push-button"
+    },
+    {
+      "ref": "status",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "rtc:Vin",
+      "to": "5V"
+    },
+    {
+      "from": "rtc:GND",
+      "to": "GND_B2"
+    },
+    {
+      "from": "rtc:SCL",
+      "to": "D21_SCL"
+    },
+    {
+      "from": "rtc:SDA",
+      "to": "D20_SDA"
+    },
+    {
+      "from": "relays:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "relays:GND",
+      "to": "GND_L"
+    },
+    {
+      "from": "relays:IN1",
+      "to": "D30"
+    },
+    {
+      "from": "relays:IN2",
+      "to": "D31"
+    },
+    {
+      "from": "relays:IN3",
+      "to": "D32"
+    },
+    {
+      "from": "relays:IN4",
+      "to": "D33"
+    },
+    {
+      "from": "next:1a",
+      "to": "D34"
+    },
+    {
+      "from": "next:2b",
+      "to": "GND_L"
+    },
+    {
+      "from": "set:1a",
+      "to": "D35"
+    },
+    {
+      "from": "set:2b",
+      "to": "GND_L"
+    },
+    {
+      "from": "status:A",
+      "to": "D36",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "status:K",
+      "to": "GND_L"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_T"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D40"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_B1",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D41"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D42"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D43"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D44"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D45"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_B2"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_L"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the DS3231 to the Mega's SDA and SCL pins (D20_SDA and D21_SCL), Vin to 5V, GND to GND_B2. Put a CR1220 coin cell in the module so the clock keeps time.",
+    "Install the RTClib library. Uncomment the rtc.adjust line in setup, upload once to set the clock from your computer, then comment it out and upload again.",
+    "Wire the four relay inputs to D30 to D33, the relay board's VCC to 5V and GND to GND_L. Start with an LED or a 5 V lamp on each relay: do not switch mains voltage in this build.",
+    "Wire the NEXT button (D34 to GND_L) and SET button (D35 to GND_L). Wire the status LED on D36 through 220 Ohm to GND_L.",
+    "Wire the 20x4 LCD and its pot as in the other 20x4 builds (RS D40 to D45 as listed in the sketch).",
+    "Upload. The top line shows the time. Each row shows a channel, its ON hour, its OFF hour and whether it is on. The arrow marks the selected channel.",
+    "Press NEXT to pick a channel. Press SET to move its ON hour forward one hour. Hold SET for 1.5 s to switch to editing its OFF hour.",
+    "Set a channel to start one hour after now: the relay clicks on, its LED lights, and the LCD shows ON. Power-cycle the board: the schedule is still there."
+  ],
+  "code": {
+    "file": "code/mega_relay_bank_scheduler/mega_relay_bank_scheduler.ino",
+    "fqbn": "arduino:avr:mega",
+    "libraries": [
+      "RTClib"
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+{
+ "id": "dfrobot-transparent-oled-dfr0934",
+ "name": "DFRobot Fermion 1.51-inch transparent OLED display (DFR0934)",
+ "category": "display",
+ "summary": "A 41.9 x 27.1 mm transparent blue OLED on an SSD1309 driver, with a 128 x 56 transparent region. It is driven over 4-wire SPI from a 3.3 V supply.",
+ "interfaces": [
+  "SPI",
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Screen interface",
+   "8-bit 68xx/80xx Parallel, 3-/4-wire SPI, I2C (wiki)"
+  ],
+  [
+   "Adapter interface",
+   "SPI, GDI (wiki)"
+  ],
+  [
+   "Adapter size",
+   "18 x 28mm/0.71 x 1.10inch (wiki)"
+  ],
+  [
+   "Working voltage",
+   "3.3V (wiki)"
+  ],
+  [
+   "View angle",
+   "full view (wiki)"
+  ],
+  [
+   "Driver chip",
+   "SSD1309 (wiki)"
+  ],
+  [
+   "Display color",
+   "blue (wiki)"
+  ],
+  [
+   "Display area",
+   "35.05 x 15.32 (mm)/1.40 x 0.60inch (wiki)"
+  ],
+  [
+   "Screen size",
+   "41.92x27.08mm/1.65 x 1.07inch (wiki)"
+  ],
+  [
+   "Fully transparent region resolution",
+   "128*56 (wiki)"
+  ],
+  [
+   "Working temperature",
+   "-40~70 ℃ (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "Power",
+   "kind": "power",
+   "text": "Power（3.3V-5V） (wiki pin 1: VCC). Working voltage 3.3V (wiki specification).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "Negative pole",
+   "kind": "gnd",
+   "text": "Negative pole (wiki pin 2: GND).",
+   "tags": []
+  },
+  {
+   "id": "SCLK",
+   "name": "SPI clock",
+   "kind": "io",
+   "text": "Clock (wiki pin 3: SCLK).",
+   "tags": []
+  },
+  {
+   "id": "MOSI",
+   "name": "SPI data in",
+   "kind": "io",
+   "text": "Data (sent by host and received by slave) (wiki pin 4: MOSI).",
+   "tags": []
+  },
+  {
+   "id": "CS",
+   "name": "Chip select",
+   "kind": "io",
+   "text": "Screen piece selected (wiki pin 5: CS).",
+   "tags": []
+  },
+  {
+   "id": "RES",
+   "name": "Reset",
+   "kind": "io",
+   "text": "Reset (wiki pin 6: RES).",
+   "tags": []
+  },
+  {
+   "id": "DC",
+   "name": "Data/command",
+   "kind": "io",
+   "text": "Data/Command (wiki pin 7: DC).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "oled_glass",
+   "name": "Transparent OLED glass",
+   "text": "The transparent panel with a 128 x 56 see-through region (wiki: fully transparent region resolution 128*56)."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 3.3V as the working voltage. The Uno is a 5V board, so use a 3.3V board or a level shifter for this panel.",
+  "The wiki gives a working temperature of -40 to 70 degrees C and a display area of 35.05 x 15.32 mm.",
+  "The sketch uses 4-wire SPI, as the pin table shows. The wiki also lists I2C, but this header has no I2C pins."
+ ],
+ "model_notes": "Interface, adapter size, working voltage, driver, colour, display area, screen size, transparent region and temperature are from the wiki's specification table; the seven pins and their numbers are from its pinout table. The glass is a shape placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0934 wiki",
+   "url": "https://wiki.dfrobot.com/dfr0934/",
+   "used_for": "specs (8-bit 68xx/80xx Parallel, 3-/4-wire SPI, I2C, 18 x 28mm, 3.3V, SSD1309, 35.05 x 15.32 (mm), 41.92x27.08mm, 128*56, -40~70 ℃), pinout table (1 VCC ... 7 DC)"
+  }
+ ],
+ "code": {
+  "title": "Draw text on the transparent OLED",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "U8g2"
+  ],
+  "file": "code/draw_transparent_oled/draw_transparent_oled.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCLK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "MOSI",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "RES",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "DC",
+   "to": "arduino-uno-r3:D9"
+  }
+ ]
+}

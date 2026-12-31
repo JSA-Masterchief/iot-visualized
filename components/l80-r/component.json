@@ -1,0 +1,196 @@
+{
+ "id": "l80-r",
+ "name": "Quectel L80-R (GPS module with patch antenna)",
+ "category": "wireless",
+ "summary": "A 16 x 16 mm GPS module with a built-in patch antenna and 12 solder pads at 2.54 mm pitch: UART NMEA output at 9600 baud, 1PPS, 22 tracking channels.",
+ "interfaces": [
+  "UART",
+  "GPS"
+ ],
+ "camera": [
+  22,
+  38,
+  33
+ ],
+ "specs": [
+  [
+   "Supply",
+   "VCC 3.0 V to 4.3 V, typical 3.3 V; V_BCKP 1.5 V to 4.3 V (Table 3)"
+  ],
+  [
+   "Size",
+   "16 x 16 x 6.45 mm (key features table)"
+  ],
+  [
+   "Receiver",
+   "GPS L1 1575.42 MHz C/A code, 66 search channels, 22 simultaneous tracking channels (key features table)"
+  ],
+  [
+   "Sensitivity",
+   "-148 dBm acquisition, -165 dBm tracking (key features table)"
+  ],
+  [
+   "Current",
+   "25 mA acquisition, 20 mA tracking at 3.3 V (key features table)"
+  ],
+  [
+   "Temperature",
+   "-40 to +85 C normal operation (key features table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "RXD1",
+   "name": "RXD1",
+   "kind": "sig_in",
+   "text": "UART receive data (commands into the module). Input high level 2.0 V to 3.6 V (Table 3). Default 9600 baud.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "TXD1",
+   "name": "TXD1",
+   "kind": "sig_out",
+   "text": "UART transmit data (NMEA out of the module). Output high level 2.4 V to 3.1 V (Table 3).",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": 3.1
+  },
+  {
+   "id": "GND_3",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (pin 3).",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Main power supply, 3.0 V to 4.3 V, nominal 3.3 V; supply current not less than 100 mA (Table 3).",
+   "tags": [
+    "pin 4",
+    "3.0-4.3 V"
+   ],
+   "accepts": [
+    3.0,
+    4.3
+   ]
+  },
+  {
+   "id": "V_BCKP",
+   "name": "V_BCKP",
+   "kind": "power",
+   "text": "Backup power for the RTC domain, 1.5 V to 4.3 V, nominal 3.3 V: connect a battery, or tie it to VCC (Table 3).",
+   "tags": [
+    "pin 5",
+    "1.5-4.3 V"
+   ],
+   "accepts": [
+    1.5,
+    4.3
+   ]
+  },
+  {
+   "id": "PPS",
+   "name": "1PPS",
+   "kind": "sig_out",
+   "text": "One pulse per second, 100 ms wide, synchronized on the rising edge; leave open if unused (Table 3).",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": 3.1
+  },
+  {
+   "id": "RSVD_7",
+   "name": "RESERVED",
+   "kind": "nc",
+   "text": "Reserved: keep this pin open.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "RSVD_8",
+   "name": "RESERVED",
+   "kind": "nc",
+   "text": "Reserved: keep this pin open.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "NC_9",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "ctl",
+   "text": "System reset, active low; VIL max 0.8 V, VIH min 2.0 V. If unused keep it open or connect it to VCC (Table 3).",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "RSVD_11",
+   "name": "RESERVED",
+   "kind": "nc",
+   "text": "Reserved: keep this pin open.",
+   "tags": [
+    "pin 11"
+   ]
+  },
+  {
+   "id": "GND_12",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (pin 12).",
+   "tags": [
+    "pin 12"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "patch",
+   "name": "Patch antenna",
+   "text": "The ceramic patch antenna on top: it faces the sky. The incision of the patch does not indicate pin 1 (datasheet note)."
+  },
+  {
+   "id": "pads",
+   "name": "Edge pads",
+   "text": "12 pads on the long sides: 1 to 6 up the right side (RXD1 bottom), 7 to 12 down the left; pin 1 is at the bottom right of the top view."
+  }
+ ],
+ "gotchas": [
+  "3.3 V part: VCC is 3.0 V to 4.3 V and the UART inputs allow 2.0 V to 3.6 V high level (Table 3), so an Uno's 5 V TX must not be wired to RXD1. No Uno wiring is given; use a 3.3 V board or a level shifter.",
+  "Pin numbering goes counter-clockwise starting at the bottom right of the top view; the patch antenna's incision does not mark pin 1 (datasheet note).",
+  "It needs a clear view of the sky and at least 100 mA of supply current; a first fix after a cold start is typically 15 s or more (datasheet TTFF table) outdoors.",
+  "Pins 7, 8 and 11 are reserved: keep them open; pin 9 is NC."
+ ],
+ "model_notes": "The 16 x 16 x 6.45 mm outline and 2.54 mm pad pitch are from the document (Figures 21 and 22); the pad offsets (6.5 mm from the centre line) and pad size are read from the figure and approximate; the patch is a simple slab.",
+ "sources": [
+  {
+   "label": "Quectel L80-R Hardware Design (PDF, LCSC-hosted copy)",
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20220527/3A05E11B37A3891E2217B4B1159372B8.pdf",
+   "used_for": "Section 3.1 pin assignment figure 2 (rendered), Table 3 pin description (12 pins), key features table, Section 6 dimensions"
+  }
+ ],
+ "code": {
+  "title": "Print the NMEA stream",
+  "fqbn": "esp32:esp32:esp32",
+  "libraries": [],
+  "file": "code/l80_r_nmea/l80_r_nmea.ino"
+ },
+ "logic_v": 3.3
+}

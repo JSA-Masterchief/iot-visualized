@@ -1,0 +1,118 @@
+{
+ "id": "joyit-ky-033",
+ "name": "Joy-IT KY-033 infrared line-tracking sensor (SEN-KY033LT)",
+ "category": "sensor",
+ "summary": "A reflective infrared sensor that tells you whether it is above a dark or light line. Three of them side by side let a robot follow a line.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Detects",
+   "a line using infrared (datasheet)"
+  ],
+  [
+   "Detection range",
+   "1 - 25 mm (datasheet)"
+  ],
+  [
+   "Supply voltage",
+   "3 V - 5 V (datasheet)"
+  ],
+  [
+   "Current consumption",
+   "@ 3 V ca. 7 mA; @ 5 V ca. 13 mA (datasheet)"
+  ],
+  [
+   "Operating temperature",
+   "0 C to 50 C (datasheet)"
+  ],
+  [
+   "Overall dimensions",
+   "42 x 11 x 8 mm (datasheet)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (Device Overview: GND-Pin, sensor power supply ground).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "V+",
+   "kind": "power",
+   "text": "Supply, V+ (Device Overview: V+-Pin, 3 - 5 V DC).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SIG",
+   "name": "S",
+   "kind": "sig_out",
+   "text": "Signal output (Device Overview: S-Pin, sensor signal output). The datasheet gives no logic level, so drives_v is the supply.",
+   "tags": [],
+   "drives_v": "vcc"
+  }
+ ],
+ "parts": [
+  {
+   "id": "ir_emitter",
+   "name": "IR emitter",
+   "text": "The infrared LED that lights the surface below the sensor. Drawn as a simple cylinder."
+  },
+  {
+   "id": "ir_receiver",
+   "name": "IR receiver",
+   "text": "The phototransistor that sees the reflected light. Drawn as a simple cylinder."
+  }
+ ],
+ "gotchas": [
+  "The signal is the output for 'over a line' versus 'off the line', and the polarity is not stated in the datasheet. Test it on your track first.",
+  "The sensor only works for a surface that reflects IR differently, such as a black line on white paper.",
+  "The detection range is 1 - 25 mm, so mount it close to the floor."
+ ],
+ "model_notes": "Pin order (GND, V+, S) is the Device Overview numbering in Joy-IT's manual (pin 1 GND, 2 V+, 3 S). Supply, current, range, temperature and size are from the datasheet. The IR parts are placed by eye.",
+ "sources": [
+  {
+   "label": "Joy-IT KY-033 manual (SEN-KY033LT)",
+   "url": "https://joy-it.net/files/files/Produkte/SEN-KY033LT/SEN-KY033LT_Manual_2024-04-25.pdf",
+   "used_for": "pin list (GND, V+, S), sketch pin 10 and the 5 V wiring"
+  },
+  {
+   "label": "Joy-IT KY-033 datasheet (SEN-KY033LT)",
+   "url": "https://joy-it.net/files/files/Produkte/SEN-KY033LT/SEN-KY033LT-Datasheet-20201015.pdf",
+   "used_for": "specs (1 - 25 mm, 3 - 5 V, 7 mA / 13 mA, 0 C to 50 C, 42 x 11 x 8 mm)"
+  }
+ ],
+ "code": {
+  "title": "Read the KY-033 line sensor on pin 10",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_line/read_line.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D10"
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-mono-amp-tpa2005d1",
+  "name": "Mono audio amp breakout TPA2005D1 (SparkFun)",
+  "category": "module",
+  "summary": "A tiny class-D audio amplifier board: it takes a small audio signal and drives an 8 ohm speaker with up to 1.4 W, with low heat, using the TI TPA2005D1.",
+  "interfaces": [
+   "Analog audio"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Output power",
+    "1.4 W into 8 ohm (product page)"
+   ],
+   [
+    "Supply",
+    "2.5 V to 5.5 V (product page)"
+   ],
+   [
+    "Inputs",
+    "fully differential; can also take a ground-referenced signal (product page)"
+   ],
+   [
+    "Output",
+    "250 kHz PWM-like class-D signal (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "IN_P",
+    "name": "IN+",
+    "kind": "sig_in",
+    "text": "Audio input, non-inverting (schematic net IN+).",
+    "tags": []
+   },
+   {
+    "id": "IN_N",
+    "name": "IN-",
+    "kind": "sig_in",
+    "text": "Audio input, inverting (schematic net IN-). Tie it to ground for a single-ended signal (product page: it can take a ground-referenced signal).",
+    "tags": []
+   },
+   {
+    "id": "OUT_P",
+    "name": "OUT+",
+    "kind": "lead",
+    "text": "Speaker output + (schematic net OUT+). Put the speaker across OUT+ and OUT-.",
+    "tags": []
+   },
+   {
+    "id": "OUT_N",
+    "name": "OUT-",
+    "kind": "lead",
+    "text": "Speaker output - (schematic net OUT-). Do not connect it to ground.",
+    "tags": []
+   },
+   {
+    "id": "SDN",
+    "name": "SDN",
+    "kind": "sig_in",
+    "text": "Shutdown, active low (schematic net SDN*), with a pull-up on the board: low shuts the amplifier down (product page).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply in: 2.5 V to 5.5 V (product page).",
+    "tags": [],
+    "accepts": [
+     2.5,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "POT_P",
+    "name": "POT IN+",
+    "kind": "lead",
+    "text": "Volume header pin 1, connected to the IN+ input (schematic); a 10 kOhm pot goes across the header (product page).",
+    "tags": []
+   },
+   {
+    "id": "POT_W",
+    "name": "POT WIPER",
+    "kind": "lead",
+    "text": "Volume header middle pin (the pot's wiper, schematic net N$1).",
+    "tags": []
+   },
+   {
+    "id": "POT_N",
+    "name": "POT IN-",
+    "kind": "lead",
+    "text": "Volume header pin 3, connected to the IN- input (schematic).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "TPA2005",
+    "text": "The TPA2005D1 from Texas Instruments: a 1.4 W mono filter-free class-D audio power amplifier (product page)."
+   }
+  ],
+  "gotchas": [
+   "Connect the speaker across OUT+ and OUT- only. Neither output is ground: both are driven, so do not tie one to ground (class-D bridge output).",
+   "The amplifier switches at 250 kHz, so keep it as close to the speaker as you can to limit interference (product page).",
+   "The SDN pin has a pull-up, so the amplifier is on when you leave it alone; pull it low to shut it down (product page).",
+   "A 4 ohm speaker only works up to 4.2 V supply (TPA2005D1 datasheet); with 5 V use 8 ohm or more."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "IN_P",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "IN_N",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 11044: Mono audio amp breakout TPA2005D1 (SparkFun)",
+    "url": "https://www.sparkfun.com/products/11044",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_Mono_Audio_Amp-TPA2005D1.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/Mono_Audio_Amp_Breakout-TPA2005D1/6940d8885472e2e106bd6d25cc586e51ed969df5/Hardware/SparkFun_Mono_Audio_Amp-TPA2005D1.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: Mono_Audio_Amp_Breakout-TPA2005D1",
+    "url": "https://github.com/sparkfun/Mono_Audio_Amp_Breakout-TPA2005D1",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "TI TPA2005D1 datasheet (SparkFun copy)",
+    "url": "http://cdn.sparkfun.com/datasheets/BreakoutBoards/tpa2005d1.pdf",
+    "used_for": "supply range, 4 ohm and 8 ohm limits, shutdown"
+   },
+   {
+    "label": "SparkFun Mono Audio Amp Eagle schematic",
+    "url": "https://raw.githubusercontent.com/sparkfun/Mono_Audio_Amp_Breakout-TPA2005D1/6940d8885472e2e106bd6d25cc586e51ed969df5/Hardware/SparkFun_Mono_Audio_Amp-TPA2005D1.sch",
+    "used_for": "net names of the headers (IN+, IN-, OUT+, OUT-, SDN*, VCC, GND)"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Mono_Audio_Amp-TPA2005D1.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The gain-resistor pads and the volume jumper are not modelled as pins.",
+  "code": {
+   "title": "Play a tone through the amplifier",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/play_tone/play_tone.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-mono-amp-tpa2005d1/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-mono-amp-tpa2005d1/model.glb"
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "id": "74hct259",
+ "name": "74HCT259 8-bit addressable latch (DIP-16)",
+ "category": "ic",
+ "summary": "Eight latches with one data input and a 3-bit address. Only the addressed latch changes; the others keep their values. A LOW clear resets all eight.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.5 V to 5.5 V (HCT)"
+  ],
+  [
+   "Inputs",
+   "TTL-compatible (VIL 0.8 V max, VIH 2 V min, datasheet)"
+  ],
+  [
+   "Address",
+   "S2 S1 S0 choose the latch"
+  ],
+  [
+   "Clear",
+   "CLR active LOW"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "S0",
+   "name": "S0",
+   "kind": "sig_in",
+   "text": "Address bit 0 (least significant). Selects which latch the D input writes to.",
+   "tags": [
+    "pin 1"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "S1",
+   "name": "S1",
+   "kind": "sig_in",
+   "text": "Input S1.",
+   "tags": [
+    "pin 2"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "S2",
+   "name": "S2",
+   "kind": "sig_in",
+   "text": "Input S2.",
+   "tags": [
+    "pin 3"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "Q0",
+   "name": "Q0",
+   "kind": "sig_out",
+   "text": "Output Q0.",
+   "tags": [
+    "pin 4"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q1",
+   "name": "Q1",
+   "kind": "sig_out",
+   "text": "Output Q1.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q2",
+   "name": "Q2",
+   "kind": "sig_out",
+   "text": "Output Q2.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q3",
+   "name": "Q3",
+   "kind": "sig_out",
+   "text": "Output Q3.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "Q4",
+   "name": "Q4",
+   "kind": "sig_out",
+   "text": "Output Q4.",
+   "tags": [
+    "pin 9"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q5",
+   "name": "Q5",
+   "kind": "sig_out",
+   "text": "Output Q5.",
+   "tags": [
+    "pin 10"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q6",
+   "name": "Q6",
+   "kind": "sig_out",
+   "text": "Output Q6.",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q7",
+   "name": "Q7",
+   "kind": "sig_out",
+   "text": "Output Q7.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "sig_in",
+   "text": "Data input. Written into the addressed latch while G is LOW.",
+   "tags": [
+    "pin 13"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "G",
+   "name": "G",
+   "kind": "sig_in",
+   "text": "Enable, active LOW. LOW lets the addressed latch follow D.",
+   "tags": [
+    "pin 14"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "CLR",
+   "name": "CLR",
+   "kind": "sig_in",
+   "text": "Clear, active LOW. LOW clears all eight outputs. Driven from D10 in this wiring.",
+   "tags": [
+    "pin 15"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply, 4.5 V to 5.5 V (HCT). Put a 100 nF capacitor between this pin and GND, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Eight D latches with an address decoder and a common clear."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Only the addressed latch follows D; the other seven hold. This is not a decoder: all outputs are visible at once.",
+  "Pin 15 is the active-LOW clear. In this wiring it is driven from D10, so the sketch can clear the latches first.",
+  "Pin 14 is the active-LOW enable, tied LOW here. Pins 4 to 7 are Q0 to Q3 and pins 9 to 12 are Q4 to Q7."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD74HCT259 datasheet (pin drawing), checked against the 74HC part of the same function on this site.",
+ "sources": [
+  {
+   "label": "TI CD74HCT259 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hct259.pdf",
+   "used_for": "pin drawing (Pinout, top view), function table (CLR, G, address, D)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Write one latch at a time",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/test_74hct259/test_74hct259.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "S0",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "S1",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "S2",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "Q0",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "Q1",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "Q2",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "Q3",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "CLR",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  }
+ ]
+}

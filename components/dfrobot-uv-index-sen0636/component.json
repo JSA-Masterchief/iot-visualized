@@ -1,0 +1,129 @@
+{
+ "id": "dfrobot-uv-index-sen0636",
+ "name": "DFRobot Gravity UV index sensor (SEN0636)",
+ "category": "sensor",
+ "summary": "A 30 x 22 mm UV index sensor for UVA, UVB and UVC from 240 to 370 nm. It talks over I2C at address 0x23 or over UART, chosen by a mode switch.",
+ "interfaces": [
+  "I2C",
+  "UART"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3-5V DC (wiki)"
+  ],
+  [
+   "Communication methods",
+   "I2C, UART (wiki)"
+  ],
+  [
+   "I2C address",
+   "0x23 (wiki)"
+  ],
+  [
+   "UV wavelength range",
+   "240-370nm (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-30~80°C (wiki)"
+  ],
+  [
+   "Dimensions",
+   "30mm×22mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D_R",
+   "name": "SDA / UART RXD",
+   "kind": "io",
+   "text": "I2C data line SDA or UART RXD (wiki pin 1: D/R).",
+   "tags": []
+  },
+  {
+   "id": "C_T",
+   "name": "SCL / UART TXD",
+   "kind": "io",
+   "text": "I2C clock line SCL or UART TXD (wiki pin 2: C/T).",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "Power negative",
+   "kind": "gnd",
+   "text": "Power negative (wiki pin 3: GND).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "Power positive",
+   "kind": "power",
+   "text": "Power positive (3.3~5V) (wiki pin 4: VCC).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "uv_chip",
+   "name": "UV sensor chip",
+   "text": "The UV sensing chip for 240-370 nm (wiki: UV wavelength range 240-370nm)."
+  },
+  {
+   "id": "uv_window",
+   "name": "UV window",
+   "text": "The window the UV light passes through."
+  },
+  {
+   "id": "mode_switch",
+   "name": "Communication mode switch",
+   "text": "The board switch that selects I2C or UART (wiki pin 5: Communication Mode Switch)."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the communication mode switch chooses I2C or UART. The I2C scan finds the sensor only in I2C mode.",
+  "The wiki gives the I2C address as 0x23.",
+  "The wiki gives an operating temperature of -30 to 80 degrees C and a 240 to 370 nm UV range."
+ ],
+ "model_notes": "Voltage, communication, address, wavelength, temperature and dimensions are from the wiki's specification table; the four header pins and their order are from its numbered pinout table, with the mode switch from the same table's fifth row. The chip, window and switch are shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0636 wiki",
+   "url": "https://wiki.dfrobot.com/sen0636/",
+   "used_for": "specs (3.3-5V DC, I2C, UART, 0x23, 240-370nm, -30~80°C, 30mm×22mm), pinout table (1 D/R, 2 C/T, 3 GND, 4 VCC, 5 Communication Mode Switch)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the UV sensor",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_uv_index/scan_uv_index.ino"
+ },
+ "wiring": [
+  {
+   "pin": "D_R",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "C_T",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  }
+ ]
+}

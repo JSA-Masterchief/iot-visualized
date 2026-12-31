@@ -1,0 +1,160 @@
+{
+ "id": "dfrobot-h3lis200dl-fermion",
+ "name": "DFRobot Fermion H3LIS200DL triaxial accelerometer (SEN0408)",
+ "category": "sensor",
+ "summary": "A 15 x 20 mm H3LIS200DL accelerometer for shock and high-g measurements, selectable at +/-100 g or +/-200 g. It runs at 3.3 V only.",
+ "interfaces": [
+  "I2C",
+  "SPI",
+  "Interrupt"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V (wiki)"
+  ],
+  [
+   "Operating current",
+   "minimum 10 uA (low-power mode) / 0.3 mA-0.4 mA (normal mode) (wiki)"
+  ],
+  [
+   "Interface",
+   "I2C/SPI (wiki)"
+  ],
+  [
+   "I2C address",
+   "0x19 (default) / 0x18 (optional) (wiki)"
+  ],
+  [
+   "Selectable scale",
+   "+/-100 g / +/-200 g (wiki)"
+  ],
+  [
+   "Frequency",
+   "0.5Hz ~ 1KHz (wiki)"
+  ],
+  [
+   "Data output",
+   "8-bit (wiki)"
+  ],
+  [
+   "Impact resistance",
+   "10 thousand grams of high impact resistance (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-40 C ~ +85 C (wiki)"
+  ],
+  [
+   "Module size",
+   "15 x 20 mm (wiki)"
+  ],
+  [
+   "Mounting hole size",
+   "Inner diameter 3.1 mm / outer diameter 6 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power, 3V3 (wiki pin 1). Operating voltage 3.3 V (wiki specification table). Do not connect 5V.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki pin 2).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C/SPI clock line (wiki pin 3: I2C/SPI Clock Line).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C/SPI data line (wiki pin 4: I2C/SPI Data Line).",
+   "tags": []
+  },
+  {
+   "id": "INT2",
+   "name": "INT2",
+   "kind": "sig_out",
+   "text": "Interrupt pin 2 (wiki pin 5).",
+   "tags": []
+  },
+  {
+   "id": "INT1",
+   "name": "INT1",
+   "kind": "sig_out",
+   "text": "Interrupt pin 1 (wiki pin 6).",
+   "tags": []
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "ctl",
+   "text": "SPI chip-select line (wiki pin 7).",
+   "tags": []
+  },
+  {
+   "id": "SDO",
+   "name": "SDO",
+   "kind": "io",
+   "text": "I2C address select pin / SPI data line (wiki pin 8: I2C Address Select Pin/SPI Data Line).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "accel_chip",
+   "name": "Accelerometer chip",
+   "text": "The H3LIS200DL chip. Its scale is set at +/-100 g or +/-200 g."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives an operating voltage of 3.3 V. Power it from the Uno's 3V3 pin, not from 5V.",
+  "The I2C and SPI lines are 3.3 V logic. Do not wire them straight to a 5 V Uno. This example wires only the power pins for that reason.",
+  "The wiki gives the I2C address as 0x19 by default and 0x18 when SDO is changed. The SDO pin is an address select, so do not leave it floating when you use I2C."
+ ],
+ "model_notes": "Module size (15 x 20 mm), voltage, current, interface, address, scale, frequency, output, environment and the eight pin names and numbers are from the wiki's specification table and pinout table. The accelerometer chip is a block placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0408 H3LIS200DL accelerometer wiki",
+   "url": "https://wiki.dfrobot.com/sen0408/",
+   "used_for": "specs (3.3 V, 10 uA, 0.3 mA-0.4 mA, I2C/SPI, 0x19 default / 0x18 optional, +/-100 g / +/-200 g, 0.5Hz ~ 1KHz, 8-bit, 10 thousand grams, -40 C ~ +85 C, 15 x 20 mm, 3.1 mm / 6 mm), pinout table (1 VCC 3V3, 2 GND, 3 SCL, 4 SDA, 5 INT2, 6 INT1, 7 CS, 8 SDO)"
+  }
+ ],
+ "code": {
+  "title": "Power the H3LIS200DL from 3V3",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/power_h3lis/power_h3lis.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

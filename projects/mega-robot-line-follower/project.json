@@ -1,0 +1,195 @@
+{
+  "id": "mega-robot-line-follower",
+  "title": "Two-wheel line follower",
+  "summary": "Two line sensors under the front of a small robot steer two gearmotors through a TB6612FNG so it follows a dark line. A start button and a beep mark each start and stop.",
+  "level": "advanced",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {
+      "ref": "drv",
+      "id": "tb6612fng"
+    },
+    {
+      "ref": "left",
+      "id": "pololu-micro-metal-gearmotor-hpcb-6v-50"
+    },
+    {
+      "ref": "right",
+      "id": "pololu-micro-metal-gearmotor-hpcb-6v-50"
+    },
+    {
+      "ref": "sl",
+      "id": "dfrobot-line-tracking"
+    },
+    {
+      "ref": "sr",
+      "id": "dfrobot-line-tracking"
+    },
+    {
+      "ref": "start",
+      "id": "push-button"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "drv:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "drv:VM1",
+      "to": "VIN"
+    },
+    {
+      "from": "drv:VM2",
+      "to": "VIN"
+    },
+    {
+      "from": "drv:VM3",
+      "to": "VIN"
+    },
+    {
+      "from": "drv:GND",
+      "to": "GND_T"
+    },
+    {
+      "from": "drv:PGND1A",
+      "to": "GND_B1"
+    },
+    {
+      "from": "drv:PGND1B",
+      "to": "GND_B1"
+    },
+    {
+      "from": "drv:PGND2A",
+      "to": "GND_B2"
+    },
+    {
+      "from": "drv:PGND2B",
+      "to": "GND_B2"
+    },
+    {
+      "from": "drv:STBY",
+      "to": "5V",
+      "tie": true
+    },
+    {
+      "from": "drv:AIN1",
+      "to": "D22"
+    },
+    {
+      "from": "drv:AIN2",
+      "to": "D23"
+    },
+    {
+      "from": "drv:PWMA",
+      "to": "D4"
+    },
+    {
+      "from": "drv:BIN1",
+      "to": "D24"
+    },
+    {
+      "from": "drv:BIN2",
+      "to": "D25"
+    },
+    {
+      "from": "drv:PWMB",
+      "to": "D5"
+    },
+    {
+      "from": "drv:AO1A",
+      "to": "left:TERM_A"
+    },
+    {
+      "from": "drv:AO1B",
+      "to": "left:TERM_A"
+    },
+    {
+      "from": "drv:AO2A",
+      "to": "left:TERM_B"
+    },
+    {
+      "from": "drv:AO2B",
+      "to": "left:TERM_B"
+    },
+    {
+      "from": "drv:BO1A",
+      "to": "right:TERM_A"
+    },
+    {
+      "from": "drv:BO1B",
+      "to": "right:TERM_A"
+    },
+    {
+      "from": "drv:BO2A",
+      "to": "right:TERM_B"
+    },
+    {
+      "from": "drv:BO2B",
+      "to": "right:TERM_B"
+    },
+    {
+      "from": "sl:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "sl:GND",
+      "to": "GND_L"
+    },
+    {
+      "from": "sl:SIG",
+      "to": "D30"
+    },
+    {
+      "from": "sr:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "sr:GND",
+      "to": "GND_L"
+    },
+    {
+      "from": "sr:SIG",
+      "to": "D31"
+    },
+    {
+      "from": "start:1a",
+      "to": "D32"
+    },
+    {
+      "from": "start:2b",
+      "to": "GND_L"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_R"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D33"
+    }
+  ],
+  "steps": [
+    "Wire the TB6612FNG: VCC to 5V (logic), VM1, VM2 and VM3 to VIN (the motor supply, 9 V here), GND to GND_T, PGND pins to the ground pins, and STBY tied to 5V. Its outputs and grounds come in pairs: join both pins of each pair.",
+    "Wire the left motor between AO1 and AO2 (both pins of each output go to the same motor lead), and the right motor between BO1 and BO2. Mount both motors on the chassis with the wheels clear of the floor for the first test.",
+    "Wire the two line sensors: VCC to 5V, GND to GND_L. Left sensor SIG to D30, right sensor SIG to D31. Mount them 1 to 2 cm above the floor, over the line, one on each side.",
+    "Wire the start button (D32 to GND_L) and the buzzer (VCC 5V, GND GND_R, SIG D33).",
+    "Install nothing: the sketch uses only core functions. Set LINE_IS_HIGH to match your sensor: hold it over the line and read the Serial Monitor at 9600 baud.",
+    "Press the start button: the robot runs when its sensors are over the line. The beep sounds on each start or stop.",
+    "If a motor runs the wrong way, swap its two wires at the driver. If the robot steers away from the line, swap the sensor pins in the sketch.",
+    "Next: lower BASE and TURN for gentler curves; raise them if the robot loses the line on bends."
+  ],
+  "code": {
+    "file": "code/mega_robot_line_follower/mega_robot_line_follower.ino",
+    "fqbn": "arduino:avr:mega",
+    "libraries": []
+  }
+}

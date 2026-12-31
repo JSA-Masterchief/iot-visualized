@@ -1,0 +1,29 @@
+{
+  "id": "qtpy-rp2040-reaction-timer",
+  "title": "Reaction timer on a QT Py RP2040",
+  "summary": "After a random pause the signal LED lights and a beep sounds. Press the button as fast as you can, and the board prints your reaction time in milliseconds.",
+  "level": "intermediate",
+  "board": "adafruit-qt-py-rp2040",
+  "parts": [
+    {"ref": "go", "id": "push-button"},
+    {"ref": "signal", "id": "led-5mm"},
+    {"ref": "beep", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "go:1a", "to": "A0"},
+    {"from": "go:2b", "to": "GND"},
+    {"from": "signal:A", "to": "A1", "via": "220 Ohm"},
+    {"from": "signal:K", "to": "GND"},
+    {"from": "beep:PLUS", "to": "A2"},
+    {"from": "beep:MINUS", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the button: leg 1a to A0, leg 2b to GND. The sketch turns on the internal pull-up, so A0 reads high until you press.",
+    "Wire the signal LED: anode to A1 through 220 Ohm, cathode to GND. Wire the buzzer: PLUS to A2, MINUS to GND.",
+    "Select Adafruit QT Py RP2040 (rp2040:rp2040:adafruit_qtpy) and upload. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Wait for the LED. When it lights, press the button as quickly as you can.",
+    "The monitor prints your time in milliseconds. Press the button early and the sketch says TOO SOON and starts again.",
+    "Next: change the random wait range in the sketch and try a 10-round average."
+  ],
+  "code": {"file": "code/reaction_timer/reaction_timer.ino", "fqbn": "rp2040:rp2040:adafruit_qtpy", "libraries": []}
+}

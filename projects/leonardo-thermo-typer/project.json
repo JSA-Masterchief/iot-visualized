@@ -1,0 +1,54 @@
+{
+  "id": "leonardo-thermo-typer",
+  "title": "Type the room temperature",
+  "summary": "A TMP36 reads the room temperature. Press the button and the Leonardo types the reading into whatever text box has focus.",
+  "level": "beginner",
+  "board": "arduino-leonardo",
+  "parts": [
+    {
+      "ref": "tmp",
+      "id": "tmp36"
+    },
+    {
+      "ref": "btn",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "tmp:VS",
+      "to": "5V"
+    },
+    {
+      "from": "tmp:VOUT",
+      "to": "A0"
+    },
+    {
+      "from": "tmp:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "btn:1a",
+      "to": "D2"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the TMP36: the flat face toward you, VS to 5V, VOUT to A0, GND to GND_1. Reversing VS and GND heats it fast, so check the face before you power it.",
+    "Wire the button from D2 to GND_1.",
+    "Upload thermo_typer.ino. Open the Serial Monitor at 9600 baud: it prints a reading every two seconds.",
+    "Open a text editor, click into it, and press the button: the temperature is typed in the form 23.5 C.",
+    "The TMP36 reads the air near it, so keep it away from your hand and the USB port. Average a few reads if it jumps about.",
+    "Next: change the sketch to type the temperature in Fahrenheit as well."
+  ],
+  "code": {
+    "file": "code/leonardo_thermo_typer/leonardo_thermo_typer.ino",
+    "fqbn": "arduino:avr:leonardo",
+    "libraries": [
+      "Keyboard"
+    ]
+  }
+}

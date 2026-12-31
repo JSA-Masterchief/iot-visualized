@@ -1,0 +1,227 @@
+{
+ "id": "joyit-ssr01",
+ "name": "Joy-IT SBC-SSR01 4-channel solid state relay",
+ "category": "module",
+ "summary": "Four optocoupler-isolated solid state relays on one board, each switching a mains load of up to 2 A without clicking contacts.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "OMRON SSR (datasheet)"
+  ],
+  [
+   "Supply voltage",
+   "5 V DC (datasheet)"
+  ],
+  [
+   "Max. voltage load",
+   "240 V AC (datasheet)"
+  ],
+  [
+   "Max. current load",
+   "2 A per relay (datasheet)"
+  ],
+  [
+   "Logic level",
+   "0 - 2.5 Volt: Relay OFF; 3.3 - 5 Volt: Relay ON (datasheet)"
+  ],
+  [
+   "Operating current",
+   "12,5 mA (datasheet)"
+  ],
+  [
+   "Trigger current",
+   "2 mA (datasheet)"
+  ],
+  [
+   "Resistive fuse",
+   "240 V, 2 A (datasheet)"
+  ],
+  [
+   "Dimensions",
+   "57 x 55 x 23 mm (datasheet)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "DC_POS",
+   "name": "DC+",
+   "kind": "power",
+   "text": "Supply, 5 V DC (datasheet).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "DC_NEG",
+   "name": "DC-",
+   "kind": "gnd",
+   "text": "Ground (manual: GND to DC-).",
+   "tags": []
+  },
+  {
+   "id": "CH1",
+   "name": "CH1",
+   "kind": "sig_in",
+   "text": "Channel 1 control. HIGH (3.3 - 5 V) switches it on, 0 - 2.5 V off (datasheet).",
+   "tags": []
+  },
+  {
+   "id": "CH2",
+   "name": "CH2",
+   "kind": "sig_in",
+   "text": "Channel 2 control.",
+   "tags": []
+  },
+  {
+   "id": "CH3",
+   "name": "CH3",
+   "kind": "sig_in",
+   "text": "Channel 3 control.",
+   "tags": []
+  },
+  {
+   "id": "CH4",
+   "name": "CH4",
+   "kind": "sig_in",
+   "text": "Channel 4 control.",
+   "tags": []
+  },
+  {
+   "id": "SW1_LOAD",
+   "name": "SW1 load",
+   "kind": "lead",
+   "text": "Load terminal of channel 1: in the manual's picture the load sits between this terminal and N.",
+   "tags": [],
+   "warn": true
+  },
+  {
+   "id": "SW1_P",
+   "name": "SW1 P",
+   "kind": "lead",
+   "text": "Second terminal of channel 1: in the manual's picture it is wired to P (live).",
+   "tags": [],
+   "warn": true
+  },
+  {
+   "id": "SW2_LOAD",
+   "name": "SW2 load",
+   "kind": "lead",
+   "text": "Load terminal of channel 2: in the manual's picture the load sits between this terminal and N.",
+   "tags": [],
+   "warn": true
+  },
+  {
+   "id": "SW2_P",
+   "name": "SW2 P",
+   "kind": "lead",
+   "text": "Second terminal of channel 2: in the manual's picture it is wired to P (live).",
+   "tags": [],
+   "warn": true
+  },
+  {
+   "id": "SW3_LOAD",
+   "name": "SW3 load",
+   "kind": "lead",
+   "text": "Load terminal of channel 3: in the manual's picture the load sits between this terminal and N.",
+   "tags": [],
+   "warn": true
+  },
+  {
+   "id": "SW3_P",
+   "name": "SW3 P",
+   "kind": "lead",
+   "text": "Second terminal of channel 3: in the manual's picture it is wired to P (live).",
+   "tags": [],
+   "warn": true
+  },
+  {
+   "id": "SW4_LOAD",
+   "name": "SW4 load",
+   "kind": "lead",
+   "text": "Load terminal of channel 4: in the manual's picture the load sits between this terminal and N.",
+   "tags": [],
+   "warn": true
+  },
+  {
+   "id": "SW4_P",
+   "name": "SW4 P",
+   "kind": "lead",
+   "text": "Second terminal of channel 4: in the manual's picture it is wired to P (live).",
+   "tags": [],
+   "warn": true
+  }
+ ],
+ "parts": [
+  {
+   "id": "ssr_relays",
+   "name": "Solid state relays",
+   "text": "The four SSRs with optocoupler isolation."
+  },
+  {
+   "id": "ssr_fuses",
+   "name": "Resistive fuses",
+   "text": "The resistive fuse on each channel (datasheet: 240 V, 2 A)."
+  }
+ ],
+ "gotchas": [
+  "Mains voltage: the manual says the board may only be installed by a qualified electrician. Do not wire a load yourself.",
+  "It switches alternating current only (the datasheet says 4 channel solid state relay for alternating current).",
+  "Manual limit: 100 V to 240 V AC and 2 A per channel; the manual's Raspberry Pi example drives the channels from GPIO with a 3.3 V HIGH.",
+  "Signal HIGH turns the output on (manual example). With CH LOW (0 - 2.5 V) the relay is off."
+ ],
+ "model_notes": "Pin order: control terminals DC+, DC-, CH1, CH2, CH3, CH4 are read from the board labels in the manual's wiring picture (page 2, picture rotated by 180 degrees: labels read CH4 CH3 CH2 CH1 DC- DC+). The eight load terminals (two per channel SW1-SW4) follow the same picture with the load wired between one terminal and N and P on the other. Specs and the 57 x 55 x 23 mm size are from the datasheet. The relay bodies are placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+ "sources": [
+  {
+   "label": "Joy-IT SBC-SSR01 manual",
+   "url": "https://joy-it.net/files/files/Produkte/SBC-SSR01/SBC-SSR01_Manual_2021-08-03.pdf",
+   "used_for": "wiring picture and table (DC+, DC-, CH1-CH4, LOAD N/P), safety notes"
+  },
+  {
+   "label": "Joy-IT SBC-SSR01 datasheet",
+   "url": "https://joy-it.net/files/files/Produkte/SBC-SSR01/SBC-SSR01_Datasheet_20201208.pdf",
+   "used_for": "specs (5 V DC, 240 V AC, 2 A, logic levels, currents, fuse, dimensions)"
+  }
+ ],
+ "code": {
+  "title": "Switch the four SSR channels in turn",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ssr_channels/ssr_channels.ino"
+ },
+ "wiring": [
+  {
+   "pin": "DC_POS",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "DC_NEG",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "CH1",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "CH2",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "CH3",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "CH4",
+   "to": "arduino-uno-r3:D7"
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-lsm9ds1-breakout",
+  "name": "LSM9DS1 9DoF IMU breakout (SparkFun)",
+  "category": "sensor",
+  "summary": "A nine-axis motion sensor: accelerometer, gyroscope and magnetometer in one ST chip, over I2C or SPI.",
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Accelerometer",
+    "+/-2, 4, 8 or 16 g (product page)"
+   ],
+   [
+    "Gyroscope",
+    "+/-245, 500 and 2000 dps (product page)"
+   ],
+   [
+    "Magnetometer",
+    "+/-4, 8, 12 or 16 gauss (product page)"
+   ],
+   [
+    "Supply",
+    "2.4 V to 3.6 V on the board (guide); chip analog supply 1.9 V to 3.6 V (datasheet)"
+   ],
+   [
+    "Board",
+    "22.86 x 22.86 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply in, not regulated on the board: 2.4 V to 3.6 V (guide).",
+    "tags": [],
+    "accepts": [
+     2.4,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, or SPI MOSI (guide).",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C and SPI serial clock (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDO_AG",
+    "name": "SDO_A/G",
+    "kind": "io",
+    "text": "SPI: accelerometer and gyro MISO. I2C: sets the lowest address bit of the accel/gyro (SA0_AG, guide).",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SDO_M",
+    "name": "SDO_M",
+    "kind": "io",
+    "text": "SPI: magnetometer MISO. I2C: sets the lowest address bit of the magnetometer (SA0_M, guide).",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "CS_AG",
+    "name": "CS_A/G",
+    "kind": "sig_in",
+    "text": "Accel/gyro chip select. Keep it high for I2C, drive it low to select SPI (guide).",
+    "tags": []
+   },
+   {
+    "id": "CS_M",
+    "name": "CS_M",
+    "kind": "sig_in",
+    "text": "Magnetometer chip select. Keep it high for I2C, drive it low to select SPI (guide).",
+    "tags": []
+   },
+   {
+    "id": "RDY",
+    "name": "DRDY_M",
+    "kind": "sig_out",
+    "text": "Magnetometer data ready (DRDY_M): new data is available. Not programmable (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "INTM",
+    "name": "INT_M",
+    "kind": "sig_out",
+    "text": "Magnetometer interrupt, programmable on a threshold (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "INT1",
+    "name": "INT1_A/G",
+    "kind": "sig_out",
+    "text": "Accel/gyro interrupt 1, programmable (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "INT2",
+    "name": "INT2_A/G",
+    "kind": "sig_out",
+    "text": "Accel/gyro interrupt 2, programmable (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "DEN",
+    "name": "DEN_A/G",
+    "kind": "sig_in",
+    "text": "Gyroscope data enable (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "LSM9DS1",
+    "text": "The LSM9DS1 from STMicroelectronics: a system-in-package with a 3D accelerometer, 3D gyroscope and 3D magnetometer (guide)."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V device. The guide says voltages above about 3.6 V can permanently damage it; a 5 V Arduino needs a level shifter for SPI, and the I2C pull-ups go to VDD.",
+   "Three solder jumpers on the back come closed and pull CS_AG, CS_M, SDO_AG and SDO_M up, which puts the chip in I2C mode (guide). Open them for SPI.",
+   "It is two sensors in one package: the accelerometer and gyro and the magnetometer have their own chip-select, address-select and interrupt pins.",
+   "DEN is the gyroscope data-enable pin, and the guide says the datasheet says little about it."
+  ],
+  "wiring": [
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 13284: LSM9DS1 9DoF IMU breakout (SparkFun)",
+    "url": "https://www.sparkfun.com/products/13284",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/lsm9ds1-breakout-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun-LSM9DS1-Breakout.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/LSM9DS1_Breakout/3ee0de320d57b116cb784dbdd477e11ae75f9b32/Hardware/SparkFun-LSM9DS1-Breakout.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: LSM9DS1_Breakout",
+    "url": "https://github.com/sparkfun/LSM9DS1_Breakout",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "ST LSM9DS1 datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/learn_tutorials/3/7/3/LSM9DS1_Datasheet.pdf",
+    "used_for": "supply range, pin description"
+   },
+   {
+    "label": "SparkFun LSM9DS1 breakout schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/datasheets/Sensors/IMU/SparkFun-LSM9DS1-Breakout_v10.pdf",
+    "used_for": "header pins and jumpers"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun-LSM9DS1-Breakout.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The pad names of the second header follow the Eagle schematic nets.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-lsm9ds1-breakout/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-lsm9ds1-breakout/model.glb"
+ }
+}

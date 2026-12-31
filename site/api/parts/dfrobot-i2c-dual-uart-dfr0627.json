@@ -1,0 +1,142 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-i2c-dual-uart-dfr0627",
+  "name": "DFRobot Gravity I2C to dual UART module (DFR0627)",
+  "category": "module",
+  "summary": "A 32.5 x 27 mm bridge that adds two serial ports to a board with only I2C. Each port is driven through the module's I2C connection.",
+  "interfaces": [
+   "I2C",
+   "UART"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.3V-5V (wiki)"
+   ],
+   [
+    "Operating current",
+    "<3mA (wiki)"
+   ],
+   [
+    "Communication port",
+    "Gravity-IIC 4Pin (wiki)"
+   ],
+   [
+    "IIC address",
+    "regulated by transmission protocol, refer to tutorial (wiki)"
+   ],
+   [
+    "Extended UARTs",
+    "2 (wiki)"
+   ],
+   [
+    "Dimension",
+    "32.5x27mm (wiki)"
+   ],
+   [
+    "Mounting hole size",
+    "20mm (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "-40 C~85 C (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SDA",
+    "name": "D",
+    "kind": "io",
+    "text": "IIC SDA (wiki silkscreen table: D, IIC SDA).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "C",
+    "kind": "io",
+    "text": "IIC SCL (wiki silkscreen table: C, IIC SCL).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Positive supply, 3.3V-5V (wiki specification table: Operating Voltage 3.3V-5V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Negative supply (wiki silkscreen table: -, Negative).",
+    "tags": []
+   },
+   {
+    "id": "TX",
+    "name": "T",
+    "kind": "uart",
+    "text": "UART transmit from the module (wiki silkscreen table: T, Transmit). Extended UART 1 of 2.",
+    "tags": []
+   },
+   {
+    "id": "RX",
+    "name": "R",
+    "kind": "uart",
+    "text": "UART receive into the module (wiki silkscreen table: R, Receive). Extended UART 1 of 2.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "bridge_chip",
+    "name": "I2C to UART bridge chip",
+    "text": "The chip that turns I2C commands into two serial ports. The wiki says the I2C address follows the transmission protocol."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives only the Gravity-IIC 4-pin connector and the T and R pins. The T and R pins are the serial lines of the extended ports, not the Uno's own serial pins.",
+   "The wiki gives 3.3V to 5V. This example uses the Uno's 5V pin.",
+   "The address is set by the transmission protocol, not a switch. Read the wiki's tutorial before you choose one."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR0627 I2C to dual UART wiki",
+    "url": "https://wiki.dfrobot.com/dfr0627/",
+    "used_for": "specs (3.3V-5V, <3mA, Gravity-IIC 4Pin, 2 extended UARTs, 32.5x27mm, 20mm, -40 C~85 C), silkscreen table (D IIC SDA, C IIC SCL, + Positive, - Negative, T Transmit, R Receive)"
+   }
+  ],
+  "model_notes": "Board size (32.5 x 27 mm), supply, current, connector, port count, mounting hole and temperature range are from the wiki's specification table. The pin order is the wiki's silkscreen table (D, C, +, -, T, R). The UART chip is a block placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus for the UART bridge",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_dual_uart/scan_dual_uart.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-i2c-dual-uart-dfr0627/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-i2c-dual-uart-dfr0627/model.glb"
+ }
+}

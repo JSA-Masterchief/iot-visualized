@@ -1,0 +1,29 @@
+{
+  "id": "esp32-dht22-web",
+  "title": "DHT22 humidity page",
+  "summary": "A DHT22 reads temperature and humidity. The ESP32 serves a web page with both values and turns on an LED when the air gets damp.",
+  "level": "intermediate",
+  "board": "dfrobot-firebeetle-esp32",
+  "parts": [
+    {"ref": "dht", "id": "dht22"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "dht:VDD", "to": "3V3"},
+    {"from": "dht:GND", "to": "GND"},
+    {"from": "dht:DATA", "to": "D2"},
+    {"from": "dht:DATA", "to": "3V3", "via": "10 kOhm"},
+    {"from": "lamp:A", "to": "D3", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the DHT22: VDD to 3V3, GND to GND, and DATA to D2 (GPIO25). Leave the NC pin open. Add a 10 kOhm pull-up from DATA to 3V3, as the sensor's data sheet asks.",
+    "Wire the LED: anode to D3 (GPIO26) through 220 Ohm, cathode to GND.",
+    "Install DHT sensor library and Adafruit Unified Sensor. Set WIFI_SSID and WIFI_PASS, then upload with DFRobot FireBeetle ESP32 (esp32:esp32:firebeetle32).",
+    "Open the IP address from the Serial Monitor in a browser. The page shows the temperature and the humidity and refreshes every 10 seconds.",
+    "Breathe on the sensor. The humidity jumps within a few seconds and the LED lights above 70 percent.",
+    "The DHT22 needs about 2 seconds between readings. The sketch reads every 5 seconds: do not read it faster, or the readings come back as NaN.",
+    "Next: the page can show the highest humidity of the day, or a warning when the air is too dry, below 30 percent."
+  ],
+  "code": {"file": "code/esp32_dht22_web/esp32_dht22_web.ino", "fqbn": "esp32:esp32:firebeetle32", "libraries": ["DHT sensor library", "Adafruit Unified Sensor"]}
+}

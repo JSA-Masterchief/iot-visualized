@@ -1,0 +1,42 @@
+{
+  "id": "esp32-desk-lamp-presence",
+  "title": "Desk lamp with presence and daylight sensing",
+  "summary": "An RGB lamp turns on only when someone is at the desk and the room is dark. A knob sets the brightness, a button cycles three colour presets, and the lamp stays on for a minute after the last movement.",
+  "level": "advanced",
+  "board": "adafruit-feather-esp32-v2",
+  "parts": [
+    {"ref": "pir", "id": "adafruit-mini-pir-4871"},
+    {"ref": "ambient", "id": "temt6000"},
+    {"ref": "lamp", "id": "rgb-led"},
+    {"ref": "dial", "id": "potentiometer"},
+    {"ref": "mode", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "pir:VCC", "to": "3V"},
+    {"from": "pir:GND", "to": "GND"},
+    {"from": "pir:OUT", "to": "E32"},
+    {"from": "ambient:C", "to": "3V"},
+    {"from": "ambient:E", "to": "A2"},
+    {"from": "ambient:E", "to": "GND", "via": "10 kOhm"},
+    {"from": "lamp:R", "to": "E13", "via": "220 Ohm"},
+    {"from": "lamp:G", "to": "E27", "via": "220 Ohm"},
+    {"from": "lamp:B", "to": "E33", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"},
+    {"from": "dial:CCW", "to": "GND"},
+    {"from": "dial:WIPER", "to": "A1"},
+    {"from": "dial:CW", "to": "3V"},
+    {"from": "mode:1a", "to": "E14"},
+    {"from": "mode:2b", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the PIR: VCC to 3V (3.3 V is inside its 3 to 12 V range), GND to GND, and OUT to GPIO32 (E32). Its output is 3.3 V, which the board reads directly.",
+    "Wire the light sensor: C to 3V, E to A2 (GPIO34), and a 10 kOhm resistor from E to GND. The resistor turns the light level into a voltage the ADC can read. The TEMT6000 gives more voltage in more light.",
+    "Wire the RGB lamp (common cathode): red anode to GPIO13 (E13), green to GPIO27 (E27), blue to GPIO33 (E33), each through 220 Ohm, and the cathode to GND.",
+    "Wire the brightness knob: CCW to GND, WIPER to A1 (GPIO25), CW to 3V. Wire the mode button: one leg to GPIO14 (E14), the diagonal leg to GND.",
+    "Upload with Adafruit ESP32 V2 Feather (esp32:esp32:adafruit_feather_esp32_v2). Open the Serial Monitor. It prints the light level every second. Cover the sensor with your hand and note the number; uncover it and note the second number.",
+    "Set DARK_MV in the sketch to a value between those two numbers, scaled to millivolts as the sketch prints them. Sit in front of the PIR: with the room dark, the lamp should come on. Turn the knob to set the brightness.",
+    "Press the mode button to cycle the warm, cool and neutral presets. The lamp stays on for one minute after the last movement, then goes off.",
+    "Next: add a second, slower timeout for the evening, or dim the lamp slowly instead of switching it off."
+  ],
+  "code": {"file": "code/esp32_desk_lamp_presence/esp32_desk_lamp_presence.ino", "fqbn": "esp32:esp32:adafruit_feather_esp32_v2", "libraries": []}
+}

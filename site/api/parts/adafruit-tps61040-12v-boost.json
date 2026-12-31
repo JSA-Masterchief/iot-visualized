@@ -1,0 +1,131 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-tps61040-12v-boost",
+  "name": "12V bias voltage boost converter, TPS61040 (Adafruit)",
+  "category": "module",
+  "summary": "A TI TPS61040 boost converter board that makes a fixed 12V from a 2 to 6V input, for OLED bias, LED backlights or memory programming, with an enable pad.",
+  "interfaces": [
+   "power"
+  ],
+  "specs": [
+   [
+    "Input",
+    "2 to 6V DC on IN and G (product page)"
+   ],
+   [
+    "Chip input range",
+    "1.8 V to 6 V (product page)"
+   ],
+   [
+    "Output",
+    "fixed 12V, about 40mA max (product page)"
+   ],
+   [
+    "Internal switch current",
+    "400 mA; this is not the output current, which is 40mA to 80mA (product page)"
+   ],
+   [
+    "Switching frequency",
+    "up to 1 MHz (product page)"
+   ],
+   [
+    "Board",
+    "15.2mm x 10.0mm x 2.9mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "En",
+    "name": "En",
+    "kind": "sig_in",
+    "text": "Enable pad: pull low to disable the 12V output (product page).",
+    "tags": []
+   },
+   {
+    "id": "In",
+    "name": "In",
+    "kind": "power",
+    "text": "Power in, 2 to 6V DC (product page).",
+    "tags": [],
+    "accepts": [
+     2.0,
+     6.0
+    ]
+   },
+   {
+    "id": "V12",
+    "name": "12V",
+    "kind": "power",
+    "text": "Fixed 12V output, about 40mA max (product page). Do not feed power into it.",
+    "tags": [],
+    "volts": 12.0
+   },
+   {
+    "id": "G",
+    "name": "G",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "TPS61040 boost converter (Eagle file U1)",
+    "text": "The TI TPS61040 in a SOT-23-5 (Eagle file U1)."
+   },
+   {
+    "id": "inductor",
+    "name": "Boost inductor (Eagle file L1)",
+    "text": "The boost inductor (Eagle file L1)."
+   },
+   {
+    "id": "diode",
+    "name": "Schottky diode (Eagle file D1)",
+    "text": "The MBR120 Schottky diode (Eagle file D1)."
+   }
+  ],
+  "gotchas": [
+   "The board is not for high power loads like solenoids, motors or long analog LED strips: you get about 40mA at most (product page).",
+   "The En pad can be pulled low to disable the output (product page).",
+   "The silkscreen labels the pads En, In, 12V and G (Eagle file)."
+  ],
+  "wiring": [
+   {
+    "pin": "In",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "En",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5644: Adafruit 12V Bias Voltage Boost Converter - TPS61040",
+    "url": "https://www.adafruit.com/product/5644",
+    "used_for": "fixed 12V output, input range, 40mA output, features and board dimensions"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-TPS61040-PCB, Adafruit TPS61040 Boost Converter.brd)",
+    "url": "https://github.com/adafruit/Adafruit-TPS61040-PCB",
+    "used_for": "board outline, hole, the 4-pin header (silkscreen labels) and the chip, inductor and diode positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-TPS61040-PCB (Adafruit TPS61040 Boost Converter.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the silkscreen text in the Eagle file.",
+  "code": {
+   "title": "Switch the 12V output with En",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tps61040_enable/tps61040_enable.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-tps61040-12v-boost/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-tps61040-12v-boost/model.glb"
+ }
+}

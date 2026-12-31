@@ -1,0 +1,181 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pololu-fpf1320-mux",
+  "name": "FPF1320 Power Multiplexer Carrier with USB Micro-B Connector (Pololu 2594)",
+  "category": "module",
+  "summary": "Switches a load between two 1.5 V to 5.5 V sources, up to 1.5 A, with USB as the preferred source and a Micro-B breakout.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Input voltage",
+    "1.5 V to 5.5 V on VINA and VINB (product page)"
+   ],
+   [
+    "Maximum output current",
+    "1.5 A (product page)"
+   ],
+   [
+    "Select thresholds",
+    "SEL below 0.65 V selects VINA, above 1.15 V selects VINB (product page)"
+   ],
+   [
+    "Size",
+    "0.8 x 0.55 x 0.15 in, weight 0.8 g (specs page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND_L1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (left side, top). All GND pins, the USB shield and the USB ground are one net.",
+    "tags": []
+   },
+   {
+    "id": "VINA",
+    "name": "VINA",
+    "kind": "power",
+    "text": "Power supply input A, 1.5 V to 5.5 V (product page pinout).",
+    "tags": [],
+    "accepts": [
+     1.5,
+     5.5
+    ]
+   },
+   {
+    "id": "VINB",
+    "name": "VINB",
+    "kind": "power",
+    "text": "Power supply input B, 1.5 V to 5.5 V. Tied to VBUS by default through a solder jumper, and this rail is the preferred one (product page).",
+    "tags": [],
+    "accepts": [
+     1.5,
+     5.5
+    ]
+   },
+   {
+    "id": "GND_L2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (left side, bottom).",
+    "tags": []
+   },
+   {
+    "id": "EN",
+    "name": "EN",
+    "kind": "sig_in",
+    "text": "Enable: driven low it disconnects VOUT from both inputs. Pulled up through 100 kOhm and diodes to both inputs, so it is on whenever either supply is present (product page).",
+    "tags": []
+   },
+   {
+    "id": "GND_R1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (right side, top).",
+    "tags": []
+   },
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "lead",
+    "text": "Multiplexed power output, up to 1.5 A (product page).",
+    "tags": []
+   },
+   {
+    "id": "DM",
+    "name": "D-",
+    "kind": "io",
+    "text": "USB D- line, broken out from the Micro-B connector (product page).",
+    "tags": []
+   },
+   {
+    "id": "DP",
+    "name": "D+",
+    "kind": "io",
+    "text": "USB D+ line, broken out from the Micro-B connector.",
+    "tags": []
+   },
+   {
+    "id": "ID",
+    "name": "ID",
+    "kind": "io",
+    "text": "USB ID line, broken out from the Micro-B connector.",
+    "tags": []
+   },
+   {
+    "id": "GND_R2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (right side, lower).",
+    "tags": []
+   },
+   {
+    "id": "SEL",
+    "name": "SEL",
+    "kind": "sig_in",
+    "text": "Source select: below 0.65 V selects VINA, above 1.15 V selects VINB. Pulled up to VINB through 100 kOhm, so VINB is chosen whenever it is present (product page).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "FPF1320 power switch",
+    "text": "Fairchild dual-input single-output power switch in a 1 mm x 1.5 mm BGA package (product page)."
+   },
+   {
+    "id": "usb",
+    "name": "USB Micro-B connector",
+    "text": "Supplies VBUS, which is tied to VINB by default; D-, D+ and ID are broken out."
+   }
+  ],
+  "gotchas": [
+   "By default VBUS is tied to VINB, so any external supply must go on VINA. Putting one on VINB shorts it to USB power when USB is plugged in (product page warning).",
+   "The output briefly drops to about 1 V when VINB disappears and the mux changes to VINA, because SEL is pulled up to VINB. A resistor from SEL to GND lowers the switch-over point (product page).",
+   "There are only two independent inputs: VINA and VINB/VBUS share the same rail unless you cut the solder jumper.",
+   "The page marks this board as not recommended for new designs."
+  ],
+  "wiring": [
+   {
+    "pin": "GND_L1",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SEL",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "VOUT",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pololu product 2594: FPF1320 power multiplexer carrier",
+    "url": "https://www.pololu.com/product/2594",
+    "used_for": "pin table, voltage and current, SEL and EN behaviour"
+   },
+   {
+    "label": "Pololu product 2594: specs page",
+    "url": "https://www.pololu.com/product/2594/specs",
+    "used_for": "board size and weight"
+   },
+   {
+    "label": "Pololu FPF1320 carrier pinout (picture 0J5107)",
+    "url": "https://a.pololu-files.com/picture/0J5107.1200.jpg",
+    "used_for": "pin names and positions"
+   }
+  ],
+  "model_notes": "Pin names and positions from Pololu's pinout picture 0J5107 (left: GND, VINA, VINB, GND around the USB connector; right: EN, GND, VOUT, D-, D+, ID, GND, SEL) on a 0.1 in pitch; board size 0.8 x 0.55 in is from the specs page. The VBUS/VINA/VINB solder-jumper pads are not modelled. The chip and USB connector are placed by eye: approximate.",
+  "code": {
+   "title": "Pick a source with SEL",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mux_select/mux_select.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-fpf1320-mux/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-fpf1320-mux/model.glb"
+ }
+}

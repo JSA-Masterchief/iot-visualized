@@ -1,0 +1,120 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-gas-mq3",
+  "name": "Grove gas sensor (MQ3, alcohol)",
+  "category": "sensor",
+  "summary": "An analog alcohol gas sensor on a Grove board, built around an MQ-3 element. Its output is a voltage on the analog socket A0 that rises with alcohol in the air.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "VCC working voltage",
+    "4.9 V min, 5 V typical, 5.1 V max (wiki specification table)"
+   ],
+   [
+    "Heating consumption",
+    "0.5 to 750 mW (wiki specification table)"
+   ],
+   [
+    "Heater resistance",
+    "33 Ω typical (wiki specification table)"
+   ],
+   [
+    "Sensing resistance",
+    "1 to 8 MΩ (wiki specification table)"
+   ],
+   [
+    "Detecting concentration",
+    "0.05 to 10 mg/L (wiki specification table)"
+   ],
+   [
+    "Output",
+    "analog (wiki Hardware overview)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (black lead).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "VCC working voltage 4.9 to 5.1 V, 5 V typical (wiki specification table).",
+    "tags": [],
+    "accepts": [
+     4.9,
+     5.1
+    ]
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not connected (white lead; the wiki names only the analog socket).",
+    "tags": []
+   },
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "analog",
+    "text": "Analog output (yellow lead). The wiki says connect it to an analog socket and reads it on A0.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "mq3",
+    "name": "MQ-3 gas element",
+    "text": "MQ-3 alcohol gas sensing element on a Grove board (wiki name)."
+   }
+  ],
+  "gotchas": [
+   "The sensor needs a 5 V supply (4.9 to 5.1 V in the wiki's table). Power it from the Uno's 5V pin.",
+   "The wiki says the element needs a preheat before readings are useful. Let it warm up for several minutes.",
+   "The output is a rough trend, not a calibrated alcohol concentration. Calibrate it against a known sample."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove Gas Sensor MQ3",
+    "url": "https://wiki.seeedstudio.com/Grove-Gas_Sensor-MQ3/",
+    "used_for": "VCC working voltage 4.9 / 5 / 5.1 V; heating consumption 0.5 - 750 mW; heater resistance 33 Ω; sensing resistance 1 - 8 MΩ; detecting concentration 0.05 - 10 mg/L; analog output sensor connected to an analog socket, A0"
+   },
+   {
+    "label": "Seeed wiki: Grove System",
+    "url": "https://wiki.seeedstudio.com/Grove_System/",
+    "used_for": "Grove socket order: pin 1 yellow, pin 2 white, pin 3 red VCC, pin 4 black GND; I2C modules: SCL yellow, SDA white"
+   }
+  ],
+  "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The sensing element is drawn as an approximate block. Pin order follows the Grove socket order on the Grove System page. [W9 review] The 20 x 20 mm board now has Seeed's Grove outline: R0.8 corners, two R2.0 ears around 2.2 mm mounting holes (left and right edge, as the drawing rotated to put the socket at the bottom) and the 1.7 mm radius notch on the opposite edge from the socket. The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+  "code": {
+   "title": "Read the MQ-3 on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_mq3_a0/read_mq3_a0.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-gas-mq3/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-gas-mq3/model.glb"
+ }
+}

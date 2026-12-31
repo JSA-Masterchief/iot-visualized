@@ -1,0 +1,127 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-unit-catch",
+  "name": "M5Stack Unit Catch",
+  "category": "output",
+  "summary": "A small gripper on PORT B: an SG92R servo that opens and closes the jaws from a PWM signal at 50 Hz.",
+  "interfaces": [
+   "PWM"
+  ],
+  "specs": [
+   [
+    "SKU",
+    "U102"
+   ],
+   [
+    "Control signal",
+    "PWM @ 50 Hz; 0 ~ 45° corresponds to 0.5 ~ 1 ms"
+   ],
+   [
+    "Input voltage range",
+    "DC 4.2 ~ 6V"
+   ],
+   [
+    "Output torque",
+    "2.5 kg·cm"
+   ],
+   [
+    "Product Weight",
+    "22.1 g"
+   ],
+   [
+    "Product Size (gripper open)",
+    "72.0 x 56.0 x 37.0 mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give the port's 5V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "PWM",
+    "name": "PWM",
+    "kind": "sig_in",
+    "text": "PWM control (yellow wire, docs: PWM). Use 50 Hz, 0.5 to 1 ms pulses for 0 to 45 degrees.",
+    "tags": [
+     "yellow wire"
+    ]
+   },
+   {
+    "id": "NC_4",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Yellow or white wire, not connected (docs PinMap: NC) at position 4.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket for the port."
+   },
+   {
+    "id": "chip",
+    "name": "SG92R servo",
+    "text": "The SG92R servo that turns the gear and the gripper jaws (docs: SG92R servo motor)."
+   }
+  ],
+  "gotchas": [
+   "The docs limit the rotation to 0 to 45 degrees: the jaws open and close through 90 degrees, so a sketch that goes past 45 degrees is outside the spec.",
+   "The servo takes 4.2 to 6 V (docs). The Uno's 5 V is inside that range."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "PWM",
+    "to": "arduino-uno-r3:D9"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit Catch",
+    "url": "https://docs.m5stack.com/en/unit/Catch",
+    "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+   }
+  ],
+  "model_notes": "Overall size 72 x 56 x 37 mm: the width, depth and height are exact from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The chip on top and the port are placed by eye.",
+  "code": {
+   "title": "Unit Catch: open and close the gripper",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Servo"
+   ],
+   "file": "code/catch_open_close/catch_open_close.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-catch/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-catch/model.glb"
+ }
+}

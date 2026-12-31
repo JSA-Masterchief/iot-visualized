@@ -1,0 +1,120 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "mje340",
+  "name": "MJE340 NPN high-voltage transistor (TO-225, 300 V)",
+  "category": "basic",
+  "summary": "A 300 V, 500 mA NPN in a TO-225 (TO-126 style) case with a 20 W rating on a heatsink. For line-operated linear stages. Pin order is E-C-B and the tab is the collector.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN silicon plastic medium-power, TO-225 (CASE 77-09, STYLE 1)"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "300 V (maximum ratings)"
+   ],
+   [
+    "Emitter-base voltage (VEB)",
+    "3.0 V (maximum ratings)"
+   ],
+   [
+    "Collector current (IC)",
+    "500 mA continuous (maximum ratings)"
+   ],
+   [
+    "Power dissipation (PD)",
+    "20 W at TC = 25 C (maximum ratings)"
+   ],
+   [
+    "DC current gain (hFE)",
+    "30 min, 240 max at IC 50 mA, VCE 10 V (electrical table)"
+   ],
+   [
+    "Thermal resistance junction to case (RthJC)",
+    "6.25 C/W (thermal characteristics)"
+   ],
+   [
+    "Collector cutoff current (ICBO)",
+    "100 uA max at VCB 300 V (electrical table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 1 (left, front view with leads down).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 2 (middle) and the metal tab (pin 4). The tab is connected to the collector: keep it away from other metal.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 3 (right). The control input, through a resistor.",
+    "tags": [
+     "pin 3"
+    ],
+    "warn": true
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The silicon chip inside the plastic body."
+   },
+   {
+    "id": "tab",
+    "name": "Collector tab",
+    "text": "The metal tab at the back: it is electrically the collector (pin 4)."
+   }
+  ],
+  "gotchas": [
+   "Pin order is E-C-B (1 Emitter, 2 Collector, 3 Base) and the tab is the collector: not the same as the TO-220 B-C-E of a TIP31.",
+   "The 20 W rating is at a case temperature of 25 C, which needs a heatsink; free-air dissipation is only about a watt.",
+   "Complement of the MJE350 (PNP): they form a matched pair for push-pull stages."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi MJE340 datasheet (MJE340/D Rev 15, PDF)",
+    "url": "https://www.onsemi.com/pdf/datasheet/mje340-d.pdf",
+    "used_for": "pin list (STYLE 1: 1 Emitter, 2 and 4 Collector, 3 Base), VCEO 300 V, VEB 3.0 V, IC 500 mA, PD 20 W, hFE 30-240, RthJC 6.25; case 77-09 outline table"
+   }
+  ],
+  "model_notes": "Body width, height, thickness and lead pitch from the onsemi TO-225 outline table (mid of min and max); the tab hole is not modelled.",
+  "code": {
+   "title": "Switch a load",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_mje340/switch_mje340.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/mje340/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/mje340/model.glb"
+ }
+}

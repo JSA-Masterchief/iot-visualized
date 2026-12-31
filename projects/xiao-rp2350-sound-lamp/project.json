@@ -1,0 +1,27 @@
+{
+  "id": "xiao-rp2350-sound-lamp",
+  "title": "Clap lamp on a XIAO RP2350",
+  "summary": "A sound sensor on the XIAO RP2350's analog pin D0 lights an LED when the room gets loud, and the LED stays on for two seconds after the noise stops.",
+  "level": "beginner",
+  "board": "seeed-xiao-rp2350",
+  "parts": [
+    {"ref": "ear", "id": "dfrobot-sound-sensor"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "ear:VCC", "to": "3V3"},
+    {"from": "ear:GND", "to": "GND"},
+    {"from": "ear:A", "to": "D0"},
+    {"from": "lamp:A", "to": "D1", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the sound sensor: VCC to 3V3, GND to GND, A to D0 (the analog pin). Its output stays between about 0.6 V and 2.6 V.",
+    "Wire the LED: anode to D1 through 220 Ohm, cathode to GND.",
+    "Select Seeed XIAO RP2350 (rp2040:rp2040:seeed_xiao_rp2350) and upload. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Clap or speak near the sensor: the reading jumps and the LED lights.",
+    "The LED stays on for two seconds after the sound stops, so a short clap still lights it for long enough to notice.",
+    "Next: change TRIGGER in the sketch after you have seen the quiet and loud readings in the Serial Monitor."
+  ],
+  "code": {"file": "code/sound_lamp/sound_lamp.ino", "fqbn": "rp2040:rp2040:seeed_xiao_rp2350", "libraries": []}
+}

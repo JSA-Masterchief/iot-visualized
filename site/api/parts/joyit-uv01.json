@@ -1,0 +1,121 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-uv01",
+  "name": "Joy-IT SEN-UV01 analog UV sensor (GUVA-S12SD)",
+  "category": "sensor",
+  "summary": "A UV photodiode board that outputs an analog voltage that follows UV-A and UV-B intensity.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Interface",
+    "Analog (datasheet)"
+   ],
+   [
+    "Operating voltage",
+    "3.3 - 5 V (datasheet)"
+   ],
+   [
+    "UV spectrum",
+    "UV-B & UV-A (datasheet)"
+   ],
+   [
+    "Detection range",
+    "240 - 370 nm (datasheet)"
+   ],
+   [
+    "Coverage angle",
+    "130 degrees (datasheet)"
+   ],
+   [
+    "Sensor",
+    "GUVA-S12SD (datasheet)"
+   ],
+   [
+    "Dimensions",
+    "28 x 12 x 8 mm (datasheet)"
+   ],
+   [
+    "Weight",
+    "2 g (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply (manual: connect to 5 V on an Arduino, 3,3 V on a Raspberry Pi; datasheet operating voltage 3.3 - 5 V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "analog",
+    "text": "Analog output of the photodiode amplifier (manual: Analog Output to A0).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "uv_photodiode",
+    "name": "GUVA-S12SD photodiode",
+    "text": "The UV-sensitive photodiode (datasheet: GUVA-S12SD)."
+   }
+  ],
+  "gotchas": [
+   "The output is an analog voltage: use an analog input on an Arduino, or an ADC (the manual uses the KY-053) on a Raspberry Pi.",
+   "The datasheet and manual give no formula from voltage to UV index, so treat the reading as a relative intensity.",
+   "Use the same supply voltage as the reference voltage of your ADC when you convert the reading to volts (the manual's sketch assumes 5 V)."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "OUT",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT SEN-UV01 manual",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-UV01/SEN-UV01_Manual_2024-04-22.pdf",
+    "used_for": "pin labels (VCC, Analog Output, Ground) and Arduino wiring to A0 and 5 V"
+   },
+   {
+    "label": "Joy-IT SEN-UV01 datasheet",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-UV01/SEN-UV01_Datasheet_2022-05-30.pdf",
+    "used_for": "specs (3.3 - 5 V, 240 - 370 nm, 130, GUVA-S12SD, dimensions)"
+   }
+  ],
+  "model_notes": "Pin order (VCC, OUT, GND) is read from the labels in the manual's Basics and Connection picture. Specs and the 28 x 12 x 8 mm size are from the datasheet. The photodiode window is placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+  "code": {
+   "title": "Read the UV sensor on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_uv/read_uv.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-uv01/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-uv01/model.glb"
+ }
+}

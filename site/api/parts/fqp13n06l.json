@@ -1,0 +1,116 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "fqp13n06l",
+  "name": "FQP13N06L N-channel MOSFET (TO-220, 60 V, 13.6 A)",
+  "category": "basic",
+  "summary": "A 60 V, 13.6 A N-channel QFET power MOSFET in a TO-220 case. Logic-level: fully on from a 5 V gate. Pin order is G-D-S and the tab is the drain.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "N-channel QFET MOSFET, TO-220 (logic level)"
+   ],
+   [
+    "Drain-source voltage (VDSS)",
+    "60 V (absolute maximum ratings)"
+   ],
+   [
+    "Drain current (ID)",
+    "13.6 A continuous at TC 25 C (absolute maximum ratings)"
+   ],
+   [
+    "Gate-source voltage (VGSS)",
+    "+/-20 V (absolute maximum ratings)"
+   ],
+   [
+    "Power dissipation (PD)",
+    "45 W at TC 25 C (absolute maximum ratings)"
+   ],
+   [
+    "Gate threshold voltage (VGS(th))",
+    "1.0 V min, 2.5 V max at ID 250 uA (electrical table)"
+   ],
+   [
+    "On-resistance (RDS(on))",
+    "0.088 Ohm typ, 0.110 Ohm max at VGS 10 V, ID 6.8 A; 0.11 Ohm typ, 0.14 Ohm max at VGS 5 V (electrical table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "G",
+    "name": "Gate",
+    "kind": "lead",
+    "text": "Pin 1 (left, front view with leads down). The control input; use a small series resistor.",
+    "tags": [
+     "pin 1"
+    ],
+    "warn": true
+   },
+   {
+    "id": "D",
+    "name": "Drain",
+    "kind": "lead",
+    "text": "Pin 2 (middle) and the metal tab. The tab is connected to the drain.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "S",
+    "name": "Source",
+    "kind": "lead",
+    "text": "Pin 3 (right). To GND in a low-side switch.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The silicon chip inside the plastic body."
+   },
+   {
+    "id": "tab",
+    "name": "Drain tab",
+    "text": "The metal tab is electrically the drain."
+   }
+  ],
+  "gotchas": [
+   "Pin order is G-D-S (1 Gate, 2 Drain, 3 Source). The drain is also the tab, so the tab is live when the load is on.",
+   "This is a logic-level part: RDS(on) is specified at 5 V, so an Uno pin can drive it, but add a gate resistor.",
+   "Always tie the gate to a defined level (a pull-down of 10 kOhm) so the load does not switch on while the pin floats."
+  ],
+  "wiring": [
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:D7",
+    "via": "100 Ohm"
+   },
+   {
+    "pin": "S",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi / Fairchild FQP13N06L datasheet (FQP13N06L Rev C1, PDF)",
+    "url": "https://www.onsemi.com/pdf/datasheet/fqp13n06l-d.pdf",
+    "used_for": "package drawing (G D S), VDSS 60 V, ID 13.6 A, PD 45 W, VGS(th), RDS(on); TO-220"
+   }
+  ],
+  "model_notes": "TO-220 body and lead pitch from the shared TO-220 family (KiCad TO-220-3_Vertical dimensions, 2.54 mm pitch); the tab hole is modelled.",
+  "code": {
+   "title": "Switch a load",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_fqp13n06l/switch_fqp13n06l.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/fqp13n06l/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/fqp13n06l/model.glb"
+ }
+}

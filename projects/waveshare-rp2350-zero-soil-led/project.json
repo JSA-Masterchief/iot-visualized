@@ -1,0 +1,27 @@
+{
+  "id": "waveshare-rp2350-zero-soil-led",
+  "title": "Soil dryness light on a Waveshare RP2350 Zero",
+  "summary": "A capacitive soil probe on the RP2350 Zero's analog pin GP26 lights an LED when the pot is dry and prints the moisture percentage.",
+  "level": "beginner",
+  "board": "waveshare-rp2350-zero",
+  "parts": [
+    {"ref": "probe", "id": "dfrobot-capacitive-soil-sen0193"},
+    {"ref": "dry", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "probe:GND_1", "to": "GND"},
+    {"from": "probe:VCC", "to": "3V3"},
+    {"from": "probe:SIG", "to": "GP26"},
+    {"from": "dry:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "dry:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the probe: GND to GND, VCC to 3V3, SIG to GP26 (the analog pin). The probe's output stops near 3.0 V, which the RP2350 reads safely.",
+    "Wire the LED: anode to GP15 through 220 Ohm, cathode to GND.",
+    "Select Waveshare RP2350 Zero (rp2040:rp2040:waveshare_rp2350_zero) and upload. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Hold the probe in air: the percentage is low and the LED is on. Stand it in water to the line: it reads high.",
+    "Set AIR_RAW and WATER_RAW in the sketch from your own readings, then check the percentage again.",
+    "Next: change DRY_PERCENT to 40 and see the LED light sooner."
+  ],
+  "code": {"file": "code/soil_led/soil_led.ino", "fqbn": "rp2040:rp2040:waveshare_rp2350_zero", "libraries": []}
+}

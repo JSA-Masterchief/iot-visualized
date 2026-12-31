@@ -1,0 +1,195 @@
+{
+ "id": "adafruit-bq25185-3v3-buck",
+ "name": "bq25185 USB / DC / Solar charger with 3.3V buck (Adafruit)",
+ "category": "module",
+ "summary": "A bq25185 single-cell lithium charger from USB or DC / solar with a TLV62569 buck converter that makes a clean 3.3V at up to 1A, plus the 4.5V-max load output on a terminal block.",
+ "interfaces": [
+  "power",
+  "USB"
+ ],
+ "specs": [
+  [
+   "3.3V output",
+   "up to 1 A, dips to 3.0V when the battery is near-empty (product page)"
+  ],
+  [
+   "Load output",
+   "3.0V (battery near-dead) to 4.5V (USB/DC/solar powering the board), about 1 Amp max (product page)"
+  ],
+  [
+   "Charge rate",
+   "1A default; 500mA by cutting the back jumper (guide)"
+  ],
+  [
+   "DC / solar input",
+   "5 ~ 18V on VIN (guide)"
+  ],
+  [
+   "Board",
+   "30.2mm x 19.0mm x 10.0mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "DC or solar input to the bq25185: connect a 5 to 18V supply (guide).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    18.0
+   ]
+  },
+  {
+   "id": "VU",
+   "name": "VU",
+   "kind": "power",
+   "text": "Power input from the USB connector side, 5V (guide).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "DM",
+   "name": "D-",
+   "kind": "io",
+   "text": "USB data minus, brought out from the Type C connector (guide).",
+   "tags": []
+  },
+  {
+   "id": "DP",
+   "name": "D+",
+   "kind": "io",
+   "text": "USB data plus, brought out from the Type C connector (guide).",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "G",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "BAT",
+   "name": "BAT",
+   "kind": "analog",
+   "text": "Battery connection: the same net as the JST PH battery connector, also usable to monitor the battery (guide).",
+   "tags": []
+  },
+  {
+   "id": "V33",
+   "name": "3V",
+   "kind": "power",
+   "text": "Regulated 3.3V output of the buck converter, 1 A max (guide).",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Enable pad for the 3.3V buck output: bring it low to disable the output (guide).",
+   "tags": []
+  },
+  {
+   "id": "V45",
+   "name": "4.5V",
+   "kind": "power",
+   "text": "Load output of the bq25185 on the terminal block: 4.5V max (guide).",
+   "tags": [],
+   "volts": 4.5
+  },
+  {
+   "id": "GND_B",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground on the terminal block (guide).",
+   "tags": []
+  },
+  {
+   "id": "V33_2",
+   "name": "3V",
+   "kind": "power",
+   "text": "3.3V output on the terminal block, the same net as the 3V pad (guide).",
+   "tags": [],
+   "volts": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "bq25185 charger (Eagle file IC2)",
+   "text": "The TI bq25185 in a 10-pin WSON (Eagle file IC2)."
+  },
+  {
+   "id": "buck",
+   "name": "Buck converter (Eagle file IC1)",
+   "text": "The TLV62569 buck converter that makes 3.3V (Eagle file IC1)."
+  },
+  {
+   "id": "inductor",
+   "name": "Buck inductor (Eagle file L1)",
+   "text": "The 2.2uH buck inductor (Eagle file L1)."
+  },
+  {
+   "id": "chg",
+   "name": "Charge LED, orange (Eagle file CHG)",
+   "text": "The orange charge LED (Eagle file CHG)."
+  },
+  {
+   "id": "fault",
+   "name": "Fault LED, red (Eagle file FAULT)",
+   "text": "The red fault LED (Eagle file FAULT)."
+  }
+ ],
+ "gotchas": [
+  "There is an unmodifiable 6 hour safety timeout on the charge chip (product page, guide).",
+  "Bring EN low to disable the 3.3V output (guide).",
+  "VU is the USB input and VIN the separate DC or solar input; on this board the /CE pin is tied to ground (guide).",
+  "The 4.5V terminal is the bq25185's load output, never above 4.5V whatever the input; the 3V terminal is the buck converter output (guide).",
+  "The product page calls the buck chip a TPS62569 while the Eagle file part is a TLV62569 (product page, Eagle file)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-bq25185-with-3.3V-Buck-PCB (Adafruit bq25185 with 3.3V Output.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names where the silkscreen is drawn as shapes. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): USB_C_CUSB31-CFM2AX-01-X (top layer): USB-C receptacle 8.94 x 7.35 x 3.2 mm (CUSB31-CFM2AX footprint); JSTPH2_BATT (top layer): JST PH 2-pin connector ~6 mm: typical.",
+ "sources": [
+  {
+   "label": "Adafruit product 6092: Adafruit bq25185 USB / DC / Solar Charger with 3.3V Buck Board",
+   "url": "https://www.adafruit.com/product/6092",
+   "used_for": "bq25185 charger plus buck converter, 1 A output, load output range, board dimensions"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit bq25185 with 3.3V Buck: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-bq25185-usb-dc-solar-charger-with-3-3v-buck-board/pinouts",
+   "used_for": "VIN, VU, G, BAT, 3V, EN, D+, D-, 4.5V and 3V terminals"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-bq25185-with-3.3V-Buck-PCB, Adafruit bq25185 with 3.3V Output.brd)",
+   "url": "https://github.com/adafruit/Adafruit-bq25185-with-3.3V-Buck-PCB",
+   "used_for": "board outline, holes, the 8-pin breakout and 3-pin terminal (labels from the guide and Eagle nets) and the chip positions"
+  }
+ ],
+ "code": {
+  "title": "Switch the 3.3V output with EN",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/bq25185_buck_enable/bq25185_buck_enable.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "EN",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

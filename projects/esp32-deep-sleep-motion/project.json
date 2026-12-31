@@ -1,0 +1,27 @@
+{
+  "id": "esp32-deep-sleep-motion",
+  "title": "Deep sleep until motion",
+  "summary": "The ESP32 sleeps with almost no power. A mini PIR sensor wakes it when someone walks past, the LED flashes for five seconds, and the board goes back to sleep.",
+  "level": "intermediate",
+  "board": "esp32-devkitm-1",
+  "parts": [
+    {"ref": "pir", "id": "adafruit-mini-pir-4871"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "pir:VCC", "to": "P2"},
+    {"from": "pir:GND", "to": "P1"},
+    {"from": "pir:OUT", "to": "P10"},
+    {"from": "lamp:A", "to": "P12", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "P17"}
+  ],
+  "steps": [
+    "Wire the mini PIR: VCC to 3V3 (P2), GND (P1), OUT to GPIO32 (P10). GPIO32 is one of the pins that can wake the chip from deep sleep.",
+    "Wire the LED: anode to GPIO25 (P12) through 220 Ohm, cathode to GND (P17).",
+    "Upload with ESP32 Dev Module (esp32:esp32:esp32). No library is needed. The Serial Monitor prints the wake-up reason, then the board sleeps.",
+    "Walk in front of the sensor. The PIR's output goes high, the board wakes, the LED flashes for five seconds, and it sleeps again.",
+    "Wait a few seconds after the LED stops before you test again: the PIR holds its output high for a moment after movement, and the wake pin reads that as a new event.",
+    "Next: check the current. A bare board in deep sleep draws far less than the awake board, which is why a battery can last a long time. Use a meter in series with the power to see the difference."
+  ],
+  "code": {"file": "code/esp32_deep_sleep_motion/esp32_deep_sleep_motion.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

@@ -1,0 +1,29 @@
+{
+  "id": "pico-ec11-led-brightness",
+  "title": "LED brightness with a rotary encoder",
+  "summary": "Turn a rotary encoder to brighten or dim an LED in steps. The sketch counts each click and writes the brightness with PWM.",
+  "level": "beginner",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "knob", "id": "dfrobot-ec11-encoder"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "knob:VCC", "to": "3V3"},
+    {"from": "knob:GND", "to": "GND_3"},
+    {"from": "knob:A", "to": "GP12"},
+    {"from": "knob:B", "to": "GP13"},
+    {"from": "knob:C", "to": "GND_3"},
+    {"from": "lamp:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_3"}
+  ],
+  "steps": [
+    "Wire the EC11: VCC to 3V3 (pin 36), GND to GND (pin 3), A to GP12 (pin 16), B to GP13 (pin 17). Wire the C pin to GND as well.",
+    "Wire the LED: anode to GP15 (pin 20) through 220 Ohm, cathode to GND (pin 3).",
+    "Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload. No library is needed.",
+    "Turn the knob one click to the right: the LED gets a little brighter. Turn it left: it dims.",
+    "The Serial Monitor at 115200 baud prints the brightness from 0 to 255. Stop at the ends, and the value stays at the limit.",
+    "Next: change STEP in the sketch to make each click change the brightness by a larger or smaller amount."
+  ],
+  "code": {"file": "code/encoder_brightness/encoder_brightness.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": []}
+}

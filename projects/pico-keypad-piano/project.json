@@ -1,0 +1,32 @@
+{
+  "id": "pico-keypad-piano",
+  "title": "Keypad piano with a passive buzzer",
+  "summary": "The keys 1 to 9 and 0 on a 4x4 keypad each play a note on a passive buzzer, so you can play a short tune with the keypad.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "keys", "id": "adafruit-keypad-4x4"},
+    {"ref": "beep", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "keys:R1", "to": "GP6"},
+    {"from": "keys:R2", "to": "GP7"},
+    {"from": "keys:R3", "to": "GP8"},
+    {"from": "keys:R4", "to": "GP9"},
+    {"from": "keys:C1", "to": "GP10"},
+    {"from": "keys:C2", "to": "GP11"},
+    {"from": "keys:C3", "to": "GP12"},
+    {"from": "keys:C4", "to": "GP13"},
+    {"from": "beep:PLUS", "to": "GP15"},
+    {"from": "beep:MINUS", "to": "GND_8"}
+  ],
+  "steps": [
+    "Wire the keypad: rows R1 to R4 to GP6 to GP9 (pins 9 to 12), columns C1 to C4 to GP10 to GP13 (pins 14 to 17).",
+    "Wire the buzzer: PLUS to GP15 (pin 20), MINUS to GND (pin 8).",
+    "In the Arduino IDE, install the Keypad library. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload.",
+    "Press 1 to 9 and 0: each key plays one note, and the Serial Monitor at 115200 baud prints the key you pressed.",
+    "Press A: the buzzer plays a short scale. Press B: it plays the tune Hot Cross Buns from the sketch.",
+    "Next: change the NOTE table in the sketch so each key plays a note you like."
+  ],
+  "code": {"file": "code/keypad_piano/keypad_piano.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Keypad"]}
+}

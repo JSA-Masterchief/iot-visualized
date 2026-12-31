@@ -1,0 +1,132 @@
+{
+  "id": "mega-flow-totaliser",
+  "title": "Water flow totaliser with saved total",
+  "summary": "A water flow sensor pulses on D2 and the sketch turns pulses into litres. A 16x2 LCD shows the total and the flow rate, and the total is saved to EEPROM so it survives a power cut.",
+  "level": "advanced",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {
+      "ref": "flow",
+      "id": "dfrobot-water-flow-sen0216"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "reset",
+      "id": "push-button"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "flow:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "flow:GND",
+      "to": "GND_T"
+    },
+    {
+      "from": "flow:SIG",
+      "to": "D2"
+    },
+    {
+      "from": "reset:1a",
+      "to": "D34"
+    },
+    {
+      "from": "reset:2b",
+      "to": "GND_R"
+    },
+    {
+      "from": "led:A",
+      "to": "D35",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_R"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_B1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D40"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_B2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D41"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D42"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D43"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D44"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D45"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_L"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_L"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the flow sensor: VCC to 5V, GND to GND_T, SIG to D2. D2 is one of the Mega's interrupt pins. Fit the sensor inline on a tube and keep the pressure low.",
+    "Wire the 16x2 LCD and its pot: RS D40, E D41, D4 to D7 on D42 to D45, RW tied to ground, backlight through 220 Ohm to 5V.",
+    "Wire the reset button from D34 to GND_R (hold it for 2 seconds to clear the total) and the pulse LED on D35 through 220 Ohm to GND_R.",
+    "Upload. The LCD shows Total 0.000 L and Flow 0.0 L/min. Nothing to install.",
+    "Run water into a jug. Every litre should read close to 1.000 L on the LCD. If it is off by a few percent, change PULSES_PER_LITRE in the sketch to match your own sensor.",
+    "Power the board off and on: the total is still there because the sketch saves it to EEPROM when it has grown by about 1000 pulses.",
+    "Hold the reset button for 2 seconds to clear the total. The LED blinks with each pulse, so you can see the sensor is counting."
+  ],
+  "code": {
+    "file": "code/mega_flow_totaliser/mega_flow_totaliser.ino",
+    "fqbn": "arduino:avr:mega",
+    "libraries": []
+  }
+}

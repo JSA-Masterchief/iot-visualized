@@ -1,0 +1,30 @@
+{
+  "id": "pico-2-sht40-screen",
+  "title": "Temperature and humidity on an OLED",
+  "summary": "An SHT40 on a Pico 2 reads temperature and humidity every two seconds and shows both on a 128x32 OLED, with a comfort word for the humidity.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico-2",
+  "parts": [
+    {"ref": "sensor", "id": "sht40"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "sensor:VIN", "to": "3V3"},
+    {"from": "sensor:GND", "to": "GND_3"},
+    {"from": "sensor:SCL", "to": "GP5"},
+    {"from": "sensor:SDA", "to": "GP4"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_3"},
+    {"from": "screen:SCL", "to": "GP5"},
+    {"from": "screen:SDA", "to": "GP4"}
+  ],
+  "steps": [
+    "Wire the SHT40: VIN to 3V3 (pin 36), GND to GND (pin 3), SCL to GP5 (pin 7), SDA to GP4 (pin 6). Its address is 0x44 and cannot change.",
+    "Wire the OLED on the same bus: VIN to 3V3, GND to GND, SCL to GP5, SDA to GP4.",
+    "In the Arduino IDE, install Adafruit SHT4x Library, Adafruit SSD1306 and Adafruit GFX Library. Select Raspberry Pi Pico 2 (rp2040:rp2040:rpipico2) and upload.",
+    "The OLED shows the temperature in large digits and the humidity below. The Serial Monitor at 115200 baud prints the same values.",
+    "Breathe on the sensor: the humidity rises. Hold it near a cold drink to see the temperature drop.",
+    "Next: change the comfort word in the sketch so it says DRY below 30 percent and MUGGY above 70 percent."
+  ],
+  "code": {"file": "code/sht40_screen/sht40_screen.ino", "fqbn": "rp2040:rp2040:rpipico2", "libraries": ["Adafruit SHT4x Library", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

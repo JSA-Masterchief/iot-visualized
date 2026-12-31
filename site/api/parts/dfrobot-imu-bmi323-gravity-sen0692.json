@@ -1,0 +1,147 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-imu-bmi323-gravity-sen0692",
+  "name": "DFRobot Gravity BMI323 6-DOF IMU (SEN0692)",
+  "category": "sensor",
+  "summary": "A 32 x 27 mm BMI323 6-axis IMU on a Gravity board with I2C or UART. It runs from 3.3 V to 5 V and answers at I2C addresses 0x4A to 0x4D.",
+  "interfaces": [
+   "I2C",
+   "UART",
+   "Interrupt"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "DC 3.3–5 V (wiki)"
+   ],
+   [
+    "Operating current",
+    "3.1 mA (wiki)"
+   ],
+   [
+    "Communication interface",
+    "I2C / UART (wiki)"
+   ],
+   [
+    "I2C address",
+    "0x4A (default) / 0x4B / 0x4C / 0x4D (wiki)"
+   ],
+   [
+    "Programmable interrupt pins",
+    "BMI323: 2 channels (wiki)"
+   ],
+   [
+    "Measurement range",
+    "±2 g, ±4 g, ±8 g, ±16 g (wiki)"
+   ],
+   [
+    "ADC resolution",
+    "16-bit (wiki)"
+   ],
+   [
+    "Angular velocity range",
+    "±125, ±250, ±500, ±1000, ±2000 °/s (wiki)"
+   ],
+   [
+    "PCB size",
+    "32 mm × 27 mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "Power +",
+    "kind": "power",
+    "text": "Positive power supply (Input: 3.3–5 V) (wiki pin table: +).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "Power -",
+    "kind": "gnd",
+    "text": "Negative power supply (GND) (wiki pin table: -).",
+    "tags": []
+   },
+   {
+    "id": "C_R",
+    "name": "SCL / RXD",
+    "kind": "io",
+    "text": "Multifunction pin: SCL in I2C mode, RXD in UART mode (wiki pin table: C/R).",
+    "tags": []
+   },
+   {
+    "id": "D_T",
+    "name": "SDA / TXD",
+    "kind": "io",
+    "text": "Multifunction pin: SDA in I2C mode, TXD in UART mode (wiki pin table: D/T).",
+    "tags": []
+   },
+   {
+    "id": "INT1",
+    "name": "Interrupt 1",
+    "kind": "sig_out",
+    "text": "BMI323 Interrupt Output Pin 1 (wiki pin table: INT1).",
+    "tags": []
+   },
+   {
+    "id": "INT2",
+    "name": "Interrupt 2",
+    "kind": "sig_out",
+    "text": "BMI323 Interrupt Output Pin 2 (wiki pin table: INT2).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "bmi323_chip",
+    "name": "BMI323 IMU chip",
+    "text": "The 6-axis IMU chip, with a 16-bit ADC and two interrupt channels (wiki)."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives the I2C address as 0x4A by default, with 0x4B, 0x4C and 0x4D set by the address switch.",
+   "The wiki says the I2C/UART switch is saved when powered off, and the new mode takes effect after a restart.",
+   "The wiki gives a ±2 g to ±16 g measurement range and a 16-bit ADC."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "C_R",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "D_T",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0692 wiki",
+    "url": "https://wiki.dfrobot.com/sen0692/",
+    "used_for": "specs (DC 3.3–5 V, 3.1 mA, I2C / UART, 0x4A (default) / 0x4B / 0x4C / 0x4D, BMI323: 2 channels, ±2 g, ±4 g, ±8 g, ±16 g, 16-bit, ±125, ±250, ±500, ±1000, ±2000 °/s, 32 mm × 27 mm), pin table (+, -, C/R, D/T, INT1, INT2)"
+   }
+  ],
+  "model_notes": "Voltage, current, interface, addresses, ranges, ADC, angular range and PCB size are from the wiki's specification tables; the six pins and their order are from its pin table. The chip is a shape placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus for the BMI323",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_bmi323/scan_bmi323.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-imu-bmi323-gravity-sen0692/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-imu-bmi323-gravity-sen0692/model.glb"
+ }
+}

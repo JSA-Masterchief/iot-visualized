@@ -1,0 +1,50 @@
+{
+  "id": "esp32-greenhouse-controller",
+  "title": "Greenhouse controller",
+  "summary": "An ESP32 reads soil moisture, air temperature, humidity and light, runs a small pump when the soil is dry, and shows everything on a 128 x 32 OLED.",
+  "level": "advanced",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "soil", "id": "dfrobot-capacitive-soil-sen0193"},
+    {"ref": "air", "id": "bme280"},
+    {"ref": "light", "id": "bh1750"},
+    {"ref": "pumpsw", "id": "irlml2502"},
+    {"ref": "pump", "id": "adafruit-submersible-pump"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "status", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "soil:GND_1", "to": "J2_14"},
+    {"from": "soil:VCC", "to": "J2_1"},
+    {"from": "soil:SIG", "to": "J2_5"},
+    {"from": "air:VIN", "to": "J2_1"},
+    {"from": "air:GND", "to": "J2_14"},
+    {"from": "air:SCK", "to": "J3_3"},
+    {"from": "air:SDI", "to": "J3_6"},
+    {"from": "light:VIN", "to": "J2_1"},
+    {"from": "light:GND", "to": "J2_14"},
+    {"from": "light:SCL", "to": "J3_3"},
+    {"from": "light:SDA", "to": "J3_6"},
+    {"from": "oled:VIN", "to": "J2_1"},
+    {"from": "oled:GND", "to": "J3_7"},
+    {"from": "oled:SCL", "to": "J3_3"},
+    {"from": "oled:SDA", "to": "J3_6"},
+    {"from": "pumpsw:G", "to": "J2_9", "via": "100 Ohm"},
+    {"from": "pumpsw:S", "to": "J2_14"},
+    {"from": "pumpsw:D", "to": "pump:LEAD_A"},
+    {"from": "pump:LEAD_B", "to": "J2_1"},
+    {"from": "status:A", "to": "J2_10", "via": "220 Ohm"},
+    {"from": "status:K", "to": "J3_1"}
+  ],
+  "steps": [
+    "Wire the soil sensor first: VCC to 3V3 (J2_1), GND to GND (J2_14), SIG to GPIO34 (J2_5). GPIO34 is input only, which is all an analog sensor needs.",
+    "Wire the BME280 and the BH1750 light sensor to the shared I2C bus: SCL to GPIO22 (J3_3), SDA to GPIO21 (J3_6), both to 3V3 and GND. Leave the BME280 SDO pin open. Test each one before you go on.",
+    "Wire the OLED the same way (VIN to 3V3, SCL and SDA on the same bus). Install Adafruit SSD1306, Adafruit GFX Library, Adafruit BME280 Library, Adafruit Unified Sensor and BH1750, then upload. The screen should show four lines of readings.",
+    "Wire the pump switch: the MOSFET gate to GPIO25 (J2_9) through 100 Ohm, the source to GND, and the drain to the pump's LEAD_A. Connect the pump's LEAD_B to 3V3 (J2_1). The pump is rated 3 V and draws about 100 mA, so use the 3V3 pin for short tests only.",
+    "Calibrate the soil sensor. Hold it in air and note the 'raw' number the sketch prints. Put it in a glass of water and note the second number. Put both into SOIL_DRY and SOIL_WET.",
+    "Add the status LED: anode to GPIO26 (J2_10) through 220 Ohm, cathode to GND (J3_1). It lights while the pump runs.",
+    "Test the logic. Dry the soil sensor in the air. After the 60 second wait the pump runs for 4 seconds and the LED lights. Then the pump stays off for a minute even if the soil stays dry.",
+    "Next: never run the pump dry. Keep the pump submerged in water, and use a separate 3 V supply if the pump stalls the board. Change PUMP_MS and COOLDOWN_MS to suit your plants."
+  ],
+  "code": {"file": "code/esp32_greenhouse_controller/esp32_greenhouse_controller.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit BME280 Library", "Adafruit Unified Sensor", "BH1750", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

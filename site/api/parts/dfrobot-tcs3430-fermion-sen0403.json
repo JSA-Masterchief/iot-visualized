@@ -1,0 +1,139 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-tcs3430-fermion-sen0403",
+  "name": "DFRobot Fermion TCS3430 colour sensor (SEN0403)",
+  "category": "sensor",
+  "summary": "A 22 x 15 mm TCS3430 colour and light sensor with its own LED drive. It talks over I2C and has an interrupt output.",
+  "interfaces": [
+   "I2C",
+   "Interrupt"
+  ],
+  "specs": [
+   [
+    "Power supply",
+    "3.3V~5V (wiki)"
+   ],
+   [
+    "Operating current",
+    "<5mA (wiki)"
+   ],
+   [
+    "LED operating current",
+    "<15mA (wiki)"
+   ],
+   [
+    "I2C address",
+    "0x39 (wiki)"
+   ],
+   [
+    "Operating temperature range",
+    "-30 C~85 C (wiki)"
+   ],
+   [
+    "Dimension",
+    "22x15mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power+ (wiki pinout 1). Operating voltage 3.3V~5V (wiki specification table).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Power- (wiki pinout 2).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock line (wiki pinout 3).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data line (wiki pinout 4).",
+    "tags": []
+   },
+   {
+    "id": "LED",
+    "name": "LED",
+    "kind": "sig_in",
+    "text": "Drive LED (wiki pinout 5). Drives the module's LED for reflected-light readings. LED operating current <15mA (wiki).",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output (wiki pinout 6).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "colour_ic",
+    "name": "Colour sensor chip",
+    "text": "The TCS3430 chip that reads the colour channels from the lens window."
+   },
+   {
+    "id": "lens",
+    "name": "Light window",
+    "text": "The window the chip reads light through. Keep it clear of dust."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives an I2C address of 0x39 for this board. Scan the bus to confirm it before you write code.",
+   "The LED pin drives a light for reflective readings. Its current is limited to 15 mA (wiki), so do not connect it to a bare Uno pin with a load.",
+   "The wiki gives 3.3V to 5V, so this board can run from the Uno's 5V pin."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0403 TCS3430 Fermion colour sensor wiki",
+    "url": "https://wiki.dfrobot.com/sen0403/",
+    "used_for": "specs (3.3V~5V, <5mA, LED <15mA, 0x39, -30 C~85 C, 22x15mm), pinout table (1 +, 2 -, 3 SCL, 4 SDA, 5 LED, 6 INT)"
+   }
+  ],
+  "model_notes": "Board size (22 x 15 mm), supply, currents, I2C address, temperature range and the six pin names and order are from the wiki's specification table and pinout table. The colour chip and the light window are blocks placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus for the colour sensor",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_tcs3430/scan_tcs3430.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-tcs3430-fermion-sen0403/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-tcs3430-fermion-sen0403/model.glb"
+ }
+}

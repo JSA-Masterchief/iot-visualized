@@ -1,0 +1,40 @@
+{
+  "id": "esp32-bike-speedometer",
+  "title": "Bike speedometer and odometer",
+  "summary": "A hall sensor counts a magnet on a bike wheel. The ESP32 works out speed and trip distance, keeps the odometer in flash, and a button flips between three OLED pages.",
+  "level": "advanced",
+  "board": "sparkfun-thing-plus-esp32",
+  "parts": [
+    {"ref": "hall", "id": "dfrobot-digital-hall"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "btn", "id": "push-button"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "beat", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "hall:GND", "to": "GND"},
+    {"from": "hall:VCC", "to": "V3V3"},
+    {"from": "hall:SIG", "to": "GPIO13"},
+    {"from": "oled:VIN", "to": "V3V3"},
+    {"from": "oled:GND", "to": "GND"},
+    {"from": "oled:SCL", "to": "SCL"},
+    {"from": "oled:SDA", "to": "SDA"},
+    {"from": "btn:1a", "to": "GPIO27"},
+    {"from": "btn:2b", "to": "GND"},
+    {"from": "buzz:PLUS", "to": "GPIO33"},
+    {"from": "buzz:MINUS", "to": "GND"},
+    {"from": "beat:A", "to": "GPIO14", "via": "220 Ohm"},
+    {"from": "beat:K", "to": "GND"}
+  ],
+  "steps": [
+    "Glue one small magnet to a spoke of the wheel, and fix the hall sensor to the fork so the magnet passes within about 5 mm of its face once per turn.",
+    "Wire the hall sensor: GND to GND, VCC to 3V3 (the module takes 3.3 to 5 V), and SIG to GPIO13. The sensor's wiki gives no output level, so test it before you ride.",
+    "Wire the OLED on the I2C bus: VIN to 3V3, GND, SCL and SDA. Install Adafruit SSD1306 and Adafruit GFX Library, then upload with SparkFun Thing Plus ESP32 (esp32:esp32:esp32thing_plus).",
+    "Wire the button: one leg to GPIO27, the diagonal leg to GND. A short press changes the page. Hold it for 2 seconds to reset the trip distance.",
+    "Wire the buzzer (PLUS to GPIO33, MINUS to GND) and the blink LED (anode to GPIO14 through 220 Ohm, cathode to GND). The LED flashes on each wheel turn.",
+    "Spin the wheel by hand. The LED blinks and the speed page shows a value. If nothing changes, or the count goes up on the wrong edge, change FALLING to RISING in the attachInterrupt line.",
+    "Check the speed. Set WHEEL_MM to your wheel's circumference (700 x 23 C is about 2105 mm). Ride a known distance and compare the trip page.",
+    "Next: the odometer is saved in flash every 100 metres, so it survives a battery change. Add a page that shows the time since the last reset."
+  ],
+  "code": {"file": "code/esp32_bike_speedometer/esp32_bike_speedometer.ino", "fqbn": "esp32:esp32:esp32thing_plus", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

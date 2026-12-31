@@ -1,0 +1,160 @@
+{
+ "id": "m5-atomic-tfcard-base",
+ "name": "M5Stack Atomic TFCard Base",
+ "category": "module",
+ "summary": "A microSD card reader base for the Atom hosts: a self-ejecting slot that reads and writes TF cards up to 16 GB over SPI.",
+ "interfaces": [
+  "SPI"
+ ],
+ "camera": [
+  46.4,
+  72.0,
+  34
+ ],
+ "specs": [
+  [
+   "SKU",
+   "A135"
+  ],
+  [
+   "Supported type",
+   "16GB FAT/FAT32 microSD"
+  ],
+  [
+   "Product Size",
+   "48 x 24 x 18mm"
+  ],
+  [
+   "Product Weight",
+   "8.8g"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V on the Atomic bus (docs PinMap, bus position 1).",
+   "tags": [
+    "bus pin 1"
+   ],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "NC_2",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Bus position 2: not connected on this base (docs PinMap: blank or NC).",
+   "tags": []
+  },
+  {
+   "id": "NC_3",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Bus position 3: not connected on this base (docs PinMap: blank or NC).",
+   "tags": []
+  },
+  {
+   "id": "NC_4",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Bus position 4: not connected on this base (docs PinMap: blank or NC).",
+   "tags": []
+  },
+  {
+   "id": "SPI_MOSI",
+   "name": "SPI_MOSI",
+   "kind": "io",
+   "text": "SPI data to the card (docs PinMap, bus position 5).",
+   "tags": [
+    "bus pin 5"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V on the Atomic bus (docs PinMap, bus position 6). The Atom host supplies it.",
+   "tags": [
+    "bus pin 6"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SPI_CLK",
+   "name": "SPI_CLK",
+   "kind": "io",
+   "text": "SPI clock to the card (docs PinMap, bus position 7).",
+   "tags": [
+    "bus pin 7"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground on the Atomic bus (docs PinMap, bus position 8).",
+   "tags": [
+    "bus pin 8"
+   ]
+  },
+  {
+   "id": "SPI_MISO",
+   "name": "SPI_MISO",
+   "kind": "io",
+   "text": "SPI data from the card (docs PinMap, bus position 9).",
+   "tags": [
+    "bus pin 9"
+   ],
+   "drives_v": 0
+  }
+ ],
+ "parts": [
+  {
+   "id": "slot",
+   "name": "microSD card slot",
+   "text": "The self-ejecting TF (microSD) card slot (docs: Atomic TF-Card Reader)."
+  },
+  {
+   "id": "eject",
+   "name": "Eject mechanism",
+   "text": "The push-to-eject part of the slot (docs: self-ejecting card slot)."
+  }
+ ],
+ "gotchas": [
+  "The docs support FAT and FAT32 cards up to 16GB. Larger cards are not listed as supported.",
+  "The docs' PinMap leaves bus positions 2, 3 and 4 blank: no signal is used there."
+ ],
+ "model_notes": "Overall size 48 x 24 x 18 mm is exact, from the docs Product Size. The nine Atomic-Bus pins are the docs' PinMap table in its order (odd numbers on the right, even on the left; the docs leave the top-left position blank). Their spacing and the parts on the board are placed by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Atomic TFCard Base",
+   "url": "https://docs.m5stack.com/en/atom/Atomic_TFCard_Base",
+   "used_for": "SKU, Product Size, specifications and the Atomic-Bus PinMap table read from this page"
+  }
+ ],
+ "code": {
+  "title": "Atomic TFCard Base: write and read a file on a microSD card",
+  "fqbn": "esp32:esp32:esp32",
+  "libraries": [],
+  "file": "code/atomic_tfcard_file/atomic_tfcard_file.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "esp32-devkitc:J2_1"
+  },
+  {
+   "pin": "GND",
+   "to": "esp32-devkitc:J3_1"
+  }
+ ]
+}

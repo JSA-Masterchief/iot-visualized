@@ -1,0 +1,184 @@
+{
+ "id": "dfrobot-cl2-gas-sen0468",
+ "name": "DFRobot Gravity smart Cl2 gas sensor (SEN0468)",
+ "category": "sensor",
+ "summary": "A smart Cl2 gas sensor on a 37 x 32 mm adapter. It reads chlorine from 0 to 20 ppm. It gives calibrated I2C or UART data, and the raw probe voltage V0 on a second header.",
+ "interfaces": [
+  "I2C",
+  "UART",
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Detection gas",
+   "Cl2 (wiki SKU table, SEN0468)"
+  ],
+  [
+   "Detection range",
+   "(0-20)ppm (wiki)"
+  ],
+  [
+   "Resolution",
+   "0.1ppm (wiki)"
+  ],
+  [
+   "V0 voltage output range",
+   "(2-0)V (wiki)"
+  ],
+  [
+   "Vout1",
+   "1.3V@10ppm (wiki)"
+  ],
+  [
+   "Response time (T90)",
+   "≤60S (wiki)"
+  ],
+  [
+   "Working voltage",
+   "3.3 - 5.5 V DC (wiki)"
+  ],
+  [
+   "Working current",
+   "< 5 mA (wiki)"
+  ],
+  [
+   "Detection error",
+   "±10% of output value or ±5% of full scale (wiki)"
+  ],
+  [
+   "Working temperature",
+   "−20 °C to 50 °C (wiki)"
+  ],
+  [
+   "Working humidity",
+   "15–90% RH (non-condensing) (wiki)"
+  ],
+  [
+   "Adapter plate size",
+   "37 × 32 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D_T",
+   "name": "I2C SDA / UART TX",
+   "kind": "io",
+   "text": "I2C data line SDA / UART data transmitting-TX (wiki Gravity pin 1).",
+   "tags": []
+  },
+  {
+   "id": "C_R",
+   "name": "I2C SCL / UART RX",
+   "kind": "io",
+   "text": "I2C clock line SCL / UART data receiving-RX (wiki Gravity pin 2).",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "GND (wiki Gravity pin 3).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "Power +",
+   "kind": "power",
+   "text": "Power supply + (3.3-5V compatible) (wiki Gravity pin 4).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "AD_VCC",
+   "name": "Power +",
+   "kind": "power",
+   "text": "Positive power supply (3.3-5V compatible) (wiki additional pin 1: VCC).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "AD_GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "GND negative power supply (wiki additional pin 2: GND).",
+   "tags": []
+  },
+  {
+   "id": "V0",
+   "name": "Raw probe voltage",
+   "kind": "analog",
+   "text": "The raw voltage output of the gas probe (wiki additional pin 3: V0). Develop your own conversion from the original output.",
+   "tags": []
+  },
+  {
+   "id": "ALA",
+   "name": "Threshold alarm",
+   "kind": "sig_out",
+   "text": "Threshold alarm: the threshold is set through the API, and the pin goes high when the value exceeds it (wiki additional pin 4: ALA).",
+   "tags": []
+  },
+  {
+   "id": "NA",
+   "name": "Reserved",
+   "kind": "io",
+   "text": "Reserve custom pins (wiki additional pin 5: NA). Contact the maker for custom functions.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "probe",
+   "name": "Gas probe",
+   "text": "The gas sensing element for Cl2. The wiki says different probes are needed for different gases."
+  },
+  {
+   "id": "gas_chip",
+   "name": "Signal chip",
+   "text": "The circuit that turns the probe signal into calibrated I2C or UART data and the raw V0 output."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the analog V0 is the original uncalibrated probe voltage. The UART and I2C data is factory calibrated, and the wiki recommends it unless you need the raw voltage.",
+  "The wiki gives the detection range of this probe as (0-20)ppm with a resolution of 0.1ppm. Check the probe's SKU before you read it as a different gas.",
+  "The wiki gives a working temperature of −20 °C to 50 °C and a working humidity of 15–90% RH, non-condensing."
+ ],
+ "model_notes": "Voltage, current, output, error, temperature, humidity and adapter size are from the wiki's shared specification table. The detection range, resolution, V0 range, Vout1 and response time are from the wiki's per-SKU table for this probe. The nine pins are the two headers in the wiki's pinout tables. The probe and chip are shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0468 wiki",
+   "url": "https://wiki.dfrobot.com/sen0468/",
+   "used_for": "specs (3.3 - 5.5 V DC, < 5 mA, I2C, UART, 0-3 V, −20 °C to 50 °C, 15–90% RH, 37 × 32 mm; Cl2 row (0-20)ppm, 0.1ppm, (2-0)V, 1.3V@10ppm, ≤60S), Gravity pinout table (D/T, C/R, -, +) and additional pinout table (VCC, GND, V0, ALA, NA)"
+  }
+ ],
+ "code": {
+  "title": "Read the raw probe voltage V0 on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_gas_v0/read_gas_v0.ino"
+ },
+ "wiring": [
+  {
+   "pin": "AD_VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "AD_GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "V0",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

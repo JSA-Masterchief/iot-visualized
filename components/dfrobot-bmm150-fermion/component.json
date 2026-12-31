@@ -1,0 +1,156 @@
+{
+ "id": "dfrobot-bmm150-fermion",
+ "name": "DFRobot Fermion BMM150 triaxial magnetometer (SEN0419)",
+ "category": "sensor",
+ "summary": "A BMM150 three-axis magnetometer for compass headings. It reads magnetic fields of +/-1300 uT in x and y and +/-2047 uT in z, over I2C or SPI, on a 3.3 V supply.",
+ "interfaces": [
+  "I2C",
+  "SPI",
+  "Interrupt"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Power supply",
+   "3.3V (wiki)"
+  ],
+  [
+   "Temperature range",
+   "-40~85 C (wiki)"
+  ],
+  [
+   "Digital interface",
+   "I2C/SPI (wiki)"
+  ],
+  [
+   "Resolution",
+   "0.3uT (wiki)"
+  ],
+  [
+   "Zero-B offset",
+   "+/-40uT/+/-2uT (software optimized) (wiki)"
+  ],
+  [
+   "Non-linearity",
+   "<1%FS (wiki)"
+  ],
+  [
+   "Magnetic range",
+   "+/-1300uT (x,y-axis), +/-2047uT (z-axis) (wiki)"
+  ],
+  [
+   "Average current consumption",
+   "170 uA (low power preset); 500 uA (normal mode) (wiki)"
+  ],
+  [
+   "Low noise",
+   "0.3-1.4uT (wiki)"
+  ],
+  [
+   "Magnetometer heading accuracy",
+   "30uT horizontal geomagnetic field component, +/-2.5 deg (wiki)"
+  ],
+  [
+   "Start-up time",
+   "3ms (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "3.3V power input (wiki pin 1: 3.3V Power Input). Only 3.3 V input is allowed (wiki note).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "io",
+   "text": "Clock line (wiki pin 2). Outputs are 3.3 V (wiki note).",
+   "tags": []
+  },
+  {
+   "id": "SDI",
+   "name": "SDI",
+   "kind": "io",
+   "text": "SPI/I2C data line, input (wiki pin 3).",
+   "tags": []
+  },
+  {
+   "id": "SDO",
+   "name": "SDO",
+   "kind": "io",
+   "text": "SPI/I2C data line, output (wiki pin 4). Outputs are 3.3 V (wiki note).",
+   "tags": []
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "ctl",
+   "text": "SPI chip select; in I2C mode the wiki's table lists it as I2C ground (wiki pin 5).",
+   "tags": []
+  },
+  {
+   "id": "PS",
+   "name": "PS",
+   "kind": "ctl",
+   "text": "Selects the communication protocol (wiki pin 6).",
+   "tags": []
+  },
+  {
+   "id": "DRDY",
+   "name": "DRDY",
+   "kind": "sig_out",
+   "text": "Data receiving/transmitting ready status (wiki pin 7).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt pin (wiki pin 8).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "mag_chip",
+   "name": "Magnetometer chip",
+   "text": "The BMM150 three-axis magnetic sensor. Its field range is +/-1300 uT in x and y."
+  }
+ ],
+ "gotchas": [
+  "The wiki's note says only 3.3 V input is allowed, and all data outputs are 3.3 V. Do not connect it to a 5 V supply or wire its I2C or SPI lines straight to a 5 V Uno.",
+  "The wiki's pin table lists eight pins and no GND pin. Find the ground pad on your board before you wire it; the example wires only the supply.",
+  "The board outline here is a placeholder; the wiki page gives no size."
+ ],
+ "model_notes": "Supply, temperature range, interfaces, resolution, offsets, non-linearity, magnetic range, current, noise, heading accuracy, start-up and the eight pin names and numbers are from the wiki's specification table and pinout table. The wiki's pin table lists no GND, so the model draws no ground pin. The board outline is a PLACEHOLDER. The chip is a block placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0419 BMM150 Fermion magnetometer wiki",
+   "url": "https://wiki.dfrobot.com/sen0419/",
+   "used_for": "specs (3.3V, -40~85 C, I2C/SPI, 0.3uT, +/-40uT/+/-2uT, <1%FS, +/-1300uT (x,y-axis), +/-2047uT (z-axis), 170 uA, 500 uA, 0.3-1.4uT, 30uT, +/-2.5 deg, 3ms), pinout table (1 VCC 3.3V Power Input, 2 SCK, 3 SDI, 4 SDO, 5 CS, 6 PS, 7 DRDY, 8 INT), note (only 3.3V input allowed)"
+  }
+ ],
+ "code": {
+  "title": "Power the BMM150 from 3V3",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/power_bmm150/power_bmm150.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:3V3"
+  }
+ ]
+}

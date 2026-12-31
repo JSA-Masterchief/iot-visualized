@@ -1,0 +1,142 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-ky-052",
+  "name": "Joy-IT KY-052 BMP280 pressure and temperature module (SEN-KY052)",
+  "category": "sensor",
+  "summary": "A BMP280 air pressure and temperature sensor board for 3.3 V systems, with both I2C and SPI pins. Pressure also gives you altitude.",
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Model",
+    "BMP280 (datasheet)"
+   ],
+   [
+    "Supply voltage",
+    "3.3 V (datasheet)"
+   ],
+   [
+    "Logic level",
+    "3.3 V (datasheet)"
+   ],
+   [
+    "Interface",
+    "I2C (0x76, 0x77), SPI (datasheet)"
+   ],
+   [
+    "Supply current",
+    "2.7 uA @ 1 Hz sampling rate (datasheet)"
+   ],
+   [
+    "Air pressure range",
+    "300 - 1100 hPa (datasheet)"
+   ],
+   [
+    "Relative accuracy",
+    "+-0.12 hPa (datasheet)"
+   ],
+   [
+    "Absolute accuracy",
+    "+-1 hPa (datasheet)"
+   ],
+   [
+    "Temperature range",
+    "-40 to 85 C (datasheet)"
+   ],
+   [
+    "Temperature accuracy",
+    "+-1 C (datasheet)"
+   ],
+   [
+    "Dimensions",
+    "15.5 x 12 x 2.7 mm (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply (manual I2C wiring: 3.3 V). Datasheet supply voltage 3.3 V.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock; in SPI mode the same pin is SCLK (manual SPI wiring table: SCLK to SCL).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data; in SPI mode the same pin is MOSI (manual SPI wiring table: MOSI to SDA).",
+    "tags": []
+   },
+   {
+    "id": "CSB",
+    "name": "CSB",
+    "kind": "sig_in",
+    "text": "Chip select. The manual ties it to 3.3 V for I2C and drives it from a GPIO (Pin 29) for SPI.",
+    "tags": []
+   },
+   {
+    "id": "SDO",
+    "name": "SDO",
+    "kind": "io",
+    "text": "SPI data out (MISO). In I2C mode the manual ties it to 3.3 V; the datasheet lists I2C addresses 0x76 and 0x77.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "bmp280_chip",
+    "name": "BMP280 sensor",
+    "text": "The pressure and temperature sensor can (datasheet: BMP280)."
+   }
+  ],
+  "gotchas": [
+   "This is a 3.3 V module: the datasheet gives a 3.3 V supply and 3.3 V logic. An Uno's 5 V I2C lines are too high, so use a 3.3 V board or a level shifter. No Uno wiring is given for that reason.",
+   "For I2C the manual connects VCC, SDO and CSB to 3.3 V together. Leaving CSB floating can put the chip in SPI mode.",
+   "The altitude in Joy-IT's example is only right if you enter the sea-level pressure (QNH) of your location in the code (manual).",
+   "The manual's examples are for the Raspberry Pi with an Adafruit CircuitPython library."
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT KY-052 manual (SEN-KY052)",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-KY052/SEN-KY052_Manual_2024-04-10.pdf",
+    "used_for": "pin labels in the I2C and SPI wiring pictures and tables"
+   },
+   {
+    "label": "Joy-IT KY-052 datasheet (SEN-KY052)",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-KY052/SEN-KY052_Datasheet_2021-10-21.pdf",
+    "used_for": "specs (BMP280, 3.3 V, I2C 0x76/0x77, SPI, ranges, accuracy, dimensions)"
+   }
+  ],
+  "model_notes": "Pin order (VCC, GND, SCL, SDA, CSB, SDO) is the label order in the manual's two wiring pictures (page 3). Specs and the 15.5 x 12 mm size are from the datasheet; the 2.7 mm height is from the same list. The sensor can is placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+  "code": {
+   "title": "Find the BMP280 at 0x76 or 0x77 and read its ID",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/bmp280_scan/bmp280_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-052/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-052/model.glb"
+ }
+}

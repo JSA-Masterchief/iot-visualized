@@ -1,0 +1,134 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-mosfet-driver",
+  "name": "MOSFET driver for motors, solenoids and LEDs (Adafruit, STEMMA JST PH)",
+  "category": "module",
+  "summary": "An AO3406 N-channel MOSFET switch with a flyback diode that switches a load to ground, with a STEMMA JST PH input port, output terminal blocks and signal and power LEDs.",
+  "interfaces": [
+   "GPIO",
+   "power"
+  ],
+  "specs": [
+   [
+    "Supply",
+    "V+ rated 3V to 30V (guide)"
+   ],
+   [
+    "Signal",
+    "In between 2.5V and 20V (guide)"
+   ],
+   [
+    "Load",
+    "up to 1.5 A continuous, 3 A peak (guide)"
+   ],
+   [
+    "JST PH connector",
+    "rated 2 A continuous (guide)"
+   ],
+   [
+    "Board",
+    "25.4mm x 17.7mm x 7.2mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "VPLUS",
+    "name": "V+",
+    "kind": "power",
+    "text": "Power for the load, rated 3V to 30V (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     30.0
+    ]
+   },
+   {
+    "id": "In",
+    "name": "In",
+    "kind": "sig_in",
+    "text": "Signal input: when high (2.5V to 20V) Out is switched to ground (guide).",
+    "tags": []
+   },
+   {
+    "id": "Out",
+    "name": "Out",
+    "kind": "analog",
+    "text": "Output switched to ground when In is high: up to 1.5 A continuous, 3 A peak (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "fet",
+    "name": "AO3406 MOSFET (Eagle file Q1)",
+    "text": "The AO3406 N-channel MOSFET (Eagle file Q1)."
+   },
+   {
+    "id": "diode",
+    "name": "Flyback diode (Eagle file D3)",
+    "text": "The 1N400x / SM4002 diode that protects against inductive kickback (Eagle file D3)."
+   },
+   {
+    "id": "jst",
+    "name": "JST PH 3-pin port (Eagle file X4)",
+    "text": "The STEMMA JST PH port with V+, GND and In (guide)."
+   }
+  ],
+  "gotchas": [
+   "Out is switched to ground when In is high: the load goes between V+ (the + terminal) and Out (the - terminal) (guide).",
+   "You can use a V+ much higher than the signal voltage: even with a 3V microcontroller, V+ can be up to 30V (guide).",
+   "The JST PH connector is only rated for 2 Amps continuous (guide).",
+   "The red Sig LED shows when the load is triggered and the green ON LED shows power; each has a back jumper to cut (guide).",
+   "The two output terminal blocks are drawn as pads, not listed as pins: one is connected to power (+), the other to Out (-) (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "VPLUS",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "In",
+    "to": "arduino-uno-r3:D5"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5648: Adafruit MOSFET Driver - For Motors, Solenoids, LEDs, etc - STEMMA JST PH 2mm",
+    "url": "https://www.adafruit.com/product/5648",
+    "used_for": "AO3406 MOSFET switch, board dimensions"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit MOSFET Driver: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-mosfet-driver/pinouts",
+    "used_for": "V+, GND, In, Out, ratings, terminal blocks, LEDs"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-MOSFET-Driver-STEMMA-PCB, Adafruit MOSFET Driver STEMMA Breakout.brd)",
+    "url": "https://github.com/adafruit/Adafruit-MOSFET-Driver-STEMMA-PCB",
+    "used_for": "board outline, holes, the 4-pin header (labels from the guide and Eagle nets), the terminal block and the MOSFET position"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-MOSFET-Driver-STEMMA-PCB (Adafruit MOSFET Driver STEMMA Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names where the silkscreen is drawn as shapes.",
+  "code": {
+   "title": "Switch a load on and off",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/mosfet_driver_blink/mosfet_driver_blink.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-mosfet-driver/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-mosfet-driver/model.glb"
+ }
+}

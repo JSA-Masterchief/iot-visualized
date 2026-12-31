@@ -1,0 +1,133 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-pir-breakout-1ua",
+  "name": "SparkFun PIR breakout 1 uA (EKMB1107112)",
+  "category": "sensor",
+  "summary": "A motion detector for a small area: a Panasonic infrared PIR sensor on a three-pin board that gives a digital output when it sees movement.",
+  "interfaces": [
+   "Digital"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Operating voltage",
+    "2.3 V to 4.0 V (product page)"
+   ],
+   [
+    "Standby current",
+    "1 uA (product page)"
+   ],
+   [
+    "Detection",
+    "5 m detection distance, 90 x 90 degree area (product page)"
+   ],
+   [
+    "Board",
+    "0.50 in x 0.85 in (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "sig_out",
+    "text": "Digital output of the PIR: high while motion is detected. The sensor datasheet gives the output at least VDD minus 0.5 V (guide).",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "Supply in (schematic net 3.3V): 2.3 V to 4.0 V (product page).",
+    "tags": [],
+    "accepts": [
+     2.3,
+     4.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "EKMB1107112",
+    "text": "The Panasonic EKMB1107112 PIR motion sensor (guide)."
+   }
+  ],
+  "gotchas": [
+   "This is the 1 uA version, best for battery use; its detection range is a little shorter than the 170 uA version (guide). Its supply must stay at or below 4.0 V.",
+   "After power-up the sensor needs a settling time before OUT means anything: 30 s for the 170 uA sensor, and 25 s typical with up to 210 s for the 1 uA sensor (guide).",
+   "OUT is high while the sensor sees motion. It has no I2C and no address; for those use the Qwiic PIR.",
+   "The sensitivity of PIR sensors depends on the room, so test the board where it will be used (product page)."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "OUT",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 17373: SparkFun PIR breakout 1 uA (EKMB1107112)",
+    "url": "https://www.sparkfun.com/products/17373",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/sparkfun-pir-breakout-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_PIR_Breakout.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_PIR_Breakout/e1c86b1847447b501164085ba2aaa37a6c01d97a/Hardware/SparkFun_PIR_Breakout.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: SparkFun_PIR_Breakout",
+    "url": "https://github.com/sparkfun/SparkFun_PIR_Breakout",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "Panasonic EKMB110711x spec sheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/c/e/8/7/5/EKMB110711x_Spec.pdf",
+    "used_for": "sensor characteristics"
+   },
+   {
+    "label": "SparkFun PIR Breakout Eagle schematic",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_PIR_Breakout/e1c86b1847447b501164085ba2aaa37a6c01d97a/Hardware/SparkFun_PIR_Breakout.sch",
+    "used_for": "net names of the three pins (GND, PIR_OUT, 3.3V)"
+   },
+   {
+    "label": "SparkFun PIR Breakout schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/a/b/3/8/7/SparkFun_PIR_Breakout-Schematic.pdf",
+    "used_for": "board circuit"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_PIR_Breakout.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The PIR sensor is drawn as a box with a dome lens approximation.",
+  "code": {
+   "title": "Read the PIR output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_pir/read_pir.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-pir-breakout-1ua/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-pir-breakout-1ua/model.glb"
+ }
+}

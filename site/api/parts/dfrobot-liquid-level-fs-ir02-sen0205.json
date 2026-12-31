@@ -1,0 +1,157 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-liquid-level-fs-ir02-sen0205",
+  "name": "DFRobot Gravity photoelectric liquid level sensor FS-IR02 (SEN0205)",
+  "category": "sensor",
+  "summary": "A photoelectric liquid level sensor with a probe on a cable. An infrared beam in the probe tip reflects differently in air and in liquid, so the output tells the two apart without touching the liquid.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Model",
+    "FS-IR02 (wiki)"
+   ],
+   [
+    "Type",
+    "Photoelectric Liquid Level Sensor (wiki)"
+   ],
+   [
+    "Operating voltage",
+    "5V DC (wiki)"
+   ],
+   [
+    "Output current",
+    "12mA (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "- 25 ~ 105 C (wiki)"
+   ],
+   [
+    "Low level output",
+    "< 0.1 V (wiki)"
+   ],
+   [
+    "High level output",
+    "> 4.6 V (wiki)"
+   ],
+   [
+    "Liquid level detection accuracy",
+    "+/-0.5 mm (wiki)"
+   ],
+   [
+    "Material",
+    "Polycarbonate (wiki)"
+   ],
+   [
+    "Life",
+    "50,000 hours (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "LGND1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Probe ground, left connector pin 1 (wiki pin mapping: Left_1 GND, Probe_GND).",
+    "tags": []
+   },
+   {
+    "id": "LGND2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Probe ground, left connector pin 2 (wiki pin mapping: Left_2 GND, Probe_GND).",
+    "tags": []
+   },
+   {
+    "id": "LVCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Probe supply, left connector pin 3 (wiki pin mapping: Left_3 VCC, Probe_VCC). The wiki gives 5V DC for the operating voltage.",
+    "tags": [],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "LIN",
+    "name": "IN",
+    "kind": "sig_in",
+    "text": "Signal input from the probe, left connector pin 4 (wiki pin mapping: Left_4 IN, Signal Input).",
+    "tags": []
+   },
+   {
+    "id": "ROUT",
+    "name": "OUT",
+    "kind": "sig_out",
+    "text": "Signal output, right connector pin 1 (wiki pin mapping: Right_1 OUT, Signal Output). Low below 0.1 V and high above 4.6 V (wiki).",
+    "tags": [],
+    "drives_v": 4.6
+   },
+   {
+    "id": "RVCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Output-side VCC, right connector pin 2 (wiki pin mapping: Right_2 VCC).",
+    "tags": [],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "RGND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Output-side GND, right connector pin 3 (wiki pin mapping: Right_3 GND).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "level_chip",
+    "name": "Signal chip",
+    "text": "The chip that reads the probe's infrared return and sets the output level. The probe and cable are not drawn."
+   }
+  ],
+  "gotchas": [
+   "The wiki's spec gives the output as below 0.1 V low and above 4.6 V high. Read it as a digital level.",
+   "The wiki's page does not say which output level means liquid is present. Test it in air and in water once before you rely on it.",
+   "The probe connects to the left connector on the board. The cable's four wires (red GND, yellow GND, blue VCC, white OUT) are not drawn as pins here."
+  ],
+  "wiring": [
+   {
+    "pin": "RVCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "RGND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "ROUT",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0205 FS-IR02 liquid level sensor wiki",
+    "url": "https://wiki.dfrobot.com/sen0205/",
+    "used_for": "specs (FS-IR02, 5V DC, 12mA, - 25 ~ 105 C, < 0.1 V, > 4.6 V, +/-0.5 mm, Polycarbonate, 50,000 hours), pin mapping (Left_1 GND, Left_2 GND, Left_3 VCC, Left_4 IN, Right_1 OUT, Right_2 VCC, Right_3 GND)"
+   }
+  ],
+  "model_notes": "Model, type, supply, output current, temperature range, output levels, accuracy, material and life are from the wiki's specification table. The seven pins are from the wiki's pin mapping table (Left_1 to Left_4, Right_1 to Right_3). The board outline is a PLACEHOLDER. The chip is a block placed by eye.",
+  "code": {
+   "title": "Read the liquid level output",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_level/read_level.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-liquid-level-fs-ir02-sen0205/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-liquid-level-fs-ir02-sen0205/model.glb"
+ }
+}

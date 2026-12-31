@@ -1,0 +1,43 @@
+{
+  "id": "pico-line-follower-tt",
+  "title": "Two-sensor line follower car",
+  "summary": "Two line sensors under the front of a car steer it along a dark line. A TB6612 drives two TT gearmotors, and a buzzer chirps when the car loses the line and searches for it.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "left_eye", "id": "dfrobot-line-tracking"},
+    {"ref": "right_eye", "id": "dfrobot-line-tracking"},
+    {"ref": "driver", "id": "dfrobot-tb6612-dri0044"},
+    {"ref": "left_motor", "id": "adafruit-tt-motor"},
+    {"ref": "right_motor", "id": "adafruit-tt-motor"},
+    {"ref": "beep", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "left_eye:VCC", "to": "3V3"},
+    {"from": "left_eye:GND", "to": "GND_3"},
+    {"from": "left_eye:SIG", "to": "GP14"},
+    {"from": "right_eye:VCC", "to": "3V3"},
+    {"from": "right_eye:GND", "to": "GND_3"},
+    {"from": "right_eye:SIG", "to": "GP15"},
+    {"from": "driver:VCC", "to": "3V3"},
+    {"from": "driver:VM", "to": "VSYS"},
+    {"from": "driver:GND_1", "to": "GND_8"},
+    {"from": "driver:GND_2", "to": "GND_8"},
+    {"from": "driver:DIR1", "to": "GP10"},
+    {"from": "driver:PWM1", "to": "GP11"},
+    {"from": "driver:DIR2", "to": "GP12"},
+    {"from": "driver:PWM2", "to": "GP13"},
+    {"from": "beep:PLUS", "to": "GP16"},
+    {"from": "beep:MINUS", "to": "GND_8"}
+  ],
+  "steps": [
+    "Mount the two line sensors at the front, about 1 to 2 cm above the floor, one over each side of the line. Their range is only 1 to 2 cm.",
+    "Wire the line sensors: VCC to 3V3 (pin 36), GND to GND (pin 3), SIG to GP14 (pin 19) for the left one and GP15 (pin 20) for the right one.",
+    "Wire the TB6612: VCC to 3V3, VM to VSYS (pin 39), GND to GND (pin 8) on both GND pins. Channel 1 is the left motor: DIR1 to GP10 (pin 14), PWM1 to GP11 (pin 15), motor on M1 and M1N. Channel 2 is the right motor: DIR2 to GP12 (pin 16), PWM2 to GP13 (pin 17), motor on M2 and M2N.",
+    "Wire the buzzer: PLUS to GP16 (pin 21), MINUS to GND (pin 8). Install no libraries. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload.",
+    "Hold the car over the line with the sensors on it. Open the Serial Monitor at 115200 baud: the readings show which sensor sees the line. Check which level your sensor reads on the line and change LINE_ON if it is the other way round.",
+    "Put the car on the line and power it. It steers to keep both sensors on the line. When both lose it, the car searches and the buzzer chirps.",
+    "Next: change TURN_SPEED and BASE_SPEED to find the fastest speed that still follows the curves of your track."
+  ],
+  "code": {"file": "code/line_follower/line_follower.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": []}
+}

@@ -1,0 +1,43 @@
+{
+  "id": "pico-robot-car-tof",
+  "title": "Obstacle-avoiding robot car with a laser range sensor",
+  "summary": "A TB6612 driver runs two TT gear motors. A VL53L0X looks ahead, and when something is closer than 15 cm the car backs up, turns and carries on.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "driver", "id": "dfrobot-tb6612-dri0044"},
+    {"ref": "left", "id": "adafruit-tt-motor"},
+    {"ref": "right", "id": "adafruit-tt-motor"},
+    {"ref": "eye", "id": "vl53l0x"},
+    {"ref": "start", "id": "push-button"},
+    {"ref": "beep", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "driver:VCC", "to": "3V3"},
+    {"from": "driver:VM", "to": "VSYS"},
+    {"from": "driver:GND_1", "to": "GND_3"},
+    {"from": "driver:GND_2", "to": "GND_8"},
+    {"from": "driver:DIR1", "to": "GP10"},
+    {"from": "driver:PWM1", "to": "GP11"},
+    {"from": "driver:DIR2", "to": "GP12"},
+    {"from": "driver:PWM2", "to": "GP13"},
+    {"from": "eye:VIN", "to": "3V3"},
+    {"from": "eye:GND", "to": "GND_13"},
+    {"from": "eye:SCL", "to": "GP5"},
+    {"from": "eye:SDA", "to": "GP4"},
+    {"from": "start:1a", "to": "GP14"},
+    {"from": "start:2b", "to": "GND_18"},
+    {"from": "beep:PLUS", "to": "GP15"},
+    {"from": "beep:MINUS", "to": "GND_18"}
+  ],
+  "steps": [
+    "Wire the driver: VCC to 3V3 (logic), VM to VSYS (pin 39, the 5 V input rail that feeds the motors). Connect GND to GND on both GND pins. DIR1 to GP10, PWM1 to GP11, DIR2 to GP12, PWM2 to GP13.",
+    "Connect each TT motor to its channel: the left motor to M1 and M1N, the right motor to M2 and M2N. Swap the two wires of one motor if it turns backwards when DIR is high.",
+    "Wire the VL53L0X: VIN to 3V3, GND to GND (pin 13), SCL to GP5 (pin 7), SDA to GP4 (pin 6). Mount it on the front of the car, looking forward.",
+    "Wire the start button: leg 1a to GP14 (pin 19), leg 2b to GND (pin 18). Wire the buzzer: PLUS to GP15 (pin 20), MINUS to GND (pin 18).",
+    "Install the Adafruit_VL53L0X library. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload. Lift the car's wheels and press the button: both wheels should turn forward.",
+    "Put the car on the floor and press the button again. It drives forward until the sensor sees something within 150 mm, then backs up, turns and keeps going.",
+    "Next: change AVOID_MM or the turn time in the sketch. A bigger turn time makes the car swing wider around a chair leg."
+  ],
+  "code": {"file": "code/robot_car_tof/robot_car_tof.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit_VL53L0X"]}
+}

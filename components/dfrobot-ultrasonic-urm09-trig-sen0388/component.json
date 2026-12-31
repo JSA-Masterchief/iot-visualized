@@ -1,0 +1,124 @@
+{
+ "id": "dfrobot-ultrasonic-urm09-trig-sen0388",
+ "name": "DFRobot Gravity URM09 ultrasonic distance sensor, trigger/echo (SEN0388)",
+ "category": "sensor",
+ "summary": "A 47 x 22 mm URM09 ultrasonic distance sensor on a single digital pin, shared for trigger and echo. It measures 2 to 500 cm at 1 cm resolution.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3~5.5V DC (wiki)"
+  ],
+  [
+   "Max instantaneous working current",
+   "<20mA (wiki)"
+  ],
+  [
+   "Operating temperature range",
+   "-10℃～＋70℃ (wiki)"
+  ],
+  [
+   "Effective ranging range",
+   "2cm～500cm (wiki)"
+  ],
+  [
+   "Resolution",
+   "1cm (wiki)"
+  ],
+  [
+   "Accuracy",
+   "1% (wiki)"
+  ],
+  [
+   "Acoustic frequency",
+   "40±2KHz (wiki)"
+  ],
+  [
+   "Ranging frequency",
+   "25Hz (wiki)"
+  ],
+  [
+   "Max dimension",
+   "47×22mm/1.85×0.87” (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "Ground",
+   "kind": "gnd",
+   "text": "Ground (wiki pin 1: -).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "Power input",
+   "kind": "power",
+   "text": "Power Input (3.3V-5.5V) (wiki pin 2: +).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Trigger / echo",
+   "kind": "io",
+   "text": "Digital IO (TRIG/ECHO multiplexing, internally pulled-down) (wiki pin 3: D).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "transducer_a",
+   "name": "Transmitter",
+   "text": "The 40 kHz ultrasonic transmitter (wiki: acoustic frequency 40±2KHz)."
+  },
+  {
+   "id": "transducer_b",
+   "name": "Receiver",
+   "text": "The ultrasonic receiver for the echo."
+  }
+ ],
+ "gotchas": [
+  "The wiki says D is both the trigger and the echo pin, so the sketch sends a trigger and then reads the same pin.",
+  "The wiki gives a ranging frequency of 25Hz, so wait at least about 40 ms between readings.",
+  "The wiki gives an effective range of 2cm to 500cm at 1cm resolution."
+ ],
+ "model_notes": "Voltage, current, temperature, range, resolution, accuracy, frequency and size are from the wiki's specification table; the three numbered pins are from its pinout table. The transducers are shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0388 wiki",
+   "url": "https://wiki.dfrobot.com/sen0388/",
+   "used_for": "specs (3.3~5.5V DC, <20mA, -10℃～＋70℃, 2cm～500cm, 1cm, 1%, 40±2KHz, 25Hz, 47×22mm), pinout table (1 -, 2 +, 3 D TRIG/ECHO multiplexing)"
+  }
+ ],
+ "code": {
+  "title": "Range with the URM09 on D7",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/range_urm09_trig/range_urm09_trig.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:D7"
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "id": "sparkfun-xm125-radar-qwiic",
+ "name": "XM125 pulsed coherent radar (SparkFun Qwiic)",
+ "category": "sensor",
+ "summary": "A 60 GHz pulsed coherent radar sensor (Acconeer A121) with its own microcontroller, reading distance, presence and motion out to metres, over I2C and a USB-C serial port.",
+ "interfaces": [
+  "I2C",
+  "USB serial"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  36,
+  72,
+  68
+ ],
+ "specs": [
+  [
+   "Radar",
+   "60 GHz pulsed coherent radar, A121 (guide)"
+  ],
+  [
+   "Range",
+   "up to 20 m, depending on object and lens (guide)"
+  ],
+  [
+   "Supply",
+   "5 V or 3.3 V, all logic 3.3 V (product page)"
+  ],
+  [
+   "Microcontroller",
+   "STM32L431, Cortex-M4, 80 MHz, 128 kB flash, 68 kB RAM (guide)"
+  ],
+  [
+   "I2C address",
+   "0x52 default (product page)"
+  ],
+  [
+   "Board",
+   "25.4 mm x 50.8 mm (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "Reset: the reset button connects this to ground and resets the XM125 (guide); the net is !XM125_RESET.",
+   "tags": []
+  },
+  {
+   "id": "SWDCLK",
+   "name": "SWDCLK",
+   "kind": "io",
+   "text": "Serial wire debug clock (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SWDIO",
+   "name": "SWDIO",
+   "kind": "io",
+   "text": "Serial wire debug data (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "GND_2",
+   "name": "GND 2",
+   "kind": "gnd",
+   "text": "Second ground pin of the header (schematic net GND).",
+   "tags": []
+  },
+  {
+   "id": "VU",
+   "name": "VU",
+   "kind": "power",
+   "text": "USB 5 V rail (V_USB): feeds the 3.3 V regulator; the guide says it must not exceed 6 V.",
+   "tags": [],
+   "accepts": [
+    4.5,
+    6.0
+   ]
+  },
+  {
+   "id": "V1V8",
+   "name": "1V8",
+   "kind": "power",
+   "text": "1.8 V output of the on-board RT9080 regulator (schematic net 1.8V). It is an output; do not feed it.",
+   "tags": [],
+   "volts": 1.8
+  },
+  {
+   "id": "V3V3_B",
+   "name": "3V3 B",
+   "kind": "power",
+   "text": "3.3 V rail on the second header (schematic net 3.3V): output of the AP2112K regulator. You can feed a clean 3.3 V here instead of using USB (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    3.6
+   ]
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt output of the XM125 to your microcontroller (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "WU",
+   "name": "WU",
+   "kind": "sig_in",
+   "text": "Wake up (WAKE_UP): sets the module into low power mode. It is tied to 3.3 V by the closed WU jumper; cut the jumper to drive it yourself (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V supply in; a clean 3.3 V can power the board here, as the guide says for the Qwiic or PTH 3.3 V pins.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    3.6
+   ]
+  },
+  {
+   "id": "GND_3",
+   "name": "GND 3",
+   "kind": "gnd",
+   "text": "Ground (schematic net GND).",
+   "tags": []
+  },
+  {
+   "id": "ADDR",
+   "name": "ADDR",
+   "kind": "sig_in",
+   "text": "I2C address select (XM125_I2C_ADDRESS); not functional yet in the current firmware (guide).",
+   "tags": []
+  },
+  {
+   "id": "RX",
+   "name": "RX",
+   "kind": "sig_in",
+   "text": "Debug UART receive (DEBUG_RX, guide).",
+   "tags": []
+  },
+  {
+   "id": "TX",
+   "name": "TX",
+   "kind": "sig_out",
+   "text": "Debug UART transmit (DEBUG_TX, guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "IO0",
+   "name": "IO0",
+   "kind": "io",
+   "text": "General purpose I/O GPIO0, functional only with the presence detector firmware (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "IO1",
+   "name": "IO1",
+   "kind": "io",
+   "text": "General purpose I/O GPIO1, not functional in the current firmware (guide).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "BOOT",
+   "name": "BOOT",
+   "kind": "io",
+   "text": "GPIO2/BOOT0: the boot button connects it to 3.3 V to enter the bootloader at start; its GPIO function is not functional yet (guide).",
+   "tags": [],
+   "drives_v": 0
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "XM125",
+   "text": "The Acconeer XM125 module: the A121 60 GHz radar with an STM32L431 microcontroller (guide)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "All the I/O pins are 3.3 V. The power can come from USB-C or the VU pin at 5 V (not above 6 V), or 3.3 V on the 3V3 pins (guide).",
+  "Radar at this frequency is regulated in some countries; check local rules before use (guide).",
+  "The I2C address select pin and jumper are not working yet in the current firmware (guide); the address is 0x52.",
+  "GPIO1 and GPIO2/BOOT are not functional with the current firmware (guide). The BOOT pin and button connect to 3.3 V and put the module in the bootloader when it starts."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file XM125_Breakout.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The USB-C connector, the two buttons and the 2x5 SWD footprint are drawn as simple boxes or left out.",
+ "sources": [
+  {
+   "label": "SparkFun product 24540: XM125 pulsed coherent radar (SparkFun Qwiic)",
+   "url": "https://www.sparkfun.com/products/24540",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_Pulsed_Radar_Sensor_XM125/a049212e3c587162418e354e34a03f33e962be72/docs/hardware_overview.md",
+   "used_for": "power, UARTs, I2C, buttons, SWD pins, extra pins and jumpers (the repository's hardware overview page)"
+  },
+  {
+   "label": "SparkFun Eagle files (XM125_Breakout.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_Pulsed_Radar_Sensor_XM125/a049212e3c587162418e354e34a03f33e962be72/Hardware/XM125_Breakout.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: SparkFun_Qwiic_Pulsed_Radar_Sensor_XM125",
+   "url": "https://github.com/sparkfun/SparkFun_Qwiic_Pulsed_Radar_Sensor_XM125",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Acconeer XM125 module datasheet (SparkFun docs copy)",
+   "url": "https://docs.sparkfun.com/SparkFun_Qwiic_Pulsed_Radar_Sensor_XM125/assets/component_documentation/XM125_datasheet-3133248.pdf",
+   "used_for": "the XM125 module"
+  },
+  {
+   "label": "SparkFun XM125 Eagle schematic",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_Pulsed_Radar_Sensor_XM125/a049212e3c587162418e354e34a03f33e962be72/Hardware/XM125_Breakout.sch",
+   "used_for": "net names of the two headers"
+  },
+  {
+   "label": "SparkFun XM125 schematic (PDF)",
+   "url": "https://docs.sparkfun.com/SparkFun_Qwiic_Pulsed_Radar_Sensor_XM125/assets/board_files/SparkFun_Qwiic_Pulsed_Coherent_Radar_Sensor_Breakout-XM125_Schematic_v10.pdf",
+   "used_for": "board circuit"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "id": "seeed-grove-mouse-encoder",
+ "name": "Grove mouse encoder (rotary, A and B)",
+ "category": "sensor",
+ "summary": "A mechanical incremental rotary encoder on a Grove module. Its two channels, A and B, show the direction and speed of rotation.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V and 5.5 V (wiki Item table)"
+  ],
+  [
+   "Operating current",
+   "10 and 13 mA (wiki Item table)"
+  ],
+  [
+   "Duty at constant speed",
+   "50 % (wiki Item table)"
+  ],
+  [
+   "Outputs",
+   "two channels, A and B, for direction and speed (wiki overview)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Operating voltage 3.3 V and 5.5 V (wiki Item table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "io",
+   "text": "Channel B (white lead). The wiki's example reads B on D4.",
+   "tags": []
+  },
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "io",
+   "text": "Channel A (yellow lead). The wiki's example reads A on D3.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "mouse_encoder",
+   "name": "Mouse encoder",
+   "text": "Mechanical incremental rotary encoder on a Grove module (wiki name)."
+  }
+ ],
+ "gotchas": [
+  "The wiki's table gives 3.3 V and 5.5 V as the operating voltage, and does not say which column each belongs to. Power it from the Uno's 5V pin.",
+  "The wiki's example reads channel A on D3 and channel B on D4. Use interrupt-capable D3 for A.",
+  "The wiki says the output can be uncertain when the encoder is not turning. Read the state after a rotation, not at rest."
+ ],
+ "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. The yellow and white lead to A and B are the usual Grove order, but the wiki does not map them in its table, so check with a meter before you rely on direction. [W9 review] The 20 x 20 mm board now has Seeed's Grove outline: R0.8 corners, two R2.0 ears around 2.2 mm mounting holes (left and right edge, as the drawing rotated to put the socket at the bottom) and the 1.7 mm radius notch on the opposite edge from the socket. The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove Mouse Encoder",
+   "url": "https://wiki.seeedstudio.com/Grove-Mouse_Encoder/",
+   "used_for": "operating voltage 3.3 / 5.5 V; operating current 10 / 13 mA; duty 50% at constant speed; mechanical incremental rotary encoder with direction and speed; the example connects encoder0PinA to pin 3, encoder0PinB to pin 4 and +5V"
+  },
+  {
+   "label": "Seeed wiki: Grove System",
+   "url": "https://wiki.seeedstudio.com/Grove_System/",
+   "used_for": "Grove socket order: pin 1 yellow, pin 2 white, pin 3 red VCC, pin 4 black GND; I2C modules: SCL yellow, SDA white"
+  }
+ ],
+ "code": {
+  "title": "Read the encoder channels A on D3 and B on D4",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_mouse_encoder/read_mouse_encoder.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D4"
+  }
+ ]
+}

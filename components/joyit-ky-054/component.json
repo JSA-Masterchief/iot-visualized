@@ -1,0 +1,124 @@
+{
+ "id": "joyit-ky-054",
+ "name": "Joy-IT KY-054 phototransistor module (HLPT550B5H5)",
+ "category": "sensor",
+ "summary": "An NPN phototransistor with a fixed resistor that gives an analog output voltage that follows the light level.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Model",
+   "Phototransistor (datasheet)"
+  ],
+  [
+   "Chipset",
+   "HLPT550B5H5 (datasheet)"
+  ],
+  [
+   "Sensor type",
+   "analog brightness output (datasheet)"
+  ],
+  [
+   "Supply voltage",
+   "1.8 - 5 V (datasheet)"
+  ],
+  [
+   "Fixed known resistance",
+   "10 kOhm (datasheet)"
+  ],
+  [
+   "Output voltage",
+   "<= Supply voltage (datasheet)"
+  ],
+  [
+   "Operating temperature",
+   "-25 to 70 C (datasheet)"
+  ],
+  [
+   "Dimensions",
+   "28 x 15 x 7 mm (datasheet)"
+  ],
+  [
+   "Weight",
+   "2 g (datasheet)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SIG",
+   "name": "S",
+   "kind": "analog",
+   "text": "Analog output voltage, not above the supply voltage (datasheet). Manual: Signal to A5.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Supply (manual: +V to 5 V; datasheet supply voltage 1.8 - 5 V).",
+   "tags": [],
+   "accepts": [
+    1.8,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground (manual: GND).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "phototransistor",
+   "name": "Phototransistor",
+   "text": "The NPN phototransistor HLPT550B5H5 (datasheet)."
+  }
+ ],
+ "gotchas": [
+  "The output is an analog voltage, so use an analog input (A5 in Joy-IT's example). On a Raspberry Pi you need the KY-053 ADC (manual).",
+  "Supply and ADC reference should match: the output never exceeds the supply voltage (datasheet).",
+  "The pin order here is S, +, - (signal on the left): do not wire it as -, +, S like the KY-001."
+ ],
+ "model_notes": "Pin order (S, +, -) is read from the board picture in the manual (page 2): S on the left, - on the right. Specs and the 28 x 15 x 7 mm size are from the datasheet. The phototransistor is placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+ "sources": [
+  {
+   "label": "Joy-IT KY-054 manual",
+   "url": "https://joy-it.net/files/files/Produkte/SEN-KY054/SEN-KY054_Manual_2024-11-04.pdf",
+   "used_for": "board picture (S, +V, GND), Arduino table (GND, 5 V, A5 to Signal)"
+  },
+  {
+   "label": "Joy-IT KY-054 datasheet",
+   "url": "https://joy-it.net/files/files/Produkte/SEN-KY054/SEN-KY054_Datasheet_2024-10-28.pdf",
+   "used_for": "specs (HLPT550B5H5, 1.8 - 5 V, 10 kOhm, temperature, dimensions)"
+  }
+ ],
+ "code": {
+  "title": "Read the phototransistor on A5",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/phototransistor_read/phototransistor_read.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:A5"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

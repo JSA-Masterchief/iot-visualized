@@ -1,0 +1,156 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-oled-13",
+  "name": "Joy-IT SBC-OLED01.3 1.3 inch OLED display (SH1106, SPI)",
+  "category": "display",
+  "summary": "A 128 x 64 white OLED on a 3.3 V board with an SH1106 controller. It speaks SPI as delivered and can be re-soldered to I2C.",
+  "interfaces": [
+   "SPI",
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Interface",
+    "SPI, solderable to I2C (datasheet)"
+   ],
+   [
+    "Display size",
+    "1.3 inch (datasheet)"
+   ],
+   [
+    "Resolution",
+    "128 x 64 pixels (datasheet)"
+   ],
+   [
+    "Display driver",
+    "SH1106 (datasheet)"
+   ],
+   [
+    "Display type",
+    "OLED (datasheet)"
+   ],
+   [
+    "Operating voltage",
+    "3,3 V (datasheet)"
+   ],
+   [
+    "Logic level",
+    "3,3 V (datasheet)"
+   ],
+   [
+    "Brightness",
+    "100 cd/m2 (datasheet)"
+   ],
+   [
+    "Pixel color",
+    "White (datasheet)"
+   ],
+   [
+    "Operating temperature",
+    "-40 - 85 C (datasheet)"
+   ],
+   [
+    "Dimensions",
+    "36 x 34 x 12 mm (datasheet)"
+   ],
+   [
+    "Weight",
+    "7 g (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "SPI chip select (manual wiring table).",
+    "tags": []
+   },
+   {
+    "id": "DC",
+    "name": "DC",
+    "kind": "sig_in",
+    "text": "Data/command select (manual wiring table).",
+    "tags": []
+   },
+   {
+    "id": "RES",
+    "name": "RES",
+    "kind": "sig_in",
+    "text": "Reset (manual wiring table).",
+    "tags": []
+   },
+   {
+    "id": "MOSI",
+    "name": "MOSI",
+    "kind": "sig_in",
+    "text": "SPI data in (manual wiring table).",
+    "tags": []
+   },
+   {
+    "id": "CLK",
+    "name": "CLK",
+    "kind": "sig_in",
+    "text": "SPI clock (manual wiring table).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 3,3 V (datasheet operating voltage 3,3 V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "oled_panel",
+    "name": "OLED panel",
+    "text": "The 1.3 inch 128 x 64 OLED glass with the SH1106 controller."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V part with 3,3 V logic. A 5 V Arduino Uno needs level shifters (the manual uses COM-KY051VT), so no direct Uno wiring is given here.",
+   "It is delivered in SPI mode. Using I2C means moving the marked resistors on the back (manual).",
+   "The controller is an SH1106, not an SSD1306: use the Adafruit SH110X library (datasheet and manual).",
+   "In the manual's picture the OLED header is mirrored against the Arduino; follow the printed pin names."
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT SBC-OLED01.3 manual",
+    "url": "https://joy-it.net/files/files/Produkte/SBC-OLED01.3/SBC-OLED01.3_Manual_2025-10-13.pdf",
+    "used_for": "board labels in the SPI wiring picture and table, SPI/I2C resistor note, level shifter note"
+   },
+   {
+    "label": "Joy-IT SBC-OLED01.3 datasheet",
+    "url": "https://joy-it.net/files/files/Produkte/SBC-OLED01.3/SBC-OLED01.3_Datasheet-EN_2026-12-30.pdf",
+    "used_for": "specs (SH1106, 128 x 64, 3,3 V, 100 cd/m2, temperature, dimensions)"
+   }
+  ],
+  "model_notes": "Pin order (CS, DC, RES, MOSI, CLK, VCC, GND) is read from the board labels in the manual's SPI wiring picture (page 3, rendered at 8x and rotated). Specs and the 36 x 34 x 12 mm size are from the datasheet. The glass panel is placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+  "code": {
+   "title": "Print text on the 1.3 inch OLED",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Adafruit SH110X",
+    "Adafruit GFX Library"
+   ],
+   "file": "code/oled13_hello/oled13_hello.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-oled-13/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-oled-13/model.glb"
+ }
+}

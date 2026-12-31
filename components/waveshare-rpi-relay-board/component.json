@@ -1,0 +1,157 @@
+{
+ "id": "waveshare-rpi-relay-board",
+ "name": "Waveshare RPi Relay Board (3 channels)",
+ "summary": "A Raspberry Pi expansion board with three power relays, controlled from BCM26, BCM20 and BCM21 through the Relay_JMP jumper.",
+ "interfaces": [
+  "GPIO"
+ ],
+ "specs": [
+  [
+   "Relay channels",
+   "3 (wiki)"
+  ],
+  [
+   "CH1",
+   "RPi pin 37, wiringPi P25, BCM 26 (wiki)"
+  ],
+  [
+   "CH2",
+   "RPi pin 38, wiringPi P28, BCM 20 (wiki)"
+  ],
+  [
+   "CH3",
+   "RPi pin 40, wiringPi P29, BCM 21 (wiki)"
+  ],
+  [
+   "Control",
+   "low active (wiki)"
+  ]
+ ],
+ "gotchas": [
+  "All channels are low active (wiki): a low level on the Pi pin switches the relay on. Remember to fit the Relay_JMP jumper, otherwise the Pi cannot control the relays.",
+  "The wiki's page gives no contact rating for this board: do not assume mains-rated switching without checking the relay's own datasheet.",
+  "The PCB labels follow the wiringPi numbers, not the BCM ones (wiki)."
+ ],
+ "model_notes": "Pin numbers and BCM numbers are the wiki's channel table. The wiki gives no board outline, so the 65 x 56.5 mm Raspberry Pi HAT outline is assumed (a model choice); chips and terminals are boxes placed by eye. The relay screw terminals are not named pins in the wiki and are not modelled.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: Waveshare RPi Relay Board (3 channels)",
+   "url": "https://www.waveshare.com/wiki/RPi_Relay_Board",
+   "used_for": "channel table (CH1 pin 37 BCM26, CH2 pin 38 BCM20, CH3 pin 40 BCM21), Relay_JMP jumper and low-active description"
+  },
+  {
+   "label": "Raspberry Pi 4 datasheet (40-pin header)",
+   "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+   "used_for": "physical pin numbers of the 40-pin header (GPIO to pin number)"
+  }
+ ],
+ "code": {
+  "title": "Switch each relay in turn",
+  "fqbn": "python",
+  "libraries": [
+   "gpiozero"
+  ],
+  "file": "code/relay_cycle/relay_cycle.py"
+ },
+ "category": "module",
+ "pins": [
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "lead",
+   "text": "5 V from the header. The wiki says to connect 5V, 3.3V and GND when wiring by cable instead of the header (it gives no voltage range).",
+   "tags": [
+    "pin 2"
+   ]
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "lead",
+   "text": "3.3 V from the header (same wiki note).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "GND_6",
+   "name": "GND_6",
+   "kind": "gnd",
+   "text": "Ground (same wiki note; any header ground pin).",
+   "tags": [
+    "pin 6"
+   ]
+  },
+  {
+   "id": "CH1",
+   "name": "CH1",
+   "kind": "sig_in",
+   "text": "Relay channel 1 control, BCM26 (wiki table: RPi pin 37). The wiki says the channel is low active: a low level lights its LED and closes NO.",
+   "tags": [
+    "pin 37",
+    "GPIO26",
+    "low active"
+   ]
+  },
+  {
+   "id": "CH2",
+   "name": "CH2",
+   "kind": "sig_in",
+   "text": "Relay channel 2 control, BCM20 (wiki table: RPi pin 38). The wiki says the channel is low active: a low level lights its LED and closes NO.",
+   "tags": [
+    "pin 38",
+    "GPIO20",
+    "low active"
+   ]
+  },
+  {
+   "id": "CH3",
+   "name": "CH3",
+   "kind": "sig_in",
+   "text": "Relay channel 3 control, BCM21 (wiki table: RPi pin 40). The wiki says the channel is low active: a low level lights its LED and closes NO.",
+   "tags": [
+    "pin 40",
+    "GPIO21",
+    "low active"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "relays",
+   "name": "3 relays",
+   "text": "The 3 power relays with NO and NC contacts on screw terminals (wiki)."
+  },
+  {
+   "id": "socket",
+   "name": "2 x 20 socket",
+   "text": "A row of female sockets under the board. Each pin sits on the Pi header pin of the same number."
+  }
+ ],
+ "wiring": [
+  {
+   "pin": "5V",
+   "to": "raspberry-pi-4-model-b:P2"
+  },
+  {
+   "pin": "3V3",
+   "to": "raspberry-pi-4-model-b:P1"
+  },
+  {
+   "pin": "GND_6",
+   "to": "raspberry-pi-4-model-b:P6"
+  },
+  {
+   "pin": "CH1",
+   "to": "raspberry-pi-4-model-b:P37"
+  },
+  {
+   "pin": "CH2",
+   "to": "raspberry-pi-4-model-b:P38"
+  },
+  {
+   "pin": "CH3",
+   "to": "raspberry-pi-4-model-b:P40"
+  }
+ ]
+}

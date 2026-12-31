@@ -1,0 +1,196 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-tft-1-8-128x160-dfr0928",
+  "name": "DFRobot Fermion 1.8-inch 128x160 TFT with microSD slot (DFR0928)",
+  "category": "display",
+  "summary": "A 34 x 55 mm 1.8-inch colour TFT at 128 x 160 pixels on an ST7735S SPI driver, with a microSD card slot on the same SPI bus.",
+  "interfaces": [
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Working voltage",
+    "3.3V~5V (wiki)"
+   ],
+   [
+    "TFT viewing angle",
+    "120 degrees (wiki)"
+   ],
+   [
+    "Number of pixels",
+    "128 columns × 160 rows (wiki)"
+   ],
+   [
+    "Interface mode",
+    "SPI, GDI (wiki)"
+   ],
+   [
+    "Driver chip",
+    "ST7735S (wiki)"
+   ],
+   [
+    "Total power consumption",
+    "0.11W (wiki)"
+   ],
+   [
+    "Working temperature",
+    "-10℃~+60℃ (wiki)"
+   ],
+   [
+    "Display area",
+    "26mm×35mm (wiki)"
+   ],
+   [
+    "Module size",
+    "34mm×55mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "Power",
+    "kind": "power",
+    "text": "Power (wiki pin 1: VCC). Working voltage 3.3V~5V.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "Ground",
+    "kind": "gnd",
+    "text": "Ground (wiki pin 2: GND).",
+    "tags": []
+   },
+   {
+    "id": "SCLK",
+    "name": "SPI clock",
+    "kind": "io",
+    "text": "Clock signal (wiki pin 3: SCLK).",
+    "tags": []
+   },
+   {
+    "id": "MOSI",
+    "name": "SPI data in",
+    "kind": "io",
+    "text": "Receiving data (wiki pin 4: MOSI).",
+    "tags": []
+   },
+   {
+    "id": "MISO",
+    "name": "SPI data out",
+    "kind": "io",
+    "text": "Transmitting data (wiki pin 5: MISO).",
+    "tags": []
+   },
+   {
+    "id": "CS",
+    "name": "Chip select",
+    "kind": "io",
+    "text": "Screen Chip-select (wiki pin 6: CS).",
+    "tags": []
+   },
+   {
+    "id": "RES",
+    "name": "Reset",
+    "kind": "io",
+    "text": "Reset (wiki pin 7: RES).",
+    "tags": []
+   },
+   {
+    "id": "DC",
+    "name": "Data/command",
+    "kind": "io",
+    "text": "Data/Command (wiki pin 8: DC).",
+    "tags": []
+   },
+   {
+    "id": "BLK",
+    "name": "Backlight",
+    "kind": "io",
+    "text": "Backlight (wiki pin 9: BLK).",
+    "tags": []
+   },
+   {
+    "id": "SDCS",
+    "name": "SD card select",
+    "kind": "io",
+    "text": "SD card chip-select (wiki pin 10: SDCS).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "tft_panel",
+    "name": "1.8-inch TFT panel",
+    "text": "The 128 x 160 colour panel on an ST7735S driver (wiki: driver chip ST7735S)."
+   },
+   {
+    "id": "sd_slot",
+    "name": "microSD card slot",
+    "text": "The card holder on the same SPI bus; its chip select is SDCS (wiki pin 10)."
+   }
+  ],
+  "gotchas": [
+   "The wiki's pin 10 is the SD card chip select, which shares the SPI bus with the screen. The screen's own CS is pin 6.",
+   "The wiki gives a total power consumption of 0.11W and a working temperature of -10℃~+60℃.",
+   "The wiki gives 128 columns by 160 rows and a 120 degree viewing angle."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCLK",
+    "to": "arduino-uno-r3:D13"
+   },
+   {
+    "pin": "MOSI",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "MISO",
+    "to": "arduino-uno-r3:D12"
+   },
+   {
+    "pin": "CS",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "RES",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "DC",
+    "to": "arduino-uno-r3:D8"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR0928 wiki",
+    "url": "https://wiki.dfrobot.com/dfr0928/",
+    "used_for": "specs (3.3V~5V, 120 degrees, 128 columns × 160 rows, SPI, GDI, ST7735S, 0.11W, -10℃~+60℃, 26mm×35mm, 34mm×55mm), pinout table (1 VCC ... 10 SDCS)"
+   }
+  ],
+  "model_notes": "Voltage, viewing angle, pixels, interface, driver, power, temperature, display area and module size are from the wiki's specification table; the ten pins and their numbers are from its pinout table. The glass, driver and card slot are shapes placed by eye.",
+  "code": {
+   "title": "Draw text on the 1.8-inch TFT",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Adafruit ST7735 and ST7789 Library"
+   ],
+   "file": "code/draw_tft_18/draw_tft_18.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-tft-1-8-128x160-dfr0928/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-tft-1-8-128x160-dfr0928/model.glb"
+ }
+}

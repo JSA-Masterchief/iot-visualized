@@ -1,0 +1,238 @@
+{
+ "id": "rfm97w",
+ "name": "RFM97W LoRa module (868/915 MHz, SF6-9)",
+ "category": "wireless",
+ "summary": "The 868/915 MHz RFM97W LoRa module: the same 16 x 16 mm board and pinout as the RFM95W but with a spreading factor limit of 9, so a lower maximum range.",
+ "interfaces": [
+  "SPI",
+  "LoRa"
+ ],
+ "camera": [
+  20,
+  35,
+  30
+ ],
+ "specs": [
+  [
+   "Frequency",
+   "868/915 MHz (datasheet Table 48)"
+  ],
+  [
+   "Spreading factor",
+   "6 - 9 (datasheet Table 48; the RFM95 goes to 12)"
+  ],
+  [
+   "Supply",
+   "1.8 V to 3.7 V (datasheet Table 50 operating range)"
+  ],
+  [
+   "Sensitivity",
+   "-111 to -139 dBm (datasheet Table 48)"
+  ],
+  [
+   "Temperature",
+   "-20 to +70 C (datasheet Table 50)"
+  ],
+  [
+   "Size",
+   "16 x 16 mm, 1.8 mm high (datasheet features and package outline)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (pin 1).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "MISO",
+   "name": "MISO",
+   "kind": "sig_out",
+   "text": "SPI data from the module to your microcontroller. The datasheet table labels it type I because it is written from the module's side of the bus; treat it as the module's output. 3.3 V logic.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "MOSI",
+   "name": "MOSI",
+   "kind": "sig_in",
+   "text": "SPI data from your microcontroller into the module. Not 5 V tolerant.",
+   "tags": [
+    "pin 3"
+   ]
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "sig_in",
+   "text": "SPI clock input. Not 5 V tolerant.",
+   "tags": [
+    "pin 4"
+   ]
+  },
+  {
+   "id": "NSS",
+   "name": "NSS",
+   "kind": "sig_in",
+   "text": "SPI chip select, active low: pull it low to start a transfer.",
+   "tags": [
+    "pin 5"
+   ]
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "io",
+   "text": "Reset trigger input (datasheet type I/O). Leave it floating or drive it from a GPIO; it is also driven by the chip itself at power-up. 3.3 V logic.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "DIO5",
+   "name": "DIO5",
+   "kind": "io",
+   "text": "Digital I/O, software configured (datasheet pin description). Often unused. 3.3 V logic.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "GND_8",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (pin 8).",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "ANT",
+   "name": "ANT",
+   "kind": "analog",
+   "text": "RF input and output, 50 ohm. Connect a wire antenna (a quarter wave of the band) or a connector here, and keep it clear of ground planes. Never transmit without an antenna.",
+   "tags": [
+    "pin 9"
+   ]
+  },
+  {
+   "id": "GND_10",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (pin 10), next to the antenna pin. Use it as the antenna ground.",
+   "tags": [
+    "pin 10"
+   ]
+  },
+  {
+   "id": "DIO3",
+   "name": "DIO3",
+   "kind": "io",
+   "text": "Digital I/O, software configured (datasheet pin description).  3.3 V logic.",
+   "tags": [
+    "pin 11"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "DIO4",
+   "name": "DIO4",
+   "kind": "io",
+   "text": "Digital I/O, software configured (datasheet pin description).  3.3 V logic.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "VCC",
+   "name": "3.3V",
+   "kind": "power",
+   "text": "Supply, 1.8 V to 3.7 V (datasheet operating range, Table 50). Put a 100 nF and a 10 uF capacitor close to it.",
+   "tags": [
+    "pin 13",
+    "1.8-3.7 V"
+   ],
+   "accepts": [
+    1.8,
+    3.7
+   ]
+  },
+  {
+   "id": "DIO0",
+   "name": "DIO0",
+   "kind": "io",
+   "text": "Digital I/O, software configured (datasheet pin description). The usual interrupt line: it signals RxDone / TxDone. 3.3 V logic.",
+   "tags": [
+    "pin 14"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "DIO1",
+   "name": "DIO1",
+   "kind": "io",
+   "text": "Digital I/O, software configured (datasheet pin description).  3.3 V logic.",
+   "tags": [
+    "pin 15"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "DIO2",
+   "name": "DIO2",
+   "kind": "io",
+   "text": "Digital I/O, software configured (datasheet pin description).  3.3 V logic.",
+   "tags": [
+    "pin 16"
+   ],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "Radio transceiver chip",
+   "text": "The Semtech-family transceiver under the module's label area: it does the modulation and holds the packet FIFO. You talk to it over SPI."
+  },
+  {
+   "id": "pads",
+   "name": "Castellated edge pads",
+   "text": "The 16 half-hole pads along the two long edges, 2.0 mm apart. Pin 1 is top left; pins 1 to 8 run down the left, 9 to 16 run UP the right."
+  }
+ ],
+ "gotchas": [
+  "3.3 V part: no Uno wiring is given. The SPI pins are not 5 V tolerant and the supply tops out at 3.7 V (datasheet Table 50).",
+  "The RFM97 only supports spreading factors 6 to 9 (datasheet Table 48): it cannot reach the long range of an RFM95W at SF12, and it will not talk to a node that uses SF10 to SF12.",
+  "Never power the module without an antenna on ANT (pin 9).",
+  "Pins 1 to 8 run down the left side and 9 to 16 run UP the right side: ANT (9) is bottom right."
+ ],
+ "model_notes": "Pad positions from KiCad's HOPERF_RFM9XW_SMD footprint (exact). The 16 x 16 mm outline and 1.8 mm height are from the datasheet package outline; the chip, crystal and passive boxes are illustrative.",
+ "sources": [
+  {
+   "label": "HopeRF RFM95/96/97/98 datasheet (PDF, Seeed-hosted copy)",
+   "url": "https://files.seeedstudio.com/wiki/RFM95_96_97_98_DataSheet.pdf",
+   "used_for": "Pin Description table 1.4 (16 pins), Figure 2 pin diagram, Table 48 variants (RFM97 row), Tables 49-50 ratings, package outline"
+  },
+  {
+   "label": "KiCad footprint HOPERF_RFM9XW_SMD",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/RF_Module.pretty/HOPERF_RFM9XW_SMD.kicad_mod",
+   "used_for": "pad centres and sizes (16 pads, 2 mm pitch)"
+  }
+ ],
+ "code": {
+  "title": "Read the radio's version register over SPI",
+  "fqbn": "esp32:esp32:esp32",
+  "libraries": [],
+  "file": "code/rfm97w_version/rfm97w_version.ino"
+ },
+ "logic_v": 3.3
+}

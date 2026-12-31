@@ -1,0 +1,185 @@
+{
+ "id": "sparkfun-pca9306-level-translator",
+ "name": "PCA9306 I2C level translator breakout (SparkFun)",
+ "category": "module",
+ "summary": "Lets a 3.3 V (or 1.8 V) I2C device talk to a 5 V I2C bus, or the other way round, with two pins per side and no direction pin.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Low side VREF1",
+   "1.0 V to 3.6 V (product page)"
+  ],
+  [
+   "High side VREF2",
+   "1.8 V to 5.5 V (product page)"
+  ],
+  [
+   "Translation pairs",
+   "1.2 V with 1.8, 2.5, 3.3 or 5 V; 1.8 V with 2.5, 3.3 or 5 V; 2.5 V with 3.3 or 5 V; 3.3 V with 5 V (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "VREF1",
+   "name": "VREF1",
+   "kind": "power",
+   "text": "Low-side reference voltage in (guide: 1.2 V to 3.3 V in the guide's table; the PCA9306 low side runs from 1.0 V to 3.6 V).",
+   "tags": [],
+   "accepts": [
+    1.0,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA1",
+   "name": "SDA1",
+   "kind": "io",
+   "text": "I2C data on the low-voltage side.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL1",
+   "name": "SCL1",
+   "kind": "io",
+   "text": "I2C clock on the low-voltage side.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "GND_2",
+   "name": "GND 2",
+   "kind": "gnd",
+   "text": "Ground on the high-voltage side (schematic net GND, the same ground).",
+   "tags": []
+  },
+  {
+   "id": "VREF2",
+   "name": "VREF2",
+   "kind": "power",
+   "text": "High-side reference voltage in: 1.8 V to 5.5 V (product page).",
+   "tags": [],
+   "accepts": [
+    1.8,
+    5.5
+   ]
+  },
+  {
+   "id": "SDA2",
+   "name": "SDA2",
+   "kind": "io",
+   "text": "I2C data on the high-voltage side.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL2",
+   "name": "SCL2",
+   "kind": "io",
+   "text": "I2C clock on the high-voltage side.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Enable. It only has a function after you cut the ON trace and close the Switch jumper on the back: then pulling it high enables the translator (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "PCA9306",
+   "text": "The PCA9306 from NXP: a dual bidirectional I2C and SMBus voltage-level translator (product page)."
+  }
+ ],
+ "gotchas": [
+  "The low side (VREF1) must be the lower voltage and the high side (VREF2) the higher. Swapping them does not work (guide).",
+  "You need pull-up resistors on both sides, normally on the devices or the bus itself; the board is a switch-style translator, not a buffer.",
+  "EN is only used if you cut the ON trace and close the Switch jumper on the back; then the high side can switch the translator on and off (guide).",
+  "It is for I2C and SMBus, which are open drain. Do not use it for push-pull signals like SPI."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Level_Translator_PCA9306.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The on-board jumpers are not modelled.",
+ "sources": [
+  {
+   "label": "SparkFun product 15439: PCA9306 I2C level translator breakout (SparkFun)",
+   "url": "https://www.sparkfun.com/products/15439",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/pca9306-logic-level-translator-hookup-guide-v2",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Level_Translator_PCA9306.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/PCA9306_Level_Translator_Breakout/900d87cd963127ef8dbb335c340fc24a5815aa8b/Hardware/SparkFun_Level_Translator_PCA9306.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: PCA9306_Level_Translator_Breakout",
+   "url": "https://github.com/sparkfun/PCA9306_Level_Translator_Breakout",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "NXP PCA9306 datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/d/2/f/7/c/pca9306.pdf",
+   "used_for": "translation ranges"
+  },
+  {
+   "label": "SparkFun PCA9306 breakout Eagle schematic",
+   "url": "https://raw.githubusercontent.com/sparkfun/PCA9306_Level_Translator_Breakout/900d87cd963127ef8dbb335c340fc24a5815aa8b/Hardware/SparkFun_Level_Translator_PCA9306.sch",
+   "used_for": "net names of the two headers"
+  },
+  {
+   "label": "SparkFun PCA9306 breakout schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/0/1/7/0/9/SparkFun_Level_Translator_PCA9306.pdf",
+   "used_for": "board circuit"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VREF2",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "VREF1",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND_2",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA2",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL2",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

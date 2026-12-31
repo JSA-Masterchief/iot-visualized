@@ -1,0 +1,144 @@
+{
+ "id": "dfrobot-8421-encoder-dfr0722",
+ "name": "DFRobot Fermion 8421 BCD rotary encoder, horizontal (DFR0722)",
+ "category": "sensor",
+ "summary": "A 14 x 19 mm 16-position BCD rotary switch. Four code lines (8, 4, 2, 1) give a value from 0 to F, and a common pin ties them to VCC.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Current",
+   "150mA, 42V (wiki)"
+  ],
+  [
+   "8421 encode",
+   "16-gear (0~F) (wiki)"
+  ],
+  [
+   "Service life",
+   "10000 steps (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-40~85 C (wiki)"
+  ],
+  [
+   "Module size",
+   "14x19mm/0.55x0.75 in (wiki)"
+  ],
+  [
+   "Mounting aperture",
+   "2.0mm (wiki)"
+  ],
+  [
+   "Mounting hole pitch",
+   "15mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "B8",
+   "name": "8",
+   "kind": "sig_out",
+   "text": "8421 BCD code, bit 8 (wiki pin 1: 8421 BCD code 8 port).",
+   "tags": []
+  },
+  {
+   "id": "B4",
+   "name": "4",
+   "kind": "sig_out",
+   "text": "8421 BCD code, bit 4 (wiki pin 2: 8421 BCD code 4 port).",
+   "tags": []
+  },
+  {
+   "id": "B2",
+   "name": "2",
+   "kind": "sig_out",
+   "text": "8421 BCD code, bit 2 (wiki pin 3: 8421 BCD code 2 port).",
+   "tags": []
+  },
+  {
+   "id": "B1",
+   "name": "1",
+   "kind": "sig_out",
+   "text": "8421 BCD code, bit 1 (wiki pin 4: 8421 BCD code 1 port).",
+   "tags": []
+  },
+  {
+   "id": "COMV",
+   "name": "C",
+   "kind": "power",
+   "text": "Common port, connect to VCC (wiki pin 5: Common Port-Connect to VCC). The wiki gives no supply range for this pin; the example ties it to the Uno's 5V pin.",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "COMG",
+   "name": "X",
+   "kind": "gnd",
+   "text": "Common port, connect to GND (wiki pin 6: Common Port-Connect to GND).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "selector",
+   "name": "Rotary selector",
+   "text": "The rotary switch with 16 positions. Each position closes a set of the 8, 4, 2 and 1 contacts."
+  }
+ ],
+ "gotchas": [
+  "The common pin C goes to VCC and X goes to GND (wiki). The four code pins are then high when a contact closes, so read them as active high.",
+  "The wiki gives 150mA and 42V for the contacts. Use it only as a switch; do not drive a load from the code pins.",
+  "The four code pins are not pulled up or down on the module. Add pull-down resistors on the Uno side if the pins float between positions."
+ ],
+ "model_notes": "Module size (14 x 19 mm), current and voltage rating, 16 positions, service life, temperature range, mounting aperture and pitch, and the six pin names and numbers are from the wiki's specification table and pinout table. The selector is a cylinder placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0722 8421 encoder horizontal wiki",
+   "url": "https://wiki.dfrobot.com/dfr0722/",
+   "used_for": "specs (150mA, 42V, 16-gear (0~F), 10000 steps, -40~85 C, 14x19mm, 2.0mm, 15mm), pinout table (1 8, 2 4, 3 2, 4 1, 5 C common to VCC, 6 X common to GND)"
+  }
+ ],
+ "code": {
+  "title": "Read the 8421 code",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_8421/read_8421.ino"
+ },
+ "wiring": [
+  {
+   "pin": "COMV",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "COMG",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "B8",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "B4",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "B2",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "B1",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

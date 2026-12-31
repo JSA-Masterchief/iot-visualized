@@ -1,0 +1,129 @@
+{
+ "id": "joyit-ky-019",
+ "name": "Joy-IT KY-019 5 V relay module",
+ "category": "module",
+ "summary": "A single 5 V relay on a small board. A HIGH level on S switches a load of up to 5 A at 30 V DC or 50 V AC.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Function",
+   "Switching higher voltages via a 5 V output (datasheet)"
+  ],
+  [
+   "Operating voltage",
+   "5 V (datasheet)"
+  ],
+  [
+   "Max. switching load",
+   "5 A / 50 V AC; 5 A / 30 V DC (datasheet)"
+  ],
+  [
+   "Overall dimensions",
+   "26 x 38 x 18 mm (datasheet)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SIG",
+   "name": "S",
+   "kind": "sig_in",
+   "text": "Control input. HIGH switches the relay: COM is joined to NO (manual example, pin 10).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Supply, 5 V (datasheet operating voltage 5 V).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "lead",
+   "text": "Normally closed contact: joined to COM when the relay is off (manual).",
+   "tags": [],
+   "warn": true
+  },
+  {
+   "id": "COM",
+   "name": "COM",
+   "kind": "lead",
+   "text": "Common contact, the shared point of the switched current (manual).",
+   "tags": [],
+   "warn": true
+  },
+  {
+   "id": "NO",
+   "name": "NO",
+   "kind": "lead",
+   "text": "Normally open contact: joined to COM when the relay is on (manual).",
+   "tags": [],
+   "warn": true
+  }
+ ],
+ "parts": [
+  {
+   "id": "relay",
+   "name": "Relay",
+   "text": "The relay itself. The rating printed on it applies to the component only, not to the whole board (datasheet)."
+  }
+ ],
+ "gotchas": [
+  "Joy-IT limits the module to 5 A at 50 V AC or 30 V DC, even though the number printed on the relay is higher (datasheet and manual).",
+  "The rating printed on the relay applies only to the component, not to the whole board: follow the limits in Joy-IT's datasheet.",
+  "NO and NC describe the state without power: with S LOW, COM is joined to NC; with S HIGH, to NO (manual).",
+  "The NC, COM, NO contacts are electrically isolated from the logic side of the module only through the relay: never connect mains unless you are qualified."
+ ],
+ "model_notes": "Pin order (S, +, -) and the NC, COM, NO terminal are read from the board picture in the manual (page 2). Specs and the 26 x 38 x 18 mm size are from the datasheet. The relay body is placed by eye. The manual's picture labels the left and right terminal both NO; the board silk reads NC, COM, NO, which is also how the manual describes the contacts. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+ "sources": [
+  {
+   "label": "Joy-IT KY-019 manual (COM-KY019RM)",
+   "url": "https://joy-it.net/files/files/Produkte/COM-KY019RM/COM-KY019RM_Manual_2024-05-13.pdf",
+   "used_for": "Equipment Overview picture (S, +, -, NO, COM, NC), Arduino wiring to pin 10"
+  },
+  {
+   "label": "Joy-IT KY-019 datasheet (COM-KY019RM)",
+   "url": "https://joy-it.net/files/files/Produkte/COM-KY019RM/COM-KY019RM_Datasheet-EN_2026-12-03.pdf",
+   "used_for": "specs (5 V, 5 A / 50 V AC, 5 A / 30 V DC, dimensions)"
+  }
+ ],
+ "code": {
+  "title": "Click the KY-019 relay on pin 10",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/relay_toggle/relay_toggle.ino"
+ },
+ "wiring": [
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

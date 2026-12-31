@@ -1,0 +1,175 @@
+{
+ "id": "dfrobot-urm13-ultrasonic",
+ "name": "DFRobot URM13 ultrasonic distance sensor (SEN0352)",
+ "category": "sensor",
+ "summary": "A URM13 ultrasonic distance sensor that measures 15 cm to 900 cm. It runs over UART by default, and can be switched to I2C by shorting two pins at power-on.",
+ "interfaces": [
+  "UART",
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Power supply",
+   "3.3~5.5V DC (wiki)"
+  ],
+  [
+   "Max instantaneous work current",
+   "350mA (wiki)"
+  ],
+  [
+   "Effective measuring range",
+   "15cm~900cm (wiki)"
+  ],
+  [
+   "Distance resolution",
+   "1cm (wiki)"
+  ],
+  [
+   "Distance error",
+   "+/-1% (wiki)"
+  ],
+  [
+   "Temperature resolution",
+   "0.1 C (wiki)"
+  ],
+  [
+   "Temperature error",
+   "+/-1 C (wiki)"
+  ],
+  [
+   "Measuring frequency",
+   "10Hz (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-10 C~+70 C (wiki)"
+  ],
+  [
+   "Operating humidity",
+   "RH<75% (wiki)"
+  ],
+  [
+   "Sensor acoustic frequency",
+   "40+/-1KHz (wiki)"
+  ],
+  [
+   "Sensor direction angle",
+   "60 deg (-6dB) (wiki)"
+  ],
+  [
+   "Communication interface",
+   "I2C&TRIG/UART(Modbus-RTU) (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power, 3.3~5.5V DC (wiki specification table; pin table: VCC, +).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground (wiki pin table: GND, -).",
+   "tags": []
+  },
+  {
+   "id": "CT",
+   "name": "C/T",
+   "kind": "uart",
+   "text": "Default UART-TX; in I2C mode it is the SCL line (wiki pin table, open-drain). Crossover rule: this goes to the Uno's RX side.",
+   "tags": []
+  },
+  {
+   "id": "DR",
+   "name": "D/R",
+   "kind": "uart",
+   "text": "Default UART-RX; in I2C mode it is the SDA line (wiki pin table, open-drain). Crossover rule: this goes to the Uno's TX side.",
+   "tags": []
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "ctl",
+   "text": "Power enable with an internal pull-up. Pull it down to turn the sensor's power off (wiki pin table).",
+   "tags": []
+  },
+  {
+   "id": "BUSY",
+   "name": "BUSY",
+   "kind": "sig_out",
+   "text": "In UART mode, the RS485 receive/send control port. In I2C mode, an open-drain BUSY output (wiki pin table).",
+   "tags": []
+  },
+  {
+   "id": "TRIG",
+   "name": "TRIG",
+   "kind": "io",
+   "text": "Not used in UART mode. In I2C mode, the external ranging trigger, rising edge (wiki pin table).",
+   "tags": []
+  },
+  {
+   "id": "ECHO",
+   "name": "ECHO",
+   "kind": "sig_out",
+   "text": "Not used in UART mode. In I2C mode, goes high while the ranging echo is measured (wiki pin table).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "transducer",
+   "name": "Ultrasonic transducer pair",
+   "text": "The transmit and receive transducers. The wiki gives a 60 degree direction angle at -6 dB."
+  }
+ ],
+ "gotchas": [
+  "The sensor is UART by default. To use I2C, short TRIG and ECHO before you power it on (wiki mode switch). Short TRIG and BUSY to go back to UART.",
+  "The UART lines cross: the sensor's C/T (TX) goes to the Uno's RX side and its D/R (RX) to the Uno's TX side.",
+  "The wiki gives 15 cm as the minimum range, so readings closer than that are not valid."
+ ],
+ "model_notes": "Power range, current, range, resolution, errors, frequency, environment, communication options and the eight pin names and their table order are from the wiki's specification table and pin table. The board outline is a PLACEHOLDER: the wiki page gives no size. The two transducers are cylinders placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0352 URM13 ultrasonic sensor wiki",
+   "url": "https://wiki.dfrobot.com/sen0352/",
+   "used_for": "specs (3.3~5.5V DC, 350mA, 15cm~900cm, 1cm, +/-1%, 0.1 C, +/-1 C, 10Hz, -10 C~+70 C, RH<75%, 40+/-1KHz, 60 deg (-6dB), I2C&TRIG/UART(Modbus-RTU)), pin table (VCC +, GND -, C/T, D/R, EN, BUSY, TRIG, ECHO), mode switch text (TRIG and ECHO for I2C, TRIG and BUSY for UART)"
+  }
+ ],
+ "code": {
+  "title": "Dump the URM13 UART bytes",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/dump_urm13/dump_urm13.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "CT",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "DR",
+   "to": "arduino-uno-r3:D3"
+  }
+ ]
+}

@@ -20,7 +20,7 @@ SK_1BYTE = '''// {title}
 const byte BASE = 0x50;   // control code 1010, then the block/address bits
 
 void writeByte(unsigned int addr, byte val) {{
-  Wire.beginTransmission(BASE | ((addr >> 8) & {blockmask}));
+  Wire.beginTransmission((uint8_t)(BASE | ((addr >> 8) & {blockmask})));
   Wire.write(addr & 0xFF);
   Wire.write(val);
   Wire.endTransmission();
@@ -28,7 +28,7 @@ void writeByte(unsigned int addr, byte val) {{
 }}
 
 byte readByte(unsigned int addr) {{
-  Wire.beginTransmission(BASE | ((addr >> 8) & {blockmask}));
+  Wire.beginTransmission((uint8_t)(BASE | ((addr >> 8) & {blockmask})));
   Wire.write(addr & 0xFF);
   Wire.endTransmission();
   Wire.requestFrom((byte)(BASE | ((addr >> 8) & {blockmask})), (byte)1);

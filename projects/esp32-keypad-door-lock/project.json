@@ -1,0 +1,46 @@
+{
+  "id": "esp32-keypad-door-lock",
+  "title": "Keypad door lock with a changeable code",
+  "summary": "A 3 x 4 keypad opens a servo latch when the right code is typed. The code is saved in flash, can be changed from the keypad, and the lock will not re-lock while the door is open.",
+  "level": "advanced",
+  "board": "esp32-devkitm-1",
+  "parts": [
+    {"ref": "pad", "id": "adafruit-keypad-3x4-membrane"},
+    {"ref": "latch", "id": "servo-sg90"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "okled", "id": "led-5mm"},
+    {"ref": "noled", "id": "led-5mm"},
+    {"ref": "reed", "id": "adafruit-reed-door-sensor"}
+  ],
+  "wiring": [
+    {"from": "pad:R1", "to": "P19"},
+    {"from": "pad:R2", "to": "P15"},
+    {"from": "pad:R3", "to": "P14"},
+    {"from": "pad:R4", "to": "P13"},
+    {"from": "pad:C1", "to": "P12"},
+    {"from": "pad:C2", "to": "P11"},
+    {"from": "pad:C3", "to": "P10"},
+    {"from": "latch:VCC", "to": "P16"},
+    {"from": "latch:GND", "to": "P17"},
+    {"from": "latch:SIG", "to": "P23"},
+    {"from": "buzz:PLUS", "to": "P28"},
+    {"from": "buzz:MINUS", "to": "P34"},
+    {"from": "okled:A", "to": "P29", "via": "220 Ohm"},
+    {"from": "okled:K", "to": "P1"},
+    {"from": "noled:A", "to": "P27", "via": "220 Ohm"},
+    {"from": "noled:K", "to": "P17"},
+    {"from": "reed:WIRE_A", "to": "P30"},
+    {"from": "reed:WIRE_B", "to": "P1"}
+  ],
+  "steps": [
+    "Wire the keypad rows: R1 to GPIO13 (P19), R2 to GPIO14 (P15), R3 to GPIO27 (P14), R4 to GPIO26 (P13). Wire the columns: C1 to GPIO25 (P12), C2 to GPIO33 (P11), C3 to GPIO32 (P10).",
+    "Wire the servo latch. Its red wire goes to 5V (P16), brown or black to GND (P17), and the signal wire to GPIO4 (P23). The servo needs 5 V, and the board's 5 V pin is the right place for it. The signal from the 3.3 V board is fine for a servo.",
+    "Install the Keypad library from the Library Manager, then upload with ESP32 Dev Module (esp32:esp32:esp32). Open the Serial Monitor at 115200 baud. Press 1 2 3 4 then # and the servo should swing to unlock.",
+    "Wire the door reed switch: one wire to GPIO22 (P30), the other to GND (P1). The switch closes when the magnet is near the sensor. The sketch reads the door as open when the reed switch is apart.",
+    "Wire the two status LEDs and the buzzer. Green anode to GPIO19 (P29) through 220 Ohm, red anode to GPIO18 (P27) through 220 Ohm, cathodes to GND. Buzzer PLUS to GPIO23 (P28), MINUS to GND (P34).",
+    "Test the lock logic. Wrong codes beep and flash red, and three wrong codes in a row lock the keypad for 30 seconds. A correct code unlocks for at least 5 seconds, and it does not lock while the door is open.",
+    "Change the code: press * then the old code then #, then the new code (4 to 8 digits) then #. The new code is saved in flash, so it still works after a reset.",
+    "Next: think about what happens if someone pulls the servo arm by hand. Add a second reed switch on the latch, or make the sketch log wrong attempts to the Serial Monitor."
+  ],
+  "code": {"file": "code/esp32_keypad_door_lock/esp32_keypad_door_lock.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Keypad"]}
+}

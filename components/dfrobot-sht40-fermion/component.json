@@ -1,0 +1,138 @@
+{
+ "id": "dfrobot-sht40-fermion",
+ "name": "DFRobot Fermion SHT40 temperature and humidity sensor (SEN0428)",
+ "category": "sensor",
+ "summary": "A 14 x 17 mm SHT40 temperature and humidity sensor on a small breakout. It has four pins and talks over I2C.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3V-5V (wiki)"
+  ],
+  [
+   "Operating current",
+   "0.45mA (wiki)"
+  ],
+  [
+   "Communication interface",
+   "I2C (wiki)"
+  ],
+  [
+   "Response time",
+   "8s (tau63%) (wiki)"
+  ],
+  [
+   "Humidity measurement range",
+   "0~100%RH (wiki)"
+  ],
+  [
+   "Humidity measurement accuracy",
+   "+/-1.8% (wiki)"
+  ],
+  [
+   "Temperature measurement range",
+   "-40~+125 C (wiki)"
+  ],
+  [
+   "Temperature measurement accuracy",
+   "+/-0.2 C (wiki)"
+  ],
+  [
+   "Dimension",
+   "14x17mm (wiki)"
+  ],
+  [
+   "Mounting hole size",
+   "M2 (2mm) (wiki)"
+  ],
+  [
+   "Mounting hole pitch",
+   "10mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive pole (wiki pin 1). Operating voltage 3.3V-5V (wiki specification table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Negative pole (wiki pin 2).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock line (wiki pin 3).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data line (wiki pin 4).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sht40_sensor",
+   "name": "SHT40 sensor",
+   "text": "The temperature and humidity sensor chip. The wiki gives an 8 s response time (tau63%)."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives an 8 s response time (tau 63%). Readings lag a sudden change in temperature or humidity.",
+  "The wiki gives 3.3V to 5V. Both the Uno's 5V and a 3.3V board can power it.",
+  "The mounting holes are M2 (2 mm) on a 10 mm pitch. The model does not drill them."
+ ],
+ "model_notes": "Board size (14 x 17 mm), supply, current, response, ranges, accuracies, mounting hole size and pitch, and the four pin names and numbers are from the wiki's specification table and pinout table. The sensor chip is a block placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0428 SHT40 Fermion sensor wiki",
+   "url": "https://wiki.dfrobot.com/sen0428/",
+   "used_for": "specs (3.3V-5V, 0.45mA, I2C, 8s tau63%, 0~100%RH, +/-1.8%, -40~+125 C, +/-0.2 C, 14x17mm, M2 (2mm), 10mm), pinout table (1 VCC, 2 GND, 3 SCL, 4 SDA)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the SHT40",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_sht40/scan_sht40.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

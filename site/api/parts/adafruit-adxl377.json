@@ -1,0 +1,148 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-adxl377",
+  "name": "ADXL377 high-G triple-axis accelerometer, +-200g analog (Adafruit)",
+  "category": "sensor",
+  "summary": "An Analog Devices ADXL377 3-axis analog accelerometer that senses up to 200g, with an on-board 3.3V regulator and four mounting holes (end of life; replaced by the ADXL375).",
+  "interfaces": [
+   "analog"
+  ],
+  "specs": [
+   [
+    "Range",
+    "+-200g, 3 analog outputs (product title and page)"
+   ],
+   [
+    "Output",
+    "ratiometric to 3.3V: 0g at half of it (1.65V), -200g at 0V and 200g at 3.3V (product page)"
+   ],
+   [
+    "Bandwidth",
+    "0.01uF filter caps give a 500 Hz bandwidth (product page)"
+   ],
+   [
+    "Board",
+    "19mm x 19mm x 3.14mm without header (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, up to 5V: the on-board regulator makes the 3.3V the chip needs (product page).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "V3O",
+    "name": "3V",
+    "kind": "power",
+    "text": "3.3V output of the on-board regulator (product page). Do not feed power into it.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "ZOUT",
+    "name": "Z",
+    "kind": "analog",
+    "text": "Z axis analog output, ratiometric to the 3.3V (product page).",
+    "tags": []
+   },
+   {
+    "id": "YOUT",
+    "name": "Y",
+    "kind": "analog",
+    "text": "Y axis analog output, ratiometric to the 3.3V (product page).",
+    "tags": []
+   },
+   {
+    "id": "XOUT",
+    "name": "X",
+    "kind": "analog",
+    "text": "X axis analog output, ratiometric to the 3.3V (product page).",
+    "tags": []
+   },
+   {
+    "id": "ST",
+    "name": "T",
+    "kind": "sig_in",
+    "text": "Self test input of the accelerometer chip (silkscreen: Test) (Eagle net ST).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "ADXL377 accelerometer (Eagle file U1)",
+    "text": "The accelerometer chip (Eagle file U1)."
+   },
+   {
+    "id": "regulator",
+    "name": "3.3V regulator (Eagle file U2)",
+    "text": "The 3.3V regulator (Eagle file U2)."
+   }
+  ],
+  "gotchas": [
+   "The product page says this board is end of life: Adafruit recommends the digital ADXL375 instead (product page).",
+   "The 3.3V regulator lets you use it with 5V logic such as an Arduino (product page).",
+   "The silkscreen labels the pads VIN, 3V, GND, T (self test), Z, Y and X (Eagle file); in this model the outputs are ZOUT, YOUT and XOUT.",
+   "The board has four mounting holes, because it is meant for strong accelerations (product page)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "XOUT",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "YOUT",
+    "to": "arduino-uno-r3:A1"
+   },
+   {
+    "pin": "ZOUT",
+    "to": "arduino-uno-r3:A2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 1413: ADXL377 - High-G Triple-Axis Accelerometer (+-200g Analog Out)",
+    "url": "https://www.adafruit.com/product/1413",
+    "used_for": "ratiometric output, 500 Hz filter, end of life notice, board dimensions"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-Analog-Accelerometers-PCBs, Adafruit ADXL377.brd)",
+    "url": "https://github.com/adafruit/Adafruit-Analog-Accelerometers-PCBs",
+    "used_for": "board outline, holes, the 7-pin header (labels are the board's silkscreen text) and the chip and regulator positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-Analog-Accelerometers-PCBs (Adafruit ADXL377.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pad labels are the silkscreen text in the Eagle file. ",
+  "code": {
+   "title": "Print the three axis voltages",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/analog_accel_read/analog_accel_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-adxl377/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-adxl377/model.glb"
+ }
+}

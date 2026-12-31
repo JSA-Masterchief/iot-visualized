@@ -1,0 +1,28 @@
+{
+  "id": "esp32-ir-decoder",
+  "title": "Infrared remote decoder",
+  "summary": "A TSOP38238 receiver reads the buttons of any NEC-style infrared remote, prints the code and the protocol, and lights an LED when a chosen button is pressed.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "ir", "id": "tsop38238"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "ir:VS", "to": "J2_1"},
+    {"from": "ir:GND", "to": "J2_14"},
+    {"from": "ir:OUT", "to": "J3_11"},
+    {"from": "lamp:A", "to": "J2_12", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J2_14"}
+  ],
+  "steps": [
+    "Wire the TSOP38238: VS to 3V3 (J2_1), GND to GND (J2_14), and OUT to GPIO17 (J3_11). Point its dark window at the remote.",
+    "Wire the LED: anode to GPIO14 (J2_12) through 220 Ohm, cathode to GND.",
+    "Install the IRremote library (version 4 or later). Upload with ESP32 Dev Module (esp32:esp32:esp32). Open the Serial Monitor at 115200 baud.",
+    "Press buttons on a TV or any NEC-style remote. Each press prints the protocol, the address and the command, and the LED is off.",
+    "Find the command number of one button, write it in TARGET_CMD, and upload again. Pressing that button now lights the LED.",
+    "If nothing prints, the remote may use a different carrier frequency or protocol: some remotes send codes the sketch does not decode. Try another remote.",
+    "Next: the library can also send codes with an IR LED, so a second board could copy a remote button."
+  ],
+  "code": {"file": "code/esp32_ir_decoder/esp32_ir_decoder.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["IRremote"]}
+}

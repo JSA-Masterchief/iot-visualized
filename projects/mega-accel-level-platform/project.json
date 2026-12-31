@@ -1,0 +1,72 @@
+{
+  "id": "mega-accel-level-platform",
+  "title": "Self-levelling platform",
+  "summary": "An ADXL345 reads how far a small platform is tilted, and a servo pushes it back toward level. A button sets the current tilt as level.",
+  "level": "intermediate",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {
+      "ref": "acc",
+      "id": "adxl345"
+    },
+    {
+      "ref": "servo",
+      "id": "servo-sg90"
+    },
+    {
+      "ref": "btn",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "acc:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "acc:GND",
+      "to": "GND_T"
+    },
+    {
+      "from": "acc:SCL",
+      "to": "D21_SCL"
+    },
+    {
+      "from": "acc:SDA",
+      "to": "D20_SDA"
+    },
+    {
+      "from": "servo:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "servo:GND",
+      "to": "GND_B1"
+    },
+    {
+      "from": "servo:SIG",
+      "to": "D9"
+    },
+    {
+      "from": "btn:1a",
+      "to": "D34"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_B2"
+    }
+  ],
+  "steps": [
+    "Wire the ADXL345 to the Mega's I2C pins: VIN to 5V, GND to GND_T, SCL to D21_SCL, SDA to D20_SDA. Fix the sensor flat on the platform.",
+    "Wire the servo: VCC to 5V, GND to GND_B1, SIG to D9. Attach the platform to the horn so the servo tilts it about the X axis.",
+    "Wire the button from D34 to GND_B2. No library is needed: the sketch reads the ADXL345 registers directly.",
+    "Upload with the platform level and press the button: this sets the zero. The servo centres at 90 degrees.",
+    "Tilt the platform by hand: the servo moves to push it back toward level.",
+    "Next: change GAIN in the sketch. A bigger number reacts harder; too big and the platform oscillates."
+  ],
+  "code": {
+    "file": "code/mega_accel_level_platform/mega_accel_level_platform.ino",
+    "fqbn": "arduino:avr:mega",
+    "libraries": []
+  }
+}

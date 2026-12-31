@@ -1,0 +1,117 @@
+{
+ "id": "bc337",
+ "name": "BC337 NPN transistor (TO-92, 800 mA)",
+ "category": "basic",
+ "summary": "A 45 V, 800 mA NPN in a TO-92 case: more current than a BC547, for LEDs, relays and small motors. Pin order is C-B-E (any gain group).",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "NPN amplifier transistor, TO-92 (CASE 29, STYLE 17)"
+  ],
+  [
+   "Collector-emitter voltage (VCEO)",
+   "45 V (maximum ratings)"
+  ],
+  [
+   "Collector-base voltage (VCBO)",
+   "50 V (maximum ratings)"
+  ],
+  [
+   "Emitter-base voltage (VEBO)",
+   "5.0 V (maximum ratings)"
+  ],
+  [
+   "Collector current (IC)",
+   "800 mA continuous (maximum ratings)"
+  ],
+  [
+   "Power dissipation (PD)",
+   "625 mW at 25 C ambient (maximum ratings)"
+  ],
+  [
+   "DC current gain (hFE)",
+   "100 min, 630 max at IC 100 mA, VCE 1.0 V; 60 min at IC 300 mA (electrical table)"
+  ],
+  [
+   "Collector-emitter saturation (VCE(sat))",
+   "0.7 V max at IC 500 mA, IB 50 mA (electrical table)"
+  ],
+  [
+   "Base-emitter on voltage (VBE(on))",
+   "1.2 V max at IC 300 mA, VCE 1.0 V (electrical table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "C",
+   "name": "Collector",
+   "kind": "lead",
+   "text": "Pin 1. The low side of the load goes here (NPN) or the load's high side (PNP).",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Base",
+   "kind": "lead",
+   "text": "Pin 2. The control input, through a resistor (1 kOhm from a 5 V pin is typical).",
+   "tags": [
+    "pin 2"
+   ],
+   "warn": true
+  },
+  {
+   "id": "E",
+   "name": "Emitter",
+   "kind": "lead",
+   "text": "Pin 3. To GND in a low-side switch.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: pin 1 (collector) is on the left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is C-B-E (1 Collector, 2 Base, 3 Emitter), the reverse of many small TO-92 transistors. A wrong guess can destroy it.",
+  "At 500 mA the saturation voltage is up to 0.7 V and the part dissipates 0.35 W: close to its 625 mW limit when the ambient is warm.",
+  "Always use a base resistor: 1 kOhm from a 5 V pin gives about 4 mA of base current."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+ "sources": [
+  {
+   "label": "onsemi BC337 / BC337-25 / BC337-40 datasheet (BC337/D Rev 8, PDF; Farnell copy)",
+   "url": "https://www.farnell.com/datasheets/1789499.pdf",
+   "used_for": "pin drawing (COLLECTOR 1, BASE 2, EMITTER 3), VCEO 45 V, VCBO 50 V, IC 800 mA, PD 625 mW, hFE 100-630, VCE(sat) 0.7 V"
+  }
+ ],
+ "code": {
+  "title": "Switch an LED",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_bc337/switch_bc337.ino"
+ },
+ "wiring": [
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D7",
+   "via": "1 kOhm"
+  },
+  {
+   "pin": "E",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

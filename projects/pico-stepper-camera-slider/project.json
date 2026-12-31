@@ -1,0 +1,47 @@
+{
+  "id": "pico-stepper-camera-slider",
+  "title": "Stepper camera slider with an encoder speed menu",
+  "summary": "An A4988 drives a NEMA 17 stepper that slides a camera along a rail. A rotary encoder sets the speed, a button starts and stops the run, and the OLED shows the speed and steps.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "drv", "id": "pololu-a4988"},
+    {"ref": "motor", "id": "pololu-stepper-nema17-2267"},
+    {"ref": "knob", "id": "dfrobot-ec11-encoder"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "go", "id": "push-button"},
+    {"ref": "shutter", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "drv:VDD", "to": "3V3"},
+    {"from": "drv:GND_1", "to": "GND_3"},
+    {"from": "drv:GND_2", "to": "GND_8"},
+    {"from": "drv:STEP", "to": "GP10"},
+    {"from": "drv:DIR", "to": "GP11"},
+    {"from": "drv:EN", "to": "GND_13", "tie": true},
+    {"from": "drv:RST", "to": "3V3", "tie": true},
+    {"from": "drv:SLP", "to": "3V3", "tie": true},
+    {"from": "knob:VCC", "to": "3V3"},
+    {"from": "knob:GND", "to": "GND_13"},
+    {"from": "knob:A", "to": "GP12"},
+    {"from": "knob:B", "to": "GP13"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_18"},
+    {"from": "screen:SCL", "to": "GP5"},
+    {"from": "screen:SDA", "to": "GP4"},
+    {"from": "go:1a", "to": "GP14"},
+    {"from": "go:2b", "to": "GND_18"},
+    {"from": "shutter:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "shutter:K", "to": "GND_23"}
+  ],
+  "steps": [
+    "Wire the A4988: VDD to 3V3 (pin 36), GND to GND (pin 3) and GND to GND (pin 8). STEP to GP10 (pin 14), DIR to GP11 (pin 15). EN is tied to GND so the driver is on, and RST and SLP are tied to 3V3 so the chip stays awake.",
+    "Connect the motor to the A4988 coils: black to 1A, green to 1B, red to 2A, blue to 2B. Black and green are one coil. Power the motor's VMOT and GND from a separate 12 V supply, never from the Pico. Put a large capacitor across VMOT.",
+    "Wire the EC11 encoder: VCC to 3V3, GND to GND (pin 13), A to GP12 (pin 16), B to GP13 (pin 17). Wire the button: leg 1a to GP14 (pin 19), leg 2b to GND (pin 18). Wire the shutter LED: anode to GP15 (pin 20) through 220 Ohm, cathode to GND (pin 23).",
+    "Wire the OLED: VIN to 3V3, GND to GND, SCL to GP5 (pin 7), SDA to GP4 (pin 6).",
+    "Install Adafruit SSD1306 and Adafruit GFX Library. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload. Turn the encoder: the screen shows the speed. Press the button to run.",
+    "With the motor running, the shutter LED flashes every 200 steps. That is where you would trigger a camera. Stop the run and turn the knob to find a speed that looks smooth.",
+    "Next: change STEPS_PER_SHOT or the speed range in the sketch to match your rail and lens."
+  ],
+  "code": {"file": "code/camera_slider/camera_slider.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

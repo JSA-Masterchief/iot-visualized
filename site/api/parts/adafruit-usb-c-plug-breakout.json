@@ -1,0 +1,104 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-usb-c-plug-breakout",
+  "name": "USB Type C plug breakout (Adafruit)",
+  "category": "module",
+  "summary": "A USB Type C plug on a 5-pin breakout with a 5.1K resistor on CC1 so a host or power supply provides 5V and up to 1.5A.",
+  "interfaces": [
+   "USB"
+  ],
+  "specs": [
+   [
+    "CC1 resistor",
+    "one 5.1K on CC1: the upstream port provides 5V and up to 1.5A, if it can (product page)"
+   ],
+   [
+    "Board",
+    "24.1mm x 14.3mm x 3.1mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "DM",
+    "name": "D-",
+    "kind": "io",
+    "text": "USB data minus (Eagle net D-).",
+    "tags": []
+   },
+   {
+    "id": "DP",
+    "name": "D+",
+    "kind": "io",
+    "text": "USB data plus (Eagle net D+).",
+    "tags": []
+   },
+   {
+    "id": "CC1",
+    "name": "CC1",
+    "kind": "io",
+    "text": "Configuration channel 1, with a 5.1K resistor so the upstream port provides 5V and up to 1.5A (product page).",
+    "tags": []
+   },
+   {
+    "id": "VBUS",
+    "name": "VBUS",
+    "kind": "power",
+    "text": "5V from the USB port (product page). An output of the breakout when the plug is in a powered port: do not feed another supply into it.",
+    "tags": [],
+    "volts": 5.0
+   }
+  ],
+  "parts": [
+   {
+    "id": "plug",
+    "name": "USB Type C plug (Eagle file X1)",
+    "text": "The USB Type C plug soldered to the board edge (Eagle file X1)."
+   }
+  ],
+  "gotchas": [
+   "A Type C plug does not use both sets of D+/D-/CC pins: the pads are the 'A' side, and the socket on the other end ties the data lines together (product page).",
+   "The plug is mounted semi-through-hole: it is fairly stable but will not survive purposeful bending the way a Type A would (product page).",
+   "For most uses connect VBUS to your 5V input, GND to ground, and D+ and D- as you expect (product page)."
+  ],
+  "wiring": [
+   {
+    "pin": "VBUS",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5978: Adafruit USB Type C Plug Breakout",
+    "url": "https://www.adafruit.com/product/5978",
+    "used_for": "5.1K CC1 resistor, A side pads, board dimensions"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-USB-Type-C-Plug-Breakout-PCB, Adafruit USB Type C Plug Breakout.brd)",
+    "url": "https://github.com/adafruit/Adafruit-USB-Type-C-Plug-Breakout-PCB",
+    "used_for": "board outline, holes, header pads (labels from the Eagle net names) and the connector position"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-USB-Type-C-Plug-Breakout-PCB (Adafruit USB Type C Plug Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pad labels are the Eagle net names. The plug connector is a simplified box.",
+  "code": {
+   "title": "Read the VBUS voltage",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/usb_vbus_read/usb_vbus_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-usb-c-plug-breakout/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-usb-c-plug-breakout/model.glb"
+ }
+}

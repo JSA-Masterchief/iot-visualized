@@ -1,0 +1,140 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-bme688-gravity-sen0617",
+  "name": "DFRobot Gravity BME688 AI environmental sensor (SEN0617)",
+  "category": "sensor",
+  "summary": "A 30 x 22 mm BME688 environmental sensor on a Gravity I2C board. It measures temperature, humidity, barometric pressure and an air quality index (IAQ), and it has a reserved SPI interface.",
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Working voltage",
+    "3.3V-5.0V (wiki)"
+   ],
+   [
+    "Working current",
+    "5mA（Operating current of 25mA with VOC measurement turned on） (wiki)"
+   ],
+   [
+    "Communications interface",
+    "Gravity I2C (wiki)"
+   ],
+   [
+    "Reserved interface",
+    "SPI (wiki)"
+   ],
+   [
+    "Temperature measurement range",
+    "-40℃~+85℃ (wiki)"
+   ],
+   [
+    "Temperature measurement accuracy",
+    "±0.5℃(0~65℃) (wiki)"
+   ],
+   [
+    "Humidity measurement range",
+    "0-100%r.H. (wiki)"
+   ],
+   [
+    "Humidity measurement accuracy",
+    "±3%r.H.(20-80% r.H.,25℃) (wiki)"
+   ],
+   [
+    "Barometric pressure measurement range",
+    "300-1100hPa (wiki)"
+   ],
+   [
+    "IAQ range",
+    "0-500 (wiki)"
+   ],
+   [
+    "Module size",
+    "30 × 22(mm) (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "VCC 3.3~5V (wiki pinout: + VCC, 3.3~5V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "GND (wiki pinout: - GND).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "I2C clock",
+    "kind": "io",
+    "text": "I2C-SCL (wiki pinout: C SCL).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "I2C data",
+    "kind": "io",
+    "text": "I2C-SDA (wiki pinout: D SDA).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "bme688_chip",
+    "name": "BME688 sensor chip",
+    "text": "The environmental sensor chip with a gas sensor for the IAQ index (wiki: AI environmental sensor)."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives an IAQ range of 0-500, where a higher value means worse air quality.",
+   "The wiki gives a 5mA working current and a 25mA operating current with VOC measurement turned on. Plan the supply for the higher figure.",
+   "The wiki lists an SPI interface as reserved. Only the I2C pins are on this header."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0617 wiki",
+    "url": "https://wiki.dfrobot.com/sen0617/",
+    "used_for": "specs (3.3V-5.0V, 5mA, 25mA with VOC, Gravity I2C, SPI reserved, -40℃~+85℃, ±0.5℃(0~65℃), 0-100%r.H., ±3%r.H.(20-80% r.H.,25℃), 300-1100hPa, 0-500, 30 × 22(mm)), pinout table (+ VCC, - GND, C SCL, D SDA)"
+   }
+  ],
+  "model_notes": "Voltage, current, interfaces, ranges, accuracies and module size are from the wiki's specification table; the four pins and their order are from its pinout table. The chip is a shape placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus for the BME688",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_bme688/scan_bme688.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-bme688-gravity-sen0617/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-bme688-gravity-sen0617/model.glb"
+ }
+}

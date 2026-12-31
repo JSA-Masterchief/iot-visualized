@@ -1,0 +1,200 @@
+{
+ "id": "pololu-pushbutton-switch-lv",
+ "name": "Mini Pushbutton Power Switch with Reverse Voltage Protection, LV (Pololu 2808)",
+ "category": "module",
+ "summary": "Latching solid-state power switch: one press of the button turns power on, the next turns it off. LV version for 2.2 V to 16 V.",
+ "interfaces": [],
+ "camera": [
+  16,
+  20,
+  32
+ ],
+ "specs": [
+  [
+   "Recommended operating voltage",
+   "2.2 V to 16 V (product page)"
+  ],
+  [
+   "Absolute maximum voltage",
+   "20 V (product page)"
+  ],
+  [
+   "MOSFET on resistance (max)",
+   "26 mOhm at 1.8 V and 16 mOhm at 4.5 V (product page)"
+  ],
+  [
+   "Continuous current",
+   "3.0 A at 55 C, 6.0 A at 150 C; maximum 12 A (product page)"
+  ],
+  [
+   "On-state current",
+   "about 210 uA per volt (product page; dominated by the indicator LED)"
+  ],
+  [
+   "Off-state current",
+   "about 0.01 uA (product page)"
+  ],
+  [
+   "Size",
+   "0.6 x 0.7 x 0.12 in, weight 0.6 g (product page)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "fets",
+   "name": "Power MOSFET pair",
+   "text": "Two MOSFETs in series, back to back, that carry the switched current and block reverse voltage (product page)."
+  },
+  {
+   "id": "button",
+   "name": "Pushbutton",
+   "text": "The small on-board momentary switch: one press turns the output on, the next turns it off."
+  },
+  {
+   "id": "led",
+   "name": "red indicator LED",
+   "text": "Lights when the switch is on."
+  }
+ ],
+ "gotchas": [
+  "The switch is one-way: power applied to VOUT cannot be switched to VIN (product page).",
+  "It loses its state when power is removed and usually starts off when power is applied, though near the top of the voltage range it can start on (product page).",
+  "Do not use it as an emergency cut-off: the product page warns against safety use. Recommended range is 2.2 V to 16 V; do not exceed 20 V.",
+  "Leave CTRL floating between pulses and do not pulse OFF and CTRL high together."
+ ],
+ "model_notes": "Pin names and positions from Pololu's pinout picture 0J6761 (left column VIN, VIN, GND, GND, ON, OFF, CTRL; right column VOUT, VOUT, GND, GND, B, A) on a 0.1 in pitch, scaled against the 0.6 x 0.7 in size from the specs table. The MOSFETs, button and LED are placed by eye: approximate.",
+ "sources": [
+  {
+   "label": "Pololu product 2808: Mini Pushbutton Power Switch LV",
+   "url": "https://www.pololu.com/product/2808",
+   "used_for": "specs table, pin table, behaviour"
+  },
+  {
+   "label": "Pololu product 2808: specs page",
+   "url": "https://www.pololu.com/product/2808/specs",
+   "used_for": "board size, weight, key specs table"
+  },
+  {
+   "label": "Pololu Mini Pushbutton Power Switch pinout (picture 0J6761)",
+   "url": "https://a.pololu-files.com/picture/0J6761.1200.jpg",
+   "used_for": "pin names and positions"
+  }
+ ],
+ "code": {
+  "title": "Switch the load from the Uno",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ctrl_pulse/ctrl_pulse.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND_L1",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "CTRL",
+   "to": "arduino-uno-r3:D2"
+  }
+ ],
+ "pins": [
+  {
+   "id": "VIN_1",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Switch input, 2.2 V to 16 V recommended (product page). Reverse-voltage protected. Same net as the other VIN pad.",
+   "tags": [],
+   "accepts": [
+    2.2,
+    16
+   ]
+  },
+  {
+   "id": "VIN_2",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Second VIN pad, same net; use both for high currents.",
+   "tags": [],
+   "accepts": [
+    2.2,
+    16
+   ]
+  },
+  {
+   "id": "GND_L1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (left side). All GND pads are one net.",
+   "tags": []
+  },
+  {
+   "id": "GND_L2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (left side, second pad).",
+   "tags": []
+  },
+  {
+   "id": "ON",
+   "name": "ON",
+   "kind": "sig_in",
+   "text": "A high pulse (above 1 V) on this pin turns the switch on (product page pin table).",
+   "tags": []
+  },
+  {
+   "id": "OFF",
+   "name": "OFF",
+   "kind": "sig_in",
+   "text": "A high pulse (above 1 V) turns the switch off, so the load can shut off its own power (product page pin table).",
+   "tags": []
+  },
+  {
+   "id": "CTRL",
+   "name": "CTRL",
+   "kind": "sig_in",
+   "text": "Sets the state directly: a high pulse (above 1 V) turns the switch on, a low pulse turns it off. Leave it floating when idle and never drive it high together with OFF (product page pin table).",
+   "tags": []
+  },
+  {
+   "id": "VOUT_1",
+   "name": "VOUT",
+   "kind": "lead",
+   "text": "Switched output: it follows VIN when the switch is on and is open when off. Power cannot flow from VOUT back to VIN (product page).",
+   "tags": []
+  },
+  {
+   "id": "VOUT_2",
+   "name": "VOUT",
+   "kind": "lead",
+   "text": "Second VOUT pad, same net.",
+   "tags": []
+  },
+  {
+   "id": "GND_R1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (right side).",
+   "tags": []
+  },
+  {
+   "id": "GND_R2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (right side, second pad).",
+   "tags": []
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Pushbutton terminal B: connect through a momentary switch to A for normal push-on/push-off operation (product page pin table).",
+   "tags": []
+  },
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Pushbutton terminal A: through a momentary switch to B for push-on/push-off, or through a switch to ground for on-only operation (product page pin table).",
+   "tags": []
+  }
+ ]
+}

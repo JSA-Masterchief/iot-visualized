@@ -1,0 +1,110 @@
+{
+ "id": "dfrobot-photo-interrupter",
+ "name": "DFRobot Gravity infrared photo interrupter (DFR1129)",
+ "category": "sensor",
+ "summary": "A slotted infrared photo interrupter on a 27 x 32 mm board. A thing passing through the 5 mm gap breaks the beam and changes the digital output.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3~5V (wiki)"
+  ],
+  [
+   "Output type",
+   "Digital signal (wiki)"
+  ],
+  [
+   "Light source wavelength",
+   "940nm (Infrared) (wiki)"
+  ],
+  [
+   "Photonic gap",
+   "5.0mm (wiki)"
+  ],
+  [
+   "Interface type",
+   "PH2.0-3P (wiki)"
+  ],
+  [
+   "Product dimensions",
+   "27x32mm (wiki)"
+  ],
+  [
+   "Product weight",
+   "4.0g (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "sig_out",
+   "text": "Output signal (wiki pinout 1: Output Signal, digital).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power supply, positive, 3.3V to 5V (wiki specification table: Operating Voltage 3.3~5V).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Power supply, negative (wiki pinout 3).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "slot",
+   "name": "Photo slot",
+   "text": "The 5.0 mm gap with an infrared LED on one side and a photodiode on the other. The wiki gives 940 nm light and the 5.0 mm gap."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives the photonic gap as 5.0 mm. A thing wider than that cannot pass through the slot.",
+  "The output is digital. Read it with the Uno's digital pin, and use INPUT_PULLUP only if the output is open-collector; the wiki does not say which."
+ ],
+ "model_notes": "Board size (27 x 32 mm), voltage, wavelength, gap, connector, weight and the three pin names and numbers are from the wiki's specification table and pinout table. The slot is two blocks placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR1129 infrared photo interrupter wiki",
+   "url": "https://wiki.dfrobot.com/dfr1129/",
+   "used_for": "specs (3.3~5V, digital, 940nm, 5.0mm gap, PH2.0-3P, 27x32mm, 4.0g), pinout table (1 D output signal, 2 VCC, 3 GND)"
+  }
+ ],
+ "code": {
+  "title": "Print the slot state",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_slot/read_slot.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

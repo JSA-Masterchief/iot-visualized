@@ -1,0 +1,27 @@
+{
+  "id": "xiao-rp2040-line-lamp",
+  "title": "Line-sensor lamp on a XIAO RP2040",
+  "summary": "A line-tracking sensor on a XIAO RP2040 turns an LED on when the sensor sees a dark surface under it, so a lamp lights when a black tape line passes by.",
+  "level": "beginner",
+  "board": "seeed-xiao-rp2040",
+  "parts": [
+    {"ref": "line", "id": "dfrobot-line-tracking"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "line:VCC", "to": "3V3"},
+    {"from": "line:GND", "to": "GND"},
+    {"from": "line:SIG", "to": "D1"},
+    {"from": "lamp:A", "to": "D2", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the line sensor: VCC to 3V3, GND to GND, SIG to D1. Its range is only 1 to 2 cm, so mount it that close to the surface.",
+    "Wire the LED: anode to D2 through 220 Ohm, cathode to GND.",
+    "Select Seeed XIAO RP2040 (rp2040:rp2040:seeed_xiao_rp2040) and upload. No library is needed.",
+    "Lay a strip of black tape on white paper. Move the sensor over the tape: the LED lights on the tape and goes off on the paper.",
+    "Open the Serial Monitor at 115200 baud to see the raw reading. If the LED is the wrong way round, change ON_LEVEL in the sketch.",
+    "Next: stick two pieces of tape together and see how long the LED stays on as the sensor crosses the join."
+  ],
+  "code": {"file": "code/line_lamp/line_lamp.ino", "fqbn": "rp2040:rp2040:seeed_xiao_rp2040", "libraries": []}
+}

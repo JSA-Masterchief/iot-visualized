@@ -1,0 +1,30 @@
+{
+  "id": "pico-ds3231-oled-clock",
+  "title": "Big-number clock on an OLED",
+  "summary": "A DS3231 clock shows the time in large digits on a 128x32 OLED, with the date below it and a flashing colon.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "clock", "id": "ds3231"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "clock:Vin", "to": "3V3"},
+    {"from": "clock:GND", "to": "GND_3"},
+    {"from": "clock:SCL", "to": "GP5"},
+    {"from": "clock:SDA", "to": "GP4"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_3"},
+    {"from": "screen:SCL", "to": "GP5"},
+    {"from": "screen:SDA", "to": "GP4"}
+  ],
+  "steps": [
+    "Wire the DS3231: Vin to 3V3 (pin 36), GND to GND (pin 3), SCL to GP5 (pin 7), SDA to GP4 (pin 6). Fit a coin cell.",
+    "Wire the OLED on the same two wires: VIN to 3V3, GND to GND, SCL to GP5, SDA to GP4.",
+    "In the Arduino IDE, install RTClib, Adafruit SSD1306 and Adafruit GFX Library. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload.",
+    "The first upload sets the clock from the compile time, so the time is only a close guess. Check it against a phone and set the clock in the sketch if needed.",
+    "The OLED shows the time in large numbers and the date below. The colon blinks once a second.",
+    "Next: change the sketch to show the day of the week on the right of the date line."
+  ],
+  "code": {"file": "code/oled_clock/oled_clock.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["RTClib", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

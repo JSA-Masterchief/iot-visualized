@@ -1,0 +1,181 @@
+{
+ "id": "adafruit-rs232-pal",
+ "name": "RS232 Pal two channel UART to RS-232 level shifter, MAX3232E (Adafruit)",
+ "category": "module",
+ "summary": "A MAX3232E two-channel UART to RS-232 level shifter board with a low-voltage logic side and a high-voltage RS-232 side, running from 3V to 5.5V.",
+ "interfaces": [
+  "UART",
+  "RS-232"
+ ],
+ "specs": [
+  [
+   "Chip",
+   "MAX3232E, two drivers and two receivers (product page)"
+  ],
+  [
+   "Supply",
+   "3V to 5.5V VCC (product page)"
+  ],
+  [
+   "Data rate",
+   "up to 250 kbit/s (product page)"
+  ],
+  [
+   "RS-232 swing",
+   "+-6 to +-10V on the RS-232 side (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "T1",
+   "name": "T1",
+   "kind": "sig_in",
+   "text": "LV side data input from your UART TX (guide). Eagle net T1IN.",
+   "tags": []
+  },
+  {
+   "id": "R1",
+   "name": "R1",
+   "kind": "sig_out",
+   "text": "LV side data output to your UART RX (guide). Eagle net R1OUT.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "T2",
+   "name": "T2",
+   "kind": "sig_in",
+   "text": "LV side second channel data input (guide). Eagle net T2IN.",
+   "tags": []
+  },
+  {
+   "id": "R2",
+   "name": "R2",
+   "kind": "sig_out",
+   "text": "LV side second channel data output (guide). Eagle net R2OUT.",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3V to 5.5V: give it the same power as your UART's logic level (guide, product page).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.5
+   ]
+  },
+  {
+   "id": "VPOS",
+   "name": "V+",
+   "kind": "analog",
+   "text": "Positive voltage rail generated for RS-232, brought out as a reference (guide).",
+   "tags": []
+  },
+  {
+   "id": "VNEG",
+   "name": "V-",
+   "kind": "analog",
+   "text": "Negative voltage rail generated for RS-232, brought out as a reference (guide).",
+   "tags": []
+  },
+  {
+   "id": "R2_2",
+   "name": "R2",
+   "kind": "analog",
+   "text": "HV side RS-232 line input for channel 2, from the remote system (guide). Eagle net R2IN.",
+   "tags": []
+  },
+  {
+   "id": "T2_2",
+   "name": "T2",
+   "kind": "analog",
+   "text": "HV side RS-232 line output for channel 2, to the remote system (guide). Eagle net T2OUT.",
+   "tags": []
+  },
+  {
+   "id": "R1_2",
+   "name": "R1",
+   "kind": "analog",
+   "text": "HV side RS-232 line input for channel 1, from the remote system (guide). Eagle net R1IN.",
+   "tags": []
+  },
+  {
+   "id": "T1_2",
+   "name": "T1",
+   "kind": "analog",
+   "text": "HV side RS-232 line output for channel 1, to the remote system (guide). Eagle net T1OUT.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "MAX3232E (Eagle file IC2)",
+   "text": "The MAX3232E level shifter in a TSSOP-16 (Eagle file IC2)."
+  }
+ ],
+ "gotchas": [
+  "Two duplex channels: use them for RX and TX plus two flow control pins such as RTS and CTS (product page).",
+  "The low voltage (LV) side is on the left and takes 3.3V or 5V UART logic; the high voltage (HV) side is on the right and carries RS-232 levels (guide).",
+  "On the LV side T1 and T2 are inputs from your UART and R1 and R2 are outputs to it. On the HV side T1 and T2 are the RS-232 outputs to the remote system and R1 and R2 are the RS-232 inputs from it (guide).",
+  "V+ and V- are the doubled and negative charge-pump rails, brought out as references: do not load them (guide).",
+  "The HV side labels in this model have a _2 suffix when they share a name with the LV side."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-RS232-Pal-PCB (Adafruit RS232 Pal.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names where the silkscreen is drawn as shapes.",
+ "sources": [
+  {
+   "label": "Adafruit product 5987: Adafruit RS232 Pal - Two Channel UART to RS-232 Level Shifters - MAX3232E",
+   "url": "https://www.adafruit.com/product/5987",
+   "used_for": "MAX3232E, two channels, 3V to 5.5V, 250 kbit/s, RS-232 levels"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit RS232 Pal: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-rs232-pal/pinouts",
+   "used_for": "VIN, GND, V+, V-, LV side T1/R1/T2/R2, HV side T1/R1/T2/R2"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-RS232-Pal-PCB, Adafruit RS232 Pal.brd)",
+   "url": "https://github.com/adafruit/Adafruit-RS232-Pal-PCB",
+   "used_for": "board outline, holes, both 6-pin headers (labels from the guide and Eagle nets) and the MAX3232 position"
+  }
+ ],
+ "code": {
+  "title": "RS-232 loop-back test",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/rs232_pal_loopback/rs232_pal_loopback.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "T1",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "R1",
+   "to": "arduino-uno-r3:D10"
+  }
+ ]
+}

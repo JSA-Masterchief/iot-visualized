@@ -1,0 +1,151 @@
+{
+ "id": "dfrobot-tmf8801-fermion",
+ "name": "DFRobot Fermion TMF8801 ToF distance sensor (SEN0430)",
+ "category": "sensor",
+ "summary": "A 21 x 14.5 mm TMF8801 time-of-flight sensor. It measures distance from 100 mm to 2500 mm, and detects a close object from 20 mm to 100 mm. It runs at 3.3 V only.",
+ "interfaces": [
+  "I2C",
+  "Interrupt"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "2.7~3.3V (wiki)"
+  ],
+  [
+   "Operating current",
+   "<1.5mA (wiki)"
+  ],
+  [
+   "Proximity detection range",
+   "20-100mm (wiki)"
+  ],
+  [
+   "Distance sensing range",
+   "100-2500mm (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-30~60 C (wiki)"
+  ],
+  [
+   "Communication interface",
+   "Breakout 2.54mm-8Pin I2C (wiki)"
+  ],
+  [
+   "Dimension",
+   "21x14.5mm (wiki)"
+  ],
+  [
+   "Mounting hole size",
+   "2.0mm (wiki)"
+  ],
+  [
+   "Mounting hole pitch",
+   "17mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power input (wiki table: VCC, +). Operating voltage 2.7~3.3V (wiki specification table).",
+   "tags": [],
+   "accepts": [
+    2.7,
+    3.3
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground (wiki table: GND, -).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock line (wiki table: SCL, clock line). 3.3V logic.",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data line (wiki table: SDA, data line). 3.3V logic.",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Alert interrupt (wiki table: INT, alert interrupt).",
+   "tags": []
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "ctl",
+   "text": "Reset (wiki table: EN, reset).",
+   "tags": []
+  },
+  {
+   "id": "PIN0",
+   "name": "PIN0",
+   "kind": "sig_out",
+   "text": "Interrupt output pin 0 (wiki table: PIN0, interrupt output pin0).",
+   "tags": []
+  },
+  {
+   "id": "PIN1",
+   "name": "PIN1",
+   "kind": "sig_out",
+   "text": "Interrupt output pin 1 (wiki table: PIN1, interrupt output pin1).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "tof_ic",
+   "name": "ToF sensor chip",
+   "text": "The time-of-flight chip. It reads the reflected infrared pulses through the two windows."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 2.7V to 3.3V. Do not connect this board to the Uno's 5V pin.",
+  "The I2C lines are 3.3V logic. A 5V Uno's SDA and SCL need a level shifter; do not wire them straight across.",
+  "The wiki gives a 20 mm to 100 mm proximity range and a 100 mm to 2500 mm distance range. Objects between those values are not covered by both modes."
+ ],
+ "model_notes": "Board size (21 x 14.5 mm), supply, current, ranges, temperature, the 2.54 mm 8-pin breakout and the eight pin names in the wiki's table order are from the wiki's specification table and pinout table. The wiki gives no pin numbers, so the order is the table's. The chip and windows are blocks placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0430 TMF8801 Fermion ToF sensor wiki",
+   "url": "https://wiki.dfrobot.com/sen0430/",
+   "used_for": "specs (2.7~3.3V, <1.5mA, 20-100mm, 100-2500mm, -30~60C, 2.54mm-8Pin I2C, 21x14.5mm, 2.0mm, 17mm), pinout table (VCC, GND, SCL, SDA, INT, EN, PIN0, PIN1)"
+  }
+ ],
+ "code": {
+  "title": "Read the TMF8801 over 3.3 V I2C",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_tmf8801/scan_tmf8801.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

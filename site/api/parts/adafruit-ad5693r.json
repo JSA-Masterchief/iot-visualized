@@ -1,0 +1,179 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-ad5693r",
+  "name": "AD5693R 16-bit DAC with I2C (Adafruit, STEMMA QT)",
+  "category": "module",
+  "summary": "An Analog Devices AD5693R 16-bit DAC with a 2.5V reference and a selectable 2.5V or 5V output span, on a STEMMA QT board with output and reference pads.",
+  "interfaces": [
+   "I2C",
+   "analog"
+  ],
+  "specs": [
+   [
+    "Resolution",
+    "16-bit; INL +-2 LSB maximum (product page)"
+   ],
+   [
+    "Reference",
+    "2.5 V, drift 2 ppm/C typical; output span 2.5 V or 5 V (product page)"
+   ],
+   [
+    "Drive",
+    "up to 20 mA (product page)"
+   ],
+   [
+    "Address",
+    "0x4C default; 0x4E with A0 high or the 0x4E jumper closed (guide)"
+   ],
+   [
+    "Board",
+    "25.2mm x 17.6mm x 4.8mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3-5VDC: give it the same power as your microcontroller's logic level (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "sig_in",
+    "text": "Address pin: low for 0x4C, high for 0x4E (guide).",
+    "tags": []
+   },
+   {
+    "id": "LDAC",
+    "name": "LDAC",
+    "kind": "sig_in",
+    "text": "Load DAC pin: tied to ground on the board so the DAC updates on write (guide).",
+    "tags": []
+   },
+   {
+    "id": "VOUT",
+    "name": "+",
+    "kind": "analog",
+    "text": "Analog voltage output of the DAC (the + pad) (guide).",
+    "tags": []
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground next to the output pad (Eagle file).",
+    "tags": []
+   },
+   {
+    "id": "VREF",
+    "name": "VREF",
+    "kind": "analog",
+    "text": "Voltage reference pin (guide).",
+    "tags": []
+   },
+   {
+    "id": "GND_2_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground next to the VREF pad (Eagle file).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "AD5693R DAC (Eagle file IC2)",
+    "text": "The AD5693R in a 10-pin MSOP (Eagle file IC2)."
+   },
+   {
+    "id": "qt1",
+    "name": "STEMMA QT connector (Eagle file CONN3)",
+    "text": "A STEMMA QT / Qwiic JST SH 4-pin connector (Eagle file CONN3)."
+   },
+   {
+    "id": "qt2",
+    "name": "STEMMA QT connector (Eagle file CONN4)",
+    "text": "The second STEMMA QT connector for daisy chaining (Eagle file CONN4)."
+   }
+  ],
+  "gotchas": [
+   "LDAC is tied to ground, so the DAC updates as soon as a new value is written (guide).",
+   "A0 selects the I2C address: leave low for 0x4C or tie high for 0x4E, or solder the 0x4E jumper on the back (guide).",
+   "SCL and SDA take 3-5V logic and have 10K pullups (guide).",
+   "The analog output is on the + pad and on the terminal block (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5811: Adafruit AD5693R Breakout Board - 16-Bit DAC with I2C Interface - STEMMA QT / qwiic",
+    "url": "https://www.adafruit.com/product/5811",
+    "used_for": "16-bit DAC, 2.5V reference, 2.5V or 5V span, drive capability, board dimensions"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit AD5693R Breakout Board: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-ad5693r-16-bit-dac-breakout-board/pinouts",
+    "used_for": "VIN, VREF, GND, SCL, SDA, + output, A0, LDAC, address 0x4C"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-AD5693R-Breakout-Board-PCB, Adafruit AD5693R Breakout Board.brd)",
+    "url": "https://github.com/adafruit/Adafruit-AD5693R-Breakout-Board-PCB",
+    "used_for": "board outline, holes, the 6-pin header and the output and VREF pads (labels from the guide and Eagle nets) and the chip position"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-AD5693R-Breakout-Board-PCB (Adafruit AD5693R Breakout Board.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names where the silkscreen is drawn as shapes. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): TERMBLOCK_1X2-3.5MM (top layer): 3.5 mm pitch PCB screw terminal ~8.5 mm: typical.",
+  "code": {
+   "title": "Scan for the AD5693R on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_ad5693r/scan_ad5693r.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-ad5693r/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-ad5693r/model.glb"
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "id": "joyit-ky-053",
+ "name": "Joy-IT KY-053 analog-digital converter (4 channel 16 bit)",
+ "category": "module",
+ "summary": "A four-channel 16 bit ADC on I2C. It gives a Raspberry Pi analog inputs, or adds precision to a microcontroller.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "ADC channels",
+   "4 (datasheet)"
+  ],
+  [
+   "Resolution per channel",
+   "16 bit (datasheet)"
+  ],
+  [
+   "Operating voltage",
+   "3 V - 5,5 V (datasheet)"
+  ],
+  [
+   "Analog input voltage",
+   "0 V - operating voltage (datasheet)"
+  ],
+  [
+   "I2C logic voltage",
+   "3 V - 5,5 V (datasheet)"
+  ],
+  [
+   "Programmable sampling rate",
+   "8 - 860 SPS (datasheet)"
+  ],
+  [
+   "I2C address",
+   "0x48 - 0x4B (datasheet)"
+  ],
+  [
+   "Typical operating current",
+   "150 uA (datasheet)"
+  ],
+  [
+   "Dimensions",
+   "18 x 28 mm (datasheet)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Supply, 3 V - 5,5 V (datasheet). Manual: 3,3 V on a Raspberry Pi.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (manual).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (manual).",
+   "tags": []
+  },
+  {
+   "id": "ADDR",
+   "name": "ADDR",
+   "kind": "sig_in",
+   "text": "Selects the I2C slave address: GND 0x48, VDD 0x49, SDA 0x4A, SCL 0x4B (manual table).",
+   "tags": []
+  },
+  {
+   "id": "ALRT",
+   "name": "ALRT",
+   "kind": "sig_out",
+   "text": "Signals when a conversion is ready or the comparator output is ready (manual).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "analog",
+   "text": "Analog input 0, from 0 V to the operating voltage (datasheet).",
+   "tags": []
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "analog",
+   "text": "Analog input 1.",
+   "tags": []
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "analog",
+   "text": "Analog input 2.",
+   "tags": []
+  },
+  {
+   "id": "A3",
+   "name": "A3",
+   "kind": "analog",
+   "text": "Analog input 3.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "adc_chip",
+   "name": "ADC chip",
+   "text": "The 16 bit converter chip (Joy-IT's pin names ADDR and ALRT match an ADS1115-type part)."
+  }
+ ],
+ "gotchas": [
+  "The address is set by wiring ADDR to GND, VDD, SDA or SCL (manual); ADDR is continuously sampled, so do not leave it floating.",
+  "Analog inputs must stay between 0 V and the operating voltage (datasheet): do not feed 5 V into a module powered from 3.3 V.",
+  "The manual's page 2 mentions A0 to A4 in the pin text, but the board and table have four inputs A0 to A3.",
+  "A new reading rate of 8 - 860 SPS is programmable (datasheet); a higher rate has more noise."
+ ],
+ "model_notes": "Pin order (VDD, GND, SCL, SDA, ADDR, ALRT, A0, A1, A2, A3) is the order in the manual's wiring table (page 3). Specs and the 18 x 28 mm size are from the datasheet. The chip is placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+ "sources": [
+  {
+   "label": "Joy-IT KY-053 manual (COM-KY053ADC)",
+   "url": "https://joy-it.net/files/files/Produkte/COM-KY053ADC/COM-KY053ADC_Manual_2024-04-09.pdf",
+   "used_for": "pin assignment, I2C address table, Raspberry Pi wiring"
+  },
+  {
+   "label": "Joy-IT KY-053 datasheet (COM-KY053ADC)",
+   "url": "https://joy-it.net/files/files/Produkte/COM-KY053ADC/COM-KY053ADC_Datasheet_2024-06-07.pdf",
+   "used_for": "specs (4 channels, 16 bit, 3 V - 5,5 V, 8 - 860 SPS, 0x48 - 0x4B, 150 uA, dimensions)"
+  }
+ ],
+ "code": {
+  "title": "Read A0..A3 of the KY-053",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [
+   "Adafruit ADS1X15"
+  ],
+  "file": "code/read_adc/read_adc.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "ADDR",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  }
+ ]
+}

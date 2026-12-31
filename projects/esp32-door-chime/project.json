@@ -1,0 +1,29 @@
+{
+  "id": "esp32-door-chime",
+  "title": "Two-note door chime",
+  "summary": "A push button under the doormat (or any button by the door) plays a two-note chime on a passive buzzer and flashes an LED.",
+  "level": "beginner",
+  "board": "esp32-devkitm-1",
+  "parts": [
+    {"ref": "btn", "id": "push-button"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "btn:1a", "to": "P19"},
+    {"from": "btn:2b", "to": "P1"},
+    {"from": "buzz:PLUS", "to": "P12"},
+    {"from": "buzz:MINUS", "to": "P34"},
+    {"from": "lamp:A", "to": "P13", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "P17"}
+  ],
+  "steps": [
+    "Wire the button: one leg to GPIO13 (P19), the diagonal leg to GND (P1). The sketch turns on the internal pull-up, so no resistor is needed.",
+    "Wire the buzzer: PLUS to GPIO25 (P12), MINUS to GND (P34). Wire the LED: anode to GPIO26 (P13) through 220 Ohm, cathode to GND (P17).",
+    "Upload with ESP32 Dev Module (esp32:esp32:esp32). No library is needed.",
+    "Press the button. You hear a high note then a lower note, and the LED flashes twice.",
+    "Press and hold: the chime plays once and then waits, so holding the button does not make it ring over and over.",
+    "Next: add a second button and a second melody, so visitors at the front and the back door can ring different chimes."
+  ],
+  "code": {"file": "code/esp32_door_chime/esp32_door_chime.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

@@ -1,0 +1,27 @@
+{
+  "id": "pico-hall-magnet-blink",
+  "title": "Magnet switch with a toggled LED",
+  "summary": "A digital Hall sensor reacts to a magnet. Each time you bring the magnet near, the LED flips on or off.",
+  "level": "beginner",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "hall", "id": "dfrobot-digital-hall"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "hall:VCC", "to": "3V3"},
+    {"from": "hall:GND", "to": "GND_3"},
+    {"from": "hall:SIG", "to": "GP14"},
+    {"from": "lamp:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_3"}
+  ],
+  "steps": [
+    "Find the pins on the sensor: the wiki lists GND, VCC and Signal in that order, but check the silkscreen. Wire VCC to 3V3 (pin 36), GND to GND (pin 3), and Signal to GP14 (pin 19).",
+    "Wire the LED: anode to GP15 (pin 20) through 220 Ohm, cathode to GND (pin 3).",
+    "Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Hold a magnet close to the sensor. The sketch prints a line when it sees the magnet.",
+    "Bring the magnet close once: the LED turns on. Bring it again: the LED turns off. The sketch counts each change.",
+    "Next: find the magnet distance at which the sensor first reacts, and write it on the sensor with a sticker."
+  ],
+  "code": {"file": "code/hall_magnet_blink/hall_magnet_blink.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": []}
+}

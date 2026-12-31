@@ -1,0 +1,31 @@
+{
+  "id": "pico-button-pump-spray",
+  "title": "Hold-to-spray pump with a safety timeout",
+  "summary": "Hold a button and a TB6612-driven submersible pump sprays water. Release it and the pump stops. A timeout stops the pump if the button is held too long.",
+  "level": "beginner",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "driver", "id": "dfrobot-tb6612-dri0044"},
+    {"ref": "pump", "id": "adafruit-submersible-pump"},
+    {"ref": "spray", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "driver:VCC", "to": "3V3"},
+    {"from": "driver:VM", "to": "VSYS"},
+    {"from": "driver:GND_1", "to": "GND_3"},
+    {"from": "driver:GND_2", "to": "GND_8"},
+    {"from": "driver:DIR1", "to": "GP10"},
+    {"from": "driver:PWM1", "to": "GP11"},
+    {"from": "spray:1a", "to": "GP14"},
+    {"from": "spray:2b", "to": "GND_8"}
+  ],
+  "steps": [
+    "Wire the TB6612: VCC to 3V3 (pin 36), VM to VSYS (pin 39), GND to GND (pin 3) and GND (pin 8). DIR1 to GP10 (pin 14), PWM1 to GP11 (pin 15).",
+    "Connect the pump to channel 1: its two leads go to M1 and M1N. Put the pump in a jar of water, and keep it under the water whenever it runs.",
+    "Wire the spray button: leg 1a to GP14 (pin 19), leg 2b to GND (pin 8).",
+    "Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload. No library is needed.",
+    "Hold the button: the pump runs and water comes out of the tube. Release it: the pump stops.",
+    "Hold the button for more than 10 seconds: the sketch stops the pump on purpose to protect it. Release the button to reset."
+  ],
+  "code": {"file": "code/pump_spray/pump_spray.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": []}
+}

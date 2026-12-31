@@ -1,0 +1,128 @@
+{
+ "id": "dfrobot-orp-meter-sen0165",
+ "name": "DFRobot Gravity analog ORP meter (SEN0165)",
+ "category": "sensor",
+ "summary": "A 40 x 27 mm analog ORP (redox potential) meter for water-quality work. It gives an analog voltage for a BNC ORP probe, with a zero-calibration button.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Module power",
+   "+5.00V (wiki)"
+  ],
+  [
+   "Module size",
+   "40mmx27mm (wiki)"
+  ],
+  [
+   "Measuring range",
+   "-2000mV~2000mV (wiki)"
+  ],
+  [
+   "Suitable temperature",
+   "5~70 C (wiki)"
+  ],
+  [
+   "Accuracy",
+   "+/-10mv (25 C) (wiki)"
+  ],
+  [
+   "Response time",
+   "<=20sec (wiki)"
+  ],
+  [
+   "ORP probe",
+   "with BNC connector (wiki)"
+  ],
+  [
+   "PH2.0 interface",
+   "3 foot patch (wiki)"
+  ],
+  [
+   "Zero calibration",
+   "button (wiki)"
+  ],
+  [
+   "Power indicator",
+   "LED (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "GND (wiki pin 1).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "5.0V power in (wiki pin 2: 5.0V Power In). Module power +5.00V (wiki specification table).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "OUT",
+   "name": "A",
+   "kind": "analog",
+   "text": "Analog signal output (wiki pin 3). Range -2000mV to 2000mV (wiki specification table).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "meter_ic",
+   "name": "Signal conditioning chip",
+   "text": "The chip that amplifies the probe's millivolt signal to the analog output. The BNC probe itself is a cable and is not drawn."
+  },
+  {
+   "id": "zero_button",
+   "name": "Zero-calibration button",
+   "text": "The button that sets the zero point. The wiki names it as the calibration control."
+  }
+ ],
+ "gotchas": [
+  "The probe is a BNC cable. Keep the probe lead short and clean, because the signal is a few millivolts at the probe end.",
+  "The wiki gives a measuring range of -2000 mV to 2000 mV and an accuracy of +/-10 mV at 25 C. Calibrate before you trust the reading.",
+  "The wiki gives the response time as 20 s or less, so readings settle slowly."
+ ],
+ "model_notes": "Module size (40 x 27 mm), supply, range, accuracy, response, temperature range, probe type and the three pin names and numbers are from the wiki's specification table and pinout table. The probe is a cable and is not drawn; the conditioning chip, button and LED are shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0165 analog ORP meter wiki",
+   "url": "https://wiki.dfrobot.com/sen0165/",
+   "used_for": "specs (+5.00V, 40mmx27mm, -2000mV~2000mV, 5~70 C, +/-10mv (25 C), <=20sec, BNC, PH2.0, zero calibration button, LED), pinout table (1 -, 2 +, 3 A)"
+  }
+ ],
+ "code": {
+  "title": "Read the ORP meter on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_orp/read_orp.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "OUT",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

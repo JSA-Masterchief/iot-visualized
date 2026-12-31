@@ -1,0 +1,30 @@
+{
+  "id": "pico-7seg-ds3231-clock",
+  "title": "Desk clock on a 4-digit display",
+  "summary": "A DS3231 keeps the time and a 4-digit 7-segment display shows hours and minutes, with the colon blinking once a second.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "clock", "id": "ds3231"},
+    {"ref": "digits", "id": "adafruit-7seg-backpack-0-56-qt"}
+  ],
+  "wiring": [
+    {"from": "clock:Vin", "to": "3V3"},
+    {"from": "clock:GND", "to": "GND_3"},
+    {"from": "clock:SCL", "to": "GP5"},
+    {"from": "clock:SDA", "to": "GP4"},
+    {"from": "digits:VCC", "to": "3V3"},
+    {"from": "digits:GND", "to": "GND_3"},
+    {"from": "digits:SCL", "to": "GP5"},
+    {"from": "digits:SDA", "to": "GP4"}
+  ],
+  "steps": [
+    "Wire the DS3231: Vin to 3V3 (pin 36), GND to GND (pin 3), SCL to GP5 (pin 7), SDA to GP4 (pin 6). Put a coin cell in it.",
+    "Wire the 7-segment backpack on the same two wires: VCC to 3V3, GND to GND, SCL to GP5, SDA to GP4.",
+    "In the Arduino IDE, install RTClib, Adafruit LED Backpack Library and Adafruit GFX Library. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload.",
+    "The first upload sets the clock from the compile time. The display shows the time, and the colon blinks each second.",
+    "To set the time properly, change the adjust line in the sketch to your local time, upload once, and then remove it so the time is kept.",
+    "Next: change the sketch to show 12-hour time by changing the hour before it is printed."
+  ],
+  "code": {"file": "code/seg_clock/seg_clock.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["RTClib", "Adafruit LED Backpack Library", "Adafruit GFX Library"]}
+}

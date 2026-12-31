@@ -1,0 +1,105 @@
+{
+ "id": "fqp50n06",
+ "name": "FQP50N06 N-channel MOSFET (TO-220, 60 V, 50 A)",
+ "category": "basic",
+ "summary": "A 60 V, 50 A N-channel QFET power MOSFET in a TO-220 case. Standard gate: needs about 10 V of gate drive. Pin order is G-D-S and the tab is the drain.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "N-channel QFET MOSFET, TO-220 (standard gate)"
+  ],
+  [
+   "Drain-source voltage (VDSS)",
+   "60 V (absolute maximum ratings)"
+  ],
+  [
+   "Drain current (ID)",
+   "50 A continuous at TC 25 C (absolute maximum ratings)"
+  ],
+  [
+   "Gate-source voltage (VGSS)",
+   "+/-25 V (absolute maximum ratings)"
+  ],
+  [
+   "Power dissipation (PD)",
+   "120 W at TC 25 C (absolute maximum ratings)"
+  ],
+  [
+   "Gate threshold voltage (VGS(th))",
+   "2.0 V min, 4.0 V max at ID 250 uA (electrical table)"
+  ],
+  [
+   "On-resistance (RDS(on))",
+   "0.018 Ohm typ, 0.022 Ohm max at VGS 10 V, ID 25 A (electrical table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Pin 1 (left, front view with leads down). The control input; use a small series resistor.",
+   "tags": [
+    "pin 1"
+   ],
+   "warn": true
+  },
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "Pin 2 (middle) and the metal tab. The tab is connected to the drain.",
+   "tags": [
+    "pin 2",
+    "tab"
+   ]
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "Pin 3 (right). To GND in a low-side switch.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "The silicon chip inside the plastic body."
+  },
+  {
+   "id": "tab",
+   "name": "Drain tab",
+   "text": "The metal tab is electrically the drain."
+  }
+ ],
+ "gotchas": [
+  "Pin order is G-D-S (1 Gate, 2 Drain, 3 Source). The drain is also the tab, so the tab is live when the load is on.",
+  "This is NOT a logic-level part: RDS(on) is only specified at 10 V and the threshold is up to 4 V, so a 5 V pin gives a high on-resistance. Use a gate driver or 10 V.",
+  "Always tie the gate to a defined level (a pull-down of 10 kOhm) so the load does not switch on while the pin floats."
+ ],
+ "model_notes": "TO-220 body and lead pitch from the shared TO-220 family (KiCad TO-220-3_Vertical dimensions, 2.54 mm pitch); the tab hole is modelled.",
+ "sources": [
+  {
+   "label": "onsemi / Fairchild FQP50N06 datasheet (FQP50N06 Rev A2, PDF)",
+   "url": "https://www.onsemi.com/pdf/datasheet/fqp50n06-d.pdf",
+   "used_for": "package drawing (G D S), VDSS 60 V, ID 50 A, PD 120 W, VGS(th), RDS(on); TO-220"
+  }
+ ],
+ "code": {
+  "title": "Switch a load",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_fqp50n06/switch_fqp50n06.ino"
+ },
+ "wiring": []
+}

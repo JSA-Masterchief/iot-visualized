@@ -1,0 +1,44 @@
+{
+  "id": "esp32-countdown-timer",
+  "title": "Countdown timer with a rotary knob",
+  "summary": "A knob sets minutes on a 7-segment display, a press starts the countdown, a second button resets it, and a buzzer sounds when the time runs out.",
+  "level": "advanced",
+  "board": "sparkfun-thing-plus-esp32",
+  "parts": [
+    {"ref": "disp", "id": "adafruit-7seg-backpack-0-56-qt"},
+    {"ref": "dial", "id": "adafruit-qt-rotary-encoder"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "start", "id": "push-button"},
+    {"ref": "reset", "id": "push-button"},
+    {"ref": "run", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "disp:SCL", "to": "SCL"},
+    {"from": "disp:SDA", "to": "SDA"},
+    {"from": "disp:GND", "to": "GND"},
+    {"from": "disp:VCC", "to": "V3V3"},
+    {"from": "dial:VIN", "to": "V3V3"},
+    {"from": "dial:GND", "to": "GND"},
+    {"from": "dial:SCL", "to": "SCL"},
+    {"from": "dial:SDA", "to": "SDA"},
+    {"from": "start:1a", "to": "GPIO27"},
+    {"from": "start:2b", "to": "GND"},
+    {"from": "reset:1a", "to": "GPIO21"},
+    {"from": "reset:2b", "to": "GND"},
+    {"from": "buzz:PLUS", "to": "GPIO33"},
+    {"from": "buzz:MINUS", "to": "GND"},
+    {"from": "run:A", "to": "GPIO14", "via": "220 Ohm"},
+    {"from": "run:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the two I2C modules to the Qwiic-style bus: the 7-segment backpack and the rotary knob both take SCL and SDA, plus 3V3 and GND. Both are 3.3 V safe on this board, and the knob's breakout carries its own pull-ups.",
+    "Wire the start button: one leg to GPIO27, the diagonal leg to GND. Wire the reset button: one leg to GPIO21, the diagonal leg to GND.",
+    "Wire the buzzer: PLUS to GPIO33, MINUS to GND. Wire the run LED: anode to GPIO14 through 220 Ohm, cathode to GND.",
+    "Install Adafruit LED Backpack Library, Adafruit GFX Library and Adafruit seesaw Library. Upload with SparkFun Thing Plus ESP32 (esp32:esp32:esp32thing_plus).",
+    "Turn the knob while the display shows the set time. Each click is one minute, up to 99. The colon blinks while the timer runs.",
+    "Press the knob or the start button to begin the countdown. Press again to pause. The LED stays on while the timer runs.",
+    "Let the time run out. The buzzer beeps three times and the display shows 00:00. Press reset to go back to the set time.",
+    "Next: the knob press changes the mode from set to run. Make a long press reset the set time to 5 minutes instead of pausing."
+  ],
+  "code": {"file": "code/esp32_countdown_timer/esp32_countdown_timer.ino", "fqbn": "esp32:esp32:esp32thing_plus", "libraries": ["Adafruit LED Backpack Library", "Adafruit GFX Library", "Adafruit seesaw Library"]}
+}

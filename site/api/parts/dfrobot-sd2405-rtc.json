@@ -1,0 +1,135 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-sd2405-rtc",
+  "name": "DFRobot Gravity I2C SD2405AL RTC module (DFR0469)",
+  "category": "module",
+  "summary": "A 35.5 x 22 mm SD2405AL real-time clock on a Gravity board. It runs from 3.3 V to 5.5 V, uses about 1 uA on its battery, and has a programmable square-wave output.",
+  "interfaces": [
+   "I2C",
+   "Interrupt"
+  ],
+  "specs": [
+   [
+    "Operation voltage range",
+    "3.3V~5.5V (wiki)"
+   ],
+   [
+    "Low-power",
+    "typical 1uA (inner battery, Ta=25 C) (wiki)"
+   ],
+   [
+    "Timing range",
+    "To 2099 (with leap year compensation) (wiki)"
+   ],
+   [
+    "I2C interface",
+    "Fast (400kHz) (4.5~5.5V) (wiki)"
+   ],
+   [
+    "Programmable square-wave output",
+    "32768hz, 4096hz...1hz..1/16hz (wiki)"
+   ],
+   [
+    "Time trimming circuit",
+    "High precision (wiki)"
+   ],
+   [
+    "Dimension",
+    "35.50 x 22.00(mm) (wiki)"
+   ],
+   [
+    "Weight",
+    "6g (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "IIC data (wiki pinout table, XH2.54 row: SDA: IIC Data).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "IIC clock (wiki pinout table, XH2.54 row: SCL: IIC Clock).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (wiki pinout table, XH2.54 row: GND).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power, 3.3V~5V (wiki pinout table: VCC: 3.3~5V). Operation voltage range 3.3V~5.5V (wiki specification table).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.5
+    ]
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt (wiki pinout table, XH2.54 row: INT: Interrupt). The wiki's table lists it on the XH2.54 pins only.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "rtc_chip",
+    "name": "RTC chip",
+    "text": "The SD2405AL clock chip. The wiki gives its timing range to 2099 with leap-year compensation."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives the I2C bus as 400 kHz fast mode only at 4.5 V to 5.5 V. Run it from 5V for the full-speed bus.",
+   "The wiki's table gives the same four signals on the Gravity connector and the XH2.54 pins. Use one of them; the model draws the XH2.54 row.",
+   "The INT pin is listed on the XH2.54 pins only. The Gravity connector has no interrupt line."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR0469 SD2405AL RTC wiki",
+    "url": "https://wiki.dfrobot.com/dfr0469/",
+    "used_for": "specs (3.3V~5.5V, typical 1uA, To 2099, Fast (400kHz) (4.5~5.5V), 32768hz..1/16hz, 35.50 x 22.00(mm), 6g), pinout table (XH2.54 row: SDA, SCL, GND, VCC 3.3~5V, INT)"
+   }
+  ],
+  "model_notes": "Board size (35.50 x 22.00 mm), supply range, low-power figure, timing range, I2C speed, square-wave options, trimming and weight are from the wiki's specification table. The five pins are the XH2.54 row of the wiki's pinout table (SDA, SCL, GND, VCC, INT). The clock chip is a block placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus for the SD2405",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_sd2405/scan_sd2405.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-sd2405-rtc/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-sd2405-rtc/model.glb"
+ }
+}

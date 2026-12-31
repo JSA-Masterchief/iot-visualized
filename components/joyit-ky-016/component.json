@@ -1,0 +1,118 @@
+{
+ "id": "joyit-ky-016",
+ "name": "Joy-IT KY-016 RGB LED module (COM-KY016RGBLED)",
+ "category": "output",
+ "summary": "A 5 mm common-cathode RGB LED on a small board, with a pin for each colour. PWM on the three colour pins mixes the colours, up to 16.7 million shades.",
+ "interfaces": [
+  "Digital",
+  "PWM"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Colours",
+   "can display up to 16.7 million colours (datasheet)"
+  ],
+  [
+   "LED colours",
+   "red, green, blue (datasheet)"
+  ],
+  [
+   "Common",
+   "common cathode (datasheet)"
+  ],
+  [
+   "LED size",
+   "5 mm (datasheet)"
+  ],
+  [
+   "Overall dimensions",
+   "10 x 10 x 5 mm (datasheet)"
+  ],
+  [
+   "Weight",
+   "2 g (datasheet)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "cathode",
+   "text": "Common cathode, the shared ground for all three colours. Pin 1 in the datasheet.",
+   "tags": []
+  },
+  {
+   "id": "R",
+   "name": "R",
+   "kind": "anode",
+   "text": "Red LED anode. Pin 2 in the datasheet. Put a series resistor between it and the Uno pin.",
+   "tags": []
+  },
+  {
+   "id": "G",
+   "name": "G",
+   "kind": "anode",
+   "text": "Green LED anode. Pin 3 in the datasheet. Put a series resistor between it and the Uno pin.",
+   "tags": []
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "anode",
+   "text": "Blue LED anode. Pin 4 in the datasheet. Put a series resistor between it and the Uno pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "rgb_led",
+   "name": "5 mm RGB LED",
+   "text": "A 5 mm RGB LED with a common cathode (datasheet: common cathode, 5 mm)."
+  }
+ ],
+ "gotchas": [
+  "The module is common cathode. Connect GND to the Uno's GND, and drive each colour pin HIGH to light it.",
+  "Each colour needs its own series resistor. The 220 ohm value here is an example; the datasheet gives no resistor value.",
+  "The datasheet pin list (GND, red, green, blue) is the order used here. Check the silkscreen on your board before you wire it."
+ ],
+ "model_notes": "Pin order follows Joy-IT's datasheet pin list (Pin 1 GND, Pin 2 red, Pin 3 green, Pin 4 blue). The 10 x 10 x 5 mm size and the common-cathode type are from the datasheet. The LED dome is a simple cylinder placed by eye. Joy-IT's Raspberry Pi wiring table shows the same colour mapping.",
+ "sources": [
+  {
+   "label": "Joy-IT KY-016 datasheet (COM-KY016RGBLED)",
+   "url": "https://joy-it.net/files/files/Produkte/COM-KY016-RGBLED/COM-KY016-RGBLED_Datasheet-EN_2026-12-03.pdf",
+   "used_for": "specs (16.7 million colours, common cathode, 5 mm, 10 x 10 x 5 mm, 2 g), pin list (GND, red, green, blue)"
+  }
+ ],
+ "code": {
+  "title": "Cycle colours on the KY-016 RGB LED",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/rgb_cycle/rgb_cycle.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "R",
+   "to": "arduino-uno-r3:D9",
+   "via": "220 Ohm"
+  },
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D10",
+   "via": "220 Ohm"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D11",
+   "via": "220 Ohm"
+  }
+ ]
+}

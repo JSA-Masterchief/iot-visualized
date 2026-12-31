@@ -1,0 +1,304 @@
+{
+ "id": "74hct151",
+ "name": "74HCT151 8-to-1 data selector/multiplexer (DIP-16)",
+ "category": "ic",
+ "summary": "Selects one of eight data inputs with three select bits (A, B, C). Gives a true output Y and an inverted output W.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.5 V to 5.5 V (HCT)"
+  ],
+  [
+   "Inputs",
+   "TTL-compatible (VIL 0.8 V max, VIH 2 V min, datasheet)"
+  ],
+  [
+   "Select",
+   "C B A choose D0 (000) to D7 (111)"
+  ],
+  [
+   "Strobe",
+   "G active LOW"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D3",
+   "name": "D3",
+   "kind": "sig_in",
+   "text": "Input D3.",
+   "tags": [
+    "pin 1"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "sig_in",
+   "text": "Input D2.",
+   "tags": [
+    "pin 2"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "sig_in",
+   "text": "Input D1.",
+   "tags": [
+    "pin 3"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "sig_in",
+   "text": "Input D0.",
+   "tags": [
+    "pin 4"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "Y",
+   "name": "Y",
+   "kind": "sig_out",
+   "text": "Output Y: the selected data input.",
+   "tags": [
+    "pin 5"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "W",
+   "name": "W",
+   "kind": "sig_out",
+   "text": "Inverted output (W = NOT Y). Not used here.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "G",
+   "name": "G",
+   "kind": "sig_in",
+   "text": "Strobe, active LOW. HIGH forces Y LOW and W HIGH.",
+   "tags": [
+    "pin 7"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "sig_in",
+   "text": "Input C.",
+   "tags": [
+    "pin 9"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "sig_in",
+   "text": "Input B.",
+   "tags": [
+    "pin 10"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "sig_in",
+   "text": "Select bit A (least significant). Chooses one of the eight data inputs with B and C.",
+   "tags": [
+    "pin 11"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D7",
+   "name": "D7",
+   "kind": "sig_in",
+   "text": "Input D7.",
+   "tags": [
+    "pin 12"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D6",
+   "name": "D6",
+   "kind": "sig_in",
+   "text": "Input D6.",
+   "tags": [
+    "pin 13"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D5",
+   "name": "D5",
+   "kind": "sig_in",
+   "text": "Input D5.",
+   "tags": [
+    "pin 14"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "D4",
+   "name": "D4",
+   "kind": "sig_in",
+   "text": "Input D4.",
+   "tags": [
+    "pin 15"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply, 4.5 V to 5.5 V (HCT). Put a 100 nF capacitor between this pin and GND, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "A tree of multiplexer stages with a 3-bit address decoder."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Pin order is not the data order: pin 4 is D0 and pin 1 is D3. The wiring follows the pin names.",
+  "Pin 7 is the active-LOW strobe G. Tie it LOW to enable the output.",
+  "Inputs D4 to D7 are tied LOW so they do not float; the sketch only uses D0 to D3."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD74HCT151 datasheet (pin drawing), checked against the 74HC part of the same function on this site.",
+ "sources": [
+  {
+   "label": "TI CD74HCT151 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hct151.pdf",
+   "used_for": "pin drawing (Pinout, top view), function table (G, C, B, A, Y, W)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Select one of eight inputs",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/test_74hct151/test_74hct151.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "D0",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "D1",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "D2",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "D3",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "Y",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "D4",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "D5",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "D6",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "D7",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  }
+ ]
+}

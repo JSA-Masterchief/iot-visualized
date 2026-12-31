@@ -1,0 +1,156 @@
+{
+ "id": "adafruit-tps65131",
+ "name": "TPS65131 split power supply boost converter, +6~15V / -6~-15V (Adafruit)",
+ "category": "module",
+ "summary": "A TPS65131 boost converter that makes a positive and a negative rail from one 3 to 5.5V input, each set with a trimmer pot, on a 7-pin breadboard-friendly board.",
+ "interfaces": [
+  "power"
+ ],
+ "specs": [
+  [
+   "Input",
+   "3 to 5.5V (product page)"
+  ],
+  [
+   "Positive rail",
+   "+6V to +15V, set by a trimmer pot (product page)"
+  ],
+  [
+   "Negative rail",
+   "-6V to -15V, set by a trimmer pot (product page)"
+  ],
+  [
+   "Output current",
+   "150mA from each rail, assuming +12/-12V from 4.5V input (product page)"
+  ],
+  [
+   "Trimmer accuracy",
+   "about +/-0.5V variance on the bookend values (guide)"
+  ],
+  [
+   "Board",
+   "28.0mm x 19.0mm x 3.5mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VPOS",
+   "name": "V+",
+   "kind": "analog",
+   "text": "Positive output, adjustable from +6V to +15V with the left trimmer, up to 150mA (guide, product page).",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power input, 3V to 5.5V (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.5
+   ]
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, joined to the other GND pads (Eagle file).",
+   "tags": []
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Enable: tie to GND to disable the TPS65131 (guide).",
+   "tags": []
+  },
+  {
+   "id": "GND_2_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, joined to the other GND pads (Eagle file).",
+   "tags": []
+  },
+  {
+   "id": "VNEG",
+   "name": "V-",
+   "kind": "analog",
+   "text": "Negative output, adjustable from -6V to -15V with the right trimmer, up to 150mA (guide, product page).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TPS65131 converter (Eagle file U1)",
+   "text": "The TPS65131 dual-output boost converter (Eagle file U1)."
+  },
+  {
+   "id": "trim_pos",
+   "name": "Positive trimmer pot (Eagle file VR1)",
+   "text": "The 100K trimmer that sets the positive rail (Eagle file VR1)."
+  },
+  {
+   "id": "trim_neg",
+   "name": "Negative trimmer pot (Eagle file VR2)",
+   "text": "The 100K trimmer that sets the negative rail (Eagle file VR2)."
+  }
+ ],
+ "gotchas": [
+  "The rails are somewhat approximate: the trimmer pots vary, so expect about 0.5V of variance at the ends of the range (product page).",
+  "The board is not good for a motor: it is meant for biasing or powering analog or digital electronics (product page).",
+  "Tie EN to GND to disable the TPS65131 (guide).",
+  "The header has three GND pins (Eagle file); in this model they are GND, GND_2 and GND_2_2."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-TPS65131-Split-Power-Supply-PCB (Adafruit TPS65131 Split Power Supply.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names where the silkscreen is drawn as shapes. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): TRIMPOT_BOURNS_TC33X-2 (top layer): SMD trimmer ~2 mm: approximate.",
+ "sources": [
+  {
+   "label": "Adafruit product 6280: Adafruit TPS65131 Split Power Supply Boost Converter - +6~15 / -6V~-15V",
+   "url": "https://www.adafruit.com/product/6280",
+   "used_for": "input 3 to 5.5V, adjustable +/- rails, 150mA per rail, board dimensions"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit TPS65131 Split Power Supply Boost Converter: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-tps65131-split-power-supply-boost-converter/pinouts",
+   "used_for": "Vin, V+, V-, GND, EN, trimmer pots, output ranges"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-TPS65131-Split-Power-Supply-PCB, Adafruit TPS65131 Split Power Supply.brd)",
+   "url": "https://github.com/adafruit/Adafruit-TPS65131-Split-Power-Supply-PCB",
+   "used_for": "board outline, holes, the 7-pin header (labels from the guide and Eagle nets) and the chip, inductor, diode and trimmer positions"
+  }
+ ],
+ "code": {
+  "title": "Switch the split supply on and off",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/tps65131_enable/tps65131_enable.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "EN",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

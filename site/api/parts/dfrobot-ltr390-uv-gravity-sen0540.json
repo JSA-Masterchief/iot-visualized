@@ -1,0 +1,137 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-ltr390-uv-gravity-sen0540",
+  "name": "DFRobot Gravity LTR390 UV light sensor (SEN0540)",
+  "category": "sensor",
+  "summary": "A 32 x 27 mm LTR390 UV light sensor with a DIP switch that selects I2C or UART. It measures 280 to 430 nm UV and 450 to 700 nm ambient light, at I2C address 0x1C.",
+  "interfaces": [
+   "I2C",
+   "UART"
+  ],
+  "specs": [
+   [
+    "MCU",
+    "LTR390-UV-01 (wiki)"
+   ],
+   [
+    "Operating voltage",
+    "DC 3.3V to 5V (wiki)"
+   ],
+   [
+    "Operating current",
+    "about 2.73mA (18-bit data acquisition with a time of 100ms) (wiki)"
+   ],
+   [
+    "Communication interface",
+    "I2C/UART (wiki)"
+   ],
+   [
+    "I2C address",
+    "0x1C (wiki)"
+   ],
+   [
+    "UV response wavelength",
+    "280nm to 430nm (wiki)"
+   ],
+   [
+    "ALS spectral response wavelength",
+    "450nm to 700nm (wiki)"
+   ],
+   [
+    "Output type",
+    "digital output (wiki)"
+   ],
+   [
+    "Dimension",
+    "32mm×27mm/1.26×1.06\" (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SDA_TXD",
+    "name": "SDA / TXD",
+    "kind": "io",
+    "text": "I2C data line SDA/UART transmit data (wiki pinout: D/T SDA/TXD).",
+    "tags": []
+   },
+   {
+    "id": "SCL_RXD",
+    "name": "SCL / RXD",
+    "kind": "io",
+    "text": "I2C clock line SCL/UART receive data (wiki pinout: C/R SCL/RXD).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "Power -",
+    "kind": "gnd",
+    "text": "Power negative (wiki pinout: - Power -).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "Power +",
+    "kind": "power",
+    "text": "Power positive, DC 3.3V to 5V (wiki pinout: + Power +).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "ltr390_chip",
+    "name": "LTR390 sensor chip",
+    "text": "The UV and ambient light sensor chip, at I2C address 0x1C (wiki)."
+   },
+   {
+    "id": "dip_switch",
+    "name": "Interface DIP switch",
+    "text": "Selects I2C or UART mode (wiki note: select I2C or UART mode by DIP switch)."
+   }
+  ],
+  "gotchas": [
+   "The wiki says to select I2C or UART with the DIP switch. The I2C scan finds the sensor only when the switch is on I2C.",
+   "The wiki gives the I2C address as 0x1C.",
+   "The wiki gives a 3.3V to 5V supply and about 2.73mA at an 18-bit, 100 ms acquisition."
+  ],
+  "wiring": [
+   {
+    "pin": "SDA_TXD",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL_RXD",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0540 wiki",
+    "url": "https://wiki.dfrobot.com/sen0540/",
+    "used_for": "specs (LTR390-UV-01, DC 3.3V to 5V, about 2.73mA (18-bit ... 100ms), I2C/UART, 0x1C, 280nm to 430nm, 450nm to 700nm, digital output, 32mm×27mm), pinout table (D/T SDA/TXD, C/R SCL/RXD, - Power -, + Power +)"
+   }
+  ],
+  "model_notes": "Supply, current, interface, address, wavelength ranges, output and dimension are from the wiki's specification table; the four pin labels and order are from its pinout table. The chip and DIP switch are shapes placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus for the LTR390",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_ltr390/scan_ltr390.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-ltr390-uv-gravity-sen0540/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-ltr390-uv-gravity-sen0540/model.glb"
+ }
+}

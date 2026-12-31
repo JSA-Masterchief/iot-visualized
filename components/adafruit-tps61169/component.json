@@ -1,0 +1,150 @@
+{
+ "id": "adafruit-tps61169",
+ "name": "TPS61169 constant current boost converter for LEDs (Adafruit)",
+ "category": "module",
+ "summary": "A TPS61169 boost converter that raises the voltage until a set current flows, to drive series LEDs, LED filaments or nOOds from a 3 to 5V supply, with a 4-switch current selector and a PWM dimming pin.",
+ "interfaces": [
+  "PWM",
+  "power"
+ ],
+ "specs": [
+  [
+   "Output",
+   "up to 40V and 400mA from a 3~5V input (product page)"
+  ],
+  [
+   "Default current",
+   "25 mA with all DIP switches off (guide)"
+  ],
+  [
+   "DIP switch steps",
+   "25 mA, 50 mA, 100 mA and 200 mA, added on top of the default (guide)"
+  ],
+  [
+   "PWM dimming",
+   "recommended PWM frequency 5kHz to 100kHz; VFB = Duty * 204 mV (guide)"
+  ],
+  [
+   "Output current formula",
+   "Iout = (Vin * 1.2A * 0.9 efficiency) / Vout (guide)"
+  ],
+  [
+   "Board",
+   "25.2mm x 19.0mm x 10.1mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3V to 5V DC. Also on the + terminal of the left terminal block (guide, product page).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "PWM",
+   "name": "PWM",
+   "kind": "sig_in",
+   "text": "PWM dimming input: the duty cycle sets the total output current. 5kHz to 100kHz recommended (guide).",
+   "tags": []
+  },
+  {
+   "id": "LP",
+   "name": "L+",
+   "kind": "analog",
+   "text": "LED constant-current output +: connect the LED anode. Also on the CC Out + terminal (guide).",
+   "tags": []
+  },
+  {
+   "id": "LEDM",
+   "name": "LED-",
+   "kind": "analog",
+   "text": "LED return: connect the LED cathode. Also on the CC Out - terminal (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TPS61169 boost converter (Eagle file U3)",
+   "text": "The TPS61169 LED boost converter (Eagle file U3)."
+  },
+  {
+   "id": "inductor",
+   "name": "Power inductor (Eagle file L1)",
+   "text": "The 5x5mm boost inductor (Eagle file L1)."
+  },
+  {
+   "id": "diode",
+   "name": "Schottky diode (Eagle file D2)",
+   "text": "The PMEG4010ER Schottky diode (Eagle file D2)."
+  },
+  {
+   "id": "dip",
+   "name": "Current select DIP switch (Eagle file SW2)",
+   "text": "The four-way DIP switch that adds 25, 50, 100 and 200 mA of output current (guide)."
+  }
+ ],
+ "gotchas": [
+  "The board is for 12V, 24V or several LEDs in series: it is not meant for powering a single 3V LED (guide).",
+  "It is a constant current source, not a fixed-voltage supply: it cannot power anything that needs a stable voltage (guide).",
+  "A DIP switch is on when slid to the left towards the ON label, and each switch adds to the default 25 mA (guide).",
+  "With a PWM frequency below 5kHz the signal is outside the low pass filter's range: the Arduino's default 490Hz analogWrite is too slow, so the sketch speeds up Timer1 (guide).",
+  "The same signals also appear on two 3.5mm terminal blocks (input + / -, CC Out + / -); the terminal blocks are drawn but not listed as pins (guide).",
+  "In this model LP (L+) is the pad that goes to the LED anode and LEDM (LED-) the pad that goes to the LED cathode (guide). The Eagle file names the L+ net '+24V'."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-TPS61169-Constant-Current-Boost-Converter-PCB (Adafruit TPS61169 Constant Current Boost Converter LED Driver.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names where the silkscreen is drawn as shapes. The two terminal blocks are drawn as pads. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): TERMBLOCK_1X2-3.5MM (top layer): 3.5 mm pitch PCB screw terminal ~8.5 mm: typical.",
+ "sources": [
+  {
+   "label": "Adafruit product 6354: Adafruit TPS61169 Constant Current Boost Converter for LEDs",
+   "url": "https://www.adafruit.com/product/6354",
+   "used_for": "40V and 400mA from 3~5V input, board dimensions"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit TPS61169 Constant Current Boost Converter: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-tps61169-constant-current-boost-converter-for-leds/pinouts",
+   "used_for": "Vin, G, L+, LED-, PWM, DIP switch current steps, PWM frequency and Iout formula"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-TPS61169-Constant-Current-Boost-Converter-PCB, Adafruit TPS61169 Constant Current Boost Converter LED Driver.brd)",
+   "url": "https://github.com/adafruit/Adafruit-TPS61169-Constant-Current-Boost-Converter-PCB",
+   "used_for": "board outline, holes, the 5-pin header (labels from the guide and Eagle nets), the two terminal blocks and the chip, inductor, diode and switch positions"
+  }
+ ],
+ "code": {
+  "title": "Ramp LED brightness with 31kHz PWM",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/tps61169_dimming/tps61169_dimming.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "PWM",
+   "to": "arduino-uno-r3:D9"
+  }
+ ]
+}

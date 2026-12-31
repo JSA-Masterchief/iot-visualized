@@ -1,0 +1,77 @@
+{
+  "id": "esp32-fall-detector",
+  "title": "Fall detector",
+  "summary": "An LIS3DH accelerometer watches for free fall followed by a hard landing, the pattern of a drop. When it sees one, a buzzer and an LED go off until you press reset.",
+  "level": "intermediate",
+  "board": "adafruit-feather-esp32-v2",
+  "parts": [
+    {
+      "ref": "accel",
+      "id": "lis3dh"
+    },
+    {
+      "ref": "buzz",
+      "id": "passive-buzzer"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "accel:Vin",
+      "to": "3V"
+    },
+    {
+      "from": "accel:GND",
+      "to": "GND"
+    },
+    {
+      "from": "accel:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "accel:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "accel:CS",
+      "to": "3V",
+      "tie": true
+    },
+    {
+      "from": "buzz:PLUS",
+      "to": "E13"
+    },
+    {
+      "from": "buzz:MINUS",
+      "to": "GND"
+    },
+    {
+      "from": "led:A",
+      "to": "E27",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND"
+    }
+  ],
+  "steps": [
+    "Wire the LIS3DH: Vin to 3V (the feather's 3.3 V pin), GND to GND, SCL and SDA to the board's SCL and SDA pins. Tie CS to 3V: that selects I2C mode. Leave SDO open, so the sensor answers at 0x19.",
+    "Wire the buzzer: PLUS to GPIO13 (E13), MINUS to GND. Wire the LED: anode to GPIO27 (E27) through 220 Ohm, cathode to GND.",
+    "Install Adafruit LIS3DH and Adafruit Unified Sensor, then upload with Adafruit ESP32 V2 Feather (esp32:esp32:adafruit_feather_esp32_v2).",
+    "Hold the board still on the table. The Serial Monitor prints about 9.8 m/s2 (gravity). Lift it and drop it onto a cushion: it prints FREE FALL, then IMPACT, and the alarm sounds.",
+    "Press the reset button on the feather to silence the alarm, or add a reset button in the next step.",
+    "Next: a real drop is a short, quiet free fall and then a sharp spike. Change FREE_MS and IMPACT_MS to tune it for a phone in a pocket or a box on a shelf."
+  ],
+  "code": {
+    "file": "code/esp32_fall_detector/esp32_fall_detector.ino",
+    "fqbn": "esp32:esp32:adafruit_feather_esp32_v2",
+    "libraries": [
+      "Adafruit LIS3DH",
+      "Adafruit Unified Sensor"
+    ]
+  }
+}

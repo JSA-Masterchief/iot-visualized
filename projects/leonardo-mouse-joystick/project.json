@@ -1,0 +1,97 @@
+{
+  "id": "leonardo-mouse-joystick",
+  "title": "Joystick mouse with speed modes",
+  "summary": "A thumb joystick moves the mouse pointer on a Leonardo. Two buttons click, and a mode button switches between fast and precise speeds, shown by an LED.",
+  "level": "advanced",
+  "board": "arduino-leonardo",
+  "parts": [
+    {
+      "ref": "js",
+      "id": "seeed-grove-thumb-joystick"
+    },
+    {
+      "ref": "lbtn",
+      "id": "push-button"
+    },
+    {
+      "ref": "rbtn",
+      "id": "push-button"
+    },
+    {
+      "ref": "mode",
+      "id": "push-button"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "js:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "js:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "js:A0",
+      "to": "A0"
+    },
+    {
+      "from": "js:A1",
+      "to": "A1"
+    },
+    {
+      "from": "lbtn:1a",
+      "to": "D2"
+    },
+    {
+      "from": "lbtn:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "rbtn:1a",
+      "to": "D3"
+    },
+    {
+      "from": "rbtn:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "mode:1a",
+      "to": "D4"
+    },
+    {
+      "from": "mode:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "led:A",
+      "to": "D5",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_3"
+    }
+  ],
+  "steps": [
+    "Wire the thumb joystick: VCC to 5V (not 3.3 V), GND to GND_1. The wiki does not say which analog pin is X, so wire one lead to A0 and the other to A1 for now.",
+    "Wire the left and right buttons from D2 and D3 to GND_2, and the mode button from D4 to GND_2. They use the internal pull-ups.",
+    "Wire the speed LED on D5 through 220 Ohm to GND_3.",
+    "Upload joystick_mouse.ino and leave the stick untouched for a second: the sketch measures its centre at start-up.",
+    "Open the Serial Monitor at 9600 baud. Push the stick: the x and y numbers change. If X and Y are swapped, swap the A0 and A1 wires, or the two axis names in the sketch.",
+    "Move the stick: the pointer moves. The LED is on in fast mode. Press the mode button to go to precise mode, where the LED turns off and the pointer moves a few pixels per step.",
+    "Press the left or right button to click. Keep a way to unplug the board in case the pointer goes somewhere you do not expect.",
+    "Next: change DEAD_ZONE to stop drift around the centre, or add a third speed."
+  ],
+  "code": {
+    "file": "code/leonardo_mouse_joystick/leonardo_mouse_joystick.ino",
+    "fqbn": "arduino:avr:leonardo",
+    "libraries": [
+      "Mouse"
+    ]
+  }
+}

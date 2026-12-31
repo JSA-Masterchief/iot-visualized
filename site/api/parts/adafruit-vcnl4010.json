@@ -1,0 +1,142 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-vcnl4010",
+  "name": "VCNL4010 proximity and light sensor breakout (Adafruit)",
+  "category": "sensor",
+  "summary": "A Vishay VCNL4010 proximity and ambient light sensor with a 3.3V regulator so it works with 3V or 5V logic, on a six-pin I2C breakout.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Proximity range",
+    "no more than 200mm; works best at about 10-150mm (product page)"
+   ],
+   [
+    "Address",
+    "I2C 7-bit address 0x13 (product page)"
+   ],
+   [
+    "Power",
+    "3-5VDC on VIN, regulated to 3.3V; 3Vo gives up to 50mA (guide)"
+   ],
+   [
+    "PCB",
+    "18mm x 16.5mm, thickness 1.75mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output, alerts when the sensor detects something (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "3Vo",
+    "name": "3Vo",
+    "kind": "power",
+    "text": "3.3V output of the onboard regulator, up to 50mA (guide). Do not feed power into it.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3-5VDC: give it the same power as your microcontroller's logic level (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "VCNL4010 sensor (Eagle file U1)",
+    "text": "The VCNL4010 proximity and ambient light sensor (Eagle file U1)."
+   },
+   {
+    "id": "regulator",
+    "name": "3.3V regulator (Eagle file U2)",
+    "text": "The MIC5225-3.3 regulator (Eagle file U2)."
+   }
+  ],
+  "gotchas": [
+   "The INT pin is an interrupt output that alerts when the sensor detects something, but it is not used by Adafruit's library code (guide).",
+   "SCL and SDA take 3V or 5V logic and have a weak pullup to VIN (guide).",
+   "Newer boards have the Adafruit Pinguin silkscreen; older ones have vector fonts: both are electrically identical (product page). The Eagle file used here is the older 2016 revision of the layout."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 466: VCNL4010 Proximity/Light sensor",
+    "url": "https://www.adafruit.com/product/466",
+    "used_for": "proximity range, I2C address, PCB dimensions, 5V compliance"
+   },
+   {
+    "label": "Adafruit learn guide, Using the VCNL4010 Proximity Sensor: pinouts",
+    "url": "https://learn.adafruit.com/using-vcnl4010-proximity-sensor/pinouts",
+    "used_for": "Vin, 3Vo, GND, SCL, SDA, INT"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-VCNL40X0-PCB, Adafruit VCNL4010.brd)",
+    "url": "https://github.com/adafruit/Adafruit-VCNL40X0-PCB",
+    "used_for": "board outline, holes, the 6-pin header (labels from the guide and silkscreen) and the sensor and regulator positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-VCNL40X0-PCB (Adafruit VCNL4010.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pad labels are the silkscreen text and the Eagle net names. This is the 2016 layout of the board.",
+  "code": {
+   "title": "Read proximity and ambient light",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/vcnl4010_read/vcnl4010_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-vcnl4010/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-vcnl4010/model.glb"
+ }
+}

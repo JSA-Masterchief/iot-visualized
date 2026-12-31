@@ -1,0 +1,158 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-opto-isolator-breakout",
+  "name": "Opto-isolator breakout (SparkFun)",
+  "category": "module",
+  "summary": "A two-channel optical isolator board: a signal on the input side switches a separate high-voltage side, with no electrical connection between them.",
+  "interfaces": [
+   "Digital"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Channels",
+    "two (product page)"
+   ],
+   [
+    "Optocoupler",
+    "Vishay ILD213T dual phototransistor coupler (product page, datasheet)"
+   ],
+   [
+    "Isolation test voltage",
+    "4000 VRMS (datasheet)"
+   ],
+   [
+    "Collector-emitter breakdown",
+    "70 V (datasheet)"
+   ],
+   [
+    "Board",
+    "15.24 x 12.7 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "HVG",
+    "name": "HVG",
+    "kind": "lead",
+    "text": "Ground of the high-voltage side (schematic net HV-GND), isolated from the input GND.",
+    "tags": []
+   },
+   {
+    "id": "OUT2",
+    "name": "OUT2",
+    "kind": "lead",
+    "text": "Output of channel 2 on the high-voltage side: follows IN2 (product page).",
+    "tags": []
+   },
+   {
+    "id": "HV",
+    "name": "HV",
+    "kind": "lead",
+    "text": "Supply of the high-voltage side (the schematic names this net VCC): output pulled up to this voltage when on.",
+    "tags": []
+   },
+   {
+    "id": "OUT1",
+    "name": "OUT1",
+    "kind": "lead",
+    "text": "Output of channel 1 on the high-voltage side: follows IN1 (product page).",
+    "tags": []
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "lead",
+    "text": "Not connected.",
+    "tags": []
+   },
+   {
+    "id": "IN1",
+    "name": "IN1",
+    "kind": "sig_in",
+    "text": "Channel 1 input: what you put in is copied to OUT1 at the higher voltage (product page).",
+    "tags": []
+   },
+   {
+    "id": "IN2",
+    "name": "IN2",
+    "kind": "sig_in",
+    "text": "Channel 2 input: copied to OUT2 at the higher voltage (product page).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "ILD213T",
+    "text": "The ILD213T from Vishay: a dual-channel phototransistor optocoupler in an SOIC-8 package (product page)."
+   }
+  ],
+  "gotchas": [
+   "The two sides must not share a ground: keep HVG (high-voltage ground) and the input GND separate, or the isolation is lost.",
+   "The board adds transistors so the output follows the input: a normal optocoupler would invert the signal (product page).",
+   "The optocoupler's own collector-emitter breakdown is 70 V (datasheet), so do not exceed that on the HV side; SparkFun does not publish a separate HV rating.",
+   "The NC pad on the input header is not connected."
+  ],
+  "wiring": [
+   {
+    "pin": "IN1",
+    "to": "arduino-uno-r3:D8"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 9118: Opto-isolator breakout (SparkFun)",
+    "url": "https://www.sparkfun.com/products/9118",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_Opto_Isolator_Breakout.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/Opto_Isolator_Breakout/fcf3b555d61089760e7e3c924f89e31108b939b3/Hardware/SparkFun_Opto_Isolator_Breakout.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: Opto_Isolator_Breakout",
+    "url": "https://github.com/sparkfun/Opto_Isolator_Breakout",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "Vishay ILD205T to ILD213T datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/f/3/c/b/d/ild205t.pdf",
+    "used_for": "BVCEO 70 V, isolation 4000 VRMS, dual channel SOIC-8"
+   },
+   {
+    "label": "SparkFun Opto-isolator breakout schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/d/e/4/5/e/Optoisolator-v12.pdf",
+    "used_for": "header pins and the inverting transistors"
+   },
+   {
+    "label": "SparkFun Opto-isolator Eagle schematic",
+    "url": "https://raw.githubusercontent.com/sparkfun/Opto_Isolator_Breakout/fcf3b555d61089760e7e3c924f89e31108b939b3/Hardware/SparkFun_Opto_Isolator_Breakout.sch",
+    "used_for": "net names of the header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Opto_Isolator_Breakout.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The four transistors and the resistors are drawn as simple boxes.",
+  "code": {
+   "title": "Switch the isolated side",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/blink_isolated/blink_isolated.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-opto-isolator-breakout/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-opto-isolator-breakout/model.glb"
+ }
+}

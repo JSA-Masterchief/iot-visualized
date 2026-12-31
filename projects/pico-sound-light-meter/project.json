@@ -1,0 +1,41 @@
+{
+  "id": "pico-sound-light-meter",
+  "title": "Sound and light meter with a bar display",
+  "summary": "A BH1750 reads light and an analog sound sensor reads the noise level. A 24-bar LED display shows the light, a button flips it to noise, and a buzzer warns when the room gets loud.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "sound", "id": "dfrobot-sound-sensor"},
+    {"ref": "light", "id": "bh1750"},
+    {"ref": "bar", "id": "adafruit-bicolor-24-bargraph"},
+    {"ref": "mode", "id": "push-button"},
+    {"ref": "beep", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "sound:VCC", "to": "3V3"},
+    {"from": "sound:GND", "to": "GND_3"},
+    {"from": "sound:A", "to": "GP26"},
+    {"from": "light:VIN", "to": "3V3"},
+    {"from": "light:GND", "to": "GND_8"},
+    {"from": "light:SCL", "to": "GP5"},
+    {"from": "light:SDA", "to": "GP4"},
+    {"from": "bar:VCC", "to": "3V3"},
+    {"from": "bar:GND", "to": "GND_8"},
+    {"from": "bar:SCL", "to": "GP5"},
+    {"from": "bar:SDA", "to": "GP4"},
+    {"from": "mode:1a", "to": "GP14"},
+    {"from": "mode:2b", "to": "GND_13"},
+    {"from": "beep:PLUS", "to": "GP15"},
+    {"from": "beep:MINUS", "to": "GND_13"}
+  ],
+  "steps": [
+    "Wire the sound sensor: VCC to 3V3 (pin 36), GND to GND (pin 3), A to GP26 (pin 31, ADC0). Its output sits between about 0.6 V and 2.6 V, which the 3.3 V ADC reads fine.",
+    "Wire the BH1750 and the bar display on the I2C0 bus: VIN or VCC to 3V3, GND to GND (pin 8), SCL to GP5 (pin 7), SDA to GP4 (pin 6). The bar display is an HT16K33 backpack at address 0x70.",
+    "Wire the mode button: leg 1a to GP14 (pin 19), leg 2b to GND (pin 13). Wire the buzzer: PLUS to GP15 (pin 20), MINUS to GND (pin 13).",
+    "Install BH1750, Adafruit LED Backpack Library and Adafruit GFX Library. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload. The bar fills green with the light level.",
+    "Clap or talk near the sound sensor and press the button: the bar now shows the noise. Above the NOISE_WARN level the bar turns red and the buzzer beeps.",
+    "Shine a lamp on the BH1750 and watch the lux number in the Serial Monitor at 115200 baud.",
+    "Next: change NOISE_WARN after you have measured a quiet room and a loud one, so the warning fits your room."
+  ],
+  "code": {"file": "code/sound_light_meter/sound_light_meter.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["BH1750", "Adafruit LED Backpack Library", "Adafruit GFX Library"]}
+}

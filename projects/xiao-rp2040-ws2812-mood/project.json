@@ -1,0 +1,27 @@
+{
+  "id": "xiao-rp2040-ws2812-mood",
+  "title": "Mood light with a button on a XIAO RP2040",
+  "summary": "A button on a XIAO RP2040 steps a WS2812 pixel through four moods: warm, cool, party and off.",
+  "level": "beginner",
+  "board": "seeed-xiao-rp2040",
+  "parts": [
+    {"ref": "pixel", "id": "dfrobot-ws2812-rgb"},
+    {"ref": "mood", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "pixel:VCC", "to": "3V3"},
+    {"from": "pixel:GND", "to": "GND"},
+    {"from": "pixel:DI", "to": "D2"},
+    {"from": "mood:1a", "to": "D3"},
+    {"from": "mood:2b", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the WS2812 module: VCC to 3V3, GND to GND, DI to D2. Leave DO open.",
+    "Wire the button: leg 1a to D3, leg 2b to GND. The sketch uses the internal pull-up.",
+    "In the Arduino IDE, install Adafruit NeoPixel. Select Seeed XIAO RP2040 (rp2040:rp2040:seeed_xiao_rp2040) and upload.",
+    "Press the button: the pixel changes to warm white. Press again for cool white, then party colours that cycle, then off.",
+    "Party mode changes colour on its own every half second. Press the button to leave it.",
+    "Next: add a fifth mood to the sketch with a colour of your own choice."
+  ],
+  "code": {"file": "code/ws2812_mood/ws2812_mood.ino", "fqbn": "rp2040:rp2040:seeed_xiao_rp2040", "libraries": ["Adafruit NeoPixel"]}
+}

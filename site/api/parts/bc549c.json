@@ -1,0 +1,114 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bc549c",
+  "name": "BC549C low-noise NPN transistor (TO-92)",
+  "category": "basic",
+  "summary": "A low-noise NPN in a TO-92 case, 30 V and 100 mA, high gain (C grade). Made for audio preamplifier input stages. Pin order is C-B-E.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN low-noise, TO-92 (CASE 29, STYLE 17)"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "30 V (maximum ratings)"
+   ],
+   [
+    "Collector-base voltage (VCBO)",
+    "30 V (maximum ratings)"
+   ],
+   [
+    "Emitter-base voltage (VEBO)",
+    "5.0 V (maximum ratings)"
+   ],
+   [
+    "Collector current",
+    "100 mA continuous (maximum ratings)"
+   ],
+   [
+    "Power dissipation (PD)",
+    "625 mW at 25 C ambient (maximum ratings)"
+   ],
+   [
+    "DC current gain (hFE, C grade)",
+    "420 min, 800 max at IC 2.0 mA, VCE 5.0 V (electrical table)"
+   ],
+   [
+    "Transition frequency (fT)",
+    "250 MHz typical at 10 mA, 5 V (electrical table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 1. The low side of the load goes here (NPN) or the load's high side (PNP).",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 2. The control input, through a resistor (1 kOhm from a 5 V pin is typical).",
+    "tags": [
+     "pin 2"
+    ],
+    "warn": true
+   },
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 3. To GND in a low-side switch.",
+    "tags": [
+     "pin 3"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "Flat face toward you, legs down: pin 1 (collector) is on the left."
+   }
+  ],
+  "gotchas": [
+   "Pin order is C-B-E (1 Collector, 2 Base, 3 Emitter): the reverse of a 2N3904-style E-B-C TO-92. Check the drawing before wiring.",
+   "The BC549C is the C-grade (high gain) part: the sheet shows hFE 420-800. A plain 'BC549' without the grade letter can be a lower-gain part.",
+   "Low-noise parts are for small signals: 100 mA is the limit and the noise figure is specified at tiny currents."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "onsemi BC549C / BC550C datasheet (BC550C/D Rev 2, PDF; Mouser copy)",
+    "url": "https://mouser.com/datasheet/2/308/BC550C_D-1802686.pdf",
+    "used_for": "pin drawing (COLLECTOR 1, BASE 2, EMITTER 3), VCEO 30 V, VCBO 30 V, VEBO 5.0 V, IC 100 mA, PD 625 mW, hFE 420-800, fT 250 MHz"
+   }
+  ],
+  "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+  "code": {
+   "title": "Switch an LED",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_bc549c/switch_bc549c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bc549c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bc549c/model.glb"
+ }
+}

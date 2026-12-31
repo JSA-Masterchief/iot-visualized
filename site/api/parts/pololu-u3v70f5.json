@@ -1,0 +1,138 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pololu-u3v70f5",
+  "name": "5V Step-Up Voltage Regulator U3V70F5 (Pololu 2891)",
+  "category": "power",
+  "summary": "10 A switch boost regulator with true shutdown and reverse-voltage protection: 2.9 V to 5 V in, 5 V out.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Output",
+    "5 V with 4% accuracy (product page)"
+   ],
+   [
+    "Input",
+    "2.9 V to 5 V (product page)"
+   ],
+   [
+    "Input current",
+    "instantaneous up to 10 A, up to 8 A for several seconds, up to 7 A for prolonged durations (product page)"
+   ],
+   [
+    "Efficiency",
+    "typically 80% to 95% (product page)"
+   ],
+   [
+    "Protections",
+    "reverse voltage, short circuit with hiccup recovery, over-temperature, under-voltage lockout 2.4 V falling and 2.8 V rising (product page)"
+   ],
+   [
+    "Size",
+    "1.6 x 0.6 x 0.18 in, 40.6 x 15.2 x 4.6 mm, weight 3.5 g (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "ENABLE",
+    "name": "ENABLE",
+    "kind": "sig_in",
+    "text": "Enable input, pulled up to the reverse-protected VIN through 100 kOhm. Drive it below 0.4 V to turn off the power to the load (true shutdown) (product page).",
+    "tags": []
+   },
+   {
+    "id": "GND_L",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground at the VIN end (large terminal-block hole with two small 0.1 in holes). Same net as the other GND.",
+    "tags": []
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Input, 2.9 V to 5 V. It must stay at or below VOUT; the board has reverse-voltage protection (product page).",
+    "tags": [],
+    "accepts": [
+     2.9,
+     5
+    ]
+   },
+   {
+    "id": "GND_R",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground at the VOUT end (square pad). Same net as the other GND.",
+    "tags": []
+   },
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Regulated 5 V output with 4% accuracy; short-circuit protection with hiccup recovery (product page).",
+    "tags": [],
+    "volts": 5
+   }
+  ],
+  "parts": [
+   {
+    "id": "boost",
+    "name": "Boost converter IC",
+    "text": "The switching controller, with a 10 A cycle-by-cycle current limit (product page)."
+   },
+   {
+    "id": "coil",
+    "name": "Inductor",
+    "text": "The 2.2 uH power inductor (marked 2R2)."
+   },
+   {
+    "id": "holes",
+    "name": "Mounting holes",
+    "text": "Two holes for #2 or M2 screws (product page)."
+   }
+  ],
+  "gotchas": [
+   "VIN must not exceed VOUT: a higher input shows up on the output (product page).",
+   "ENABLE low truly disconnects the load, unlike the smaller U3V16 and U3V40 boosts (product page).",
+   "Each connection has one large terminal-block hole and two small 0.1 in holes; the two GND holes on one end are the same net as the one on the other end.",
+   "The input must reach at least 2.9 V for the regulator to run; the under-voltage lockout is 2.4 V falling and 2.8 V rising."
+  ],
+  "wiring": [
+   {
+    "pin": "GND_L",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VOUT",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pololu product 2891: U3V70F5",
+    "url": "https://www.pololu.com/product/2891",
+    "used_for": "voltage, current, efficiency, protections, size, enable"
+   },
+   {
+    "label": "Pololu U3V70F5 pinout diagram (picture 0J9098)",
+    "url": "https://a.pololu-files.com/picture/0J9098.1200.jpg",
+    "used_for": "pin names ENABLE, GND, VIN, GND, VOUT"
+   },
+   {
+    "label": "Pololu U3V70x bottom view with dimensions (picture 0J9082)",
+    "url": "https://a.pololu-files.com/picture/0J9082.1200.jpg",
+    "used_for": "board size 1.6 x 0.6 in"
+   }
+  ],
+  "model_notes": "Pin names from Pololu's pinout picture 0J9098 for this version; the layout is the same for every U3V70Fx. Positions of the large holes were scaled by eye from that picture against the 1.6 x 0.6 in board size (dimension picture 0J9082), so they are within about 1 mm. Only the large holes are modelled: the small 0.1 in holes are not. The coil and chips are placed by eye: approximate.",
+  "code": {
+   "title": "Print the output voltage",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_vout/read_vout.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-u3v70f5/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-u3v70f5/model.glb"
+ }
+}

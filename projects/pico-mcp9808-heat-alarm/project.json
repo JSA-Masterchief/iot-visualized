@@ -1,0 +1,31 @@
+{
+  "id": "pico-mcp9808-heat-alarm",
+  "title": "Heat alarm with an MCP9808 sensor",
+  "summary": "An MCP9808 on the Pico's I2C bus reads the room temperature. An LED and a buzzer warn you when it passes 28 C and clear again below 26 C.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "temp", "id": "mcp9808"},
+    {"ref": "siren", "id": "passive-buzzer"},
+    {"ref": "warn", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "temp:Vdd", "to": "3V3"},
+    {"from": "temp:Gnd", "to": "GND_3"},
+    {"from": "temp:SCL", "to": "GP5"},
+    {"from": "temp:SDA", "to": "GP4"},
+    {"from": "siren:PLUS", "to": "GP15"},
+    {"from": "siren:MINUS", "to": "GND_3"},
+    {"from": "warn:A", "to": "GP16", "via": "220 Ohm"},
+    {"from": "warn:K", "to": "GND_3"}
+  ],
+  "steps": [
+    "Wire the MCP9808: Vdd to 3V3 (pin 36), Gnd to GND (pin 3), SCL to GP5 (pin 7), SDA to GP4 (pin 6). Leave A0 to A2 open: that gives the default address 0x18.",
+    "Wire the buzzer: PLUS to GP15 (pin 20), MINUS to GND (pin 3). Wire the warning LED: anode to GP16 (pin 21) through 220 Ohm, cathode to GND (pin 3).",
+    "In the Arduino IDE, install Adafruit MCP9808 Library. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload.",
+    "Open the Serial Monitor at 115200 baud. The temperature prints every second. Hold a warm mug near the sensor to see it rise.",
+    "When the reading passes 28 C the LED and buzzer start. They stop when it falls below 26 C. The gap between the two levels stops the alarm from chattering.",
+    "Next: change ALARM_C and CLEAR_C in the sketch to set your own limits."
+  ],
+  "code": {"file": "code/heat_alarm/heat_alarm.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit MCP9808 Library"]}
+}

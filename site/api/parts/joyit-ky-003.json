@@ -1,0 +1,119 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-ky-003",
+  "name": "Joy-IT KY-003 Hall magnetic field sensor (A3144)",
+  "category": "sensor",
+  "summary": "A digital Hall switch: the output goes LOW and a status LED lights when a magnet is near.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Supply voltage",
+    "4,5 - 24 V (datasheet)"
+   ],
+   [
+    "Chip set",
+    "A3144 (datasheet)"
+   ],
+   [
+    "Logic",
+    "Active-low (datasheet)"
+   ],
+   [
+    "Special features",
+    "Integrated status led (datasheet)"
+   ],
+   [
+    "Colour",
+    "Black (datasheet)"
+   ],
+   [
+    "Dimensions",
+    "30 x 15 x 7 mm (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground (manual: GND -).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Supply (manual: VCC + to 5 V; datasheet supply voltage 4,5 - 24 V).",
+    "tags": [],
+    "accepts": [
+     4.5,
+     24.0
+    ]
+   },
+   {
+    "id": "SIG",
+    "name": "S",
+    "kind": "sig_out",
+    "text": "Signal, active low: switches to LOW in a magnetic field (datasheet). The manual adds a pull-up of about 10 kOhm to 5 V.",
+    "tags": [],
+    "drives_v": "vcc"
+   }
+  ],
+  "parts": [
+   {
+    "id": "hall_sensor",
+    "name": "A3144 Hall sensor",
+    "text": "The Hall switch chip (datasheet: A3144)."
+   },
+   {
+    "id": "status_led",
+    "name": "Status LED",
+    "text": "Lights when a magnetic field is detected (datasheet)."
+   }
+  ],
+  "gotchas": [
+   "The output is active low: 1 means no magnet, 0 means a field is detected (manual sketch).",
+   "The manual recommends a pull-up resistor of about 10 kOhm between the signal line and 5 V.",
+   "Only one pole polarity switches a Hall switch: try turning the magnet around if nothing happens."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D7"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT KY-003 manual (SEN-KY003HMS)",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-KY003HMS/SEN-KY003HMS_Manual_2024-04-24.pdf",
+    "used_for": "board picture, Arduino table (GND, 5 V, pin 7), pull-up advice, example sketch"
+   },
+   {
+    "label": "Joy-IT KY-003 datasheet (SEN-KY003HMS)",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-KY003HMS/SEN-KY003HMS_Datasheet_2023-08-25.pdf",
+    "used_for": "specs (4,5 - 24 V, A3144, active-low, status LED, dimensions)"
+   }
+  ],
+  "model_notes": "Pin order (-, +, S) is read from the board picture in the manual (page 2) and its Arduino table. Specs and the 30 x 15 x 7 mm size are from the datasheet. The chip and LED are placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+  "code": {
+   "title": "Detect a magnet on pin 7",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/hall_read/hall_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-003/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-003/model.glb"
+ }
+}

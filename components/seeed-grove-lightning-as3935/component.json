@@ -1,0 +1,120 @@
+{
+ "id": "seeed-grove-lightning-as3935",
+ "name": "Grove lightning sensor (AS3935)",
+ "category": "sensor",
+ "summary": "A lightning detector on a Grove board. It reports the distance and count of storms within about 40 km over I2C, or SPI through its output.",
+ "interfaces": [
+  "I2C",
+  "SPI"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Input voltage",
+   "5 V or 3.3 V, chosen with solder pads (wiki parameter table)"
+  ],
+  [
+   "Communication",
+   "I2C standard; SPI using the provided output (wiki parameter table)"
+  ],
+  [
+   "Maximum detection range",
+   "40 km (wiki parameter table)"
+  ],
+  [
+   "Programmable",
+   "yes, through registers (wiki parameter table)"
+  ],
+  [
+   "Chip",
+   "AS3935 (wiki page name)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Input voltage 5 V or 3.3 V, chosen with solder pads (wiki parameter table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (white lead in the wiki's Grove socket order). Connect to the board's SDA pin.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (yellow lead in the wiki's Grove socket order). Connect to the board's SCL pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "as3935",
+   "name": "AS3935 lightning sensor",
+   "text": "AS3935 lightning detector on a Grove board (wiki name)."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the supply is 5 V or 3.3 V, chosen with solder pads. Check the pad setting for your board before you connect it.",
+  "The wiki's maximum detection range is 40 km. It is a storm-distance alert, not a precise strike locator.",
+  "The wiki gives no I2C address. Run a scan before you write code."
+ ],
+ "model_notes": "The wiki gives no board size, so the 20 x 40 mm outline is approximate. Pin order follows the Grove socket order on the Grove System page. [W9 review] The 20 x 40 mm board has Seeed's Grove outline from the 40.0 x 20.0 mm drawing rotated to put the socket at the bottom: R0.8 corners, three R2.0 ears round 2.2 mm holes and two 1.7 mm notches. The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: grove lightning sensor as3935",
+   "url": "https://wiki.seeedstudio.com/grove-lightning-sensor-as3935/",
+   "used_for": "parameter table: input voltage 5 Volt or 3.3 Volt (select solder pads); communication I2C standard, SPI using the provided output; maximum detection range 40 km; programmable registers"
+  },
+  {
+   "label": "Seeed wiki: Grove System",
+   "url": "https://wiki.seeedstudio.com/Grove_System/",
+   "used_for": "Grove socket order: pin 1 yellow, pin 2 white, pin 3 red VCC, pin 4 black GND; I2C modules: SCL yellow, SDA white"
+  }
+ ],
+ "code": {
+  "title": "Scan the AS3935 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_as3935/scan_as3935.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

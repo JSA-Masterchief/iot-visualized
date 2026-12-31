@@ -1,0 +1,143 @@
+{
+ "id": "dfrobot-rgb-button-i2c",
+ "name": "DFRobot Gravity I2C RGB colourful button (DFR0991)",
+ "category": "sensor",
+ "summary": "A 37 x 32 mm push button with a built-in RGB LED that you set over I2C. It also has an interrupt line that goes high on a press, so the Uno does not need to poll it.",
+ "interfaces": [
+  "I2C",
+  "Interrupt"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Adjustable colour range",
+   "R: 0-255, G: 0-255, B: 0-255 (wiki)"
+  ],
+  [
+   "Maximum cascading modules",
+   "8 (wiki)"
+  ],
+  [
+   "Operating voltage",
+   "DC 3.3V~5V (wiki)"
+  ],
+  [
+   "Button travel distance",
+   "2.2+/-0.2mm (wiki)"
+  ],
+  [
+   "Button life",
+   "200,000 continuous presses (wiki)"
+  ],
+  [
+   "Interrupt mode",
+   "the interrupt port outputs high level when the button is pressed (wiki)"
+  ],
+  [
+   "Connector",
+   "PH2.0-4P (Gravity standard), 2.54-5P pin header (wiki)"
+  ],
+  [
+   "Dimensions",
+   "37mm x 32mm x 19.5mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SDA",
+   "name": "D",
+   "kind": "io",
+   "text": "I2C data line, SDA (wiki pin table: D, I2C Data Line).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "C",
+   "kind": "io",
+   "text": "I2C clock line, SCL (wiki pin table: C, I2C Clock Line).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Positive power supply, DC 3.3V to 5V (wiki pin table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Negative power supply (wiki pin table).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "External interrupt. The wiki says it goes high while the button is pressed.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "button",
+   "name": "Push button",
+   "text": "The press switch. The wiki gives 2.2 mm travel and a 200,000 press life."
+  },
+  {
+   "id": "rgb_led",
+   "name": "RGB LED",
+   "text": "The colour LED inside the button, set over I2C by three 0-255 values."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the interrupt pin goes high while the button is pressed. Read it as active high.",
+  "The wiki gives the supply as 3.3V to 5V. The Uno's 5V pin is inside that range.",
+  "Two of these on one bus need different I2C addresses. The wiki's text here does not list the addresses, so scan the bus first."
+ ],
+ "model_notes": "Board size (37 x 32 mm), supply range, travel, life, colour range, interrupt behaviour and the five pin names and their order are from the wiki's specification table and pin table. The button and RGB LED are drawn as simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0991 I2C RGB button wiki",
+   "url": "https://wiki.dfrobot.com/dfr0991/",
+   "used_for": "specs (R/G/B 0-255, 8 modules, 3.3V~5V, 2.2+/-0.2mm, 200,000 presses, interrupt high when pressed, PH2.0-4P, 37mm x 32mm x 19.5mm), pin table (D SDA, C SCL, + VCC, - GND, INT)"
+  }
+ ],
+ "code": {
+  "title": "Scan the RGB button bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_rgb_button/scan_rgb_button.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "INT",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

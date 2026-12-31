@@ -1,0 +1,95 @@
+{
+  "id": "mega-keypad-digit-matrix",
+  "title": "Keypad digits on a red LED matrix",
+  "summary": "Press digits on a 3x4 membrane keypad and they show large on a red 8x8 LED matrix over I2C, with a beep on each key.",
+  "level": "intermediate",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {
+      "ref": "pad",
+      "id": "adafruit-keypad-3x4-membrane"
+    },
+    {
+      "ref": "mat",
+      "id": "seeed-grove-red-led-matrix"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pad:R1",
+      "to": "D22"
+    },
+    {
+      "from": "pad:R2",
+      "to": "D23"
+    },
+    {
+      "from": "pad:R3",
+      "to": "D24"
+    },
+    {
+      "from": "pad:R4",
+      "to": "D25"
+    },
+    {
+      "from": "pad:C1",
+      "to": "D26"
+    },
+    {
+      "from": "pad:C2",
+      "to": "D27"
+    },
+    {
+      "from": "pad:C3",
+      "to": "D28"
+    },
+    {
+      "from": "mat:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "mat:GND",
+      "to": "GND_T"
+    },
+    {
+      "from": "mat:SDA",
+      "to": "D20_SDA"
+    },
+    {
+      "from": "mat:SCL",
+      "to": "D21_SCL"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_B1"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D29"
+    }
+  ],
+  "steps": [
+    "Wire the membrane keypad: rows R1 to R4 on D22 to D25, columns C1 to C3 on D26 to D28. Install the Keypad library.",
+    "Wire the Grove matrix to the I2C pins: VCC to 5V, GND to GND_T, SDA to D20_SDA, SCL to D21_SCL. No library is needed: the sketch talks to the HT16K33 chip directly.",
+    "Wire the buzzer: VCC 5V, GND GND_B1, SIG D29.",
+    "Upload and open the Serial Monitor at 9600 baud. It lists the I2C address the sketch uses (0x70). If your matrix answers at 0x77 instead, change MATRIX_ADDR.",
+    "Press 4 2 on the keypad: the matrix shows the digits 4 and 2 side by side. * clears the screen.",
+    "If the digits look sideways or mirrored, your matrix is mounted differently. Change the rotation in the sketch's showRows function.",
+    "Next: add a key that counts up to 99, or make a glyph for each letter key."
+  ],
+  "code": {
+    "file": "code/mega_keypad_digit_matrix/mega_keypad_digit_matrix.ino",
+    "fqbn": "arduino:avr:mega",
+    "libraries": [
+      "Keypad"
+    ]
+  }
+}

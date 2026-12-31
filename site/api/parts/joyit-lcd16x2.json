@@ -1,0 +1,140 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-lcd16x2",
+  "name": "Joy-IT SBC-LCD16x2 I2C serial 16x2 LCD",
+  "category": "display",
+  "summary": "A 16 x 2 character blue-backlight LCD with an I2C backpack, so it needs only four wires.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Display size",
+    "2,6 inch (datasheet)"
+   ],
+   [
+    "Characters",
+    "16x2 characters (datasheet)"
+   ],
+   [
+    "Backlight",
+    "Blue (datasheet)"
+   ],
+   [
+    "Adapter chip",
+    "PCF8574AT (datasheet)"
+   ],
+   [
+    "Industry standard",
+    "HD44780 (datasheet)"
+   ],
+   [
+    "Logic level",
+    "3.3 V & 5 V (with a voltage supply of 5 V) (datasheet)"
+   ],
+   [
+    "Dimensions",
+    "80 x 36 x 17 mm (datasheet)"
+   ],
+   [
+    "Weight",
+    "36 g (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (manual: GND to GND).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 5 V (manual: 5 V to VCC; datasheet: logic 3.3 V and 5 V with a 5 V supply).",
+    "tags": [],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (manual: Uno A4).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (manual: Uno A5).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "lcd_glass",
+    "name": "LCD glass",
+    "text": "The 16 x 2 character display (HD44780 compatible)."
+   },
+   {
+    "id": "pcf8574at_backpack",
+    "name": "I2C backpack",
+    "text": "The soldered adapter board with the PCF8574AT chip; it also carries the contrast potentiometer and the backlight jumper (manual)."
+   }
+  ],
+  "gotchas": [
+   "Joy-IT's sketch tries address 0x27 and notes 0x3F as the alternative: if the screen stays blank, change the address (manual).",
+   "The contrast potentiometer on the back sets the contrast: if you see only blocks or nothing, turn it (manual).",
+   "Removing the jumper on the back switches the backlight off permanently (manual).",
+   "Power it from 5 V; the datasheet's 3.3 V and 5 V logic levels apply with a 5 V supply."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT SBC-LCD16x2 manual",
+    "url": "https://joy-it.net/files/files/Produkte/SBC-LCD16x2/SBC-LCD16x2_Manual_2024-03-13.pdf",
+    "used_for": "Arduino wiring table (GND, VCC, SDA A4, SCL A5), addresses 0x27/0x3F, potentiometer and jumper"
+   },
+   {
+    "label": "Joy-IT SBC-LCD16x2 datasheet",
+    "url": "https://joy-it.net/files/files/Produkte/SBC-LCD16x2/SBC-LCD16x2_Datasheet-EN_2026-11-05.pdf",
+    "used_for": "specs (2,6 inch, 16x2, blue, PCF8574AT, HD44780, logic level, dimensions, weight)"
+   }
+  ],
+  "model_notes": "Pin order (GND, VCC, SDA, SCL) is the manual's connection table (page 2). Specs and the 80 x 36 x 17 mm size are from the datasheet. The glass and backpack are placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+  "code": {
+   "title": "Print two lines on the 16x2 LCD",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "LiquidCrystal I2C"
+   ],
+   "file": "code/lcd16x2_hello/lcd16x2_hello.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-lcd16x2/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-lcd16x2/model.glb"
+ }
+}

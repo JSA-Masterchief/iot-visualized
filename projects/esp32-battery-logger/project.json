@@ -1,0 +1,134 @@
+{
+  "id": "esp32-battery-logger",
+  "title": "Battery-powered logger with an EEPROM",
+  "summary": "A Lolin D32 on a battery logs temperature and humidity every minute, time-stamped by a DS3231, into a 24LC256 EEPROM that keeps its data with the power off. A button dumps the log to the Serial Monitor, and a long press clears it.",
+  "level": "advanced",
+  "board": "lolin-d32",
+  "parts": [
+    {
+      "ref": "clock",
+      "id": "ds3231"
+    },
+    {
+      "ref": "store",
+      "id": "24lc256"
+    },
+    {
+      "ref": "air",
+      "id": "bme280"
+    },
+    {
+      "ref": "btn",
+      "id": "push-button"
+    },
+    {
+      "ref": "ok",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "clock:Vin",
+      "to": "3V3"
+    },
+    {
+      "from": "clock:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "clock:SCL",
+      "to": "22"
+    },
+    {
+      "from": "clock:SDA",
+      "to": "21"
+    },
+    {
+      "from": "store:VCC",
+      "to": "3V3"
+    },
+    {
+      "from": "store:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "store:A0",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "store:A1",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "store:A2",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "store:WP",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "store:SCL",
+      "to": "22"
+    },
+    {
+      "from": "store:SDA",
+      "to": "21"
+    },
+    {
+      "from": "air:VIN",
+      "to": "3V3"
+    },
+    {
+      "from": "air:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "air:SCK",
+      "to": "22"
+    },
+    {
+      "from": "air:SDI",
+      "to": "21"
+    },
+    {
+      "from": "btn:1a",
+      "to": "4"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "ok:A",
+      "to": "19",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "ok:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the I2C bus: SCL to GPIO22 and SDA to GPIO21 on all three modules, with 3V3 and GND to each. The DS3231, the 24LC256 and the BME280 have different addresses (0x68, 0x50 and 0x77), so they share the bus.",
+    "On the 24LC256, tie A0, A1, A2 and WP to GND. That sets the address to 0x50 and leaves the memory writable.",
+    "Wire the button: one leg to GPIO4, the diagonal leg to GND. Wire the status LED: anode to GPIO19 through 220 Ohm, cathode to GND.",
+    "Install Adafruit BME280 Library and Adafruit Unified Sensor, then upload with LOLIN D32 (esp32:esp32:d32). Hold the button while the board starts to set the clock to the compile time.",
+    "Open the Serial Monitor. Every minute the LED blinks and a line is written, for example the date, time and temperature. The first record takes a minute to appear.",
+    "Unplug the USB cable and power the board from a battery pack. Plug it in again later: the records are still there. Press the button once to dump every record to the Serial Monitor.",
+    "Hold the button for 2 seconds to clear the log. The sketch prints CLEARED, and the next record starts from the beginning.",
+    "Next: the logger writes one byte at a time. Change it to a page write of up to 64 bytes if you want a faster log, and keep each record inside one page."
+  ],
+  "code": {
+    "file": "code/esp32_battery_logger/esp32_battery_logger.ino",
+    "fqbn": "esp32:esp32:d32",
+    "libraries": [
+      "Adafruit BME280 Library",
+      "Adafruit Unified Sensor"
+    ]
+  }
+}

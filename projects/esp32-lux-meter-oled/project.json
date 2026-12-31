@@ -1,0 +1,30 @@
+{
+  "id": "esp32-lux-meter-oled",
+  "title": "Lux meter with a label",
+  "summary": "A VEML7700 light sensor reads the brightness in lux. An OLED shows the number and a word for the light level, such as dark, office, daylight or sun.",
+  "level": "intermediate",
+  "board": "adafruit-feather-esp32-v2",
+  "parts": [
+    {"ref": "lux", "id": "veml7700"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "lux:VIN", "to": "3V"},
+    {"from": "lux:GND", "to": "GND"},
+    {"from": "lux:SCL", "to": "SCL"},
+    {"from": "lux:SDA", "to": "SDA"},
+    {"from": "oled:VIN", "to": "3V"},
+    {"from": "oled:GND", "to": "GND"},
+    {"from": "oled:SCL", "to": "SCL"},
+    {"from": "oled:SDA", "to": "SDA"}
+  ],
+  "steps": [
+    "Wire the VEML7700: VIN to 3V (the feather's 3.3 V pin), GND to GND, SCL and SDA to the board's SCL and SDA pins. The breakout has its own pull-ups. Leave the 3Vo pin open.",
+    "Wire the OLED on the same two bus wires: VIN to 3V, GND to GND, SCL and SDA.",
+    "Install Adafruit VEML7700 Library, Adafruit SSD1306 and Adafruit GFX Library. Upload with Adafruit ESP32 V2 Feather (esp32:esp32:adafruit_feather_esp32_v2).",
+    "Put your hand over the sensor: the number drops and the label changes to dark. Turn on a desk lamp: the number rises to a few hundred lux.",
+    "Go to a window in daylight: the label should read daylight. Compare the number with a phone's light meter app to see how close it is.",
+    "Next: the labels are guesses at the ranges. Change the thresholds in the sketch to suit your room, and keep a note of the values you choose."
+  ],
+  "code": {"file": "code/esp32_lux_meter_oled/esp32_lux_meter_oled.ino", "fqbn": "esp32:esp32:adafruit_feather_esp32_v2", "libraries": ["Adafruit VEML7700 Library", "Adafruit SSD1306", "Adafruit GFX Library", "Adafruit Unified Sensor"]}
+}

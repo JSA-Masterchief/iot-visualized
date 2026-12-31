@@ -1,0 +1,34 @@
+{
+  "id": "pico-pot-stepper-dial",
+  "title": "Stepper dial that follows a knob",
+  "summary": "A potentiometer sets a target angle, and an A4988 drives a NEMA 17 stepper to turn a dial to that angle. The stepper moves to the new target in small steps.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "drv", "id": "pololu-a4988"},
+    {"ref": "motor", "id": "pololu-stepper-nema17-2267"},
+    {"ref": "dial", "id": "potentiometer"}
+  ],
+  "wiring": [
+    {"from": "drv:VDD", "to": "3V3"},
+    {"from": "drv:GND_1", "to": "GND_3"},
+    {"from": "drv:GND_2", "to": "GND_8"},
+    {"from": "drv:STEP", "to": "GP10"},
+    {"from": "drv:DIR", "to": "GP11"},
+    {"from": "drv:EN", "to": "GND_13", "tie": true},
+    {"from": "drv:RST", "to": "3V3", "tie": true},
+    {"from": "drv:SLP", "to": "3V3", "tie": true},
+    {"from": "dial:CCW", "to": "GND_18"},
+    {"from": "dial:CW", "to": "3V3"},
+    {"from": "dial:WIPER", "to": "GP26"}
+  ],
+  "steps": [
+    "Wire the A4988: VDD to 3V3 (pin 36), GND to GND (pin 3) and GND (pin 8). STEP to GP10 (pin 14), DIR to GP11 (pin 15). EN to GND, RST and SLP to 3V3.",
+    "Connect the stepper to the coils: black to 1A, green to 1B, red to 2A, blue to 2B. Give VMOT its own 12 V supply and put a capacitor across it.",
+    "Wire the knob: CCW to GND (pin 18), CW to 3V3 (pin 36), wiper to GP26 (pin 31).",
+    "Install no libraries. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload. Turn the knob: the stepper moves in small steps towards the new angle.",
+    "Watch the Serial Monitor at 115200 baud. It prints the knob reading and the step position, so you can check the stepper reaches the target and stops.",
+    "Next: change STEPS_PER_TURN to match your motor's full steps (200 for this one) and a gear ratio if you add a gear."
+  ],
+  "code": {"file": "code/stepper_dial/stepper_dial.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": []}
+}

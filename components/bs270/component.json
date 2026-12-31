@@ -1,0 +1,109 @@
+{
+ "id": "bs270",
+ "name": "BS270 N-channel MOSFET (TO-92, 60 V, 400 mA)",
+ "category": "basic",
+ "summary": "A small N-channel MOSFET in a TO-92 case, 60 V and 400 mA, with an on-resistance specified at a 4.5 V gate: usable straight from a 5 V pin. Pin order is D-G-S.",
+ "interfaces": [],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Type",
+   "N-channel enhancement-mode MOSFET, TO-92"
+  ],
+  [
+   "Drain-source voltage (VDSS)",
+   "60 V (absolute maximum ratings)"
+  ],
+  [
+   "Gate-source voltage (VGSS)",
+   "+/-20 V continuous (absolute maximum ratings)"
+  ],
+  [
+   "Drain current (ID)",
+   "400 mA continuous, 2000 mA pulsed (absolute maximum ratings)"
+  ],
+  [
+   "Power dissipation (PD)",
+   "625 mW (absolute maximum ratings)"
+  ],
+  [
+   "Gate threshold voltage (VGS(th))",
+   "1 V min, 2.1 V typ, 2.5 V max at ID 250 uA (electrical table)"
+  ],
+  [
+   "On-resistance (RDS(on))",
+   "2 Ohm max at VGS 10 V, ID 500 mA; 3 Ohm max at VGS 4.5 V, ID 75 mA (electrical table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D",
+   "name": "Drain",
+   "kind": "lead",
+   "text": "Pin 1. The low side of the load goes here.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "G",
+   "name": "Gate",
+   "kind": "lead",
+   "text": "Pin 2. The control input, through a small series resistor.",
+   "tags": [
+    "pin 2"
+   ],
+   "warn": true
+  },
+  {
+   "id": "S",
+   "name": "Source",
+   "kind": "lead",
+   "text": "Pin 3. To GND in a low-side switch.",
+   "tags": [
+    "pin 3"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Die",
+   "text": "Flat face toward you, legs down: pin 1 (drain) is on the left."
+  }
+ ],
+ "gotchas": [
+  "Pin order is D-G-S (1 Drain, 2 Gate, 3 Source), unlike a BJT. The onsemi sheet draws D, G, S along the leads.",
+  "onsemi marks this part 'last shipments' (end of life): the 2N7000 or BS170 are the usual alternatives, but their pin order is different (check each drawing).",
+  "At 5 V the on-resistance is spec'd only at 75 mA; for 400 mA loads drive the gate from 10 V."
+ ],
+ "model_notes": "Lead spacing follows KiCad's TO-92 footprint; pin order and ratings follow the datasheet named in sources. Body size and marking are approximate.",
+ "sources": [
+  {
+   "label": "onsemi BS270 datasheet (BS270/D Rev 4, PDF)",
+   "url": "https://www.onsemi.com/pdf/datasheet/bs270-d.pdf",
+   "used_for": "pin drawing (D, G, S), VDSS 60 V, VGSS +/-20 V, ID 400 mA / 2000 mA pulsed, PD 625 mW, VGS(th) 1-2.5 V, RDS(on) 2 Ohm at 10 V / 3 Ohm at 4.5 V"
+  }
+ ],
+ "code": {
+  "title": "Switch a load",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/switch_bs270/switch_bs270.ino"
+ },
+ "wiring": [
+  {
+   "pin": "G",
+   "to": "arduino-uno-r3:D7",
+   "via": "100 Ohm"
+  },
+  {
+   "pin": "S",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

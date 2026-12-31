@@ -1,0 +1,26 @@
+{
+  "id": "pico-door-open-counter",
+  "title": "Door open counter",
+  "summary": "A magnetic reed switch on a door counts each time the door opens, and an LED lights while the door stands open.",
+  "level": "beginner",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "door", "id": "adafruit-reed-door-sensor"},
+    {"ref": "open", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "door:WIRE_A", "to": "GP14"},
+    {"from": "door:WIRE_B", "to": "GND_13"},
+    {"from": "open:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "open:K", "to": "GND_13"}
+  ],
+  "steps": [
+    "Wire the reed switch: WIRE_A to GP14 (pin 19), WIRE_B to GND (pin 13). A reed switch is normally open, so the pin reads HIGH while the door is open.",
+    "Wire the LED: anode to GP15 (pin 20) through 220 Ohm, cathode to GND (pin 23).",
+    "Mount the magnet on the door and the reed switch on the frame, a few millimetres apart when the door is shut.",
+    "Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload. No library is needed.",
+    "Open the Serial Monitor at 115200 baud. Open the door: the LED lights and the count goes up by one. Close the door: the LED goes off.",
+    "Next: change the code to count only openings that last longer than 2 seconds, so a draught does not count."
+  ],
+  "code": {"file": "code/door_open_counter/door_open_counter.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": []}
+}

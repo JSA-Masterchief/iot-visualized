@@ -1,0 +1,128 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "bcx56-16",
+  "name": "BCX56-16 NPN medium-power transistor (SOT-89, 80 V, 1 A)",
+  "category": "basic",
+  "summary": "An 80 V, 1 A NPN medium-power transistor in a SOT-89 surface-mount package. For low-side switches, MOSFET drivers and linear regulators. Pin order is E-C-B; the middle lead and the tab are the collector.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Type",
+    "NPN medium power, SOT89 (SC-62)"
+   ],
+   [
+    "Collector-emitter voltage (VCEO)",
+    "80 V (limiting values)"
+   ],
+   [
+    "Collector-base voltage (VCBO)",
+    "100 V (limiting values)"
+   ],
+   [
+    "Emitter-base voltage (VEBO)",
+    "5 V (limiting values)"
+   ],
+   [
+    "Collector current (IC)",
+    "1 A continuous, 2 A peak at tp 1 ms (limiting values)"
+   ],
+   [
+    "Base current (IB)",
+    "0.3 A (limiting values)"
+   ],
+   [
+    "Total power dissipation (Ptot)",
+    "0.50 W, 0.95 W or 1.35 W depending on the PCB mounting conditions at Tamb 25 C (limiting values)"
+   ],
+   [
+    "DC current gain (hFE)",
+    "100 min, 250 max at VCE 2 V, IC 150 mA (characteristics)"
+   ],
+   [
+    "Collector-emitter saturation (VCEsat)",
+    "0.5 V max at IC 500 mA, IB 50 mA"
+   ],
+   [
+    "Marking code",
+    "BL (marking table)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "E",
+    "name": "Emitter",
+    "kind": "lead",
+    "text": "Pin 1 (right in the sheet drawing, which is the underside view with pins 3 2 1 left to right). To GND in a low-side switch.",
+    "tags": [
+     "pin 1"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Collector",
+    "kind": "lead",
+    "text": "Pin 2 (the wide middle lead) and the metal tab. The tab is the collector.",
+    "tags": [
+     "pin 2",
+     "tab"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Base",
+    "kind": "lead",
+    "text": "Pin 3. The control input, through a resistor.",
+    "tags": [
+     "pin 3"
+    ],
+    "warn": true
+   }
+  ],
+  "parts": [
+   {
+    "id": "die",
+    "name": "Die",
+    "text": "The NPN chip in the SOT-89 body."
+   },
+   {
+    "id": "tab",
+    "name": "Collector tab",
+    "text": "The tab is connected to the collector and soldered to a copper pad that heatsinks the part."
+   }
+  ],
+  "gotchas": [
+   "Pin order is E-C-B (1 Emitter, 2 Collector, 3 Base). The tab is the collector: solder it to a copper pad that can take the heat.",
+   "Power depends heavily on the board: the sheet gives 0.5 W on a minimum footprint and up to 1.35 W on a larger copper area.",
+   "The gain grade (-10 or -16) changes hFE: the plain BCX56 covers the whole 63 to 250 range."
+  ],
+  "wiring": [
+   {
+    "pin": "B",
+    "to": "arduino-uno-r3:D7",
+    "via": "1 kOhm"
+   },
+   {
+    "pin": "E",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Nexperia BCX56 series datasheet (Rev 13, 25 October 2023, PDF; comet.bg copy)",
+    "url": "https://store.comet.bg/download-file.php?id=15852",
+    "used_for": "pin table (1 E, 2 C, 3 B), VCEO 80 V, IC 1 A, ICM 2 A, Ptot, hFE, VCEsat 0.5 V, marking BL, SOT89 4.5 x 2.5 x 1.5 mm body"
+   }
+  ],
+  "model_notes": "Body size and lead pitch from the Nexperia ordering table (4.5 x 2.5 x 1.5 mm, 1.5 mm pitch); the pad shape and tab are simplified.",
+  "code": {
+   "title": "Switch an LED",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/switch_bcx56_16/switch_bcx56_16.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/bcx56-16/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/bcx56-16/model.glb"
+ }
+}

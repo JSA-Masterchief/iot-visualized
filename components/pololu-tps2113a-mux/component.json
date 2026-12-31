@@ -1,0 +1,201 @@
+{
+ "id": "pololu-tps2113a-mux",
+ "name": "TPS2113A Power Multiplexer Carrier with USB Micro-B Connector (Pololu 2596)",
+ "category": "module",
+ "summary": "Autoswitching power mux for two 2.8 V to 5.5 V sources, adjustable current limit up to 2 A, switching threshold and status output; USB Micro-B breakout.",
+ "interfaces": [],
+ "camera": [
+  18,
+  28,
+  40
+ ],
+ "specs": [
+  [
+   "Input voltage",
+   "2.8 V to 5.5 V on IN1 and IN2 (product page)"
+  ],
+  [
+   "Maximum output current",
+   "2 A, default current limit 0.5 A (product page)"
+  ],
+  [
+   "Autoswitching",
+   "selects the higher input; VSNS above 0.8 V holds IN1 (product page)"
+  ],
+  [
+   "Size",
+   "1 x 0.55 x 0.15 in, weight 0.9 g (specs page)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TPS2113A power multiplexer",
+   "text": "Texas Instruments autoswitching power mux with adjustable current limit and switching threshold (product page)."
+  },
+  {
+   "id": "usb",
+   "name": "USB Micro-B connector",
+   "text": "Supplies VBUS, tied to IN1 by default; D-, D+ and ID are broken out."
+  }
+ ],
+ "gotchas": [
+  "By default VBUS is tied to IN1, so an external supply must go on IN2. Connecting one to IN1 shorts it to USB power (product page warning).",
+  "The default current limit is only 0.5 A (1 kOhm on ILIM). Add a resistor from ILIM to GND, 330 ohm for 2 A, if the load needs more (product page).",
+  "STAT is open-drain style: low means IN1 is selected, and it is pulled up to OUT, so OUT can be above a 3.3 V board's limit.",
+  "There are only two independent inputs: IN1 and VBUS share a rail unless you cut the solder jumper."
+ ],
+ "model_notes": "Pin names and positions from Pololu's pinout picture 0J5496 (left: GND, IN2, IN1, IN1, GND; right: STAT, GND, OUT, D-, D+, ID, GND, ILIM, EN, VSNS) on a 0.1 in pitch; board size 1 x 0.55 in is from the specs page. The VBUS/IN1/IN2 solder-jumper pads are not modelled. The chip and USB connector are placed by eye: approximate.",
+ "sources": [
+  {
+   "label": "Pololu product 2596: TPS2113A power multiplexer carrier",
+   "url": "https://www.pololu.com/product/2596",
+   "used_for": "pin table, voltage and current, VSNS, ILIM, EN, STAT behaviour"
+  },
+  {
+   "label": "Pololu product 2596: specs page",
+   "url": "https://www.pololu.com/product/2596/specs",
+   "used_for": "board size and weight"
+  },
+  {
+   "label": "Pololu TPS2113A carrier pinout (picture 0J5496)",
+   "url": "https://a.pololu-files.com/picture/0J5496.1200.jpg",
+   "used_for": "pin names and positions"
+  }
+ ],
+ "code": {
+  "title": "Report the selected input",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/mux_status/mux_status.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND_L1",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "STAT",
+   "to": "arduino-uno-r3:D2"
+  }
+ ],
+ "pins": [
+  {
+   "id": "GND_L1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (left side, top). All GND pins, the USB shield and the USB ground are one net.",
+   "tags": []
+  },
+  {
+   "id": "IN2",
+   "name": "IN2",
+   "kind": "power",
+   "text": "Secondary power switch input, 2.8 V to 5.5 V (product page).",
+   "tags": [],
+   "accepts": [
+    2.8,
+    5.5
+   ]
+  },
+  {
+   "id": "IN1_A",
+   "name": "IN1",
+   "kind": "power",
+   "text": "Primary power switch input, 2.8 V to 5.5 V (works down to 1.5 V if IN2 is above 2.8 V). Tied to VBUS by default through a solder jumper (product page).",
+   "tags": [],
+   "accepts": [
+    1.5,
+    5.5
+   ]
+  },
+  {
+   "id": "IN1_B",
+   "name": "IN1",
+   "kind": "power",
+   "text": "Second IN1 pin, same net: a convenient place for the VSNS threshold resistor (product page).",
+   "tags": [],
+   "accepts": [
+    1.5,
+    5.5
+   ]
+  },
+  {
+   "id": "GND_L2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (left side, bottom).",
+   "tags": []
+  },
+  {
+   "id": "STAT",
+   "name": "STAT",
+   "kind": "io",
+   "text": "Status output: drives low when IN1 is selected and is pulled up to OUT through 100 kOhm when IN2 is selected (product page).",
+   "tags": []
+  },
+  {
+   "id": "GND_R1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (right side, top).",
+   "tags": []
+  },
+  {
+   "id": "OUT",
+   "name": "OUT",
+   "kind": "lead",
+   "text": "Multiplexed power output, up to 2 A (product page).",
+   "tags": []
+  },
+  {
+   "id": "DM",
+   "name": "D-",
+   "kind": "io",
+   "text": "USB D- line, broken out from the Micro-B connector.",
+   "tags": []
+  },
+  {
+   "id": "DP",
+   "name": "D+",
+   "kind": "io",
+   "text": "USB D+ line, broken out from the Micro-B connector.",
+   "tags": []
+  },
+  {
+   "id": "ID",
+   "name": "ID",
+   "kind": "io",
+   "text": "USB ID line, broken out from the Micro-B connector.",
+   "tags": []
+  },
+  {
+   "id": "GND_R2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (right side, lower).",
+   "tags": []
+  },
+  {
+   "id": "ILIM",
+   "name": "ILIM",
+   "kind": "analog",
+   "text": "Current-limit input: the on-board 1 kOhm to GND sets 0.5 A; an external resistor to GND raises the limit up to 2 A (product page).",
+   "tags": []
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Enable, active low: driven high it disconnects OUT from both inputs. Pulled low through 100 kOhm, so on by default (product page).",
+   "tags": []
+  },
+  {
+   "id": "VSNS",
+   "name": "VSNS",
+   "kind": "sig_in",
+   "text": "Switching control: above 0.8 V it holds IN1 selected; otherwise OUT follows the higher of IN1 and IN2. Pulled low through 20 kOhm (autoswitching by default) (product page).",
+   "tags": []
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "esp32-as5600-knob",
+  "title": "Magnetic knob angle readout",
+  "summary": "A magnet on a knob turns above an AS5600 magnetic angle sensor. The ESP32 reads the angle over I2C and shows it on an OLED in degrees, with a button that sets the zero point.",
+  "level": "intermediate",
+  "board": "sparkfun-thing-plus-esp32",
+  "parts": [
+    {"ref": "knob", "id": "adafruit-as5600"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "btn", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "knob:VIN", "to": "V3V3"},
+    {"from": "knob:GND", "to": "GND"},
+    {"from": "knob:SCL", "to": "SCL"},
+    {"from": "knob:SDA", "to": "SDA"},
+    {"from": "oled:VIN", "to": "V3V3"},
+    {"from": "oled:GND", "to": "GND"},
+    {"from": "oled:SCL", "to": "SCL"},
+    {"from": "oled:SDA", "to": "SDA"},
+    {"from": "btn:1a", "to": "GPIO27"},
+    {"from": "btn:2b", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the AS5600 breakout: VIN to 3V3, GND to GND, SCL and SDA to the board's SCL and SDA. The breakout has its own pull-ups. Leave the OUT and DIR pins alone.",
+    "Wire the OLED on the same bus (VIN to 3V3, GND, SCL, SDA). Wire the zero button: one leg to GPIO27, the diagonal leg to GND.",
+    "Get a diametrically magnetised magnet, with north and south on opposite halves of its face. Glue it to the centre of a knob, and fit the knob so the magnet sits about 1 to 3 mm above the chip.",
+    "Upload with SparkFun Thing Plus ESP32 (esp32:esp32:esp32thing_plus). No library is needed: the sketch reads the angle register directly. The OLED shows the angle from 0 to 359 degrees.",
+    "Turn the knob slowly. The angle should climb smoothly and wrap from 359 back to 0. If the numbers jump, move the magnet closer to the centre of the chip.",
+    "Turn the knob to where you want zero and press the button. The screen shows the angle relative to that point.",
+    "Next: the chip reports no angle if the magnet is missing. The sketch prints NO MAGNET on the screen when the sensor's magnet flag is low."
+  ],
+  "code": {"file": "code/esp32_as5600_knob/esp32_as5600_knob.ino", "fqbn": "esp32:esp32:esp32thing_plus", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

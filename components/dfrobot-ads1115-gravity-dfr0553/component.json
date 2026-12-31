@@ -1,0 +1,150 @@
+{
+ "id": "dfrobot-ads1115-gravity-dfr0553",
+ "name": "DFRobot Gravity I2C 16-bit ADC module (DFR0553)",
+ "category": "module",
+ "summary": "A 32 x 32 mm four-channel 16-bit ADC on a Gravity board, read over I2C. It has an address switch and reads 0 to VCC on each channel.",
+ "interfaces": [
+  "I2C",
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply voltage (VCC)",
+   "3.3~5.0V (wiki)"
+  ],
+  [
+   "Analog signal detection range",
+   "0~VCC (wiki)"
+  ],
+  [
+   "Number of analog channels",
+   "4 (wiki)"
+  ],
+  [
+   "ADC bits",
+   "16 Bit (wiki)"
+  ],
+  [
+   "Operating current",
+   "2~3mA (not including the sensor module) (wiki)"
+  ],
+  [
+   "Interface type",
+   "Gravity I2C (wiki)"
+  ],
+  [
+   "Interface level",
+   "High 3.3V, Low 0V (wiki)"
+  ],
+  [
+   "Product size",
+   "32mm * 32mm (wiki)"
+  ],
+  [
+   "I2C address",
+   "0x48, 0x49 (wiki pinout table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power VCC, 3.3~5.0V (wiki pin 1 and specification table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Power GND, 0V (wiki pin 2).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "C",
+   "kind": "io",
+   "text": "I2C bus clock line (wiki pin 3: I2C Bus Clock Line; label SCL).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "D",
+   "kind": "io",
+   "text": "I2C bus data line (wiki pin 4: I2C Bus Data Line; label SDA).",
+   "tags": []
+  },
+  {
+   "id": "AIN",
+   "name": "A",
+   "kind": "analog",
+   "text": "Analog input. The wiki's row lists the four analog input channels A0, A1, A2 and A3 on this connection (wiki pin 5).",
+   "tags": []
+  },
+  {
+   "id": "ADDR",
+   "name": "ADDR",
+   "kind": "ctl",
+   "text": "I2C address selection switch. The wiki gives the addresses 0x48 and 0x49 (wiki pin 6).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "adc_chip",
+   "name": "16-bit ADC chip",
+   "text": "The ADC chip with its four analog inputs. The address switch on the board sets the I2C address."
+  },
+  {
+   "id": "addr_switch",
+   "name": "Address switch",
+   "text": "The DIP switch that selects 0x48 or 0x49 (wiki pinout table: I2C address selection switch)."
+  }
+ ],
+ "gotchas": [
+  "The wiki lists the four analog channels A0 to A3 on the one A pin. Check which channel your board routes to the connector before you read it.",
+  "The interface level is 3.3V high (wiki), but the module's supply can be 5.0V. Use the Gravity I2C cable's own pull-ups or the Uno's.",
+  "The wiki gives 0x48 and 0x49 as the two addresses. Set the address switch before you scan."
+ ],
+ "model_notes": "Board size (32 x 32 mm), supply, channels, resolution, current, interface, level and the six pin names and numbers are from the wiki's specification table and pinout table. The wiki's I2C addresses are from the same pinout table. The ADC chip and address switch are blocks placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0553 ADS1115 Gravity ADC wiki",
+   "url": "https://wiki.dfrobot.com/dfr0553/",
+   "used_for": "specs (3.3~5.0V, 0~VCC, 4 channels, 16 bit, 2~3mA, Gravity I2C, High 3.3V Low 0V, 32mm * 32mm), pinout table (1 +, 2 -, 3 C SCL, 4 D SDA, 5 A analog in A0-A3, 6 ADDR switch, 0x48 and 0x49)"
+  }
+ ],
+ "code": {
+  "title": "Read channel A0 over I2C",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_ads/scan_ads.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

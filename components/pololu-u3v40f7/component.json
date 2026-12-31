@@ -1,0 +1,138 @@
+{
+ "id": "pololu-u3v40f7",
+ "name": "7.5V Step-Up Voltage Regulator U3V40F7 (Pololu 4014)",
+ "category": "power",
+ "summary": "High-current boost regulator: 1.3 V to 7.5 V in, 7.5 V out, 9.5 A switch, with an enable pin.",
+ "interfaces": [],
+ "camera": [
+  14,
+  20,
+  32
+ ],
+ "specs": [
+  [
+   "Output",
+   "7.5 V with 4% accuracy (product page)"
+  ],
+  [
+   "Input",
+   "1.3 V to 7.5 V, minimum start-up voltage 2.7 V (product page)"
+  ],
+  [
+   "Input current",
+   "instantaneous up to 9.5 A, up to 4.5 A for several seconds, up to 4 A for prolonged durations (product page)"
+  ],
+  [
+   "Efficiency",
+   "typically 90% to 95% (product page)"
+  ],
+  [
+   "Switching frequency",
+   "about 600 kHz under heavy loads (product page)"
+  ],
+  [
+   "No-load quiescent current",
+   "typically under 2 mA (product page)"
+  ],
+  [
+   "Size",
+   "0.6 x 0.6 x 0.22 in, 15.2 x 15.2 x 5.6 mm, weight 1.5 g (product page)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "boost",
+   "name": "Boost converter IC",
+   "text": "The switching regulator with a 9.5 A switch (product page)."
+  },
+  {
+   "id": "coil",
+   "name": "Inductor",
+   "text": "The 1.8 uH inductor (marked 1R8) that carries the input current."
+  }
+ ],
+ "gotchas": [
+  "VIN must stay at or below VOUT: a higher input shows up on the output, which can damage the load and the regulator (product page).",
+  "EN low switches the regulator off, but the input still passes straight through to VOUT: it cannot disconnect the load (product page).",
+  "No reverse-voltage and no short-circuit protection. Each header pin is rated for 3 A, so use both VIN pins and both GND pins above that.",
+  "Below 1.3 V on VIN an external source must keep the controller supplied (product page, connections); start it from at least 2.7 V."
+ ],
+ "model_notes": "Pin order from Pololu's U3V40Fx pinout picture (0J11525), read as seen from the component side with the pins on the left: EN, VIN, VIN, GND, GND, VOUT on a 0.1 in pitch. Board size 15.2 x 15.2 mm is from the product page. The coil and chip are placed by eye: approximate.",
+ "sources": [
+  {
+   "label": "Pololu product 4014: U3V40F7",
+   "url": "https://www.pololu.com/product/4014",
+   "used_for": "voltage, current, efficiency, size, enable and connections"
+  },
+  {
+   "label": "Pololu U3V40Fx pinout diagram (picture 0J11525)",
+   "url": "https://a.pololu-files.com/picture/0J11525.1200.jpg",
+   "used_for": "pin names EN, VIN, VIN, GND, GND, VOUT"
+  }
+ ],
+ "code": {
+  "title": "Print the output voltage",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_vout/read_vout.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND_1",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ],
+ "pins": [
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Enable, pulled up to VIN through 30 kOhm on the board. Drive it below 0.4 V to disable the regulator; the input still passes to the output (product page).",
+   "tags": []
+  },
+  {
+   "id": "VIN_1",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Input, at least 2.7 V to start, down to 0.8 V once running; keep it at or below VOUT (7.5 V) (product page). Same net as the other VIN pin.",
+   "tags": [],
+   "accepts": [
+    1.3,
+    7.5
+   ]
+  },
+  {
+   "id": "VIN_2",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Second VIN pin, same net. Each header pin is rated for 3 A, so use both for a heavy load (product page).",
+   "tags": [],
+   "accepts": [
+    1.3,
+    7.5
+   ]
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Same net as the other GND pin.",
+   "tags": []
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Second GND pin, same net, for current sharing (product page).",
+   "tags": []
+  },
+  {
+   "id": "VOUT",
+   "name": "VOUT",
+   "kind": "power",
+   "text": "Regulated 7.5 V output, 4% accuracy, with soft start and no short-circuit protection (product page).",
+   "tags": [],
+   "volts": 7.5
+  }
+ ]
+}

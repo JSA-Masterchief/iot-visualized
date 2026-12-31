@@ -1,0 +1,28 @@
+{
+  "id": "pico-7seg-press-counter",
+  "title": "Press counter on a 4-digit display",
+  "summary": "A push button counts presses on a 4-digit 7-segment display. The count wraps back to zero after 9999.",
+  "level": "beginner",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "digits", "id": "adafruit-7seg-backpack-0-56-qt"},
+    {"ref": "press", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "digits:VCC", "to": "3V3"},
+    {"from": "digits:GND", "to": "GND_3"},
+    {"from": "digits:SCL", "to": "GP5"},
+    {"from": "digits:SDA", "to": "GP4"},
+    {"from": "press:1a", "to": "GP14"},
+    {"from": "press:2b", "to": "GND_3"}
+  ],
+  "steps": [
+    "Wire the 7-segment backpack: VCC to 3V3 (pin 36), GND to GND (pin 3), SCL to GP5 (pin 7), SDA to GP4 (pin 6).",
+    "Wire the button: leg 1a to GP14 (pin 19), leg 2b to GND (pin 3).",
+    "In the Arduino IDE, install Adafruit LED Backpack Library and Adafruit GFX Library. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload.",
+    "The display shows 0000 at power-up. Press the button: the count goes up by one on each press, and the display shows the new number.",
+    "Hold the button down: the count does not repeat, because the sketch counts one press per touch.",
+    "Next: change the sketch so the count goes down when you hold the button for more than a second."
+  ],
+  "code": {"file": "code/press_counter/press_counter.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit LED Backpack Library", "Adafruit GFX Library"]}
+}

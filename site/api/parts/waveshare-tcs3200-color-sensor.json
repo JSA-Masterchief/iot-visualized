@@ -1,0 +1,170 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-tcs3200-color-sensor",
+  "name": "Waveshare Color Sensor (TCS3200)",
+  "category": "sensor",
+  "summary": "A colour sensor module with the TCS3200 (RGB), a square-wave frequency output and four white fill-light LEDs.",
+  "interfaces": [
+   "frequency output"
+  ],
+  "specs": [
+   [
+    "Sensor Chip",
+    "TCS3200 (RGB) (wiki)"
+   ],
+   [
+    "Power",
+    "3.3V-5.5V (wiki)"
+   ],
+   [
+    "Identification Type",
+    "Static (wiki)"
+   ],
+   [
+    "Ideal detection distance",
+    "10mm (wiki)"
+   ],
+   [
+    "Dimension",
+    "36.0mm * 20.6mm (wiki)"
+   ],
+   [
+    "Mounting holes size",
+    "2.0mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power input. The pin list says 2.7V ~ 5.5V; the specification says 3.3V-5.5V (wiki).",
+    "tags": [
+     "2.7 to 5.5 V input"
+    ],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (wiki).",
+    "tags": []
+   },
+   {
+    "id": "LED",
+    "name": "LED",
+    "kind": "sig_in",
+    "text": "Controls the 4 white LEDs (wiki).",
+    "tags": [
+     "LED"
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "sig_out",
+    "text": "RGB colour output: a square wave whose frequency follows the selected colour's intensity (wiki).",
+    "tags": [
+     "frequency out"
+    ],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "S0",
+    "name": "S0",
+    "kind": "sig_in",
+    "text": "Output frequency scaling select, with S1 (wiki).",
+    "tags": []
+   },
+   {
+    "id": "S1",
+    "name": "S1",
+    "kind": "sig_in",
+    "text": "Output frequency scaling select, with S0 (wiki).",
+    "tags": []
+   },
+   {
+    "id": "S2",
+    "name": "S2",
+    "kind": "sig_in",
+    "text": "Photodiode filter select, with S3: L,L red; L,H blue; H,L clear (wiki).",
+    "tags": []
+   },
+   {
+    "id": "S3",
+    "name": "S3",
+    "kind": "sig_in",
+    "text": "Photodiode filter select, with S2 (wiki).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "Sensor",
+    "text": "The sensing element (drawn as a box placed by eye)."
+   }
+  ],
+  "gotchas": [
+   "The wiki says white balance is needed the first time, after a reset, or when the light source changes.",
+   "The pin list says 2.7V ~ 5.5V and the specification says 3.3V-5.5V; the stricter 3.3V low end is safer.",
+   "The wiki's pin list names S0/S1 and S2/S3 together; the order VCC GND LED OUT S0 S1 S2 S3 is the list's order, not a printed numbering."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "S0",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "S1",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "S2",
+    "to": "arduino-uno-r3:D6"
+   },
+   {
+    "pin": "S3",
+    "to": "arduino-uno-r3:D7"
+   },
+   {
+    "pin": "OUT",
+    "to": "arduino-uno-r3:D8"
+   },
+   {
+    "pin": "LED",
+    "to": "arduino-uno-r3:D9"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: Waveshare Color Sensor (TCS3200)",
+    "url": "https://www.waveshare.com/wiki/Color_Sensor",
+    "used_for": "specification (TCS3200, 3.3V-5.5V, 10mm, 36.0mm * 20.6mm, hole 2.0mm), pin list (VCC 2.7V ~ 5.5V, GND, LED, OUT, S0/S1, S2/S3) and the S2/S3 filter table"
+   }
+  ],
+  "model_notes": "Dimension is the wiki's. Board 36.0 x 20.6 mm is the wiki's dimension; the 8 header pins are drawn in the wiki's pin-table order at 2.54 mm pitch along one edge (a model choice). The board thickness (1.6 mm) is a typical value.",
+  "code": {
+   "title": "Read the TCS3200 red output frequency (wiring check)",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tcs3200_read/tcs3200_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-tcs3200-color-sensor/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-tcs3200-color-sensor/model.glb"
+ }
+}

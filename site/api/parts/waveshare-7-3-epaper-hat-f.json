@@ -1,0 +1,216 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-7-3-epaper-hat-f",
+  "name": "Waveshare 7.3 inch e-Paper HAT (F)",
+  "category": "display",
+  "summary": "A 7.3 inch black, white, green, blue, red, yellow, orange e-Paper display, 800 x 480 pixels, on a driver board with an 8-pin SPI cable. The panel keeps its image with no power.",
+  "interfaces": [
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Dimensions",
+    "7.3inch (wiki)"
+   ],
+   [
+    "Outline dimension (driver board)",
+    "65.0mm x 30.5mm (wiki)"
+   ],
+   [
+    "Display dimension",
+    "160.0mm x 96.0mm (wiki)"
+   ],
+   [
+    "Outline dimensions",
+    "170.20mm x 111.20mm x 0.91mm (wiki)"
+   ],
+   [
+    "Operating voltage",
+    "3.3V / 5V(Both power supply and signal need to be 5V) (wiki)"
+   ],
+   [
+    "Communication interface",
+    "SPI (wiki)"
+   ],
+   [
+    "Dot pitch",
+    "0.2mm x 0.2mm (wiki)"
+   ],
+   [
+    "Resolution",
+    "800 x 480 (wiki)"
+   ],
+   [
+    "Display color",
+    "Black, White, Green, Blue, Red, Yellow, Orange (wiki)"
+   ],
+   [
+    "Grey scale",
+    "2 (wiki)"
+   ],
+   [
+    "Refresh time",
+    "35s (wiki)"
+   ],
+   [
+    "Refresh power",
+    "49.4mW(typ.) (wiki)"
+   ],
+   [
+    "Standby current",
+    "< 0.01uA (almost none) (wiki)"
+   ],
+   [
+    "Operation Temperature",
+    "15 ~ 35 C (wiki)"
+   ],
+   [
+    "Storage Temperature",
+    "-25 ~ 60 C (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power input. The wiki lists 3.3V/5V for the module and its Raspberry Pi table wires it to 3.3V; its Arduino table wires it to 5V. Supply note on the wiki: 3.3V / 5V(Both power supply and signal need to be 5V).",
+    "tags": [
+     "3.3 V / 5 V input"
+    ],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "DIN",
+    "name": "DIN",
+    "kind": "sig_in",
+    "text": "SPI data in (MOSI). The wiki's table names it DIN.",
+    "tags": [
+     "SPI MOSI"
+    ]
+   },
+   {
+    "id": "CLK",
+    "name": "CLK",
+    "kind": "sig_in",
+    "text": "SPI clock in (SCLK). The wiki's table names it CLK.",
+    "tags": [
+     "SPI SCK"
+    ]
+   },
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select, low active (wiki: slave chip select, active at low level).",
+    "tags": [
+     "SPI CS"
+    ]
+   },
+   {
+    "id": "DC",
+    "name": "DC",
+    "kind": "sig_in",
+    "text": "Data/command select: low writes a command, high writes data (wiki).",
+    "tags": [
+     "D/C"
+    ]
+   },
+   {
+    "id": "RST",
+    "name": "RST",
+    "kind": "sig_in",
+    "text": "Reset (wiki table: RST).",
+    "tags": [
+     "reset"
+    ]
+   },
+   {
+    "id": "BUSY",
+    "name": "BUSY",
+    "kind": "sig_out",
+    "text": "Busy status output of the panel (wiki table: BUSY). The wiki demo waits on it while the panel refreshes.",
+    "tags": [
+     "busy"
+    ],
+    "drives_v": "vcc"
+   }
+  ],
+  "parts": [
+   {
+    "id": "display",
+    "name": "Display panel",
+    "text": "The display panel (glass, drawn as a box placed by eye)."
+   }
+  ],
+  "gotchas": [
+   "The wiki says to put the screen to sleep, or power it off, when it is not refreshing: left powered in its high-voltage state for a long time the panel can be damaged beyond repair.",
+   "The wiki recommends refreshing no faster than every 180 s, and at least once every 24 hours. Clear the screen before long storage.",
+   "The FPC cable is fragile (wiki): do not bend it along the vertical direction of the screen, bend it repeatedly, or fold it toward the front.",
+   "Supply and signals: the wiki's voltage line for this module reads \"3.3V / 5V(Both power supply and signal need to be 5V)\". The example wires 5 V and the Uno's 5 V signals, as the wiki's Arduino UNO table does.",
+   "The pin order VCC GND DIN CLK CS DC RST BUSY is the wiki's table order, not a printed connector numbering: check the cable's wire colours before plugging in."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "DIN",
+    "to": "arduino-uno-r3:D11"
+   },
+   {
+    "pin": "CLK",
+    "to": "arduino-uno-r3:D13"
+   },
+   {
+    "pin": "CS",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "DC",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "RST",
+    "to": "arduino-uno-r3:D8"
+   },
+   {
+    "pin": "BUSY",
+    "to": "arduino-uno-r3:D7"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: 7.3inch e-Paper HAT (F) manual",
+    "url": "https://www.waveshare.com/wiki/7.3inch_e-Paper_HAT_(F)_Manual",
+    "used_for": "Parameters table (7.3 inch, driver board and display sizes, voltage, SPI, resolution, colours, refresh) and the Raspberry Pi / Arduino UNO pin tables VCC GND DIN CLK CS DC RST BUSY"
+   }
+  ],
+  "model_notes": "Driver board 65.0 x 30.5 mm is the wiki's driver board size. The display box is the wiki's display size (160.0 x 96.0 mm), placed beside the board (2 mm gap, standing in for the flexible cable) because the panel is larger than the driver board. The 8 cable pins are drawn in the wiki's table order at 2.54 mm pitch along one edge (a model choice: the real connector is an 8-pin cable). The board thickness (1.6 mm) is a typical value.",
+  "code": {
+   "title": "Pulse the e-Paper reset and read BUSY (wiring check)",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/epd_busy_check/epd_busy_check.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-7-3-epaper-hat-f/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-7-3-epaper-hat-f/model.glb"
+ }
+}

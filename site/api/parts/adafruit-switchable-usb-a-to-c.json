@@ -1,0 +1,136 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-switchable-usb-a-to-c",
+  "name": "Switchable USB Type A to C breakout board (Adafruit)",
+  "category": "module",
+  "summary": "A USB Type A socket and a USB Type C socket joined through a 4-way DIP switch that cuts the 5V, D+, D- and GND lines one by one, with probe pads on both sides.",
+  "interfaces": [
+   "USB"
+  ],
+  "specs": [
+   [
+    "Switches",
+    "4: VBUS, D+, D- and GND, each on or off (product page)"
+   ],
+   [
+    "Switch rating",
+    "C&K SDA04H1SBD, rated 5V 100mA (product page)"
+   ],
+   [
+    "Board",
+    "39.7mm x 19.0mm x 9.5mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VM",
+    "name": "V_M",
+    "kind": "power",
+    "text": "VBUS probe pad on one side of the switches (Eagle net V_M) (product page).",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "DM_M",
+    "name": "N_M",
+    "kind": "io",
+    "text": "D- probe pad on the same side (Eagle net N_M).",
+    "tags": []
+   },
+   {
+    "id": "DP_M",
+    "name": "P_M",
+    "kind": "io",
+    "text": "D+ probe pad on the same side (Eagle net P_M).",
+    "tags": []
+   },
+   {
+    "id": "GM",
+    "name": "G_M",
+    "kind": "gnd",
+    "text": "Ground probe pad on the same side (Eagle net G_M).",
+    "tags": []
+   },
+   {
+    "id": "VF",
+    "name": "V_F",
+    "kind": "power",
+    "text": "VBUS probe pad on the other side of the switches (Eagle net V_F) (product page).",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "DM_F",
+    "name": "N_F",
+    "kind": "io",
+    "text": "D- probe pad on the other side (Eagle net N_F).",
+    "tags": []
+   },
+   {
+    "id": "DP_F",
+    "name": "P_F",
+    "kind": "io",
+    "text": "D+ probe pad on the other side (Eagle net P_F).",
+    "tags": []
+   },
+   {
+    "id": "GF",
+    "name": "G_F",
+    "kind": "gnd",
+    "text": "Ground probe pad on the other side (Eagle net G_F).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "usb_c",
+    "name": "USB Type C socket (Eagle file X1)",
+    "text": "The USB Type C receptacle (Eagle file X1)."
+   },
+   {
+    "id": "dip",
+    "name": "4-way switch (Eagle file SW1)",
+    "text": "The C&K SDA04H1SBD DIP switch for the four USB lines (product page)."
+   }
+  ],
+  "gotchas": [
+   "Switch D+ and D- off for a charge-only cable; disable the V+ line for high-side power monitoring or the GND line for low-side monitoring (product page).",
+   "Keep all switches on and probe the labelled pads on either side to watch the USB signal or the power voltage (product page).",
+   "The switches are rated for 5V 100mA, so this is for low-current microcontroller project hacking, not for charging a phone (product page).",
+   "The pad names come from the Eagle nets: V_M, N_M, P_M, G_M on one 4-pin header and V_F, N_F, P_F, G_F on the other (V = VBUS, N = D-, P = D+, G = GND). Which side is which socket is not stated in the product page."
+  ],
+  "wiring": [
+   {
+    "pin": "VM",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "GM",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5972: Adafruit Switchable USB Type A to C Breakout Board",
+    "url": "https://www.adafruit.com/product/5972",
+    "used_for": "4-way switch, probe pads, switch rating, board dimensions"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-Switchable-USB-Type-A-to-C-Breakout-Board-PCB, Adafruit Switchable USB Type A to C Breakout Board.brd)",
+    "url": "https://github.com/adafruit/Adafruit-Switchable-USB-Type-A-to-C-Breakout-Board-PCB",
+    "used_for": "board outline, holes, header pads (labels from the Eagle net names) and the connector position"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-Switchable-USB-Type-A-to-C-Breakout-Board-PCB (Adafruit Switchable USB Type A to C Breakout Board.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pad labels are the Eagle net names. The USB A socket is a through-hole part and is drawn as pads. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): USB_C_CUSB31-CFM2AX-01-X (top layer): USB-C receptacle 8.94 x 7.35 x 3.2 mm (CUSB31-CFM2AX footprint); USB_HOST-PTH (top layer): USB-A receptacle body height 5.6 mm (USB 2.0 connector standard).",
+  "code": {
+   "title": "Read the VBUS voltage",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/usb_vbus_read/usb_vbus_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-switchable-usb-a-to-c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-switchable-usb-a-to-c/model.glb"
+ }
+}

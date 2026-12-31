@@ -1,0 +1,116 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-peristaltic-pump-v2-dfr1261",
+  "name": "DFRobot Gravity peristaltic pump V2 (DFR1261)",
+  "category": "output",
+  "summary": "A 12 V peristaltic pump driven by a servo-style PPM signal on a Gravity 3-pin connector. Its logic side runs from 3.3 V to 5 V and its motor from a 12 V barrel jack.",
+  "interfaces": [
+   "PWM"
+  ],
+  "specs": [
+   [
+    "Power supply",
+    "DC 12V (wiki)"
+   ],
+   [
+    "Power interface",
+    "DC2.1 (Outer Diameter: 5.5mm / Inner Diameter: 2.1mm) (wiki)"
+   ],
+   [
+    "Control signal",
+    "PPM (Servo signal, 20ms period, high-level pulse: 0.5~2.5ms) (wiki)"
+   ],
+   [
+    "Control interface",
+    "Gravity 3Pin (Compatible servo pinout: Signal / VCC / GND) (wiki)"
+   ],
+   [
+    "Pump tube material",
+    "BPT (resistant to acid, alkali, oil and aging) (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "D",
+    "name": "Signal",
+    "kind": "io",
+    "text": "Digital signal (servo signal) input (wiki pin table: D).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "Ground",
+    "kind": "gnd",
+    "text": "Ground (wiki pin table: -).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "Logic power",
+    "kind": "power",
+    "text": "DC 3.3~5V logic power supply (wiki pin table: +).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "DC12V",
+    "name": "12V DC supply",
+    "kind": "power",
+    "text": "12V DC Power supply on the DC2.1 jack (wiki pinout: DC2.1 jack, 12V DC Power supply).",
+    "tags": [],
+    "label": "DC2.1",
+    "accepts": [
+     12.0,
+     12.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "pump_head",
+    "name": "Pump head",
+    "text": "The gear-driven pump head that squeezes the BPT tube. The wiki says the gears prevent slippage under high loads."
+   }
+  ],
+  "gotchas": [
+   "The pump needs a 12 V supply on its DC2.1 jack (wiki). The Uno's 5 V pin is for the logic side only.",
+   "The control pulse is 0.5 to 2.5 ms in a 20 ms period (wiki). The wiki gives no direction for each pulse width, so check the direction with your tube before you run it.",
+   "The 12 V jack is listed as a pin in the wiki's table. Its polarity is on the jack; the wiki gives only 'DC2.1 jack: 12V DC Power supply'."
+  ],
+  "wiring": [
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR1261 wiki",
+    "url": "https://wiki.dfrobot.com/dfr1261/",
+    "used_for": "specs (DC 12V, DC2.1, PPM 20ms 0.5~2.5ms, Gravity 3Pin, BPT), pinout table (D, -, +, DC2.1 jack 12V DC)"
+   }
+  ],
+  "model_notes": "Power, control signal, interface, tube material and the four pin rows (D, -, +, DC2.1 jack) are from the wiki's specification and pinout tables. The wiki gives no board size, so the footprint is a placeholder. The pump head and jack are shapes placed by eye.",
+  "code": {
+   "title": "Stop the pump at the wiki's neutral pulse",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/run_pump/run_pump.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-peristaltic-pump-v2-dfr1261/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-peristaltic-pump-v2-dfr1261/model.glb"
+ }
+}

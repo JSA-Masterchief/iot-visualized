@@ -1,0 +1,42 @@
+{
+  "id": "esp32-air-quality-bar",
+  "title": "Air quality bar with alarm",
+  "summary": "An SGP30 measures CO2-equivalent and TVOC, an SHT31 corrects for humidity, and a 24-segment bar graph shows how stale the room air is. A buzzer and LED warn when the air stays bad.",
+  "level": "advanced",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "voc", "id": "sgp30"},
+    {"ref": "th", "id": "sht31"},
+    {"ref": "bar", "id": "adafruit-bicolor-24-bargraph"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "warn", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "voc:VIN", "to": "J2_1"},
+    {"from": "voc:GND", "to": "J2_14"},
+    {"from": "voc:SCL", "to": "J3_3"},
+    {"from": "voc:SDA", "to": "J3_6"},
+    {"from": "th:VIN", "to": "J2_1"},
+    {"from": "th:GND", "to": "J2_14"},
+    {"from": "th:SCL", "to": "J3_3"},
+    {"from": "th:SDA", "to": "J3_6"},
+    {"from": "bar:VCC", "to": "J2_1"},
+    {"from": "bar:GND", "to": "J3_7"},
+    {"from": "bar:SCL", "to": "J3_3"},
+    {"from": "bar:SDA", "to": "J3_6"},
+    {"from": "buzz:PLUS", "to": "J2_15"},
+    {"from": "buzz:MINUS", "to": "J3_1"},
+    {"from": "warn:A", "to": "J2_12", "via": "220 Ohm"},
+    {"from": "warn:K", "to": "J2_14"}
+  ],
+  "steps": [
+    "Wire the three I2C modules on one bus: VIN or VCC to 3V3 (J2_1), GND to GND, SCL to GPIO22 (J3_3), SDA to GPIO21 (J3_6). The SGP30 and SHT31 are both 3.3 V safe on this bus.",
+    "Install the libraries Adafruit SGP30 Sensor, Adafruit SHT31 Library, Adafruit LED Backpack Library and Adafruit GFX Library. Upload with ESP32 Dev Module (esp32:esp32:esp32) and open the Serial Monitor at 115200 baud.",
+    "The bar graph starts with a green bar or two. The SGP30 needs about 15 seconds before its CO2 estimate is steady, and the sketch prints a note until then.",
+    "Breathe on the SHT31 and open a window. The bar should fall. Close the room and breathe out slowly near the sensor: the bar climbs to yellow and then red as the CO2 estimate rises.",
+    "Wire the buzzer: PLUS to GPIO13 (J2_15), MINUS to GND (J3_1). Wire the warning LED: anode to GPIO14 (J2_12) through 220 Ohm, cathode to GND.",
+    "Watch the alarm. Three bad readings in a row (eCO2 above 1500 ppm) turn on the LED and the buzzer. Good air turns them off.",
+    "Next: the SGP30 can use the humidity from the SHT31 to correct its readings. Look at the SGP30 page in the Library Manager example for setHumidity() and copy the idea."
+  ],
+  "code": {"file": "code/esp32_air_quality_bar/esp32_air_quality_bar.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit SGP30 Sensor", "Adafruit SHT31 Library", "Adafruit LED Backpack Library", "Adafruit GFX Library"]}
+}

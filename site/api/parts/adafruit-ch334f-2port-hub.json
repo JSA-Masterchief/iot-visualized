@@ -1,0 +1,183 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-ch334f-2port-hub",
+  "name": "CH334F mini 2-port USB hub breakout (Adafruit)",
+  "category": "module",
+  "summary": "A WCH CH334F USB 2.0 hub breaking one USB port out to two 4-pad downstream ports, with a USB C or pad header for the host.",
+  "interfaces": [
+   "USB"
+  ],
+  "specs": [
+   [
+    "Hub chip",
+    "WCH CH334F: USB 2.0 hub with independent transaction translator (MTT) per port (product page)"
+   ],
+   [
+    "Upstream",
+    "USB C port or the USBHOST pads on the bottom edge (guide)"
+   ],
+   [
+    "Downstream",
+    "2 ports of 4 pads each: 5V, D+, D-, GND (guide)"
+   ],
+   [
+    "Board",
+    "24.0mm x 20.1mm x 5.0mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "H5V",
+    "name": "H5V",
+    "kind": "power",
+    "text": "USB host 5V power input on the USBHOST pads at the bottom edge (guide).",
+    "tags": [],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "HDP",
+    "name": "HDP",
+    "kind": "io",
+    "text": "USB host data plus on the USBHOST pads (guide).",
+    "tags": []
+   },
+   {
+    "id": "HDM",
+    "name": "HDM",
+    "kind": "io",
+    "text": "USB host data minus on the USBHOST pads (guide).",
+    "tags": []
+   },
+   {
+    "id": "HGND",
+    "name": "HGND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "P1_5V",
+    "name": "P1_5V",
+    "kind": "power",
+    "text": "Downstream port 1 5V power output (guide).",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "P1_DP",
+    "name": "P1_DP",
+    "kind": "io",
+    "text": "Downstream port 1 USB data plus (guide).",
+    "tags": []
+   },
+   {
+    "id": "P1_DM",
+    "name": "P1_DM",
+    "kind": "io",
+    "text": "Downstream port 1 USB data minus (guide).",
+    "tags": []
+   },
+   {
+    "id": "P1_GND",
+    "name": "P1_GND",
+    "kind": "gnd",
+    "text": "Downstream port 1 ground (guide).",
+    "tags": []
+   },
+   {
+    "id": "P2_5V",
+    "name": "P2_5V",
+    "kind": "power",
+    "text": "Downstream port 2 5V power output (guide).",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "P2_DP",
+    "name": "P2_DP",
+    "kind": "io",
+    "text": "Downstream port 2 USB data plus (guide).",
+    "tags": []
+   },
+   {
+    "id": "P2_DM",
+    "name": "P2_DM",
+    "kind": "io",
+    "text": "Downstream port 2 USB data minus (guide).",
+    "tags": []
+   },
+   {
+    "id": "P2_GND",
+    "name": "P2_GND",
+    "kind": "gnd",
+    "text": "Downstream port 2 ground (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "CH334F hub (Eagle file X2)",
+    "text": "The WCH CH334F in a 24-pin 4mm QFN (Eagle file X2)."
+   },
+   {
+    "id": "usb",
+    "name": "USB Type C upstream connector (Eagle file X1)",
+    "text": "The USB Type C receptacle for the upstream host (Eagle file X1)."
+   },
+   {
+    "id": "xtal",
+    "name": "12MHz crystal (Eagle file Y1)",
+    "text": "The 12MHz crystal (Eagle file Y1)."
+   }
+  ],
+  "gotchas": [
+   "The board has no downstream USB sockets: solder to the pads or use Adafruit's simple USB breakout cables (product page). Only 2 of the chip's 4 ports are used on this board (product page).",
+   "Each port, plus the upstream port, has a green status LED; cut the LEDs jumper on the back to turn them off (guide).",
+   "The USBHOST pads can replace the USB C port as the host connection: do not use both at once (guide).",
+   "The Eagle file ties each port's 5V to the upstream VBUS through a 5V/2A PTC fuse (Eagle file).",
+   "The guide page covers both the 2-port and the 4-port boards: the pinouts are the same."
+  ],
+  "wiring": [
+   {
+    "pin": "P1_5V",
+    "to": "arduino-uno-r3:A0"
+   },
+   {
+    "pin": "P1_GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5999: Adafruit CH334F Mini 2-Port USB Hub Breakout",
+    "url": "https://www.adafruit.com/product/5999",
+    "used_for": "CH334 specifications, downstream ports, board dimensions"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit CH334F Mini USB Hub Breakout: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-ch334f-mini-4-port-usb-hub-breakout/pinouts",
+    "used_for": "USBHOST pads and downstream port pins 5V, D+, D-, GND"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-CH334F-Breakout-PCB, Adafruit CH334F Mini 2-Port USB Hub Breakout.brd)",
+    "url": "https://github.com/adafruit/Adafruit-CH334F-Breakout-PCB",
+    "used_for": "board outline, holes, the port headers (net names) and the hub chip position"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-CH334F-Breakout-PCB (Adafruit CH334F Mini 2-Port USB Hub Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pad labels are the guide's names with a port prefix; the pad order follows the Eagle nets. The hub's own USB host must power the board. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): USB_C_CUSB31-CFM2AX-01-X (top layer): USB-C receptacle 8.94 x 7.35 x 3.2 mm (CUSB31-CFM2AX footprint).",
+  "code": {
+   "title": "Read port 1's 5V",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/hub_port_5v/hub_port_5v.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-ch334f-2port-hub/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-ch334f-2port-hub/model.glb"
+ }
+}

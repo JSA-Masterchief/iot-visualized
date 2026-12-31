@@ -1,0 +1,152 @@
+{
+ "id": "dfrobot-gp8413-dac-dfr1073",
+ "name": "DFRobot Gravity GP8413 2-channel I2C DAC module (DFR1073)",
+ "category": "module",
+ "summary": "A GP8413 two-channel 15-bit I2C DAC. Each channel outputs 0 to 5 V or 0 to 10 V, and eight I2C addresses let up to 16 modules share one bus.",
+ "interfaces": [
+  "I2C",
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Chip type",
+   "GP8413 (wiki)"
+  ],
+  [
+   "Operating voltage",
+   "3.3V-5V (wiki)"
+  ],
+  [
+   "Output voltage",
+   "0-5V or 0-10V (wiki)"
+  ],
+  [
+   "Number of channels",
+   "2 channels (wiki)"
+  ],
+  [
+   "Communication method",
+   "I2C (wiki)"
+  ],
+  [
+   "Resolution",
+   "15-bit (wiki)"
+  ],
+  [
+   "Value range",
+   "0 - 32767 corresponding to 0-5V or 0-10V (wiki)"
+  ],
+  [
+   "Output voltage linearity error",
+   "0.01% (wiki)"
+  ],
+  [
+   "I2C addresses",
+   "8 adjustable I2C addresses, up to 16 devices (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Positive terminal of the power supply, 3.3V-5V (wiki I2C interface row: +, Positive terminal of the power supply (3.3V-5V)).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "PWR_GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Negative terminal of the power supply (wiki I2C interface row: -).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "C",
+   "kind": "io",
+   "text": "I2C clock, SCL (wiki I2C interface row: C = SCL).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "D",
+   "kind": "io",
+   "text": "I2C data, SDA (wiki I2C interface row: D = SDA).",
+   "tags": []
+  },
+  {
+   "id": "VOUT0",
+   "name": "VOUT0",
+   "kind": "analog",
+   "text": "Positive terminal of voltage output signal 0 (wiki voltage signal output port: VOUT0).",
+   "tags": []
+  },
+  {
+   "id": "VOUT1",
+   "name": "VOUT1",
+   "kind": "analog",
+   "text": "Positive terminal of voltage output signal 1 (wiki voltage signal output port: VOUT1).",
+   "tags": []
+  },
+  {
+   "id": "OUT_GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Negative terminal of the output voltage signals (wiki voltage signal output port: GND).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "dac_chip",
+   "name": "DAC chip",
+   "text": "The GP8413 two-channel DAC. Each output is 0 to 5 V or 0 to 10 V."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 8 adjustable I2C addresses, so up to 16 of these can share one bus. Set each board's address switch to a different value before you scan.",
+  "The outputs are 0-5V or 0-10V (wiki). Check the module's range setting before you connect a load.",
+  "The board outline here is a placeholder; the wiki page gives no size."
+ ],
+ "model_notes": "Chip, supply, output range, channels, interface, resolution, value range, linearity and address count are from the wiki's specification table and text. The seven pins are from the wiki's interface and output tables. The board outline is a PLACEHOLDER. The DAC chip is a block placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR1073 GP8413 DAC wiki",
+   "url": "https://wiki.dfrobot.com/dfr1073/",
+   "used_for": "specs (GP8413, 3.3V-5V, 0-5V or 0-10V, 2 channels, I2C, 15-bit, 0 - 32767, 0.01%, 8 adjustable I2C addresses, up to 16 devices), interface tables (+, -, C, D; VOUT0, VOUT1, GND)"
+  }
+ ],
+ "code": {
+  "title": "Write codes to both DAC channels",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_gp8413/scan_gp8413.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "PWR_GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

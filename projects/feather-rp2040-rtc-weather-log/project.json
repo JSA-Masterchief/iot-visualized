@@ -1,0 +1,43 @@
+{
+  "id": "feather-rp2040-rtc-weather-log",
+  "title": "Feather weather log with a clock timestamp",
+  "summary": "A BME280 and a DS3231 on a Feather RP2040 write a timestamped line over USB every 10 minutes. An LED blinks on each log, and a button shows the last reading on the OLED.",
+  "level": "advanced",
+  "board": "adafruit-feather-rp2040",
+  "parts": [
+    {"ref": "air", "id": "bme280"},
+    {"ref": "clock", "id": "ds3231"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "page", "id": "push-button"},
+    {"ref": "log", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "air:VIN", "to": "3V"},
+    {"from": "air:GND", "to": "GND"},
+    {"from": "air:SCK", "to": "SCL"},
+    {"from": "air:SDI", "to": "SDA"},
+    {"from": "air:CS", "to": "3V", "tie": true},
+    {"from": "clock:Vin", "to": "3V"},
+    {"from": "clock:GND", "to": "GND"},
+    {"from": "clock:SCL", "to": "SCL"},
+    {"from": "clock:SDA", "to": "SDA"},
+    {"from": "screen:VIN", "to": "3V"},
+    {"from": "screen:GND", "to": "GND"},
+    {"from": "screen:SCL", "to": "SCL"},
+    {"from": "screen:SDA", "to": "SDA"},
+    {"from": "page:1a", "to": "D5"},
+    {"from": "page:2b", "to": "GND"},
+    {"from": "log:A", "to": "D6", "via": "220 Ohm"},
+    {"from": "log:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the BME280: VIN to 3V, GND to GND, SCK to SCL, SDI to SDA (the I2C pins on the Feather's edge), and CS tied to 3V so the chip uses I2C.",
+    "Wire the DS3231 and the OLED on the same SCL and SDA pins, each with its VIN or VCC on 3V and its GND on GND. Put a coin cell in the clock module so it keeps time.",
+    "Wire the page button: leg 1a to D5, leg 2b to GND. Wire the log LED: anode to D6 through 220 Ohm, cathode to GND.",
+    "Install Adafruit BME280 Library, Adafruit Unified Sensor, RTClib, Adafruit SSD1306 and Adafruit GFX Library. Select Adafruit Feather RP2040 (rp2040:rp2040:adafruit_feather) and upload.",
+    "Open the Serial Monitor at 115200 baud. Every 10 minutes a line prints with the date, time, temperature, humidity and pressure, and the LED blinks once. The first line prints about 5 seconds after power-up.",
+    "Press the button to see the last reading on the OLED. Its time shows, so you can tell how old it is.",
+    "Next: set LOG_MS to 60000 for a one-minute log, then check that the timestamps step by one minute."
+  ],
+  "code": {"file": "code/rtc_weather_log/rtc_weather_log.ino", "fqbn": "rp2040:rp2040:adafruit_feather", "libraries": ["Adafruit BME280 Library", "Adafruit Unified Sensor", "RTClib", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

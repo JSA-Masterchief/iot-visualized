@@ -1,0 +1,165 @@
+{
+ "id": "esp-01",
+ "name": "ESP-01 (ESP8266 Wi-Fi module, 2 x 4 header)",
+ "category": "wireless",
+ "summary": "The original ESP8266 module with an 8-pin 2 x 4 header, a PCB antenna and 8 Mbit flash: serial Wi-Fi for AT commands.",
+ "interfaces": [
+  "Wi-Fi",
+  "UART"
+ ],
+ "camera": [
+  22,
+  38,
+  33
+ ],
+ "specs": [
+  [
+   "Size",
+   "24.7 x 14.4 mm (manual Table 2.1 and Figure 2.1)"
+  ],
+  [
+   "Pin pitch",
+   "2.54 mm, 2 x 4 pads of 1.5 mm (manual Table 2.1 and Figure 2.1)"
+  ],
+  [
+   "Supply",
+   "3.0 V to 3.6 V, typical 3.3 V (manual Table 3.2)"
+  ],
+  [
+   "Temperature",
+   "-20 to 85 C operating (manual Table 3.2)"
+  ],
+  [
+   "Flash",
+   "8 Mbit (manual module selection table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pad 1"
+   ]
+  },
+  {
+   "id": "IO2",
+   "name": "IO2",
+   "kind": "strap",
+   "text": "GPIO2; U1_TXD, I2C_SDA, I2S_WS (manual Table 2.2). 3.3 V logic. Must be HIGH at boot (manual Table 2.3).",
+   "tags": [
+    "pad 2"
+   ],
+   "drives_v": 3.3,
+   "warn": true
+  },
+  {
+   "id": "IO0",
+   "name": "IO0",
+   "kind": "strap",
+   "text": "GPIO0; HSPI_MISO, I2S_DATA (manual Table 2.2). 3.3 V logic. Low at reset enters download mode (manual Table 2.3); leave it floating or high to run.",
+   "tags": [
+    "pad 3"
+   ],
+   "drives_v": 3.3,
+   "warn": true
+  },
+  {
+   "id": "RXD",
+   "name": "RXD",
+   "kind": "io",
+   "text": "UART0 receive, GPIO3; I2S_DATA (manual Table 2.2). 3.3 V logic. Connect it to the TX of a USB-serial adapter.",
+   "tags": [
+    "pad 4"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "TXD",
+   "name": "TXD",
+   "kind": "io",
+   "text": "UART0 transmit, GPIO1 (manual Table 2.2). 3.3 V logic. Connect it to the RX of a USB-serial adapter.",
+   "tags": [
+    "pad 5"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "ctl",
+   "text": "Chip enable (CH_PD), active high (manual Table 2.2). Pull it up to VCC for the module to run.",
+   "tags": [
+    "pad 6"
+   ]
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "ctl",
+   "text": "Reset pin, active low (manual Table 2.2).",
+   "tags": [
+    "pad 7"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Module power supply, 3.0 V to 3.6 V, typically 3.3 V (manual Table 3.2). It needs a supply that can give more than 500 mA peaks (ESP-12F datasheet): a weak 3.3 V pin on a USB-serial adapter often resets the module.",
+   "tags": [
+    "pad 8",
+    "3.0-3.6 V"
+   ],
+   "accepts": [
+    3.0,
+    3.6
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "can",
+   "name": "Metal shield can",
+   "text": "The tin can over the ESP8266 chip and flash."
+  },
+  {
+   "id": "antenna",
+   "name": "PCB antenna",
+   "text": "The meandered trace at the top end of the board."
+  },
+  {
+   "id": "pads",
+   "name": "2 x 4 header pads",
+   "text": "Eight pads at 2.54 mm pitch; pin 1 (GND) is the top left pad."
+  }
+ ],
+ "gotchas": [
+  "3.3 V part: do not power it from the Uno's 5 V pin and do not connect the Uno's 5 V TX straight to RXD. No Uno wiring is given.",
+  "Only GPIO0 and GPIO2 are free plus the UART pins (RXD is GPIO3, TXD is GPIO1); CH_PD (EN) must be pulled high or the module stays off.",
+  "The two header rows are 2.54 mm apart but the module overhangs: it does not plug into a breadboard without an adapter.",
+  "Pin numbers count along the header: top row 1 to 4 (GND, IO2, IO0, RXD), bottom row 5 to 8 (TXD, EN, RST, VCC), seen from the component side with the antenna at the top (manual Figure 2.1)."
+ ],
+ "model_notes": "Header pad positions from KiCad's ESP-01 footprint (exact); outline 14.4 x 24.7 mm and the 6.7 mm antenna zone from the manual's Figure 2.1; shield and trace are approximate.",
+ "sources": [
+  {
+   "label": "Ai-Thinker ESP-01/07/12 Series Modules User's Manual V1.3 (PDF)",
+   "url": "https://home-assistant-guide.com/wp-content/uploads/2021/04/ESP-01_ESP-07_ESP-12_Series_User_Manual_V1.3.pdf",
+   "used_for": "Table 2.2 pin definitions (01 column), Figure 2.1 ESP-01/01S pin dimensions, Tables 2.1, 2.3, 3.2"
+  },
+  {
+   "label": "KiCad footprint ESP-01",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/RF_Module.pretty/ESP-01.kicad_mod",
+   "used_for": "pad centres and body outline of the 2 x 4 header"
+  }
+ ],
+ "code": {
+  "title": "Blink an LED and print the chip ID",
+  "fqbn": "esp8266:esp8266:generic",
+  "libraries": [],
+  "file": "code/esp_01_blink/esp_01_blink.ino"
+ },
+ "logic_v": 3.3
+}

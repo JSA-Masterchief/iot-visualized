@@ -1,0 +1,34 @@
+{
+  "id": "pico-2-two-button-scoreboard",
+  "title": "Two-team scoreboard with buttons",
+  "summary": "Two buttons add a point to the home or the away team on a 128x32 OLED, and a third button resets the match.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico-2",
+  "parts": [
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "home", "id": "push-button"},
+    {"ref": "away", "id": "push-button"},
+    {"ref": "reset", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_3"},
+    {"from": "screen:SCL", "to": "GP5"},
+    {"from": "screen:SDA", "to": "GP4"},
+    {"from": "home:1a", "to": "GP14"},
+    {"from": "home:2b", "to": "GND_3"},
+    {"from": "away:1a", "to": "GP15"},
+    {"from": "away:2b", "to": "GND_3"},
+    {"from": "reset:1a", "to": "GP16"},
+    {"from": "reset:2b", "to": "GND_3"}
+  ],
+  "steps": [
+    "Wire the OLED: VIN to 3V3 (pin 36), GND to GND (pin 3), SCL to GP5 (pin 7), SDA to GP4 (pin 6).",
+    "Wire the three buttons: each leg 1a goes to its pin (home to GP14, away to GP15, reset to GP16), and each leg 2b goes to GND (pin 3).",
+    "In the Arduino IDE, install Adafruit SSD1306 and Adafruit GFX Library. Select Raspberry Pi Pico 2 (rp2040:rp2040:rpipico2) and upload.",
+    "The screen shows HOME 0 and AWAY 0. Press the home button: HOME goes to 1. Press the away button: AWAY goes to 1.",
+    "Press reset: both scores go back to zero.",
+    "Next: change the sketch so the first team to 11 points wins, and the screen shows WINNER."
+  ],
+  "code": {"file": "code/scoreboard/scoreboard.ino", "fqbn": "rp2040:rp2040:rpipico2", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

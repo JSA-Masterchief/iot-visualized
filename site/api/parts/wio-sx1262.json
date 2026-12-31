@@ -1,0 +1,198 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "wio-sx1262",
+  "name": "Seeed Wio-SX1262 (LoRa module, 862-930 MHz)",
+  "category": "wireless",
+  "summary": "An 11.6 x 11 mm LoRa module with the Semtech SX1262, 22 dBm output and an IPEX antenna connector, 12 SMT pads, SPI.",
+  "interfaces": [
+   "SPI",
+   "LoRa"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Frequency",
+    "862 to 930 MHz (module specifications table)"
+   ],
+   [
+    "Supply",
+    "1.8 V to 3.6 V, typical 3.3 V (operating range, module specifications)"
+   ],
+   [
+    "Output power",
+    "22 dBm maximum, 862-930 MHz (module specifications)"
+   ],
+   [
+    "Size",
+    "11.6 x 11 x 2.95 mm, 12-pin SMT package (module specifications)"
+   ],
+   [
+    "Current",
+    "125 mA transmit at 22 dBm, 7.6 mA receive, 1.62 uA sleep (module specifications)"
+   ],
+   [
+    "Temperature",
+    "-40 to 85 C operating (operating range)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "RF_SW",
+    "name": "RF_SW",
+    "kind": "sig_in",
+    "text": "External IO control of the internal RF switch (datasheet note 1: the transmit / receive switch follows the SX1262's DIO2 pin, high = transmit).",
+    "tags": [
+     "pad 1"
+    ]
+   },
+   {
+    "id": "MISO",
+    "name": "MISO",
+    "kind": "sig_out",
+    "text": "SPI MISO: data out of the module.",
+    "tags": [
+     "pad 2"
+    ],
+    "drives_v": 3.3
+   },
+   {
+    "id": "MOSI",
+    "name": "MOSI",
+    "kind": "sig_in",
+    "text": "SPI MOSI: data into the module.",
+    "tags": [
+     "pad 3"
+    ]
+   },
+   {
+    "id": "SCK",
+    "name": "SCK",
+    "kind": "sig_in",
+    "text": "SPI clock.",
+    "tags": [
+     "pad 4"
+    ]
+   },
+   {
+    "id": "NRST",
+    "name": "NRST",
+    "kind": "ctl",
+    "text": "Reset signal, active low.",
+    "tags": [
+     "pad 5"
+    ]
+   },
+   {
+    "id": "NSS",
+    "name": "NSS",
+    "kind": "sig_in",
+    "text": "SPI chip select.",
+    "tags": [
+     "pad 6"
+    ]
+   },
+   {
+    "id": "GND_7",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (pad 7).",
+    "tags": [
+     "pad 7"
+    ]
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply voltage for the module: 1.8 V to 3.6 V, typical 3.3 V (datasheet operating range).",
+    "tags": [
+     "pad 8",
+     "1.8-3.6 V"
+    ],
+    "accepts": [
+     1.8,
+     3.6
+    ]
+   },
+   {
+    "id": "ANT",
+    "name": "ANT",
+    "kind": "analog",
+    "text": "RF input/output. The module's antenna is the IPEX connector (default); this pad is for a special SMT-pin version only.",
+    "tags": [
+     "pad 9"
+    ]
+   },
+   {
+    "id": "GND_10",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (pad 10).",
+    "tags": [
+     "pad 10"
+    ]
+   },
+   {
+    "id": "BUSY",
+    "name": "BUSY",
+    "kind": "sig_out",
+    "text": "Busy indicator of the SX1262.",
+    "tags": [
+     "pad 11"
+    ],
+    "drives_v": 3.3
+   },
+   {
+    "id": "DIO1",
+    "name": "DIO1",
+    "kind": "io",
+    "text": "Multi-purpose digital IO, DIO1 of the SX1262 (typically the interrupt line).",
+    "tags": [
+     "pad 12"
+    ],
+    "drives_v": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "can",
+    "name": "Metal shield",
+    "text": "The shield over the SX1262 radio, TCXO and RF switch."
+   },
+   {
+    "id": "ufl",
+    "name": "IPEX antenna connector",
+    "text": "The small coaxial connector in the top right corner of the top view: the antenna goes here, not on the ANT pad."
+   },
+   {
+    "id": "pads",
+    "name": "SMT pads",
+    "text": "12 pads at 1.27 mm pitch: 1 to 8 along the bottom edge, 9 to 12 along the top edge counting back right to left."
+   }
+  ],
+  "gotchas": [
+   "3.3 V part (1.8 V to 3.6 V, datasheet operating range; absolute maximum 3.9 V): no Uno wiring is given. Use a 3.3 V board.",
+   "The antenna connector is IPEX by default and the ANT pad is not connected on the standard module (datasheet note 2): do not solder a wire to it.",
+   "Datasheet note 1 says the transmit / receive switch is determined solely by the SX1262's DIO2 pin (DIO2 high = transmit, low = receive), while pad 1 RF_SW is listed as an external IO control of the switch gate: read the module schematic before driving RF_SW from a microcontroller.",
+   "TCXO power comes from the SX1262's DIO3 and must stay 200 mV below VCC (datasheet): do not use DIO3 as a user IO in firmware."
+  ],
+  "sources": [
+   {
+    "label": "Seeed Wio-SX1262 module datasheet (PDF)",
+    "url": "https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Wio-SX1262_Module_Datasheet.pdf",
+    "used_for": "Section 2.1 pinout table (12 pins), operating range and module specifications table, Figure 9 PCB footprint (rendered), Figure 8 module appearance"
+   }
+  ],
+  "model_notes": "Pad centres come from the datasheet's Figure 9 PCB footprint dimensions (1.33 mm and 2.60 mm offsets, 1.27 mm pitch, 11.6 x 11.0 mm outline; pad width 0.6 mm; pad length and the shield edge are approximate). The IPEX connector position is estimated from the module photo.",
+  "code": {
+   "title": "Reset the radio and read BUSY",
+   "fqbn": "esp32:esp32:esp32",
+   "libraries": [],
+   "file": "code/wio_sx1262_busy/wio_sx1262_busy.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/wio-sx1262/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/wio-sx1262/model.glb"
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "pico-keypad-door-lock",
+  "title": "Keypad door lock with a change-code menu",
+  "summary": "A 4x4 keypad unlocks a relay-driven door strike when the code is right. An OLED shows the state, and a '*' menu lets you change the code.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "keys", "id": "adafruit-keypad-4x4"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "strike", "id": "dfrobot-relay-16a"},
+    {"ref": "beep", "id": "passive-buzzer"},
+    {"ref": "ok", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "keys:R1", "to": "GP6"},
+    {"from": "keys:R2", "to": "GP7"},
+    {"from": "keys:R3", "to": "GP8"},
+    {"from": "keys:R4", "to": "GP9"},
+    {"from": "keys:C1", "to": "GP10"},
+    {"from": "keys:C2", "to": "GP11"},
+    {"from": "keys:C3", "to": "GP12"},
+    {"from": "keys:C4", "to": "GP13"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND_8"},
+    {"from": "screen:SCL", "to": "GP5"},
+    {"from": "screen:SDA", "to": "GP4"},
+    {"from": "strike:VCC", "to": "3V3"},
+    {"from": "strike:GND", "to": "GND_13"},
+    {"from": "strike:D", "to": "GP14"},
+    {"from": "beep:PLUS", "to": "GP15"},
+    {"from": "beep:MINUS", "to": "GND_18"},
+    {"from": "ok:A", "to": "GP16", "via": "220 Ohm"},
+    {"from": "ok:K", "to": "GND_23"}
+  ],
+  "steps": [
+    "Wire the keypad: rows R1 to R4 go to GP6 to GP9 (pins 9 to 12), columns C1 to C4 go to GP10 to GP13 (pins 14 to 17). The keypad has no power pin: the library drives the rows and reads the columns.",
+    "Wire the OLED: VIN to 3V3 (pin 36), GND to GND (pin 8), SCL to GP5 (pin 7), SDA to GP4 (pin 6). These are the Pico's I2C0 pins.",
+    "Wire the door relay: VCC to 3V3, GND to GND (pin 13), and the D input to GP14 (pin 19). The relay's COM and NO contacts switch the door strike, which runs on its own supply. Do not connect mains to this module.",
+    "Wire the buzzer: PLUS to GP15 (pin 20), MINUS to GND (pin 18). Wire the green LED: anode to GP16 (pin 21) through 220 Ohm, cathode to GND (pin 23).",
+    "In the Arduino IDE, install the Keypad, Adafruit SSD1306 and Adafruit GFX Library packages. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload the sketch. The OLED should show LOCKED.",
+    "Type 1234 and then #. The relay clicks, the LED lights and the screen says OPEN for 3 seconds. Type a wrong code and the buzzer sounds. Three wrong codes lock the keypad for 10 seconds.",
+    "Press * and type the old code, then the new code twice, to change it. Next: change the lockout time in the sketch and see how it changes the menu."
+  ],
+  "code": {"file": "code/keypad_door_lock/keypad_door_lock.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Keypad", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

@@ -1,0 +1,182 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-qt-level-booster",
+  "name": "QT 3V to 5V level booster breakout (Adafruit, STEMMA QT)",
+  "category": "module",
+  "summary": "A STEMMA QT / Qwiic adapter that makes 5V power with a charge pump and shifts the I2C lines up to 5V logic, for 5V boards on a 3V I2C bus.",
+  "interfaces": [
+   "I2C",
+   "STEMMA QT"
+  ],
+  "specs": [
+   [
+    "5V output",
+    "from the charge pump: 100mA continuous, 200mA peak (guide)"
+   ],
+   [
+    "I2C logic",
+    "3V side accepts 3-5V logic with 10K pullups; 5V side outputs 5V logic with 10K pullups (guide)"
+   ],
+   [
+    "Board",
+    "25.6mm x 17.7mm x 4.6mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in: give it the same power as your microcontroller's logic level (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5V output of the charge-pump boosting regulator: 100mA continuous, 200mA peak. Do not feed power into it (guide).",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "GND",
+    "name": "G",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "3CL",
+    "name": "3CL",
+    "kind": "io",
+    "text": "I2C clock for the incoming 3V logic side; accepts 3-5V logic, 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "3DA",
+    "name": "3DA",
+    "kind": "io",
+    "text": "I2C data for the incoming 3V logic side; accepts 3-5V logic, 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "VIN_2",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Same net as VIN on the 5V-side header (Eagle file).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "5V_2",
+    "name": "5V",
+    "kind": "power",
+    "text": "Same net as 5V on the 5V-side header (Eagle file).",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "GND_2",
+    "name": "G",
+    "kind": "gnd",
+    "text": "Same net as GND on the 5V-side header (Eagle file).",
+    "tags": []
+   },
+   {
+    "id": "5CL",
+    "name": "5CL",
+    "kind": "io",
+    "text": "I2C clock outputting 5V logic, level shifted, 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "5DA",
+    "name": "5DA",
+    "kind": "io",
+    "text": "I2C data outputting 5V logic, level shifted, 10K pullup (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "pump",
+    "name": "Charge pump (Eagle file IC1)",
+    "text": "The AP3602 / RT9361 charge pump that makes 5V (Eagle file IC1)."
+   },
+   {
+    "id": "shifter",
+    "name": "I2C level shifter (Eagle file Q2)",
+    "text": "The BSS138 dual MOSFET that shifts the I2C lines (Eagle file Q2)."
+   },
+   {
+    "id": "qt1",
+    "name": "STEMMA QT connector (Eagle file CONN3)",
+    "text": "A STEMMA QT / Qwiic JST SH 4-pin connector (Eagle file CONN3)."
+   },
+   {
+    "id": "qt2",
+    "name": "STEMMA QT connector (Eagle file CONN4)",
+    "text": "The second STEMMA QT connector for daisy chaining (Eagle file CONN4)."
+   }
+  ],
+  "gotchas": [
+   "The STEMMA QT connector behind the arrows on the silk is the 3V logic input; the one the arrows point to is the 5V logic output (guide).",
+   "The silkscreen label 5DL is a typo for 5DA (guide).",
+   "If your 5V board wants 3V logic, the Vi2C jumpers on the back set the output logic to unshifted 3V, or to VIN (guide).",
+   "Both headers carry VIN, 5V and G; the 3CL/3DA pins are on one header and the 5CL/5DA pins on the other (Eagle file)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "3CL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "3DA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5649: Adafruit QT 3V to 5V Level Booster Breakout - STEMMA QT / Qwiic",
+    "url": "https://www.adafruit.com/product/5649",
+    "used_for": "3V to 5V level booster, charge pump, board dimensions"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit QT 3V to 5V Level Booster: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-qt-3v-to-5v-level-booster-breakout/pinouts",
+    "used_for": "VIN, 5V, G, 3CL, 3DA, 5CL, 5DA, Vi2C jumpers"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-QT-3V-to-5V-Level-Booster-PCB, Adafruit STEMMA QT Booster Breakout.brd)",
+    "url": "https://github.com/adafruit/Adafruit-QT-3V-to-5V-Level-Booster-PCB",
+    "used_for": "board outline, holes, both 5-pin headers (labels from the guide and Eagle nets) and the charge pump and shifter positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-QT-3V-to-5V-Level-Booster-PCB (Adafruit STEMMA QT Booster Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names where the silkscreen is drawn as shapes.",
+  "code": {
+   "title": "Scan the I2C bus through the booster",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_qt_booster/scan_qt_booster.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-qt-level-booster/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-qt-level-booster/model.glb"
+ }
+}

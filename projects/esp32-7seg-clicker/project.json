@@ -1,0 +1,29 @@
+{
+  "id": "esp32-7seg-clicker",
+  "title": "Click counter on a 7-segment display",
+  "summary": "A button counts presses on a 4-digit 7-segment display. A long press clears the count, and the display dims after a minute with no presses.",
+  "level": "beginner",
+  "board": "sparkfun-thing-plus-esp32",
+  "parts": [
+    {"ref": "disp", "id": "adafruit-7seg-backpack-0-56-qt"},
+    {"ref": "btn", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "disp:SCL", "to": "SCL"},
+    {"from": "disp:SDA", "to": "SDA"},
+    {"from": "disp:GND", "to": "GND"},
+    {"from": "disp:VCC", "to": "V3V3"},
+    {"from": "btn:1a", "to": "GPIO27"},
+    {"from": "btn:2b", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the 7-segment backpack: VCC to 3V3, GND to GND, SCL to SCL and SDA to SDA. Its address is 0x70 by default, and the board's I2C pins are the ones marked SCL and SDA.",
+    "Wire the button: one leg to GPIO27, the diagonal leg to GND.",
+    "Install Adafruit LED Backpack Library and Adafruit GFX Library. Upload with SparkFun Thing Plus ESP32 (esp32:esp32:esp32thing_plus).",
+    "Press the button: the display counts 1, 2, 3 and so on. Count to ten and check the number matches your presses.",
+    "Hold the button for two seconds: the count clears to 0.",
+    "Leave the button alone for a minute: the display dims to save power. Press it to brighten it again.",
+    "Next: show the presses per minute on the right two digits, using the time between presses."
+  ],
+  "code": {"file": "code/esp32_7seg_clicker/esp32_7seg_clicker.ino", "fqbn": "esp32:esp32:esp32thing_plus", "libraries": ["Adafruit LED Backpack Library", "Adafruit GFX Library"]}
+}

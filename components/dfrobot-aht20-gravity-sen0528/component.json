@@ -1,0 +1,126 @@
+{
+ "id": "dfrobot-aht20-gravity-sen0528",
+ "name": "DFRobot Gravity AHT20 temperature and humidity sensor (SEN0528)",
+ "category": "sensor",
+ "summary": "A 30 x 20.5 mm AHT20 temperature and humidity sensor on a Gravity I2C board at address 0x38. It runs from 2 V to 5 V and draws 0.27 mA at 3.3 V.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "DC2V~5V (wiki)"
+  ],
+  [
+   "Operating current",
+   "0.27mA (at 3.3V) (wiki)"
+  ],
+  [
+   "Communication protocol",
+   "I2C (wiki)"
+  ],
+  [
+   "I2C address",
+   "0x38 (wiki)"
+  ],
+  [
+   "Dimension",
+   "30mm×20.5mm/1.18×0.81\" (wiki)"
+  ],
+  [
+   "Humidity accuracy",
+   "±2 %RH (wiki)"
+  ],
+  [
+   "Temperature resolution",
+   "0.01℃ (wiki)"
+  ],
+  [
+   "Temperature accuracy error",
+   "±0.3℃ (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "Power +",
+   "kind": "power",
+   "text": "Positive power supply, DC 2V~5V (wiki pinout: + Positive Power Supply).",
+   "tags": [],
+   "accepts": [
+    2.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "Power -",
+   "kind": "gnd",
+   "text": "Negative power supply (wiki pinout: - Negative Power Supply).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "I2C clock",
+   "kind": "io",
+   "text": "I2C clock line (wiki pinout: SCL I2C Clock Line).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "I2C data",
+   "kind": "io",
+   "text": "I2C data line (wiki pinout: SDA I2C Data Line).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "aht20_chip",
+   "name": "AHT20 sensor chip",
+   "text": "The temperature and humidity sensing chip, at I2C address 0x38 (wiki)."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives the I2C address as 0x38 and the operating voltage as DC2V~5V, so the Uno's 5V pin is in range.",
+  "The wiki gives the operating current as 0.27mA at 3.3V. The 5 V supply draws slightly more; the wiki gives no 5 V figure.",
+  "The pin labels are + and -, not VCC and GND. Check the silk-screen on the board before you wire it."
+ ],
+ "model_notes": "Voltage, current, address, dimension, humidity and temperature figures are from the wiki's specification table; the pin order (+, -, SCL, SDA) is from its pinout table. The sensor chip is a shape placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0528 wiki",
+   "url": "https://wiki.dfrobot.com/sen0528/",
+   "used_for": "specs (DC2V~5V, 0.27mA (at 3.3V), I2C, 0x38, 30mm×20.5mm, ±2 %RH, 0.01℃, ±0.3℃), pinout table (+, -, SCL, SDA)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus for the AHT20",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_aht20/scan_aht20.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

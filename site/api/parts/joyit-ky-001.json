@@ -1,0 +1,124 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-ky-001",
+  "name": "Joy-IT KY-001 DS18B20 temperature sensor module",
+  "category": "sensor",
+  "summary": "A DS18B20 digital thermometer on a three-pin board. It talks over one data wire (1-Wire) and every chip has a unique 64-bit ID.",
+  "interfaces": [
+   "1-Wire"
+  ],
+  "specs": [
+   [
+    "Chipset",
+    "DS18B20 (datasheet)"
+   ],
+   [
+    "Accuracy",
+    "9 - 12 Bit (datasheet)"
+   ],
+   [
+    "Communication protocol",
+    "1-Wire (datasheet)"
+   ],
+   [
+    "Measuring area",
+    "-55 C - +125 C (datasheet)"
+   ],
+   [
+    "Measuring accuracy",
+    "+-0.5 C from -10 C to +85 C (datasheet)"
+   ],
+   [
+    "Operating voltage",
+    "3,3 V (datasheet)"
+   ],
+   [
+    "Dimensions",
+    "15 x 25 x 8 mm (datasheet)"
+   ],
+   [
+    "Unique serial code",
+    "64-bit (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground (manual table: GND).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Supply (manual wiring: 5 V; datasheet operating voltage 3,3 V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "SIG",
+    "name": "S",
+    "kind": "io",
+    "text": "1-Wire data line (manual table: Signal to pin 4).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "ds18b20_chip",
+    "name": "DS18B20",
+    "text": "The digital thermometer chip in a small three-lead package."
+   }
+  ],
+  "gotchas": [
+   "The datasheet gives a 3,3 V operating voltage, while Joy-IT's Arduino wiring uses 5 V: both are in the sources, so check your board's supply.",
+   "Many sensors can share one data line, each with its own 64-bit serial code (datasheet).",
+   "The sketch needs the OneWire and DallasTemperature libraries (manual)."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D4"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT KY-001 manual (SEN-KY001TS)",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-KY001TS/SEN-KY001TS_Manual_2024-04-23.pdf",
+    "used_for": "board picture (-, +, S), wiring table (Signal pin 4, +V 5V, GND), libraries"
+   },
+   {
+    "label": "Joy-IT KY-001 datasheet (SEN-KY001TS)",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-KY001TS/SEN-KY001TS_Datasheet_2023-09-05.pdf",
+    "used_for": "specs (DS18B20, 1-Wire, range, accuracy, 3,3 V, 64-bit code, dimensions)"
+   }
+  ],
+  "model_notes": "Pin order (-, +, S) is read from the board picture in the manual (page 2) and its Signal, +V, GND table. Specs and the 15 x 25 x 8 mm size are from the datasheet. The chip is placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+  "code": {
+   "title": "Read the DS18B20 on pin 4",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "OneWire",
+    "DallasTemperature"
+   ],
+   "file": "code/ds18b20_read/ds18b20_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-001/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-001/model.glb"
+ }
+}

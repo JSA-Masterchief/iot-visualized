@@ -1,0 +1,167 @@
+{
+ "id": "adafruit-bq25185-5v-boost",
+ "name": "bq25185 USB / DC / Solar charger with 5V boost (Adafruit)",
+ "category": "module",
+ "summary": "A bq25185 single-cell lithium charger from USB or DC / solar with a TPS61023 boost converter that makes 5V at up to 1A from the battery, on a board with a terminal block output and an 8-pad breakout.",
+ "interfaces": [
+  "power",
+  "USB"
+ ],
+ "specs": [
+  [
+   "Boost output",
+   "5V, 1 Amp max load, TPS61023 (product page, guide)"
+  ],
+  [
+   "Charge rate",
+   "1A default; 500mA by cutting the back jumper (guide)"
+  ],
+  [
+   "DC / solar input",
+   "5 to 18V on VIN (guide)"
+  ],
+  [
+   "USB input",
+   "Type C with 5.1k CC resistors: 5V and up to 1A (guide)"
+  ],
+  [
+   "Battery",
+   "1-cell LiPoly or LiIon, 3.7V nominal / 4.2V max (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "DC or solar input to the bq25185: connect a 5 to 18V supply (guide).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    18.0
+   ]
+  },
+  {
+   "id": "VU",
+   "name": "VU",
+   "kind": "power",
+   "text": "Power input from the USB connector side, 5V (guide).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "DM",
+   "name": "D-",
+   "kind": "io",
+   "text": "USB data minus, brought out from the Type C connector (guide).",
+   "tags": []
+  },
+  {
+   "id": "DP",
+   "name": "D+",
+   "kind": "io",
+   "text": "USB data plus, brought out from the Type C connector (guide).",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "G",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "BAT",
+   "name": "BAT",
+   "kind": "analog",
+   "text": "Battery connection: the same net as the JST PH battery connector, also usable to monitor the battery (guide).",
+   "tags": []
+  },
+  {
+   "id": "V5",
+   "name": "5V",
+   "kind": "power",
+   "text": "Regulated 5V output from the boost converter, 1 Amp max load (guide).",
+   "tags": [],
+   "volts": 5.0
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Enable pad for the 5V boost output: bring it low to disable the output (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "bq25185 charger (Eagle file IC2)",
+   "text": "The TI bq25185 in a 10-pin WSON (Eagle file IC2)."
+  },
+  {
+   "id": "inductor",
+   "name": "Boost inductor 1uH (Eagle file L1)",
+   "text": "The 1uH boost inductor (Eagle file L1)."
+  },
+  {
+   "id": "chg",
+   "name": "Charge LED, orange (Eagle file CHG)",
+   "text": "The orange charge LED labeled C (Eagle file CHG)."
+  },
+  {
+   "id": "fault",
+   "name": "Fault LED, red (Eagle file FAULT)",
+   "text": "The red fault LED labeled F (Eagle file FAULT)."
+  }
+ ],
+ "gotchas": [
+  "The boost converter cannot start big loads: it stalls above 200mA at power-up, so a high-current load that draws full current instantly (like a resistive dummy load) will not start (guide).",
+  "There is an unmodifiable 6 hour safety timeout on the charge chip (guide).",
+  "Bring EN low to disable the 5V output (guide).",
+  "VU is the USB input after the connector and VIN is the separate DC or solar input (guide).",
+  "The terminal block is drawn but not listed as pins: it carries the same 5V and ground as the 5V and G pads (guide)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-bq25185-with-5V-Boost-PCB (Adafruit bq25185 with 5V Boost Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names where the silkscreen is drawn as shapes. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): USB_C_CUSB31-CFM2AX-01-X (top layer): USB-C receptacle 8.94 x 7.35 x 3.2 mm (CUSB31-CFM2AX footprint); JSTPH2_BATT (top layer): JST PH 2-pin connector ~6 mm: typical; TERMBLOCK_1X2-3.5MM (top layer): 3.5 mm pitch PCB screw terminal ~8.5 mm: typical.",
+ "sources": [
+  {
+   "label": "Adafruit product 6106: Adafruit bq25185 USB / DC / Solar Charger with 5V Boost Board",
+   "url": "https://www.adafruit.com/product/6106",
+   "used_for": "bq25185 charger plus TPS61023 boost, 1 Amp output, USB data lines on the breakout"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit bq25185 with 5V Boost: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-bq25185-usb-dc-solar-charger-with-5v-boost-board/pinouts",
+   "used_for": "VIN, VU, G, BAT, 5V, EN, D+, D-, charge rate jumper, LEDs"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-bq25185-with-5V-Boost-PCB, Adafruit bq25185 with 5V Boost Breakout.brd)",
+   "url": "https://github.com/adafruit/Adafruit-bq25185-with-5V-Boost-PCB",
+   "used_for": "board outline, holes, the 8-pin breakout (labels from the guide and Eagle nets), terminal block and chip positions"
+  }
+ ],
+ "code": {
+  "title": "Switch the 5V output with EN",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/bq25185_boost_enable/bq25185_boost_enable.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "EN",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

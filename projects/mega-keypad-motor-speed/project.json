@@ -1,0 +1,117 @@
+{
+  "id": "mega-keypad-motor-speed",
+  "title": "Keypad motor speed dial",
+  "summary": "Type a speed from 0 to 9 on a keypad and a TT gearbox motor spins at that speed through a DRV8833 driver, forward or reverse.",
+  "level": "intermediate",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {
+      "ref": "pad",
+      "id": "keyestudio-keypad-4x4"
+    },
+    {
+      "ref": "drv",
+      "id": "drv8833"
+    },
+    {
+      "ref": "mot",
+      "id": "adafruit-tt-motor"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pad:R1",
+      "to": "D22"
+    },
+    {
+      "from": "pad:R2",
+      "to": "D23"
+    },
+    {
+      "from": "pad:R3",
+      "to": "D24"
+    },
+    {
+      "from": "pad:R4",
+      "to": "D25"
+    },
+    {
+      "from": "pad:C1",
+      "to": "D26"
+    },
+    {
+      "from": "pad:C2",
+      "to": "D27"
+    },
+    {
+      "from": "pad:C3",
+      "to": "D28"
+    },
+    {
+      "from": "pad:C4",
+      "to": "D29"
+    },
+    {
+      "from": "drv:VM",
+      "to": "5V"
+    },
+    {
+      "from": "drv:GND",
+      "to": "GND_T"
+    },
+    {
+      "from": "drv:PPAD",
+      "to": "GND_B1"
+    },
+    {
+      "from": "drv:NSLEEP",
+      "to": "5V",
+      "tie": true
+    },
+    {
+      "from": "drv:AIN1",
+      "to": "D8"
+    },
+    {
+      "from": "drv:AIN2",
+      "to": "D9"
+    },
+    {
+      "from": "mot:LEAD_A",
+      "to": "drv:AOUT1"
+    },
+    {
+      "from": "mot:LEAD_B",
+      "to": "drv:AOUT2"
+    },
+    {
+      "from": "led:A",
+      "to": "D10",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_B2"
+    }
+  ],
+  "steps": [
+    "Wire the keypad: rows R1 to R4 on D22 to D25, columns C1 to C4 on D26 to D29. Install the Keypad library.",
+    "Wire the DRV8833: VM to 5V, GND to GND_T, PPAD to GND_B1, NSLEEP tied to 5V, AIN1 to D8 and AIN2 to D9 (both PWM pins).",
+    "Wire the TT motor to the driver outputs: LEAD_A to AOUT1 and LEAD_B to AOUT2. The leads are not marked + and -, so the direction may be the other way round at first.",
+    "Wire the run LED: D10 through 220 Ohm, cathode to GND_B2. It lights while the motor has a speed set.",
+    "Upload the sketch and open the Serial Monitor at 9600 baud. Press A to run forward, B to run reverse, * to stop.",
+    "Press 9 then A: the motor runs at full speed. Press 3: the motor slows. Levels 1 and 2 may not start the motor at all.",
+    "This motor can stall at over 1 A. Feeding it from the board's 5V pin is fine for a light load only; for a real test, use a 5 V pack with the grounds joined."
+  ],
+  "code": {
+    "file": "code/mega_keypad_motor_speed/mega_keypad_motor_speed.ino",
+    "fqbn": "arduino:avr:mega",
+    "libraries": [
+      "Keypad"
+    ]
+  }
+}

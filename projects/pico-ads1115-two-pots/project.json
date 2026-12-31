@@ -1,0 +1,36 @@
+{
+  "id": "pico-ads1115-two-pots",
+  "title": "Two-knob mixer read through an ADS1115",
+  "summary": "An ADS1115 16-bit ADC reads two potentiometers on its A0 and A1 inputs. The Pico maps the first knob to the brightness of an LED and prints both voltages.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "adc", "id": "ads1115"},
+    {"ref": "knob_a", "id": "potentiometer"},
+    {"ref": "knob_b", "id": "potentiometer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "adc:VIN", "to": "3V3"},
+    {"from": "adc:GND", "to": "GND_3"},
+    {"from": "adc:SCL", "to": "GP5"},
+    {"from": "adc:SDA", "to": "GP4"},
+    {"from": "knob_a:CCW", "to": "GND_8"},
+    {"from": "knob_a:CW", "to": "3V3"},
+    {"from": "knob_a:WIPER", "to": "adc:A0"},
+    {"from": "knob_b:CCW", "to": "GND_8"},
+    {"from": "knob_b:CW", "to": "3V3"},
+    {"from": "knob_b:WIPER", "to": "adc:A1"},
+    {"from": "lamp:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_8"}
+  ],
+  "steps": [
+    "Wire the ADS1115: VIN to 3V3 (pin 36), GND to GND (pin 3), SCL to GP5 (pin 7), SDA to GP4 (pin 6). Leave ADDR empty for address 0x48.",
+    "Wire knob A: CCW to GND (pin 8), CW to 3V3, wiper to the ADS1115's A0 pin. Wire knob B the same way, with its wiper on A1.",
+    "Wire the LED: anode to GP15 (pin 20) through 220 Ohm, cathode to GND (pin 8).",
+    "In the Arduino IDE, install Adafruit ADS1X15. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload.",
+    "Open the Serial Monitor at 115200 baud. Both voltages print, from 0 V at one end of each knob to about 3.3 V at the other.",
+    "Turn knob A: the LED gets brighter with the voltage. Knob B only changes the printed value, so you can see two channels at once."
+  ],
+  "code": {"file": "code/two_pots/two_pots.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit ADS1X15"]}
+}

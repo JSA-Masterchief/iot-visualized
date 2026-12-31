@@ -1,0 +1,152 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-qwiic-button-green",
+  "name": "Qwiic Button, green LED (SparkFun)",
+  "category": "sensor",
+  "summary": "A 12 mm tactile button with a built-in green LED, on I2C: it debounces for you, keeps a FIFO of presses and can raise an interrupt.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Button",
+    "12 mm button with a built-in LED, rated for 50 mA (product page)"
+   ],
+   [
+    "I2C address",
+    "0x6F factory set; four address jumpers and software can change it (guide)"
+   ],
+   [
+    "Interrupt",
+    "active low, configurable for press or click (guide)"
+   ],
+   [
+    "Board",
+    "25.4 x 25.4 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "3V3",
+    "name": "3.3V",
+    "kind": "power",
+    "text": "3.3 V supply in. This board has no regulator: give it 3.3 V, not 5 V.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     3.6
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT#-[<-04",
+    "kind": "sig_out",
+    "text": "Interrupt output, active low (guide). It can be set to go low on a press or on a click.",
+    "tags": [],
+    "drives_v": 0
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "ATtiny84",
+    "text": "The ATtiny84 microcontroller on the board runs the debounce, FIFO and I2C firmware (guide)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "The default address is 0x6F. Closing the A0 to A3 jumpers changes it (A0 closed gives 0x6E, guide), so several buttons can share a bus.",
+   "The INT pin is active low and goes low on a button press or click, as configured (guide); it is only on the 0.1 inch header, not on the Qwiic cable.",
+   "It is a Qwiic board: a 3.3 V system with no regulator. Power it from 3.3 V. The I2C lines are pulled up on the board, so a 5 V Arduino's SDA and SCL would put 5 V on a 3.3 V part: use a level shifter, or a 3.3 V board.",
+   "The ISP pads on the back are for reprogramming the board's ATtiny84 and are not modelled as pins."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 16842: Qwiic Button, green LED (SparkFun)",
+    "url": "https://www.sparkfun.com/products/16842",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/sparkfun-qwiic-button-hookup-guide",
+    "used_for": "address jumpers, interrupt, button and LED (the guide's hardware overview)"
+   },
+   {
+    "label": "SparkFun Eagle files (Qwiic_Button.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_Button/e89a82fe2ddb293bfe0d6d9f63ccf4782a77c359/Hardware/Qwiic_Button.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: Qwiic_Button",
+    "url": "https://github.com/sparkfun/Qwiic_Button",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "SparkFun Qwiic Button schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/8/b/a/2/f/Qwiic_Button.pdf",
+    "used_for": "header pins, jumpers"
+   },
+   {
+    "label": "SparkFun Qwiic Button I2C register map (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/learn_tutorials/1/1/0/8/Qwiic_Button_I2C_Register_Map.pdf",
+    "used_for": "default address 0x6F"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic_Button.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-qwiic-button-green/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-qwiic-button-green/model.glb"
+ }
+}

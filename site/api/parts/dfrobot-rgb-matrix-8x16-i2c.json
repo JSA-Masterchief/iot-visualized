@@ -1,0 +1,119 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-rgb-matrix-8x16-i2c",
+  "name": "DFRobot Gravity I2C 8x16 RGB LED matrix panel (DFR0522)",
+  "category": "display",
+  "summary": "A 62 x 27 mm RGB LED matrix that talks over I2C. It has four pins, so a single Gravity cable drives the whole panel.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "5.0V (wiki)"
+   ],
+   [
+    "Operating current",
+    "<=150mA (wiki)"
+   ],
+   [
+    "Communication",
+    "I2C (wiki)"
+   ],
+   [
+    "LED backlight",
+    "RGB adjustable, 7 colours (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "0-70 C (wiki)"
+   ],
+   [
+    "Size",
+    "62 mm x 27 mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power input, wiki pinout 1 ('+').",
+    "tags": [],
+    "accepts": [
+     4.9,
+     5.1
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Power ground, wiki pinout 2 ('-').",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "C",
+    "kind": "io",
+    "text": "I2C clock line, wiki pinout 3 (IIC Clock Line). Open-drain bus line: pull-ups come from the Uno.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "D",
+    "kind": "io",
+    "text": "I2C data line, wiki pinout 4 (IIC Data Line). Open-drain bus line: pull-ups come from the Uno.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "led_grid",
+    "name": "RGB LED grid",
+    "text": "The 8 x 16 grid of RGB LEDs. The wiki gives the panel size and the 5.0V supply, not the pixel pitch."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives 5.0V for this panel. Power it from the Uno's 5V pin, not 3V3.",
+   "The current can reach 150 mA (wiki). Light the whole panel at full brightness only with a supply that can give that current, not from the Uno's USB alone.",
+   "The panel's I2C address is not in the wiki's text. Run the scan sketch to find it before writing code for it."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR0522 8x16 RGB LED matrix wiki",
+    "url": "https://wiki.dfrobot.com/dfr0522/",
+    "used_for": "specs (5.0V, 150 mA, I2C, RGB 7 colours, 0-70 C, 62 x 27 mm), pinout table (1 +, 2 -, 3 C IIC clock, 4 D IIC data)"
+   }
+  ],
+  "model_notes": "Panel size (62 x 27 mm), 5.0V supply, 150 mA current, RGB backlight, 0-70 C range and the four pin names and numbers are from the wiki's specification table and pinout table. The LED grid is a flat block placed by eye; the individual LEDs are not drawn.",
+  "code": {
+   "title": "Scan the I2C bus for the matrix",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_matrix/scan_matrix.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-rgb-matrix-8x16-i2c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-rgb-matrix-8x16-i2c/model.glb"
+ }
+}

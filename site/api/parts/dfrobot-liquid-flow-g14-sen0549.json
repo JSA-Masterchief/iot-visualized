@@ -1,0 +1,122 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-liquid-flow-g14-sen0549",
+  "name": "DFRobot Gravity liquid flow sensor G1/4 (SEN0549)",
+  "category": "sensor",
+  "summary": "A G1/4 threaded liquid flow sensor with an NPN pulse output. It runs from 3.5 V to 24 V and reads 0.3 to 5 litres per minute.",
+  "interfaces": [
+   "Pulse"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "DC3.5-24V (wiki)"
+   ],
+   [
+    "Operating current",
+    "≤10mA（DC5V） (wiki)"
+   ],
+   [
+    "Output",
+    "NPN Pulse signal (wiki)"
+   ],
+   [
+    "Pipe diameter",
+    "G1/4” (wiki)"
+   ],
+   [
+    "Thread outer diameter",
+    "13mm (wiki)"
+   ],
+   [
+    "Thread length",
+    "10mm (wiki)"
+   ],
+   [
+    "Water pressure resistance",
+    "≤1.0MPA (wiki)"
+   ],
+   [
+    "Error",
+    "±1%(0.3-5L/min) (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "OUT",
+    "name": "Signal output (green)",
+    "kind": "sig_out",
+    "text": "Signal Output (wiki pinout: Green Wire, OUT). NPN pulse output.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "Power + (red)",
+    "kind": "power",
+    "text": "Positive Power Supply 3.5V-24V (wiki pinout: Red Wire, VCC).",
+    "tags": [],
+    "accepts": [
+     3.5,
+     24.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "Power - (black)",
+    "kind": "gnd",
+    "text": "Negative Power Supply (wiki pinout: Black Wire, GND).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "pipe_fitting",
+    "name": "Threaded pipe fitting",
+    "text": "The threaded body that the water passes through, sized by the wiki's thread."
+   },
+   {
+    "id": "flow_pcb",
+    "name": "Pulse output board",
+    "text": "The board that makes the NPN pulse output as the impeller turns."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives the output as an NPN pulse signal. Count the pulses with an interrupt; the wiki gives no litres-per-pulse figure.",
+   "The wiki gives a supply of 3.5V-24V. The Uno's 5V pin is in range, and the wiki gives 5V as the test voltage.",
+   "The wiki gives no board size and the flow body is not a PCB, so the outline and body are placeholders.",
+   "The wiki gives a G1/4 thread of 13mm outer diameter and 10mm thread length, with a water pressure resistance of 1.0 MPa."
+  ],
+  "wiring": [
+   {
+    "pin": "OUT",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0549 wiki",
+    "url": "https://wiki.dfrobot.com/sen0549/",
+    "used_for": "specs (DC3.5-24V, ≤10mA（DC5V）, NPN Pulse signal, G1/4”, 13mm, 10mm, ≤1.0MPA, ±1%(0.3-5L/min)), pinout table (Green Wire OUT, Red Wire VCC 3.5V-24V, Black Wire GND)"
+   }
+  ],
+  "model_notes": "Voltage, current, output, thread, pressure, error and the three wire colours are from the wiki's specification and pinout tables. The wiki gives no board size, so the outline is a placeholder. The pipe fitting and pulse board are shapes placed by eye.",
+  "code": {
+   "title": "Count the flow sensor pulses on D2",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/count_flow_g14/count_flow_g14.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-liquid-flow-g14-sen0549/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-liquid-flow-g14-sen0549/model.glb"
+ }
+}

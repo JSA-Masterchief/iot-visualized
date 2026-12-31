@@ -1,0 +1,255 @@
+{
+ "id": "sparkfun-quad-relay-qwiic",
+ "name": "Qwiic Quad Relay (SparkFun)",
+ "category": "output",
+ "summary": "Four relays you switch over I2C, each with its own screw terminal and LED, for lamps, fans and other loads. An ATtiny84A on the board takes the I2C commands.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  58,
+  117,
+  110
+ ],
+ "specs": [
+  [
+   "Relays",
+   "four JZC-11F relays, 5 A at 250 VAC or 30 VDC each (product page)"
+  ],
+  [
+   "Barrel jack",
+   "7 V to 12 V for v2.0 (guide); close a jumper for a 5 V adapter"
+  ],
+  [
+   "Logic supply",
+   "3.3 V through Qwiic or the 3V3 pin (guide)"
+  ],
+  [
+   "I2C address",
+   "0x6D default, 0x6C by jumper, software configurable (product page)"
+  ],
+  [
+   "Current",
+   "about 250 mA with all four relays on (guide)"
+  ],
+  [
+   "Terminals",
+   "26 to 14 AWG wire (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V supply for the ATtiny84A and the I2C side. The guide says a Qwiic connector or this pin powers it; the relays are powered separately through the barrel jack.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    3.6
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "NO1",
+   "name": "NO1",
+   "kind": "lead",
+   "text": "Relay 1 normally open contact: connected to COM1 only while the relay is on.",
+   "tags": []
+  },
+  {
+   "id": "COM1",
+   "name": "COM1",
+   "kind": "lead",
+   "text": "Relay 1 common contact (the middle terminal).",
+   "tags": []
+  },
+  {
+   "id": "NC1",
+   "name": "NC1",
+   "kind": "lead",
+   "text": "Relay 1 normally closed contact: connected to COM1 while the relay is off.",
+   "tags": []
+  },
+  {
+   "id": "NO2",
+   "name": "NO2",
+   "kind": "lead",
+   "text": "Relay 2 normally open contact: connected to COM2 only while the relay is on.",
+   "tags": []
+  },
+  {
+   "id": "COM2",
+   "name": "COM2",
+   "kind": "lead",
+   "text": "Relay 2 common contact (the middle terminal).",
+   "tags": []
+  },
+  {
+   "id": "NC2",
+   "name": "NC2",
+   "kind": "lead",
+   "text": "Relay 2 normally closed contact: connected to COM2 while the relay is off.",
+   "tags": []
+  },
+  {
+   "id": "NO3",
+   "name": "NO3",
+   "kind": "lead",
+   "text": "Relay 3 normally open contact: connected to COM3 only while the relay is on.",
+   "tags": []
+  },
+  {
+   "id": "COM3",
+   "name": "COM3",
+   "kind": "lead",
+   "text": "Relay 3 common contact (the middle terminal).",
+   "tags": []
+  },
+  {
+   "id": "NC3",
+   "name": "NC3",
+   "kind": "lead",
+   "text": "Relay 3 normally closed contact: connected to COM3 while the relay is off.",
+   "tags": []
+  },
+  {
+   "id": "NO4",
+   "name": "NO4",
+   "kind": "lead",
+   "text": "Relay 4 normally open contact: connected to COM4 only while the relay is on.",
+   "tags": []
+  },
+  {
+   "id": "COM4",
+   "name": "COM4",
+   "kind": "lead",
+   "text": "Relay 4 common contact (the middle terminal).",
+   "tags": []
+  },
+  {
+   "id": "NC4",
+   "name": "NC4",
+   "kind": "lead",
+   "text": "Relay 4 normally closed contact: connected to COM4 while the relay is off.",
+   "tags": []
+  },
+  {
+   "id": "GND_JACK",
+   "name": "GND JACK",
+   "kind": "gnd",
+   "text": "Barrel jack ground (schematic net GND).",
+   "tags": []
+  },
+  {
+   "id": "GND_BRK",
+   "name": "GND BREAK",
+   "kind": "gnd",
+   "text": "Barrel jack ground break pad (schematic net GND).",
+   "tags": []
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Barrel jack centre pin (schematic net VIN). The guide gives 7 V to 12 V for v2.0; it feeds the 5 V relay supply through a regulator. Close the 5V wall adapter jumper to feed 5 V directly.",
+   "tags": [],
+   "accepts": [
+    7.0,
+    12.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "ATTINY84",
+   "text": "The ATtiny84A microcontroller that takes I2C commands and switches the relays through opto-isolators (guide)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "The terminals can switch mains. Do that only if you know how, with the power off while wiring, and keep the board in an enclosure. For learning, switch a low-voltage load (a 12 V lamp or fan) on a separate supply.",
+  "There are two power systems: 3.3 V for the ATtiny84A and I2C (Qwiic or the 3V3 pin) and a 5 V system for the relays (barrel jack). The Qwiic cable alone will not switch a relay (guide).",
+  "The barrel jack takes 7 V to 12 V for v2.0 and the regulator gets warm with higher voltage (guide). Close the 5V wall adapter jumper if you use a 5 V adapter, so the regulator is skipped.",
+  "This is v2.0 of the board (COM-16566). Version 1.0 had a linear regulator and a slightly different relay circuit (guide)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic_Quad_Relay.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The relays and the barrel jack are drawn as boxes. The SPI test points J9 are not pins.",
+ "sources": [
+  {
+   "label": "SparkFun product 16566: Qwiic Quad Relay (SparkFun)",
+   "url": "https://www.sparkfun.com/products/16566",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/qwiic-quad-relay-hookup-guide",
+   "used_for": "power systems, relays, jumpers and safety notes (the hookup guide's hardware overview)"
+  },
+  {
+   "label": "SparkFun Eagle files (Qwiic_Quad_Relay.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_Quad_Relay/ccca82550404b2fb089228c52bb5467fae676fd2/Hardware/Qwiic_Quad_Relay.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: Qwiic_Quad_Relay",
+   "url": "https://github.com/sparkfun/Qwiic_Quad_Relay",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "SparkFun Qwiic Quad Relay Eagle schematic",
+   "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_Quad_Relay/ccca82550404b2fb089228c52bb5467fae676fd2/Hardware/Qwiic_Quad_Relay.sch",
+   "used_for": "net names of the header and screw terminals (SCL, SDA, 3.3V, GND, NO1..NO4, COM1..COM4, NC1..NC4, VIN)"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

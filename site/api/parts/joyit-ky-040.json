@@ -1,0 +1,123 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-ky-040",
+  "name": "Joy-IT KY-040 rotary encoder module (COM-KY040RE)",
+  "category": "sensor",
+  "summary": "A rotary encoder with a push switch on a small board. Turning it gives two signals whose order tells the direction; pressing the knob closes the switch.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Pins",
+    "CLK, DT, SW, +, GND (Equipment Overview picture)"
+   ],
+   [
+    "Button",
+    "pressing the knob changes SW from LOW to HIGH (manual)"
+   ],
+   [
+    "Arduino wiring",
+    "CLK on pin 3, DT on pin 4, SW on pin 5, supply 5 V (manual sketch)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "CLK",
+    "name": "CLK",
+    "kind": "input",
+    "text": "Encoder clock output. It changes each time the knob moves one step.",
+    "tags": []
+   },
+   {
+    "id": "DT",
+    "name": "DT",
+    "kind": "input",
+    "text": "Encoder data output. Its level at each CLK edge gives the direction.",
+    "tags": []
+   },
+   {
+    "id": "SW",
+    "name": "SW",
+    "kind": "input",
+    "text": "Push switch of the knob. The manual sketch reads it with a pull-up.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Supply (manual wiring: 5 V).",
+    "tags": [],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "encoder_body",
+    "name": "Encoder body",
+    "text": "The rotary encoder with two contacts (CLK and DT) and the push switch under the knob."
+   },
+   {
+    "id": "encoder_knob",
+    "name": "Knob",
+    "text": "The knob that turns and presses."
+   }
+  ],
+  "gotchas": [
+   "Clockwise and anticlockwise depend on the wiring. Swap DT with CLK, or flip the sign of the counter, if the direction is reversed.",
+   "Mechanical contacts bounce. The sketch reads one CLK edge per step; add debounce if you see double counts.",
+   "The PDF gives no board size or switch current rating. Do not assume a rating beyond what the module states."
+  ],
+  "wiring": [
+   {
+    "pin": "CLK",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "DT",
+    "to": "arduino-uno-r3:D4"
+   },
+   {
+    "pin": "SW",
+    "to": "arduino-uno-r3:D5"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT KY-040 manual (COM-KY040RE)",
+    "url": "https://joy-it.net/files/files/Produkte/COM-KY040RE/COM-KY040RE_Manual_2024-05-07.pdf",
+    "used_for": "pin labels (CLK, DT, SW, +, GND), sketch pins 3, 4, 5, 5 V wiring, SW LOW to HIGH on press"
+   }
+  ],
+  "model_notes": "Pin labels and order (CLK, DT, SW, +, GND) are from the Equipment Overview picture in Joy-IT's manual. The sketch pins (3, 4, 5) and the 5 V wiring come from the manual's sketch. Board size and the knob are placed by eye because the PDF gives no dimensions.",
+  "code": {
+   "title": "Count the KY-040 rotary steps on pins 3 and 4",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_encoder/read_encoder.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-040/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-040/model.glb"
+ }
+}

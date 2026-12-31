@@ -1,0 +1,172 @@
+{
+  "id": "mega-keypad-calculator",
+  "title": "Four-function calculator on a keypad",
+  "summary": "A 4x4 keypad and a 20x4 LCD make a calculator for add, subtract, multiply and divide, with a key beep, a busy light and an error light.",
+  "level": "advanced",
+  "board": "arduino-mega-2560",
+  "parts": [
+    {
+      "ref": "pad",
+      "id": "adafruit-keypad-4x4"
+    },
+    {
+      "ref": "lcd",
+      "id": "adafruit-lcd-20x4"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "beep",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "busy",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "err",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pad:R1",
+      "to": "D22"
+    },
+    {
+      "from": "pad:R2",
+      "to": "D23"
+    },
+    {
+      "from": "pad:R3",
+      "to": "D24"
+    },
+    {
+      "from": "pad:R4",
+      "to": "D25"
+    },
+    {
+      "from": "pad:C1",
+      "to": "D26"
+    },
+    {
+      "from": "pad:C2",
+      "to": "D27"
+    },
+    {
+      "from": "pad:C3",
+      "to": "D28"
+    },
+    {
+      "from": "pad:C4",
+      "to": "D29"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_T"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D40"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_B1",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D41"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D42"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D43"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D44"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D45"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_B2"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_L"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "beep:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "beep:GND",
+      "to": "GND_R"
+    },
+    {
+      "from": "beep:SIG",
+      "to": "D10"
+    },
+    {
+      "from": "busy:A",
+      "to": "D11",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "busy:K",
+      "to": "GND_L"
+    },
+    {
+      "from": "err:A",
+      "to": "D12",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "err:K",
+      "to": "GND_L"
+    }
+  ],
+  "steps": [
+    "Wire the 20x4 LCD: RS to D40, E to D41, D4 to D42, D5 to D43, D6 to D44, D7 to D45. RW goes to GND (tied), the backlight A to 5V through 220 Ohm, K to ground. Turn the contrast pot (ends to GND and 5V, wiper to V0) until the text shows.",
+    "Wire the keypad: rows R1 to R4 on D22 to D25, columns C1 to C4 on D26 to D29. Install the Keypad library from the Library Manager.",
+    "Wire the beeper (VCC 5V, GND GND_R, SIG D10) and two LEDs with 220 Ohm on D11 (busy) and D12 (error), cathodes to GND_L.",
+    "Upload calculator.ino. The screen shows Calculator, Entry 0, Total 0. Each key beeps.",
+    "Try 12 A 30 #: the total shows 42. A is +, B is -, C is x and D is /. # gives the result and * clears everything.",
+    "Try 7 D 0 #: the screen shows Cannot divide by 0 and the error LED lights. Press * to clear it.",
+    "Calculations run left to right with no precedence: 2 A 3 C 4 # gives 20, not 14. The busy LED is on while a number is being typed.",
+    "Next: raise LIMIT in the sketch to allow bigger results, then check the overflow message still appears when the result is too large."
+  ],
+  "code": {
+    "file": "code/mega_keypad_calculator/mega_keypad_calculator.ino",
+    "fqbn": "arduino:avr:mega",
+    "libraries": [
+      "Keypad"
+    ]
+  }
+}

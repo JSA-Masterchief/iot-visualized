@@ -1,0 +1,147 @@
+{
+ "id": "adafruit-adxl335",
+ "name": "ADXL335 5V ready triple-axis accelerometer, +-3g analog (Adafruit)",
+ "category": "sensor",
+ "summary": "An Analog Devices ADXL335 3-axis analog accelerometer with an on-board 3.3V regulator, so it works with 5V logic, and three analog outputs on a 19mm square board.",
+ "interfaces": [
+  "analog"
+ ],
+ "specs": [
+  [
+   "Range",
+   "+-3g, 3 analog outputs (product title and page)"
+  ],
+  [
+   "Output",
+   "ratiometric to 3.3V: 0g at half of it (1.65V), -3g at 0V and 3g at 3.3V (product page)"
+  ],
+  [
+   "Bandwidth",
+   "XYZ filter capacitors 0.1uF give a 50 Hz bandwidth (product page)"
+  ],
+  [
+   "Board",
+   "19mm x 19mm x 3.14mm without header (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "Vin",
+   "kind": "power",
+   "text": "Power in, up to 5V: the on-board regulator makes the 3.3V the chip needs (product page).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "V3O",
+   "name": "3Vo",
+   "kind": "power",
+   "text": "3.3V output of the on-board regulator (product page). Do not feed power into it.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "ZOUT",
+   "name": "Zout",
+   "kind": "analog",
+   "text": "Z axis analog output, ratiometric to the 3.3V (product page).",
+   "tags": []
+  },
+  {
+   "id": "YOUT",
+   "name": "Yout",
+   "kind": "analog",
+   "text": "Y axis analog output, ratiometric to the 3.3V (product page).",
+   "tags": []
+  },
+  {
+   "id": "XOUT",
+   "name": "Xout",
+   "kind": "analog",
+   "text": "X axis analog output, ratiometric to the 3.3V (product page).",
+   "tags": []
+  },
+  {
+   "id": "ST",
+   "name": "Test",
+   "kind": "sig_in",
+   "text": "Self test input of the accelerometer chip (silkscreen: Test) (Eagle net ST).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "ADXL335 accelerometer (Eagle file IC1)",
+   "text": "The accelerometer chip (Eagle file IC1)."
+  },
+  {
+   "id": "regulator",
+   "name": "3.3V regulator (Eagle file IC2)",
+   "text": "The 3.3V regulator (Eagle file IC2)."
+  }
+ ],
+ "gotchas": [
+  "The VCC takes up to 5V in and the regulator makes 3.3V for the chip, with an output pin for the 3.3V (product page).",
+  "Because the outputs are ratiometric to the 3.3V, use 3.3V as the ADC reference or scale the readings accordingly (product page).",
+  "Newer boards have the Adafruit Pinguin silkscreen; older ones have vector fonts: both are identical otherwise (product page).",
+  "The board has two 2mm mounting holes (product page)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-Analog-Accelerometers-PCBs (Adafruit ADXL335.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pad labels are the silkscreen text in the Eagle file. ",
+ "sources": [
+  {
+   "label": "Adafruit product 163: ADXL335 - 5V ready triple-axis accelerometer (+-3g analog out)",
+   "url": "https://www.adafruit.com/product/163",
+   "used_for": "ratiometric output, 50 Hz filter, regulator, board dimensions"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-Analog-Accelerometers-PCBs, Adafruit ADXL335.brd)",
+   "url": "https://github.com/adafruit/Adafruit-Analog-Accelerometers-PCBs",
+   "used_for": "board outline, holes, the 7-pin header (labels are the board's silkscreen text) and the chip and regulator positions"
+  }
+ ],
+ "code": {
+  "title": "Print the three axis voltages",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/analog_accel_read/analog_accel_read.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "XOUT",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "YOUT",
+   "to": "arduino-uno-r3:A1"
+  },
+  {
+   "pin": "ZOUT",
+   "to": "arduino-uno-r3:A2"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "id": "dfrobot-pir-sen0171",
+ "name": "DFRobot Gravity digital PIR motion sensor (SEN0171)",
+ "category": "sensor",
+ "summary": "A 30 x 22 mm pyroelectric infrared motion sensor that gives a high output when a warm body moves in its field. It is a digital output with an LED that lights when the output is high.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Input voltage",
+   "3.3 ~ 5V, 6V Maximum (wiki)"
+  ],
+  [
+   "Working current",
+   "15uA (wiki)"
+  ],
+  [
+   "Working temperature",
+   "-20 ~ 85 C (wiki)"
+  ],
+  [
+   "Output voltage",
+   "High 3V, low 0V (wiki)"
+  ],
+  [
+   "Output delay time (high level)",
+   "About 2.3 to 3 Seconds (wiki)"
+  ],
+  [
+   "Output indicator LED",
+   "When output HIGH, it will be ON (wiki)"
+  ],
+  [
+   "Pin limit current",
+   "100mA (wiki)"
+  ],
+  [
+   "Connection interface",
+   "PH2.0-3 (wiki)"
+  ],
+  [
+   "Module size",
+   "30mm x 22mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "D",
+   "name": "D",
+   "kind": "sig_out",
+   "text": "Digital output. High 3V, low 0V (wiki specification table: Output Voltage High 3V, low 0V).",
+   "tags": [],
+   "drives_v": 3.0
+  },
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power input, 3.3 ~ 5V, 6V maximum (wiki specification table: Input Voltage).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground (wiki pinout image label: -).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "pir_chip",
+   "name": "PIR signal chip",
+   "text": "The chip that reads the pyroelectric detector and sets the output high for about 2.3 to 3 seconds (wiki)."
+  },
+  {
+   "id": "fresnel_dome",
+   "name": "Detector dome",
+   "text": "The lens dome over the pyroelectric detector. The wiki gives a 2.3 to 3 second output delay."
+  }
+ ],
+ "gotchas": [
+  "The output goes high for about 2.3 to 3 seconds after motion (wiki). Re-triggering happens while the motion continues.",
+  "The wiki gives 3.3 V to 5 V with 6 V as the maximum. The Uno's 5V pin is inside that range.",
+  "The pin limit current is 100 mA (wiki). Do not put a relay coil directly on the output."
+ ],
+ "model_notes": "Module size (30 x 22 mm), input voltage, current, temperature range, output levels and delay, indicator, pin limit current and the three pin names and order are from the wiki's specification table and pinout image. The chip and dome are shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0171 PIR motion sensor wiki",
+   "url": "https://wiki.dfrobot.com/sen0171/",
+   "used_for": "specs (3.3 ~ 5V, 6V Maximum, 15uA, -20 ~ 85 C, High 3V low 0V, About 2.3 to 3 Seconds, 100mA, PH2.0-3, 30mm x 22mm), pinout image (D, +, -)"
+  }
+ ],
+ "code": {
+  "title": "Print PIR motion",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_pir/read_pir.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "D",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

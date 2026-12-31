@@ -1,0 +1,30 @@
+{
+  "id": "pico-tcs34725-colour-reader",
+  "title": "Colour reader that copies the colour to an RGB LED",
+  "summary": "A TCS34725 looks at a coloured card and names the colour on the Serial Monitor. An RGB LED shows the nearest mix of the colour it sees.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "eye", "id": "tcs34725"},
+    {"ref": "lamp", "id": "rgb-led"}
+  ],
+  "wiring": [
+    {"from": "eye:VIN", "to": "3V3"},
+    {"from": "eye:GND", "to": "GND_3"},
+    {"from": "eye:SCL", "to": "GP5"},
+    {"from": "eye:SDA", "to": "GP4"},
+    {"from": "lamp:R", "to": "GP10", "via": "220 Ohm"},
+    {"from": "lamp:G", "to": "GP11", "via": "220 Ohm"},
+    {"from": "lamp:B", "to": "GP12", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_8"}
+  ],
+  "steps": [
+    "Wire the TCS34725: VIN to 3V3 (pin 36), GND to GND (pin 3), SCL to GP5 (pin 7), SDA to GP4 (pin 6). Its white LED is on by default, which helps it read the card.",
+    "Wire the RGB LED: R to GP10 (pin 14), G to GP11 (pin 15), B to GP12 (pin 16), each through 220 Ohm. Cathode K to GND (pin 8).",
+    "In the Arduino IDE, install Adafruit TCS34725. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload.",
+    "Hold a red card under the sensor, about 1 cm away. The Serial Monitor at 115200 baud prints RED and the LED lights red.",
+    "Try a blue card and a green card. A white card shows WHITE and the LED lights dim white.",
+    "Next: change the name rules in the sketch to add ORANGE, which is a red reading with a strong green part."
+  ],
+  "code": {"file": "code/colour_reader/colour_reader.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit TCS34725"]}
+}

@@ -1,0 +1,188 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-mpu6050-breakout",
+  "name": "MPU-6050 accelerometer and gyro breakout (SparkFun)",
+  "category": "sensor",
+  "summary": "A six-axis motion sensor (accelerometer plus gyroscope) with an on-chip motion processor, on I2C, with the auxiliary I2C bus broken out for a magnetometer.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Input voltage",
+    "2.3 to 3.4 V (product page); chip VDD 2.375 V to 3.46 V (datasheet)"
+   ],
+   [
+    "Gyro ranges",
+    "+/-250, +/-500, +/-1000 and +/-2000 dps (product page)"
+   ],
+   [
+    "Accelerometer ranges",
+    "+/-2, +/-4, +/-8 and +/-16 g (product page)"
+   ],
+   [
+    "I2C address",
+    "AD0 = 0 gives 1101000 (0x68), AD0 = 1 gives 1101001 (0x69) (datasheet)"
+   ],
+   [
+    "Board",
+    "25.4 x 15.24 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "ASDA",
+    "name": "ASDA",
+    "kind": "io",
+    "text": "Auxiliary I2C master data (AUX_DA, datasheet): for an external magnetometer or other sensor.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "ASCL",
+    "name": "ASCL",
+    "kind": "io",
+    "text": "Auxiliary I2C master clock (AUX_CL, datasheet).",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "CLKIN",
+    "name": "CLK",
+    "kind": "sig_in",
+    "text": "Optional external clock input (CLKIN, datasheet). The datasheet says to connect it to GND when unused; the board has a CLK solder jumper for this (product page).",
+    "tags": []
+   },
+   {
+    "id": "VIO",
+    "name": "VIO",
+    "kind": "power",
+    "text": "Logic reference voltage (VLOGIC, datasheet): 1.8 V +/-5% or VDD. The board's VIO jumper ties it to the supply (product page).",
+    "tags": [],
+    "accepts": [
+     1.71,
+     3.46
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "FSYNC",
+    "name": "FSYNC",
+    "kind": "sig_in",
+    "text": "Frame-synchronisation input (datasheet): an external signal for video, image or GPS sync. Leave it grounded if unused.",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output (datasheet pin INT).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Supply in (VDD, datasheet): 2.375 V to 3.46 V.",
+    "tags": [],
+    "accepts": [
+     2.375,
+     3.46
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "MPU-6050",
+    "text": "The MPU-6050 from InvenSense: a 6-axis motion tracking device with a digital motion processor (product page)."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V part (2.3 to 3.4 V on the product page). Do not give it 5 V.",
+   "VIO is the chip's VLOGIC pin, the I2C logic reference. The datasheet gives VLOGIC as 1.8 V +/-5% or VDD. The CLK, FSYNC and AD0 pads have solder jumpers on the board (product page).",
+   "CLK is the chip's CLKIN pin: connect it to GND if unused (datasheet).",
+   "ASDA and ASCL are the auxiliary I2C master bus, for an external magnetometer. Leave them alone for normal use.",
+   "The I2C lines are pulled up on the board, so a 5 V Arduino's SDA and SCL would put 5 V on a 3.3 V part: use a level shifter, or a 3.3 V board."
+  ],
+  "wiring": [
+   {
+    "pin": "VIO",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 11028: MPU-6050 accelerometer and gyro breakout (SparkFun)",
+    "url": "https://www.sparkfun.com/products/11028",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun Eagle files (Triple_Axis_Accelerometer_-_Gyro_Breakout_-_MPU-6050.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/MPU-6050_Breakout/969bc827e21e1dafac3bdbef77d19107fbd93bcf/Hardware/Triple_Axis_Accelerometer_-_Gyro_Breakout_-_MPU-6050.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: MPU-6050_Breakout",
+    "url": "https://github.com/sparkfun/MPU-6050_Breakout",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "InvenSense MPU-6000 / MPU-6050 product specification (mirror)",
+    "url": "https://alliance.seas.upenn.edu/~medesign/wiki/uploads/Guides/MPU6050_datasheet.pdf",
+    "used_for": "pin descriptions, VDD range, VLOGIC, I2C address from AD0"
+   },
+   {
+    "label": "SparkFun MPU-6050 breakout schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/datasheets/Sensors/IMU/Triple_Axis_Accelerometer-Gyro_Breakout_-_MPU-6050_v12.pdf",
+    "used_for": "header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Triple_Axis_Accelerometer_-_Gyro_Breakout_-_MPU-6050.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The AD0 pin is a solder jumper on the board and is not on the header.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-mpu6050-breakout/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-mpu6050-breakout/model.glb"
+ }
+}

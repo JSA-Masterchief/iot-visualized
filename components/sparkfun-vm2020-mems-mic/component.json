@@ -1,0 +1,158 @@
+{
+ "id": "sparkfun-vm2020-mems-mic",
+ "name": "VM2020 analog MEMS microphone breakout (SparkFun)",
+ "category": "sensor",
+ "summary": "A microphone for very loud places: a Vesper piezoelectric MEMS microphone that handles 152 dB SPL without clipping, with a differential analog output.",
+ "interfaces": [
+  "Analog (differential)"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Supply",
+   "1.6 V to 3.6 V (product page)"
+  ],
+  [
+   "Supply current",
+   "248 uA typical (product page)"
+  ],
+  [
+   "Output",
+   "differential analog (product page)"
+  ],
+  [
+   "Acoustic overload point",
+   "152 dB SPL at 10 percent distortion (product page)"
+  ],
+  [
+   "Frequency range",
+   "80 Hz to 10 kHz (product page)"
+  ],
+  [
+   "Sensitivity",
+   "-63 dBV typical at 94 dB SPL (datasheet)"
+  ],
+  [
+   "SNR",
+   "50 dBA (product page)"
+  ],
+  [
+   "Output impedance",
+   "1100 ohm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply in: 1.6 V to 3.6 V, about 248 uA (guide).",
+   "tags": [],
+   "accepts": [
+    1.6,
+    3.6
+   ]
+  },
+  {
+   "id": "OUT_P",
+   "name": "OUT+",
+   "kind": "analog",
+   "text": "Differential audio output, positive. About 0.8 V DC offset (datasheet).",
+   "tags": []
+  },
+  {
+   "id": "OUT_N",
+   "name": "OUT-",
+   "kind": "analog",
+   "text": "Differential audio output, negative. About 0.8 V DC offset (datasheet).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "VM2020",
+   "text": "The VM2020 from Vesper: an ultra-high AOP piezoelectric MEMS microphone with a differential analog output (product page)."
+  }
+ ],
+ "gotchas": [
+  "The output is differential and there is no op amp on the board: the signal is the difference between OUT+ and OUT-, and it is small (sensitivity -63 dBV). You need an amplifier or a codec with a differential input to use it well (product page).",
+  "Both outputs sit at about 0.8 V DC (datasheet), so do not connect them to a single-ended input without coupling capacitors.",
+  "It is a 3.3 V part at most (1.6 V to 3.6 V). Do not give it 5 V.",
+  "The sound port is on the bottom of the board, so you can mount it flush against an enclosure wall (product page)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Analog_MEMS_Microphone_Breakout_VM2020.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The microphone is a tiny part and is drawn as a box; its port is on the bottom of the board.",
+ "sources": [
+  {
+   "label": "SparkFun product 21537: VM2020 analog MEMS microphone breakout (SparkFun)",
+   "url": "https://www.sparkfun.com/products/21537",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/2913",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Analog_MEMS_Microphone_Breakout_VM2020.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Analog_MEMS_Microphone_Breakout_VM2020/6e1a3c4411be6ae6e8a66e95802ea737a7c0f78f/Hardware/SparkFun_Analog_MEMS_Microphone_Breakout_VM2020.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: SparkFun_Analog_MEMS_Microphone_Breakout_VM2020",
+   "url": "https://github.com/sparkfun/SparkFun_Analog_MEMS_Microphone_Breakout_VM2020",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Vesper VM2020 datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/5/6/9/4/b/VM2020_Datasheet-3.pdf",
+   "used_for": "supply range, sensitivity, output offset"
+  },
+  {
+   "label": "SparkFun VM2020 breakout Eagle schematic",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Analog_MEMS_Microphone_Breakout_VM2020/6e1a3c4411be6ae6e8a66e95802ea737a7c0f78f/Hardware/SparkFun_Analog_MEMS_Microphone_Breakout_VM2020.sch",
+   "used_for": "net names of the four pins"
+  },
+  {
+   "label": "SparkFun VM2020 breakout schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/9/2/8/5/2/SparkFun_Analog_MEMS_Microphone_Breakout_VM2020_Schematic_v10.pdf",
+   "used_for": "board circuit"
+  }
+ ],
+ "code": {
+  "title": "Measure the sound level",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_level/read_level.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "OUT_P",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "OUT_N",
+   "to": "arduino-uno-r3:A1"
+  }
+ ]
+}

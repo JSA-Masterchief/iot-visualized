@@ -1,0 +1,135 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-scd41-co2-gravity-sen0536",
+  "name": "DFRobot Gravity SCD41 infrared CO2 sensor (SEN0536)",
+  "category": "sensor",
+  "summary": "A 32 x 27 x 8 mm SCD41 infrared CO2 sensor on a Gravity I2C board at address 0x62. It measures 400 to 5000 ppm CO2, with temperature and humidity on the same chip.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Power supply",
+    "3.3V to 5V (wiki)"
+   ],
+   [
+    "Average operating current",
+    "<4 mA (wiki)"
+   ],
+   [
+    "I2C address",
+    "0x62 (wiki)"
+   ],
+   [
+    "Product size",
+    "32 × 27 × 8 mm (wiki)"
+   ],
+   [
+    "CO2 accuracy",
+    "±(40 ppm + 5% MV) (wiki)"
+   ],
+   [
+    "CO2 measuring range",
+    "400 – 5000 ppm (wiki)"
+   ],
+   [
+    "CO2 response time",
+    "60 s (wiki)"
+   ],
+   [
+    "Humidity measuring range",
+    "0 – 95% RH (wiki)"
+   ],
+   [
+    "Temperature accuracy",
+    "±0.8 ℃ (wiki)"
+   ],
+   [
+    "Temperature measuring range",
+    "-10 – 60 ℃ (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "Power +",
+    "kind": "power",
+    "text": "Power supply 3.3V to 5V (wiki specification table; pin 1 VCC +).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "Power -",
+    "kind": "gnd",
+    "text": "Ground (wiki pin 2 GND -).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "I2C clock",
+    "kind": "io",
+    "text": "I2C clock line (wiki pin 3 SCL).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "I2C data",
+    "kind": "io",
+    "text": "I2C data line (wiki pin 4 SDA).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "scd41_module",
+    "name": "SCD41 sensor module",
+    "text": "The infrared CO2 sensor module at I2C address 0x62 (wiki)."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives the I2C address as 0x62, so the scan should list it. The sensor needs a warm-up before its readings settle; the wiki gives a 60 s CO2 response time.",
+   "The wiki gives an average operating current below 4 mA. That is well within the Uno's 5 V supply.",
+   "The wiki gives a measuring range of 400 – 5000 ppm. Readings outside that range are not in the spec."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0536 wiki",
+    "url": "https://wiki.dfrobot.com/sen0536/",
+    "used_for": "specs (3.3V to 5V, <4 mA, 0x62, 32 × 27 × 8 mm, ±(40 ppm + 5% MV), 400 – 5000 ppm, 60 s, 0 – 95% RH, ±0.8 ℃, -10 – 60 ℃), pinout table (1 VCC +, 2 GND -, 3 SCL, 4 SDA)"
+   }
+  ],
+  "model_notes": "Power, current, address, product size, CO2 and temperature and humidity figures are from the wiki's specification tables; the pin order (VCC, GND, SCL, SDA) is from its numbered pinout table. The module is a shape placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus for the SCD41",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_scd41/scan_scd41.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-scd41-co2-gravity-sen0536/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-scd41-co2-gravity-sen0536/model.glb"
+ }
+}

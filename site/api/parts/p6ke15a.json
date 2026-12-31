@@ -1,0 +1,95 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "p6ke15a",
+  "name": "P6KE15A TVS diode (600 W, 13 V stand-off, DO-15)",
+  "category": "basic",
+  "summary": "A unidirectional 600 W transient voltage suppressor (ST P6KE series) that clamps surges above about 15 V. Put it across a supply line, cathode to the positive side.",
+  "interfaces": [],
+  "specs": [
+   [
+    "Peak pulse power (PPP)",
+    "600 W, 10/1000 us (table 1)"
+   ],
+   [
+    "Stand-off voltage (VRM)",
+    "13 V (table 2, P6KE15A/CA row)"
+   ],
+   [
+    "Leakage at stand-off (IRM)",
+    "0.5 uA max (table 2)"
+   ],
+   [
+    "Breakdown voltage (VBR)",
+    "14.3 V min, 15 V typ, 15.8 V max at 1 mA (table 2)"
+   ],
+   [
+    "Clamping voltage (VCL)",
+    "21.2 V at 28 A, 10/1000 us (table 2)"
+   ],
+   [
+    "Non-repetitive surge current (IFSM)",
+    "100 A, 10 ms, unidirectional types (table 1)"
+   ],
+   [
+    "Package",
+    "DO-15 (JEDEC DO-204AC)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "A",
+    "name": "Anode",
+    "kind": "anode",
+    "text": "The end without the band (white tape on reels). Connect to ground / the lower-voltage side.",
+    "tags": [
+     "no band"
+    ]
+   },
+   {
+    "id": "K",
+    "name": "Cathode",
+    "kind": "cathode",
+    "text": "The end with the band (red tape on reels). Connect to the line you protect; the diode conducts in reverse above the breakdown voltage.",
+    "tags": [
+     "band"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "band",
+    "name": "Cathode band",
+    "text": "Marks the cathode end of the unidirectional part."
+   },
+   {
+    "id": "die",
+    "name": "TVS junction",
+    "text": "A large-area avalanche diode that clamps overvoltage."
+   }
+  ],
+  "gotchas": [
+   "Unidirectional: the cathode (band) goes to the positive line. Backwards it acts as a normal diode and conducts at 0.7 V.",
+   "It only starts conducting above its stand-off voltage (13 V) and clamps at 21.2 V at the rated pulse, so the circuit it protects must tolerate that clamp voltage.",
+   "A TVS absorbs short surges (the rating is for 10/1000 us), not a continuous overvoltage: a stuck supply will burn it out."
+  ],
+  "wiring": [],
+  "sources": [
+   {
+    "label": "STMicroelectronics P6KExxA, P6KExxCA datasheet (DS0681 Rev 9, PDF)",
+    "url": "https://st.com/resource/en/datasheet/p6ke18a.pdf",
+    "used_for": "P6KE15A/CA row: VRM 13 V, VBR 14.3-15.8 V, VCL 21.2 V, IPP 28 A; PPP 600 W; DO-15 outline; red tape on the cathode"
+   }
+  ],
+  "model_notes": "Body 6.40 x 3.24 mm and lead 0.80 mm from the ST DO-15 table (typical values); lead spacing and the band width approximate.",
+  "code": {
+   "title": "Line protection",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/tvs_p6ke15a/tvs_p6ke15a.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/p6ke15a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/p6ke15a/model.glb"
+ }
+}

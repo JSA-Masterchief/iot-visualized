@@ -1,0 +1,28 @@
+{
+  "id": "pico-bicolor-8x8-scroller",
+  "title": "Scrolling message on a bi-colour 8x8 matrix",
+  "summary": "A bi-colour LED matrix on the Pico's I2C bus scrolls a short message. A button changes the colour from green to red to amber.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "matrix", "id": "adafruit-bicolor-8x8-backpack"},
+    {"ref": "colour", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "matrix:VCC", "to": "3V3"},
+    {"from": "matrix:GND", "to": "GND_3"},
+    {"from": "matrix:SCL", "to": "GP5"},
+    {"from": "matrix:SDA", "to": "GP4"},
+    {"from": "colour:1a", "to": "GP14"},
+    {"from": "colour:2b", "to": "GND_3"}
+  ],
+  "steps": [
+    "Wire the backpack: VCC to 3V3 (pin 36), GND to GND (pin 3), SCL to GP5 (pin 7), SDA to GP4 (pin 6). The address is 0x70 unless you change the jumpers on the back.",
+    "Wire the button: leg 1a to GP14 (pin 19), leg 2b to GND (pin 3).",
+    "In the Arduino IDE, install Adafruit LED Backpack Library and Adafruit GFX Library. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload.",
+    "The message scrolls across the matrix in green. Press the button to change its colour: green, red, then amber (both colours on).",
+    "Check the matrix is the right way round: if the text is upside down, turn the matrix 180 degrees in its mount.",
+    "Next: change MESSAGE in the sketch to your own short word, and SPEED_MS to change how fast it scrolls."
+  ],
+  "code": {"file": "code/bicolor_scroller/bicolor_scroller.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit LED Backpack Library", "Adafruit GFX Library"]}
+}

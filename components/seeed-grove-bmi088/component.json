@@ -1,0 +1,119 @@
+{
+ "id": "seeed-grove-bmi088",
+ "name": "Grove 6-axis accelerometer and gyroscope (BMI088)",
+ "category": "sensor",
+ "summary": "A 6-axis IMU on a Grove board with a BMI088 accelerometer and gyro. It runs at 3.3 V or 5 V over I2C, through a level shifter on 5 V buses.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V / 5 V (wiki specification table)"
+  ],
+  [
+   "Accelerometer range",
+   "±3 g, ±6 g, ±12 g, ±24 g (wiki specification table)"
+  ],
+  [
+   "Accelerometer sensitivity",
+   "10920 LSB/g at ±3 g (wiki specification table)"
+  ],
+  [
+   "Gyroscope range",
+   "±125 °/s, ±250 °/s, ±500 °/s (wiki specification table)"
+  ],
+  [
+   "Chip operating voltage",
+   "2.4 to 3.6 V (wiki schematic note)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Operating voltage 3.3 V / 5 V (wiki specification table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (white lead in the wiki's Grove socket order). Connect to the board's SDA pin.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (yellow lead in the wiki's Grove socket order). Connect to the board's SCL pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "bmi088",
+   "name": "BMI088 IMU",
+   "text": "BMI088 6-axis accelerometer and gyroscope on a Grove board (wiki name)."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the chip needs 2.4 to 3.6 V. Its regulator (XC6206P30) gives 3.0 V from a 1.8 to 6.0 V input, so 3.3 V or 5 V both work.",
+  "The wiki says the sensor's I2C bus runs at 3.3 V and shows a level-shifter circuit for a 5 V Arduino bus. Use that setup on a 5 V Uno.",
+  "The wiki gives the accelerometer sensitivity at ±3 g only. The other ranges use the scale values from the wiki's table."
+ ],
+ "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. Pin order follows the Grove socket order on the Grove System page. [W9 review] The 20 x 20 mm board now has Seeed's Grove outline: R0.8 corners, two R2.0 ears around 2.2 mm mounting holes (left and right edge, as the drawing rotated to put the socket at the bottom) and the 1.7 mm radius notch on the opposite edge from the socket. The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove 6 Axis Accelerometer%26Gyroscope BMI088",
+   "url": "https://wiki.seeedstudio.com/Grove-6-Axis_Accelerometer%26Gyroscope_BMI088/",
+   "used_for": "operating voltage 3.3V / 5V; accelerometer ±3g @10920 LSB/g, ±6g, ±12g, ±24g; gyroscope ±125/±250/±500 °/s; BMI088 operating voltage 2.4-3.6V; I2C bus at 3.3 V with a bi-directional level shifter for a 5 V bus"
+  },
+  {
+   "label": "Seeed wiki: Grove System",
+   "url": "https://wiki.seeedstudio.com/Grove_System/",
+   "used_for": "Grove socket order: pin 1 yellow, pin 2 white, pin 3 red VCC, pin 4 black GND; I2C modules: SCL yellow, SDA white"
+  }
+ ],
+ "code": {
+  "title": "Scan the BMI088 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_bmi088/scan_bmi088.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-ir01",
+  "name": "Joy-IT SEN-IR01 infrared distance sensor",
+  "category": "sensor",
+  "summary": "An analog infrared distance sensor for 10 - 80 cm. The output voltage falls as an object gets farther away.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Measuring range",
+    "10 cm - 80 cm (datasheet)"
+   ],
+   [
+    "Reaction time",
+    "39 ms (datasheet)"
+   ],
+   [
+    "Supply voltage",
+    "4,5 V - 5,5 V (datasheet)"
+   ],
+   [
+    "Current consumption",
+    "Typ. 30 mA (datasheet)"
+   ],
+   [
+    "Operating temperature",
+    "-10 to 60 C (datasheet)"
+   ],
+   [
+    "Dimensions",
+    "29,5 x 13 x 13,5 mm (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "Vcc",
+    "kind": "power",
+    "text": "Supply (manual: 5 V; datasheet supply voltage 4,5 V - 5,5 V).",
+    "tags": [],
+    "accepts": [
+     4.5,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "DATA",
+    "name": "Data",
+    "kind": "analog",
+    "text": "Analog output: the voltage falls as the distance rises (manual: A0 to Data).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "ir_sensor",
+    "name": "IR sensor body",
+    "text": "The infrared emitter and receiver housing."
+   }
+  ],
+  "gotchas": [
+   "For the full range you need a reflective object such as white paper (manual).",
+   "The output is not linear: Joy-IT's sketch uses distance = 28.153 x voltage^-1.175. Calibrate it for your target.",
+   "The datasheet does not give a minimum distance below 10 cm: readings closer than that are not valid.",
+   "On a Raspberry Pi, use an ADC (the manual uses the KY-053) and a voltage translator."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "DATA",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT SEN-IR01 manual",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-IR01/SEN-IR01_Manual_2024-04-19.pdf",
+    "used_for": "Arduino wiring table (5 V to Vcc, GND, A0 to Data), distance formula, reflective object note"
+   },
+   {
+    "label": "Joy-IT SEN-IR01 datasheet",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-IR01/SEN-IR01_Datasheet_2021-01-21.pdf",
+    "used_for": "specs (10 cm - 80 cm, 39 ms, 4,5 V - 5,5 V, 30 mA, temperature, dimensions)"
+   }
+  ],
+  "model_notes": "Pin order (Vcc, GND, Data) is the manual's connection table (page 2); the part is a sensor with a cable, so the header here only stands in for the three leads. Specs and the 29,5 x 13 x 13,5 mm size are from the datasheet. The body is placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+  "code": {
+   "title": "Read the IR distance sensor on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_ir_distance/read_ir_distance.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ir01/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ir01/model.glb"
+ }
+}

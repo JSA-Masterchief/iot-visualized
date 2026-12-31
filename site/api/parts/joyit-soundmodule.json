@@ -1,0 +1,157 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-soundmodule",
+  "name": "Joy-IT SBC-SoundModule (ISD1820 sound recorder and playback)",
+  "category": "module",
+  "summary": "An ISD1820 voice record and playback board with a microphone, three buttons and an 8 ohm speaker. Control pins let a microcontroller record and play.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Model",
+    "ISD1820 Soundmodul (datasheet)"
+   ],
+   [
+    "Supply voltage",
+    "3,3 V (datasheet)"
+   ],
+   [
+    "Recording time",
+    "10 seconds (changeable by changing a resistor) (datasheet)"
+   ],
+   [
+    "Sampling rate",
+    "6,4 KHz (datasheet)"
+   ],
+   [
+    "Bandwidth",
+    "2,6 KHz (datasheet)"
+   ],
+   [
+    "Speaker",
+    "8 Ohm / 0,5W (datasheet)"
+   ],
+   [
+    "Speaker cable length",
+    "Approx. 20 cm (datasheet)"
+   ],
+   [
+    "Dimensions",
+    "43 x 39 x 12 mm (datasheet)"
+   ],
+   [
+    "Weight",
+    "22 g (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply, 3.3 V (manual: VCC 3.3V Power supply; datasheet supply voltage 3,3 V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground connection (manual).",
+    "tags": []
+   },
+   {
+    "id": "FT",
+    "name": "FT",
+    "kind": "sig_in",
+    "text": "Feed Through: lets the microphone be output directly to the speaker (manual).",
+    "tags": []
+   },
+   {
+    "id": "P_L",
+    "name": "P-L",
+    "kind": "sig_in",
+    "text": "PLAYL: as long as the pin is HIGH the recording is played (manual).",
+    "tags": []
+   },
+   {
+    "id": "P_E",
+    "name": "P-E",
+    "kind": "sig_in",
+    "text": "PLAYE: plays the recording once (manual).",
+    "tags": []
+   },
+   {
+    "id": "REC",
+    "name": "REC",
+    "kind": "sig_in",
+    "text": "Active HIGH, priority over P-E and P-L. Recording runs while HIGH, but not longer than the set recording time (manual).",
+    "tags": []
+   },
+   {
+    "id": "SP_POS",
+    "name": "SP+",
+    "kind": "lead",
+    "text": "Speaker + solder pad: the enclosed 8 Ohm 0.5 W speaker is soldered here (manual).",
+    "tags": []
+   },
+   {
+    "id": "SP_NEG",
+    "name": "SP-",
+    "kind": "lead",
+    "text": "Speaker - solder pad (manual).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "isd1820_chip",
+    "name": "ISD1820",
+    "text": "The voice recorder chip (datasheet: ISD1820)."
+   },
+   {
+    "id": "microphone",
+    "name": "Microphone",
+    "text": "The on-board microphone (manual)."
+   },
+   {
+    "id": "buttons",
+    "name": "REC, PLAYE, PLAYL buttons",
+    "text": "The three buttons: record, play once, play while held (manual)."
+   }
+  ],
+  "gotchas": [
+   "The module is a 3.3 V part (datasheet and manual). Do not drive its control pins from a 5 V board; no Uno wiring is given here.",
+   "The recording time depends on the resistor R4: 80k = 8 s, 100k = 10 s (as delivered), 120k = 12 s, 160k = 16 s, 200k = 20 s; a longer time lowers the sampling rate (datasheet table).",
+   "The speaker must be soldered on by you, and the + and - pads must not be swapped (manual).",
+   "REC has priority over P-E and P-L (manual)."
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT SBC-SoundModule manual",
+    "url": "https://joy-it.net/files/files/Produkte/SBC-Soundmodule/SBC-SoundModule_Manual_2024-04-17.pdf",
+    "used_for": "pin functions (VCC, GND, FT, P-L, P-E, REC), speaker pads, resistor table"
+   },
+   {
+    "label": "Joy-IT SBC-SoundModule datasheet",
+    "url": "https://joy-it.net/files/files/Produkte/SBC-Soundmodule/SBC-SoundModule_Datasheet_2023-09-22.pdf",
+    "used_for": "specs (ISD1820, 3,3 V, 10 s, 6,4 KHz, speaker, dimensions)"
+   }
+  ],
+  "model_notes": "Pin order (VCC, GND, FT, P-L, P-E, REC) is read from the manual's module pictures (page 2-3); SP+ and SP- from the speaker picture. Specs and the 43 x 39 x 12 mm size are from the datasheet. The chip, microphone and buttons are placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+  "code": {
+   "title": "Record and play once",
+   "fqbn": "esp32:esp32:esp32",
+   "libraries": [],
+   "file": "code/isd1820_record/isd1820_record.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-soundmodule/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-soundmodule/model.glb"
+ }
+}

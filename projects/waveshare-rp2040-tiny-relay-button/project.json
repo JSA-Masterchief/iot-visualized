@@ -1,0 +1,30 @@
+{
+  "id": "waveshare-rp2040-tiny-relay-button",
+  "title": "Button-switched relay on a Waveshare RP2040 Tiny",
+  "summary": "A button toggles a relay on the Waveshare RP2040 Tiny. An LED shows whether the relay is on, so you can switch a lamp or a fan on its own supply.",
+  "level": "beginner",
+  "board": "waveshare-rp2040-tiny",
+  "parts": [
+    {"ref": "relay", "id": "dfrobot-relay-16a"},
+    {"ref": "switch", "id": "push-button"},
+    {"ref": "state", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "relay:VCC", "to": "3V3"},
+    {"from": "relay:GND", "to": "GND"},
+    {"from": "relay:D", "to": "GP14"},
+    {"from": "switch:1a", "to": "GP15"},
+    {"from": "switch:2b", "to": "GND"},
+    {"from": "state:A", "to": "GP13", "via": "220 Ohm"},
+    {"from": "state:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the relay module: VCC to 3V3, GND to GND, D to GP14. Its COM and NO contacts switch the load, which runs on its own supply. Never connect mains to this module.",
+    "Wire the button: leg 1a to GP15, leg 2b to GND. The sketch turns on the internal pull-up.",
+    "Wire the state LED: anode to GP13 through 220 Ohm, cathode to GND.",
+    "Select Waveshare RP2040 Tiny (rp2040:rp2040:generic) and upload. No library is needed.",
+    "Press the button: the relay clicks on and the LED lights. Press again: the relay clicks off and the LED goes out.",
+    "Next: add a timer to the sketch so the relay switches itself off after 60 seconds."
+  ],
+  "code": {"file": "code/tiny_relay/tiny_relay.ino", "fqbn": "rp2040:rp2040:generic", "libraries": []}
+}

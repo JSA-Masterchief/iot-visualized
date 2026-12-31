@@ -1,0 +1,37 @@
+{
+  "id": "pico-fan-thermostat",
+  "title": "Fan thermostat with a setpoint knob",
+  "summary": "A BME280 reads the room. A knob sets the target temperature, and a relay runs a fan once the room is warmer than the target, with a half-degree dead band.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "air", "id": "bme280"},
+    {"ref": "fan", "id": "dfrobot-relay-16a"},
+    {"ref": "setpoint", "id": "potentiometer"},
+    {"ref": "run", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "air:VIN", "to": "3V3"},
+    {"from": "air:GND", "to": "GND_3"},
+    {"from": "air:SCK", "to": "GP5"},
+    {"from": "air:SDI", "to": "GP4"},
+    {"from": "air:CS", "to": "3V3", "tie": true},
+    {"from": "fan:VCC", "to": "3V3"},
+    {"from": "fan:GND", "to": "GND_8"},
+    {"from": "fan:D", "to": "GP14"},
+    {"from": "setpoint:CCW", "to": "GND_8"},
+    {"from": "setpoint:CW", "to": "3V3"},
+    {"from": "setpoint:WIPER", "to": "GP26"},
+    {"from": "run:A", "to": "GP15", "via": "220 Ohm"},
+    {"from": "run:K", "to": "GND_8"}
+  ],
+  "steps": [
+    "Wire the BME280: VIN to 3V3 (pin 36), GND to GND (pin 3), SCK to GP5 (pin 7), SDI to GP4 (pin 6), CS tied to 3V3 for I2C.",
+    "Wire the relay module: VCC to 3V3, GND to GND (pin 8), D to GP14 (pin 19). The fan goes on the relay's COM and NO contacts with its own supply.",
+    "Wire the setpoint knob: CCW to GND, CW to 3V3, wiper to GP26 (pin 31). Wire the run LED: anode to GP15 (pin 20) through 220 Ohm, cathode to GND.",
+    "Install Adafruit BME280 Library and Adafruit Unified Sensor. Select Raspberry Pi Pico (rp2040:rp2040:rpipico) and upload.",
+    "Turn the knob to the lowest setting: the fan stays off. Turn it up past the room's temperature: the relay clicks and the LED lights.",
+    "Next: change DEAD_BAND to 1.0 and see how the relay switches less often."
+  ],
+  "code": {"file": "code/fan_thermostat/fan_thermostat.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit BME280 Library", "Adafruit Unified Sensor"]}
+}

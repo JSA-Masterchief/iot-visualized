@@ -1,0 +1,132 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-unit-dmx",
+  "name": "M5Stack Unit DMX",
+  "category": "output",
+  "summary": "A DMX-512 lighting Unit: an isolated RS-485 transceiver (CA-IS3092W) with an XLR-3 female socket, on PORT C.",
+  "interfaces": [
+   "UART"
+  ],
+  "specs": [
+   [
+    "SKU",
+    "U183"
+   ],
+   [
+    "Communication protocol",
+    "DMX512"
+   ],
+   [
+    "Isolation voltage",
+    "5kVrms"
+   ],
+   [
+    "Data transfer rate",
+    "Up to 500Kbps (DMX protocol fixed rate: 250 Kbps)"
+   ],
+   [
+    "Socket",
+    "XLR-3 female"
+   ],
+   [
+    "Product Size",
+    "51.6 x 24.0 x 32.0mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give the port's 5V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "UART_RX",
+    "name": "UART_RX",
+    "kind": "sig_in",
+    "text": "UART receive for the Unit (yellow wire, docs: UART_RX).",
+    "tags": [
+     "yellow wire"
+    ]
+   },
+   {
+    "id": "UART_TX",
+    "name": "UART_TX",
+    "kind": "sig_out",
+    "text": "UART transmit from the Unit (white wire, docs: UART_TX).",
+    "tags": [
+     "white wire"
+    ],
+    "drives_v": 0
+   }
+  ],
+  "parts": [
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket for the port."
+   },
+   {
+    "id": "chip",
+    "name": "CA-IS3092W transceiver",
+    "text": "The isolated half-duplex RS-485 transceiver with 5 kVrms isolation (docs: CA-IS3092W)."
+   }
+  ],
+  "gotchas": [
+   "DMX runs at a fixed 250 kbps (docs). SoftwareSerial cannot do that rate: the sketch below only shows the pins at 9600 baud.",
+   "The XLR-3 socket is the DMX output: the docs' DMX Arduino library is the reference for the frames."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "UART_TX",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "UART_RX",
+    "to": "arduino-uno-r3:D3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit DMX",
+    "url": "https://docs.m5stack.com/en/unit/Unit_DMX",
+    "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+   }
+  ],
+  "model_notes": "Overall size 51.6 x 24.0 x 32.0 mm: the width, depth and height are exact from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The chip on top and the port are placed by eye.",
+  "code": {
+   "title": "Unit DMX: UART pins on PORT C (9600 baud demo)",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/dmx_uart_pins/dmx_uart_pins.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-dmx/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-dmx/model.glb"
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-mcp9808-fermion",
+  "name": "DFRobot Fermion MCP9808 I2C temperature sensor (SEN0435)",
+  "category": "sensor",
+  "summary": "An 18.5 x 23 mm MCP9808 breakout that reads temperature to 0.0625 C steps over I2C. It has an alert output for temperature thresholds and three address pins.",
+  "interfaces": [
+   "I2C",
+   "Interrupt"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "2.7~5.5V (wiki)"
+   ],
+   [
+    "Operating current",
+    "200uA (typical) (wiki)"
+   ],
+   [
+    "Accuracy",
+    "+/-0.25 C (typical) from -40 C to +125 C (wiki)"
+   ],
+   [
+    "Accuracy (maximum)",
+    "+/-0.5 C from -20 C to 100 C (wiki)"
+   ],
+   [
+    "User-selectable measurement resolution",
+    "+0.5 C, +0.25 C, +0.125 C, +0.0625 C (wiki)"
+   ],
+   [
+    "User-programmable temperature alert",
+    "temperature threshold alert, critical temperature alert (wiki)"
+   ],
+   [
+    "Communication interface",
+    "I2C (2.54mm breakout) (wiki)"
+   ],
+   [
+    "Dimension",
+    "18.5x23mm (wiki)"
+   ],
+   [
+    "Mounting hole size",
+    "2mm (wiki)"
+   ],
+   [
+    "Mounting hole pitch",
+    "18mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power positive (wiki table: VCC, Power Positive). Operating voltage 2.7~5.5V (wiki specification table).",
+    "tags": [],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Power negative (wiki table: GND, Power Negative).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock line (wiki table: SCL, clock line).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data line (wiki table: SDA, data line).",
+    "tags": []
+   },
+   {
+    "id": "ALT",
+    "name": "ALT",
+    "kind": "sig_out",
+    "text": "Alert output (wiki table: ALT, alert). Temperature threshold and critical temperature alerts.",
+    "tags": []
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "ctl",
+    "text": "I2C address configuration pin (wiki table: IIC Address Configuration Pin).",
+    "tags": []
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "ctl",
+    "text": "I2C address configuration pin (wiki table: IIC Address Configuration Pin).",
+    "tags": []
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "ctl",
+    "text": "I2C address configuration pin (wiki table: IIC Address Configuration Pin).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "temp_sensor",
+    "name": "MCP9808 sensor",
+    "text": "The temperature sensor chip. Its three address pins (A0, A1, A2) set the I2C address."
+   }
+  ],
+  "gotchas": [
+   "The address pins A0, A1 and A2 set the I2C address. Leave them unconnected for the default, or tie them as the chip's datasheet describes; the wiki does not give the table.",
+   "The ALT pin is an alert output for the threshold alarms. Connect it only if you use the alert.",
+   "The wiki gives 2.7V to 5.5V, so the Uno's 5V pin is in range."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0435 MCP9808 Fermion sensor wiki",
+    "url": "https://wiki.dfrobot.com/sen0435/",
+    "used_for": "specs (2.7~5.5V, 200uA (typical), +/-0.25 C, +/-0.5 C, 0.5 to 0.0625 C resolution, threshold and critical alerts, I2C 2.54mm, 18.5x23mm, 2mm, 18mm), pinout table (VCC, GND, SCL, SDA, ALT, A0, A1, A2)"
+   }
+  ],
+  "model_notes": "Board size (18.5 x 23 mm), supply, current, accuracy, resolution, alert, communication, mounting hole and pitch, and the eight pin names are from the wiki's specification table and pinout table. The wiki's table order is used for the header. The chip is a block placed by eye.",
+  "code": {
+   "title": "Print the MCP9808 temperature",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_mcp9808/scan_mcp9808.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-mcp9808-fermion/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-mcp9808-fermion/model.glb"
+ }
+}

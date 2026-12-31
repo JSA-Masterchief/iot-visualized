@@ -1,0 +1,302 @@
+{
+ "id": "74hct193",
+ "name": "74HCT193 4-bit synchronous up/down counter (DIP-16)",
+ "category": "ic",
+ "summary": "A 4-bit binary up/down counter with a separate count-up and count-down clock, parallel load and reset.",
+ "interfaces": [
+  "Logic"
+ ],
+ "camera": [
+  14,
+  26,
+  30
+ ],
+ "specs": [
+  [
+   "Supply",
+   "4.5 V to 5.5 V (HCT)"
+  ],
+  [
+   "Inputs",
+   "TTL-compatible (VIL 0.8 V max, VIH 2 V min, datasheet)"
+  ],
+  [
+   "Clock",
+   "CPU counts up, CPD counts down, both on the rising edge"
+  ],
+  [
+   "Reset",
+   "MR active HIGH"
+  ],
+  [
+   "Package",
+   "DIP-16"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "P1",
+   "name": "P1",
+   "kind": "sig_in",
+   "text": "Input P1.",
+   "tags": [
+    "pin 1"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "Q1",
+   "name": "Q1",
+   "kind": "sig_out",
+   "text": "Output Q1.",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q0",
+   "name": "Q0",
+   "kind": "sig_out",
+   "text": "Output Q0.",
+   "tags": [
+    "pin 3"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "CPD",
+   "name": "CPD",
+   "kind": "sig_in",
+   "text": "Count-down clock. The counter goes down one step on each rising edge while CPU is HIGH.",
+   "tags": [
+    "pin 4"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "CPU",
+   "name": "CPU",
+   "kind": "sig_in",
+   "text": "Count-up clock. The counter goes up one step on each rising edge while CPD is HIGH.",
+   "tags": [
+    "pin 5"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "Q2",
+   "name": "Q2",
+   "kind": "sig_out",
+   "text": "Output Q2.",
+   "tags": [
+    "pin 6"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "Q3",
+   "name": "Q3",
+   "kind": "sig_out",
+   "text": "Output Q3.",
+   "tags": [
+    "pin 7"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 8"
+   ]
+  },
+  {
+   "id": "P3",
+   "name": "P3",
+   "kind": "sig_in",
+   "text": "Input P3.",
+   "tags": [
+    "pin 9"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "P2",
+   "name": "P2",
+   "kind": "sig_in",
+   "text": "Input P2.",
+   "tags": [
+    "pin 10"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "PL",
+   "name": "PL",
+   "kind": "sig_in",
+   "text": "Parallel load, active LOW. A LOW loads P0..P3 at once. Tie HIGH to count.",
+   "tags": [
+    "pin 11"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "TCU",
+   "name": "TCU",
+   "kind": "sig_out",
+   "text": "Output TCU.",
+   "tags": [
+    "pin 12"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "TCD",
+   "name": "TCD",
+   "kind": "sig_out",
+   "text": "Output TCD.",
+   "tags": [
+    "pin 13"
+   ],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "MR",
+   "name": "MR",
+   "kind": "sig_in",
+   "text": "Master reset, active HIGH. HIGH clears the counter. Tie LOW to count.",
+   "tags": [
+    "pin 14"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "P0",
+   "name": "P0",
+   "kind": "sig_in",
+   "text": "Input P0.",
+   "tags": [
+    "pin 15"
+   ],
+   "min_high_v": 2.0
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Positive supply, 4.5 V to 5.5 V (HCT). Put a 100 nF capacitor between this pin and GND, close to the chip.",
+   "tags": [
+    "pin 16"
+   ],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "die",
+   "name": "Silicon die",
+   "text": "Four flip-flops in a synchronous up/down counter with carry and borrow logic."
+  },
+  {
+   "id": "notch",
+   "name": "Pin 1 notch",
+   "text": "The half-moon notch marks the top. Pin 1 is just left of it (with the dot), and pins count down that side, then back up the other."
+  }
+ ],
+ "gotchas": [
+  "Pin order: P1 1, Q1 2, Q0 3, CPD 4, CPU 5, Q2 6, Q3 7, GND 8, P3 9, P2 10, PL 11, TCU 12, TCD 13, MR 14, P0 15, VCC 16.",
+  "The reset (MR, pin 14) is active HIGH, the opposite of most TI counters. Tie it LOW to count.",
+  "The count-down clock (CPD, pin 4) is tied HIGH here so the counter counts up only."
+ ],
+ "model_notes": "Pin pitch (2.54 mm) and row spacing (7.62 mm) follow KiCad's DIP-16 footprint. Body length and width are derived from that pitch; body height, lead shape and the marking text are approximate. Pin names and numbers follow the TI CD74HCT193 datasheet (pin drawing), checked against the 74HC part of the same function on this site.",
+ "sources": [
+  {
+   "label": "TI CD74HCT193 datasheet (PDF)",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hct193.pdf",
+   "used_for": "pin drawing (Pinout, top view), function table (CPU, CPD, PL, MR)"
+  },
+  {
+   "label": "KiCad footprint DIP-16_W7.62mm",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod",
+   "used_for": "pin pitch, row spacing, package outline"
+  }
+ ],
+ "code": {
+  "title": "Count up with the clock",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/test_74hct193/test_74hct193.ino"
+ },
+ "logic_v": 5.0,
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "CPU",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "Q0",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "Q1",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "Q2",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "Q3",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "CPD",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "PL",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "MR",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "P0",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "P1",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "P2",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  },
+  {
+   "pin": "P3",
+   "to": "arduino-uno-r3:GND_2",
+   "tie": true
+  }
+ ]
+}

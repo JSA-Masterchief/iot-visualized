@@ -1,0 +1,167 @@
+{
+ "id": "joyit-mpu6050",
+ "name": "Joy-IT SEN-MPU6050 gyroscope and accelerometer module",
+ "category": "sensor",
+ "summary": "A 6-axis (3 acceleration, 3 gyroscope) motion sensor module on I2C with a regulator and an address pin.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Module chip",
+   "MPU6050 (datasheet)"
+  ],
+  [
+   "Axes",
+   "3 acceleration and 3 gyroscope axes (datasheet)"
+  ],
+  [
+   "Degrees of Freedom",
+   "6 DOF (simultaneous) (datasheet)"
+  ],
+  [
+   "Voltage Supply",
+   "3,3 -5 V (DC) (datasheet)"
+  ],
+  [
+   "Logic level",
+   "3,3 V (DC) (datasheet)"
+  ],
+  [
+   "Voltage regulation",
+   "Low-Dropout Regulator (datasheet)"
+  ],
+  [
+   "Interface",
+   "I2C (datasheet)"
+  ],
+  [
+   "Dimensions",
+   "25 x 20 x 7 mm (datasheet)"
+  ],
+  [
+   "Number of pins",
+   "8 (datasheet)"
+  ],
+  [
+   "Pin spacing",
+   "2.54 mm (datasheet)"
+  ],
+  [
+   "Accelerometer range",
+   "+-2, +-4, +-8, +-16 g (datasheet)"
+  ],
+  [
+   "Gyroscope range",
+   "+-250, +-500, +-1000, +-2000 deg/s (datasheet)"
+  ],
+  [
+   "Temperature sensor measuring range",
+   "-40 to 85 C (datasheet)"
+  ],
+  [
+   "I2C address",
+   "0x68 or 0x69 with the AD0 pin (datasheet)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply voltage (3,3 - 5 V DC) (manual pin overview).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Supply voltage reference potential (manual pin overview).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock line (3,3 V logic) (manual pin overview).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data line (3,3 V logic) (manual pin overview).",
+   "tags": []
+  },
+  {
+   "id": "XDA",
+   "name": "XDA",
+   "kind": "io",
+   "text": "External I2C data line (3,3 V logic) (manual pin overview).",
+   "tags": []
+  },
+  {
+   "id": "XCL",
+   "name": "XCL",
+   "kind": "io",
+   "text": "External I2C clock line (3,3 V logic) (manual pin overview).",
+   "tags": []
+  },
+  {
+   "id": "AD0",
+   "name": "AD0",
+   "kind": "sig_in",
+   "text": "I2C address pin: connect it to 3.3 V to change the address from 0x68 to 0x69 (manual pin overview).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt output pin (3,3 V logic) (manual pin overview).",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "mpu6050_chip",
+   "name": "MPU6050",
+   "text": "The 6-axis motion sensor chip (datasheet)."
+  }
+ ],
+ "gotchas": [
+  "The logic level is 3,3 V (datasheet), even though VCC accepts 3,3 - 5 V through the regulator. A 5 V Uno's I2C lines are above that level: use a level shifter or a 3.3 V board. No Uno wiring is given here.",
+  "AD0 changes the address from 0x68 to 0x69 when connected to 3.3 V, so two sensors can share a bus (manual and datasheet).",
+  "XDA and XCL are for an external I2C device behind the chip; leave them open for normal use.",
+  "Sensitivity depends on the range you set: 16384 LSB/g at +-2 g down to 2048 LSB/g at +-16 g (datasheet)."
+ ],
+ "model_notes": "Pin order (VCC, GND, SCL, SDA, XDA, XCL, AD0, INT) is the manual's pin overview table and picture (page 2). Specs and the 25 x 20 x 7 mm size are from the datasheet. The chip is placed by eye. This is Joy-IT's version of the module; clones from other sellers may use a different pin order.",
+ "sources": [
+  {
+   "label": "Joy-IT SEN-MPU6050 manual",
+   "url": "https://joy-it.net/files/files/Produkte/SEN-MPU6050/SEN-MPU6050_Manual_2024-04-15.pdf",
+   "used_for": "pin overview table and picture, AD0 address note"
+  },
+  {
+   "label": "Joy-IT SEN-MPU6050 datasheet",
+   "url": "https://joy-it.net/files/files/Produkte/SEN-MPU6050/SEN-MPU6050_Datasheet_2021-11-04.pdf",
+   "used_for": "specs (MPU6050, 3,3 -5 V, 3,3 V logic, ranges, sensitivity, dimensions)"
+  }
+ ],
+ "code": {
+  "title": "Read raw MPU6050 values over I2C",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/mpu6050_raw/mpu6050_raw.ino"
+ }
+}

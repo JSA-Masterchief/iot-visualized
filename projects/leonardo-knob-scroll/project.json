@@ -1,0 +1,63 @@
+{
+  "id": "leonardo-knob-scroll",
+  "title": "Rotary knob mouse scroll",
+  "summary": "Turn a rotary encoder to scroll a web page, and press it to click the middle mouse button. An LED blinks each time the knob moves.",
+  "level": "beginner",
+  "board": "arduino-leonardo",
+  "parts": [
+    {
+      "ref": "knob",
+      "id": "rotary-encoder"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "knob:A",
+      "to": "D2"
+    },
+    {
+      "from": "knob:B",
+      "to": "D3"
+    },
+    {
+      "from": "knob:C",
+      "to": "GND_1"
+    },
+    {
+      "from": "knob:SW1",
+      "to": "D4"
+    },
+    {
+      "from": "knob:SW2",
+      "to": "GND_2"
+    },
+    {
+      "from": "led:A",
+      "to": "D5",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the encoder: A to D2, B to D3, C to GND_1, SW1 to D4, SW2 to GND_2. The switch in the knob pulls D4 to ground when pressed.",
+    "Wire the LED on D5 through 220 Ohm to GND_2.",
+    "Upload scroll_knob.ino, then open a long web page and click into it.",
+    "Turn the knob one click: the page scrolls a few lines. Turn it back to scroll up.",
+    "Press the knob: a middle click happens, which many browsers use to open a link in a new tab.",
+    "Next: change SCROLL_STEP in the sketch to scroll faster, or swap the press to a left click."
+  ],
+  "code": {
+    "file": "code/leonardo_knob_scroll/leonardo_knob_scroll.ino",
+    "fqbn": "arduino:avr:leonardo",
+    "libraries": [
+      "Mouse"
+    ]
+  }
+}
