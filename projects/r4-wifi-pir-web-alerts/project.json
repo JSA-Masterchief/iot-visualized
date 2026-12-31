@@ -1,0 +1,56 @@
+{
+  "id": "r4-wifi-pir-web-alerts",
+  "title": "Motion alerts on the matrix and the web",
+  "summary": "A PIR sensor draws an exclamation mark on the LED matrix and sounds a buzzer when it sees movement. A web page counts the alerts and shows when the last one came.",
+  "level": "intermediate",
+  "board": "arduino-uno-r4-wifi",
+  "parts": [
+    {
+      "ref": "pir",
+      "id": "hc-sr501"
+    },
+    {
+      "ref": "buzz",
+      "id": "seeed-grove-buzzer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pir:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pir:OUT",
+      "to": "D2"
+    },
+    {
+      "from": "pir:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "buzz:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buzz:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "buzz:SIG",
+      "to": "D3"
+    }
+  ],
+  "steps": [
+    "Wire the HC-SR501: VCC to 5V, OUT to D2, GND to GND_1. Set its time pot to the shortest delay and wait a minute after power-up.",
+    "Wire the Grove buzzer: VCC to 5V, GND to GND_1, SIG to D3.",
+    "Open motion_alerts.ino and set WIFI_SSID and WIFI_PASS. Upload, then open the address the Serial Monitor prints.",
+    "Walk past the sensor: the matrix shows an exclamation mark, the buzzer chirps and the web page counts one alert.",
+    "Reload the web page: the count and the seconds since the last alert are updated.",
+    "Next: change the quiet time (QUIET_MS) so a long visit makes one alert, not a string of them."
+  ],
+  "code": {
+    "file": "code/r4_wifi_pir_web_alerts/r4_wifi_pir_web_alerts.ino",
+    "fqbn": "arduino:renesas_uno:unor4wifi",
+    "libraries": []
+  }
+}

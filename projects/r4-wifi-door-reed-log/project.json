@@ -1,0 +1,69 @@
+{
+  "id": "r4-wifi-door-reed-log",
+  "title": "Door log on a web page",
+  "summary": "A reed switch logs each door opening. A web page lists the last ten openings, and a buzzer chirps if the door is left open for more than 30 seconds.",
+  "level": "intermediate",
+  "board": "arduino-uno-r4-wifi",
+  "parts": [
+    {
+      "ref": "reed",
+      "id": "keyestudio-reed-switch"
+    },
+    {
+      "ref": "buzz",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "reed:POS",
+      "to": "5V"
+    },
+    {
+      "from": "reed:NEG",
+      "to": "GND_1"
+    },
+    {
+      "from": "reed:SIG",
+      "to": "D2"
+    },
+    {
+      "from": "buzz:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buzz:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "buzz:SIG",
+      "to": "D3"
+    },
+    {
+      "from": "led:A",
+      "to": "D4",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the reed module: POS to 5V, NEG to GND_1, SIG to D2. Fix the magnet to the door and the switch to the frame.",
+    "Wire the buzzer (VCC 5V, GND GND_1, SIG D3) and the status LED on D4 through 470 Ohm to GND_1.",
+    "Open door_log.ino, set WIFI_SSID and WIFI_PASS, upload, and open the address the Serial Monitor prints.",
+    "Open and close the door: the page adds a line with the time since boot. The LED is on while the door is open.",
+    "Leave the door open for 30 seconds: the buzzer chirps once every few seconds until you close it.",
+    "The reed's signal level for 'magnet near' is not on the wiki. Read it with a meter and set MAGNET_NEAR to match."
+  ],
+  "code": {
+    "file": "code/r4_wifi_door_reed_log/r4_wifi_door_reed_log.ino",
+    "fqbn": "arduino:renesas_uno:unor4wifi",
+    "libraries": []
+  }
+}

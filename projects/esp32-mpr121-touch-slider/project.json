@@ -1,0 +1,28 @@
+{
+  "id": "esp32-mpr121-touch-slider",
+  "title": "Touch slider with an MPR121",
+  "summary": "Four metal pads on an MPR121 touch sensor form a slider. Sliding a finger along them moves a dot through four LED levels, and the LED brightness follows the finger.",
+  "level": "intermediate",
+  "board": "adafruit-feather-esp32-v2",
+  "parts": [
+    {"ref": "touch", "id": "mpr121"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "touch:VIN", "to": "3V"},
+    {"from": "touch:GND", "to": "GND"},
+    {"from": "touch:SCL", "to": "SCL"},
+    {"from": "touch:SDA", "to": "SDA"},
+    {"from": "lamp:A", "to": "E13", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the MPR121 breakout: VIN to 3V (the feather's 3.3 V pin), GND to GND, SCL and SDA to the board's SCL and SDA. Leave ADDR open, so the chip answers at 0x5A.",
+    "Make four pads from short bare wires or foil squares in a row, about 1 cm apart. Connect them to electrodes E0, E1, E2 and E3 on the breakout, using one jumper wire per pad.",
+    "Wire the LED: anode to GPIO13 (E13) through 220 Ohm, cathode to GND. It brightens with the finger position.",
+    "Install Adafruit MPR121. Upload with Adafruit ESP32 V2 Feather (esp32:esp32:adafruit_feather_esp32_v2). Keep the pads untouched while the sketch starts up, so it can set its baseline.",
+    "Slide a finger along the pads. The Serial Monitor prints which pad is touched, and the LED gets brighter towards the end you touch.",
+    "Next: the slider reads one pad at a time. Average the position over the touched pads to get a smoother value between two pads."
+  ],
+  "code": {"file": "code/esp32_mpr121_touch_slider/esp32_mpr121_touch_slider.ino", "fqbn": "esp32:esp32:adafruit_feather_esp32_v2", "libraries": ["Adafruit MPR121"]}
+}

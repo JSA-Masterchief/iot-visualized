@@ -1,0 +1,30 @@
+{
+  "id": "esp32-wifi-door-status",
+  "title": "Door open or closed on a web page",
+  "summary": "A reed switch on a door reports open or closed. The ESP32 serves a web page with the state, how long the door has been open, and a count of openings, and a button clears the count.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "door", "id": "adafruit-reed-door-sensor"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "btn", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "door:WIRE_A", "to": "J2_11"},
+    {"from": "door:WIRE_B", "to": "J3_7"},
+    {"from": "lamp:A", "to": "J2_12", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J2_14"},
+    {"from": "btn:1a", "to": "J3_11"},
+    {"from": "btn:2b", "to": "J3_1"}
+  ],
+  "steps": [
+    "Fix the reed switch to the door frame and its magnet to the door, about 5 mm apart when the door is shut. Wire one reed wire to GPIO27 (J2_11) and the other to GND (J3_7).",
+    "Wire the LED: anode to GPIO14 (J2_12) through 220 Ohm, cathode to GND (J2_14). It lights while the door is open.",
+    "Wire the button: one leg to GPIO17 (J3_11), the diagonal leg to GND (J3_1). It clears the open count.",
+    "Set WIFI_SSID and WIFI_PASS for your 2.4 GHz network. Install no extra libraries and upload with ESP32 Dev Module (esp32:esp32:esp32).",
+    "Open the IP address from the Serial Monitor on a phone. Open the door: the page changes to OPEN within a couple of seconds and the open count goes up.",
+    "Leave the door open for a minute and refresh the page. The time open counts up. Close the door and it reads CLOSED.",
+    "Next: the page refreshes itself every 3 seconds. Add a line that records the last time the door changed, using the time since boot."
+  ],
+  "code": {"file": "code/esp32_wifi_door_status/esp32_wifi_door_status.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

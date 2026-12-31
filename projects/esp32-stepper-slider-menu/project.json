@@ -1,0 +1,48 @@
+{
+  "id": "esp32-stepper-slider-menu",
+  "title": "Stepper camera slider with a menu",
+  "summary": "A 28BYJ-48 stepper moves a camera along a slider. A rotary encoder sets the speed and the number of turns on an OLED menu, and a press runs the shot.",
+  "level": "advanced",
+  "board": "dfrobot-firebeetle-esp32",
+  "parts": [
+    {"ref": "motor", "id": "stepper-28byj48"},
+    {"ref": "drv", "id": "uln2003a"},
+    {"ref": "enc", "id": "rotary-encoder"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "run", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "motor:RED", "to": "VCC"},
+    {"from": "motor:BLUE", "to": "drv:OUT1"},
+    {"from": "motor:PINK", "to": "drv:OUT2"},
+    {"from": "motor:YELLOW", "to": "drv:OUT3"},
+    {"from": "motor:ORANGE", "to": "drv:OUT4"},
+    {"from": "drv:COM", "to": "VCC"},
+    {"from": "drv:E", "to": "GND"},
+    {"from": "drv:IN1", "to": "D2"},
+    {"from": "drv:IN2", "to": "D3"},
+    {"from": "drv:IN3", "to": "D4"},
+    {"from": "drv:IN4", "to": "D7"},
+    {"from": "enc:A", "to": "DI"},
+    {"from": "enc:B", "to": "LRCK"},
+    {"from": "enc:SW1", "to": "BCLK"},
+    {"from": "enc:C", "to": "GND"},
+    {"from": "enc:SW2", "to": "GND"},
+    {"from": "oled:VIN", "to": "3V3"},
+    {"from": "oled:GND", "to": "GND"},
+    {"from": "oled:SCL", "to": "SCL"},
+    {"from": "oled:SDA", "to": "SDA"},
+    {"from": "run:A", "to": "DO", "via": "220 Ohm"},
+    {"from": "run:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the ULN2003 driver: its inputs IN1 to IN4 go to Arduino pins D2, D3, D4 and D7 (GPIO25, 26, 27, 13). The COM pin and the stepper's red wire both go to the 5 V pin (VCC), and E goes to GND.",
+    "Connect the four coil wires from the stepper to the driver outputs OUT1 to OUT4 in the order blue, pink, yellow, orange. Keep the order: if the motor only buzzes, swap two wires.",
+    "Wire the rotary encoder: A to DI, B to LRCK, the push switch SW1 to BCLK, and the two common pins to GND. These pins are I2S pins on this board, but the encoder does not use I2S.",
+    "Wire the OLED on the I2C bus (VIN to 3V3, GND, SCL and SDA), then the run LED: anode to DO through 220 Ohm, cathode to GND. Install Adafruit SSD1306 and Adafruit GFX Library, then upload with DFRobot FireBeetle ESP32 (esp32:esp32:firebeetle32).",
+    "Turn the knob to move through the menu: SPEED, TURNS, RUN. Press to edit a value, turn to change it, and press again to finish. Pick RUN and press to start the slider.",
+    "Watch the slider run out, pause two seconds, and come back. Press again during a move to stop it at once.",
+    "Next: the motor needs its own 5 V supply for a heavy camera. Connect that supply to the driver's COM pin and keep the grounds joined."
+  ],
+  "code": {"file": "code/esp32_stepper_slider_menu/esp32_stepper_slider_menu.ino", "fqbn": "esp32:esp32:firebeetle32", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

@@ -1,0 +1,46 @@
+{
+  "id": "r4-wifi-rgb-web-colour",
+  "title": "RGB LED set from a colour picker",
+  "summary": "An RGB LED takes its colour from a colour picker on a Wi-Fi web page. Each channel runs from a PWM pin through a 470 Ohm resistor.",
+  "level": "intermediate",
+  "board": "arduino-uno-r4-wifi",
+  "parts": [
+    {
+      "ref": "rgb",
+      "id": "rgb-led"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "rgb:R",
+      "to": "D9",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "rgb:G",
+      "to": "D10",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "rgb:B",
+      "to": "D11",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "rgb:K",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the common-cathode RGB LED: R to D9, G to D10, B to D11, each through 470 Ohm, and the cathode (longest lead) to GND_1.",
+    "Open rgb_web.ino, set WIFI_SSID and WIFI_PASS, upload, and open the address the Serial Monitor prints.",
+    "Pick a colour with the picker on the page and press Set: the LED changes colour.",
+    "Each channel is 0 to 255 PWM, so the picker's hex code is the exact mix the LED shows.",
+    "If the colour looks pinkish or wrong at full brightness, lower the red channel in the sketch (RED_SCALE): red needs less voltage."
+  ],
+  "code": {
+    "file": "code/r4_wifi_rgb_web_colour/r4_wifi_rgb_web_colour.ino",
+    "fqbn": "arduino:renesas_uno:unor4wifi",
+    "libraries": []
+  }
+}

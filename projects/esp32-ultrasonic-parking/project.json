@@ -1,0 +1,30 @@
+{
+  "id": "esp32-ultrasonic-parking",
+  "title": "Parking sensor with a beeper",
+  "summary": "A Grove ultrasonic ranger reads the distance behind a car. The buzzer beeps faster as the bumper gets closer, and the LED lights when you are almost touching.",
+  "level": "intermediate",
+  "board": "esp32-devkitm-1",
+  "parts": [
+    {"ref": "eye", "id": "seeed-grove-ultrasonic-ranger"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "led", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "eye:VCC", "to": "P2"},
+    {"from": "eye:GND", "to": "P1"},
+    {"from": "eye:SIG", "to": "P19"},
+    {"from": "buzz:PLUS", "to": "P12"},
+    {"from": "buzz:MINUS", "to": "P34"},
+    {"from": "led:A", "to": "P13", "via": "220 Ohm"},
+    {"from": "led:K", "to": "P17"}
+  ],
+  "steps": [
+    "Wire the ranger: VCC to 3V3 (P2), GND to GND (P1), and SIG to GPIO13 (P19). The module's signal wire carries both the trigger pulse and the echo, so one pin is enough.",
+    "Wire the buzzer: PLUS to GPIO25 (P12), MINUS to GND (P34). Wire the LED: anode to GPIO26 (P13) through 220 Ohm, cathode to GND (P17).",
+    "Upload with ESP32 Dev Module (esp32:esp32:esp32). No library is needed. Open the Serial Monitor: it prints the distance in centimetres about five times a second.",
+    "Hold a flat board 60 cm away. The buzzer is silent. Move it to 30 cm and it beeps slowly, then faster as you get closer.",
+    "Bring the board within 10 cm. The beeps become a steady tone and the LED lights.",
+    "Next: a flat, hard surface gives the best reading. Soft or angled surfaces may return no echo, and the sketch then shows -1. Try a few surfaces and see which ones fail."
+  ],
+  "code": {"file": "code/esp32_ultrasonic_parking/esp32_ultrasonic_parking.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

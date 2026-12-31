@@ -1,0 +1,114 @@
+{
+  "id": "r4-wifi-stepper-web-blinds",
+  "title": "Web-controlled blind with limit switches",
+  "summary": "A 28BYJ-48 stepper raises and lowers a blind from a Wi-Fi web page. Two limit switches stop it at the top and bottom, and an LED is on while it moves.",
+  "level": "advanced",
+  "board": "arduino-uno-r4-wifi",
+  "parts": [
+    {
+      "ref": "uln",
+      "id": "uln2003a"
+    },
+    {
+      "ref": "step",
+      "id": "stepper-28byj48"
+    },
+    {
+      "ref": "top",
+      "id": "push-button"
+    },
+    {
+      "ref": "bottom",
+      "id": "push-button"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "uln:IN1",
+      "to": "D8"
+    },
+    {
+      "from": "uln:IN2",
+      "to": "D9"
+    },
+    {
+      "from": "uln:IN3",
+      "to": "D10"
+    },
+    {
+      "from": "uln:IN4",
+      "to": "D11"
+    },
+    {
+      "from": "uln:E",
+      "to": "GND_1"
+    },
+    {
+      "from": "uln:COM",
+      "to": "5V"
+    },
+    {
+      "from": "step:RED",
+      "to": "5V"
+    },
+    {
+      "from": "step:ORANGE",
+      "to": "uln:OUT1"
+    },
+    {
+      "from": "step:PINK",
+      "to": "uln:OUT2"
+    },
+    {
+      "from": "step:YELLOW",
+      "to": "uln:OUT3"
+    },
+    {
+      "from": "step:BLUE",
+      "to": "uln:OUT4"
+    },
+    {
+      "from": "top:1a",
+      "to": "D2"
+    },
+    {
+      "from": "top:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "bottom:1a",
+      "to": "D3"
+    },
+    {
+      "from": "bottom:2b",
+      "to": "GND_2"
+    },
+    {
+      "from": "led:A",
+      "to": "D12",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the ULN2003: IN1 to D8, IN2 to D9, IN3 to D10, IN4 to D11, E to GND_1, COM to 5V.",
+    "Wire the 28BYJ-48: red to 5V, orange to OUT1, pink to OUT2, yellow to OUT3, blue to OUT4.",
+    "Fix two push buttons where the blind should stop: the top one (D2 to GND_2) closes when the blind is fully up, the bottom one (D3 to GND_2) when it is fully down. A tab on the blind presses them.",
+    "Wire the moving LED on D12 through 470 Ohm to GND_2.",
+    "Open blind_web.ino, set WIFI_SSID and WIFI_PASS, and upload. Open the address from the Serial Monitor.",
+    "Press Down on the page: the blind lowers until the bottom switch is pressed. Press Up to raise it. Stop stops it wherever it is.",
+    "The blind's position is counted in steps from the top. Press Up once at the start so the sketch knows where the top is."
+  ],
+  "code": {
+    "file": "code/r4_wifi_stepper_web_blinds/r4_wifi_stepper_web_blinds.ino",
+    "fqbn": "arduino:renesas_uno:unor4wifi",
+    "libraries": []
+  }
+}

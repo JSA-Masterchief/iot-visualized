@@ -1,0 +1,32 @@
+{
+  "id": "esp32-night-light-motion",
+  "title": "Motion night light",
+  "summary": "A PIR sensor and a light sensor decide when a hallway light turns on: only when it is dark and someone walks by, and it stays on for 15 seconds.",
+  "level": "beginner",
+  "board": "dfrobot-firebeetle-esp32",
+  "parts": [
+    {"ref": "pir", "id": "seeed-grove-digital-pir"},
+    {"ref": "lux", "id": "seeed-grove-light-sensor"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "pir:VCC", "to": "3V3"},
+    {"from": "pir:GND", "to": "GND"},
+    {"from": "pir:SIG", "to": "D2"},
+    {"from": "lux:VCC", "to": "3V3"},
+    {"from": "lux:GND", "to": "GND"},
+    {"from": "lux:SIG", "to": "A0"},
+    {"from": "lamp:A", "to": "D3", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the Grove PIR: VCC to 3V3, GND to GND, and SIG to D2 (GPIO25). It is a 3 to 5 V module, so 3.3 V is inside its range, and its output is a 3.3 V signal.",
+    "Wire the Grove light sensor: VCC to 3V3, GND to GND, and SIG to A0 (GPIO36). Its reading goes up in brighter light.",
+    "Wire the lamp: anode to D3 (GPIO26) through 220 Ohm, cathode to GND. Use a 5 mm LED for the demo; a real hallway light needs a driver transistor.",
+    "Upload with DFRobot FireBeetle ESP32 (esp32:esp32:firebeetle32). No library is needed. The Serial Monitor shows the light reading and the motion state every half second.",
+    "Cover the light sensor with your hand and walk in front of the PIR. The lamp lights for 15 seconds, then goes out. Uncover the sensor and walk past again: nothing happens in daylight.",
+    "Set DARK_LEVEL in the sketch to a number between the bright and dark readings you saw on the Serial Monitor.",
+    "Next: the PIR stays HIGH for a moment after motion, so the sketch restarts the 15 seconds on each new movement. Try a 5 second hold and compare how it feels."
+  ],
+  "code": {"file": "code/esp32_night_light_motion/esp32_night_light_motion.ino", "fqbn": "esp32:esp32:firebeetle32", "libraries": []}
+}

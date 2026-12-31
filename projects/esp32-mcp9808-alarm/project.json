@@ -1,0 +1,31 @@
+{
+  "id": "esp32-mcp9808-alarm",
+  "title": "Temperature alarm with an MCP9808",
+  "summary": "An MCP9808 precision sensor on the I2C bus reads the temperature. A buzzer and an LED warn when it goes above a limit you set, and go quiet again when it drops back.",
+  "level": "beginner",
+  "board": "dfrobot-firebeetle-esp32",
+  "parts": [
+    {"ref": "temp", "id": "mcp9808"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "led", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "temp:Vdd", "to": "3V3"},
+    {"from": "temp:Gnd", "to": "GND"},
+    {"from": "temp:SCL", "to": "SCL"},
+    {"from": "temp:SDA", "to": "SDA"},
+    {"from": "buzz:PLUS", "to": "D2"},
+    {"from": "buzz:MINUS", "to": "GND"},
+    {"from": "led:A", "to": "D3", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the MCP9808: Vdd to 3V3, Gnd to GND, SCL to SCL and SDA to SDA. Leave A0, A1, A2 and the alert pin open. The sensor answers at address 0x18.",
+    "Wire the buzzer: PLUS to D2 (GPIO25), MINUS to GND. Wire the LED: anode to D3 (GPIO26) through 220 Ohm, cathode to GND.",
+    "Install the Adafruit MCP9808 Library, then upload with DFRobot FireBeetle ESP32 (esp32:esp32:firebeetle32). The Serial Monitor prints the temperature every second.",
+    "Warm the sensor with a fingertip. The temperature climbs. Above LIMIT_C (28 C in the sketch) the LED lights and the buzzer sounds.",
+    "Let it cool. The alarm stops only after the temperature falls 1 degree below the limit, so it does not flicker on the edge.",
+    "Next: change LIMIT_C to suit a fridge or a server rack, and compare the reading with a thermometer you trust."
+  ],
+  "code": {"file": "code/esp32_mcp9808_alarm/esp32_mcp9808_alarm.ino", "fqbn": "esp32:esp32:firebeetle32", "libraries": ["Adafruit MCP9808 Library"]}
+}

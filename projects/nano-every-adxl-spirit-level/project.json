@@ -1,0 +1,70 @@
+{
+  "id": "nano-every-adxl-spirit-level",
+  "title": "Digital spirit level",
+  "summary": "An ADXL345 measures how far a board is off level. A green LED lights when it is flat, and a red LED lights when it is tilted more than a set angle.",
+  "level": "intermediate",
+  "board": "arduino-nano-every",
+  "parts": [
+    {
+      "ref": "acc",
+      "id": "adxl345"
+    },
+    {
+      "ref": "flat",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "tilt",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "acc:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "acc:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "acc:SCL",
+      "to": "A5"
+    },
+    {
+      "from": "acc:SDA",
+      "to": "A4"
+    },
+    {
+      "from": "flat:A",
+      "to": "D2",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "flat:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "tilt:A",
+      "to": "D3",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "tilt:K",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the ADXL345 to the Nano Every's I2C pins: VIN to 5V, GND to GND_1, SCL to A5 and SDA to A4 (on this board those analog pins also carry I2C).",
+    "Wire the flat LED (green if you have one) on D2 through 220 Ohm to GND_1, and the tilt LED on D3 through 220 Ohm to GND_1.",
+    "Upload spirit_level.ino and open the Serial Monitor at 115200 baud. It prints the tilt in degrees on X and Y.",
+    "Lay the board on a flat table: the flat LED should light and the tilt LED should stay off.",
+    "Tilt one edge up by a few millimetres: the flat LED goes off and the tilt LED lights.",
+    "Next: change FLAT_LIMIT_DEG and TILT_LIMIT_DEG to set how level counts as level."
+  ],
+  "code": {
+    "file": "code/nano_every_adxl_spirit_level/nano_every_adxl_spirit_level.ino",
+    "fqbn": "arduino:megaavr:nona4809",
+    "libraries": []
+  }
+}

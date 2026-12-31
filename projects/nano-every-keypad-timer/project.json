@@ -1,0 +1,154 @@
+{
+  "id": "nano-every-keypad-timer",
+  "title": "Keypad countdown timer",
+  "summary": "Type a time as four digits on a 3x4 keypad, press # and a 16x2 LCD counts down. A buzzer and LED go off at zero until you press *.",
+  "level": "advanced",
+  "board": "arduino-nano-every",
+  "parts": [
+    {
+      "ref": "pad",
+      "id": "adafruit-keypad-3x4-membrane"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "buzz",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pad:R1",
+      "to": "D2"
+    },
+    {
+      "from": "pad:R2",
+      "to": "D3"
+    },
+    {
+      "from": "pad:R3",
+      "to": "D4"
+    },
+    {
+      "from": "pad:R4",
+      "to": "D5"
+    },
+    {
+      "from": "pad:C1",
+      "to": "D6"
+    },
+    {
+      "from": "pad:C2",
+      "to": "D7"
+    },
+    {
+      "from": "pad:C3",
+      "to": "D8"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D9"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D10"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "A0"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "A1"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    },
+    {
+      "from": "buzz:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buzz:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "buzz:SIG",
+      "to": "A2"
+    },
+    {
+      "from": "led:A",
+      "to": "A3",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the 3x4 keypad: rows R1 to R4 on D2 to D5, columns C1 to C3 on D6 to D8. Install the Keypad library.",
+    "Wire the 16x2 LCD: RS D9, E D10, D4 D11, D5 D12, D6 A0, D7 A1. VSS and RW to GND_1, VDD to 5V, backlight through 220 Ohm to 5V, K to GND_2. Turn the pot until the text shows.",
+    "Wire the buzzer: VCC to 5V, GND to GND_2, SIG to A2. Wire the alarm LED on A3 through 220 Ohm to GND_2.",
+    "Upload countdown.ino. The LCD shows 00:00. Type four digits: 0130 is 1 minute 30 seconds, typed as minutes then seconds.",
+    "Press # to start. The LCD counts down in MM:SS. Press * during a count to cancel it.",
+    "When the count reaches zero, the buzzer beeps and the LED blinks until you press *.",
+    "Next: change the sketch to accept five digits for hours, or add a key that adds one minute to a running timer."
+  ],
+  "code": {
+    "file": "code/nano_every_keypad_timer/nano_every_keypad_timer.ino",
+    "fqbn": "arduino:megaavr:nona4809",
+    "libraries": [
+      "Keypad"
+    ]
+  }
+}

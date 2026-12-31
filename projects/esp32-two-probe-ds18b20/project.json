@@ -1,0 +1,33 @@
+{
+  "id": "esp32-two-probe-ds18b20",
+  "title": "Two-probe temperature difference",
+  "summary": "Two DS18B20 probes share one data wire. The ESP32 reads both, prints each temperature and the difference, and an LED lights when the two parts of a room or a tank disagree by more than 2 degrees.",
+  "level": "intermediate",
+  "board": "lolin-d32",
+  "parts": [
+    {"ref": "a", "id": "ds18b20"},
+    {"ref": "b", "id": "ds18b20"},
+    {"ref": "led", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "a:VDD", "to": "3V3"},
+    {"from": "a:GND", "to": "GND_1"},
+    {"from": "a:DQ", "to": "4"},
+    {"from": "a:DQ", "to": "3V3", "via": "4.7 kOhm"},
+    {"from": "b:VDD", "to": "3V3"},
+    {"from": "b:GND", "to": "GND_1"},
+    {"from": "b:DQ", "to": "4"},
+    {"from": "led:A", "to": "19", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire probe A: VDD to 3V3, GND to GND (GND_1), and DQ to GPIO4. Add one 4.7 kOhm pull-up from DQ to 3V3: a one-wire bus needs it once, not once per probe.",
+    "Wire probe B the same way: VDD to 3V3, GND to GND, and DQ to the same GPIO4 wire. Do not add a second pull-up.",
+    "Install OneWire and DallasTemperature. Upload with LOLIN D32 (esp32:esp32:d32). The Serial Monitor should list two sensors.",
+    "Wire the LED: anode to GPIO19 through 220 Ohm, cathode to GND (GND_2). It lights when the probes differ by more than 2 degrees.",
+    "Hold probe A in your hand. The difference grows, the LED lights, and the number on the Serial Monitor shows which probe is warmer.",
+    "If the Serial Monitor shows only one sensor, check the pull-up first, then check that both probes are on the same wire. Parasite-power probes need the pull-up to be strong enough, so keep the wires short.",
+    "Next: put one probe in a cup of water and the other in the air to see how quickly each one follows a change."
+  ],
+  "code": {"file": "code/esp32_two_probe_ds18b20/esp32_two_probe_ds18b20.ino", "fqbn": "esp32:esp32:d32", "libraries": ["OneWire", "DallasTemperature"]}
+}

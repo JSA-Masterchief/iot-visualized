@@ -1,0 +1,106 @@
+{
+  "id": "nano-every-reed-door-counter",
+  "title": "Door opening counter with a saved total",
+  "summary": "A reed switch on the door counts each time the magnet moves away. A 16x2 LCD shows the count and the minutes since the last opening, and the count is kept in EEPROM.",
+  "level": "intermediate",
+  "board": "arduino-nano-every",
+  "parts": [
+    {
+      "ref": "reed",
+      "id": "keyestudio-reed-switch"
+    },
+    {
+      "ref": "lcd",
+      "id": "lcd-1602"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "reed:POS",
+      "to": "5V"
+    },
+    {
+      "from": "reed:NEG",
+      "to": "GND_1"
+    },
+    {
+      "from": "reed:SIG",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D9"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_1",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D10"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "A0"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "A1"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the reed module: POS to 5V, NEG to GND_1, SIG to D2. Fix the switch to the door frame and the magnet to the door, 10 mm or less apart when closed.",
+    "Wire the 16x2 LCD and its pot: RS D9, E D10, D4 D11, D5 D12, D6 A0, D7 A1, RW and VSS to GND_1, VDD to 5V, K to GND_2.",
+    "Upload door_counter.ino. Open the Serial Monitor at 9600 baud and move the magnet away from the switch: it prints the signal level.",
+    "The reed switch's signal level for 'magnet near' is not documented on the wiki. Set MAGNET_NEAR in the sketch to the level you read with the magnet near.",
+    "Open the door: the count goes up by one. The LCD also shows minutes since the last opening.",
+    "Power the board off and on: the count is still there because the sketch saves it to EEPROM."
+  ],
+  "code": {
+    "file": "code/nano_every_reed_door_counter/nano_every_reed_door_counter.ino",
+    "fqbn": "arduino:megaavr:nona4809",
+    "libraries": []
+  }
+}

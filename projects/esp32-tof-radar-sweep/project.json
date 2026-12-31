@@ -1,0 +1,41 @@
+{
+  "id": "esp32-tof-radar-sweep",
+  "title": "Time-of-flight radar sweep",
+  "summary": "A VL53L0X laser distance sensor rides on a servo that sweeps 180 degrees. Each sweep draws a distance profile on the OLED, and a button starts and stops the scan.",
+  "level": "advanced",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "pan", "id": "servo-sg90"},
+    {"ref": "dist", "id": "vl53l0x"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "btn", "id": "push-button"},
+    {"ref": "scanled", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "pan:VCC", "to": "J2_19"},
+    {"from": "pan:GND", "to": "J3_1"},
+    {"from": "pan:SIG", "to": "J3_2"},
+    {"from": "dist:VIN", "to": "J2_1"},
+    {"from": "dist:GND", "to": "J2_14"},
+    {"from": "dist:SCL", "to": "J3_3"},
+    {"from": "dist:SDA", "to": "J3_6"},
+    {"from": "oled:VIN", "to": "J2_1"},
+    {"from": "oled:GND", "to": "J3_7"},
+    {"from": "oled:SCL", "to": "J3_3"},
+    {"from": "oled:SDA", "to": "J3_6"},
+    {"from": "btn:1a", "to": "J3_11"},
+    {"from": "btn:2b", "to": "J3_1"},
+    {"from": "scanled:A", "to": "J2_9", "via": "220 Ohm"},
+    {"from": "scanled:K", "to": "J2_14"}
+  ],
+  "steps": [
+    "Mount the servo first. Its red wire goes to 5V (J2_19), brown or black to GND (J3_1), and the orange or yellow signal wire to GPIO23 (J3_2). Do not power the servo from the 3V3 pin.",
+    "Wire the VL53L0X: VIN to 3V3 (J2_1), GND to GND (J2_14), SCL to GPIO22 (J3_3), SDA to GPIO21 (J3_6). Leave XSHUT and GPIO open. Install Adafruit VL53L0X and Adafruit SSD1306 and Adafruit GFX Library.",
+    "Wire the OLED on the same bus (VIN to 3V3, SCL, SDA, GND to GND). Mount the sensor on the servo horn so its lens points straight out from the pivot.",
+    "Wire the button: one leg to GPIO17 (J3_11), the diagonal leg to GND (J3_1). Wire the scan LED: anode to GPIO25 (J2_9) through 220 Ohm, cathode to GND (J2_14).",
+    "Upload with ESP32 Dev Module (esp32:esp32:esp32). Press the button. The servo sweeps from 0 to 180 degrees and the OLED draws a bar for each angle: a tall bar means a far wall.",
+    "Hold a book in front of the sensor at about 20 cm. Its bar should drop to a short stub at that angle, and the sketch prints the nearest angle and distance on the Serial Monitor.",
+    "Next: the sensor reads one angle at a time, so a full sweep takes several seconds. Try 2 degree steps for a finer picture and see how long the sweep takes."
+  ],
+  "code": {"file": "code/esp32_tof_radar_sweep/esp32_tof_radar_sweep.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit_VL53L0X", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

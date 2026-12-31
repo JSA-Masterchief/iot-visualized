@@ -1,0 +1,27 @@
+{
+  "id": "esp32-pir-web-log",
+  "title": "Motion log on a web page",
+  "summary": "A Grove PIR motion sensor logs each movement with the time since boot. The ESP32 serves a page with the last ten events and a total count.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "pir", "id": "seeed-grove-digital-pir"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "pir:VCC", "to": "J2_1"},
+    {"from": "pir:GND", "to": "J3_1"},
+    {"from": "pir:SIG", "to": "J2_9"},
+    {"from": "lamp:A", "to": "J2_10", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J2_14"}
+  ],
+  "steps": [
+    "Wire the Grove PIR: VCC to 3V3 (J2_1), GND to GND (J3_1), and SIG to GPIO25 (J2_9). The module takes 3 to 5 V, so 3.3 V works, and its output is a 3.3 V signal.",
+    "Wire the LED: anode to GPIO26 (J2_10) through 220 Ohm, cathode to GND (J2_14). It lights for two seconds on each event.",
+    "Set WIFI_SSID and WIFI_PASS for your 2.4 GHz network. Upload with ESP32 Dev Module (esp32:esp32:esp32). No library is needed.",
+    "Wait a minute after power-on so the PIR settles, then wave a hand in front of it. The LED lights and the Serial Monitor prints the event.",
+    "Open the IP address from the Serial Monitor on a phone. The page lists the last ten events, each with how many seconds after boot it happened.",
+    "Next: the PIR does not count people, only movement events. Add a debounce so one walk past the sensor counts once, not many times."
+  ],
+  "code": {"file": "code/esp32_pir_web_log/esp32_pir_web_log.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

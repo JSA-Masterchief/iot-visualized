@@ -1,0 +1,46 @@
+{
+  "id": "esp32-rtc-minmax-station",
+  "title": "Weather station with min and max memory",
+  "summary": "A DS3231 clock stamps every reading. The ESP32 remembers the day's lowest and highest temperature, with the time each happened, and a button flips between three OLED pages.",
+  "level": "advanced",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "clock", "id": "ds3231"},
+    {"ref": "air", "id": "bme280"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "btn", "id": "push-button"},
+    {"ref": "alarm", "id": "led-5mm"},
+    {"ref": "buzz", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "clock:Vin", "to": "J2_1"},
+    {"from": "clock:GND", "to": "J2_14"},
+    {"from": "clock:SCL", "to": "J3_3"},
+    {"from": "clock:SDA", "to": "J3_6"},
+    {"from": "air:VIN", "to": "J2_1"},
+    {"from": "air:GND", "to": "J2_14"},
+    {"from": "air:SCK", "to": "J3_3"},
+    {"from": "air:SDI", "to": "J3_6"},
+    {"from": "oled:VIN", "to": "J2_1"},
+    {"from": "oled:GND", "to": "J3_7"},
+    {"from": "oled:SCL", "to": "J3_3"},
+    {"from": "oled:SDA", "to": "J3_6"},
+    {"from": "btn:1a", "to": "J3_11"},
+    {"from": "btn:2b", "to": "J3_1"},
+    {"from": "alarm:A", "to": "J2_12", "via": "220 Ohm"},
+    {"from": "alarm:K", "to": "J2_14"},
+    {"from": "buzz:PLUS", "to": "J2_15"},
+    {"from": "buzz:MINUS", "to": "J3_7"}
+  ],
+  "steps": [
+    "Wire the DS3231 clock to the I2C bus: Vin to 3V3 (J2_1), GND to GND (J2_14), SCL to GPIO22 (J3_3), SDA to GPIO21 (J3_6).",
+    "Add the BME280 and the OLED on the same four wires (3V3, GND, SCL, SDA). Leave the BME280 SDO pin open, so it answers at 0x77.",
+    "Wire the button: one leg to GPIO17 (J3_11), the diagonal leg to GND (J3_1). Wire the alarm LED: anode to GPIO14 (J2_12) through 220 Ohm, cathode to GND.",
+    "Wire the passive buzzer: PLUS to GPIO13 (J2_15), MINUS to GND (J3_7). A passive buzzer makes sound only when the pin switches at a tone frequency.",
+    "Install Adafruit SSD1306, Adafruit GFX Library and Adafruit BME280 Library, then upload with ESP32 Dev Module (esp32:esp32:esp32). Hold the button while the board starts to set the clock to the time your computer was when you compiled.",
+    "Check the clock on the first page. Wait a few minutes, then press the button to see the min and max page. The minimum and maximum only change after new samples arrive, so they stay the same between samples.",
+    "Heat the sensor with your hand. The alarm LED and buzzer switch on when the temperature passes HOT_C (30 C). Clear them by cooling the sensor or changing HOT_C.",
+    "Next: the minimum and maximum reset at midnight. Change the reset logic so it keeps a whole week instead of a day."
+  ],
+  "code": {"file": "code/esp32_rtc_minmax_station/esp32_rtc_minmax_station.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library", "Adafruit BME280 Library", "Adafruit Unified Sensor"]}
+}

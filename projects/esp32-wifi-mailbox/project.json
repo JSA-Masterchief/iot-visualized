@@ -1,0 +1,38 @@
+{
+  "id": "esp32-wifi-mailbox",
+  "title": "Wi-Fi mailbox alert",
+  "summary": "A reed switch on the mailbox flap counts each delivery. The ESP32 flashes a light, chirps, saves the count to flash, and serves a web page that shows the count and the time since the last delivery.",
+  "level": "advanced",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "flap", "id": "adafruit-reed-door-sensor"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "chirp", "id": "passive-buzzer"},
+    {"ref": "btn", "id": "push-button"},
+    {"ref": "oled", "id": "adafruit-oled-128x32-i2c"}
+  ],
+  "wiring": [
+    {"from": "flap:WIRE_A", "to": "J2_11"},
+    {"from": "flap:WIRE_B", "to": "J3_7"},
+    {"from": "lamp:A", "to": "J2_12", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "J2_14"},
+    {"from": "chirp:PLUS", "to": "J2_15"},
+    {"from": "chirp:MINUS", "to": "J3_1"},
+    {"from": "btn:1a", "to": "J3_11"},
+    {"from": "btn:2b", "to": "J3_1"},
+    {"from": "oled:VIN", "to": "J2_1"},
+    {"from": "oled:GND", "to": "J3_7"},
+    {"from": "oled:SCL", "to": "J3_3"},
+    {"from": "oled:SDA", "to": "J3_6"}
+  ],
+  "steps": [
+    "Fix the reed switch to the flap frame and the magnet to the flap, about 5 mm apart when the flap is shut. Connect one wire to GPIO27 (J2_11) and the other to GND (J3_7). The sketch turns on the internal pull-up.",
+    "Wire the lamp: anode to GPIO14 (J2_12) through 220 Ohm, cathode to GND (J2_14). Wire the chirp buzzer: PLUS to GPIO13 (J2_15), MINUS to GND (J3_1).",
+    "Wire the button: one leg to GPIO17 (J3_11), the diagonal leg to GND (J3_1). Wire the OLED: VIN to 3V3, GND, SCL to GPIO22 and SDA to GPIO21.",
+    "Set WIFI_SSID and WIFI_PASS for your 2.4 GHz network. Install Adafruit SSD1306 and Adafruit GFX Library, then upload with ESP32 Dev Module (esp32:esp32:esp32).",
+    "Open the IP address from the Serial Monitor in a browser. Close the flap, then open it: the magnet moves away and the count goes up by one, the lamp flashes and the chirp sounds.",
+    "Reset the count from the web page (the reset link) or with the button. The count is saved in flash, so it survives a reset.",
+    "Next: the web page can only be seen on your own network. Add a small status line that shows whether Wi-Fi is connected, and print a warning on the OLED when it is not."
+  ],
+  "code": {"file": "code/esp32_wifi_mailbox/esp32_wifi_mailbox.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

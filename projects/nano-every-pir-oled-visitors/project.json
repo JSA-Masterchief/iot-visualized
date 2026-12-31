@@ -1,0 +1,77 @@
+{
+  "id": "nano-every-pir-oled-visitors",
+  "title": "Visitor counter on an OLED",
+  "summary": "A PIR sensor counts visitors on a 128x32 OLED. A warm-up message shows while the sensor settles, and an LED lights while it sees movement.",
+  "level": "intermediate",
+  "board": "arduino-nano-every",
+  "parts": [
+    {
+      "ref": "pir",
+      "id": "hc-sr501"
+    },
+    {
+      "ref": "oled",
+      "id": "adafruit-oled-128x32-i2c"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "pir:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "pir:OUT",
+      "to": "D2"
+    },
+    {
+      "from": "pir:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "oled:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "oled:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "oled:SCL",
+      "to": "A5"
+    },
+    {
+      "from": "oled:SDA",
+      "to": "A4"
+    },
+    {
+      "from": "led:A",
+      "to": "D3",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the HC-SR501: VCC to 5V, OUT to D2, GND to GND_1. Adjust its two pots: the sensitivity for range and the time pot to about the shortest setting.",
+    "Wire the OLED: VIN to 5V, GND to GND_2, SCL to A5 and SDA to A4. Its address is 0x3C.",
+    "Wire the motion LED on D3 through 220 Ohm to GND_2.",
+    "Install Adafruit SSD1306 and Adafruit GFX Library. Upload visitor_counter.ino.",
+    "For the first minute the screen says Warming up. The PIR needs this time before it is reliable.",
+    "Walk across the sensor's view: the LED lights, the count goes up by one, and the screen shows the seconds since the last visitor.",
+    "Next: change HOLD_MS in the sketch so one visit that lasts a while counts only once."
+  ],
+  "code": {
+    "file": "code/nano_every_pir_oled_visitors/nano_every_pir_oled_visitors.ino",
+    "fqbn": "arduino:megaavr:nona4809",
+    "libraries": [
+      "Adafruit SSD1306",
+      "Adafruit GFX Library"
+    ]
+  }
+}

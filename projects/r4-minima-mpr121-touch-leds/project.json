@@ -1,0 +1,98 @@
+{
+  "id": "r4-minima-mpr121-touch-leds",
+  "title": "Touch pads toggle four LEDs",
+  "summary": "An MPR121 twelve-key touch board toggles four LEDs. Each new touch flips one LED on or off.",
+  "level": "intermediate",
+  "board": "arduino-uno-r4-minima",
+  "parts": [
+    {
+      "ref": "cap",
+      "id": "mpr121"
+    },
+    {
+      "ref": "l0",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l1",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l2",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "l3",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "cap:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "cap:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "cap:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "cap:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "l0:A",
+      "to": "D2",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "l0:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "l1:A",
+      "to": "D3",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "l1:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "l2:A",
+      "to": "D4",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "l2:K",
+      "to": "GND_2"
+    },
+    {
+      "from": "l3:A",
+      "to": "D5",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "l3:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the MPR121 to the board's SDA and SCL pins, VIN to 5V, GND to GND_1. Leave INT and ADDR unconnected.",
+    "Wire four LEDs on D2, D3, D4 and D5, each through 470 Ohm to GND_2. The R4 Minima gives 8 mA per pin, so 470 Ohm is the value to use.",
+    "Install Adafruit MPR121. Upload touch_toggle.ino and open the Serial Monitor at 115200 baud.",
+    "Tape a foil pad or a coin on electrodes E0 to E3 with a short wire, one per pad. The sketch uses E0 to E3 only.",
+    "Touch pad E0: its LED turns on. Touch it again: it turns off. Each pad toggles its own LED.",
+    "Next: change the threshold values in the sketch if the pads trigger on a light touch or need a firm press."
+  ],
+  "code": {
+    "file": "code/r4_minima_mpr121_touch_leds/r4_minima_mpr121_touch_leds.ino",
+    "fqbn": "arduino:renesas_uno:minima",
+    "libraries": [
+      "Adafruit MPR121"
+    ]
+  }
+}

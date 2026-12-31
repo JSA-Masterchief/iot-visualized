@@ -1,0 +1,75 @@
+{
+  "id": "nano-every-mpr121-chord-buzzer",
+  "title": "Touch pads that play notes",
+  "summary": "Three touch pads on an MPR121 play three notes on a buzzer. An LED blinks on each touch.",
+  "level": "intermediate",
+  "board": "arduino-nano-every",
+  "parts": [
+    {
+      "ref": "cap",
+      "id": "mpr121"
+    },
+    {
+      "ref": "buzz",
+      "id": "seeed-grove-buzzer"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "cap:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "cap:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "cap:SCL",
+      "to": "A5"
+    },
+    {
+      "from": "cap:SDA",
+      "to": "A4"
+    },
+    {
+      "from": "buzz:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "buzz:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "buzz:SIG",
+      "to": "D4"
+    },
+    {
+      "from": "led:A",
+      "to": "D5",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the MPR121 to the I2C pins: VIN to 5V, GND to GND_1, SCL to A5, SDA to A4. Leave its INT and ADDR pins unconnected.",
+    "Wire the buzzer: VCC to 5V, GND to GND_2, SIG to D4. Wire the LED on D5 through 220 Ohm to GND_2.",
+    "Install the Adafruit MPR121 library. Upload touch_notes.ino and open the Serial Monitor at 115200 baud.",
+    "Tape a piece of foil or a coin to each of electrodes E0, E1 and E2 with a wire, then touch it: the Serial Monitor prints which pad is touched.",
+    "Touch the E0 pad: a low note plays and the LED blinks. E1 plays a higher note and E2 the highest.",
+    "Next: add a fourth pad on E3 and a note for it in the sketch."
+  ],
+  "code": {
+    "file": "code/nano_every_mpr121_chord_buzzer/nano_every_mpr121_chord_buzzer.ino",
+    "fqbn": "arduino:megaavr:nona4809",
+    "libraries": [
+      "Adafruit MPR121"
+    ]
+  }
+}

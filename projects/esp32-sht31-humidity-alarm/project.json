@@ -1,0 +1,31 @@
+{
+  "id": "esp32-sht31-humidity-alarm",
+  "title": "Humidity alarm for a damp room",
+  "summary": "An SHT31 reads humidity and temperature. When the humidity stays above a limit for a while, a buzzer and an LED warn you, which helps catch a damp cellar or a leaking cupboard early.",
+  "level": "beginner",
+  "board": "lolin-d32",
+  "parts": [
+    {"ref": "th", "id": "sht31"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "th:VIN", "to": "3V3"},
+    {"from": "th:GND", "to": "GND_1"},
+    {"from": "th:SCL", "to": "22"},
+    {"from": "th:SDA", "to": "21"},
+    {"from": "buzz:PLUS", "to": "25"},
+    {"from": "buzz:MINUS", "to": "GND_2"},
+    {"from": "lamp:A", "to": "26", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the SHT31 breakout: VIN to 3V3, GND to GND (GND_1), SCL to GPIO22 and SDA to GPIO21. The breakout has pull-ups for the I2C bus.",
+    "Wire the buzzer: PLUS to GPIO25, MINUS to GND (GND_2). Wire the LED: anode to GPIO26 through 220 Ohm, cathode to GND.",
+    "Install Adafruit SHT31 Library. Upload with LOLIN D32 (esp32:esp32:d32). The Serial Monitor prints the temperature and the humidity every two seconds.",
+    "Breathe on the sensor or hold it over a steaming cup. The humidity climbs above HUMID_LIMIT (70 percent in the sketch). The alarm waits for 10 readings in a row before it sounds, so a single breath does not set it off.",
+    "Let the sensor dry out. The alarm stops only when the humidity drops below the limit minus 5 percent, so it does not chatter at the edge.",
+    "Next: a cellar or cupboard alarm needs a longer wait and a higher limit. Change HUMID_LIMIT and CONFIRM_READINGS to suit where you will use it."
+  ],
+  "code": {"file": "code/esp32_sht31_humidity_alarm/esp32_sht31_humidity_alarm.ino", "fqbn": "esp32:esp32:d32", "libraries": ["Adafruit SHT31 Library"]}
+}

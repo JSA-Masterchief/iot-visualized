@@ -1,0 +1,114 @@
+{
+  "id": "r4-minima-stepper-dial",
+  "title": "Rotary dial drives a stepper",
+  "summary": "Turn a rotary encoder and a 28BYJ-48 stepper turns the same way. The press button zeroes the position, and an LED is on while the motor moves.",
+  "level": "intermediate",
+  "board": "arduino-uno-r4-minima",
+  "parts": [
+    {
+      "ref": "enc",
+      "id": "rotary-encoder"
+    },
+    {
+      "ref": "uln",
+      "id": "uln2003a"
+    },
+    {
+      "ref": "step",
+      "id": "stepper-28byj48"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "enc:A",
+      "to": "D2"
+    },
+    {
+      "from": "enc:B",
+      "to": "D3"
+    },
+    {
+      "from": "enc:C",
+      "to": "GND_1"
+    },
+    {
+      "from": "enc:SW1",
+      "to": "D4"
+    },
+    {
+      "from": "enc:SW2",
+      "to": "GND_2"
+    },
+    {
+      "from": "uln:IN1",
+      "to": "D8"
+    },
+    {
+      "from": "uln:IN2",
+      "to": "D9"
+    },
+    {
+      "from": "uln:IN3",
+      "to": "D10"
+    },
+    {
+      "from": "uln:IN4",
+      "to": "D11"
+    },
+    {
+      "from": "uln:E",
+      "to": "GND_1"
+    },
+    {
+      "from": "uln:COM",
+      "to": "5V"
+    },
+    {
+      "from": "step:RED",
+      "to": "5V"
+    },
+    {
+      "from": "step:ORANGE",
+      "to": "uln:OUT1"
+    },
+    {
+      "from": "step:PINK",
+      "to": "uln:OUT2"
+    },
+    {
+      "from": "step:YELLOW",
+      "to": "uln:OUT3"
+    },
+    {
+      "from": "step:BLUE",
+      "to": "uln:OUT4"
+    },
+    {
+      "from": "led:A",
+      "to": "D12",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the encoder: A to D2, B to D3, C to GND_1, SW1 to D4, SW2 to GND_2.",
+    "Wire the ULN2003 driver: IN1 to D8, IN2 to D9, IN3 to D10, IN4 to D11, E to GND_1, COM to 5V.",
+    "Wire the 28BYJ-48: red to 5V, orange to OUT1, pink to OUT2, yellow to OUT3, blue to OUT4 on the driver.",
+    "Wire the moving LED on D12 through 470 Ohm to GND_2.",
+    "Upload dial_stepper.ino. Turn the knob: the stepper turns with it. One click moves a few half-steps.",
+    "If the motor buzzes but does not turn, the four coil wires are in the wrong order. Swap two of them, then try again.",
+    "Press the knob to set the zero point. The position is kept in the sketch only, so a reset goes back to zero."
+  ],
+  "code": {
+    "file": "code/r4_minima_stepper_dial/r4_minima_stepper_dial.ino",
+    "fqbn": "arduino:renesas_uno:minima",
+    "libraries": []
+  }
+}

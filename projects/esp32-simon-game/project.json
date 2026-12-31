@@ -1,0 +1,48 @@
+{
+  "id": "esp32-simon-game",
+  "title": "Simon memory game",
+  "summary": "Four coloured LEDs light up in a growing sequence, each with its own tone. Copy the sequence on the four buttons. Each round adds one more step, and a wrong press ends the game.",
+  "level": "intermediate",
+  "board": "sparkfun-thing-plus-esp32",
+  "parts": [
+    {"ref": "b1", "id": "push-button"},
+    {"ref": "b2", "id": "push-button"},
+    {"ref": "b3", "id": "push-button"},
+    {"ref": "b4", "id": "push-button"},
+    {"ref": "l1", "id": "led-5mm"},
+    {"ref": "l2", "id": "led-5mm"},
+    {"ref": "l3", "id": "led-5mm"},
+    {"ref": "l4", "id": "led-5mm"},
+    {"ref": "buzz", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "b1:1a", "to": "GPIO27"},
+    {"from": "b1:2b", "to": "GND"},
+    {"from": "b2:1a", "to": "GPIO33"},
+    {"from": "b2:2b", "to": "GND"},
+    {"from": "b3:1a", "to": "GPIO32"},
+    {"from": "b3:2b", "to": "GND"},
+    {"from": "b4:1a", "to": "GPIO21"},
+    {"from": "b4:2b", "to": "GND"},
+    {"from": "l1:A", "to": "GPIO14", "via": "220 Ohm"},
+    {"from": "l1:K", "to": "GND"},
+    {"from": "l2:A", "to": "A1", "via": "220 Ohm"},
+    {"from": "l2:K", "to": "GND"},
+    {"from": "l3:A", "to": "A0", "via": "220 Ohm"},
+    {"from": "l3:K", "to": "GND"},
+    {"from": "l4:A", "to": "A5", "via": "220 Ohm"},
+    {"from": "l4:K", "to": "GND"},
+    {"from": "buzz:PLUS", "to": "MOSI"},
+    {"from": "buzz:MINUS", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the four buttons, one leg each to GPIO27, GPIO33, GPIO32 and GPIO21, and the other legs to GND. The sketch turns on the pull-ups, so no resistors are needed.",
+    "Wire the four LEDs, each anode through 220 Ohm: red to GPIO14, yellow to A1 (GPIO25), green to A0 (GPIO26), blue to A5 (GPIO4). Cathodes to GND. Match the colours to the pad order in the sketch.",
+    "Wire the buzzer: PLUS to MOSI (GPIO18), MINUS to GND.",
+    "Upload with SparkFun Thing Plus ESP32 (esp32:esp32:esp32thing_plus). No library is needed. Press any button to start.",
+    "Watch the sequence: each light and tone plays in turn. Press the buttons in the same order. A correct round adds one step.",
+    "Make a mistake and the buzzer buzzes low and the game shows the score. Press any button to play again.",
+    "Next: make the sequence faster after every five rounds by lowering the STEP_MS value over time."
+  ],
+  "code": {"file": "code/esp32_simon_game/esp32_simon_game.ino", "fqbn": "esp32:esp32:esp32thing_plus", "libraries": []}
+}

@@ -1,0 +1,29 @@
+{
+  "id": "esp32-piezo-melody",
+  "title": "Two-button melody box",
+  "summary": "Two buttons play two different short tunes on a piezo disc. Press one to play a melody, the other to play a second one, and holding a button repeats it.",
+  "level": "beginner",
+  "board": "esp32-devkitm-1",
+  "parts": [
+    {"ref": "tune1", "id": "push-button"},
+    {"ref": "tune2", "id": "push-button"},
+    {"ref": "disc", "id": "piezo-disc-27mm"}
+  ],
+  "wiring": [
+    {"from": "tune1:1a", "to": "P19"},
+    {"from": "tune1:2b", "to": "P1"},
+    {"from": "tune2:1a", "to": "P15"},
+    {"from": "tune2:2b", "to": "P17"},
+    {"from": "disc:W1", "to": "P12", "via": "100 Ohm"},
+    {"from": "disc:W2", "to": "P34"}
+  ],
+  "steps": [
+    "Wire the first button: one leg to GPIO13 (P19), the diagonal leg to GND (P1). Wire the second button: one leg to GPIO14 (P15), the diagonal leg to GND (P17).",
+    "Wire the piezo disc: W1 to GPIO25 (P12) through 100 Ohm, W2 to GND (P34). The 100 Ohm protects the pin and makes the sound softer.",
+    "Upload with ESP32 Dev Module (esp32:esp32:esp32). No library is needed. The piezo is a passive part: it only sounds when the pin switches at a tone.",
+    "Press the first button. You hear the first tune. Press the second button for the second tune.",
+    "Hold a button down: the tune repeats until you let go.",
+    "Next: write your own tune in the table of notes. Frequencies in hertz are listed in the sketch: 523 is C5, 659 is E5 and 784 is G5."
+  ],
+  "code": {"file": "code/esp32_piezo_melody/esp32_piezo_melody.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

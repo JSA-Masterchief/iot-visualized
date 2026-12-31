@@ -1,0 +1,72 @@
+{
+  "id": "nano-every-ds3231-chime",
+  "title": "Hourly chime from a clock",
+  "summary": "A DS3231 clock makes a passive buzzer chime once for each hour, quietly at night. An LED flashes with the chime.",
+  "level": "intermediate",
+  "board": "arduino-nano-every",
+  "parts": [
+    {
+      "ref": "rtc",
+      "id": "ds3231"
+    },
+    {
+      "ref": "buzz",
+      "id": "passive-buzzer"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "rtc:Vin",
+      "to": "5V"
+    },
+    {
+      "from": "rtc:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "rtc:SCL",
+      "to": "A5"
+    },
+    {
+      "from": "rtc:SDA",
+      "to": "A4"
+    },
+    {
+      "from": "buzz:PLUS",
+      "to": "D3",
+      "via": "100 Ohm"
+    },
+    {
+      "from": "buzz:MINUS",
+      "to": "GND_1"
+    },
+    {
+      "from": "led:A",
+      "to": "D2",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_1"
+    }
+  ],
+  "steps": [
+    "Wire the DS3231 to A4 (SDA) and A5 (SCL), Vin to 5V, GND to GND_2. Put a CR1220 coin cell in the module.",
+    "Install the RTClib library. Uncomment the rtc.adjust line once, upload, then comment it out and upload again so the time is not reset at every start.",
+    "Wire the passive buzzer: PLUS to D3 through 100 Ohm (quieter and safer for the pin), MINUS to GND_1. Wire the flash LED on D2 through 220 Ohm to GND_1.",
+    "Upload hour_chime.ino. Wait for the next full hour: the buzzer chimes as many times as the hour (12 at noon and midnight).",
+    "Between 22:00 and 07:00 the chime stays silent; the LED still flashes so you can check it works.",
+    "Next: change QUIET_START and QUIET_END in the sketch to match your house."
+  ],
+  "code": {
+    "file": "code/nano_every_ds3231_chime/nano_every_ds3231_chime.ino",
+    "fqbn": "arduino:megaavr:nona4809",
+    "libraries": [
+      "RTClib"
+    ]
+  }
+}

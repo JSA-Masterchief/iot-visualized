@@ -1,0 +1,138 @@
+{
+  "id": "r4-minima-sht31-lcd20x4",
+  "title": "Humidity monitor with min and max",
+  "summary": "An SHT31 shows temperature and humidity on a 20x4 LCD, with the day's minimum and maximum. A button clears the record, and an alarm LED lights when the air gets too damp.",
+  "level": "advanced",
+  "board": "arduino-uno-r4-minima",
+  "parts": [
+    {
+      "ref": "sht",
+      "id": "sht31"
+    },
+    {
+      "ref": "lcd",
+      "id": "adafruit-lcd-20x4"
+    },
+    {
+      "ref": "ctr",
+      "id": "potentiometer"
+    },
+    {
+      "ref": "btn",
+      "id": "push-button"
+    },
+    {
+      "ref": "alarm",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "sht:VIN",
+      "to": "5V"
+    },
+    {
+      "from": "sht:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "sht:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "sht:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "btn:1a",
+      "to": "D8"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_3"
+    },
+    {
+      "from": "alarm:A",
+      "to": "D9",
+      "via": "470 Ohm"
+    },
+    {
+      "from": "alarm:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "lcd:VSS",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VDD",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:V0",
+      "to": "ctr:WIPER"
+    },
+    {
+      "from": "lcd:RS",
+      "to": "D12"
+    },
+    {
+      "from": "lcd:RW",
+      "to": "GND_2",
+      "tie": true
+    },
+    {
+      "from": "lcd:E",
+      "to": "D11"
+    },
+    {
+      "from": "lcd:D4",
+      "to": "D5"
+    },
+    {
+      "from": "lcd:D5",
+      "to": "D4"
+    },
+    {
+      "from": "lcd:D6",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:D7",
+      "to": "D2"
+    },
+    {
+      "from": "lcd:A",
+      "to": "5V",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "lcd:K",
+      "to": "GND_3"
+    },
+    {
+      "from": "ctr:CCW",
+      "to": "GND_2"
+    },
+    {
+      "from": "ctr:CW",
+      "to": "5V"
+    }
+  ],
+  "steps": [
+    "Wire the SHT31 to the board's SDA and SCL pins, VIN to 5V, GND to GND_1. Keep it away from the board's regulator.",
+    "Wire the 20x4 LCD and its pot: RS D12, E D11, D4 to D7 on D5, D4, D3, D2, RW and VSS to ground, backlight through 220 Ohm to 5V, K to GND_3.",
+    "Wire the reset button from D8 to GND_3 and the alarm LED on D9 through 470 Ohm to GND_3.",
+    "Install Adafruit SHT31 Library (it brings Adafruit BusIO). Upload humidity_min_max.ino.",
+    "The LCD shows the temperature and humidity, and their minimum and maximum since the last reset.",
+    "Breathe on the sensor: humidity rises, the maximum follows it up, and the alarm LED lights above 70 percent.",
+    "Press the button to clear the minimum and maximum. Turn the pot to set the LCD contrast."
+  ],
+  "code": {
+    "file": "code/r4_minima_sht31_lcd20x4/r4_minima_sht31_lcd20x4.ino",
+    "fqbn": "arduino:renesas_uno:minima",
+    "libraries": [
+      "Adafruit SHT31 Library"
+    ]
+  }
+}

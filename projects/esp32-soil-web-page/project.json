@@ -1,0 +1,28 @@
+{
+  "id": "esp32-soil-web-page",
+  "title": "Soil moisture on a web page",
+  "summary": "A capacitive soil sensor reads the moisture of a plant pot. The ESP32 turns the reading into a percentage and serves it on a web page that refreshes itself, with an LED that lights when the soil is dry.",
+  "level": "intermediate",
+  "board": "esp32-devkitm-1",
+  "parts": [
+    {"ref": "soil", "id": "dfrobot-capacitive-soil-sen0193"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "soil:GND_1", "to": "P1"},
+    {"from": "soil:VCC", "to": "P2"},
+    {"from": "soil:SIG", "to": "P3"},
+    {"from": "lamp:A", "to": "P12", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "P17"}
+  ],
+  "steps": [
+    "Wire the capacitive soil sensor: GND to GND (P1), VCC to 3V3 (P2), and SIG to GPIO36 (P3). GPIO36 is an input-only ADC pin, which is all this analog output needs.",
+    "Wire the LED: anode to GPIO25 (P12) through 220 Ohm, cathode to GND (P17).",
+    "Set WIFI_SSID and WIFI_PASS for your 2.4 GHz network. Upload with ESP32 Dev Module (esp32:esp32:esp32). No library is needed.",
+    "Hold the sensor in air and note the raw number on the Serial Monitor. Put the sensor's tip in a glass of water and note the second number. Set DRY_RAW and WET_RAW to those two values.",
+    "Open the IP address from the Serial Monitor on a phone. The page shows the moisture as a percentage. Water the plant and refresh: the number rises.",
+    "The LED lights when the moisture is under DRY_PERCENT (30 in the sketch).",
+    "Next: keep the sensor's electronics out of the soil. Only the metal part goes in the pot, up to the line marked on the board."
+  ],
+  "code": {"file": "code/esp32_soil_web_page/esp32_soil_web_page.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}
