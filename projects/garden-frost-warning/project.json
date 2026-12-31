@@ -1,0 +1,36 @@
+{
+  "id": "garden-frost-warning",
+  "title": "Garden frost warning",
+  "summary": "A waterproof DS18B20 probe reads the air temperature in the garden. Set the frost level with a knob, and an LED and buzzer warn you when it drops to that level and stay on until it has warmed a little.",
+  "level": "intermediate",
+  "board": "arduino-nano",
+  "parts": [
+    {"ref": "probe", "id": "ds18b20"},
+    {"ref": "dial", "id": "potentiometer"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "probe:VDD", "to": "5V"},
+    {"from": "probe:GND", "to": "GND_1"},
+    {"from": "probe:DQ", "to": "D2"},
+    {"from": "probe:DQ", "to": "5V", "via": "4.7 kOhm"},
+    {"from": "dial:CCW", "to": "GND_1"},
+    {"from": "dial:WIPER", "to": "A0"},
+    {"from": "dial:CW", "to": "5V"},
+    {"from": "buzz:PLUS", "to": "D8"},
+    {"from": "buzz:MINUS", "to": "GND_2"},
+    {"from": "lamp:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the DS18B20 probe: VDD (red) to 5V, GND (black) to GND_1, and the data wire to D2. Add the 4.7 kOhm pull-up between the data wire and 5V. Without it every reading is -127 C or 85 C.",
+    "Wire the knob: CCW end to GND_1, wiper to A0, CW end to 5V. It sets the frost level from 0 to 5 C.",
+    "Wire the passive buzzer (+ to D8, - to GND_2) and the warning LED (anode through 220 Ohm to D9, cathode to GND_2).",
+    "Upload garden_frost_warning.ino and open the Serial Monitor at 9600 baud. Each line gives the temperature, the alarm level set by the knob and the state.",
+    "Hold the probe in your hand and watch the temperature rise. Turn the knob up above the reading: the LED lights, the buzzer chirps every 10 seconds and the monitor says FROST WARNING.",
+    "Let the probe warm up by more than 0.5 C above the level: the warning clears by itself. The half-degree gap (hysteresis) stops the alarm from flickering when the temperature sits right on the level.",
+    "Try: keep the probe sealed in a plastic bag or tube, away from direct sun, so it reads the air and not your hand. If the monitor shows 85.0 C at power-up, that is the sensor's reset value; the code ignores it."
+  ],
+  "code": {"file": "code/garden_frost_warning/garden_frost_warning.ino", "fqbn": "arduino:avr:nano", "libraries": ["OneWire", "DallasTemperature"]}
+}

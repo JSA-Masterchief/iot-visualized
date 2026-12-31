@@ -1,0 +1,34 @@
+{
+  "id": "rock-paper-scissors-lcd",
+  "title": "Rock, paper, scissors vs the Uno",
+  "summary": "Press one of three buttons to play rock, paper or scissors. The Uno picks at random, the LCD shows both choices, and a running score tracks who wins.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "rock", "id": "push-button"},
+    {"ref": "paper", "id": "push-button"},
+    {"ref": "scissors", "id": "push-button"},
+    {"ref": "lcd", "id": "joyit-lcd16x2"}
+  ],
+  "wiring": [
+    {"from": "rock:1a", "to": "D2"},
+    {"from": "rock:2b", "to": "GND_1"},
+    {"from": "paper:1a", "to": "D3"},
+    {"from": "paper:2b", "to": "GND_1"},
+    {"from": "scissors:1a", "to": "D4"},
+    {"from": "scissors:2b", "to": "GND_1"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_2"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"}
+  ],
+  "steps": [
+    "Wire the three buttons: rock to D2, paper to D3, scissors to D4. Each one has its other leg, from the opposite pair, on GND_1. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Wire the LCD on the I2C pins: VCC to 5V, GND to GND_2, SDA to SDA, SCL to SCL.",
+    "Upload rock_paper_scissors_lcd.ino. The LCD shows Rock, paper, scissors and Score 0 - 0.",
+    "Press a button to play. The LCD first shows your choice and the Uno's choice for 1.5 seconds, then shows You win!, CPU wins! or Draw! and the score for 1.5 seconds before it returns to Press to play.",
+    "Play ten rounds. Notice that the Uno's choice is random, so there is no pattern to learn. The code seeds the random number from the time of your press, which is why it feels unpredictable.",
+    "Try: change the code so the first to three wins ends the match, and the LCD shows Match over. Or add a fourth button on D5 to reset the score."
+  ],
+  "code": {"file": "code/rock_paper_scissors_lcd/rock_paper_scissors_lcd.ino", "fqbn": "arduino:avr:uno", "libraries": ["LiquidCrystal I2C"]}
+}

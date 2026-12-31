@@ -1,0 +1,29 @@
+{
+  "id": "nano-tap-tempo-led",
+  "title": "Tap tempo light",
+  "summary": "Tap a button in time with a song. The Nano averages your last few taps, then flashes an LED and clicks a buzzer on every beat, and it prints the tempo in beats per minute.",
+  "level": "beginner",
+  "board": "arduino-nano",
+  "parts": [
+    {"ref": "tap", "id": "push-button"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "click", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "tap:1a", "to": "D2"},
+    {"from": "tap:2b", "to": "GND_1"},
+    {"from": "lamp:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"},
+    {"from": "click:PLUS", "to": "D8"},
+    {"from": "click:MINUS", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the tap button: one leg to D2, a leg from the opposite pair to GND_1. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Wire the LED: anode through 220 Ohm to D9, cathode to GND_2. Wire the passive buzzer: + to D8, - to GND_2.",
+    "Upload nano_tap_tempo_led.ino and open the Serial Monitor at 9600 baud. Nothing happens until you tap twice.",
+    "Tap twice, at the speed of a steady beat. The LED starts flashing and the buzzer clicks on each beat, and the monitor shows the tempo in BPM.",
+    "Tap four or more times. The tempo is the average of your last four gaps, so the number settles and the beat steadies. Start a new tap after a pause of more than two seconds to begin a fresh count.",
+    "Try: change TAPS_TO_AVERAGE to 2 for a quick response, or 8 for a steadier one. The beat stops on its own after eight seconds with no taps, and the tempo is kept until you tap again."
+  ],
+  "code": {"file": "code/nano_tap_tempo_led/nano_tap_tempo_led.ino", "fqbn": "arduino:avr:nano", "libraries": []}
+}

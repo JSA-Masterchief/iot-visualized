@@ -1,0 +1,40 @@
+{
+  "id": "washer-done-vibration",
+  "title": "Washing machine done detector",
+  "summary": "A vibration sensor on the washer tells when the machine is running. Once it has been still for three minutes, the LCD says DONE, the buzzer beeps and the LED blinks until you press the acknowledge button.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "vib", "id": "seeed-grove-vibration-sw420"},
+    {"ref": "lcd", "id": "joyit-lcd16x2"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "ack", "id": "push-button"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "vib:VCC", "to": "5V"},
+    {"from": "vib:GND", "to": "GND_1"},
+    {"from": "vib:SIG", "to": "D2"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_2"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"},
+    {"from": "buzz:PLUS", "to": "D8"},
+    {"from": "buzz:MINUS", "to": "GND_2"},
+    {"from": "ack:1a", "to": "D4"},
+    {"from": "ack:2b", "to": "GND_3"},
+    {"from": "lamp:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_3"}
+  ],
+  "steps": [
+    "Wire the vibration sensor (Grove cable): VCC to 5V, GND to GND_1, SIG to D2.",
+    "Wire the LCD on the I2C pins: VCC to 5V, GND to GND_2, SDA to SDA, SCL to SCL.",
+    "Wire the acknowledge button: one leg to D4, a leg from the other pair (diagonally opposite) to GND_3. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Wire the buzzer (+ to D8, - to GND_2) and the LED (anode through 220 Ohm to D9, cathode to GND_3).",
+    "Upload washer_done_vibration.ino. For testing, set QUIET_MS to 15000 (15 seconds) so you do not wait three minutes. The LCD shows Washer idle.",
+    "Shake the sensor by hand. Within a second or two the LCD should switch to Washer running with a timer. Stop shaking: after QUIET_MS of stillness it shows DONE, the buzzer beeps and the LED blinks. Press the button and it goes back to idle.",
+    "Set QUIET_MS back to 180000 (three minutes) and mount the sensor on a rigid part of the machine's top or back panel, with tape, away from the drum, the water and the moving door. Keep the wires clear of moving parts.",
+    "Try: the sensor reacts to tilt as well as shaking, so a bumped table can start a false run. Raise MIN_EDGES if that happens. Also expect a false DONE if the machine pauses longer than QUIET_MS in the middle of a cycle, such as a long soak."
+  ],
+  "code": {"file": "code/washer_done_vibration/washer_done_vibration.ino", "fqbn": "arduino:avr:uno", "libraries": ["LiquidCrystal I2C"]}
+}

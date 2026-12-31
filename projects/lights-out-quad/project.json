@@ -1,0 +1,51 @@
+{
+  "id": "lights-out-quad",
+  "title": "Lights Out with four lights",
+  "summary": "Four LEDs in a row start in a random mix. Each button flips its own light and the two next to it, and the puzzle is solved when every light is off. The LCD counts your moves.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "b1", "id": "push-button"},
+    {"ref": "b2", "id": "push-button"},
+    {"ref": "b3", "id": "push-button"},
+    {"ref": "b4", "id": "push-button"},
+    {"ref": "l1", "id": "led-5mm"},
+    {"ref": "l2", "id": "led-5mm"},
+    {"ref": "l3", "id": "led-5mm"},
+    {"ref": "l4", "id": "led-5mm"},
+    {"ref": "lcd", "id": "joyit-lcd16x2"}
+  ],
+  "wiring": [
+    {"from": "b1:1a", "to": "D2"},
+    {"from": "b1:2b", "to": "GND_1"},
+    {"from": "b2:1a", "to": "D3"},
+    {"from": "b2:2b", "to": "GND_1"},
+    {"from": "b3:1a", "to": "D4"},
+    {"from": "b3:2b", "to": "GND_1"},
+    {"from": "b4:1a", "to": "D5"},
+    {"from": "b4:2b", "to": "GND_1"},
+    {"from": "l1:A", "to": "D8", "via": "220 Ohm"},
+    {"from": "l1:K", "to": "GND_2"},
+    {"from": "l2:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "l2:K", "to": "GND_2"},
+    {"from": "l3:A", "to": "D10", "via": "220 Ohm"},
+    {"from": "l3:K", "to": "GND_2"},
+    {"from": "l4:A", "to": "D11", "via": "220 Ohm"},
+    {"from": "l4:K", "to": "GND_2"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_2"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"}
+  ],
+  "steps": [
+    "Wire the four buttons: each one has a leg to its pin (b1 to D2, b2 to D3, b3 to D4, b4 to D5) and a leg from the other pair to GND_1. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Wire the four LEDs in a row: each anode goes through a 220 Ohm resistor to D8, D9, D10 and D11, and each cathode goes to GND_2. The LED order matches the button order.",
+    "Wire the LCD on the I2C pins: VCC to 5V, GND to GND_2, SDA to SDA, SCL to SCL.",
+    "Upload lights_out_quad.ino. Some lights start on and the LCD shows Moves: 0 and the lights as 1 and 0 digits.",
+    "Press button 1. Light 1 and light 2 change. Press button 2, then 3, and watch which lights flip: each press changes the chosen light and its neighbours.",
+    "Turn every light off to solve the puzzle. The LCD says Solved in N and a new puzzle starts after three seconds. Solutions take a few presses if you think about the pattern, not at random.",
+    "Hold all four buttons together for one second to start a new puzzle at any time.",
+    "Try: change SCRAMBLE_STEPS to make the start easier or harder. If a button double-counts a press, raise DEBOUNCE_MS."
+  ],
+  "code": {"file": "code/lights_out_quad/lights_out_quad.ino", "fqbn": "arduino:avr:uno", "libraries": ["LiquidCrystal I2C"]}
+}

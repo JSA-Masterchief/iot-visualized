@@ -1,0 +1,32 @@
+{
+  "id": "debounce-demo-lcd",
+  "title": "Button bounce, seen on an LCD",
+  "summary": "Count every raw change of a button next to a debounced count. The gap between the two numbers shows how much a mechanical contact bounces, and why code needs a debounce.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "btn", "id": "push-button"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "lcd", "id": "joyit-lcd16x2"}
+  ],
+  "wiring": [
+    {"from": "btn:1a", "to": "D2"},
+    {"from": "btn:2b", "to": "GND_1"},
+    {"from": "lamp:A", "to": "D8", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_2"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"}
+  ],
+  "steps": [
+    "Wire the button: one leg to D2, a leg from the opposite pair to GND_1. The code uses INPUT_PULLUP, so a press reads LOW. Wire the LED: anode through 220 Ohm to D8, cathode to GND_2.",
+    "Wire the LCD on the I2C pins: VCC to 5V, GND to GND_2, SDA to SDA, SCL to SCL.",
+    "Upload debounce_demo_lcd.ino. The LCD shows two counts, Raw and Debounced, both at 0. The LED follows the debounced button.",
+    "Press the button slowly and firmly, ten times. The two numbers should match or differ by one or two. Now tap it quickly and lightly: the raw count often jumps by several presses for one tap. That extra count is contact bounce.",
+    "Change DEBOUNCE_MS to 0 and upload again. The debounced count now copies the raw count, bounces and all, so the LED flickers with the button.",
+    "Set DEBOUNCE_MS back to 25 (a typical value for a tactile switch). Try 5 ms and 100 ms: too short lets bounces through, and too long makes a fast double-press count as one.",
+    "Try: change the code to count only the rising edge (the release) instead of the press, and see whether the two counts match. Explain to yourself why the code checks the level for a whole DEBOUNCE_MS before believing it."
+  ],
+  "code": {"file": "code/debounce_demo_lcd/debounce_demo_lcd.ino", "fqbn": "arduino:avr:uno", "libraries": ["LiquidCrystal I2C"]}
+}

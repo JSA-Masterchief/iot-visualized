@@ -1,0 +1,38 @@
+{
+  "id": "nano-elevator-floor-sim",
+  "title": "Elevator floor simulator",
+  "summary": "A four-floor lift on a 4-digit display. Up and down buttons pick the target floor, the car moves one floor at a time with a dot showing it is moving, and the doors open with a chime on arrival.",
+  "level": "advanced",
+  "board": "arduino-nano",
+  "parts": [
+    {"ref": "disp", "id": "adafruit-7seg-backpack-0-56-qt"},
+    {"ref": "up", "id": "push-button"},
+    {"ref": "down", "id": "push-button"},
+    {"ref": "door", "id": "led-5mm"},
+    {"ref": "chime", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "disp:VCC", "to": "5V"},
+    {"from": "disp:GND", "to": "GND_1"},
+    {"from": "disp:SDA", "to": "A4"},
+    {"from": "disp:SCL", "to": "A5"},
+    {"from": "up:1a", "to": "D2"},
+    {"from": "up:2b", "to": "GND_2"},
+    {"from": "down:1a", "to": "D3"},
+    {"from": "down:2b", "to": "GND_2"},
+    {"from": "door:A", "to": "D8", "via": "220 Ohm"},
+    {"from": "door:K", "to": "GND_2"},
+    {"from": "chime:PLUS", "to": "D9"},
+    {"from": "chime:MINUS", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the 7-segment backpack on the Nano's I2C pins: VCC to 5V, GND to GND_1, SDA to A4, SCL to A5. On a Nano, A4 and A5 are the I2C pins, so the analog reading is not available on them.",
+    "Wire the up button (D2) and the down button (D3). Each one has its other leg, from the opposite pair, on GND_2. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Wire the door LED (anode through 220 Ohm to D8, cathode to GND_2) and the chime (+ to D9, - to GND_2).",
+    "Upload nano_elevator_floor_sim.ino. The display shows 0 on both sides: the target floor is on the left digit and the car's floor is on the right digit.",
+    "Press up twice. The left digit shows 2. The car starts moving: the decimal point lights on the right digit, and the floor number counts up once every 1.5 seconds.",
+    "On arrival the door LED lights for two seconds and the chime plays, then the car is idle again. Press down to go back to floor 0.",
+    "Try: change TOP_FLOOR to 5 for a taller building (the display still shows one digit per floor, so use digits up to 9), or change MOVE_MS to make the car faster. The car keeps one target: each press moves it by one floor, so pressing up or down while the car is moving changes where it stops."
+  ],
+  "code": {"file": "code/nano_elevator_floor_sim/nano_elevator_floor_sim.ino", "fqbn": "arduino:avr:nano", "libraries": ["Adafruit LED Backpack Library", "Adafruit GFX Library"]}
+}

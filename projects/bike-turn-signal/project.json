@@ -1,0 +1,42 @@
+{
+  "id": "bike-turn-signal",
+  "title": "Bike turn signal with hazards",
+  "summary": "Left and right buttons run a chasing arrow of LEDs, the arrow cancels itself after ten seconds the way a steering wheel would, and a hazard button flashes all four LEDs together.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "left", "id": "push-button"},
+    {"ref": "right", "id": "push-button"},
+    {"ref": "hazard", "id": "push-button"},
+    {"ref": "l1", "id": "led-5mm"},
+    {"ref": "l2", "id": "led-5mm"},
+    {"ref": "r1", "id": "led-5mm"},
+    {"ref": "r2", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "left:1a", "to": "D2"},
+    {"from": "left:2b", "to": "GND_1"},
+    {"from": "right:1a", "to": "D3"},
+    {"from": "right:2b", "to": "GND_1"},
+    {"from": "hazard:1a", "to": "D4"},
+    {"from": "hazard:2b", "to": "GND_1"},
+    {"from": "l1:A", "to": "D8", "via": "220 Ohm"},
+    {"from": "l1:K", "to": "GND_2"},
+    {"from": "l2:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "l2:K", "to": "GND_2"},
+    {"from": "r1:A", "to": "D10", "via": "220 Ohm"},
+    {"from": "r1:K", "to": "GND_2"},
+    {"from": "r2:A", "to": "D11", "via": "220 Ohm"},
+    {"from": "r2:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the three buttons: left to D2, right to D3 and hazard to D4. Each has its other leg, from the opposite pair, on GND_1. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Wire the left arrow: l1 anode through 220 Ohm to D8, l2 anode through 220 Ohm to D9. Wire the right arrow: r1 to D10 and r2 to D11, each through 220 Ohm. All four cathodes go to GND_2. Put l1 at the outer end of the left arrow and r2 at the outer end of the right arrow.",
+    "Upload bike_turn_signal.ino. All LEDs stay dark until you press a button.",
+    "Press left: the left arrow lights outer first, then both LEDs, then all go dark, and it repeats. Press left again to cancel. Pressing right while left is on switches to the right arrow.",
+    "Press hazard: all four LEDs blink together. Press hazard again to stop.",
+    "Leave the left signal on and wait. After SELF_CANCEL_MS (ten seconds) it turns itself off, like a steering wheel returning to straight.",
+    "Try: change STEP_MS to make the blink faster or slower, or change SELF_CANCEL_MS. The chase is a three-step pattern in the step counter, so you can change the pattern there."
+  ],
+  "code": {"file": "code/bike_turn_signal/bike_turn_signal.ino", "fqbn": "arduino:avr:uno", "libraries": []}
+}

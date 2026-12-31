@@ -1,0 +1,30 @@
+{
+  "id": "torch-mode-button",
+  "title": "Torch with four modes",
+  "summary": "One button cycles a torch through steady, breathing, strobe, SOS and off. A knob sets how bright it gets, and the LED is driven with PWM so every mode is smooth.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "mode", "id": "push-button"},
+    {"ref": "dim", "id": "potentiometer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "mode:1a", "to": "D2"},
+    {"from": "mode:2b", "to": "GND_1"},
+    {"from": "dim:CCW", "to": "GND_2"},
+    {"from": "dim:WIPER", "to": "A0"},
+    {"from": "dim:CW", "to": "5V"},
+    {"from": "lamp:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_1"}
+  ],
+  "steps": [
+    "Wire the mode button: one leg to D2, a leg from the opposite pair to GND_1. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Wire the knob: CCW end to GND_2, wiper to A0, CW end to 5V. It sets the brightness of the torch.",
+    "Wire the LED: anode through 220 Ohm to D9 (a PWM pin, marked with a tilde on the Uno), cathode to GND_1.",
+    "Upload torch_mode_button.ino and open the Serial Monitor at 9600 baud. It starts in steady mode. Turn the knob: the LED gets brighter and dimmer.",
+    "Press the button. Each press moves to the next mode and prints its name: breathing (slow fade in and out), strobe (fast flashes), SOS (three short, three long, three short) and off.",
+    "Try: change the SOS pattern in the sos array to spell your own name in Morse, one entry per element (odd entries are the gaps). The unit is set by UNIT_MS. Keep the pattern at an even number of entries, starting with a light."
+  ],
+  "code": {"file": "code/torch_mode_button/torch_mode_button.ino", "fqbn": "arduino:avr:uno", "libraries": []}
+}

@@ -1,0 +1,43 @@
+{
+  "id": "maze-matrix-joystick",
+  "title": "Joystick maze on an 8x8 matrix",
+  "summary": "Steer a dot through a walled maze drawn on an 8x8 LED matrix with a joystick. An LCD counts your moves and time, a button loads the next maze, and a buzzer sounds at the exit.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "stick", "id": "joyit-ky-023"},
+    {"ref": "matrix", "id": "adafruit-mini-8x8-backpack"},
+    {"ref": "lcd", "id": "joyit-lcd16x2"},
+    {"ref": "reset", "id": "push-button"},
+    {"ref": "buzz", "id": "passive-buzzer"}
+  ],
+  "wiring": [
+    {"from": "stick:VCC", "to": "5V"},
+    {"from": "stick:GND", "to": "GND_1"},
+    {"from": "stick:VRX", "to": "A0"},
+    {"from": "stick:VRY", "to": "A1"},
+    {"from": "matrix:VCC", "to": "5V"},
+    {"from": "matrix:GND", "to": "GND_1"},
+    {"from": "matrix:SDA", "to": "SDA"},
+    {"from": "matrix:SCL", "to": "SCL"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_3"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"},
+    {"from": "reset:1a", "to": "D4"},
+    {"from": "reset:2b", "to": "GND_3"},
+    {"from": "buzz:PLUS", "to": "D8"},
+    {"from": "buzz:MINUS", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the two I2C modules in parallel on the Uno's SDA and SCL pins: the 8x8 backpack and the LCD both take VCC to 5V and GND to GND_1 (or GND_3 for the LCD). They have different addresses (0x70 and 0x27), so they can share the bus.",
+    "Wire the KY-023 joystick: VCC to 5V, GND to GND_1, VRX to A0, VRY to A1. Leave its SW pin unused.",
+    "Wire the reset button: one leg to D4, a leg from the other pair (diagonally opposite) to GND_3. The code uses INPUT_PULLUP, so a press reads LOW. Wire the passive buzzer: + to D8, - to GND_2.",
+    "Upload maze_matrix_joystick.ino. The matrix should show the walls of maze 1 with a lit dot at the top-left corner, and the LCD shows Maze 1, moves 0 and the time.",
+    "Push the stick to the left, right, up and down. Each push moves the dot one square. If up moves the dot down, change the sign of dy in readStick(); if left and right are swapped, change the sign of dx. Your module's centre may read a few counts away from 512, so check the raw values in the Serial Monitor at 9600 baud if the dot drifts.",
+    "Walk to the exit in the bottom-right corner. The buzzer plays two tones, the LCD shows the number of moves, and maze 2 loads after two seconds. Walls are lit and the exit blinks.",
+    "Press the button at any time to skip to the next maze. If the LCD shows only blocks or stays blank, turn the contrast pot on the back of the module; if it still stays blank, try address 0x3F.",
+    "Try: change MOVE_DELAY to make the dot faster or slower, or add a fourth entry to MAZES. Check it with a path search before you upload, or a dead end may be unsolvable."
+  ],
+  "code": {"file": "code/maze_matrix_joystick/maze_matrix_joystick.ino", "fqbn": "arduino:avr:uno", "libraries": ["Adafruit LED Backpack Library", "Adafruit GFX Library", "LiquidCrystal I2C"]}
+}

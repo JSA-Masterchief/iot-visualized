@@ -1,0 +1,35 @@
+{
+  "id": "nano-coop-door-dusk",
+  "title": "Coop door opens at dawn, closes at dusk",
+  "summary": "A light sensor decides when it is day. A servo lifts the coop door at dawn and drops it at dusk, with two light levels so it does not flap back and forth, and a button to open or close it by hand.",
+  "level": "intermediate",
+  "board": "arduino-nano",
+  "parts": [
+    {"ref": "light", "id": "seeed-grove-light-sensor"},
+    {"ref": "door", "id": "servo-sg90"},
+    {"ref": "override", "id": "push-button"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "light:VCC", "to": "5V"},
+    {"from": "light:GND", "to": "GND_1"},
+    {"from": "light:SIG", "to": "A0"},
+    {"from": "door:GND", "to": "GND_2"},
+    {"from": "door:VCC", "to": "5V"},
+    {"from": "door:SIG", "to": "D9"},
+    {"from": "override:1a", "to": "D2"},
+    {"from": "override:2b", "to": "GND_2"},
+    {"from": "lamp:A", "to": "D8", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the light sensor: VCC to 5V, GND to GND_1, SIG to A0. Wire the door servo: brown to GND_2, red to 5V, orange to D9. Mount the servo so that its arm lifts a lightweight door, such as a card flap, and check the travel by hand first.",
+    "Wire the override button: one leg to D2, a leg from the opposite pair to GND_2. Wire the indicator LED: anode through 220 Ohm to D8, cathode to GND_2. The LED is on while the door is open.",
+    "Upload nano_coop_door_dusk.ino and open the Serial Monitor at 9600 baud. Each line shows the averaged light reading and whether the code thinks it is day or night.",
+    "Shine a torch on the sensor, then cover it with your hand. Note the reading in each case. If the bright reading is lower than the dark one, your module reads the other way: swap the two comparisons in the code.",
+    "Set DAY_LEVEL a little below the bright reading and NIGHT_LEVEL a little above the dark reading (with a sensor that reads high in the light). The gap between them is the hysteresis, so the door does not flap at dusk.",
+    "Cover the sensor: after a moment the door closes and the LED goes out. Uncover it: the door opens. Press the override button at any time to move the door by hand; the next dawn or dusk takes over again.",
+    "Try: keep fingers and animals clear of the door when it moves. The servo is strong enough to pinch. Add a delay after each move, so a shadow cast by a passing animal does not close the door by mistake."
+  ],
+  "code": {"file": "code/nano_coop_door_dusk/nano_coop_door_dusk.ino", "fqbn": "arduino:avr:nano", "libraries": []}
+}

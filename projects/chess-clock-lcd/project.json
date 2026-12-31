@@ -1,0 +1,45 @@
+{
+  "id": "chess-clock-lcd",
+  "title": "Two-player chess clock",
+  "summary": "Two players get five minutes each. Press your button to end your turn and start the other clock, see whose time is running on the LCD and the LEDs, and the buzzer sounds when someone runs out of time.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "pa", "id": "push-button"},
+    {"ref": "pb", "id": "push-button"},
+    {"ref": "reset", "id": "push-button"},
+    {"ref": "ledA", "id": "led-5mm"},
+    {"ref": "ledB", "id": "led-5mm"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "lcd", "id": "joyit-lcd16x2"}
+  ],
+  "wiring": [
+    {"from": "pa:1a", "to": "D2"},
+    {"from": "pa:2b", "to": "GND_1"},
+    {"from": "pb:1a", "to": "D3"},
+    {"from": "pb:2b", "to": "GND_1"},
+    {"from": "reset:1a", "to": "D4"},
+    {"from": "reset:2b", "to": "GND_1"},
+    {"from": "ledA:A", "to": "D8", "via": "220 Ohm"},
+    {"from": "ledA:K", "to": "GND_2"},
+    {"from": "ledB:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "ledB:K", "to": "GND_2"},
+    {"from": "buzz:PLUS", "to": "D10"},
+    {"from": "buzz:MINUS", "to": "GND_2"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_2"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"}
+  ],
+  "steps": [
+    "Wire player A's button to D2 and player B's button to D3, each with its other leg (from the opposite pair) on GND_1. Wire the reset button to D4 the same way. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Wire the two LEDs: each anode through 220 Ohm to D8 (player A) and D9 (player B), cathodes to GND_2. The LED of the side whose clock runs lights up.",
+    "Wire the passive buzzer: + to D10, - to GND_2. It sounds when someone's time runs out.",
+    "Wire the LCD on the I2C pins: VCC to 5V, GND to GND_2, SDA to SDA, SCL to SCL.",
+    "Upload chess_clock_lcd.ino. Both clocks show 05:00. Press A once to start A's clock: the LCD shows << next to A and LED A lights.",
+    "Player A presses A again when finished, which starts B's clock. Pressing a button that is not your turn does nothing. The clock keeps the time left for each side between turns.",
+    "Let a clock run to zero. The LCD says the side ran out, and the buzzer sounds once a second until you press reset. The reset button restarts both clocks at any time.",
+    "Try: change TIME_EACH_MS for a different time control (for example 180000 for three minutes). The clock works in milliseconds, so keep the value as a whole number of milliseconds."
+  ],
+  "code": {"file": "code/chess_clock_lcd/chess_clock_lcd.ino", "fqbn": "arduino:avr:uno", "libraries": ["LiquidCrystal I2C"]}
+}

@@ -1,0 +1,32 @@
+{
+  "id": "morse-decoder-lcd",
+  "title": "Morse decoder on an LCD",
+  "summary": "Tap a key in Morse code. Short presses become dots and long presses become dashes, a pause ends a letter, and the LCD shows the text as you send it.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "key", "id": "push-button"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "lcd", "id": "joyit-lcd16x2"}
+  ],
+  "wiring": [
+    {"from": "key:1a", "to": "D2"},
+    {"from": "key:2b", "to": "GND_1"},
+    {"from": "buzz:PLUS", "to": "D8"},
+    {"from": "buzz:MINUS", "to": "GND_2"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_3"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"}
+  ],
+  "steps": [
+    "Wire the key: one leg to D2, a leg from the other pair (diagonally opposite) to GND_1. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Wire the buzzer: + to D8, - to GND_2. It gives a sidetone while the key is down, so you can hear the timing.",
+    "Wire the LCD on the I2C pins: VCC to 5V, GND to GND_3, SDA to SDA, SCL to SCL.",
+    "Upload morse_decoder_lcd.ino. The LCD shows Morse decoder for a second, then a blank screen with now: on the second line.",
+    "Send SOS: three short taps, three long holds, three short taps. Dots are presses under 250 ms and dashes are longer. The second line shows the symbols you are building, and the letter appears after a pause of 0.6 s.",
+    "Send a longer message such as HELLO WORLD. A pause of 1.4 s between words adds a space. Hold the key for 3 seconds to clear the screen.",
+    "Try: if your dots decode as dashes, change DOT_MAX_MS. If letters split apart, raise LETTER_GAP_MS. Keep the value of the dot time close to your natural tapping speed."
+  ],
+  "code": {"file": "code/morse_decoder_lcd/morse_decoder_lcd.ino", "fqbn": "arduino:avr:uno", "libraries": ["LiquidCrystal I2C"]}
+}

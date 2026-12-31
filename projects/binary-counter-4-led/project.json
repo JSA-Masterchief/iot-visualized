@@ -1,0 +1,38 @@
+{
+  "id": "binary-counter-4-led",
+  "title": "Binary counter on four LEDs",
+  "summary": "Four LEDs show a number from 0 to 15 in binary. Each press of the count button adds one, and the reset button sets it back to zero.",
+  "level": "beginner",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "bit0", "id": "led-5mm"},
+    {"ref": "bit1", "id": "led-5mm"},
+    {"ref": "bit2", "id": "led-5mm"},
+    {"ref": "bit3", "id": "led-5mm"},
+    {"ref": "count", "id": "push-button"},
+    {"ref": "reset", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "bit0:A", "to": "D8", "via": "220 Ohm"},
+    {"from": "bit0:K", "to": "GND_1"},
+    {"from": "bit1:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "bit1:K", "to": "GND_1"},
+    {"from": "bit2:A", "to": "D10", "via": "220 Ohm"},
+    {"from": "bit2:K", "to": "GND_1"},
+    {"from": "bit3:A", "to": "D11", "via": "220 Ohm"},
+    {"from": "bit3:K", "to": "GND_1"},
+    {"from": "count:1a", "to": "D2"},
+    {"from": "count:2b", "to": "GND_2"},
+    {"from": "reset:1a", "to": "D3"},
+    {"from": "reset:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the four LEDs. Each anode goes through a 220 Ohm resistor to a pin: D8 is the 1s bit (rightmost), D9 the 2s bit, D10 the 4s bit and D11 the 8s bit. All four cathodes go to GND_1.",
+    "Wire the count button: one leg to D2, a leg from the opposite pair to GND_2. Wire the reset button the same way, with its pin on D3.",
+    "Upload binary_counter_4_led.ino and open the Serial Monitor at 9600 baud. It prints the count in decimal and in binary, starting at 0000.",
+    "Press count once: the 1s LED lights and the monitor shows 1 = 0001. Press it again: the 2s LED lights and the 1s LED goes off, which is 2 = 0010. Lights on together add up: 3 is the 1s and 2s LEDs on.",
+    "Keep pressing count to 15, then once more: the counter wraps back to 0. Press reset at any time to go straight to 0.",
+    "Try: change the code so the counter counts down, or add a fifth LED on D12 and make the counter go to 31. The number of LEDs decides how high it can count: n LEDs count to 2^n - 1."
+  ],
+  "code": {"file": "code/binary_counter_4_led/binary_counter_4_led.ino", "fqbn": "arduino:avr:uno", "libraries": []}
+}

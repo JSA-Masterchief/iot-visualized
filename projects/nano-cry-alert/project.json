@@ -1,0 +1,33 @@
+{
+  "id": "nano-cry-alert",
+  "title": "Baby cry alert",
+  "summary": "A sound sensor by the cot learns the room's quiet level at start-up. When the noise stays well above it for three seconds, an LED flashes and a buzzer sounds, and a mute button silences it for a minute.",
+  "level": "intermediate",
+  "board": "arduino-nano",
+  "parts": [
+    {"ref": "mic", "id": "dfrobot-sound-sensor"},
+    {"ref": "lamp", "id": "led-5mm"},
+    {"ref": "alarm", "id": "passive-buzzer"},
+    {"ref": "mute", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "mic:A", "to": "A0"},
+    {"from": "mic:VCC", "to": "5V"},
+    {"from": "mic:GND", "to": "GND_1"},
+    {"from": "lamp:A", "to": "D8", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND_2"},
+    {"from": "alarm:PLUS", "to": "D9"},
+    {"from": "alarm:MINUS", "to": "GND_2"},
+    {"from": "mute:1a", "to": "D2"},
+    {"from": "mute:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the sound sensor: A to A0, VCC to 5V, GND to GND_1. The module gives an analog level, not a waveform, so the code averages it over each window.",
+    "Wire the LED (anode through 220 Ohm to D8, cathode to GND_2), the passive buzzer (+ to D9, - to GND_2) and the mute button (one leg to D2, a leg from the opposite pair to GND_2).",
+    "Upload nano_cry_alert.ino and open the Serial Monitor at 9600 baud. Keep the room quiet for the first four seconds: the code learns the quiet level as its baseline and prints it.",
+    "Make a sustained noise, such as clapping or talking loudly for three seconds. The monitor says ALARM, the LED flashes and the buzzer sounds.",
+    "Press the mute button: the alarm stops and stays silent for one minute. Once the room is quiet for ten seconds, the alarm also resets by itself.",
+    "Try: change ALERT_MARGIN if the alarm triggers on ordinary sounds (raise it) or misses a cry (lower it). The baseline is measured once at start-up, so restart the Nano if the room gets much louder or quieter. This is a learning project, not a baby monitor: do not rely on it to watch over a child."
+  ],
+  "code": {"file": "code/nano_cry_alert/nano_cry_alert.ino", "fqbn": "arduino:avr:nano", "libraries": []}
+}

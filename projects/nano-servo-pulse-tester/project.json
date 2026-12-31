@@ -1,0 +1,31 @@
+{
+  "id": "nano-servo-pulse-tester",
+  "title": "Servo pulse tester",
+  "summary": "A knob sets the pulse width sent to an SG90 servo, and the Nano prints each value in microseconds. Press the button to mark the end stops of a servo, and hold it to clear the marks.",
+  "level": "intermediate",
+  "board": "arduino-nano",
+  "parts": [
+    {"ref": "dial", "id": "potentiometer"},
+    {"ref": "servo", "id": "servo-sg90"},
+    {"ref": "mark", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "dial:CCW", "to": "GND_1"},
+    {"from": "dial:WIPER", "to": "A0"},
+    {"from": "dial:CW", "to": "5V"},
+    {"from": "servo:GND", "to": "GND_2"},
+    {"from": "servo:VCC", "to": "5V"},
+    {"from": "servo:SIG", "to": "D9"},
+    {"from": "mark:1a", "to": "D2"},
+    {"from": "mark:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the knob: CCW end to GND_1, wiper to A0, CW end to 5V. Wire the servo: brown to GND_2, red to 5V, orange (signal) to D9. The SG90 is light enough to run from the Nano's 5V pin for this test; a bigger servo needs its own supply with a shared ground.",
+    "Wire the mark button: one leg to D2, a leg from the opposite pair to GND_2. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Upload nano_servo_pulse_tester.ino and open the Serial Monitor at 9600 baud. Turn the knob slowly: the servo follows, and each line shows the pulse width in microseconds and a rough angle.",
+    "Turn the knob to one end and press the button quickly: the monitor shows mark 1 with the pulse width. Turn to the other end and press again for mark 2. These two numbers are the servo's end stops for this knob range.",
+    "Hold the button for two seconds to clear the marks. Press four times to fill all four marks, then hold to clear them.",
+    "Try: the angle is a guess. Each servo differs, so find the pulse that gives its real end stops and use those numbers with writeMicroseconds() in your own project. Do not push the servo past its stop, or the gears can strip."
+  ],
+  "code": {"file": "code/nano_servo_pulse_tester/nano_servo_pulse_tester.ino", "fqbn": "arduino:avr:nano", "libraries": []}
+}

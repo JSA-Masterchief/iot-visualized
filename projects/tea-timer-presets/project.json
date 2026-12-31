@@ -1,0 +1,41 @@
+{
+  "id": "tea-timer-presets",
+  "title": "Tea timer with three presets",
+  "summary": "Press one of three buttons for a 3, 4 or 5 minute brew. The LCD counts down, a press at any time stops the timer, and when the tea is ready the buzzer sounds and an LED blinks until you press again.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "t3", "id": "push-button"},
+    {"ref": "t4", "id": "push-button"},
+    {"ref": "t5", "id": "push-button"},
+    {"ref": "lcd", "id": "joyit-lcd16x2"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "ready", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "t3:1a", "to": "D2"},
+    {"from": "t3:2b", "to": "GND_1"},
+    {"from": "t4:1a", "to": "D3"},
+    {"from": "t4:2b", "to": "GND_1"},
+    {"from": "t5:1a", "to": "D4"},
+    {"from": "t5:2b", "to": "GND_1"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_2"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"},
+    {"from": "buzz:PLUS", "to": "D8"},
+    {"from": "buzz:MINUS", "to": "GND_2"},
+    {"from": "ready:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "ready:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the three buttons: the 3-minute button to D2, the 4-minute button to D3 and the 5-minute button to D4. Each one has its other leg, from the opposite pair, on GND_1. The code uses INPUT_PULLUP, so a press reads LOW.",
+    "Wire the LCD on the I2C pins: VCC to 5V, GND to GND_2, SDA to SDA, SCL to SCL.",
+    "Wire the passive buzzer (+ to D8, - to GND_2) and the ready LED (anode through 220 Ohm to D9, cathode to GND_2).",
+    "Upload tea_timer_presets.ino. The LCD shows Tea timer and the three choices. Press the 4-minute button: the countdown starts at 4:00 and goes down once a second.",
+    "Press any button while the timer is running to stop it and go back to the choices. This is how you cancel a brew.",
+    "Let a brew finish. The buzzer beeps and the LED blinks, and the LCD shows Tea is ready! until you press a button.",
+    "Try: add a fourth preset for 2 minutes, or change the time for the ready beep. Each preset is one line in the PRESET_MS array, so make sure the PRESET_MIN text on the LCD matches it."
+  ],
+  "code": {"file": "code/tea_timer_presets/tea_timer_presets.ino", "fqbn": "arduino:avr:uno", "libraries": ["LiquidCrystal I2C"]}
+}

@@ -1,0 +1,41 @@
+{
+  "id": "pot-tug-of-war",
+  "title": "Pot tug-of-war",
+  "summary": "Two knobs, one on each side of the table. Whoever turns their knob faster pulls the rope their way, the LEDs show who is winning, and the buzzer sounds when one side reaches the end.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "left", "id": "potentiometer"},
+    {"ref": "right", "id": "potentiometer"},
+    {"ref": "red", "id": "led-5mm"},
+    {"ref": "green", "id": "led-5mm"},
+    {"ref": "buzz", "id": "passive-buzzer"},
+    {"ref": "reset", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "left:CCW", "to": "GND_1"},
+    {"from": "left:WIPER", "to": "A0"},
+    {"from": "left:CW", "to": "5V"},
+    {"from": "right:CCW", "to": "GND_1"},
+    {"from": "right:WIPER", "to": "A1"},
+    {"from": "right:CW", "to": "5V"},
+    {"from": "red:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "red:K", "to": "GND_2"},
+    {"from": "green:A", "to": "D6", "via": "220 Ohm"},
+    {"from": "green:K", "to": "GND_2"},
+    {"from": "buzz:PLUS", "to": "D12"},
+    {"from": "buzz:MINUS", "to": "GND_2"},
+    {"from": "reset:1a", "to": "D2"},
+    {"from": "reset:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the left knob: CCW end to GND_1, wiper to A0, CW end to 5V. Wire the right knob the same way, with its wiper on A1.",
+    "Wire the red LED (left side): anode through 220 Ohm to D9, cathode to GND_2. Wire the green LED (right side): anode through 220 Ohm to D6, cathode to GND_2.",
+    "Wire the passive buzzer: + to D12, - to GND_2. Wire the reset button: one leg to D2, a leg from the opposite pair to GND_2.",
+    "Upload pot_tug_of_war.ino and open the Serial Monitor at 9600 baud. With both knobs still, the rope sits in the middle and both LEDs are dark.",
+    "Turn only the left knob quickly. The rope moves left, the red LED gets brighter and the serial line shows a negative number. Turn the right knob faster to pull back.",
+    "Keep turning one knob faster than the other until the rope reaches an end. The LED on that side stays full, the buzzer plays, and the game freezes. Press reset to play again.",
+    "Try: change PULL_PER_COUNT if the rope is too easy or too hard to move, and FRICTION if it drifts back too fast. A knob reads a few counts of noise when it is still, which is what NOISE_COUNTS filters out."
+  ],
+  "code": {"file": "code/pot_tug_of_war/pot_tug_of_war.ino", "fqbn": "arduino:avr:uno", "libraries": []}
+}
