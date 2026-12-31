@@ -1,0 +1,140 @@
+{
+ "id": "dfrobot-analog-isolator",
+ "name": "DFRobot Gravity analog signal isolation module (DFR0504)",
+ "category": "module",
+ "summary": "A 42 x 32 mm module that passes an analog signal across an isolation barrier. The sensor side gets its own 5 V supply, so a noisy sensor cannot disturb the Uno.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "5.0 V (wiki)"
+  ],
+  [
+   "Supply voltage",
+   "5.0 V +/-0.1 V (wiki)"
+  ],
+  [
+   "Isolation output voltage",
+   "5.0 V +/-0.2 V (wiki)"
+  ],
+  [
+   "Analog output",
+   "0 to 5.0 V (wiki)"
+  ],
+  [
+   "Analog error between two terminals",
+   "less than +/-20 mV, typical (wiki)"
+  ],
+  [
+   "Response time",
+   "4 s, typical (wiki)"
+  ],
+  [
+   "No-load current",
+   "75 mA (wiki)"
+  ],
+  [
+   "Connector type",
+   "PH2.0-3P (wiki)"
+  ],
+  [
+   "Dimension",
+   "42 x 32 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "AOUT",
+   "name": "A",
+   "kind": "analog",
+   "text": "Analog signal output, 0 to 5.0 V (wiki pin 1, MCU terminal, 'Analog Signal Output (0~5.0V)').",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power input VCC, 5.0 V +/-0.1 V (wiki pin 2, MCU terminal, 'Power Input VCC (5.0+/-0.1V)').",
+   "tags": [],
+   "accepts": [
+    4.9,
+    5.1
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Power input GND (wiki pin 3, MCU terminal).",
+   "tags": []
+  },
+  {
+   "id": "ISO_GND",
+   "name": "A",
+   "kind": "gnd",
+   "text": "Isolation power output GND (wiki pin 4, sensor terminal, 'Isolation Power Output GND').",
+   "tags": []
+  },
+  {
+   "id": "ISO_VCC",
+   "name": "-",
+   "kind": "power",
+   "text": "Isolation power output VCC, 5.0 V +/-0.2 V (wiki pin 5, sensor terminal, 'Isolation Power Output VCC (5.0+/-0.2V)').",
+   "tags": [],
+   "volts": 5.0
+  }
+ ],
+ "parts": [
+  {
+   "id": "mcu_side",
+   "name": "MCU-side terminal",
+   "text": "The side that connects to the Uno: the analog output, supply and ground (wiki pins 1 to 3)."
+  },
+  {
+   "id": "sensor_side",
+   "name": "Sensor-side terminal",
+   "text": "The isolated side that powers the sensor: isolation GND and VCC (wiki pins 4 and 5). Keep these separate from the MCU side."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 4 seconds as the typical response time. A slow reading is normal, so wait before you trust the first values.",
+  "The MCU-side and sensor-side grounds are separate. Do not join the sensor-side GND to the Uno's GND, because that defeats the isolation.",
+  "The wiki gives 75 mA as the no-load current. The module's current draw adds to the Uno's 5 V budget.",
+  "The wiring example takes only the MCU-side pins. Power the sensor from the isolated output (pins 4 and 5), not from the Uno."
+ ],
+ "model_notes": "Module size (42 x 32 mm), supply and isolation output voltages, analog output range, analog error, response time, no-load current, connector type and the five pin names and numbers are from the wiki's specification table and pinout table. The wiki gives the two sides of the module; the sides are drawn as two blocks placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0504 analog isolation module wiki",
+   "url": "https://wiki.dfrobot.com/dfr0504/",
+   "used_for": "specs (5.0 V, supply 5.0 +/-0.1 V, isolation output 5.0 +/-0.2 V, analog output 0 to 5.0 V, error less than +/-20 mV, 4 s response, 75 mA no-load, PH2.0-3P, 42 x 32 mm), pinout table (1 A analog output, 2 + VCC, 3 - GND, 4 A isolation GND, 5 - isolation VCC)"
+  }
+ ],
+ "code": {
+  "title": "Read the isolated analog signal on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_isolated/read_isolated.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "AOUT",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

@@ -695,6 +695,11 @@ def _m5(cid):
     a = t.index('kit.box("case"')
     b = t.index('kit.box("grove"')
     tops = "\n".join(t[a:b].splitlines()[1:])
+    # extra parts a generator placed after the connector anchor (boxes + their part anchors): keep them
+    c0 = t.find('kit.part_anchor("connector"')
+    if c0 >= 0 and "PINS = " in t[c0:]:
+        rest = t[c0:t.index("PINS = ", c0)].splitlines()[1:]
+        tops = "\n".join([tops] + [ln for ln in rest if ln.strip()])
     cj = json.loads((R / cid / "component.json").read_text(encoding="utf-8"))
     conn = next((q["text"] for q in cj["parts"] if q["id"] == "connector"), "")
     port = (re.findall(r"PORT\.[ABC]", conn) or ["PORT.A"])[0]

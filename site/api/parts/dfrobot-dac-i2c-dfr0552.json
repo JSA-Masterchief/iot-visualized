@@ -1,0 +1,144 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-dac-i2c-dfr0552",
+  "name": "DFRobot Gravity I2C 12-bit DAC module (DFR0552)",
+  "category": "module",
+  "summary": "A 27 x 22 mm 12-bit DAC on an I2C bus. It sets an analog output voltage from 0 to VCC from a number the Uno sends.",
+  "interfaces": [
+   "I2C",
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Input voltage (VCC)",
+    "3.3 V to 5.0 V (wiki)"
+   ],
+   [
+    "Output voltage",
+    "0 to VCC (wiki)"
+   ],
+   [
+    "Resolution",
+    "12-bit (wiki)"
+   ],
+   [
+    "Working current",
+    "less than 0.2 mA (wiki)"
+   ],
+   [
+    "Interface",
+    "Gravity I2C, logic level 0 to 3.3 V (wiki)"
+   ],
+   [
+    "Dimension",
+    "27.0 mm x 22.0 mm (wiki)"
+   ],
+   [
+    "I2C address",
+    "0x60 or 0x61, set by the switch (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power VCC, 3.3 V to 5.0 V (wiki pinout table: Power VCC(3.3~5.0V)).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Power ground, 0 V (wiki pinout table: Power GND).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "C",
+    "kind": "io",
+    "text": "I2C clock signal (wiki pinout table: I2C Clock Signal). The wiki says the logic level is 0 to 3.3 V on the Gravity I2C interface.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "D",
+    "kind": "io",
+    "text": "I2C data signal (wiki pinout table: I2C Data Signal).",
+    "tags": []
+   },
+   {
+    "id": "ADDR",
+    "name": "ADDR",
+    "kind": "ctl",
+    "text": "I2C address selection switch. The wiki gives the two addresses as 0x60 and 0x61.",
+    "tags": []
+   },
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "analog",
+    "text": "DAC analog voltage output, from 0 to VCC (wiki pinout table: DAC analog voltage output (0~VCC)).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "dac",
+    "name": "12-bit DAC chip",
+    "text": "The digital-to-analog converter that drives VOUT. The wiki gives 12-bit resolution and an output from 0 to VCC."
+   },
+   {
+    "id": "addr",
+    "name": "Address switch",
+    "text": "The switch that chooses 0x60 or 0x61 for the I2C address (wiki)."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives 0x60 or 0x61 as the two addresses, set by the ADDR switch. Check the switch setting before you scan.",
+   "The wiki gives the I2C logic level as 0 to 3.3 V. Use a level shifter if your board runs its I2C lines at 5 V.",
+   "The wiki gives 0 to VCC for VOUT, so the output moves with the supply. A 5 V supply gives up to 5 V.",
+   "The wiki gives no sketch for writing values. The example only scans the bus to confirm the module answers."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR0552 I2C DAC module wiki",
+    "url": "https://wiki.dfrobot.com/dfr0552/",
+    "used_for": "specs (3.3 to 5.0 V, 0 to VCC, 12-bit, less than 0.2 mA, Gravity I2C 0 to 3.3 V, 27.0 x 22.0 mm), pinout table (+ VCC, - GND, C SCL, D SDA, ADDR, VOUT), addresses 0x60 and 0x61 (wiki)"
+   }
+  ],
+  "model_notes": "Board size (27 x 22 mm), supply, output range, resolution, current, logic level, the two addresses and the six pin names and order are from the wiki's specification table and pinout table. The wiki's I2C logic level is 0 to 3.3 V, and it is shown as written. The DAC chip and the address switch are simple shapes placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_i2c/scan_i2c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-dac-i2c-dfr0552/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-dac-i2c-dfr0552/model.glb"
+ }
+}

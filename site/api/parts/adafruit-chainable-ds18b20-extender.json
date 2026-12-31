@@ -1,0 +1,105 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-chainable-ds18b20-extender",
+  "name": "Chainable DS18B20 extender breakout (Adafruit, STEMMA JST PH)",
+  "category": "module",
+  "summary": "An adapter with a 3-pin terminal block for a DS18B20 and two STEMMA JST PH ports so several can be chained on one 1-Wire line, with a 4.7K pullup.",
+  "interfaces": [
+   "1-Wire"
+  ],
+  "specs": [
+   [
+    "Terminal block",
+    "V+, Signal and GND for one DS18B20 (guide)"
+   ],
+   [
+    "Pullup",
+    "4.7K on the signal line, cut with the PU jumper (guide)"
+   ],
+   [
+    "Board",
+    "25.3mm x 18.0mm x 10.2mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VPLUS",
+    "name": "V+",
+    "kind": "power",
+    "text": "Power for the DS18B20 (V+); it takes the VIN voltage from the JST port, same level as your microcontroller's logic (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "SIG",
+    "name": "Signal",
+    "kind": "io",
+    "text": "The DS18B20 1-Wire signal line (guide); a 4.7K pullup is on the board.",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [],
+  "gotchas": [
+   "The board does not come with a DS18B20 sensor or a JST PH cable: you supply them (guide).",
+   "The two JST PH ports carry GND (black), VIN (red) and Sig (white) and let you chain boards (guide).",
+   "Give VIN the same voltage as your microcontroller's logic: 5V for an Arduino (guide).",
+   "The PU jumper on the front connects the 4.7K signal pullup; cutting its trace disconnects the pullup (guide).",
+   "The JST ports are not modelled; the terminal block is."
+  ],
+  "wiring": [
+   {
+    "pin": "VPLUS",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5971: Adafruit Chainable DS18B20 Extender Breakout - STEMMA JST PH 2mm",
+    "url": "https://www.adafruit.com/product/5971",
+    "used_for": "chainable DS18B20 extender, JST PH ports, board dimensions"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit Chainable DS18B20 Extender Breakout: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-chainable-ds18b20-extender-breakout/pinouts",
+    "used_for": "terminal block V+ / Signal / GND, two STEMMA JST PH ports (GND, Vin, Sig), 4.7K pullup and PU jumper, LEDs and jumpers"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-Chainable-DS18B20-Extender-Breakout-PCB, Adafruit Chainable DS18B20 Extender Breakout.brd)",
+    "url": "https://github.com/adafruit/Adafruit-Chainable-DS18B20-Extender-Breakout-PCB",
+    "used_for": "board outline, holes and the 3-pin terminal block (labels from the guide)"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-Chainable-DS18B20-Extender-Breakout-PCB (Adafruit Chainable DS18B20 Extender Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names and the guide because the silkscreen is drawn as shapes. The terminal block pad order (V+, Signal, GND) is from the Eagle nets (VIN, SIGNAL, GND); the JST pad rows are drawn but not listed.",
+  "code": {
+   "title": "Read a DS18B20 through the extender",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "OneWire",
+    "DallasTemperature"
+   ],
+   "file": "code/read_ds18b20_ext/read_ds18b20_ext.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-chainable-ds18b20-extender/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-chainable-ds18b20-extender/model.glb"
+ }
+}

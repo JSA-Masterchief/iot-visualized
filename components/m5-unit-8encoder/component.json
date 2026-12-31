@@ -1,0 +1,137 @@
+{
+ "id": "m5-unit-8encoder",
+ "name": "M5Stack Unit 8Encoder",
+ "category": "sensor",
+ "summary": "An input unit with eight rotary encoders, each with an RGB LED and a press function, read over I2C at 0x41.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  110.4,
+  192.0,
+  34
+ ],
+ "specs": [
+  [
+   "MCU",
+   "STM32F030C8T6"
+  ],
+  [
+   "RGB LED",
+   "WS2812C-2020"
+  ],
+  [
+   "Input voltage",
+   "5v"
+  ],
+  [
+   "Communication interface",
+   "I2C Communication @0x41"
+  ],
+  [
+   "Press life",
+   ">50000 times"
+  ],
+  [
+   "Product size",
+   "128.0 x 24.0 x 25.0mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give the port's 5V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (yellow wire). Connect it to your board's SDA.",
+   "tags": [
+    "yellow wire"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (white wire). Connect it to your board's SCL.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "The 4-wire cable socket for the port."
+  },
+  {
+   "id": "encoders",
+   "name": "8 rotary encoders",
+   "text": "The eight rotary encoders on the top, each with a radial press and an RGB LED (docs)."
+  },
+  {
+   "id": "mcu",
+   "name": "STM32F030C8T6",
+   "text": "The controller that reads the encoders and talks I2C at 0x41 (docs)."
+  }
+ ],
+ "gotchas": [
+  "The docs give the address 0x41. The INA226 units in this library use the same address, so keep them on separate buses.",
+  "The docs' spec table gives the press life as >50000 times. That is the docs' figure for the switches.",
+  "The docs give no register map on this page, so the sketch only scans the bus. Read the unit's Arduino example before you read the encoders."
+ ],
+ "model_notes": "Overall size 128.0 x 24.0 x 25.0 mm is exact, from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The case, the connector and the extra parts are placed by eye. The encoder knobs and the MCU are boxes placed by eye. [W9 review] Connector and mounting redone from the M5Stack docs size drawings (Unit ADC and Unit Relay): the HY2.0-4P Grove socket opens on the end face (housing 10 mm wide, 5.2 mm high), here in the red of PORT.A as in the docs product images, with the four pins on the 2.0 mm pitch of the connector; pin anchors sit in the socket opening, in the same black/red/yellow/white order as before. Two 5 mm LEGO holes 16 mm apart and 12 mm from the connector end are cut through the case (read on the ADC and Relay drawings; assumed the same on every 24 mm wide Unit of 32 mm or more). Case corners are rounded roughly; heights of the parts on top are still by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit 8Encoder",
+   "url": "https://docs.m5stack.com/en/unit/Unit_8Encoder",
+   "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+  }
+ ],
+ "code": {
+  "title": "Scan the 8Encoder I2C address",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/unit_8encoder_scan/unit_8encoder_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

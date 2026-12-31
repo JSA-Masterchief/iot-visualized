@@ -1,0 +1,158 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-ds2484",
+  "name": "DS2484 I2C to 1-Wire bus adapter (Adafruit, STEMMA QT)",
+  "category": "sensor",
+  "summary": "A DS2484 I2C-to-1-Wire controller with ESD protection and split-supply support, with a screw terminal for DS18B20 and other 1-Wire sensors, on a STEMMA QT breakout.",
+  "interfaces": [
+   "I2C",
+   "1-Wire"
+  ],
+  "specs": [
+   [
+    "I2C address",
+    "0x18 (guide)"
+   ],
+   [
+    "Terminal block",
+    "1x3: V+, 1W, GND for a 1-Wire sensor (guide)"
+   ],
+   [
+    "Board",
+    "25.3mm x 17.7mm x 10.0mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in; give it the same voltage as your microcontroller's logic: 5V for an Arduino (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground of the 1-Wire terminal block, same net as GND (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock. 3-5V logic, with a 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. 3-5V logic, with a 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "1WIRE",
+    "name": "1WIRE",
+    "kind": "io",
+    "text": "The 1-Wire data line on the header (guide). Same line as 1W on the terminal block.",
+    "tags": []
+   },
+   {
+    "id": "SLPZ",
+    "name": "SLPZ",
+    "kind": "sig_in",
+    "text": "Sleep mode pin: set low to put the DS2484 into power-saving sleep (guide).",
+    "tags": []
+   },
+   {
+    "id": "VPLUS",
+    "name": "V+",
+    "kind": "power",
+    "text": "Power for the 1-Wire sensor on the terminal block; it shares the VIN voltage unless the 1-Wire power jumper is cut (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "1W",
+    "name": "1W",
+    "kind": "io",
+    "text": "1-Wire signal connection on the terminal block (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "DS2484 1-Wire controller (Eagle file IC1, SOT-23-6)",
+    "text": "The DS2484 I2C-to-1-Wire controller (Eagle file IC1, 6-pin SOT-23)."
+   }
+  ],
+  "gotchas": [
+   "The V+ pin of the terminal block shares the VIN voltage; cut the 1-Wire power jumper (front, below the terminal block) and inject another voltage at the terminal if you want a different one (guide).",
+   "SLPZ puts the DS2484 into power-saving sleep when pulled low (guide).",
+   "The 1WIRE header pin and the 1W terminal are the same 1-Wire data line (guide).",
+   "The chip supports split supplies, so the 1-Wire side can run at a different voltage from the I2C side (product page)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5976: Adafruit DS2484 I2C to 1-Wire Bus Adapter Breakout - STEMMA QT / Qwiic JST SH 1mm",
+    "url": "https://www.adafruit.com/product/5976",
+    "used_for": "I2C-to-1-Wire controller with ESD protection and split supplies, screw terminals for DS18B20, 25.3mm x 17.7mm x 10.0mm"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit DS2484 I2C to 1-Wire Bus Adapter Breakout: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-ds2484-i2c-to-1-wire-bus-adapter-breakout/pinouts",
+    "used_for": "default I2C address 0x18, VIN, GND, SCL, SDA, 1WIRE, SLPZ, 1x3 terminal block V+ / 1W / GND, 1-Wire power jumper"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-DS2484-I2C-to-1-Wire-Bus-Adapter-Breakout-PCB, Adafruit DS2484 I2C to 1-Wire Breakout.brd)",
+    "url": "https://github.com/adafruit/Adafruit-DS2484-I2C-to-1-Wire-Bus-Adapter-Breakout-PCB",
+    "used_for": "board outline, holes, the 6-pin header and the 3-pin terminal block (labels from Eagle net names), the DS2484 position"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-DS2484-I2C-to-1-Wire-Bus-Adapter-Breakout-PCB (Adafruit DS2484 I2C to 1-Wire Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes.",
+  "code": {
+   "title": "Find the DS2484 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_ds2484/find_ds2484.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-ds2484/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-ds2484/model.glb"
+ }
+}

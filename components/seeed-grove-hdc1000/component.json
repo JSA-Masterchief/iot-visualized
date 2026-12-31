@@ -1,0 +1,127 @@
+{
+ "id": "seeed-grove-hdc1000",
+ "name": "Grove temperature and humidity sensor (HDC1000)",
+ "category": "sensor",
+ "summary": "A Grove board with an HDC1000 digital temperature and humidity sensor on I2C. It is accurate to ±3 %RH and ±0.2 °C per the wiki.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply voltage",
+   "3 / 5 VDC (wiki specification table)"
+  ],
+  [
+   "Working current",
+   "0.12 to 90 μA (wiki specification table)"
+  ],
+  [
+   "Relative humidity accuracy",
+   "±3 %RH typical (wiki specification table)"
+  ],
+  [
+   "Relative humidity range",
+   "0 to 100 %RH typical (wiki specification table)"
+  ],
+  [
+   "Temperature accuracy",
+   "±0.2 °C (wiki specification table)"
+  ],
+  [
+   "Temperature range",
+   "-40 to 125 °C (wiki specification table)"
+  ],
+  [
+   "Dimension",
+   "40 x 20 mm (wiki specification table)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply voltage 3 / 5 VDC (wiki specification table).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (white lead in the wiki's Grove socket order). Connect to the board's SDA pin.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (yellow lead in the wiki's Grove socket order). Connect to the board's SCL pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "hdc1000",
+   "name": "HDC1000 sensor",
+   "text": "HDC1000 digital temperature and humidity sensor (wiki: designed by Texas Instruments)."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the I2C address is configurable but gives no default value. Run the scan before you write code.",
+  "The wiki's operating range is -20 to 85 °C, narrower than the -40 to 125 °C sensor range in its table.",
+  "Let the sensor settle after power-up before you trust its first reading."
+ ],
+ "model_notes": "The wiki gives dimension 40 x 20 mm. Pin order follows the Grove socket order on the Grove System page. [W9 review] The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove TemperatureAndHumidity Sensor HDC1000",
+   "url": "https://wiki.seeedstudio.com/Grove-TemperatureAndHumidity_Sensor-HDC1000/",
+   "used_for": "HDC1000 sensor, IIC interface, supply 3 / 5 VDC, working current 0.12 / 90 uA, RH accuracy ±3 %RH, temperature accuracy ±0.2 °C, -40 to 125 °C, operating -20 to 85 °C, dimension 40*20 mm"
+  },
+  {
+   "label": "Seeed wiki: Grove System",
+   "url": "https://wiki.seeedstudio.com/Grove_System/",
+   "used_for": "Grove socket order: pin 1 yellow, pin 2 white, pin 3 red VCC, pin 4 black GND; I2C modules: SCL yellow, SDA white"
+  }
+ ],
+ "code": {
+  "title": "Scan the HDC1000 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_hdc1000/scan_hdc1000.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

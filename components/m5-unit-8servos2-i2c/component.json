@@ -1,0 +1,135 @@
+{
+ "id": "m5-unit-8servos2-i2c",
+ "name": "M5Stack Unit 8Servos2-I2C",
+ "category": "module",
+ "summary": "An 8-channel servo unit with two I2C ports for cascading and a rotary switch for its address. It takes DC 9 to 24 V for the servos.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  52.8,
+  84.0,
+  34
+ ],
+ "specs": [
+  [
+   "MCU",
+   "STM32G031G8U6"
+  ],
+  [
+   "IO channel interface",
+   "8 x 2.54-3P"
+  ],
+  [
+   "Communication interface",
+   "I2C @ 0x25 ~ 0x34"
+  ],
+  [
+   "DC power input",
+   "Input: DC 9–24V"
+  ],
+  [
+   "Step-down circuit",
+   "5V@3A (SY8303AIC)"
+  ],
+  [
+   "Product size",
+   "56.0 x 24.0 x 11.5mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V OUT on the port (docs: an integrated 5V@3A step-down circuit powers the controller and the HY2.0-4P output). Do not feed it from the Uno.",
+   "tags": [
+    "red wire"
+   ],
+   "volts": 5.0
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (yellow wire). Connect it to your board's SDA.",
+   "tags": [
+    "yellow wire"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (white wire). Connect it to your board's SCL.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "The 4-wire cable socket for the port."
+  },
+  {
+   "id": "servo_headers",
+   "name": "8 servo headers",
+   "text": "The eight 2.54 mm 3-pin servo headers (docs: 8 x 2.54-3P IO channel interface)."
+  },
+  {
+   "id": "mcu",
+   "name": "STM32G031G8U6",
+   "text": "The controller that drives the eight servo channels from I2C commands (docs)."
+  },
+  {
+   "id": "stepdown",
+   "name": "SY8303AIC",
+   "text": "The step-down chip that makes the 5V from DC 9–24V (docs)."
+  }
+ ],
+ "gotchas": [
+  "The docs say the 5V wire is an output of the unit's own step-down circuit (5V@3A). Do not connect the Uno's 5 V to it, so the example leaves it unwired.",
+  "The docs give the power input as DC 9–24V, through a DC5521 plug (center positive). The servos need that supply; the Grove wires carry only the I2C signals and the output 5V.",
+  "The docs' rotary switch sets the address: position 0 is 0x25 and the top position is 0x34 (docs' I2C Address Table). Set the switch before you scan."
+ ],
+ "model_notes": "Overall size 56.0 x 24.0 x 11.5 mm is exact, from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The case, the connector and the extra parts are placed by eye. The servo headers and the step-down chip are boxes placed by eye. The 5V pin is modelled as an output, so it is not wired. [W9 review] Connector and mounting redone from the M5Stack docs size drawings (Unit ADC and Unit Relay): the HY2.0-4P Grove socket opens on the end face (housing 10 mm wide, 5.2 mm high), here in the red of PORT.A as in the docs product images, with the four pins on the 2.0 mm pitch of the connector; pin anchors sit in the socket opening, in the same black/red/yellow/white order as before. Two 5 mm LEGO holes 16 mm apart and 12 mm from the connector end are cut through the case (read on the ADC and Relay drawings; assumed the same on every 24 mm wide Unit of 32 mm or more). Case corners are rounded roughly; heights of the parts on top are still by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit 8Servos2-I2C",
+   "url": "https://docs.m5stack.com/en/unit/Unit_8Servos2-I2C",
+   "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+  }
+ ],
+ "code": {
+  "title": "Scan the 8Servos2-I2C address",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/unit_8servos2_scan/unit_8servos2_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

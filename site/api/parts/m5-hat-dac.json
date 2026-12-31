@@ -1,0 +1,132 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-hat-dac",
+  "name": "M5Stack Hat DAC",
+  "category": "output",
+  "summary": "A 12-bit MCP4725 DAC Hat for StickC: one channel, 0 to 3.3 V output, set over I2C at 0x60.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "DAC chip",
+    "MCP4725"
+   ],
+   [
+    "Resolution",
+    "12-bit"
+   ],
+   [
+    "Output voltage",
+    "0-3.3V"
+   ],
+   [
+    "Settling time",
+    "6μs (typical)"
+   ],
+   [
+    "Supply",
+    "2.7V to 5.5V"
+   ],
+   [
+    "I2C address",
+    "I2C @0x60"
+   ],
+   [
+    "Product size",
+    "24.0 x 25.0 x 13.0mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "I2C_SDA",
+    "name": "I2C_SDA",
+    "kind": "io",
+    "text": "I2C data on the Hat-Bus (docs name it I2C_SDA).",
+    "tags": [
+     "bus pin"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "I2C_SCL",
+    "name": "I2C_SCL",
+    "kind": "sig_in",
+    "text": "I2C clock on the Hat-Bus (docs name it I2C_SCL).",
+    "tags": [
+     "bus pin"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V in on the Hat-Bus (docs: MCP4725 supply 2.7V to 5.5V). The example takes it from the Uno's 5V.",
+    "tags": [
+     "bus pin"
+    ],
+    "accepts": [
+     2.7,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground on the Hat-Bus.",
+    "tags": [
+     "bus pin"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "dac",
+    "name": "MCP4725",
+    "text": "The 12-bit buffered DAC with an EEPROM (docs). Its output is 0-3.3V (docs)."
+   }
+  ],
+  "gotchas": [
+   "The docs' PinMap has a 5V pin and no 3V3 pin, so the Hat is powered from the Uno's 5 V in this example. The docs give the supply as 2.7V to 5.5V.",
+   "The address is set by the A0 pin (docs: External A0 address pin). The docs give 0x60 as the communication port.",
+   "The docs describe the output as 0-3.3V. Do not connect a load that expects more than 3.3 V."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "I2C_SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "I2C_SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Hat DAC",
+    "url": "https://docs.m5stack.com/en/hat/Hat_DAC",
+    "used_for": "Hat-Bus pin names (PinMap), I2C address, specifications and Product Size, read from this page"
+   }
+  ],
+  "model_notes": "Overall size 24.0 x 25.0 x 13.0 mm is exact, from the docs Product Size. The Hat-Bus pin names and their front-view order are from the docs PinMap. The bus pin positions along the bottom edge are placed by eye (about 0.5 mm). The chips, the case and the parts on top are simple boxes, placed by eye. The Hat's output pin is not named on the docs page, so it is not modelled.",
+  "code": {
+   "title": "Scan the Hat DAC I2C address",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/hat_dac_scan/hat_dac_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-hat-dac/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-hat-dac/model.glb"
+ }
+}

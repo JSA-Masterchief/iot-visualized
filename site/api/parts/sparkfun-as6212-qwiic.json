@@ -1,0 +1,162 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-as6212-qwiic",
+  "name": "AS6212 temperature sensor (SparkFun Qwiic)",
+  "category": "sensor",
+  "summary": "A digital thermometer from ams OSRAM that is accurate to 0.2 C around room temperature, with an alert output and eight selectable I2C addresses.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Accuracy",
+    "+/-0.2 C from -10 C to 65 C (product page)"
+   ],
+   [
+    "Operating temperature",
+    "-10 C to 125 C (product page)"
+   ],
+   [
+    "Operating voltage",
+    "1.7 V to 3.6 V (product page)"
+   ],
+   [
+    "Current",
+    "6 uA typical, 0.1 uA standby (product page)"
+   ],
+   [
+    "I2C address",
+    "0x48 default, eight selectable (product page)"
+   ],
+   [
+    "Board",
+    "25.4 x 25.4 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "V3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V supply in. The product page gives 1.7 V to 3.6 V.",
+    "tags": [],
+    "accepts": [
+     1.7,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "ALRT_AD1",
+    "name": "ALRT/AD1",
+    "kind": "io",
+    "text": "Alert output and address select 1 (the chip's ALERT/ADD1 pin, datasheet). Leave it alone for the default address.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "ADD0",
+    "name": "ADD0",
+    "kind": "sig_in",
+    "text": "Address select 0 (datasheet pin ADD0). The board is set for 0x48; the datasheet says the chip supports eight addresses.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "AS6212",
+    "text": "The AS6212 from ams OSRAM: a digital temperature sensor with an alert output (product page)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "It is a 1.7 V to 3.6 V part (product page). Give it 3.3 V, not 5 V.",
+   "The alert pin (ALERT/ADD1 on the chip) is both the alert output and an address-select input (datasheet), so wiring it to a load changes the address.",
+   "ADD0 is an address select input (datasheet pin ADD0): leave it alone for the default 0x48.",
+   "It measures the temperature of the chip on the board, so heat from nearby parts or from your fingers shows up in the reading."
+  ],
+  "wiring": [
+   {
+    "pin": "V3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 18521: AS6212 temperature sensor (SparkFun Qwiic)",
+    "url": "https://www.sparkfun.com/products/18521",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun Eagle files (Sparkfun_AS6212_Qwiic.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Digital_Temperature_Sensor_Breakout_AS6212_Qwiic/31cb105d70fa07023cc52af5751763bbcf8a5098/Hardware/Sparkfun_AS6212_Qwiic.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: SparkFun_Digital_Temperature_Sensor_Breakout_AS6212_Qwiic",
+    "url": "https://github.com/sparkfun/SparkFun_Digital_Temperature_Sensor_Breakout_AS6212_Qwiic",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "ams OSRAM AS621x datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/f/a/6/c/8/AS621x_DS000677_2-00.pdf",
+    "used_for": "pin description: ALERT/ADD1, ADD0, VDD, SDA, SCL"
+   },
+   {
+    "label": "SparkFun AS6212 Qwiic schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/d/b/6/e/6/Sparkfun_AS6212_Qwiic-Schematic.pdf",
+    "used_for": "header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Sparkfun_AS6212_Qwiic.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-as6212-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-as6212-qwiic/model.glb"
+ }
+}

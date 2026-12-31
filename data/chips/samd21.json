@@ -1,0 +1,111 @@
+{
+ "id": "samd21",
+ "name": "SAMD21",
+ "vdd": 3.3,
+ "sources": [
+  {
+   "label": "SAM D21/DA1 Family Data Sheet DS40001882L (Microchip)",
+   "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D21-DA1-Family-Data-Sheet-DS40001882.pdf",
+   "used_for": "absolute maximum ratings (Table 37-2), normal I/O pin characteristics (Table 37-15), signal list (section 6) and PORT function multiplexing (Table 7-1)"
+  }
+ ],
+ "valid": {
+  "re": "P[AB]\\d{2}"
+ },
+ "facts": [
+  {
+   "id": "v",
+   "kind": "voltage",
+   "sev": "warn",
+   "gpios": "*",
+   "title": "Not 5 V tolerant: VDD + 0.6 V at most",
+   "text": "The absolute maximum on a pin is VDD + 0.6 V, and VDD itself must stay below 3.8 V. A 5 V signal exceeds it: use a divider or a level shifter.",
+   "ref": "Section 37.3 Absolute Maximum Ratings, Table 37-2 (VDD, VPIN)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "i",
+   "kind": "current",
+   "sev": "info",
+   "gpios": "*",
+   "title": "Two drive strengths: about 2 mA or 7 to 10 mA",
+   "text": "At 3.0 V to 3.63 V a pin is rated for 2 mA out (IOH) and 2.5 mA in (IOL) with the default setting (PORT.PINCFG.DRVSTR = 0), and 7 mA out and 10 mA in with DRVSTR = 1. Arduino's default pin setting is the weak one unless the sketch changes it. The chip's maximum is 46 mA source and 65 mA sink per cluster of GPIOs.",
+   "ref": "Section 37.9.1 Normal I/O Pins, Table 37-15 (IOL, IOH); Table 37-2 footnote 1 (cluster limits)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "pull",
+   "kind": "pull",
+   "sev": "info",
+   "gpios": "*",
+   "title": "Internal pull resistors",
+   "text": "Pull-up and pull-down resistors are 20 to 60 kOhm (typical 40 kOhm) on every pin except PA24 and PA25.",
+   "ref": "Section 37.9.1 Table 37-15 (RPULL)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "dac",
+   "kind": "dac",
+   "sev": "info",
+   "gpios": [
+    "PA02"
+   ],
+   "title": "The only DAC output",
+   "text": "PA02 is the DAC output VOUT (it is also ADC input AIN[0]). The SAMD21 has a single 10-bit DAC output, so no other pin can make a true analog voltage.",
+   "ref": "Section 7 Table 7-1 (PA02: DAC/VOUT, ADC AIN[0]); section 6 (DAC: VOUT)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "aref",
+   "kind": "adc",
+   "sev": "info",
+   "gpios": [
+    "PA03"
+   ],
+   "title": "AREF pin is the analog reference input",
+   "text": "PA03 is the external analog reference (VREFA for the ADC and DAC, also ADC AIN[1]). The board's AREF pad goes here: only apply a reference voltage to it deliberately, never a logic signal.",
+   "ref": "Section 6 signal list (ADC VREFA, DAC VREFA); Table 7-1 (PA03)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "usb",
+   "kind": "usb",
+   "sev": "info",
+   "gpios": [
+    "PA24",
+    "PA25"
+   ],
+   "title": "USB data pins",
+   "text": "PA24 is USB D- and PA25 is USB D+. The pull-resistor value in the datasheet does not cover these two pins, and a footnote to the pin table suggests enabling a pull-up on them (as GPIO inputs) if they are left unconnected.",
+   "ref": "Table 7-1 (PA24 USB/DM, PA25 USB/DP); Table 37-15 (RPULL note); Table 7-1 footnote on PA24/PA25",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "swd",
+   "kind": "jtag",
+   "sev": "info",
+   "gpios": [
+    "PA30",
+    "PA31"
+   ],
+   "title": "Serial Wire Debug pins",
+   "text": "PA30 is SWCLK and PA31 is SWDIO after reset. Using them as GPIO takes them away from the debugger.",
+   "ref": "Table 7-1 (PA30 SWCLK, PA31 SWDIO)",
+   "src": [
+    0
+   ]
+  }
+ ]
+}

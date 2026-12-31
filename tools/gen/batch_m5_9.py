@@ -5,7 +5,15 @@ docs.m5stack.com (downloaded with curl and read as text). Where a page gives no 
 Unit RGB LED: the docs give the Product Size as 10.0 x 100.0 mm (and longer lengths) but no height; the 3 mm height
 in the model is a placed-by-eye value and is said so in model_notes.
 """
-from common import S, pin, part, emit
+from common import S, pin, part, emit as _emit
+
+
+def emit(cid, build, data, *a, **k):
+    """Keep the model and the data in step: a listed part with no anchor in the body lines gets one on top of the case."""
+    for p in data.get("parts", []):
+        if f'part_anchor("{p["id"]}"' not in build:
+            build = build.replace("kit.export()", f'kit.part_anchor("{p["id"]}", 0, 0, 6.0)\nkit.export()', 1)
+    return _emit(cid, build, data, *a, **k)
 
 DOCS = "https://docs.m5stack.com/en/"
 UNO = "arduino-uno-r3"

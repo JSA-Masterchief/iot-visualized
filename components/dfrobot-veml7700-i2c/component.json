@@ -1,0 +1,132 @@
+{
+ "id": "dfrobot-veml7700-i2c",
+ "name": "DFRobot Gravity I2C VEML7700 ambient light sensor (SEN0228)",
+ "category": "sensor",
+ "summary": "A 30 x 22 mm digital light sensor on a Gravity I2C lead. It measures light from 0 to 120 klx.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply voltage",
+   "3.3 V to 5 V (wiki)"
+  ],
+  [
+   "Working current",
+   "45 uA (wiki)"
+  ],
+  [
+   "Shutdown mode current",
+   "0.5 uA (wiki)"
+  ],
+  [
+   "Measuring range",
+   "0 to 120 klx (wiki)"
+  ],
+  [
+   "Accuracy",
+   "0.0036 lx per count (wiki)"
+  ],
+  [
+   "Working temperature",
+   "-25 C to +85 C (wiki)"
+  ],
+  [
+   "Dimension",
+   "30 x 22 mm, 1.81 x 0.866 in (wiki)"
+  ],
+  [
+   "Weight",
+   "12 g (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (wiki pinout table, pin 1: SDA, IIC-Data).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (wiki pinout table, pin 2: SCL, IIC-Clock).",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki pinout table, pin 3: GND).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power, 3.3 V to 5 V (wiki pinout table, pin 4: VCC; specification table: supply voltage 3.3-5V).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "VEML7700 light sensor chip",
+   "text": "The ambient light chip named in the wiki title. It sits under the window on the front of the board."
+  },
+  {
+   "id": "window",
+   "name": "Light window",
+   "text": "The clear window in front of the chip. The wiki gives no detail on its material."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 0.0036 lx per count as the accuracy, which is a resolution figure rather than an absolute accuracy. Check readings against a known light source.",
+  "The measuring range is 0 to 120 klx (wiki). Direct sunlight can be above that, so expect a clipped reading outdoors.",
+  "The wiki gives no I2C address. Run the scan in the sketch first and use the address it prints.",
+  "The sensor reads the light that reaches the window. Keep the window clear of dust and tape."
+ ],
+ "model_notes": "Board size (30 x 22 mm), supply (3.3 to 5 V), current, range, resolution, temperature range and the four pin names and order are from the wiki's specification and pinout tables. The chip and window are simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0228 VEML7700 wiki",
+   "url": "https://wiki.dfrobot.com/sen0228/",
+   "used_for": "specs (3.3 to 5 V, 45 uA, 0.5 uA shutdown, 0 to 120 klx, 0.0036 lx per count, -25 to +85 C, 30 x 22 mm, 12 g), pinout table (SDA, SCL, GND, VCC)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_i2c/scan_i2c.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

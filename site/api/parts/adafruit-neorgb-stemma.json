@@ -1,0 +1,168 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-neorgb-stemma",
+  "name": "NeoRGB STEMMA, NeoPixel to RGB PWM LEDs (Adafruit)",
+  "category": "output",
+  "summary": "A board that converts a NeoPixel data signal, with a WS2811F chip, to three N-channel FETs driving a common-anode RGB LED strip, with a 3-pin STEMMA JST PH port and a 5-pin terminal block.",
+  "interfaces": [
+   "GPIO"
+  ],
+  "specs": [
+   [
+    "LED supply",
+    "3-16VDC on VIN (guide)"
+   ],
+   [
+    "Per channel",
+    "3 Amps with 50milliOhm Ron (product page); up to 16V (product page)"
+   ],
+   [
+    "Signal",
+    "NeoPixel-compatible, 3 or 5V logic, 800KHz (guide, product page)"
+   ],
+   [
+    "JST PH rating",
+    "2A input (guide)"
+   ],
+   [
+    "Board",
+    "24.5mm x 17.9mm x 10.3mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "sig_in",
+    "text": "NeoPixel-compatible data input, 3 or 5V logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power for the RGB LED(s), 3-16VDC: match your LEDs (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     16.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Terminal block ground, same net as GND (guide).",
+    "tags": []
+   },
+   {
+    "id": "VIN_2",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Terminal block power input for the LEDs, same net as VIN, 3-16VDC; use it above 2A (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     16.0
+    ]
+   },
+   {
+    "id": "RED",
+    "name": "RED",
+    "kind": "sig_out",
+    "text": "Red channel output from the WS2811 stage (FET sinking to ground): connect to the red input of the strip (guide).",
+    "tags": []
+   },
+   {
+    "id": "GRN",
+    "name": "GRN",
+    "kind": "sig_out",
+    "text": "Green channel output: connect to the green input of the strip (guide).",
+    "tags": []
+   },
+   {
+    "id": "BLU",
+    "name": "BLU",
+    "kind": "sig_out",
+    "text": "Blue channel output: connect to the blue input of the strip (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "WS2811F driver (Eagle file IC1, FSOP-8)",
+    "text": "The WS2811F LED driver that decodes the NeoPixel signal (Eagle file IC1)."
+   },
+   {
+    "id": "fet_1",
+    "name": "Output FET (Eagle file Q1)",
+    "text": "AO3406 N-channel FET on one of the three outputs (Eagle file Q1)."
+   },
+   {
+    "id": "fet_2",
+    "name": "Output FET (Eagle file Q2)",
+    "text": "AO3406 N-channel FET on one of the three outputs (Eagle file Q2)."
+   },
+   {
+    "id": "fet_3",
+    "name": "Output FET (Eagle file Q3)",
+    "text": "AO3406 N-channel FET on one of the three outputs (Eagle file Q3)."
+   }
+  ],
+  "gotchas": [
+   "For common-anode RGB LED strips or LEDs only: the FETs sink current on the RED, GRN and BLU outputs (product page).",
+   "Use a VIN that matches the LED strip, such as 12V for a 12V strip (guide).",
+   "If you use more than 2A in total across the three channels, wire the supply to the terminal block, because the JST PH connector is only rated for 2A (guide).",
+   "A design update of February 13, 2025 added a level shifter so 3V and 5V NeoPixel signals both work (product page).",
+   "Neo In and Neo Out edge pads let you chain several boards (guide); they are not modelled."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D6"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5888: Adafruit NeoRGB Stemma - NeoPixel to RGB PWM LEDs and Strips - STEMMA JST PH 2mm",
+    "url": "https://www.adafruit.com/product/5888",
+    "used_for": "WS2811F to AO3406 FETs, 3 Amps per channel, up to 16V, level shifter update, board dimensions"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit NeoRGB Stemma: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-neorgb-stemma/pinouts",
+    "used_for": "JST PH GND, VIN (3-16VDC, 2A), SIG / Neo In, terminal block GND, VIN, RED, GRN, BLU, Neo In and Neo Out pins"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-NeoRGB-Stemma-PCB, Adafruit NeoRGB Stemma Rev B.brd)",
+    "url": "https://github.com/adafruit/Adafruit-NeoRGB-Stemma-PCB",
+    "used_for": "board outline, holes, the 3-pin header and the 5-pin terminal block (labels from Eagle net names), the WS2811F, FET and regulator positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-NeoRGB-Stemma-PCB (Adafruit NeoRGB Stemma Rev B.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes. The Eagle file is revision B. The FET order Q1-Q3 and which channel each drives is not stated in the sources; the three are drawn without per-channel meaning.",
+  "code": {
+   "title": "Send NeoPixel colors to the NeoRGB board",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Adafruit NeoPixel"
+   ],
+   "file": "code/neorgb_colors/neorgb_colors.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-neorgb-stemma/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-neorgb-stemma/model.glb"
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-tlv320dac3100",
+  "name": "TLV320DAC3100 I2S DAC with headphone and speaker out (Adafruit)",
+  "category": "module",
+  "summary": "A TI TLV320DAC3100 stereo I2S DAC with a headphone jack and a class-D mono speaker output, configured over I2C.",
+  "interfaces": [
+   "I2S",
+   "I2C",
+   "analog"
+  ],
+  "specs": [
+   [
+    "Stereo DAC",
+    "95-dB SNR, 8-kHz to 192-kHz sample rates (product page)"
+   ],
+   [
+    "Speaker driver",
+    "mono class-D BTL, 2.5 W into 4-Ω or 1.6 W into 8-Ω (product page)"
+   ],
+   [
+    "Headphones",
+    "stereo, drives 16Ω headphones directly (guide)"
+   ],
+   [
+    "Power",
+    "3.3 to 5VDC on VIN; 5V needed for the speaker output; data lines 3.3V logic only (guide)"
+   ],
+   [
+    "Board",
+    "33.7mm x 25.4mm x 7.1mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3.3 to 5VDC; use 5V for the speaker output. The data lines are 3.3V logic only (guide).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock, 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "DIN",
+    "name": "DIN",
+    "kind": "sig_in",
+    "text": "I2S data in, left and right on one pin (guide).",
+    "tags": []
+   },
+   {
+    "id": "WSEL",
+    "name": "WSEL",
+    "kind": "sig_in",
+    "text": "Word select (left/right clock) (guide).",
+    "tags": []
+   },
+   {
+    "id": "BCK",
+    "name": "BCK",
+    "kind": "sig_in",
+    "text": "Bit clock (guide).",
+    "tags": []
+   },
+   {
+    "id": "MCK",
+    "name": "MCK",
+    "kind": "sig_in",
+    "text": "Main clock, optional (guide).",
+    "tags": []
+   },
+   {
+    "id": "SPKM",
+    "name": "SPK-",
+    "kind": "analog",
+    "text": "Speaker negative output (guide).",
+    "tags": []
+   },
+   {
+    "id": "SPKP",
+    "name": "SPK+",
+    "kind": "analog",
+    "text": "Speaker positive output (guide).",
+    "tags": []
+   },
+   {
+    "id": "BIAS",
+    "name": "BIAS",
+    "kind": "analog",
+    "text": "Microphone bias pin: configurable to give a 2V bias for headset detection (guide).",
+    "tags": []
+   },
+   {
+    "id": "AIN1",
+    "name": "AIN1",
+    "kind": "analog",
+    "text": "Alternative audio mix-in input 1 (guide).",
+    "tags": []
+   },
+   {
+    "id": "AIN2",
+    "name": "AIN2",
+    "kind": "analog",
+    "text": "Alternative audio mix-in input 2 (guide).",
+    "tags": []
+   },
+   {
+    "id": "IO",
+    "name": "IO",
+    "kind": "io",
+    "text": "Additional GPIO pin, usable as an interrupt line (guide).",
+    "tags": []
+   },
+   {
+    "id": "RST",
+    "name": "RST",
+    "kind": "sig_in",
+    "text": "Reset pin: toggle low to high before use (guide).",
+    "tags": []
+   },
+   {
+    "id": "HPR",
+    "name": "HPR",
+    "kind": "analog",
+    "text": "Right channel headphone output (guide).",
+    "tags": []
+   },
+   {
+    "id": "HPL",
+    "name": "HPL",
+    "kind": "analog",
+    "text": "Left channel headphone output (guide).",
+    "tags": []
+   },
+   {
+    "id": "MIC",
+    "name": "MIC",
+    "kind": "analog",
+    "text": "Microphone detection pin, connected to the jack's fourth contact (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "TLV320DAC3100 (Eagle file U1)",
+    "text": "The TLV320DAC3100 DAC (Eagle file U1)."
+   },
+   {
+    "id": "reg33",
+    "name": "3.3V regulator (Eagle file U2)",
+    "text": "The 3.3V regulator (Eagle file U2)."
+   },
+   {
+    "id": "reg18",
+    "name": "1.8V regulator (Eagle file U3)",
+    "text": "The 1.8V regulator (Eagle file U3)."
+   }
+  ],
+  "gotchas": [
+   "This DAC needs I2C configuration: you need a microcontroller with the Adafruit library (Arduino, CircuitPython or Python) to set it up for playback (guide).",
+   "The board must be powered with 5V if you use the speaker output (guide).",
+   "Disable the speaker output when using the headphone output: the class-D amplifier can add noise to the headphones (guide).",
+   "RST must be toggled low to high before use (guide).",
+   "MCK is optional: you can configure the chip to use BCK as the PLL input (guide).",
+   "MIC and BIAS connect to the fourth contact of the jack; the mic-detect jumper on the back can be cut (guide).",
+   "The speaker output is also on a JST PH port (guide); that port is not modelled."
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 6309: Adafruit TLV320DAC3100 - I2S DAC with Headphone and Speaker Out",
+    "url": "https://www.adafruit.com/product/6309",
+    "used_for": "95-dB SNR, 8-kHz to 192-kHz, class-D speaker driver 2.5 W into 4-ohm, board dimensions"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit TLV320DAC3100 I2S DAC: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-tlv320dac3100-i2s-dac/pinouts",
+    "used_for": "VIN (3.3 to 5VDC, 5V for the speaker), GND, SCL, SDA, DIN, WSEL, BCK, MCK, SPK+, SPK-, HPR, HPL, MIC, BIAS, AIN1, AIN2, IO, RST"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-TLV320DAC3100-I2S-DAC-PCB, Adafruit TLV320DAC3100 I2S DAC.brd)",
+    "url": "https://github.com/adafruit/Adafruit-TLV320DAC3100-I2S-DAC-PCB",
+    "used_for": "board outline, holes, both headers (labels from the guide and Eagle nets), the DAC and regulator positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-TLV320DAC3100-I2S-DAC-PCB (Adafruit TLV320DAC3100 I2S DAC.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names and the guide because the silkscreen is drawn as shapes. The sketch only produces the I2S stream; the I2C setup is left to the Adafruit library. No Uno wiring because the Uno has no I2S. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): JSTPH2 (top layer): JST PH 2-pin connector ~6 mm: typical.",
+  "code": {
+   "title": "Play a 440 Hz tone over I2S (ESP32)",
+   "fqbn": "esp32:esp32:esp32",
+   "libraries": [],
+   "file": "code/tone_tlv320dac3100/tone_tlv320dac3100.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-tlv320dac3100/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-tlv320dac3100/model.glb"
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-tcs34725-color",
+  "name": "DFRobot Gravity TCS34725 RGB colour sensor (SEN0212)",
+  "category": "sensor",
+  "summary": "An 18.5 x 23 mm colour sensor with a built-in white LED and an I2C interface. It reads red, green, blue and clear light values.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.3 V to 5 V (wiki)"
+   ],
+   [
+    "Operating current",
+    "65 uA (wiki)"
+   ],
+   [
+    "Detection range",
+    "3 to 10 mm (wiki)"
+   ],
+   [
+    "Clock frequency",
+    "0 to 400 kHz (wiki)"
+   ],
+   [
+    "Interface",
+    "I2C (wiki)"
+   ],
+   [
+    "I2C address",
+    "0x29 (wiki)"
+   ],
+   [
+    "Temperature range",
+    "-30 C to +70 C (wiki)"
+   ],
+   [
+    "Size",
+    "18.5 x 23 mm (wiki)"
+   ],
+   [
+    "Weight",
+    "12 g (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (wiki pin 1: SDA, I2C-SDA).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock (wiki pin 2: SCL, I2C-SCL).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power, 3.3 V to 5 V (wiki pin 3: VCC, 3.3~5V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (wiki pin 4: GND).",
+    "tags": []
+   },
+   {
+    "id": "LED",
+    "name": "LED",
+    "kind": "ctl",
+    "text": "Drives the white LED: active high (wiki pin 5: LED, Active-High/Vacant On). The LED lights when this pin is high.",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output, active low (wiki pin 6: INT, Active Low). Pulled low when a threshold is crossed.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "TCS34725 colour chip",
+    "text": "The RGB colour sensor named in the wiki title. The wiki gives a detection range of 3 to 10 mm, so hold the target close."
+   },
+   {
+    "id": "led",
+    "name": "White LED",
+    "text": "The light that shines on the target. The wiki says it is driven by the LED pin, active high."
+   },
+   {
+    "id": "filter_strip",
+    "name": "Blocking filter strip",
+    "text": "The paper strip the wiki says can be torn out. Drawn as a simple strip."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives a detection range of 3 to 10 mm. Hold the target inside that range, or the colour reading will be weak.",
+   "The wiki gives the I2C address as 0x29. Use that address in your code.",
+   "The wiki says the XH2.54 interface needs soldering, and the pins are 2.54 mm pitch for breadboards.",
+   "The LED pin is active high (wiki). The wiring example leaves it unconnected, so the LED stays off."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0212 TCS34725 wiki",
+    "url": "https://wiki.dfrobot.com/sen0212/",
+    "used_for": "specs (3.3 to 5 V, 65 uA, 3 to 10 mm, 0 to 400 kHz, I2C, address 0x29, -30 to +70 C, 18.5 x 23 mm, 12 g), pinout table (1 SDA, 2 SCL, 3 VCC, 4 GND, 5 LED, 6 INT)"
+   }
+  ],
+  "model_notes": "Board size (18.5 x 23 mm), supply, current, detection range, clock, I2C address, temperature range and the six pin names and numbered order are from the wiki's specification and pinout tables. The LED, chip and filter strip are simple shapes placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_i2c/scan_i2c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-tcs34725-color/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-tcs34725-color/model.glb"
+ }
+}

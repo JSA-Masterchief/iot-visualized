@@ -1,0 +1,164 @@
+{
+ "id": "pololu-max14870",
+ "name": "MAX14870 single brushed DC motor driver carrier (Pololu)",
+ "category": "output",
+ "summary": "Drives one brushed DC motor from 4.5 to 36 V at up to 1.7 A with a plain DIR and PWM interface.",
+ "interfaces": [
+  "PWM",
+  "digital direction"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Motor supply (VIN)",
+   "4.5 V to 36 V (product page)"
+  ],
+  [
+   "Output current",
+   "1.7 A continuous, 2.5 A peak (product page)"
+  ],
+  [
+   "PWM frequency",
+   "up to 50 kHz (product page specs)"
+  ],
+  [
+   "Logic inputs",
+   "3 V and 5 V compatible, no logic supply needed (product page)"
+  ],
+  [
+   "Board",
+   "0.6 in x 0.5 in (product page)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "driver",
+   "name": "MAX14870 driver IC",
+   "text": "Maxim's single H-bridge driver with shoot-through protection and built-in free-wheeling diodes (product page). Pin-compatible with the MAX14872 (different control interface)."
+  }
+ ],
+ "gotchas": [
+  "PWM low shorts both outputs to ground, so the motor brakes. To let it coast, drive EN high (product page).",
+  "FAULT is open-drain: it needs an external pull-up (or a microcontroller input pull-up) before it can read high.",
+  "The chip's SNS current limit is disabled by a ground trace on the carrier; enabling it means cutting that trace and adding a 1206 resistor (product page).",
+  "The board can get hot enough to burn long before the chip overheats; the chip delivered 2.5 A for only a few seconds in Pololu's tests."
+ ],
+ "model_notes": "Pin names and positions come from Pololu's labelled top view (picture 0J6504): two columns of five holes, 0.5 in apart, rows 0.1 in apart. Size 0.6 x 0.5 in is from the product page. The two chips are placed by eye: approximate.",
+ "sources": [
+  {
+   "label": "Pololu product 2961: MAX14870 Single Brushed DC Motor Driver Carrier",
+   "url": "https://www.pololu.com/product/2961",
+   "used_for": "pin table, ratings, EN and PWM behaviour, size"
+  },
+  {
+   "label": "Pololu product 2961: specs page",
+   "url": "https://www.pololu.com/product/2961/specs",
+   "used_for": "board size, weight, key specs table"
+  },
+  {
+   "label": "Pololu MAX14870 carrier labelled top view (picture 0J6504)",
+   "url": "https://a.pololu-files.com/picture/0J6504.1200.jpg",
+   "used_for": "pin names and positions"
+  }
+ ],
+ "code": {
+  "title": "Ramp the motor both ways with DIR and PWM",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ramp_both_ways/ramp_both_ways.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND_1",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "DIR",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "PWM",
+   "to": "arduino-uno-r3:D9"
+  }
+ ],
+ "pins": [
+  {
+   "id": "PWM",
+   "name": "PWM",
+   "kind": "sig_in",
+   "text": "Speed control input: logic high drives the motor. Pulled low by 100 kOhm on the carrier (product page). With PWM low both motor outputs short to ground (dynamic braking).",
+   "tags": []
+  },
+  {
+   "id": "DIR",
+   "name": "DIR",
+   "kind": "sig_in",
+   "text": "Direction control input (product page).",
+   "tags": []
+  },
+  {
+   "id": "FAULT",
+   "name": "FAULT",
+   "kind": "io",
+   "text": "Open-drain, active-low fault output: low on over-current or over-temperature. Needs an external pull-up to read high (product page).",
+   "tags": []
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Active-low enable input. Drive it high to tri-state the outputs (coast). Pulled low through 100 kOhm, so the driver is enabled by default (product page).",
+   "tags": []
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground connection point for the power supply and control signals (product page).",
+   "tags": []
+  },
+  {
+   "id": "VM",
+   "name": "VM",
+   "kind": "lead",
+   "text": "Motor supply after the reverse-voltage protection MOSFET (the MAX14870 datasheet calls this net VDD). It can power other parts (product page).",
+   "tags": []
+  },
+  {
+   "id": "M1",
+   "name": "M1",
+   "kind": "lead",
+   "text": "H-bridge output 1. One motor terminal.",
+   "tags": []
+  },
+  {
+   "id": "M2",
+   "name": "M2",
+   "kind": "lead",
+   "text": "H-bridge output 2. The other motor terminal.",
+   "tags": []
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Reverse-protected power supply input, 4.5 V to 36 V (product page).",
+   "tags": [],
+   "accepts": [
+    4.5,
+    36.0
+   ]
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, the second GND point (same net).",
+   "tags": []
+  }
+ ]
+}

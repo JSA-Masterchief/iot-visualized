@@ -1,0 +1,132 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-i2s-mems-mic-ics43434",
+  "name": "I2S MEMS microphone breakout, ICS-43434 (Adafruit)",
+  "category": "sensor",
+  "summary": "A digital I2S MEMS microphone (ICS-43434, with the SPH0645LM4H as a drop-in replacement) on a small breakout; 3.3V logic only.",
+  "interfaces": [
+   "I2S"
+  ],
+  "specs": [
+   [
+    "Sensitivity",
+    "-26 dB FS +-1dB (product page)"
+   ],
+   [
+    "SNR",
+    "65 dBA high performance mode, 64 dBA low power mode (product page)"
+   ],
+   [
+    "Current",
+    "490 µA high performance, 230 µA low power (product page)"
+   ],
+   [
+    "Acoustic overload point",
+    "120 dB SPL (product page)"
+   ],
+   [
+    "Sample rate",
+    "23 ~ 51.6 kHz high performance, 6.25 ~ 18.75 kHz low power (product page)"
+   ],
+   [
+    "Power",
+    "1.6V to 3.6V on the 3V pin (guide)"
+   ],
+   [
+    "Bit clock",
+    "2-4 MHz (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "3V",
+    "name": "3V",
+    "kind": "power",
+    "text": "Power in, 1.6V to 3.6V: make sure your logic level matches (guide).",
+    "tags": [],
+    "accepts": [
+     1.6,
+     3.6
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "BCLK",
+    "name": "BCLK",
+    "kind": "sig_in",
+    "text": "Bit clock from the I2S main; should run at 2-4 MHz (guide).",
+    "tags": []
+   },
+   {
+    "id": "DOUT",
+    "name": "DOUT",
+    "kind": "sig_out",
+    "text": "Data output from the microphone (guide).",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "LRCLK",
+    "name": "LRCLK",
+    "kind": "sig_in",
+    "text": "Left/right (word select) clock: low transmits the left channel, high the right (guide).",
+    "tags": []
+   },
+   {
+    "id": "SEL",
+    "name": "SEL",
+    "kind": "sig_in",
+    "text": "Channel select: low by default (left, mono); tie to high logic for the right channel (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "ICS-43434 microphone (Eagle file IC1)",
+    "text": "The I2S MEMS microphone (Eagle file IC1), mounted on the bottom with its port through the board."
+   }
+  ],
+  "gotchas": [
+   "The ICS43434 has been discontinued; the SPH0645LM4H is a drop-in replacement (product page).",
+   "The sensing element is on the bottom of the PCB: solder the board upside down so the sound port is on top (guide).",
+   "SEL is low by default: the mic transmits on the left channel (mono). Tie it high and it transmits on the right channel (guide).",
+   "When LRCLK is low the left channel transmits; when high, the right (guide).",
+   "This is a 1.6-3.6V part with no level shifting: never connect it to 5V. It has no Uno wiring here because the Uno has no I2S."
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 6049: Adafruit I2S MEMS Microphone Breakout - ICS-43434",
+    "url": "https://www.adafruit.com/product/6049",
+    "used_for": "digital I2S microphone, sensitivity, SNR, current, overload point and sample rates, ICS43434 discontinued"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit I2S MEMS Microphone Breakout: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-i2s-mems-microphone-breakout/pinouts",
+    "used_for": "3V (1.6V to 3.6V), GND, BCLK (2-4 MHz), DOUT, LRCLK, SEL channel select"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-I2S-MEMS-Microphone-Breakout-PCB, Adafruit I2S MEMS Microphone Breakout - ICS-43434.brd)",
+    "url": "https://github.com/adafruit/Adafruit-I2S-MEMS-Microphone-Breakout-PCB",
+    "used_for": "board outline, holes, the 6-pin header (labels from Eagle net names) and the microphone position"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-I2S-MEMS-Microphone-Breakout-PCB (Adafruit I2S MEMS Microphone Breakout - ICS-43434.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes. The sketch uses the ESP32 core's ESP_I2S library.",
+  "code": {
+   "title": "Print the microphone peak level (ESP32)",
+   "fqbn": "esp32:esp32:esp32",
+   "libraries": [],
+   "file": "code/read_i2s_mic/read_i2s_mic.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-i2s-mems-mic-ics43434/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-i2s-mems-mic-ics43434/model.glb"
+ }
+}

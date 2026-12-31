@@ -1,0 +1,129 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-hat-8servos",
+  "name": "M5Stack Hat 8Servos",
+  "category": "module",
+  "summary": "An 8-channel servo control Hat for StickC with its own 16340 battery holder, controlled over I2C at 0x38.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "MCU",
+    "STM32F030F4P6"
+   ],
+   [
+    "Communication port",
+    "I2C @0x38"
+   ],
+   [
+    "Battery",
+    "1 x 16340 battery (700mAh)"
+   ],
+   [
+    "Servo channels",
+    "8"
+   ],
+   [
+    "Product size",
+    "54.0 x 24.0 x 20.0mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "I2C_SDA",
+    "name": "I2C_SDA",
+    "kind": "io",
+    "text": "I2C data on the Hat-Bus (docs name it I2C_SDA).",
+    "tags": [
+     "bus pin"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "I2C_SCL",
+    "name": "I2C_SCL",
+    "kind": "sig_in",
+    "text": "I2C clock on the Hat-Bus (docs name it I2C_SCL).",
+    "tags": [
+     "bus pin"
+    ]
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in on the Hat-Bus (docs name it Vin; the docs' PinMap connects it to the host's 3.3 V pin).",
+    "tags": [
+     "bus pin"
+    ],
+    "accepts": [
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground on the Hat-Bus.",
+    "tags": [
+     "bus pin"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "mcu",
+    "name": "STM32F030F4P6",
+    "text": "The controller that makes the eight servo signals and talks I2C at 0x38 (docs)."
+   },
+   {
+    "id": "battery",
+    "name": "16340 battery",
+    "text": "The 700 mAh 16340 cell that the docs say powers the servos (docs: an independent 16340 battery holder)."
+   }
+  ],
+  "gotchas": [
+   "The docs' PinMap connects the host's 3.3 V pin to the Hat's Vin, and the control board has an independent 16340 battery holder for the servos (docs). The host's 3.3 V pin is not the servo supply.",
+   "The docs give the address 0x38 and no register map on this page, so the example only scans the bus. Read the linked Arduino example before you move a servo.",
+   "The servo connector pins are not named on the page, so they are not modelled."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "esp32-devkitc:J2_1"
+   },
+   {
+    "pin": "GND",
+    "to": "esp32-devkitc:J3_1"
+   },
+   {
+    "pin": "I2C_SDA",
+    "to": "esp32-devkitc:J3_6"
+   },
+   {
+    "pin": "I2C_SCL",
+    "to": "esp32-devkitc:J3_3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Hat 8Servos",
+    "url": "https://docs.m5stack.com/en/hat/Hat_8Servos",
+    "used_for": "Hat-Bus pin names (PinMap), I2C address, specifications and Product Size, read from this page"
+   }
+  ],
+  "model_notes": "Overall size 54.0 x 24.0 x 20.0 mm is exact, from the docs Product Size. The Hat-Bus pin names and their front-view order are from the docs PinMap. The bus pin positions along the bottom edge are placed by eye (about 0.5 mm). The chips, the case and the parts on top are simple boxes, placed by eye. The servo connectors and the battery are boxes placed by eye.",
+  "code": {
+   "title": "Scan the Hat 8Servos I2C address",
+   "fqbn": "esp32:esp32:esp32",
+   "libraries": [],
+   "file": "code/hat_8servos_scan/hat_8servos_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-hat-8servos/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-hat-8servos/model.glb"
+ }
+}

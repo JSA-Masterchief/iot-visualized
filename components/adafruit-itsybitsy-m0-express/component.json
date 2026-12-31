@@ -1,0 +1,417 @@
+{
+ "id": "adafruit-itsybitsy-m0-express",
+ "name": "Adafruit ItsyBitsy M0 Express",
+ "category": "board",
+ "summary": "A very small board with a SAMD21 microcontroller, built-in USB, 2 MB of SPI flash, a DotStar LED and a 5 V level-shifted output pin, at 3.3 V logic.",
+ "interfaces": [
+  "USB",
+  "UART",
+  "I2C",
+  "SPI",
+  "ADC",
+  "DAC",
+  "PWM"
+ ],
+ "logic_v": 3.3,
+ "max_input_v": 3.3,
+ "camera": [
+  0,
+  20,
+  45
+ ],
+ "specs": [
+  [
+   "Processor",
+   "ATSAMD21 Arm Cortex-M0+ at 48 MHz, 3.3 V logic (product page)"
+  ],
+  [
+   "Memory",
+   "256 KB flash, 32 KB RAM and a 2 MB SPI flash chip (product page)"
+  ],
+  [
+   "Power",
+   "micro-USB, or BAT at 3.5 V to 6 V; the 3.3 V regulator gives 500 mA (Adafruit learn guide)"
+  ],
+  [
+   "Pin current",
+   "Default drive about 2 mA out / 2.5 mA in, up to 7 mA out / 10 mA in with the high-drive setting (SAM D21 data sheet, Table 37-15)"
+  ],
+  [
+   "Pins",
+   "6 power pins and 23 digital GPIO, 11 of them analog inputs, 1 analog output and 13 PWM outputs (product page)"
+  ],
+  [
+   "Board",
+   "36.0 x 17.8 x 4.3 mm (product page)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "mcu",
+   "name": "ATSAMD21G18 microcontroller",
+   "text": "The main processor, an Arm Cortex-M0+ at 48 MHz."
+  },
+  {
+   "id": "usb",
+   "name": "Micro-USB",
+   "text": "Power, programming and the serial port; the chip has USB built in."
+  },
+  {
+   "id": "flash",
+   "name": "2 MB SPI flash",
+   "text": "A flash chip on its own internal SPI pins (not on the headers) used by CircuitPython as the disk drive."
+  },
+  {
+   "id": "dotstar",
+   "name": "DotStar RGB LED",
+   "text": "An APA102 LED on Arduino pins 40 (clock) and 41 (data) that are not on the headers."
+  },
+  {
+   "id": "reset",
+   "name": "Reset button",
+   "text": "Restarts the chip; double-tap for the bootloader."
+  },
+  {
+   "id": "led",
+   "name": "Red LED on pin 13",
+   "text": "The red LED driven by D13 (LED_BUILTIN)."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V board. A 5 V signal on any I/O pin can damage the chip: use a level shifter for 5 V devices.",
+  "SDA and SCL have no pull-up resistors on the board (Adafruit learn guide): add 2.2 K to 10 K pull-ups to 3.3 V if your sensor breakout does not have them.",
+  "Pin 5 is output-only and level-shifted up to the VHI voltage (about 5 V on USB): you can drive 5 V NeoPixels from it but you cannot read an input on it (Adafruit learn guide).",
+  "Pins D3, D4, EN, SWDIO and SWCLK are on solder pads at the end of the board, not on the two header rows.",
+  "The only true analog output is A0 (the DAC). Pin 4 is the only pin that cannot raise an interrupt."
+ ],
+ "model_notes": "Exact: the board outline 35.56 x 17.78 mm, both 14-pad header rows (2.54 mm pitch, 15.24 mm apart), the five pads at the end, and the positions of the chip, flash, DotStar, button and LED: from Adafruit's Eagle file. Pin names come from the net names in the file, checked against Adafruit's pinout diagram. Approximate: heights; the micro-USB jack is a block.",
+ "sources": [
+  {
+   "label": "Adafruit product 3727: ItsyBitsy M0 Express",
+   "url": "https://www.adafruit.com/product/3727",
+   "used_for": "ATSAMD21 at 48 MHz, 3.3 V logic, 256 KB flash, 32 KB RAM, 2 MB SPI flash, 23 GPIO, size 36.0 x 17.8 x 4.3 mm"
+  },
+  {
+   "label": "Adafruit learn guide: ItsyBitsy M0 pinouts",
+   "url": "https://learn.adafruit.com/introducing-itsy-bitsy-m0/pinouts",
+   "used_for": "power pins (BAT 3.5-6 V, 3V 500 mA, VHI, EN), the 5! level-shifted pin, pin 4 without interrupt, no I2C pull-ups"
+  },
+  {
+   "label": "Adafruit Adafruit ItsyBitsy M0.brd (Eagle PCB file)",
+   "url": "https://github.com/adafruit/Adafruit-ItsyBitsy-M0-PCB/blob/master/Adafruit%20ItsyBitsy%20M0.brd",
+   "used_for": "outline, holes, header pad positions and net names"
+  }
+ ],
+ "code": {
+  "title": "Blink the built-in LED and scan I2C",
+  "fqbn": "adafruit:samd:adafruit_itsybitsy_m0",
+  "libraries": [],
+  "file": "code/samd_blink_scan/samd_blink_scan.ino"
+ },
+ "pins": [
+  {
+   "id": "VBAT",
+   "name": "BAT",
+   "kind": "power",
+   "text": "Battery input for an alternative power source to USB: 3.5 V to 6 V (Adafruit learn guide). The board switches between BAT and USB by itself.",
+   "tags": [
+    "pin VBAT"
+   ],
+   "accepts": [
+    3.5,
+    6.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin GND"
+   ]
+  },
+  {
+   "id": "VBUS",
+   "name": "USB",
+   "kind": "power",
+   "text": "The same pin as the micro-USB connector's 5 V: use it as an output to get 5 V from USB for NeoPixels or servos (Adafruit learn guide).",
+   "tags": [
+    "pin VBUS"
+   ],
+   "volts": 5.0
+  },
+  {
+   "id": "D13",
+   "name": "D13",
+   "kind": "gpio",
+   "text": "Digital pin 13 (Arduino pin 13), SAMD21 PA17. PWM output (PWM2_CH1 in variant.cpp). External interrupt line 1 (variant.cpp). It also drives the on-board red LED (LED_BUILTIN). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D13"
+   ]
+  },
+  {
+   "id": "D12",
+   "name": "D12",
+   "kind": "gpio",
+   "text": "Digital pin 12 (Arduino pin 12), SAMD21 PA19. PWM output (PWM0_CH3 in variant.cpp). External interrupt line 3 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D12"
+   ]
+  },
+  {
+   "id": "D11",
+   "name": "D11",
+   "kind": "gpio",
+   "text": "Digital pin 11 (Arduino pin 11), SAMD21 PA16. PWM output (PWM2_CH0 in variant.cpp). External interrupt line 0 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D11"
+   ]
+  },
+  {
+   "id": "D10",
+   "name": "D10",
+   "kind": "gpio",
+   "text": "Digital pin 10 (Arduino pin 10), SAMD21 PA18. PWM output (PWM3_CH0 in variant.cpp). External interrupt line 2 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D10"
+   ]
+  },
+  {
+   "id": "D9",
+   "name": "D9",
+   "kind": "gpio",
+   "text": "Digital pin 9 (Arduino pin 9), SAMD21 PA07. ADC input AIN[7] (variant.cpp). PWM output (PWM1_CH1 in variant.cpp). External interrupt line 7 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D9"
+   ]
+  },
+  {
+   "id": "D7",
+   "name": "D7",
+   "kind": "gpio",
+   "text": "Digital pin 7 (Arduino pin 7), SAMD21 PA21. External interrupt line 5 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D7"
+   ]
+  },
+  {
+   "id": "D5",
+   "name": "D5",
+   "kind": "gpio",
+   "text": "Digital pin 5 (Arduino pin 5), SAMD21 PA15. PWM output (PWM3_CH1 in variant.cpp). External interrupt line 15 (variant.cpp). Labelled 5! on the board: an OUTPUT-only pin that is level-shifted up to the VHI voltage, for driving 5 V NeoPixel data (Adafruit learn guide). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D5"
+   ]
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "gpio",
+   "text": "SCL (Arduino pin 27), SAMD21 PA23. External interrupt line 7 (variant.cpp). It is the default I2C clock line (Wire SCL) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin SCL"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "gpio",
+   "text": "SDA (Arduino pin 26), SAMD21 PA22. External interrupt line 6 (variant.cpp). It is the default I2C data line (Wire SDA) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin SDA"
+   ]
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "gpio",
+   "text": "Digital pin 1 (Arduino pin 1), SAMD21 PA10. External interrupt line 10 (variant.cpp). It is the transmit pin of Serial1 (TX) (variant.h). Serial1 TX; also analog input A7 (Arduino pin 21) in the learn guide. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D1"
+   ]
+  },
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "gpio",
+   "text": "Digital pin 0 (Arduino pin 0), SAMD21 PA11. External interrupt line 11 (variant.cpp). It is the receive pin of Serial1 (RX) (variant.h). Serial1 RX; also analog input A6 (Arduino pin 20) in the learn guide. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D0"
+   ]
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "gpio",
+   "text": "Digital pin 2 (Arduino pin 2), SAMD21 PA14. External interrupt line 14 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D2"
+   ]
+  },
+  {
+   "id": "MISO",
+   "name": "MISO",
+   "kind": "gpio",
+   "text": "MISO (Arduino pin 28), SAMD21 PA12. External interrupt line 12 (variant.cpp). It is the default SPI data in (MISO, CIPO) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin MISO"
+   ]
+  },
+  {
+   "id": "MOSI",
+   "name": "MOSI",
+   "kind": "gpio",
+   "text": "MOSI (Arduino pin 29), SAMD21 PB10. External interrupt line 10 (variant.cpp). It is the default SPI data out (MOSI, COPI) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin MOSI"
+   ]
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "gpio",
+   "text": "SCK (Arduino pin 30), SAMD21 PB11. External interrupt line 11 (variant.cpp). It is the default SPI clock (SCK) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin SCK"
+   ]
+  },
+  {
+   "id": "A5",
+   "name": "A5",
+   "kind": "analog",
+   "text": "Analog input A5 (Arduino pin 19), SAMD21 PB02. ADC input AIN[10] (variant.cpp). External interrupt line 2 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A5"
+   ]
+  },
+  {
+   "id": "A4",
+   "name": "A4",
+   "kind": "analog",
+   "text": "Analog input A4 (Arduino pin 18), SAMD21 PA05. ADC input AIN[5] (variant.cpp). External interrupt line 5 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A4"
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "A3",
+   "kind": "analog",
+   "text": "Analog input A3 (Arduino pin 17), SAMD21 PA04. ADC input AIN[4] (variant.cpp). External interrupt line 4 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A3"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "analog",
+   "text": "Analog input A2 (Arduino pin 16), SAMD21 PB09. ADC input AIN[3] (variant.cpp). PWM output (PWM4_CH1 in variant.cpp). External interrupt line 9 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A2"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "analog",
+   "text": "Analog input A1 (Arduino pin 15), SAMD21 PB08. ADC input AIN[2] (variant.cpp). PWM output (PWM4_CH0 in variant.cpp). External interrupt line 8 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A1"
+   ]
+  },
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "analog",
+   "text": "Analog input A0 (Arduino pin 14), SAMD21 PA02. ADC input AIN[0] (variant.cpp). It is also the DAC output (DAC0), the chip's only true analog output. External interrupt line 2 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A0"
+   ]
+  },
+  {
+   "id": "VHI",
+   "name": "VHI",
+   "kind": "power",
+   "text": "A dual-Schottky-diode output from BAT and USB: always the higher of the two, about 5 V on USB and 3.5 V to 6 V on battery, unregulated but high-current, good for servos and NeoPixels (Adafruit learn guide).",
+   "tags": [
+    "pin VHI"
+   ],
+   "volts": 5.0
+  },
+  {
+   "id": "AREF",
+   "name": "AREF",
+   "kind": "analog",
+   "text": "Analog reference pin PA03. An external reference can never be higher than 3.3 V (SAMD21 data sheet and Adafruit learn guide).",
+   "tags": [
+    "pin AREF"
+   ]
+  },
+  {
+   "id": "3V3",
+   "name": "3V",
+   "kind": "power",
+   "text": "Regulated 3.3 V output of the onboard regulator: you can draw 500 mA on USB or battery (Adafruit learn guide).",
+   "tags": [
+    "pin 3V3"
+   ],
+   "volts": 3.3
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "ctl",
+   "text": "Active-low reset: tie it to ground to reset the chip, or double-tap the button for the bootloader.",
+   "tags": [
+    "pin RESET"
+   ]
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "ctl",
+   "text": "Connected to the regulator enable: ground it to shut the power off when running on battery only; it does not change anything on USB power (Adafruit learn guide).",
+   "tags": [
+    "pin EN"
+   ]
+  },
+  {
+   "id": "SWDIO",
+   "name": "SWDIO",
+   "kind": "ctl",
+   "text": "SWDIO: the Serial Wire Debug pin of the SAMD21 (PA31), on a pad at the end of the board for a debugger (Adafruit learn guide and pinout).",
+   "tags": [
+    "pin SWDIO"
+   ]
+  },
+  {
+   "id": "SWCLK",
+   "name": "SWCLK",
+   "kind": "ctl",
+   "text": "SWCLK: the Serial Wire Debug pin of the SAMD21 (PA30), on a pad at the end of the board for a debugger (Adafruit learn guide and pinout).",
+   "tags": [
+    "pin SWCLK"
+   ]
+  },
+  {
+   "id": "D3",
+   "name": "D3",
+   "kind": "gpio",
+   "text": "Digital pin 3 (Arduino pin 3), SAMD21 PA09. PWM output (PWM0_CH1 in variant.cpp). External interrupt line 9 (variant.cpp). A pad on the end of the board, not on the two header rows. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D3"
+   ]
+  },
+  {
+   "id": "D4",
+   "name": "D4",
+   "kind": "gpio",
+   "text": "Digital pin 4 (Arduino pin 4), SAMD21 PA08. PWM output (PWM0_CH0 in variant.cpp). A pad on the end of the board; the only pin without an external interrupt (learn guide). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D4"
+   ]
+  }
+ ]
+}

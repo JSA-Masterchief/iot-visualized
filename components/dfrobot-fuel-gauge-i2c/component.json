@@ -1,0 +1,142 @@
+{
+ "id": "dfrobot-fuel-gauge-i2c",
+ "name": "DFRobot Gravity I2C 3.7 V lithium battery fuel gauge (DFR0563)",
+ "category": "module",
+ "summary": "A 22 x 30 mm fuel gauge for a 3.7 V lithium battery on an I2C bus. It reports the battery's charge and raises a low-battery alert.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Input voltage (VCC)",
+   "3.3 V to 6.0 V (wiki)"
+  ],
+  [
+   "Battery input voltage (BAT IN)",
+   "2.5 V to 4.2 V (wiki)"
+  ],
+  [
+   "Battery type",
+   "3.7 V lithium-polymer or lithium-ion (wiki)"
+  ],
+  [
+   "Operating current",
+   "50 uA (wiki)"
+  ],
+  [
+   "Interface",
+   "Gravity I2C, logic level 0 to 3.3 V (wiki)"
+  ],
+  [
+   "Dimension",
+   "22.0 mm x 30.0 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power VCC, 3.3 V to 6.0 V (wiki pinout table: Power VCC(3.3~6.0V)).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    6.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Power ground (wiki pinout table: Power GND).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "C",
+   "kind": "io",
+   "text": "I2C clock signal (wiki pinout table: I2C Clock Signal).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "D",
+   "kind": "io",
+   "text": "I2C data signal (wiki pinout table: I2C Data Signal).",
+   "tags": []
+  },
+  {
+   "id": "ALR",
+   "name": "ALR",
+   "kind": "sig_out",
+   "text": "Low battery power alert interrupt, active low (wiki pinout table: ALRT*).",
+   "tags": []
+  },
+  {
+   "id": "BATIN",
+   "name": "BAT IN",
+   "kind": "power",
+   "text": "Battery input, 2.5 V to 4.2 V for a 3.7 V lithium battery (wiki: battery input voltage 2.5V~4.2V).",
+   "tags": [],
+   "accepts": [
+    2.5,
+    4.2
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "gauge",
+   "name": "Fuel gauge chip",
+   "text": "The chip that measures the battery's charge over I2C. The wiki names no chip on this page; the module title names the fuel gauge."
+  },
+  {
+   "id": "battery",
+   "name": "Battery connection pad",
+   "text": "The pad the 3.7 V battery connects to. Drawn as a simple pad; the wiki gives no pad layout."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 2.5 V to 4.2 V for the battery input. Keep the battery within that range, and do not connect a 5 V supply to BAT IN.",
+  "The wiki says the REV BAT light shows a reversed battery. Check the polarity before you connect the battery.",
+  "The wiki's logic level for I2C is 0 to 3.3 V. Use a level shifter on a 5 V I2C bus if the module does not accept 5 V on its data lines.",
+  "The wiki gives 50 uA for the operating current, so the gauge itself draws little from the battery."
+ ],
+ "model_notes": "Board size (22.0 x 30.0 mm), supply and battery ranges, operating current, interface logic level and the six pin names and order are from the wiki's specification table and pinout table. The ALR pin is named ALRT* in the wiki and is active low. The gauge chip and battery pad are simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0563 battery fuel gauge wiki",
+   "url": "https://wiki.dfrobot.com/dfr0563/",
+   "used_for": "specs (3.3 to 6.0 V, BAT IN 2.5 to 4.2 V, 3.7 V Li-polymer/Li-ion, 50 uA, Gravity I2C 0 to 3.3 V, 22.0 x 30.0 mm), pinout table (+ VCC, - GND, C SCL, D SDA, ALR ALRT* active low, BAT IN)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_i2c/scan_i2c.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

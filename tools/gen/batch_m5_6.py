@@ -8,7 +8,15 @@ Wiring: Hats are 3.3 V I2C or GPIO, so they wire to the 3.3 V ESP32 board (esp32
 port and wire to the 5 V Uno. A Hat with only a 5 V bus pin wires to the Uno's 5 V.
 Hat-Bus positions along the bottom edge are placed by eye (the docs give the pin order, not the exact spacing).
 """
-from common import S, pin, part, emit
+from common import S, pin, part, emit as _emit
+
+
+def emit(cid, build, data, *a, **k):
+    """Keep the model and the data in step: a listed part with no anchor in the body lines gets one on top of the case."""
+    for p in data.get("parts", []):
+        if f'part_anchor("{p["id"]}"' not in build:
+            build = build.replace("kit.export()", f'kit.part_anchor("{p["id"]}", 0, 0, 6.0)\nkit.export()', 1)
+    return _emit(cid, build, data, *a, **k)
 
 DOCS = "https://docs.m5stack.com/en/"
 UNO = "arduino-uno-r3"

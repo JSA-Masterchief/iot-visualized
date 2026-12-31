@@ -1,0 +1,601 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "arduino-nano-33-iot",
+  "name": "Arduino Nano 33 IoT",
+  "category": "board",
+  "summary": "A Nano-format board with a SAMD21 microcontroller, a Wi-Fi and Bluetooth module, a 6-axis motion sensor and a crypto chip, at 3.3 V logic.",
+  "interfaces": [
+   "Wi-Fi",
+   "Bluetooth",
+   "USB",
+   "UART",
+   "I2C",
+   "SPI",
+   "ADC",
+   "DAC",
+   "PWM"
+  ],
+  "logic_v": 3.3,
+  "max_input_v": 3.3,
+  "specs": [
+   [
+    "Processor",
+    "SAMD21G18A, Arm Cortex-M0+ at up to 48 MHz, 256 kB flash and 32 kB SRAM (user manual, features)"
+   ],
+   [
+    "Wireless",
+    "u-blox NINA-W102 module: Wi-Fi 802.11 b/g/n 2.4 GHz and Bluetooth BR/EDR and LE (user manual, features)"
+   ],
+   [
+    "Logic level",
+    "3.3 V I/O only, not 5 V tolerant (user manual, section 1)"
+   ],
+   [
+    "Power in",
+    "micro-USB, or VIN at 5 to 21 V (pinout PDF); the 5V pin is not an output unless the VUSB bridge is closed (user manual, section 1)"
+   ],
+   [
+    "Pin current",
+    "7 mA per pin, 46 mA source and 65 mA sink per pin group (full pinout PDF)"
+   ],
+   [
+    "On board",
+    "LSM6DSL 6-axis IMU and ATECC608A crypto chip (user manual, features)"
+   ],
+   [
+    "Board",
+    "43.16 x 17.77 mm, two 15-pin rows 15.24 mm apart (user manual, mechanical drawing)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "D13",
+    "name": "D13",
+    "kind": "gpio",
+    "text": "Digital pin 13 (Arduino pin 13), SAMD21 PA17. External interrupt line 1 (variant.cpp). It is the default SPI clock (SCK) (variant.h). It also drives the on-board LED (LED_BUILTIN). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin D13"
+    ],
+    "chipio": "PA17",
+    "caps": [
+     "interrupt",
+     "spi_sck",
+     "led"
+    ],
+    "capnote": "Default role: the default SPI clock (SCK). Drives the on-board LED (LED_BUILTIN)."
+   },
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V output from the board's regulator, for external devices (datasheet pin 2, 'Power Out'). Do not feed power into this pin.",
+    "tags": [
+     "pin 3V3"
+    ],
+    "volts": 3.3
+   },
+   {
+    "id": "AREF",
+    "name": "AREF",
+    "kind": "analog",
+    "text": "Analog reference pin PA03 (datasheet pin 3: 'Analog Reference; can be used as GPIO'). Never give it more than 3.3 V.",
+    "tags": [
+     "pin AREF"
+    ],
+    "chipio": "PA03",
+    "traps": [
+     {
+      "kind": "adc",
+      "sev": "info",
+      "title": "AREF pin is the analog reference input",
+      "text": "PA03 is the external analog reference (VREFA for the ADC and DAC, also ADC AIN[1]). The board's AREF pad goes here: only apply a reference voltage to it deliberately, never a logic signal.",
+      "ref": "Section 6 signal list (ADC VREFA, DAC VREFA); Table 7-1 (PA03)",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [],
+    "capnote": "Analog reference input (PA03). Keep it at or below 3.3 V."
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "analog",
+    "text": "Analog input A0 (Arduino pin 14), SAMD21 PA02. ADC input AIN[0] (variant.cpp). Also the DAC output (DAC0), the chip's only true analog output. 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin A0"
+    ],
+    "chipio": "PA02",
+    "traps": [
+     {
+      "kind": "dac",
+      "sev": "info",
+      "title": "The only DAC output",
+      "text": "PA02 is the DAC output VOUT (it is also ADC input AIN[0]). The SAMD21 has a single 10-bit DAC output, so no other pin can make a true analog voltage.",
+      "ref": "Section 7 Table 7-1 (PA02: DAC/VOUT, ADC AIN[0]); section 6 (DAC: VOUT)",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "adc",
+     "dac"
+    ],
+    "capnote": "Also the DAC output DAC0 (the only DAC on the SAMD21)."
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "analog",
+    "text": "Analog input A1 (Arduino pin 15), SAMD21 PB02. ADC input AIN[10] (variant.cpp). External interrupt line 2 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin A1"
+    ],
+    "chipio": "PB02",
+    "caps": [
+     "adc",
+     "interrupt"
+    ]
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "analog",
+    "text": "Analog input A2 (Arduino pin 16), SAMD21 PA11. ADC input AIN[19] (variant.cpp). PWM output (PWM0_CH3 in variant.cpp). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin A2"
+    ],
+    "chipio": "PA11",
+    "caps": [
+     "adc",
+     "pwm"
+    ]
+   },
+   {
+    "id": "A3",
+    "name": "A3",
+    "kind": "analog",
+    "text": "Analog input A3 (Arduino pin 17), SAMD21 PA10. ADC input AIN[18] (variant.cpp). PWM output (PWM0_CH2 in variant.cpp). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin A3"
+    ],
+    "chipio": "PA10",
+    "caps": [
+     "adc",
+     "pwm"
+    ]
+   },
+   {
+    "id": "A4",
+    "name": "A4",
+    "kind": "analog",
+    "text": "Analog input A4 (Arduino pin 18), SAMD21 PB08. ADC input AIN[2] (variant.cpp). It is the default I2C data line (Wire SDA) (variant.h). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin A4"
+    ],
+    "chipio": "PB08",
+    "caps": [
+     "adc",
+     "i2c_sda"
+    ],
+    "capnote": "Default role: the default I2C data line (Wire SDA)."
+   },
+   {
+    "id": "A5",
+    "name": "A5",
+    "kind": "analog",
+    "text": "Analog input A5 (Arduino pin 19), SAMD21 PB09. ADC input AIN[3] (variant.cpp). PWM output (PWM4_CH1 in variant.cpp). External interrupt line 9 (variant.cpp). It is the default I2C clock line (Wire SCL) (variant.h). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin A5"
+    ],
+    "chipio": "PB09",
+    "caps": [
+     "adc",
+     "pwm",
+     "interrupt",
+     "i2c_scl"
+    ],
+    "capnote": "Default role: the default I2C clock line (Wire SCL)."
+   },
+   {
+    "id": "A6",
+    "name": "A6",
+    "kind": "analog",
+    "text": "Analog input A6 (Arduino pin 20), SAMD21 PA09. ADC input AIN[17] (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin A6"
+    ],
+    "chipio": "PA09",
+    "caps": [
+     "adc"
+    ]
+   },
+   {
+    "id": "A7",
+    "name": "A7",
+    "kind": "analog",
+    "text": "Analog input A7 (Arduino pin 21), SAMD21 PB03. ADC input AIN[11] (variant.cpp). External interrupt line 3 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin A7"
+    ],
+    "chipio": "PB03",
+    "caps": [
+     "adc",
+     "interrupt"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "Header pin 12, labelled VUSB in the datasheet and +5V in the pinout. It is not connected until you close the VUSB solder bridge on the back; then it carries the USB 5 V rail. It is not a regulated 5 V output.",
+    "tags": [
+     "pin 5V"
+    ],
+    "volts": 5.0
+   },
+   {
+    "id": "RESET_2",
+    "name": "RESET",
+    "kind": "ctl",
+    "text": "Active-low reset input (datasheet pins 13 and 18 are the same signal). Pull it to ground to reset the board.",
+    "tags": [
+     "pin RESET_2"
+    ]
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin GND_2"
+    ]
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power input to the board's step-down converter (MPM3610): 5 to 21 V (pinout PDF: 'VIN 5-21 V input to the board'; datasheet maximum VIN 21 V).",
+    "tags": [
+     "pin VIN"
+    ],
+    "accepts": [
+     5.0,
+     21.0
+    ]
+   },
+   {
+    "id": "D1",
+    "name": "D1",
+    "kind": "gpio",
+    "text": "Digital pin 1 (Arduino pin 1), SAMD21 PB22. It is the transmit pin of Serial1 (TX) (variant.h). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin D1"
+    ],
+    "chipio": "PB22",
+    "caps": [
+     "uart_tx"
+    ],
+    "capnote": "Default role: the transmit pin of Serial1 (TX)."
+   },
+   {
+    "id": "D0",
+    "name": "D0",
+    "kind": "gpio",
+    "text": "Digital pin 0 (Arduino pin 0), SAMD21 PB23. It is the receive pin of Serial1 (RX) (variant.h). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin D0"
+    ],
+    "chipio": "PB23",
+    "caps": [
+     "uart_rx"
+    ],
+    "capnote": "Default role: the receive pin of Serial1 (RX)."
+   },
+   {
+    "id": "RESET_1",
+    "name": "RESET",
+    "kind": "ctl",
+    "text": "Active-low reset input (the same signal as the other RESET pin).",
+    "tags": [
+     "pin RESET_1"
+    ]
+   },
+   {
+    "id": "GND_1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin GND_1"
+    ]
+   },
+   {
+    "id": "D2",
+    "name": "D2",
+    "kind": "gpio",
+    "text": "Digital pin 2 (Arduino pin 2), SAMD21 PB10. PWM output (PWM5_CH0 in variant.cpp). External interrupt line 10 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin D2"
+    ],
+    "chipio": "PB10",
+    "caps": [
+     "pwm",
+     "interrupt"
+    ]
+   },
+   {
+    "id": "D3",
+    "name": "D3",
+    "kind": "gpio",
+    "text": "Digital pin 3 (Arduino pin 3), SAMD21 PB11. PWM output (PWM5_CH1 in variant.cpp). External interrupt line 11 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin D3"
+    ],
+    "chipio": "PB11",
+    "caps": [
+     "pwm",
+     "interrupt"
+    ]
+   },
+   {
+    "id": "D4",
+    "name": "D4",
+    "kind": "gpio",
+    "text": "Digital pin 4 (Arduino pin 4), SAMD21 PA07. ADC input AIN[7] (variant.cpp). PWM output (PWM1_CH1 in variant.cpp). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin D4"
+    ],
+    "chipio": "PA07",
+    "caps": [
+     "adc",
+     "pwm"
+    ],
+    "capnote": "The core's variant.cpp lists PWM on this pin; Arduino's pinout drawing does not mark it with a tilde. Test analogWrite before you rely on it."
+   },
+   {
+    "id": "D5",
+    "name": "D5",
+    "kind": "gpio",
+    "text": "Digital pin 5 (Arduino pin 5), SAMD21 PA05. ADC input AIN[5] (variant.cpp). PWM output (PWM0_CH1 in variant.cpp). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin D5"
+    ],
+    "chipio": "PA05",
+    "caps": [
+     "adc",
+     "pwm"
+    ]
+   },
+   {
+    "id": "D6",
+    "name": "D6",
+    "kind": "gpio",
+    "text": "Digital pin 6 (Arduino pin 6), SAMD21 PA04. ADC input AIN[4] (variant.cpp). PWM output (PWM0_CH0 in variant.cpp). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin D6"
+    ],
+    "chipio": "PA04",
+    "caps": [
+     "adc",
+     "pwm"
+    ]
+   },
+   {
+    "id": "D7",
+    "name": "D7",
+    "kind": "gpio",
+    "text": "Digital pin 7 (Arduino pin 7), SAMD21 PA06. ADC input AIN[6] (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin D7"
+    ],
+    "chipio": "PA06",
+    "caps": [
+     "adc"
+    ]
+   },
+   {
+    "id": "D8",
+    "name": "D8",
+    "kind": "gpio",
+    "text": "Digital pin 8 (Arduino pin 8), SAMD21 PA18. 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin D8"
+    ],
+    "chipio": "PA18",
+    "caps": [],
+    "capnote": "Plain digital pin on SAMD21 PA18; no default special role."
+   },
+   {
+    "id": "D9",
+    "name": "D9",
+    "kind": "gpio",
+    "text": "Digital pin 9 (Arduino pin 9), SAMD21 PA20. PWM output (PWM0_CH6 in variant.cpp). External interrupt line 4 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin D9"
+    ],
+    "chipio": "PA20",
+    "caps": [
+     "pwm",
+     "interrupt"
+    ]
+   },
+   {
+    "id": "D10",
+    "name": "D10",
+    "kind": "gpio",
+    "text": "Digital pin 10 (Arduino pin 10), SAMD21 PA21. PWM output (PWM0_CH7 in variant.cpp). External interrupt line 5 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin D10"
+    ],
+    "chipio": "PA21",
+    "caps": [
+     "pwm",
+     "interrupt"
+    ]
+   },
+   {
+    "id": "D11",
+    "name": "D11",
+    "kind": "gpio",
+    "text": "Digital pin 11 (Arduino pin 11), SAMD21 PA16. PWM output (PWM2_CH0 in variant.cpp). External interrupt line 0 (variant.cpp). It is the default SPI data out (COPI, formerly MOSI) (variant.h). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin D11"
+    ],
+    "chipio": "PA16",
+    "caps": [
+     "pwm",
+     "interrupt",
+     "spi_mosi"
+    ],
+    "capnote": "Default role: the default SPI data out (COPI, formerly MOSI)."
+   },
+   {
+    "id": "D12",
+    "name": "D12",
+    "kind": "gpio",
+    "text": "Digital pin 12 (Arduino pin 12), SAMD21 PA19. PWM output (PWM3_CH1 in variant.cpp). It is the default SPI data in (CIPO, formerly MISO) (variant.h). 3.3 V logic, not 5 V tolerant.",
+    "tags": [
+     "pin D12"
+    ],
+    "chipio": "PA19",
+    "caps": [
+     "pwm",
+     "spi_miso"
+    ],
+    "capnote": "Default role: the default SPI data in (CIPO, formerly MISO)."
+   }
+  ],
+  "parts": [
+   {
+    "id": "mcu",
+    "name": "SAMD21G18A microcontroller",
+    "text": "The main processor, an Arm Cortex-M0+ at up to 48 MHz. Most header pins connect to it."
+   },
+   {
+    "id": "wifi",
+    "name": "NINA-W102 module",
+    "text": "The u-blox Wi-Fi and Bluetooth module, talking to the SAMD21 over SPI and UART on internal pins that are not on the headers."
+   },
+   {
+    "id": "usb",
+    "name": "Micro-USB",
+    "text": "Power and programming (datasheet connector J1)."
+   },
+   {
+    "id": "imu",
+    "name": "LSM6DSL IMU",
+    "text": "A 3-axis accelerometer and 3-axis gyroscope on an internal I2C bus."
+   },
+   {
+    "id": "reset",
+    "name": "Reset button",
+    "text": "Restarts the board. Double-tap it right after power-up to enter the bootloader (user manual, board recovery)."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V board. A 5 V signal on any pin can damage it, and the 5V pin does not supply 5 V: it is only connected to the USB rail after you close the VUSB solder bridge.",
+   "On this board D1 is TX and D0 is RX (Serial1), the same as the classic Nano, so the TX pin is the first pin of the lower row.",
+   "A4 and A5 are the default I2C pins (SDA and SCL, Wire in variant.h). The manual does not list pull-up resistors for them, so check the bus idles high before blaming a sensor.",
+   "The Wi-Fi module uses SAMD21 pins PA12 to PA15, PA27, PA28 and PA08 internally (variant.cpp): they are not on the headers and cannot be used as GPIO.",
+   "Only one pin, A0, is a real DAC output. The other analog pins are inputs only."
+  ],
+  "sources": [
+   {
+    "label": "Arduino Nano 33 IoT user manual (ABX00027)",
+    "url": "https://docs.arduino.cc/resources/datasheets/ABX00027-datasheet.pdf",
+    "used_for": "features, 3.3 V I/O only warning, ratings (VIN max 21 V), header pin table (pins 1-30), mechanical drawing 43.16 x 17.77 mm"
+   },
+   {
+    "label": "Arduino Nano 33 IoT full pinout (PDF)",
+    "url": "https://docs.arduino.cc/resources/pinouts/ABX00027-full-pinout.pdf",
+    "used_for": "SAMD21 port pin and ADC input of every header pin, 'VIN 5-21 V input to the board', maximum pin currents"
+   },
+   {
+    "label": "ArduinoCore-samd 1.8.14 variants/nano_33_iot/variant.cpp",
+    "url": "https://github.com/arduino/ArduinoCore-samd/blob/1.8.14/variants/nano_33_iot/variant.cpp",
+    "used_for": "ADC channel, PWM channel and external interrupt of every Arduino pin number"
+   },
+   {
+    "label": "ArduinoCore-samd 1.8.14 variants/nano_33_iot/variant.cpp",
+    "url": "https://github.com/arduino/ArduinoCore-samd/blob/1.8.14/variants/nano_33_iot/variant.cpp",
+    "used_for": "pin capabilities: per-pin ADC channel, PWM channel and external interrupt line for every Arduino pin number"
+   },
+   {
+    "label": "ArduinoCore-samd 1.8.14 variants/nano_33_iot/variant.h",
+    "url": "https://github.com/arduino/ArduinoCore-samd/blob/1.8.14/variants/nano_33_iot/variant.h",
+    "used_for": "pin capabilities: default Wire SDA/SCL, SPI, Serial1 and LED_BUILTIN pin numbers, and DAC0"
+   },
+   {
+    "label": "Arduino Nano 33 IoT full pinout (PDF)",
+    "url": "https://docs.arduino.cc/resources/pinouts/ABX00027-full-pinout.pdf",
+    "used_for": "pin capabilities: SAMD21 port pin (PAxx / PBxx) and ADC input of every header pin; maximum pin currents (7 mA per pin, 46 mA source / 65 mA sink per group)"
+   },
+   {
+    "label": "Arduino Nano 33 IoT user manual (ABX00027)",
+    "url": "https://docs.arduino.cc/resources/datasheets/ABX00027-datasheet.pdf",
+    "used_for": "pin capabilities: header pin table"
+   }
+  ],
+  "model_notes": "Exact: the board outline 43.16 x 17.77 mm, the four 1.65 mm holes (40.64 x 15.24 mm grid) and the two 15-pin header rows 15.24 mm apart at 2.54 mm pitch (user manual mechanical drawing). Pin names and order: the header table and full pinout PDF (pin 1 = D13 at the USB end, pin 16 = TX/D1 at the far end, pin 30 = D12). Approximate: the SAMD21, the NINA module, the USB connector, the IMU and the reset button are simple boxes placed by eye from the pinout drawing; the NINA module is drawn 14 x 10 mm after the NINA-W10 data sheet used for the Nano RP2040 Connect.",
+  "code": {
+   "title": "Blink the built-in LED and scan I2C",
+   "fqbn": "arduino:samd:nano_33_iot",
+   "libraries": [],
+   "file": "code/samd_blink_scan/samd_blink_scan.ino"
+  },
+  "chip": {
+   "id": "samd21",
+   "name": "SAMD21",
+   "sources": [
+    {
+     "label": "SAM D21/DA1 Family Data Sheet DS40001882L (Microchip)",
+     "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D21-DA1-Family-Data-Sheet-DS40001882.pdf",
+     "used_for": "absolute maximum ratings (Table 37-2), normal I/O pin characteristics (Table 37-15), signal list (section 6) and PORT function multiplexing (Table 7-1)"
+    }
+   ],
+   "general": [
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Not 5 V tolerant: VDD + 0.6 V at most",
+     "text": "The absolute maximum on a pin is VDD + 0.6 V, and VDD itself must stay below 3.8 V. A 5 V signal exceeds it: use a divider or a level shifter.",
+     "ref": "Section 37.3 Absolute Maximum Ratings, Table 37-2 (VDD, VPIN)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "current",
+     "sev": "info",
+     "title": "Two drive strengths: about 2 mA or 7 to 10 mA",
+     "text": "At 3.0 V to 3.63 V a pin is rated for 2 mA out (IOH) and 2.5 mA in (IOL) with the default setting (PORT.PINCFG.DRVSTR = 0), and 7 mA out and 10 mA in with DRVSTR = 1. Arduino's default pin setting is the weak one unless the sketch changes it. The chip's maximum is 46 mA source and 65 mA sink per cluster of GPIOs.",
+     "ref": "Section 37.9.1 Normal I/O Pins, Table 37-15 (IOL, IOH); Table 37-2 footnote 1 (cluster limits)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "pull",
+     "sev": "info",
+     "title": "Internal pull resistors",
+     "text": "Pull-up and pull-down resistors are 20 to 60 kOhm (typical 40 kOhm) on every pin except PA24 and PA25.",
+     "ref": "Section 37.9.1 Table 37-15 (RPULL)",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 23,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip pins by the core's pin tables."
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/arduino-nano-33-iot/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/arduino-nano-33-iot/model.glb"
+ }
+}

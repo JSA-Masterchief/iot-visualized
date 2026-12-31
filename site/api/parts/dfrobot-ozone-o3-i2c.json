@@ -1,0 +1,149 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-ozone-o3-i2c",
+  "name": "DFRobot Gravity I2C electrochemical ozone sensor, 0 to 10 ppm (SEN0321)",
+  "category": "sensor",
+  "summary": "A 27 x 37 mm electrochemical ozone sensor with an I2C output. It measures 0 to 10 ppm with a resolution of 0.01 ppm.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Gas detected",
+    "Ozone (wiki)"
+   ],
+   [
+    "Operating voltage",
+    "3.3 to 5.5 V DC (wiki)"
+   ],
+   [
+    "Output signal",
+    "I2C (wiki)"
+   ],
+   [
+    "Measurement range",
+    "0 to 10 ppm (wiki)"
+   ],
+   [
+    "Resolution",
+    "0.01 ppm (10 ppb) (wiki)"
+   ],
+   [
+    "Preheat time",
+    "3 minutes (wiki)"
+   ],
+   [
+    "Response time",
+    "90 seconds or less (wiki)"
+   ],
+   [
+    "Recovery time",
+    "90 seconds or less (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "-20 C to 50 C (wiki)"
+   ],
+   [
+    "Operating humidity",
+    "15 to 95 % RH, no condensation (wiki)"
+   ],
+   [
+    "Lifetime",
+    "more than 2 years in air (wiki)"
+   ],
+   [
+    "Board dimension",
+    "27 mm x 37 mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data line (wiki pin 1: IIC System Data Line).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock line (wiki pin 2: IIC System Clock Line).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (wiki pin 3).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power, 3.3 V to 5.5 V DC (wiki pin 4; specification table: Operating Voltage 3.3 to 5.5V DC).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.5
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "cell",
+    "name": "Electrochemical ozone cell",
+    "text": "The sensing cell that reacts with ozone. The wiki says it is electrochemical and gives a lifetime of more than 2 years in air."
+   },
+   {
+    "id": "board",
+    "name": "Interface board",
+    "text": "The board that turns the cell signal into I2C. The wiki gives no detail of its circuit."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives a 3 minute preheat. Wait for it before you use the first readings.",
+   "The wiki gives a lifetime of more than 2 years in air. Plan a replacement on that schedule.",
+   "The wiki gives no I2C address. Run the scan in the sketch first and use the address it prints.",
+   "The wiki gives a range of 0 to 10 ppm. Readings above that are outside the stated range."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0321 ozone sensor wiki",
+    "url": "https://wiki.dfrobot.com/sen0321/",
+    "used_for": "specs (ozone, 3.3 to 5.5 V DC, I2C, 0 to 10 ppm, 0.01 ppm, 3 min preheat, 90 s response and recovery, -20 to 50 C, 15 to 95 % RH, more than 2 years, 27 mm x 37 mm), pinout table (1 SDA, 2 SCL, 3 GND, 4 VCC)"
+   }
+  ],
+  "model_notes": "Board size (27 x 37 mm), supply, output, range, resolution, preheat, response and recovery times, temperature, humidity, lifetime and the four pin names and numbers are from the wiki's specification table and pinout table. The cell and interface board are simple shapes placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_i2c/scan_i2c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-ozone-o3-i2c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-ozone-o3-i2c/model.glb"
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "id": "pololu-drv8835",
+ "name": "DRV8835 dual motor driver carrier (Pololu)",
+ "category": "output",
+ "summary": "Drives two small brushed DC motors both ways at up to 1.2 A per channel, from 0 to 11 V, in a 14-pin DIP-size board.",
+ "interfaces": [
+  "PWM",
+  "digital direction"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Motor supply (VIN)",
+   "0 V to 11 V; 1.5 V is the lower limit of the VIN pin (product page)"
+  ],
+  [
+   "Output current",
+   "1.2 A continuous per channel, 1.5 A peak (product page)"
+  ],
+  [
+   "Logic supply (VCC)",
+   "1.8 V to 7 V (product page)"
+  ],
+  [
+   "Control modes",
+   "IN/IN or PHASE/ENABLE, selected by MODE (product page)"
+  ],
+  [
+   "Board",
+   "0.7 in x 0.4 in (0.7″×0.4″), 14-pin DIP form factor (product page)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "driver",
+   "name": "DRV8835 driver IC",
+   "text": "Texas Instruments' dual H-bridge. It can drive two brushed DC motors or one bipolar stepper coil pair (product page: dual motor driver)."
+  }
+ ],
+ "gotchas": [
+  "Keep the motor on VIN and VMM, not the Uno's 5V pin. The Uno's supply cannot give the motor its current (product page: the motor supply is separate from VCC).",
+  "MODE is pulled low, so the driver is in IN/IN mode and its outputs are disabled until an input is driven. Leave MODE low or tie it to GND for the IN/IN sketch.",
+  "The carrier gets hot at high current: the product page says it can overheat long before the chip does, so keep the current near the 1.2 A continuous rating."
+ ],
+ "model_notes": "Pin names and their order come from Pololu's labelled top view (picture 0J4056) and the pinout table on the product page. Board size 0.7 in x 0.4 in is from the product page text. Pad columns are 0.3 in apart and rows 0.1 in apart (14-pin DIP form). The DRV8835 chip, the reverse-protection MOSFET and the board regulators are placed by eye: approximate. The 1x7 header strips shipped loose are drawn as pins.",
+ "sources": [
+  {
+   "label": "Pololu product 2135: DRV8835 Dual Motor Driver Carrier",
+   "url": "https://www.pololu.com/product/2135",
+   "used_for": "pin table, ratings, MODE pull-down, board size"
+  },
+  {
+   "label": "Pololu DRV8835 carrier, labelled top view (picture 0J4056)",
+   "url": "https://a.pololu-files.com/picture/0J4056.1200.jpg",
+   "used_for": "pin names and positions"
+  }
+ ],
+ "code": {
+  "title": "Ramp channel A forward in IN/IN mode",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ramp_forward/ramp_forward.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND_1",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "MODE",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "AIN1_APHASE",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "AIN2_AENABLE",
+   "to": "arduino-uno-r3:D6"
+  }
+ ],
+ "pins": [
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for the motor and logic supplies (product page: GND connection points for the motor and logic supplies).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Logic supply, 1.8 V to 7 V (product page). Current draw is only a few milliamps.",
+   "tags": [],
+   "accepts": [
+    1.8,
+    7.0
+   ]
+  },
+  {
+   "id": "BIN2_BENABLE",
+   "name": "BIN2/BENABLE",
+   "kind": "sig_in",
+   "text": "Motor B logic input 2. In IN/IN mode it is the second input of channel B. In PHASE/ENABLE mode (MODE high) it is the enable (PWM) input. Pulled low by about 100 kOhm (product page).",
+   "tags": []
+  },
+  {
+   "id": "BIN1_BPHASE",
+   "name": "BIN1/BPHASE",
+   "kind": "sig_in",
+   "text": "Motor B logic input 1. In IN/IN mode it is the first input of channel B. In PHASE/ENABLE mode it is the direction (phase) input. Pulled low by about 100 kOhm (product page).",
+   "tags": []
+  },
+  {
+   "id": "AIN2_AENABLE",
+   "name": "AIN2/AENABLE",
+   "kind": "sig_in",
+   "text": "Motor A logic input 2. In IN/IN mode it is the second input of channel A. In PHASE/ENABLE mode it is the enable (PWM) input. Pulled low by about 100 kOhm (product page).",
+   "tags": []
+  },
+  {
+   "id": "AIN1_APHASE",
+   "name": "AIN1/APHASE",
+   "kind": "sig_in",
+   "text": "Motor A logic input 1. In IN/IN mode it is the first input of channel A. In PHASE/ENABLE mode it is the direction (phase) input. Pulled low by about 100 kOhm (product page).",
+   "tags": []
+  },
+  {
+   "id": "MODE",
+   "name": "MODE",
+   "kind": "sig_in",
+   "text": "Selects the control interface. Low (or open, pulled down) gives IN/IN mode; high gives PHASE/ENABLE mode (product page). Tie it low to GND for IN/IN mode.",
+   "tags": []
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, the second GND pin on the board (same net as GND_1).",
+   "tags": []
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Reverse-protected motor supply input. Operating range 0 V to 11 V; 1.5 V is the lowest voltage the reverse-protected VIN pin can use (product page). Do not power the motor from the Uno's 5V pin.",
+   "tags": [],
+   "accepts": [
+    0.0,
+    11.0
+   ]
+  },
+  {
+   "id": "BOUT2",
+   "name": "BOUT2",
+   "kind": "lead",
+   "text": "Motor B half-bridge 2 output. One motor terminal of channel B (IN/IN mode uses BIN2 to set this output).",
+   "tags": []
+  },
+  {
+   "id": "BOUT1",
+   "name": "BOUT1",
+   "kind": "lead",
+   "text": "Motor B half-bridge 1 output. The other motor terminal of channel B.",
+   "tags": []
+  },
+  {
+   "id": "AOUT2",
+   "name": "AOUT2",
+   "kind": "lead",
+   "text": "Motor A half-bridge 2 output. One motor terminal of channel A.",
+   "tags": []
+  },
+  {
+   "id": "AOUT1",
+   "name": "AOUT1",
+   "kind": "lead",
+   "text": "Motor A half-bridge 1 output. The other motor terminal of channel A.",
+   "tags": []
+  },
+  {
+   "id": "VMM",
+   "name": "VMM",
+   "kind": "lead",
+   "text": "Motor supply after the reverse-voltage protection MOSFET. Intended as an output for powering other parts; it is not a second input (product page).",
+   "tags": []
+  }
+ ]
+}

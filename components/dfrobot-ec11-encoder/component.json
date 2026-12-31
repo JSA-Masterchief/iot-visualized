@@ -1,0 +1,147 @@
+{
+ "id": "dfrobot-ec11-encoder",
+ "name": "DFRobot Fermion EC11 360 degree rotary encoder module (SEN0235)",
+ "category": "module",
+ "summary": "A 33.1 x 27.4 mm rotary encoder with a push button. It turns freely through 360 degrees with 20 pulses per turn.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V to 5 V (wiki)"
+  ],
+  [
+   "Full rotation angle",
+   "360 degrees, no stop point (wiki)"
+  ],
+  [
+   "Number of pulses",
+   "20 (wiki)"
+  ],
+  [
+   "Rotation life",
+   "30000 +/-200 cycles (wiki)"
+  ],
+  [
+   "Contact resistance",
+   "100 mOhm or less (wiki)"
+  ],
+  [
+   "Insulation resistance",
+   "100 MOhm or more (wiki)"
+  ],
+  [
+   "Oscillation",
+   "less than 10 ms on press (wiki)"
+  ],
+  [
+   "Working temperature",
+   "-30 C to 80 C (wiki)"
+  ],
+  [
+   "Max outline size",
+   "33.10 x 27.43 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power, 3.3 V to 5 V (wiki pin 1; specification table: 3.3 V to 5 V).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki pin 2).",
+   "tags": []
+  },
+  {
+   "id": "A",
+   "name": "A",
+   "kind": "lead",
+   "text": "Encoder phase A (wiki pin 3). Its edges with phase B give the direction.",
+   "tags": []
+  },
+  {
+   "id": "B",
+   "name": "B",
+   "kind": "lead",
+   "text": "Encoder phase B (wiki pin 4).",
+   "tags": []
+  },
+  {
+   "id": "C",
+   "name": "C",
+   "kind": "lead",
+   "text": "Button (wiki pin 5). Pressing the shaft closes this contact.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "encoder",
+   "name": "EC11 encoder",
+   "text": "The rotary encoder with a push button. The wiki gives 20 pulses per turn and no stop point."
+  },
+  {
+   "id": "shaft",
+   "name": "Shaft",
+   "text": "The knob shaft the user turns. Drawn as a simple cylinder."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 20 pulses per turn. Count edges of phase A, and use phase B for the direction.",
+  "The wiki gives less than 10 ms of contact oscillation on press. Debounce the button in code, or the sketch will see extra presses.",
+  "The wiki gives no pull-up or pull-down information for the A, B and C pins. Use INPUT_PULLUP or an external resistor, as your code requires.",
+  "The wiki gives a rotation life of 30000 plus or minus 200 cycles. Mechanical wear grows with use."
+ ],
+ "model_notes": "Outline (33.10 x 27.43 mm), supply range, pulse count, life, contact resistance, insulation, oscillation, temperature range and the five pin names and numbers are from the wiki's specification table and pinout table. The wiki says the module is based on an EC11 encoder. The shaft and body are simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0235 EC11 encoder wiki",
+   "url": "https://wiki.dfrobot.com/sen0235/",
+   "used_for": "specs (3.3 to 5 V, 360 degrees, 20 pulses, 30000 +/-200 cycles, 100 mOhm, 100 MOhm, less than 10 ms, -30 to 80 C, 33.10 x 27.43 mm), pinout table (1 VCC, 2 GND, 3 A, 4 B, 5 C button)"
+  }
+ ],
+ "code": {
+  "title": "Print encoder A, B and button levels",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_encoder/read_encoder.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "A",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "B",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "C",
+   "to": "arduino-uno-r3:D4"
+  }
+ ]
+}

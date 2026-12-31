@@ -1,0 +1,124 @@
+{
+ "id": "seeed-grove-dps310",
+ "name": "Grove high-precision barometer (DPS310)",
+ "category": "sensor",
+ "summary": "A Grove barometer with a DPS310 for precise pressure readings. It works over I2C at 0x77, or at 0x76 when its address pad is shorted.",
+ "interfaces": [
+  "I2C",
+  "SPI"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V / 5 V (wiki specification table)"
+  ],
+  [
+   "Operating air pressure",
+   "300 to 1200 hPa (wiki specification table)"
+  ],
+  [
+   "Precision",
+   "±0.002 hPa (wiki specification table)"
+  ],
+  [
+   "Accuracy (relative)",
+   "±0.06 hPa (wiki Features)"
+  ],
+  [
+   "I2C address",
+   "0x77 default; 0x76 when short-circuited (wiki specification table)"
+  ],
+  [
+   "Temperature range",
+   "-40 to 85 °C (wiki Features)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (black lead).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Operating voltage 3.3 V / 5 V (wiki specification table).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (white lead in the wiki's Grove socket order). Connect to the board's SDA pin.",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock (yellow lead in the wiki's Grove socket order). Connect to the board's SCL pin.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "dps310",
+   "name": "DPS310 pressure sensor",
+   "text": "DPS310 high-precision pressure sensor on a Grove board (wiki name)."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 0x77 as the default I2C address and 0x76 when the address pad is shorted. Check the scan first.",
+  "The wiki says SPI and I2C share pins, so an address of 0x76 blocks SPI. This model covers I2C only.",
+  "The wiki's precision figure (±0.002 hPa) is not an absolute accuracy. Its absolute accuracy is ±1 hPa (wiki Features)."
+ ],
+ "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. Pin order follows the Grove socket order on the Grove System page. [W9 review] The 20 x 20 mm board now has Seeed's Grove outline: R0.8 corners, two R2.0 ears around 2.2 mm mounting holes (left and right edge, as the drawing rotated to put the socket at the bottom) and the 1.7 mm radius notch on the opposite edge from the socket. The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+ "sources": [
+  {
+   "label": "Seeed wiki: Grove High Precision Barometric Pressure Sensor DPS310",
+   "url": "https://wiki.seeedstudio.com/Grove-High-Precision-Barometric-Pressure-Sensor-DPS310/",
+   "used_for": "operating voltage 3.3V / 5V; 300-1200 hPa; precision ±0.002 hPa; relative ±0.06 hPa; absolute ±1 hPa; I2C 0x77 default, 0x76 when short-circuited; I2C and SPI; -40 to 85 °C"
+  },
+  {
+   "label": "Seeed wiki: Grove System",
+   "url": "https://wiki.seeedstudio.com/Grove_System/",
+   "used_for": "Grove socket order: pin 1 yellow, pin 2 white, pin 3 red VCC, pin 4 black GND; I2C modules: SCL yellow, SDA white"
+  }
+ ],
+ "code": {
+  "title": "Scan the DPS310 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_dps310/scan_dps310.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

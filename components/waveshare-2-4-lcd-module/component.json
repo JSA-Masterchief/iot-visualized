@@ -1,0 +1,177 @@
+{
+ "id": "waveshare-2-4-lcd-module",
+ "name": "Waveshare 2.4 inch TFT LCD module (ILI9341, 240 x 320)",
+ "category": "display",
+ "summary": "A 2.4 inch TFT colour LCD, 240 x 320 pixels, on an 8-pin SPI cable. The ILI9341 controller is on the module.",
+ "interfaces": [
+  "SPI"
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3V/5V (wiki)"
+  ],
+  [
+   "Interface",
+   "SPI (wiki)"
+  ],
+  [
+   "LCD type",
+   "TFT (wiki)"
+  ],
+  [
+   "Controller",
+   "ILI9341 (the wiki spells it IL9341)"
+  ],
+  [
+   "Resolution",
+   "240 (V) x 320 (H) RGB (wiki)"
+  ],
+  [
+   "Display size",
+   "36.72 (H) x 48.96 (V) mm (wiki)"
+  ],
+  [
+   "Pixel size",
+   "0.153 x 0.153 mm (wiki)"
+  ],
+  [
+   "Dimension",
+   "70.5 x 43.3 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "3.3V/5V power input (wiki pinout table).",
+   "tags": [
+    "3.3 V / 5 V input"
+   ],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "DIN",
+   "name": "DIN",
+   "kind": "sig_in",
+   "text": "SPI data in (MOSI). The wiki's table names it DIN.",
+   "tags": [
+    "SPI MOSI"
+   ]
+  },
+  {
+   "id": "CLK",
+   "name": "CLK",
+   "kind": "sig_in",
+   "text": "SPI clock in (SCLK). The wiki's table names it CLK.",
+   "tags": [
+    "SPI SCK"
+   ]
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "Chip select, low active (wiki).",
+   "tags": [
+    "SPI CS"
+   ]
+  },
+  {
+   "id": "DC",
+   "name": "DC",
+   "kind": "sig_in",
+   "text": "Data/command select: low for a command, high for data (wiki).",
+   "tags": [
+    "D/C"
+   ]
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "Reset, low active (wiki).",
+   "tags": [
+    "reset"
+   ]
+  },
+  {
+   "id": "BL",
+   "name": "BL",
+   "kind": "sig_in",
+   "text": "Backlight input (wiki 8-pin table). Tie it high for always-on, or drive it from a PWM pin to dim.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "display",
+   "name": "Display panel",
+   "text": "The display panel (glass, drawn as a box placed by eye)."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the logic voltage must equal the supply voltage, or the module will not work properly.",
+  "The wiki's specification spells the controller 'IL9341'. The chip is the ILI9341; the wiki's own text uses both spellings.",
+  "The wiki's connector is an 8-pin PH2.0 cable (wiki). It is the largest of the 8-pin modules here, so check the mounting space."
+ ],
+ "model_notes": "Module and display sizes are exact from the wiki. The eight pins are drawn in the wiki's cable order at 2.54 mm pitch, a model choice. The wiki's Raspberry Pi table lists the 8 cable pins in this order: VCC, GND, DIN (MOSI), CLK (SCLK), CS (CE0), DC, RST, BL. The wiki gives no pin numbers, so check the connector's own wire colours. The board thickness (1.6 mm) is a typical value.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: 2.4inch LCD Module",
+   "url": "https://www.waveshare.com/wiki/2.4inch_LCD_Module",
+   "used_for": "specification (3.3V/5V, SPI, TFT, controller, 240 x 320, display 36.72 x 48.96 mm, pixel 0.153 mm, dimension 70.5 x 43.3 mm) and 8-pin table"
+  }
+ ],
+ "code": {
+  "title": "Pulse the LCD reset and light the backlight (wiring check)",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/lcd_reset_check/lcd_reset_check.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "DIN",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "DC",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "RST",
+   "to": "arduino-uno-r3:D8"
+  },
+  {
+   "pin": "BL",
+   "to": "arduino-uno-r3:D6"
+  }
+ ]
+}

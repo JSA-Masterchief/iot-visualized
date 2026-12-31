@@ -1,0 +1,271 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pololu-tic-t834",
+  "name": "Tic T834 USB multi-interface stepper motor controller (Pololu)",
+  "category": "module",
+  "summary": "Stepper controller with USB, TTL serial, I2C, RC, analog and encoder inputs, built on the DRV8834; 2.5 to 10.8 V, about 1.5 A per phase.",
+  "interfaces": [
+   "USB",
+   "UART",
+   "I2C",
+   "PWM",
+   "analog"
+  ],
+  "specs": [
+   [
+    "Motor supply (VIN)",
+    "2.5 V to 10.8 V (product page)"
+   ],
+   [
+    "Continuous current",
+    "about 1.5 A per phase without cooling; peak 2 A per phase with extra cooling (product page)"
+   ],
+   [
+    "Driver IC",
+    "DRV8834 (product page)"
+   ],
+   [
+    "Microstepping",
+    "full-step to 1/32-step (product page)"
+   ],
+   [
+    "Control interfaces",
+    "USB, TTL serial, I2C, RC pulses, analog voltage, quadrature encoder, STEP/DIR (product page)"
+   ],
+   [
+    "Maximum speed",
+    "50,000 steps per second (product page)"
+   ],
+   [
+    "Board",
+    "1.50 in x 1.05 in x 0.42 in (specs page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "ERR",
+    "name": "ERR",
+    "kind": "sig_out",
+    "text": "Error output: normally pulled low, driven high when an error is stopping the motor. Connect to a 5 V-tolerant microcontroller input (Tic user's guide 4.5).",
+    "tags": [],
+    "drives_v": 5.0
+   },
+   {
+    "id": "RST",
+    "name": "RST",
+    "kind": "sig_in",
+    "text": "Active-low reset, wired straight to the microcontroller reset with a 10 kOhm pull-up to 5 V. Drive low for a hard reset that also de-energizes the motor (Tic user's guide 4.5).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock; also pin-configurable as user input or potentiometer power. Pull-up enabled by default for serial/I2C control modes (user's guide 5.5).",
+    "tags": []
+   },
+   {
+    "id": "SDA_AN",
+    "name": "SDA/AN",
+    "kind": "io",
+    "text": "I2C data; also the analog input in analog control modes (user's guide 5.5).",
+    "tags": []
+   },
+   {
+    "id": "GND_1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground on the logic side (left edge).",
+    "tags": []
+   },
+   {
+    "id": "TX",
+    "name": "TX",
+    "kind": "sig_out",
+    "text": "TTL serial output, non-inverted 0 V / 5 V. Integrated 100 kOhm pull-up to 5 V and a series resistor (user's guide 4.5).",
+    "tags": [],
+    "drives_v": 5.0
+   },
+   {
+    "id": "RX",
+    "name": "RX",
+    "kind": "sig_in",
+    "text": "TTL serial input, 5 V logic with a 100 kOhm pull-up to 5 V. At least 4 V is guaranteed high; 3.3 V signals typically work (user's guide 4.5).",
+    "tags": []
+   },
+   {
+    "id": "RC",
+    "name": "RC",
+    "kind": "sig_in",
+    "text": "RC hobby servo pulse input; always pulled down (user's guide 5.5).",
+    "tags": []
+   },
+   {
+    "id": "V5",
+    "name": "5V",
+    "kind": "power",
+    "text": "Regulated 5 V logic output, from the USB bus or from a regulator on VIN (whichever is connected). Limited current: see the user's guide 5.8 table (about 70 mA at best).",
+    "tags": [],
+    "volts": 5.0
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground on the logic side (left edge, bottom).",
+    "tags": []
+   },
+   {
+    "id": "STEP",
+    "name": "STEP",
+    "kind": "sig_in",
+    "text": "Direct driver access: STEP input of the stepper driver IC, for use when the Tic is not controlling motion (product page pinout picture).",
+    "tags": []
+   },
+   {
+    "id": "DIR",
+    "name": "DIR",
+    "kind": "sig_in",
+    "text": "Direct driver access: DIR input of the stepper driver IC (product page pinout picture).",
+    "tags": []
+   },
+   {
+    "id": "GND_3",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (top-edge pad, next to VM).",
+    "tags": []
+   },
+   {
+    "id": "VM",
+    "name": "VM",
+    "kind": "lead",
+    "text": "Reverse-protected VIN access: motor power after the reverse-voltage protection (product page pinout picture).",
+    "tags": []
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Motor power supply input, 2.5 V to 10.8 V (product page).",
+    "tags": [],
+    "accepts": [
+     2.5,
+     10.8
+    ]
+   },
+   {
+    "id": "GND_4",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground on the motor-power side (next to VIN).",
+    "tags": []
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "lead",
+    "text": "Stepper motor terminal A1: one coil is A1/A2 and the other B1/B2 (user's guide 4.2). Never connect or disconnect the motor while VIN is powered.",
+    "tags": []
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "lead",
+    "text": "Stepper motor terminal A2: one coil is A1/A2 and the other B1/B2 (user's guide 4.2). Never connect or disconnect the motor while VIN is powered.",
+    "tags": []
+   },
+   {
+    "id": "B2",
+    "name": "B2",
+    "kind": "lead",
+    "text": "Stepper motor terminal B2: one coil is A1/A2 and the other B1/B2 (user's guide 4.2). Never connect or disconnect the motor while VIN is powered.",
+    "tags": []
+   },
+   {
+    "id": "B1",
+    "name": "B1",
+    "kind": "lead",
+    "text": "Stepper motor terminal B1: one coil is A1/A2 and the other B1/B2 (user's guide 4.2). Never connect or disconnect the motor while VIN is powered.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "driver",
+    "name": "DRV8834 stepper driver",
+    "text": "The stepper motor driver IC under the large heat-spreading copper pad (product page)."
+   },
+   {
+    "id": "usb",
+    "name": "USB micro-B connector",
+    "text": "USB connector for the free Tic Control Center software; USB alone powers the logic but not the motor (user's guide)."
+   }
+  ],
+  "gotchas": [
+   "Connecting or disconnecting the stepper motor while VIN is powered can destroy the driver (user's guide 4.2).",
+   "Powering it from USB only runs the logic; the motor needs VIN. When both are connected the Tic uses VIN (user's guide 5.8).",
+   "The serial pins are 5 V TTL with pull-ups; the ERR pin drives 5 V, so use a level shifter with 3.3 V microcontrollers that are not 5 V tolerant.",
+   "The 5V (out) pin is current-limited by a linear regulator that heats with VIN and the motor current; see the table in the user's guide 5.8."
+  ],
+  "wiring": [
+   {
+    "pin": "GND_1",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "TX",
+    "to": "arduino-uno-r3:D10"
+   },
+   {
+    "pin": "RX",
+    "to": "arduino-uno-r3:D11"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pololu product 3133: Tic T834",
+    "url": "https://www.pololu.com/product/3133",
+    "used_for": "voltage range, current, driver IC, interfaces"
+   },
+   {
+    "label": "Pololu product 3133: specs page",
+    "url": "https://www.pololu.com/product/3133/specs",
+    "used_for": "board size, weight, key specs table"
+   },
+   {
+    "label": "Tic user's guide, 4.5 Setting up serial control",
+    "url": "https://www.pololu.com/docs/0J71/4.5",
+    "used_for": "ERR, RST, RX, TX pin behaviour"
+   },
+   {
+    "label": "Tic user's guide, 5.5 Pin configuration",
+    "url": "https://www.pololu.com/docs/0J71/5.5",
+    "used_for": "SCL, SDA/AN, TX, RX, RC functions"
+   },
+   {
+    "label": "Tic user's guide, 5.8 Logic power output (5V)",
+    "url": "https://www.pololu.com/docs/0J71/5.8",
+    "used_for": "5V (out) current"
+   },
+   {
+    "label": "Pololu Tic T834 basic pinout diagram (0J8077)",
+    "url": "https://a.pololu-files.com/picture/0J8077.1200.jpg",
+    "used_for": "pin names and positions"
+   }
+  ],
+  "model_notes": "Pin names and positions come from Pololu's basic pinout diagram (0J8077): ten holes on the left edge, STEP/DIR/GND/VM along the top (the second top GND hole is drawn once), and six large pads on the right (3.5 mm pitch). Board size 1.50 x 1.05 in is from the specs page. Motor pad order (A1, A2, B2, B1 top to bottom) is as drawn in that picture. Never use more than 10.8 V on VIN: it is a low-voltage controller. The USB connector and driver are placed by eye: approximate.",
+  "code": {
+   "title": "Move to position 200 and back over serial",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Tic"
+   ],
+   "file": "code/serial_position/serial_position.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-tic-t834/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-tic-t834/model.glb"
+ }
+}

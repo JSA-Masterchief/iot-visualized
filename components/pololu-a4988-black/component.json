@@ -1,0 +1,229 @@
+{
+ "id": "pololu-a4988-black",
+ "name": "A4988 stepper driver carrier, Black Edition (Pololu)",
+ "category": "output",
+ "summary": "The four-layer Black Edition of the popular A4988 microstepping driver: 8 to 35 V, about 1.2 A per phase without cooling, 2 A with cooling.",
+ "interfaces": [
+  "digital",
+  "analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Motor supply (VMOT)",
+   "8 V to 35 V (product page)"
+  ],
+  [
+   "Output current",
+   "about 1.2 A per phase without a heat sink or airflow; up to 2 A per coil with extra cooling (product page)"
+  ],
+  [
+   "Microstepping",
+   "full, 1/2, 1/4, 1/8 and 1/16 step (five resolutions) (product page)"
+  ],
+  [
+   "Current limit",
+   "I = VREF / (8 x R_CS); units since 2017 have 0.068 ohm sense resistors, so 1 A needs VREF = 540 mV (product page)"
+  ],
+  [
+   "Board",
+   "0.6 in x 0.8 in (product page specs)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "driver",
+   "name": "A4988 driver IC",
+   "text": "Allegro's microstepping bipolar stepper driver (product page). The Black Edition uses a four-layer PCB to shed heat better than the green two-layer board."
+  }
+ ],
+ "gotchas": [
+  "It is a drop-in replacement for the green A4988 carrier: same pinout, same layout, about 20% more current (product page).",
+  "Do not plug or unplug the motor while powered: it can destroy the driver. Ceramic capacitors on the board can let supply spikes exceed 35 V, so add a 47 uF or larger electrolytic across VMOT and GND (product page).",
+  "RESET floats, so tie it to SLEEP or the driver stays off. STEP and DIR must not float.",
+  "Full-step mode limits each coil to about 70% of the set current, so the current you measure there is 0.7 x the limit (product page)."
+ ],
+ "model_notes": "Pin names and order come from Pololu's minimal wiring diagram (picture 0J10074) and match the existing pololu-a4988 entry; size 0.6 x 0.8 in is from the product specs page. The chip is placed by eye: approximate. The board is black like the product.",
+ "sources": [
+  {
+   "label": "Pololu product 2128: A4988 Stepper Motor Driver Carrier, Black Edition",
+   "url": "https://www.pololu.com/product/2128",
+   "used_for": "pin table, ratings, microstepping, current limit"
+  },
+  {
+   "label": "Pololu product 2128: specs page",
+   "url": "https://www.pololu.com/product/2128/specs",
+   "used_for": "board size, weight, key specs table"
+  },
+  {
+   "label": "Pololu A4988 Black Edition minimal wiring diagram (picture 0J10074)",
+   "url": "https://a.pololu-files.com/picture/0J10074.1200.jpg",
+   "used_for": "pin names and positions"
+  }
+ ],
+ "code": {
+  "title": "One revolution each way with STEP and DIR",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/step_dir_turn/step_dir_turn.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VDD",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND_1",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "STEP",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "DIR",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "ENABLE",
+   "to": "arduino-uno-r3:GND_1",
+   "tie": true
+  },
+  {
+   "pin": "RESET",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "SLEEP",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  }
+ ],
+ "pins": [
+  {
+   "id": "ENABLE",
+   "name": "ENABLE",
+   "kind": "sig_in",
+   "text": "Enable input, active low (overbar on the silkscreen): low runs the outputs, high turns them off. Tie it to GND to keep the driver on.",
+   "tags": []
+  },
+  {
+   "id": "MS1",
+   "name": "MS1",
+   "kind": "sig_in",
+   "text": "Microstep select 1, internal 100 kOhm pull-down (product page).",
+   "tags": []
+  },
+  {
+   "id": "MS2",
+   "name": "MS2",
+   "kind": "sig_in",
+   "text": "Microstep select 2, internal 50 kOhm pull-down (product page).",
+   "tags": []
+  },
+  {
+   "id": "MS3",
+   "name": "MS3",
+   "kind": "sig_in",
+   "text": "Microstep select 3, internal 100 kOhm pull-down (product page). Leave MS1 to MS3 open for full steps.",
+   "tags": []
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "sig_in",
+   "text": "Reset input, active low. It floats, so tie it to SLEEP next to it (product page).",
+   "tags": []
+  },
+  {
+   "id": "SLEEP",
+   "name": "SLEEP",
+   "kind": "sig_in",
+   "text": "Sleep input, active low. Drive high to run, or tie it to RESET (product page).",
+   "tags": []
+  },
+  {
+   "id": "STEP",
+   "name": "STEP",
+   "kind": "sig_in",
+   "text": "Each pulse moves one microstep. No internal pull: never leave it floating (product page).",
+   "tags": []
+  },
+  {
+   "id": "DIR",
+   "name": "DIR",
+   "kind": "sig_in",
+   "text": "Direction input. No internal pull: never leave it floating (product page).",
+   "tags": []
+  },
+  {
+   "id": "VMOT",
+   "name": "VMOT",
+   "kind": "power",
+   "text": "Motor supply, 8 V to 35 V. Add at least 47 uF across VMOT and GND close to the board (product page).",
+   "tags": [],
+   "accepts": [
+    8.0,
+    35.0
+   ]
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for the motor supply.",
+   "tags": []
+  },
+  {
+   "id": "B2",
+   "name": "2B",
+   "kind": "lead",
+   "text": "Motor coil 2, end B.",
+   "tags": []
+  },
+  {
+   "id": "A2",
+   "name": "2A",
+   "kind": "lead",
+   "text": "Motor coil 2, end A.",
+   "tags": []
+  },
+  {
+   "id": "A1",
+   "name": "1A",
+   "kind": "lead",
+   "text": "Motor coil 1, end A.",
+   "tags": []
+  },
+  {
+   "id": "B1",
+   "name": "1B",
+   "kind": "lead",
+   "text": "Motor coil 1, end B.",
+   "tags": []
+  },
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Logic supply, 3 V to 5.5 V (product page). Use 5 V with an Uno.",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.5
+   ]
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for the logic supply (same net as GND_1).",
+   "tags": []
+  }
+ ]
+}

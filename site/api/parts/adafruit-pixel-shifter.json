@@ -1,0 +1,152 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-pixel-shifter",
+  "name": "Pixel Shifter level shifter for addressable LEDs (Adafruit)",
+  "category": "output",
+  "summary": "An in-line level shifter that lifts 3V data and clock to 5V for NeoPixels, DotStars and similar, with an inverted data output for TM1814-type LEDs.",
+  "interfaces": [
+   "GPIO"
+  ],
+  "specs": [
+   [
+    "Power",
+    "3V to 5V on V (guide)"
+   ],
+   [
+    "Outputs",
+    "D5, inverted !D5 and C5, all 5V level shifted (guide)"
+   ],
+   [
+    "Board",
+    "25.5mm x 15.0mm x 10.2mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "V",
+    "name": "V",
+    "kind": "power",
+    "text": "Power in, 3V to 5V: give it the same power as your microcontroller's logic level (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "G",
+    "name": "G",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "G_2",
+    "name": "G",
+    "kind": "gnd",
+    "text": "Ground of the output terminal block, same net as G (Eagle file).",
+    "tags": []
+   },
+   {
+    "id": "DAT",
+    "name": "DAT",
+    "kind": "sig_in",
+    "text": "Data line input from your microcontroller (guide).",
+    "tags": []
+   },
+   {
+    "id": "CLK",
+    "name": "CLK",
+    "kind": "sig_in",
+    "text": "Clock line input from your microcontroller, for clocked LEDs (guide).",
+    "tags": []
+   },
+   {
+    "id": "D5",
+    "name": "D5",
+    "kind": "sig_out",
+    "text": "5V level shifted data output to the LEDs (guide).",
+    "tags": [],
+    "drives_v": 5.0
+   },
+   {
+    "id": "D5_N",
+    "name": "!D5",
+    "kind": "sig_out",
+    "text": "Inverted 5V level shifted data output, for LEDs like the TM1814 that want inverted levels (guide).",
+    "tags": [],
+    "drives_v": 5.0
+   },
+   {
+    "id": "C5",
+    "name": "C5",
+    "kind": "sig_out",
+    "text": "5V level shifted clock output to the LEDs (guide).",
+    "tags": [],
+    "drives_v": 5.0
+   }
+  ],
+  "parts": [
+   {
+    "id": "shifter",
+    "name": "Level shifter chip (Eagle file IC2)",
+    "text": "The 74HCT2G34 buffer that does the shifting (Eagle file IC2)."
+   },
+   {
+    "id": "led",
+    "name": "NeoPixel LED (Eagle file LED1)",
+    "text": "The onboard NeoPixel on the data line (guide)."
+   }
+  ],
+  "gotchas": [
+   "!D5 is the inverted data output for LED variants like the TM1814 that want inverted signal levels (guide).",
+   "C5 is the clock output for clocked LEDs such as DotStars (SK9822) (guide).",
+   "An onboard NeoPixel on the data line lets you verify the signal; the Neo jumper on the back cuts its power (guide).",
+   "Give V the same power as your microcontroller's logic level (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "G",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "DAT",
+    "to": "arduino-uno-r3:D6"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 6066: Adafruit Pixel Shifter - For Addressable LEDs",
+    "url": "https://www.adafruit.com/product/6066",
+    "used_for": "level shifts addressable LED data to 5V, inverted output for TM1814, board dimensions"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit Pixel Shifter: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-pixel-shifter/pinouts",
+    "used_for": "V (3V to 5V), G, DAT and CLK inputs, D5, !D5 and C5 level shifted outputs, onboard NeoPixel and Neo jumper"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-Pixel-Shifter-PCB, Adafruit Pixel Shifter.brd)",
+    "url": "https://github.com/adafruit/Adafruit-Pixel-Shifter-PCB",
+    "used_for": "board outline, holes, both 4-pin terminal blocks (labels from the guide), the shifter chips and onboard LED positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-Pixel-Shifter-PCB (Adafruit Pixel Shifter.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Terminal-block pads are named from the guide's labels (G, V, DAT, CLK, C5, !D5, D5); the Eagle nets name them GND, VIN, DAT_3V, CLK_3V, CLK_5V, !DAT_5V, DAT_5V.",
+  "code": {
+   "title": "Send NeoPixel colors through the Pixel Shifter",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Adafruit NeoPixel"
+   ],
+   "file": "code/pixel_shifter_colors/pixel_shifter_colors.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-pixel-shifter/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-pixel-shifter/model.glb"
+ }
+}

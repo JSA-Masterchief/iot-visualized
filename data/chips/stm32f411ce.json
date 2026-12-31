@@ -1,0 +1,179 @@
+{
+ "id": "stm32f411ce",
+ "name": "STM32F411CE",
+ "vdd": 3.3,
+ "valid": {
+  "re": "P[A-H]\\d{1,2}"
+ },
+ "sources": [
+  {
+   "label": "STM32F411xC/xE datasheet DS10314 Rev 8 (ST)",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f411ce.pdf",
+   "used_for": "pin I/O structure (FT = 5 V tolerant, TC = standard 3.3 V), absolute maximum ratings, output current limits"
+  },
+  {
+   "label": "WeAct Black Pill STM32F4x1 v2.0+ pin layout (PDF)",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/General%20document/STM32F4x1%20v2.0%2B%20Pin%20Layout.pdf",
+   "used_for": "USB, SWD, BOOT1 and user LED / KEY pins of the Black Pill board"
+  }
+ ],
+ "facts": [
+  {
+   "id": "v",
+   "kind": "voltage",
+   "sev": "warn",
+   "gpios": "*",
+   "title": "Only FT pins take 5 V; the rest stop at 4.0 V",
+   "text": "The board runs its I/O at 3.3 V. A pin the datasheet does not mark as 5 V tolerant (FT) must stay at or below 4.0 V absolute maximum; an FT pin may go to VDD + 4.0 V as an input. When in doubt, level-shift to 3.3 V.",
+   "ref": "Table 11 Voltage characteristics (VIN, FT and TC pins)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "i",
+   "kind": "current",
+   "sev": "info",
+   "gpios": "*",
+   "title": "Current per pin",
+   "text": "Absolute maximum 25 mA sunk or sourced per pin and 120 mA in total over all I/O pins. VOL of 0.4 V is only guaranteed at 8 mA, so treat 8 mA as the practical limit.",
+   "ref": "Table 12 Current characteristics (IIO, sum IIO); Table 54 Output voltage characteristics",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "ft",
+   "kind": "voltage",
+   "sev": "info",
+   "gpios": [
+    "PB12",
+    "PB13",
+    "PB14",
+    "PB15",
+    "PA8",
+    "PA9",
+    "PA10",
+    "PA11",
+    "PA12",
+    "PA15",
+    "PB3",
+    "PB4",
+    "PB6",
+    "PB7",
+    "PB8",
+    "PB9",
+    "PB10",
+    "PB2",
+    "PB1",
+    "PB0",
+    "PA7",
+    "PA6",
+    "PA5",
+    "PA4",
+    "PA3",
+    "PA2",
+    "PA1",
+    "PC15",
+    "PC14",
+    "PC13"
+   ],
+   "title": "5 V tolerant (FT) pin",
+   "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum VDD + 4.0 V. To sustain more than VDD + 0.3 V the internal pull-up and pull-down must be disabled. This limit is for the pin used as a digital input; do not put 5 V on it while it is an output.",
+   "ref": "Table 8 STM32F411xC/xE pin definitions (I/O structure column); Table 11 Voltage characteristics (VIN, FT and TC pins); Table 53 I/O static characteristics, note 5",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "nft0",
+   "kind": "voltage",
+   "sev": "warn",
+   "gpios": [
+    "PA0",
+    "PB5"
+   ],
+   "title": "Not 5 V tolerant",
+   "text": "Standard 3.3 V I/O (TC) in the pin table: the datasheet limits this pin to 4.0 V absolute maximum, so a 5 V signal can damage it. Use a divider or level shifter.",
+   "ref": "Table 8 STM32F411xC/xE pin definitions (I/O structure column); Table 11 Voltage characteristics (VIN, FT and TC pins)",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "usb",
+   "kind": "usb",
+   "sev": "info",
+   "gpios": [
+    "PA11",
+    "PA12"
+   ],
+   "title": "USB data pins",
+   "text": "PA11 is USB D- and PA12 is USB D+ (the pinout diagram marks USB FS DM and DP), wired to the USB-C connector. Using them as GPIO breaks USB.",
+   "ref": "WeAct pin layout diagram (USB FS DM(-), DP(+) on PA11, PA12); datasheet Table 8",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "swd",
+   "kind": "jtag",
+   "sev": "info",
+   "gpios": [
+    "PA13",
+    "PA14"
+   ],
+   "title": "Debug (SWD) pins",
+   "text": "PA13 is SWDIO and PA14 is SWCLK after reset, also on the SWD pad row. Using them as GPIO takes away the debugger.",
+   "ref": "Table 8 (PA13 JTMS-SWDIO, PA14 JTCK-SWCLK); WeAct pin layout diagram (SWD pads)",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "boot1",
+   "kind": "strap",
+   "sev": "info",
+   "gpios": [
+    "PB2"
+   ],
+   "title": "BOOT1 pin",
+   "text": "The datasheet lists BOOT1 as this pin's additional function and the pinout diagram marks it BOOT1. Keep a heavy load off it at reset.",
+   "ref": "Table 8 (PB2: BOOT1); WeAct pin layout diagram",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "led",
+   "kind": "board",
+   "sev": "info",
+   "gpios": [
+    "PC13"
+   ],
+   "title": "Drives the blue user LED",
+   "text": "The pinout diagram marks PC13 as LED BLUE: a load on this pin shares it with the LED.",
+   "ref": "WeAct pin layout diagram (LED BLUE on PC13)",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "key",
+   "kind": "board",
+   "sev": "info",
+   "gpios": [
+    "PA0"
+   ],
+   "title": "User KEY button on PA0",
+   "text": "The user KEY button is on PA0, wired through a 330 ohm resistor so that a pin set as an output does not short when the button is pressed.",
+   "ref": "WeAct hardware release notes V3.0 (KEY with 330 ohm series resistor); pinout diagram (WKUP1 on PA0)",
+   "src": [
+    1
+   ]
+  }
+ ]
+}

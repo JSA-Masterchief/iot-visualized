@@ -1,0 +1,127 @@
+{
+ "id": "dfrobot-eeprom-32kb-i2c",
+ "name": "DFRobot Gravity 32 KB I2C EEPROM memory module (DFR0117)",
+ "category": "module",
+ "summary": "A 30 x 21 mm module with a 32 KB (256 Kbit) I2C EEPROM. It keeps data when the power is off.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Power supply",
+   "2.5 V to 5.5 V (wiki)"
+  ],
+  [
+   "Technology",
+   "Low-power CMOS (wiki)"
+  ],
+  [
+   "Read current",
+   "400 uA maximum at 5.5 V, 400 kHz (wiki)"
+  ],
+  [
+   "Standby current",
+   "1 uA maximum at 3.6 V, industrial temperature (wiki)"
+  ],
+  [
+   "Interface",
+   "I2C 2-wire serial (wiki)"
+  ],
+  [
+   "EEPROM",
+   "32K x 8 (256 Kbit) (wiki)"
+  ],
+  [
+   "Size",
+   "30.00 x 21.05 mm (wiki)"
+  ],
+  [
+   "Mounting hole diameter",
+   "3.5 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power, 2.5 V to 5.5 V (wiki pinout table: +, VCC, +2.5V to 5.5V).",
+   "tags": [],
+   "accepts": [
+    2.5,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground (wiki pinout table: GND, Ground).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "C",
+   "kind": "io",
+   "text": "I2C serial clock (wiki pinout table: SCL, I2C Serial Clock).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "D",
+   "kind": "io",
+   "text": "I2C serial data (wiki pinout table: SDA, I2C Serial Data).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "memory",
+   "name": "EEPROM chip",
+   "text": "The 256 Kbit I2C EEPROM the wiki describes as 32K x 8. It keeps its contents without power."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 2.5 V to 5.5 V for the supply, so the Uno's 5 V pin is inside the range.",
+  "The wiki gives 1 uA maximum standby at 3.6 V for the industrial temperature range. Standby current is not the same as the read current.",
+  "The wiki gives a 3.5 mm mounting hole diameter. The model shows the holes, not the mounting screws.",
+  "The wiki gives no I2C address. Run the scan in the sketch first and use the address it prints."
+ ],
+ "model_notes": "Board size (30.00 x 21.05 mm), supply range, currents, the 32K x 8 (256 Kbit) size, mounting hole and the four pin names and order are from the wiki's specification table and pinout table. The chip is a simple box placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0117 I2C EEPROM module wiki",
+   "url": "https://wiki.dfrobot.com/dfr0117/",
+   "used_for": "specs (2.5 to 5.5 V, low-power CMOS, 400 uA at 5.5 V 400 kHz, 1 uA standby at 3.6 V, I2C 2-wire, 32K x 8 (256 Kbit), 30.00 x 21.05 mm, 3.5 mm mounting hole), pinout table (+ VCC, - GND, C SCL, D SDA)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_i2c/scan_i2c.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

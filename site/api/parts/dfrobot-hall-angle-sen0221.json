@@ -1,0 +1,131 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-hall-angle-sen0221",
+  "name": "DFRobot Gravity 360 degree Hall angle sensor (SEN0221)",
+  "category": "sensor",
+  "summary": "A 360 degree magnetic angle sensor with a 6 mm D-shaft. It gives an analog output that follows the shaft angle, with no stop point.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Mechanical angle",
+    "0 to 360 degrees, no stop (wiki)"
+   ],
+   [
+    "Operating voltage",
+    "5 V +/-10 % (wiki)"
+   ],
+   [
+    "Operating current",
+    "less than 13.5 mA (wiki)"
+   ],
+   [
+    "Output signal",
+    "0 to 5 V DC, ratio (wiki)"
+   ],
+   [
+    "Resolution",
+    "0.088 degrees, 12-bit ADC (wiki)"
+   ],
+   [
+    "Accuracy",
+    "+/-0.3 % FS (wiki)"
+   ],
+   [
+    "Output shaft",
+    "6 mm D-sharp (wiki)"
+   ],
+   [
+    "Rotational torque",
+    "less than 5 mN.m (wiki)"
+   ],
+   [
+    "Refresh rate",
+    "0.6 ms; 0.2 ms in high speed (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SIG",
+    "name": "Signal",
+    "kind": "analog",
+    "text": "Analog signal output, 0 to 5 V DC ratiometric (wiki pin 1, Analog Signal; specification table: output signal 0-5V DC (ratio)).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power +, 5 V +/-10 % (wiki pin 2; specification table: operating voltage 5V +/-10%).",
+    "tags": [],
+    "accepts": [
+     4.5,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Power - (wiki pin 3).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "Hall angle sensor",
+    "text": "The Hall-effect chip that reads the magnet's angle. The wiki gives a 0.088 degree resolution from a 12-bit ADC."
+   },
+   {
+    "id": "magnet_housing",
+    "name": "Magnet housing",
+    "text": "The housing that carries the magnet on the shaft. Drawn as a simple cylinder."
+   },
+   {
+    "id": "shaft",
+    "name": "6 mm D-shaft",
+    "text": "The output shaft with a D-flat (wiki: 6 mm D-sharp). Drawn as a simple cylinder."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives 0 to 360 degrees with no stop. The output wraps around, so count turns in code if you need the total rotation.",
+   "The wiki gives 5 V +/-10 % as the supply and a 0 to 5 V ratio output. Use a 5 V supply and read the output on an analog pin.",
+   "The wiki gives 0.088 degrees per count at 12 bits. Do not expect more detail than that from the reading.",
+   "The wiki gives no body size. The model's board is a placeholder: measure the module before you design a mount."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0221 Hall angle sensor wiki",
+    "url": "https://wiki.dfrobot.com/sen0221/",
+    "used_for": "specs (0 to 360 degrees no stop, 5 V +/-10 %, less than 13.5 mA, 0 to 5 V DC ratio, 0.088 degrees 12-bit, +/-0.3 % FS, 6 mm D-sharp, less than 5 mN.m, 0.6 ms and 0.2 ms), pinout table (1 Signal, 2 VCC, 3 GND)"
+   }
+  ],
+  "model_notes": "Angle range, supply, current, output range, resolution, accuracy, shaft, torque and refresh figures and the three pin names and numbers are from the wiki's specification table and pinout table. The wiki gives no body size, so the 30 x 22 mm board is a placeholder placed by eye. The magnet housing and shaft are simple shapes placed by eye.",
+  "code": {
+   "title": "Print the angle voltage on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_angle/read_angle.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-hall-angle-sen0221/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-hall-angle-sen0221/model.glb"
+ }
+}

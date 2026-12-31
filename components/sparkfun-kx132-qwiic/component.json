@@ -1,0 +1,190 @@
+{
+ "id": "sparkfun-kx132-qwiic",
+ "name": "KX132 accelerometer (SparkFun Qwiic)",
+ "category": "sensor",
+ "summary": "A three-axis accelerometer from Kionix that samples up to 25,600 times a second, on I2C or SPI. The KX132 measures +/-2, +/-4, +/-8 or +/-16 g.",
+ "interfaces": [
+  "I2C",
+  "SPI"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Measurement range",
+   "+/-2, +/-4, +/-8 or +/-16 g, user selectable (product page)"
+  ],
+  [
+   "Output data rate",
+   "up to 25600 Hz (product page)"
+  ],
+  [
+   "Supply",
+   "1.7 to 3.6 V on VDD (datasheet table)"
+  ],
+  [
+   "I2C address",
+   "0x1E default, 0x1F alternate (product page)"
+  ],
+  [
+   "Bus speed",
+   "I2C up to 3.4 MHz and SPI up to 10 MHz (product page)"
+  ],
+  [
+   "Board",
+   "25.4 x 25.4 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "V3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V supply in. The datasheet gives VDD 1.7 to 3.6 V.",
+   "tags": [],
+   "accepts": [
+    1.7,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDI",
+   "kind": "io",
+   "text": "I2C data (SDA), also SPI data in (SDI/SDA on the chip, datasheet). Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, also the SPI clock (SCLK/SCL on the chip). Also on both Qwiic connectors.",
+   "tags": []
+  },
+  {
+   "id": "SDO",
+   "name": "SDO",
+   "kind": "io",
+   "text": "SPI data out. In I2C mode it is the address select (SDO/ADDR on the chip: it sets the lowest address bit, datasheet). Leave it alone for the default 0x1E.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "SPI chip select (nCS on the chip). Leave it alone for I2C.",
+   "tags": []
+  },
+  {
+   "id": "TRIG",
+   "name": "TRIG",
+   "kind": "sig_in",
+   "text": "FIFO trigger input (datasheet: connect it to GND when you do not use the external trigger option).",
+   "tags": []
+  },
+  {
+   "id": "INT1",
+   "name": "INT1",
+   "kind": "sig_out",
+   "text": "Physical interrupt 1 (push-pull on the chip, datasheet). Free-fall, tap, wake-up and data-ready events can drive it.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "INT2",
+   "name": "INT2",
+   "kind": "sig_out",
+   "text": "Physical interrupt 2 (datasheet pin INT2).",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "KX132",
+   "text": "The Kionix KX132: a tri-axis digital accelerometer with a 512-byte FIFO (product page)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V part (VDD 1.7 to 3.6 V in the datasheet). Do not give it 5 V.",
+  "TRIG is the FIFO trigger input. The datasheet says to connect it to GND when you do not use the external trigger option.",
+  "SPI is only on the 0.1 inch header (SDI, SDO, SCL, CS); the Qwiic connectors carry I2C only (product page).",
+  "The KX132 and KX134 boards share one PCB: only the chip and its measurement ranges differ. This part is the KX132 board."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic_KX13X.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. Both the KX132 and the KX134 board use the same Eagle file (Qwiic_KX13X.brd).",
+ "sources": [
+  {
+   "label": "SparkFun product 17871: KX132 accelerometer (SparkFun Qwiic)",
+   "url": "https://www.sparkfun.com/products/17871",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/triple-axis-accelerometer-breakout---kx13x-qwiic-hookup-guide-",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (Qwiic_KX13X.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_KX13X/ba21595631d4ae07b4a7ffea6b1e4826ace2783b/Hardware/Qwiic_KX13X.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: Qwiic_KX13X",
+   "url": "https://github.com/sparkfun/Qwiic_KX13X",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Kionix KX134-1211 datasheet (SparkFun copy; the KX132 datasheet has the same pin table)",
+   "url": "https://cdn.sparkfun.com/assets/4/2/3/2/f/kx134-1211-e_SEN-17589.pdf",
+   "used_for": "pin description (SDI/SDA, SDO/ADDR, nCS, TRIG, INT1, INT2), supply range, I2C addresses 0x1E and 0x1F"
+  },
+  {
+   "label": "SparkFun KX13X schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/f/0/9/c/1/Qwiic_KX13X-Schematic.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "V3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

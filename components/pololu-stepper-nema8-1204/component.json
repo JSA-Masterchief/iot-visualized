@@ -1,0 +1,136 @@
+{
+ "id": "pololu-stepper-nema8-1204",
+ "name": "Pololu bipolar stepper 200 steps/rev 20x30 mm 3.9 V 0.6 A (1204)",
+ "category": "output",
+ "summary": "A tiny NEMA 8 bipolar stepper: 200 steps per revolution, 600 mA per coil at 3.9 V, 4 mm D-shaft, small enough for 3D-printer extruders and lens focus.",
+ "interfaces": [],
+ "camera": [
+  45,
+  50,
+  45
+ ],
+ "specs": [
+  [
+   "Size",
+   "20 mm square × 30 mm, not including the shaft (NEMA 8) (page)"
+  ],
+  [
+   "Weight",
+   "60 g (2 oz) (page)"
+  ],
+  [
+   "Shaft",
+   "4 mm “D” (page)"
+  ],
+  [
+   "Steps per revolution",
+   "200 (page)"
+  ],
+  [
+   "Current rating",
+   "600 mA per coil (page)"
+  ],
+  [
+   "Voltage rating",
+   "3.9 V (page)"
+  ],
+  [
+   "Resistance",
+   "6.5 Ω per coil (page)"
+  ],
+  [
+   "Holding torque",
+   "180 g-cm (2.5 oz-in) (page)"
+  ],
+  [
+   "Inductance",
+   "1.7 mH per coil (page)"
+  ],
+  [
+   "Lead length",
+   "30 cm (12″) (page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "BLACK",
+   "name": "Coil 1 - Black",
+   "kind": "lead",
+   "text": "One end of coil 1 (black and green are one coil, per Pololu). Swap the two wires of one coil to reverse direction.",
+   "tags": [
+    "coil 1"
+   ]
+  },
+  {
+   "id": "GREEN",
+   "name": "Coil 1 - Green",
+   "kind": "lead",
+   "text": "The other end of coil 1.",
+   "tags": [
+    "coil 1"
+   ]
+  },
+  {
+   "id": "RED",
+   "name": "Coil 2 - Red",
+   "kind": "lead",
+   "text": "One end of coil 2 (red and blue are the other coil).",
+   "tags": [
+    "coil 2"
+   ]
+  },
+  {
+   "id": "BLUE",
+   "name": "Coil 2 - Blue",
+   "kind": "lead",
+   "text": "The other end of coil 2.",
+   "tags": [
+    "coil 2"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "shaft",
+   "name": "Output shaft",
+   "text": "D-shaped shaft that fits Pololu's universal mounting hubs."
+  },
+  {
+   "id": "coils",
+   "name": "Two coils",
+   "text": "Four wires = two separate coils (bipolar). Each coil needs a full H-bridge."
+  },
+  {
+   "id": "mount",
+   "name": "M3 mounting holes",
+   "text": "Mounting holes on the front face."
+  }
+ ],
+ "gotchas": [
+  "A bipolar stepper needs two H-bridges: use the a4988, drv8825 or drv8833 driver on this site; the uln2003a is for unipolar motors like the 28BYJ-48 and will not work.",
+  "Black and green are one coil, red and blue the other (Pololu). Swapping the two wires of ONE coil reverses the direction; mixing wires of different coils makes the shaft shake instead of turn.",
+  "Unplugging a stepper from a powered driver can destroy the driver: switch the supply off first.",
+  "The wires are bare leads: crimp or solder a header on.",
+  "The page lists the hole spacing only in its drawing; the model uses an approximate spacing."
+ ],
+ "model_notes": "Square size, length and shaft diameter follow the product page; shaft length and holes are approximate.",
+ "sources": [
+  {
+   "label": "Pololu product page 1204",
+   "url": "https://www.pololu.com/product/1204",
+   "used_for": "size, steps, current, voltage, resistance, holding torque, wire pairs"
+  },
+  {
+   "label": "SY20STH30-0604A datasheet (PDF)",
+   "url": "https://www.pololu.com/file/0J635/SY20STH30-0604A.pdf",
+   "used_for": "manufacturer datasheet"
+  }
+ ],
+ "code": {
+  "title": "One turn each way",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/stepper_1204/stepper_1204.ino"
+ },
+ "wiring": []
+}

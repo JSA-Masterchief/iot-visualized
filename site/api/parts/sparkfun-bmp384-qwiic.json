@@ -1,0 +1,176 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-bmp384-qwiic",
+  "name": "BMP384 pressure sensor (SparkFun Qwiic)",
+  "category": "sensor",
+  "summary": "A Bosch absolute pressure sensor on I2C or SPI that draws only a few microamps, for weather stations and altitude tracking.",
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Supply",
+    "1.65 V to 3.6 V (product page)"
+   ],
+   [
+    "Current",
+    "700 uA peak while measuring, 3.4 uA at 1 Hz in monitoring, about 2 uA in sleep (product page)"
+   ],
+   [
+    "Bus speeds",
+    "I2C 3.4 MHz and SPI 10 MHz (product page)"
+   ],
+   [
+    "I2C address",
+    "0x77 default, 0x76 alternate (product page)"
+   ],
+   [
+    "Extra",
+    "internal temperature sensor (product page)"
+   ],
+   [
+    "Board",
+    "25.4 x 25.4 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "V3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V supply in. The product page gives 1.65 V to 3.6 V.",
+    "tags": [],
+    "accepts": [
+     1.65,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDI/SDA",
+    "kind": "io",
+    "text": "I2C data (SDA). The same pad is SDI, the SPI data input, in SPI mode. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCK/SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (SCL). The same pad is SCK, the SPI clock, in SPI mode. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "ADR",
+    "name": "SDO/ADR",
+    "kind": "io",
+    "text": "I2C address select (ADR): the product page gives 0x77 default and 0x76 alternate. In SPI mode the pad is SDO, the data output.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "CSB",
+    "name": "CSB",
+    "kind": "sig_in",
+    "text": "SPI chip select. Leave it alone for I2C (datasheet: the interface is chosen from CSB).",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output of the BMP384 (datasheet pin INT).",
+    "tags": [],
+    "drives_v": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "BMP384",
+    "text": "The BMP384 from Bosch Sensortec: an absolute barometric pressure sensor in a small LGA package (product page)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V part (1.65 V to 3.6 V). Do not give it 5 V.",
+   "The ADR jumper sets the address (0x77 default, 0x76 alternate); leaving it completely open selects SPI, and then I2C stops working (guide). On SPI the same pad is the data output.",
+   "CSB is the SPI chip select (datasheet). The chip picks I2C or SPI from CSB, so do not pull CSB low if you use I2C.",
+   "This is the standard 1 inch board. The Micro version is a different board."
+  ],
+  "wiring": [
+   {
+    "pin": "V3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 19662: BMP384 pressure sensor (SparkFun Qwiic)",
+    "url": "https://www.sparkfun.com/products/19662",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/qwiic-pressure-sensor-bmp384-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (BMP384 Breakout.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_Pressure_Sensor_BMP384/1c8760b268bb4a6e29c42cfcd8dbe696ea46ce3a/Hardware/Qwiic%201x1/BMP384%20Breakout.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: SparkFun_Qwiic_Pressure_Sensor_BMP384",
+    "url": "https://github.com/sparkfun/SparkFun_Qwiic_Pressure_Sensor_BMP384",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "Bosch BMP384 datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/0/c/d/5/3/bmp384-datasheet.pdf",
+    "used_for": "interface selection by CSB, interrupt pin, supply range"
+   },
+   {
+    "label": "SparkFun BMP384 Qwiic schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/8/6/8/e/8/SparkFun_BMP384_Breakout.pdf",
+    "used_for": "header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file BMP384 Breakout.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-bmp384-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-bmp384-qwiic/model.glb"
+ }
+}

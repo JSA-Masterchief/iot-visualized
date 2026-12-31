@@ -1,0 +1,137 @@
+{
+ "id": "dfrobot-relay-10a",
+ "name": "DFRobot Gravity digital 10 A relay module (DFR0473)",
+ "category": "output",
+ "summary": "A 38 x 33 x 20 mm relay module with a digital control input. It switches up to 10 A, which is enough for many lamps and small appliances.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "2.8 V to 5.5 V (wiki)"
+  ],
+  [
+   "Input signal",
+   "High 2.8 V or above; low 0.5 V or below (wiki)"
+  ],
+  [
+   "Max switching current",
+   "10 A (wiki)"
+  ],
+  [
+   "Max switching voltage",
+   "35 VAC; 30 VDC (wiki)"
+  ],
+  [
+   "Rating load",
+   "10 A at 35 VAC; 10 A at 28 VDC (wiki)"
+  ],
+  [
+   "Max switching power",
+   "300 W (wiki)"
+  ],
+  [
+   "Operate time",
+   "10 ms or less (wiki)"
+  ],
+  [
+   "Release time",
+   "5 ms or less (wiki)"
+  ],
+  [
+   "Mechanical life",
+   "1 million times (wiki)"
+  ],
+  [
+   "Electrical life",
+   "50 thousand times (wiki)"
+  ],
+  [
+   "Dimension",
+   "38 x 33 x 20 mm (wiki)"
+  ],
+  [
+   "Weight",
+   "20 g (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground (wiki pin 1, '-', GND).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power, 2.8 V to 5.5 V (wiki pin 2, '+', VCC; specification table: 2.8 V to 5.5 V).",
+   "tags": [],
+   "accepts": [
+    2.8,
+    5.5
+   ]
+  },
+  {
+   "id": "CTL",
+   "name": "D",
+   "kind": "sig_in",
+   "text": "Control input (wiki pin 3, 'D', Control). High level 2.8 V or above turns the relay on; low level 0.5 V or below turns it off (specification table).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "relay",
+   "name": "Relay",
+   "text": "The switching relay. The wiki gives a rating of 10 A at 35 VAC or 28 VDC and 300 W."
+  },
+  {
+   "id": "terminals",
+   "name": "Screw terminal block",
+   "text": "The block the load wires connect to. The wiki gives no pin names for the load terminals, so none are listed on the control header."
+  }
+ ],
+ "gotchas": [
+  "Mains voltage is dangerous. The wiki rates the load at 35 VAC or 30 VDC, so do not switch mains voltage with this module unless its enclosure and wiring are built for it.",
+  "The wiki's rating is 10 A at 35 VAC and 10 A at 28 VDC. Check your load's current against that before you connect it.",
+  "The wiki gives 2.8 V as the lower limit for a high input. An Uno pin at 5 V is above that, but a 3.3 V board needs a check.",
+  "The wiki gives 1 million mechanical operations and 50 thousand electrical operations. Switching a load often wears the contacts faster than mechanical use."
+ ],
+ "model_notes": "Dimensions (38 x 33 x 20 mm), supply range, input levels, ratings, operate and release times, life figures and the three control pin names and numbers are from the wiki's specification table and pinout table. The board outline is the wiki's size; the relay and terminal block are simple shapes placed by eye and are not to scale with the wiki's drawing.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0473 10 A relay wiki",
+   "url": "https://wiki.dfrobot.com/dfr0473/",
+   "used_for": "specs (2.8 to 5.5 V, high 2.8 V, low 0.5 V, 10 A, 35 VAC / 30 VDC, 10 A at 35 VAC and 28 VDC, 300 W, 10 ms, 5 ms, 1 million, 50 thousand, 38 x 33 x 20 mm, 20 g), pinout table (1 -, 2 +, 3 D)"
+  }
+ ],
+ "code": {
+  "title": "Toggle the relay every two seconds",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/toggle_relay/toggle_relay.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "CTL",
+   "to": "arduino-uno-r3:D7"
+  }
+ ]
+}

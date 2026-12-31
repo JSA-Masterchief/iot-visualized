@@ -1,0 +1,141 @@
+{
+ "id": "adafruit-tcs3430",
+ "name": "TCS3430 / TCS34303 XYZ color sensor (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "An ams OSRAM TCS3430 (also called TCS34303) tri-stimulus color sensor giving CIE XYZ plus IR counts, on a STEMMA QT breakout with a 1.8V regulator.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "Channels",
+   "X, Y, Z and IR; filter peaks at 437nm (X1), 574nm (X2), 537nm (Y) and 434nm (Z) (product page)"
+  ],
+  [
+   "I2C address",
+   "0x39, fixed (guide)"
+  ],
+  [
+   "Supply",
+   "3-5VDC on Vin; the chip runs on 1.8VDC from the onboard regulator (guide)"
+  ],
+  [
+   "1V8 output",
+   "up to 100mA (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in. The chip uses 1.8VDC, so the onboard regulator takes 3-5VDC; give it the same voltage as your microcontroller's logic (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "1V8",
+   "name": "1V8",
+   "kind": "power",
+   "text": "1.8V output of the regulator; you can take up to 100mA (guide). Do not feed power into it.",
+   "tags": [],
+   "volts": 1.8
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock; the board works with 3.3V or 5V logic (product page).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data; the board works with 3.3V or 5V logic (product page).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt pin, an open-drain output: connect it to a GPIO pin (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TCS3430 sensor (Eagle file X1)",
+   "text": "The TCS3430 / TCS34303 color sensor (Eagle file X1)."
+  },
+  {
+   "id": "regulator",
+   "name": "1.8V regulator (Eagle file U2)",
+   "text": "The 1.8V regulator (Eagle file U2) that makes the chip's supply and the 1V8 pin."
+  }
+ ],
+ "gotchas": [
+  "This is not an RGB sensor and gives raw counts: you calibrate it against a known color space. For ready-made CIE and lux data the product page points to the OPT4048 (product page).",
+  "INT is an open-drain interrupt: connect it to a GPIO pin on your microcontroller (guide).",
+  "The status LED on this board is red (Eagle file); the guide calls it the ON power indicator.",
+  "The address is fixed at 0x39, so two boards need an I2C multiplexer."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-TCS3430-Ambient-Tri-Stimulus-Color-Sensor-PCB (Adafruit TCS3430 Ambient Tri-Stimulus Color Sensor.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes.",
+ "sources": [
+  {
+   "label": "Adafruit product 6479: Adafruit TCS3430 / TCS34303 Ambient Tri-Stimulus Color Sensor",
+   "url": "https://www.adafruit.com/product/6479",
+   "used_for": "CIE XYZ plus IR channels, filter wavelengths 437nm, 574nm, 537nm, 434nm, works with 3.3V or 5V logic"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit TCS3430 / TCS34303 Ambient Tri-Stimulus Color Sensor: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-tcs3430-tcs34303-ambient-tri-stimulus-color-sensor/pinouts",
+   "used_for": "fixed I2C address 0x39, Vin 3-5VDC, 1V8 output (100mA), GND, SCL, SDA, open-drain INT, ON LED and jumper"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-TCS3430-Ambient-Tri-Stimulus-Color-Sensor-PCB, Adafruit TCS3430 Ambient Tri-Stimulus Color Sensor.brd)",
+   "url": "https://github.com/adafruit/Adafruit-TCS3430-Ambient-Tri-Stimulus-Color-Sensor-PCB",
+   "used_for": "board outline, holes, the 6-pin header (labels from Eagle net names), the sensor and 1.8V regulator positions"
+  }
+ ],
+ "code": {
+  "title": "Find the TCS3430 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_tcs3430/find_tcs3430.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

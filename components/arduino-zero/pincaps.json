@@ -1,0 +1,308 @@
+{
+ "sources": [
+  {
+   "label": "ArduinoCore-samd variants/arduino_zero/variant.cpp",
+   "url": "https://github.com/arduino/ArduinoCore-samd/blob/1.8.14/variants/arduino_zero/variant.cpp",
+   "used_for": "per-pin ADC channel, PWM channel and external interrupt line for every Arduino pin number"
+  },
+  {
+   "label": "ArduinoCore-samd variants/arduino_zero/variant.h",
+   "url": "https://github.com/arduino/ArduinoCore-samd/blob/1.8.14/variants/arduino_zero/variant.h",
+   "used_for": "default Wire SDA/SCL, SPI, Serial1 and LED_BUILTIN pin numbers, and DAC0"
+  },
+  {
+   "label": "Arduino Zero full pinout (PDF)",
+   "url": "https://docs.arduino.cc/resources/pinouts/ABX00003-full-pinout.pdf",
+   "used_for": "SAMD21 port pin and default role of every header pin"
+  },
+  {
+   "label": "SAM D21 / DA1 family data sheet (DS40001882)",
+   "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D21-DA1-Family-Data-Sheet-DS40001882.pdf",
+   "used_for": "PORT function multiplexing: ADC, DAC, PWM (TCC / TC) and external interrupt of each PAxx / PBxx pin"
+  },
+  {
+   "label": "Arduino Zero full pinout (PDF)",
+   "url": "https://docs.arduino.cc/resources/pinouts/ABX00003-full-pinout.pdf",
+   "used_for": "SAMD21 port pin and role of every header pin; 7 mA per pin"
+  },
+  {
+   "label": "Arduino Zero tech specs (docs.arduino.cc, Wayback Machine capture of 2022)",
+   "url": "https://web.archive.org/web/2022/https://docs.arduino.cc/hardware/zero",
+   "used_for": "13 PWM pins, interrupts on all pins except pin 4, 7 mA per pin"
+  }
+ ],
+ "pins": {
+  "D0": {
+   "caps": [
+    "interrupt",
+    "uart_rx"
+   ],
+   "note": "Default role: the receive pin of Serial1 (RX). Serial1 RX (pinout PDF: D0/RX).",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "D1": {
+   "caps": [
+    "interrupt",
+    "uart_tx"
+   ],
+   "note": "Default role: the transmit pin of Serial1 (TX). Serial1 TX (pinout PDF: D1/TX).",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "D2": {
+   "caps": [
+    "interrupt"
+   ],
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "D3": {
+   "caps": [
+    "pwm",
+    "interrupt"
+   ],
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "D4": {
+   "caps": [
+    "pwm"
+   ],
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "D5": {
+   "caps": [
+    "pwm",
+    "interrupt"
+   ],
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "D6": {
+   "caps": [
+    "pwm",
+    "interrupt"
+   ],
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "D7": {
+   "caps": [
+    "pwm",
+    "interrupt"
+   ],
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "D8": {
+   "caps": [
+    "pwm",
+    "interrupt"
+   ],
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "D9": {
+   "caps": [
+    "pwm",
+    "interrupt"
+   ],
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "D10": {
+   "caps": [
+    "pwm",
+    "interrupt"
+   ],
+   "note": "The pinout PDF labels it SS and D11 / D12 / D13 as COPI / CIPO / SCK (SERCOM functions), but Arduino's default SPI object does not use them: it uses the ICSP header pins 22 to 24 (variant.h).",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "D11": {
+   "caps": [
+    "pwm",
+    "interrupt"
+   ],
+   "note": "Labelled COPI in the pinout PDF; see D10 for the SPI note.",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "D12": {
+   "caps": [
+    "pwm",
+    "interrupt"
+   ],
+   "note": "Labelled CIPO in the pinout PDF; see D10 for the SPI note.",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "D13": {
+   "caps": [
+    "pwm",
+    "interrupt",
+    "led"
+   ],
+   "note": "Drives the on-board LED (LED_BUILTIN). Labelled SCK in the pinout PDF; see D10 for the SPI note.",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "AREF": {
+   "caps": [],
+   "note": "Analog reference input (PA03). Keep it at or below 3.3 V.",
+   "src": [
+    2
+   ]
+  },
+  "SDA": {
+   "caps": [
+    "interrupt",
+    "i2c_sda"
+   ],
+   "note": "Default role: the default I2C data line (Wire SDA).",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "SCL": {
+   "caps": [
+    "interrupt",
+    "i2c_scl"
+   ],
+   "note": "Default role: the default I2C clock line (Wire SCL).",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "ATN": {
+   "caps": [
+    "pwm",
+    "interrupt"
+   ],
+   "note": "The pinout PDF labels this pin ATN only; it sits where the Uno has an unconnected pin, and variant.h calls it PIN_ATN (Arduino pin 38). Leave it unused unless a shield needs it.",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "A0": {
+   "caps": [
+    "adc",
+    "dac",
+    "interrupt"
+   ],
+   "note": "Also the DAC output DAC0 (the only DAC on the SAMD21).",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "A1": {
+   "caps": [
+    "adc",
+    "pwm",
+    "interrupt"
+   ],
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "A2": {
+   "caps": [
+    "adc",
+    "pwm",
+    "interrupt"
+   ],
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "A3": {
+   "caps": [
+    "adc",
+    "interrupt"
+   ],
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "A4": {
+   "caps": [
+    "adc",
+    "interrupt"
+   ],
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  "A5": {
+   "caps": [
+    "adc",
+    "interrupt"
+   ],
+   "src": [
+    0,
+    1,
+    2
+   ]
+  }
+ }
+}

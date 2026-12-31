@@ -1,0 +1,167 @@
+{
+ "id": "waveshare-1-32-oled-module",
+ "name": "Waveshare 1.32 inch OLED module (SSD1327, 128 x 96)",
+ "category": "display",
+ "summary": "A 1.32 inch monochrome OLED, 128 x 96 pixels, on a 4-wire SPI bus. The SSD1327 controller is on the module.",
+ "interfaces": [
+  "SPI"
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3V/5V (wiki)"
+  ],
+  [
+   "Controller",
+   "SSD1327 (wiki)"
+  ],
+  [
+   "Resolution",
+   "128 x 96 pixels (wiki)"
+  ],
+  [
+   "Outline dimensions",
+   "32.6 mm x 28.3 mm (wiki)"
+  ],
+  [
+   "Display dimensions",
+   "26.86 mm x 20.14 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "3.3V/5V power supply (wiki). IO high level equals the supply voltage.",
+   "tags": [
+    "3.3 V / 5 V input"
+   ],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "DIN",
+   "name": "DIN",
+   "kind": "sig_in",
+   "text": "SPI data input (wiki).",
+   "tags": [
+    "SPI MOSI"
+   ]
+  },
+  {
+   "id": "CLK",
+   "name": "CLK",
+   "kind": "sig_in",
+   "text": "SPI clock input (wiki).",
+   "tags": [
+    "SPI SCK"
+   ]
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "Chip selection, low active (wiki).",
+   "tags": [
+    "SPI CS"
+   ]
+  },
+  {
+   "id": "NC1",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected in SPI mode (wiki pinout table).",
+   "tags": []
+  },
+  {
+   "id": "DC",
+   "name": "DC",
+   "kind": "sig_in",
+   "text": "Data/command: low for commands, high for data (wiki).",
+   "tags": [
+    "D/C"
+   ]
+  },
+  {
+   "id": "NC2",
+   "name": "NC (address)",
+   "kind": "nc",
+   "text": "Address selection pin in I2C mode; not connected in SPI mode (wiki pinout table).",
+   "tags": []
+  },
+  {
+   "id": "RST",
+   "name": "RES",
+   "kind": "sig_in",
+   "text": "Reset, low active (wiki labels it RES).",
+   "tags": [
+    "reset"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "display",
+   "name": "Display panel",
+   "text": "The display panel (glass, drawn as a box placed by eye)."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the IO high level and the supply voltage must match (3.3V/5V). Feeding 5 V logic into a 3.3 V supply, or the reverse, is not supported.",
+  "Two pins are NC in SPI mode (wiki). Leave them unconnected in the SPI wiring used here."
+ ],
+ "model_notes": "Outline and display area are exact from the wiki. The nine pins are drawn in the wiki's table order at 2.54 mm pitch, a model choice. The two NC pins are kept so the header count matches the table. The board thickness (1.6 mm) is a typical value.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: 1.32inch OLED Module",
+   "url": "https://www.waveshare.com/wiki/1.32inch_OLED_Module",
+   "used_for": "parameters (3.3V/5V, SSD1327, 128 x 96 pixels, outline 32.6 mm x 28.3 mm, display 26.86 mm x 20.14 mm) and function-pin table"
+  }
+ ],
+ "code": {
+  "title": "Pulse the OLED reset (wiring check)",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/spi_reset_check/spi_reset_check.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "DIN",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "DC",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "RST",
+   "to": "arduino-uno-r3:D8"
+  }
+ ]
+}

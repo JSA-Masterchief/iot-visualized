@@ -1,0 +1,213 @@
+{
+ "id": "sparkfun-bmi270-qwiic",
+ "name": "BMI270 6DoF IMU (SparkFun Qwiic)",
+ "category": "sensor",
+ "summary": "A low-power six-axis motion sensor from Bosch for wearables, with built-in step counting and gesture detection, on I2C.",
+ "interfaces": [
+  "I2C",
+  "SPI"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Accelerometer",
+   "16-bit, +/-2/4/8/16 g (product page)"
+  ],
+  [
+   "Gyroscope",
+   "16-bit, +/-125 to +/-2000 dps (product page)"
+  ],
+  [
+   "Operation",
+   "1.8 V and 3.3 V (product page)"
+  ],
+  [
+   "I2C address",
+   "0x68 default, 0x69 alternate (product page)"
+  ],
+  [
+   "Auxiliary interface",
+   "400 kHz AUX sensor interface (product page)"
+  ],
+  [
+   "Board",
+   "25.4 x 25.4 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "ASDX",
+   "name": "ASDX",
+   "kind": "io",
+   "text": "Secondary interface data (ASDx). The datasheet says it is the data line when the IMU controls an external sensor, or an OIS interface pin.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "ASCX",
+   "name": "ASCX",
+   "kind": "io",
+   "text": "Secondary interface clock (ASCx), the matching clock line for ASDX (datasheet).",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "INT1",
+   "name": "INT1",
+   "kind": "sig_out",
+   "text": "Interrupt output 1 (datasheet pin INT1).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "INT2",
+   "name": "INT2",
+   "kind": "sig_out",
+   "text": "Interrupt output 2 (datasheet pin INT2).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "OCS",
+   "name": "OCS",
+   "kind": "sig_in",
+   "text": "Chip select of the OIS interface (datasheet pin OCSB); a do-not-connect pin when OIS is not used.",
+   "tags": []
+  },
+  {
+   "id": "OSDO",
+   "name": "OSDO",
+   "kind": "sig_out",
+   "text": "Data out of the OIS interface (datasheet pin OSDO); a do-not-connect pin when OIS is not used.",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "V3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V supply in. The chip's VDD range is 1.71 to 3.6 V (datasheet).",
+   "tags": [],
+   "accepts": [
+    1.71,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": []
+  },
+  {
+   "id": "ADR",
+   "name": "ADR",
+   "kind": "sig_in",
+   "text": "Address select: the chip's SDO pin. It sets the I2C address (0x68 default, 0x69, product page).",
+   "tags": []
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "SPI chip select (CSB). For I2C leave it alone.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "BMI270",
+   "text": "The BMI270 from Bosch Sensortec: a 16-bit accelerometer and gyroscope with on-chip motion and gesture detection (product page)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V part at most (datasheet: VDD 1.71 to 3.6 V). Do not give it 5 V.",
+  "ASDX, ASCX, OCS and OSDO are the chip's secondary interface (for an external sensor such as a magnetometer, or an OIS controller); leave them alone for normal use.",
+  "The Micro board has the same chip but a different shape and no breakout header for most of these pins.",
+  "The default address is 0x68; the datasheet's SDO pin (ADR on this board) sets the lowest address bit."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Qwiic_6DoF_BMI270.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 22397: BMI270 6DoF IMU (SparkFun Qwiic)",
+   "url": "https://www.sparkfun.com/products/22397",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_6DoF_BMI270/c8bb01b27e91e4985eb9d526cc59eb7421a08bbb/docs/hardware_overview.md",
+   "used_for": "BMI270 hardware overview, jumpers (the guide's hardware overview page)"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Qwiic_6DoF_BMI270.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_6DoF_BMI270/c8bb01b27e91e4985eb9d526cc59eb7421a08bbb/Hardware/Qwiic%201x1/SparkFun_Qwiic_6DoF_BMI270.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: SparkFun_Qwiic_6DoF_BMI270",
+   "url": "https://github.com/sparkfun/SparkFun_Qwiic_6DoF_BMI270",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Bosch BMI270 datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/5/e/8/a/b/bst-bmi270-ds000-Mar2026.pdf",
+   "used_for": "pin description, secondary interface, supply range"
+  },
+  {
+   "label": "SparkFun BMI270 schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/c/a/3/d/f/SparkFun_Qwiic_6DoF_BMI270-Schematic.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "V3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

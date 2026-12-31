@@ -1,0 +1,119 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-ky-015",
+  "name": "Joy-IT KY-015 DHT11 temperature and humidity module",
+  "category": "sensor",
+  "summary": "A DHT11 temperature and humidity sensor on a small board, with a single data line. It is slow and low precision but simple to read.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Chipset",
+    "DHT11 (datasheet)"
+   ],
+   [
+    "Operating voltage",
+    "3,0 - 5,5 V (datasheet)"
+   ],
+   [
+    "Dimensions (WxLxH)",
+    "16 x 27 x 9 mm (datasheet)"
+   ],
+   [
+    "Weight",
+    "4 g (datasheet)"
+   ],
+   [
+    "Temperature measuring range",
+    "0 C to 50 C (manual)"
+   ],
+   [
+    "Humidity measuring range",
+    "20-90 %RH (manual)"
+   ],
+   [
+    "Sampling",
+    "one new reading every two seconds (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground (manual pin table: 1 - Ground Pin).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Supply (manual pin table: 2 + power supply). Operating voltage 3,0 - 5,5 V (datasheet).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.5
+    ]
+   },
+   {
+    "id": "SIG",
+    "name": "S",
+    "kind": "io",
+    "text": "Single-wire data (manual pin table: 3 S Sensor signal output). The manual's wiring uses a pull-up of about 10 kOhm to the supply.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "dht11_chip",
+    "name": "DHT11 sensor",
+    "text": "The DHT11 chip with its humidity and temperature sensing elements (datasheet: DHT11 chipset)."
+   }
+  ],
+  "gotchas": [
+   "A new reading is available only every two seconds (datasheet). Reading faster gives errors or the old value.",
+   "The manual's wiring uses a pull-up resistor of about 10 kOhm between the data line and the supply.",
+   "Accuracy is about plus or minus 2 C on temperature and plus or minus 5 %RH on humidity (manual). Do not treat it as a precision sensor."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT KY-015 manual (SEN-KY015TF)",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-KY015TF/SEN-KY015TF_Manual_2024-03-22.pdf",
+    "used_for": "pin table (1 Ground, 2 +, 3 S), temperature and humidity ranges, pull-up wiring"
+   },
+   {
+    "label": "Joy-IT KY-015 datasheet (SEN-KY015TF)",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-KY015TF/SEN-KY015TF_Datasheet_2023-08-24.pdf",
+    "used_for": "specs (DHT11, 3,0 - 5,5 V, 16x27x9 mm, 4 g, sampling every two seconds)"
+   }
+  ],
+  "model_notes": "Pin order (-, +, S) is the manual's numbered pin table. The DHT11 chipset, the 3,0 - 5,5 V range, 16 x 27 x 9 mm size and the sampling rate are from the datasheet. The temperature and humidity ranges are from the manual. The chip and housing are placed by eye. This is Joy-IT's version of the DHT11 breakout; other sellers may use a different pin order.",
+  "code": {
+   "title": "Read the KY-015 DHT11 on pin 2",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "DHT11"
+   ],
+   "file": "code/read_dht11/read_dht11.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-015/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-015/model.glb"
+ }
+}

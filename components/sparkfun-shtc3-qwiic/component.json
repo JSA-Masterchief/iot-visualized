@@ -1,0 +1,151 @@
+{
+ "id": "sparkfun-shtc3-qwiic",
+ "name": "SHTC3 humidity and temperature sensor (SparkFun Qwiic)",
+ "category": "sensor",
+ "summary": "A small humidity and temperature sensor from Sensirion, made for battery devices, read over I2C.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Humidity",
+   "0 to 100 %RH, typical accuracy +/-2 %RH (guide)"
+  ],
+  [
+   "Temperature",
+   "-40 to +125 C, typical accuracy +/-0.2 C (guide)"
+  ],
+  [
+   "Supply",
+   "1.62 V to 3.6 V (guide)"
+  ],
+  [
+   "I2C address",
+   "0x70, fixed in hardware (guide)"
+  ],
+  [
+   "I2C pull-ups",
+   "2.2 kOhm on the board (product page)"
+  ],
+  [
+   "Board",
+   "25.4 mm x 25.4 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "3V3",
+   "name": "3.3V",
+   "kind": "power",
+   "text": "3.3 V supply in. The guide says you can power it with 1.62 V to 3.6 V on this pin; 3.3 V regulated is recommended.",
+   "tags": [],
+   "accepts": [
+    1.62,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "SHTC3",
+   "text": "The SHTC3 from Sensirion: a digital humidity and temperature sensor (guide)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V part (1.62 V to 3.6 V, guide). Do not give it 5 V.",
+  "The address 0x70 cannot be changed, and it is also the default address of the Qwiic Mux, so the two clash unless you change the mux (guide).",
+  "It reads humidity and temperature only. Do not mount it next to a warm part or the temperature will read high.",
+  "The I2C lines have pull-up resistors on the board (a jumper on the back); cut it if several boards share one bus (guide)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SHTC3 Breakout.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 15074: SHTC3 humidity and temperature sensor (SparkFun Qwiic)",
+   "url": "https://www.sparkfun.com/products/15074",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/sparkfun-humidity-sensor-breakout---shtc3-qwiic-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SHTC3 Breakout.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Humidity_Sensor_SHTC3/89ecc1a11c2d0c3bbd8bc6224095ddf24aff0d09/Hardware/SHTC3%20Breakout.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: SparkFun_Humidity_Sensor_SHTC3",
+   "url": "https://github.com/sparkfun/SparkFun_Humidity_Sensor_SHTC3",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Sensirion SHTC3 datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/1/1/f/3/b/Sensirion_Humidity_Sensors_SHTC3_Datasheet.pdf",
+   "used_for": "chip specifications"
+  },
+  {
+   "label": "SparkFun SHTC3 schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/8/7/2/5/2/SparkFun_Qwiic_Humidity_Temperature_SHTC3_Schematic.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

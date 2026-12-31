@@ -1,0 +1,138 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-liquid-level-noncontact",
+  "name": "DFRobot Gravity non-contact digital liquid level sensor, Y25-T12V (SEN0204)",
+  "category": "sensor",
+  "summary": "A 28 x 28 mm ABS sensor that clips to the outside of a tube and gives a digital output when liquid is inside it. It needs no contact with the liquid.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "DC 5 V to 24 V (wiki)"
+   ],
+   [
+    "Current consumption",
+    "5 mA (wiki)"
+   ],
+   [
+    "Output high level",
+    "equal to the input VCC (wiki)"
+   ],
+   [
+    "Output low level",
+    "0 V (wiki)"
+   ],
+   [
+    "Output current",
+    "1 to 50 mA (wiki)"
+   ],
+   [
+    "Response time",
+    "500 ms (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "0 to 105 C (wiki)"
+   ],
+   [
+    "Sensing thickness",
+    "0 to 13 mm (wiki)"
+   ],
+   [
+    "Humidity",
+    "5 % to 100 % (wiki)"
+   ],
+   [
+    "Material",
+    "ABS (wiki)"
+   ],
+   [
+    "Waterproof",
+    "IP67 (wiki)"
+   ],
+   [
+    "Dimension",
+    "28 x 28 mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Positive power supply terminal, +5 V to +24 V (wiki Y25-T12V table: 1 brown, VCC).",
+    "tags": [],
+    "accepts": [
+     5.0,
+     24.0
+    ]
+   },
+   {
+    "id": "OUT",
+    "name": "OUT",
+    "kind": "sig_out",
+    "text": "Liquid level signal output (wiki Y25-T12V table: 2 yellow). High is the supply level and low is 0 V (wiki specification table).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Negative power supply terminal (wiki Y25-T12V table: 3 blue, GND).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "Sensing circuit",
+    "text": "The circuit that reads the tube wall and gives the OUT level. The wiki gives the sensing thickness as 0 to 13 mm."
+   },
+   {
+    "id": "sensing_face",
+    "name": "Sensing face",
+    "text": "The flat face that presses on the tube. Drawn as a simple plate placed by eye."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives 5 V to 24 V for the supply, so a 5 V Uno works. The OUT high level then equals the supply, which is the Uno's 5 V.",
+   "The wiki gives 1 to 50 mA for the output current. Do not drive a relay or LED directly from OUT beyond that.",
+   "The wiki's sensing thickness is 0 to 13 mm. Use a tube wall within that range.",
+   "The wiki gives IP67 for the housing. The lead end is not covered by that rating."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "OUT",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0204 liquid level sensor wiki",
+    "url": "https://wiki.dfrobot.com/sen0204/",
+    "used_for": "specs (DC 5 to 24 V, 5 mA, output high InVCC, low 0 V, 1 to 50 mA, 500 ms, 0 to 105 C, 0 to 13 mm, 5 to 100 %, ABS, IP67, 28 x 28 mm), Y25-T12V pin table (1 brown VCC, 2 yellow OUT, 3 blue GND)"
+   }
+  ],
+  "model_notes": "Module size (28 x 28 mm), supply range, current, output levels and current, response time, temperature, sensing thickness, humidity, material, rating and the three wire names and numbers are from the wiki's specification table and the Y25-T12V pin table. The wiki also has a Y25-V variant table; it is not modelled. The sensing face and circuit are simple shapes placed by eye.",
+  "code": {
+   "title": "Print the liquid level state",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_level/read_level.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-liquid-level-noncontact/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-liquid-level-noncontact/model.glb"
+ }
+}

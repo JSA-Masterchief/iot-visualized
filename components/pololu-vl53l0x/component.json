@@ -1,0 +1,139 @@
+{
+ "id": "pololu-vl53l0x",
+ "name": "VL53L0X time-of-flight distance sensor carrier (Pololu)",
+ "category": "sensor",
+ "summary": "Laser distance sensor reaching about 2 m on a 0.5 x 0.7 in board with a regulator and I2C level shifters.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply (VIN)",
+   "2.8 V to 5.5 V (product page); VDD can be fed 2.6 V to 3.5 V with VIN disconnected"
+  ],
+  [
+   "Range",
+   "up to 2 m (product page)"
+  ],
+  [
+   "Board",
+   "0.5 in x 0.7 in x 0.085 in (13 mm x 18 mm x 2 mm) (product page)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "VL53L0X sensor module",
+   "text": "ST's FlightSense time-of-flight sensor with an integrated infrared laser (product page). It is a tiny leadless module; the board adds a regulator and I2C level shifters."
+  }
+ ],
+ "gotchas": [
+  "The sensor reports the distance to what it sees: keep covers, cables and fingers out of its field of view.",
+  "XSHUT/GPIO pins are pulled up to VDD, not VIN, and are not level-shifted or 5 V tolerant (product page). Many 5 V boards can still drive them by switching between output-low and input.",
+  "Never apply voltage to VDD while VIN is connected.",
+  "To use several VL53L0X on one bus, hold all but one in reset with XSHUT and give each a new I2C address in turn (the product page links Pololu's application note)."
+ ],
+ "model_notes": "Pin names and order come from Pololu's labelled pinout picture (0J7226): one column of seven holes on the left edge, 0.1 in apart. The carrier size 0.5 x 0.7 in is from the product page / specs page. The sensor module, regulator and mounting holes are placed by eye: approximate. Pin order from Pololu's pinout picture 0J7226 for the VL53L0X carrier.",
+ "sources": [
+  {
+   "label": "Pololu product 2490: VL53L0X carrier",
+   "url": "https://www.pololu.com/product/2490",
+   "used_for": "pin table, voltage ranges, specs"
+  },
+  {
+   "label": "Pololu product 2490: specs page",
+   "url": "https://www.pololu.com/product/2490/specs",
+   "used_for": "board size, weight, key specs table"
+  },
+  {
+   "label": "Pololu VL53L0X carrier pinout picture (0J7226)",
+   "url": "https://a.pololu-files.com/picture/0J7226.1200.jpg",
+   "used_for": "pin names and order"
+  }
+ ],
+ "code": {
+  "title": "I2C bus scan",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/i2c_scan/i2c_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ],
+ "pins": [
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Regulated 2.8 V output, up to around 100 mA for other parts. Can instead be a 2.6 V to 3.5 V input with VIN left disconnected (product page).",
+   "tags": [],
+   "volts": 2.8
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Main power supply, 2.8 V to 5.5 V. The SCL and SDA level shifters pull the I2C lines up to this voltage (product page).",
+   "tags": [],
+   "accepts": [
+    2.8,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (0 V). Your I2C controller must share it (product page).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "Level-shifted I2C data line: HIGH is VIN, LOW is 0 V (product page).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "Level-shifted I2C clock line: HIGH is VIN, LOW is 0 V (product page).",
+   "tags": []
+  },
+  {
+   "id": "XSHUT",
+   "name": "XSHUT",
+   "kind": "sig_in",
+   "text": "Active-low shutdown input; the board pulls it up to VDD to keep the sensor on. Driving it low puts the sensor in hardware standby. Not level-shifted, not 5 V-tolerant (product page).",
+   "tags": []
+  },
+  {
+   "id": "GPIO1",
+   "name": "GPIO1",
+   "kind": "io",
+   "text": "Programmable interrupt output at VDD logic level. Not level-shifted (product page).",
+   "tags": []
+  }
+ ]
+}

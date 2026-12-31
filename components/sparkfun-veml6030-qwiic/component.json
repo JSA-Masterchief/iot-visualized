@@ -1,0 +1,159 @@
+{
+ "id": "sparkfun-veml6030-qwiic",
+ "name": "VEML6030 ambient light sensor (SparkFun Qwiic)",
+ "category": "sensor",
+ "summary": "A light sensor that reads brightness the way the human eye sees it, in lux, from a dark room to full sun, over I2C, with an interrupt when light crosses a limit.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Resolution",
+   "16-bit (product page)"
+  ],
+  [
+   "Range",
+   "0 to 120,796 lux depending on gain and integration time (guide)"
+  ],
+  [
+   "Supply",
+   "2.5 V to 3.6 V (Vishay datasheet)"
+  ],
+  [
+   "Standby current",
+   "0.5 uA typical (product page)"
+  ],
+  [
+   "I2C address",
+   "0x48 default, 0x10 with the ADR jumper (guide)"
+  ],
+  [
+   "Board",
+   "25.4 mm x 25.4 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "V3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V supply in. The VEML6030 datasheet gives 2.5 V to 3.6 V.",
+   "tags": [],
+   "accepts": [
+    2.5,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt output: goes active when the light level crosses the high or low threshold you set (guide). It is only on the header, not in the Qwiic cable.",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "VEML6030",
+   "text": "The VEML6030 from Vishay: a 16-bit ambient light sensor with a filter that follows the eye's response (product page)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V part (2.5 V to 3.6 V, datasheet). Power it from 3V3 or Qwiic, never 5 V.",
+  "The best range needs the right gain and integration time. The guide says to use gain 1/4 or 1/8 unless the sensor sits behind dark glass, or bright light saturates it.",
+  "The address is 0x48 as shipped. Closing the ADR jumper on the back gives 0x10 (guide); two sensors on one bus need a Qwiic Mux.",
+  "The I2C lines have pull-up resistors on the board (a jumper on the back); cut it if several boards share one bus (guide)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Ambient_Light_Sensor_VEML6030.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 15436: VEML6030 ambient light sensor (SparkFun Qwiic)",
+   "url": "https://www.sparkfun.com/products/15436",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/qwiic-ambient-light-sensor-veml6030-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_Ambient_Light_Sensor_VEML6030.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Ambient_Sensor_VEML6030/3bd26752ab454b0edc459a4ec24953aff38f9807/Hardware/SparkFun_Ambient_Light_Sensor_VEML6030.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: SparkFun_Ambient_Sensor_VEML6030",
+   "url": "https://github.com/sparkfun/SparkFun_Ambient_Sensor_VEML6030",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Vishay VEML6030 datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/d/7/4/2/9/veml6030_datasheet.pdf",
+   "used_for": "supply range, address pin, interrupt"
+  },
+  {
+   "label": "SparkFun VEML6030 schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/e/7/0/9/4/SparkFun_Ambient_Light_Sensor_VEML6030_Schem.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "V3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "id": "pololu-a4990",
+ "name": "A4990 dual motor driver carrier (Pololu)",
+ "category": "output",
+ "summary": "Drives two small brushed DC motors (or one bipolar stepper) from 6 to 32 V at 0.7 A each, with current limiting and fault flags.",
+ "interfaces": [
+  "PWM",
+  "digital direction"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Motor supply (VIN)",
+   "6 V to 32 V (product page)"
+  ],
+  [
+   "Output current",
+   "0.7 A continuous per motor, current limit about 0.9 A (product page)"
+  ],
+  [
+   "Logic inputs",
+   "3 V and 5 V compatible (product page)"
+  ],
+  [
+   "Survives",
+   "input voltages up to 40 V (reverse-voltage MOSFET rated 40 V) (product page)"
+  ],
+  [
+   "Board",
+   "0.6 in x 0.8 in (product page specs)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "driver",
+   "name": "A4990 driver IC",
+   "text": "Allegro's dual H-bridge driver with protection against over-voltage, over-temperature and shorts (product page)."
+  }
+ ],
+ "gotchas": [
+  "INH is pulled low, so the driver is asleep by default. Drive it high or nothing moves.",
+  "IN2 and IN4 are inverted inputs and default to HIGH; read the truth table in the A4990 datasheet before wiring a motor.",
+  "EF1 and EF2 are open-drain and float when there is no fault, so use pull-ups.",
+  "The chip overheats at lower currents than the 0.9 A limit: in tests it held 0.9 A per channel for about 20 s."
+ ],
+ "model_notes": "Pin names and positions come from Pololu's labelled top view (picture 0J5014): two columns of eight holes, 0.5 in apart, rows 0.1 in apart. Size 0.6 x 0.8 in is from the product specs page. The TSSOP chip is placed by eye: approximate.",
+ "sources": [
+  {
+   "label": "Pololu product 2137: A4990 Dual Motor Driver Carrier",
+   "url": "https://www.pololu.com/product/2137",
+   "used_for": "pin table, ratings, INH and inputs"
+  },
+  {
+   "label": "Pololu product 2137: specs page",
+   "url": "https://www.pololu.com/product/2137/specs",
+   "used_for": "board size, weight, key specs table"
+  },
+  {
+   "label": "Pololu A4990 carrier labelled top view (picture 0J5014)",
+   "url": "https://a.pololu-files.com/picture/0J5014.1200.jpg",
+   "used_for": "pin names and positions"
+  }
+ ],
+ "code": {
+  "title": "Ramp motor A both ways",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/motor_a_ramp/motor_a_ramp.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND_1",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "INH",
+   "to": "arduino-uno-r3:5V",
+   "tie": true
+  },
+  {
+   "pin": "IN1",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "IN2",
+   "to": "arduino-uno-r3:D8"
+  }
+ ],
+ "pins": [
+  {
+   "id": "EF1",
+   "name": "EF1",
+   "kind": "io",
+   "text": "Error flag 1: open-drain, driven low on an active fault, floating otherwise. Needs an external pull-up or an input pull-up (product page).",
+   "tags": []
+  },
+  {
+   "id": "EF2",
+   "name": "EF2",
+   "kind": "io",
+   "text": "Error flag 2: open-drain, driven low on an active fault, floating otherwise (product page).",
+   "tags": []
+  },
+  {
+   "id": "INH",
+   "name": "INH",
+   "kind": "sig_in",
+   "text": "Inhibit input, pulled low: the A4990 is in low-power sleep until INH is driven high (2.0 V to 5.5 V) (product page).",
+   "tags": []
+  },
+  {
+   "id": "IN1",
+   "name": "IN1",
+   "kind": "sig_in",
+   "text": "Control input for OUT1; PWM can be applied. Default LOW (product page).",
+   "tags": []
+  },
+  {
+   "id": "IN2",
+   "name": "IN2",
+   "kind": "sig_in",
+   "text": "Inverted control input for OUT2; PWM can be applied. Default HIGH (product page).",
+   "tags": []
+  },
+  {
+   "id": "IN3",
+   "name": "IN3",
+   "kind": "sig_in",
+   "text": "Control input for OUT3; PWM can be applied. Default LOW (product page).",
+   "tags": []
+  },
+  {
+   "id": "IN4",
+   "name": "IN4",
+   "kind": "sig_in",
+   "text": "Inverted control input for OUT4; PWM can be applied. Default HIGH (product page).",
+   "tags": []
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for the motor and logic supplies (product page).",
+   "tags": []
+  },
+  {
+   "id": "OUT1",
+   "name": "OUT1",
+   "kind": "lead",
+   "text": "Motor A output +.",
+   "tags": []
+  },
+  {
+   "id": "OUT2",
+   "name": "OUT2",
+   "kind": "lead",
+   "text": "Motor A output -.",
+   "tags": []
+  },
+  {
+   "id": "OUT3",
+   "name": "OUT3",
+   "kind": "lead",
+   "text": "Motor B output +.",
+   "tags": []
+  },
+  {
+   "id": "OUT4",
+   "name": "OUT4",
+   "kind": "lead",
+   "text": "Motor B output -.",
+   "tags": []
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, second GND pin (same net).",
+   "tags": []
+  },
+  {
+   "id": "VBB",
+   "name": "VBB",
+   "kind": "lead",
+   "text": "Motor supply after the reverse-voltage protection MOSFET. Generally an output, it can also supply the board (product page).",
+   "tags": []
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Reverse-protected motor supply, 6 V to 32 V (product page).",
+   "tags": [],
+   "accepts": [
+    6.0,
+    32.0
+   ]
+  },
+  {
+   "id": "GND_3",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, third GND pin (same net).",
+   "tags": []
+  }
+ ]
+}

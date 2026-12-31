@@ -1,0 +1,129 @@
+{
+ "id": "m5-unit-dds",
+ "name": "M5Stack Unit DDS",
+ "category": "sensor",
+ "summary": "A signal source unit built around an AD9833 waveform generator, configured over I2C at 0x31.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  65.1,
+  107.1,
+  34
+ ],
+ "specs": [
+  [
+   "MCU",
+   "STM32F031G4U6"
+  ],
+  [
+   "Waveform chip",
+   "AD9833"
+  ],
+  [
+   "Communication interface",
+   "I2C @0x31"
+  ],
+  [
+   "Product size",
+   "71.4 x 24.0 x 8.0mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give the port's 5V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (yellow wire). Connect it to your board's SDA.",
+   "tags": [
+    "yellow wire"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (white wire). Connect it to your board's SCL.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "The 4-wire cable socket for the port."
+  },
+  {
+   "id": "ad9833",
+   "name": "AD9833",
+   "text": "The programmable waveform generator chip (docs: AD9833). Its output frequency is set by a register value, not by a pin."
+  },
+  {
+   "id": "mcu",
+   "name": "STM32F031G4U6",
+   "text": "The controller that writes the AD9833 registers when it receives an I2C command (docs: configured by registers)."
+  }
+ ],
+ "gotchas": [
+  "The docs give the address 0x31 and say the unit works by configuring registers. The register map is not on the docs page, so the sketch only scans. Use the AD9833 datasheet for the register map.",
+  "The AD9833 is a direct digital synthesis (DDS) chip (docs name it a programmable waveform generator): the frequency is a number you write, not a pin you set.",
+  "The docs' PinMap shows only the Grove port. The output connector is not named on the page, so it is not modelled."
+ ],
+ "model_notes": "Overall size 71.4 x 24.0 x 8.0 mm is exact, from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The case, the connector and the extra parts are placed by eye. The output connector is not modelled as pins: the docs do not name it. [W9 review] Connector and mounting redone from the M5Stack docs size drawings (Unit ADC and Unit Relay): the HY2.0-4P Grove socket opens on the end face (housing 10 mm wide, 5.2 mm high), here in the red of PORT.A as in the docs product images, with the four pins on the 2.0 mm pitch of the connector; pin anchors sit in the socket opening, in the same black/red/yellow/white order as before. Two 5 mm LEGO holes 16 mm apart and 12 mm from the connector end are cut through the case (read on the ADC and Relay drawings; assumed the same on every 24 mm wide Unit of 32 mm or more). Case corners are rounded roughly; heights of the parts on top are still by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit DDS",
+   "url": "https://docs.m5stack.com/en/unit/Unit_DDS",
+   "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+  }
+ ],
+ "code": {
+  "title": "Scan the DDS I2C address",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/unit_dds_scan/unit_dds_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "id": "pololu-lps22df",
+ "name": "LPS22DF pressure and altitude sensor carrier (Pololu)",
+ "category": "sensor",
+ "summary": "Barometric pressure sensor (260 to 1260 mbar) on a 0.4 x 0.8 in board with a regulator and I2C level shifters.",
+ "interfaces": [
+  "I2C",
+  "SPI"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply (VIN)",
+   "1.8 V to 5.5 V (product page)"
+  ],
+  [
+   "Supply current",
+   "1 mA (product page)"
+  ],
+  [
+   "Pressure range",
+   "260 mbar to 1260 mbar (26 kPa to 126 kPa), 24-bit reading (product page)"
+  ],
+  [
+   "I2C address",
+   "1011101b by default, 1011100b with SA0 low (product page)"
+  ],
+  [
+   "Board",
+   "0.4 in x 0.8 in x 0.1 in (10 x 20 mm x 3 mm) (product page)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "LPS22DF pressure sensor",
+   "text": "ST's absolute digital barometer in a small LGA package (product page)."
+  }
+ ],
+ "gotchas": [
+  "Only SCL and SDA are level-shifted; SDO/SA0, CS and INT_DRDY are 3.3 V logic and not 5 V tolerant (product page).",
+  "It uses the same I2C address as earlier ST pressure sensors but some registers differ, so LPS25H code will not work unchanged (product page).",
+  "Never feed VDD while VIN is connected."
+ ],
+ "model_notes": "Pin order from Pololu's pinout picture (0J12150): one column of eight holes at 0.1 in. Size 0.4 x 0.8 in is from the product page. The sensor and regulator are placed by eye: approximate.",
+ "sources": [
+  {
+   "label": "Pololu product 2898",
+   "url": "https://www.pololu.com/product/2898",
+   "used_for": "pin table, voltage ranges, I2C address, specs"
+  },
+  {
+   "label": "Pololu product 2898: specs page",
+   "url": "https://www.pololu.com/product/2898/specs",
+   "used_for": "board size, weight, key specs table"
+  },
+  {
+   "label": "Pololu labelled picture (0J12150)",
+   "url": "https://a.pololu-files.com/picture/0J12150.1200.jpg",
+   "used_for": "pin names and order"
+  }
+ ],
+ "code": {
+  "title": "I2C bus scan",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/i2c_scan/i2c_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ],
+ "pins": [
+  {
+   "id": "VDD",
+   "name": "VDD",
+   "kind": "power",
+   "text": "Regulated 3.3 V output, almost 150 mA for external parts. Can instead be a 1.8 V to 3.3 V input with VIN left disconnected (product page).",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Main power supply, 1.8 V to 5.5 V. The SCL/SPC and SDA/SDI level shifters pull the I2C/SPI lines up to this level (product page).",
+   "tags": [],
+   "accepts": [
+    1.8,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (0 V). Your I2C or SPI controller must share it (product page).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA/SDI/SDO",
+   "kind": "io",
+   "text": "Level-shifted I2C data line and SPI data-in line (SDO in 3-wire SPI mode): HIGH is VIN, LOW is 0 V (product page).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL/SPC",
+   "kind": "io",
+   "text": "Level-shifted I2C/SPI clock line: HIGH is VIN, LOW is 0 V (product page).",
+   "tags": []
+  },
+  {
+   "id": "SDO_SA0",
+   "name": "SDO/SA0",
+   "kind": "io",
+   "text": "SPI data-out line in 4-wire mode (HIGH is VDD) and the I2C address select SA0, pulled up to VDD through 10 kOhm: address 1011101b by default, 1011100b if driven low. Not level-shifted (product page).",
+   "tags": []
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "SPI chip select, pulled up to VDD so I2C mode is the default; drive it low to start SPI (product page). Not level-shifted.",
+   "tags": []
+  },
+  {
+   "id": "INT_DRDY",
+   "name": "INT_DRDY",
+   "kind": "sig_out",
+   "text": "Programmable interrupt / data-ready indicator, a 3.3 V logic output. Not level-shifted (product page).",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ]
+}

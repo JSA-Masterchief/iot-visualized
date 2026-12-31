@@ -1,0 +1,21 @@
+"""Buck regulator breakout 5 V AP63357 (SparkFun). Units: mm. Board outline, holes, header pads and component positions extracted from
+SparkFun's published Eagle file (SparkFun_Buck_Regulator_AP63357DV-7_Buck5V.brd); component shapes are simplified boxes."""
+import kit, fam
+kit.start()
+g = {'width': 25.4, 'height': 25.4, 'holes': [{'x': -10.16, 'y': -10.16, 'drill': 3.302}, {'x': 10.16, 'y': -10.16, 'drill': 3.302}, {'x': 10.16, 'y': 10.16, 'drill': 3.302}, {'x': -10.16, 'y': 10.16, 'drill': 3.302}], 'header': [{'x': 11.43, 'y': 5.08, 'id': 'EN', 'label': 'EN'}, {'x': 11.43, 'y': 2.54, 'id': 'VIN', 'label': 'VIN'}, {'x': 11.43, 'y': 0.0, 'id': 'GND', 'label': 'GND'}, {'x': 11.43, 'y': -2.54, 'id': 'GND_2', 'label': 'GND 2'}, {'x': 11.43, 'y': -5.08, 'id': 'V5', 'label': '5V'}], 'other_th': [(-9.017, 5.08), (-9.017, 1.58), (-9.017, -1.92), (-9.017, -5.42), (1.016, 11.176), (-3.683, 8.128), (1.016, 5.207)], 'smd': [{'name': 'R2', 'value': '41.2K', 'package': '0402-TIGHT', 'pads': [{'x': -3.069, 'y': 1.397, 'dx': 0.6, 'dy': 0.6}, {'x': -4.069, 'y': 1.397, 'dx': 0.6, 'dy': 0.6}]}, {'name': 'U1', 'value': 'AP63357', 'package': 'V-DFN3020-13', 'pads': [{'x': 0.294, 'y': 1.258, 'dx': 1.5, 'dy': 0.8}, {'x': 0.294, 'y': -0.242, 'dx': 1.5, 'dy': 0.8}, {'x': 0.409, 'y': 0.508, 'dx': 1.73, 'dy': 0.4}, {'x': -0.756, 'y': 1.358, 'dx': 0.3, 'dy': 0.6}, {'x': -1.206, 'y': 1.358, 'dx': 0.3, 'dy': 0.6}, {'x': -1.656, 'y': 1.358, 'dx': 0.3, 'dy': 0.6}, {'x': -1.656, 'y': -0.342, 'dx': 0.3, 'dy': 0.6}, {'x': -1.206, 'y': -0.342, 'dx': 0.3, 'dy': 0.6}, {'x': -0.756, 'y': -0.342, 'dx': 0.3, 'dy': 0.6}]}, {'name': 'C1', 'value': '47pF', 'package': '0402-TIGHT', 'pads': [{'x': -4.318, 'y': -0.678, 'dx': 0.6, 'dy': 0.6}, {'x': -4.318, 'y': 0.322, 'dx': 0.6, 'dy': 0.6}]}, {'name': 'L1', 'value': '6.8UH', 'package': '07A7_6U8H', 'pads': [{'x': -0.762, 'y': -3.448, 'dx': 3.5, 'dy': 1.85}, {'x': -0.762, 'y': -8.998, 'dx': 3.5, 'dy': 1.85}]}, {'name': 'C2', 'value': '0.1uF', 'package': '0402-TIGHT', 'pads': [{'x': -1.77, 'y': -1.524, 'dx': 0.6, 'dy': 0.6}, {'x': -0.77, 'y': -1.524, 'dx': 0.6, 'dy': 0.6}]}, {'name': 'R3', 'value': '93.1k', 'package': '0402-TIGHT', 'pads': [{'x': -1.135, 'y': 2.794, 'dx': 0.6, 'dy': 0.6}, {'x': -0.135, 'y': 2.794, 'dx': 0.6, 'dy': 0.6}]}, {'name': 'R4', 'value': '22k', 'package': '0402-TIGHT', 'pads': [{'x': -3.294, 'y': 2.794, 'dx': 0.6, 'dy': 0.6}, {'x': -2.294, 'y': 2.794, 'dx': 0.6, 'dy': 0.6}]}, {'name': 'C3', 'value': '22uF', 'package': '0805', 'pads': [{'x': 5.715, 'y': -4.456, 'dx': 1.2, 'dy': 0.8}, {'x': 5.715, 'y': -2.656, 'dx': 1.2, 'dy': 0.8}]}, {'name': 'C4', 'value': '22uF', 'package': '0805', 'pads': [{'x': 3.81, 'y': -4.456, 'dx': 1.2, 'dy': 0.8}, {'x': 3.81, 'y': -2.656, 'dx': 1.2, 'dy': 0.8}]}, {'name': 'C5', 'value': '4.7uF', 'package': '0805', 'pads': [{'x': 2.413, 'y': 1.408, 'dx': 1.2, 'dy': 0.8}, {'x': 2.413, 'y': -0.392, 'dx': 1.2, 'dy': 0.8}]}, {'name': 'D1', 'value': 'RED', 'package': 'LED-0603', 'pads': [{'x': 6.338, 'y': -10.668, 'dx': 1.0, 'dy': 1.0}, {'x': 4.584, 'y': -10.668, 'dx': 1.0, 'dy': 1.0}]}, {'name': 'R5', 'value': '2.2k', 'package': '0402-TIGHT', 'pads': [{'x': 3.429, 'y': -10.676, 'dx': 0.6, 'dy': 0.6}, {'x': 3.429, 'y': -11.676, 'dx': 0.6, 'dy': 0.6}]}, {'name': 'C6', 'value': '4.7uF', 'package': '0805', 'pads': [{'x': 4.318, 'y': 1.408, 'dx': 1.2, 'dy': 0.8}, {'x': 4.318, 'y': -0.392, 'dx': 1.2, 'dy': 0.8}]}, {'name': 'R1', 'value': '220K', 'package': '0402-TIGHT', 'pads': [{'x': -2.87, 'y': 0.322, 'dx': 0.6, 'dy': 0.6}, {'x': -2.87, 'y': -0.678, 'dx': 0.6, 'dy': 0.6}]}]}
+fam.eagle_board(g, colour=(0.55, 0.0, 0.0), main='U1', parts_at={'chip': 'U1'})
+extra = []
+P = fam._p()
+for r, row in enumerate(extra):
+    horiz = (max(h["x"] for h in row) - min(h["x"] for h in row)) >= (max(h["y"] for h in row) - min(h["y"] for h in row))
+    edge = sum(h["y"] if horiz else h["x"] for h in row) / len(row)
+    out = -1 if edge < 0 else 1
+    for i, h in enumerate(row):
+        kit.cyl("pad", 0.85, 0.04, h["x"], h["y"], 1.6, P["gold"], 20)
+        kit.male_pin(f"r{r}h{i}", h["x"], h["y"], 1.6, P["gold"], P["plastic"])
+        st = 3.0 if i % 2 == 0 else 6.2
+        if horiz:
+            kit.pin_anchor(h["id"], h["x"], h["y"] + out * st, 2.4)
+        else:
+            kit.pin_anchor(h["id"], h["x"] + out * st, h["y"], 2.4)
+kit.export()

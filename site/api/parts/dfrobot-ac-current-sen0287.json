@@ -1,0 +1,118 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-ac-current-sen0287",
+  "name": "DFRobot Gravity analog AC current signal converter, 5 A (SEN0287)",
+  "category": "sensor",
+  "summary": "A 32 x 27 mm converter that reads the output of an open-type AC current transformer probe. It gives a 0.2 to 2.8 V analog signal.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Input voltage (VCC)",
+    "3.3 V to 5.5 V (wiki)"
+   ],
+   [
+    "Interface",
+    "Gravity analog, output 0.2 to 2.8 V DC (wiki)"
+   ],
+   [
+    "AC voltage input range",
+    "0 to 1 V AC RMS (wiki)"
+   ],
+   [
+    "Relative error",
+    "+/-4 % (wiki)"
+   ],
+   [
+    "Dimension",
+    "32 x 27 mm (wiki)"
+   ],
+   [
+    "Weight",
+    "5 g (wiki)"
+   ],
+   [
+    "Probe",
+    "Open-type AC transformer probe; 0 to 5 A for SEN0287 (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground (wiki pin 1, '-', GND).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power input, 3.3 V to 5.5 V (wiki pin 2, '+', Power Input (3.3V-5.5V)).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.5
+    ]
+   },
+   {
+    "id": "SIG",
+    "name": "A",
+    "kind": "analog",
+    "text": "Analog signal output, 0.2 V to 2.8 V DC (wiki pin 3, 'A', Signal Output (0.2-2.8VDC)).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "converter",
+    "name": "Signal conversion circuit",
+    "text": "The circuit that turns the probe's 0 to 1 V AC RMS input into the analog output. The wiki gives the input range and the relative error."
+   },
+   {
+    "id": "probe_jack",
+    "name": "3.5 mm probe jack",
+    "text": "The 3.5 mm three-pole jack the transformer probe plugs into (wiki: the 4th entry in the pinout table). It is not a header pin, so it is drawn but not listed as one."
+   }
+  ],
+  "gotchas": [
+   "The wiki's AC input range is 0 to 1 V AC RMS. The probe sets the current range; this board does not, so pair it with the probe the wiki describes.",
+   "The wiki gives 0.2 to 2.8 V for the analog output. Scale the reading with the probe's range, not the full 0 to VCC range.",
+   "The wiki's pinout has a 3.5 mm jack as its fourth entry, which is not a header pin. Do not wire it to the Uno's header.",
+   "The wiki gives the converter's relative error as +/-4 %. Do not trust it for billing or safety decisions."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0287 AC current converter wiki",
+    "url": "https://wiki.dfrobot.com/sen0287/",
+    "used_for": "specs (3.3 to 5.5 V, 0.2 to 2.8 V DC, 0 to 1 V AC RMS, +/-4 %, 32 x 27 mm, 5 g, 0 to 5 A probe), pinout table (1 -, 2 +, 3 A, 4 3.5 mm plug)"
+   }
+  ],
+  "model_notes": "Board size (32 x 27 mm), supply range, analog output range, AC input range, relative error, weight and the three pin names and order are from the wiki's specification table and pinout table. The 3.5 mm jack is the fourth item in the wiki's table and is drawn as a jack, not a pin. The converter and jack are simple shapes placed by eye.",
+  "code": {
+   "title": "Print the AC converter voltage on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_ac/read_ac.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-ac-current-sen0287/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-ac-current-sen0287/model.glb"
+ }
+}

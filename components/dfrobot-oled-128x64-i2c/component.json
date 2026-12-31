@@ -1,0 +1,144 @@
+{
+ "id": "dfrobot-oled-128x64-i2c",
+ "name": "DFRobot Gravity I2C OLED 128 x 64 display (DFR0486)",
+ "category": "display",
+ "summary": "A 41.2 x 26.2 mm blue monochrome OLED with 128 by 64 pixels on an I2C bus. Its display area is 21.744 x 10.864 mm.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V to 5 V (wiki)"
+  ],
+  [
+   "Background colour",
+   "Blue (wiki)"
+  ],
+  [
+   "Pixels",
+   "128 columns x 64 lines (wiki)"
+  ],
+  [
+   "Interface mode",
+   "Gravity-I2C (wiki)"
+  ],
+  [
+   "Scan rate",
+   "60 frames per second (wiki)"
+  ],
+  [
+   "Brightness",
+   "60 (typ) cd/m2 (wiki)"
+  ],
+  [
+   "Full-screen power",
+   "about 22.75 mA (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-30 C to +70 C (wiki)"
+  ],
+  [
+   "Display area",
+   "21.744 x 10.864 mm (wiki)"
+  ],
+  [
+   "Module size",
+   "41.20 x 26.20 mm (wiki)"
+  ],
+  [
+   "Mounting hole size",
+   "35 x 20 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power, 3.3 V to 5 V (wiki pin 1; specification table: 3.3 V to 5 V).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki pin 2).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock line (wiki pin 3: I2C clock).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data line (wiki pin 4: I2C data).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "display",
+   "name": "OLED panel",
+   "text": "The 128 by 64 pixel panel on the front of the module. The wiki gives a display area of 21.744 x 10.864 mm."
+  },
+  {
+   "id": "controller",
+   "name": "Display controller",
+   "text": "The chip that drives the panel over I2C. The wiki gives no name for it, so the model does not name it."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 22.75 mA for a full-screen display. Power the module from a supply that covers that current, not just the Uno's pin current.",
+  "The wiki gives a mounting hole size of 35 x 20 mm, so the module is not a fixed screw-on board on every mount.",
+  "The wiki gives no I2C address. Run the scan in the sketch first and use the address it prints.",
+  "The wiki gives 60 frames per second as the scan rate, not a refresh speed for your code. The code sets how often it writes."
+ ],
+ "model_notes": "Module size (41.20 x 26.20 mm), display area, pixel count, supply, brightness, current, temperature range, mounting hole size and the four pin names and numbers are from the wiki's specification table and pinout table. The panel and controller are simple boxes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0486 OLED 128x64 wiki",
+   "url": "https://wiki.dfrobot.com/dfr0486/",
+   "used_for": "specs (3.3 to 5 V, blue, 128 x 64, Gravity-I2C, 60 fps, 60 cd/m2, 22.75 mA, -30 to +70 C, 21.744 x 10.864 mm display area, 41.20 x 26.20 mm module, 35 x 20 mm mounting), pinout table (1 VCC, 2 GND, 3 SCL, 4 SDA)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_i2c/scan_i2c.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

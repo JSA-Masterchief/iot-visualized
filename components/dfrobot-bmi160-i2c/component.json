@@ -1,0 +1,164 @@
+{
+ "id": "dfrobot-bmi160-i2c",
+ "name": "DFRobot Gravity I2C BMI160 6-axis inertial motion sensor (SEN0250)",
+ "category": "sensor",
+ "summary": "A 22 x 27 mm BMI160 accelerometer and gyroscope on a Gravity I2C lead. It has a 1024-byte FIFO and two interrupt outputs.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.2 V to 6 V (wiki)"
+  ],
+  [
+   "Current consumption",
+   "less than 1 mA (wiki)"
+  ],
+  [
+   "Interface",
+   "Gravity-IIC (wiki)"
+  ],
+  [
+   "Acceleration range",
+   "+/-2 g, +/-4 g, +/-8 g, +/-16 g (wiki)"
+  ],
+  [
+   "Gyroscope range",
+   "+/-125, +/-250, +/-500, +/-1000, +/-2000 degrees/s (wiki)"
+  ],
+  [
+   "Acceleration zero-g offset",
+   "+/-40 mg (wiki)"
+  ],
+  [
+   "Gyroscope zero-g offset",
+   "+/-10 degrees/s (wiki)"
+  ],
+  [
+   "Programmable frequency",
+   "25/32 Hz to 1600 Hz (wiki)"
+  ],
+  [
+   "Shock resistance",
+   "1000 g x 200 us (wiki)"
+  ],
+  [
+   "In-built FIFO",
+   "1024 bytes (wiki)"
+  ],
+  [
+   "Working temperature",
+   "-40 C to 85 C (wiki)"
+  ],
+  [
+   "Dimension",
+   "22 x 27 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power, 3.2 V to 6 V (wiki pinout list: VCC 3.2~6V).",
+   "tags": [],
+   "accepts": [
+    3.2,
+    6.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Ground (wiki pinout list: GND).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "C",
+   "kind": "io",
+   "text": "I2C clock (wiki pinout list: I2C-SCL).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "D",
+   "kind": "io",
+   "text": "I2C data (wiki pinout list: I2C-SDA).",
+   "tags": []
+  },
+  {
+   "id": "INT1",
+   "name": "INT1",
+   "kind": "sig_out",
+   "text": "Configurable interrupt output 1 (wiki pinout list).",
+   "tags": []
+  },
+  {
+   "id": "INT2",
+   "name": "INT2",
+   "kind": "sig_out",
+   "text": "Configurable interrupt output 2 (wiki pinout list).",
+   "tags": []
+  },
+  {
+   "id": "SDO",
+   "name": "SDO",
+   "kind": "ctl",
+   "text": "Chooses the I2C address: GND gives 0x68, VCC gives 0x69 (the default) (wiki pinout list).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "BMI160 IMU chip",
+   "text": "The Bosch 6-axis accelerometer and gyroscope named in the wiki title. The wiki gives a 1024-byte FIFO and two interrupt outputs."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives the I2C address as 0x68 when SDO is GND and 0x69 when SDO is VCC (the default). Check which one your board uses with the scan.",
+  "The wiki gives 3.2 V to 6 V for the supply. The Uno's 5 V pin is inside that range.",
+  "The wiki's pinout is a list without pin numbers. The model follows the list order: VCC, GND, SCL, SDA, INT1, INT2, SDO.",
+  "INT1 and INT2 are configurable interrupt outputs (wiki). The example does not use them."
+ ],
+ "model_notes": "Board size (22 x 27 mm), supply range, current, ranges and offsets, programmable frequency, shock resistance, FIFO, temperature range and the seven pin names are from the wiki's specification table and pinout list. The wiki gives the pinout as a list, so the header order follows that list. The IMU chip is a simple box placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0250 BMI160 wiki",
+   "url": "https://wiki.dfrobot.com/sen0250/",
+   "used_for": "specs (3.2 to 6 V, less than 1 mA, +/-2 to +/-16 g, +/-125 to +/-2000 degrees/s, +/-40 mg, +/-10 degrees/s, 25/32 Hz to 1600 Hz, 1000 g x 200 us, 1024 byte FIFO, -40 to 85 C, 22 x 27 mm), pinout list (+, -, C, D, INT1, INT2, SDO with 0x68 or 0x69)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_i2c/scan_i2c.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

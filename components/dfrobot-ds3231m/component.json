@@ -1,0 +1,149 @@
+{
+ "id": "dfrobot-ds3231m",
+ "name": "DFRobot Fermion DS3231M MEMS precise RTC (DFR0641)",
+ "category": "module",
+ "summary": "A 22.5 x 21 mm real-time clock with a MEMS resonator on an I2C bus. It keeps time to a 1970 to 2100 range with a timing precision of plus or minus 5 ppm.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3 V to 5.5 V (wiki)"
+  ],
+  [
+   "Operating current",
+   "130 uA (wiki)"
+  ],
+  [
+   "Low-power current",
+   "2 uA (wiki)"
+  ],
+  [
+   "Timing range",
+   "1970 to 2100 (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-45 C to +85 C (wiki)"
+  ],
+  [
+   "Timing precision",
+   "+/-5 ppm (+/-0.432 s/day) (wiki)"
+  ],
+  [
+   "Dimension",
+   "22.5 x 21 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power, 3.3 V to 5.5 V (wiki pin 1, '+'; specification table: 3.3 V to 5.5 V).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki pin 2, '-').",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock line (wiki pin 3).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data line (wiki pin 4).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt in low level, or a 1 Hz square wave output (wiki pin 5).",
+   "tags": []
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "ctl",
+   "text": "Reset calibration pin (wiki pin 6). The wiki gives no further detail.",
+   "tags": []
+  },
+  {
+   "id": "K32",
+   "name": "32K",
+   "kind": "sig_out",
+   "text": "32.768 KHz pulse output (wiki pin 7).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "rtc",
+   "name": "DS3231M RTC chip",
+   "text": "The real-time clock chip named in the wiki's product title. The wiki gives a timing precision of plus or minus 5 ppm."
+  },
+  {
+   "id": "mems_resonator",
+   "name": "MEMS resonator",
+   "text": "The MEMS resonator the wiki's title describes. Drawn as a simple box; the wiki has no drawing of it."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 1970 to 2100 as the timing range. Set the date once and check it with the scan sketch's output after a power cut.",
+  "The wiki's INT pin does two things: an interrupt in low level, or a 1 Hz square wave. Set the mode in your code, not in the wiring.",
+  "The wiki gives 32.768 KHz on the 32K pin. It is a clock output, so do not connect it to an input that expects a slow signal.",
+  "The wiki gives no I2C address. Run the scan in the sketch first and use the address it prints."
+ ],
+ "model_notes": "Board size (22.5 x 21 mm), supply range, current figures, timing range, temperature range, precision and the seven pin names and numbers are from the wiki's specification table and pinout table. The chip and resonator are simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0641 DS3231M RTC wiki",
+   "url": "https://wiki.dfrobot.com/dfr0641/",
+   "used_for": "specs (3.3 to 5.5 V, 130 uA, 2 uA, 1970 to 2100, -45 to +85 C, +/-5 ppm, 22.5 x 21 mm), pinout table (1 VCC, 2 GND, 3 SCL, 4 SDA, 5 INT, 6 RST, 7 32K)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_i2c/scan_i2c.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

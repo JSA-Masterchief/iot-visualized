@@ -1,0 +1,147 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-vl53l3cx-tof",
+  "name": "DFRobot Fermion VL53L3CX time-of-flight distance sensor (SEN0378)",
+  "category": "sensor",
+  "summary": "An 18 x 15 mm laser ranging breakout on I2C. It measures from 25 to 3000 mm with a 940 nm invisible laser.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Power supply",
+    "3.3 V to 5 V (wiki)"
+   ],
+   [
+    "Operating current",
+    "5 mA (wiki)"
+   ],
+   [
+    "Detection range",
+    "25 to 3000 mm (wiki)"
+   ],
+   [
+    "Emitter",
+    "940 nm invisible laser (VCSEL) (wiki)"
+   ],
+   [
+    "Field of view",
+    "25 degrees (wiki)"
+   ],
+   [
+    "I2C address",
+    "0x29 (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "-20 C to 85 C (wiki)"
+   ],
+   [
+    "Dimension",
+    "18 x 15 mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power+ (wiki pin 1). Specification table: power supply 3.3V~5V.",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Power- (wiki pin 2).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock line (wiki pin 3).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data line (wiki pin 4).",
+    "tags": []
+   },
+   {
+    "id": "XSHUT",
+    "name": "XSHUT",
+    "kind": "ctl",
+    "text": "Reset (wiki pin 5). The wiki gives no further detail for this breakout.",
+    "tags": []
+   },
+   {
+    "id": "GPIO1",
+    "name": "GPIO1",
+    "kind": "sig_out",
+    "text": "Interrupt output (wiki pin 6).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "VL53L3CX ranging chip",
+    "text": "The time-of-flight chip named in the wiki title. It sends a 940 nm invisible laser pulse and times its return."
+   },
+   {
+    "id": "window",
+    "name": "Emitter and receiver window",
+    "text": "The window the laser leaves through and the receiver looks through. Drawn as a simple box."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives an I2C address of 0x29. Use that address in your code, and check it with the scan.",
+   "The wiki gives 25 to 3000 mm and a 25 degree field of view. Objects outside the cone are not seen.",
+   "The wiki's pins XSHUT and GPIO1 are not used in the example. XSHUT is a reset line; GPIO1 is an interrupt output.",
+   "The wiki gives the 940 nm laser as invisible. Do not look into the window at close range."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0378 VL53L3CX Fermion wiki",
+    "url": "https://wiki.dfrobot.com/sen0378/",
+    "used_for": "specs (3.3 to 5 V, 5 mA, 25 to 3000 mm, 940 nm VCSEL, 25 degrees, I2C 0x29, -20 to 85 C, 18 x 15 mm), pinout table (1 +, 2 -, 3 SCL, 4 SDA, 5 XSHUT, 6 GPIO1)"
+   }
+  ],
+  "model_notes": "Board size (18 x 15 mm), supply range, current, detection range, wavelength, field of view, I2C address, temperature range and the six pin names and numbers are from the wiki's specification table and pinout table. The chip and window are simple shapes placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_i2c/scan_i2c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-vl53l3cx-tof/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-vl53l3cx-tof/model.glb"
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "id": "adafruit-dac7578",
+ "name": "DAC7578 8-channel 12-bit I2C DAC (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "A TI DAC7578 with eight 12-bit DAC outputs controlled over I2C, on a STEMMA QT breakout.",
+ "interfaces": [
+  "I2C",
+  "analog"
+ ],
+ "specs": [
+  [
+   "Channels",
+   "eight 12-bit DACs; the 10-bit DAC6578 has the same pinout (product page, guide)"
+  ],
+  [
+   "Power supply",
+   "+2.7V to +5.5V (product page)"
+  ],
+  [
+   "Current",
+   "0.13mA/ch at 5V (product page)"
+  ],
+  [
+   "Temperature range",
+   "-40°C to +125°C (product page)"
+  ],
+  [
+   "I2C address",
+   "0x4C default (AD0 floating); 0x48 with AD0 to GND, 0x4A with AD0 to VCC (guide)"
+  ],
+  [
+   "Board",
+   "28.0mm x 17.8mm x 4.7mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power in, 2.7-5.5V (product page); give it the same voltage as your microcontroller's logic (guide).",
+   "tags": [],
+   "accepts": [
+    2.7,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Second ground pad at the end of the output header, same net (Eagle file).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock. 3-5V logic, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. 3-5V logic, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "VRf",
+   "name": "VRf",
+   "kind": "power",
+   "text": "Reference voltage input. Tied to VCC by default; cut the Vrf jumper to supply any voltage between 0 and VCC (guide).",
+   "tags": [],
+   "accepts": [
+    0.0,
+    5.5
+   ]
+  },
+  {
+   "id": "LDAC",
+   "name": "LDAC",
+   "kind": "sig_in",
+   "text": "Load-DAC pin for synchronous updates. The guide found it does not work as the datasheet describes (guide).",
+   "tags": []
+  },
+  {
+   "id": "CLR",
+   "name": "CLR",
+   "kind": "sig_in",
+   "text": "Clear pin: clears all DAC registers and buffers to the clear-code value (guide).",
+   "tags": []
+  },
+  {
+   "id": "OUT0",
+   "name": "OUT0",
+   "kind": "analog",
+   "text": "DAC channel 0 output, ratiometric to VRf (guide).",
+   "tags": []
+  },
+  {
+   "id": "OUT1",
+   "name": "OUT1",
+   "kind": "analog",
+   "text": "DAC channel 1 output, ratiometric to VRf (guide).",
+   "tags": []
+  },
+  {
+   "id": "OUT2",
+   "name": "OUT2",
+   "kind": "analog",
+   "text": "DAC channel 2 output, ratiometric to VRf (guide).",
+   "tags": []
+  },
+  {
+   "id": "OUT3",
+   "name": "OUT3",
+   "kind": "analog",
+   "text": "DAC channel 3 output, ratiometric to VRf (guide).",
+   "tags": []
+  },
+  {
+   "id": "OUT4",
+   "name": "OUT4",
+   "kind": "analog",
+   "text": "DAC channel 4 output, ratiometric to VRf (guide).",
+   "tags": []
+  },
+  {
+   "id": "OUT5",
+   "name": "OUT5",
+   "kind": "analog",
+   "text": "DAC channel 5 output, ratiometric to VRf (guide).",
+   "tags": []
+  },
+  {
+   "id": "OUT6",
+   "name": "OUT6",
+   "kind": "analog",
+   "text": "DAC channel 6 output, ratiometric to VRf (guide).",
+   "tags": []
+  },
+  {
+   "id": "OUT7",
+   "name": "OUT7",
+   "kind": "analog",
+   "text": "DAC channel 7 output, ratiometric to VRf (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "DAC7578 (Eagle file X1, TSSOP-16)",
+   "text": "The DAC7578 eight-channel DAC (Eagle file X1, 16-pin TSSOP)."
+  }
+ ],
+ "gotchas": [
+  "The outputs are ratiometric: 0 is ground and 4095 is the VRf voltage. VRf is tied to VCC by default; cut the Vrf jumper to give it any voltage between 0 and VCC (product page, guide).",
+  "The guide found that LDAC does not work as the datasheet describes and believes it is a silicon bug; use the write-and-update commands instead (guide).",
+  "The three-section AD0 jumper on the back sets the address: none closed 0x4C, center-left 0x48, center-right 0x4A (guide).",
+  "The broadcast address 0x47 updates several DACx578 devices together, write only (guide).",
+  "The silkscreen labels the outputs 0 to 7; this part names them OUT0 to OUT7."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-DAC7578-Breakout-PCB (Adafruit DAC7578P Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes.",
+ "sources": [
+  {
+   "label": "Adafruit product 6223: Adafruit DAC7578 Breakout - 8 x Channel 12-bit I2C DAC - STEMMA QT / Qwiic",
+   "url": "https://www.adafruit.com/product/6223",
+   "used_for": "eight 12-bit DACs, 2.7V to 5.5V, 0.13mA/ch at 5V, -40 to +125 C, ratiometric output with VRef"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit DACx578 - 8 x Channel I2C DAC: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-dac7578-8-x-channel-12-bit-i2c-dac/pinouts",
+   "used_for": "default I2C address 0x4C, VCC, VRf and its jumper, GND, SCL, SDA, outputs 0-7, LDAC, CLR, AD0 jumper (0x48, 0x4A)"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-DAC7578-Breakout-PCB, Adafruit DAC7578P Breakout.brd)",
+   "url": "https://github.com/adafruit/Adafruit-DAC7578-Breakout-PCB",
+   "used_for": "board outline, holes, the 6-pin and 10-pin headers (labels from Eagle net names), the DAC position"
+  }
+ ],
+ "code": {
+  "title": "Find the DAC7578 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_dac7578/find_dac7578.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "id": "adafruit-tmf8806",
+ "name": "TMF8806 time-of-flight distance sensor, 5m (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "An ams OSRAM TMF8806 single-zone time-of-flight distance sensor on a STEMMA QT breakout with a regulator and level shifting.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "Range",
+   "20mm to 5 meters at up to 30 Hz, plus a 200mm low-power mode (product page description)"
+  ],
+  [
+   "Distance sensing",
+   "1 - 500cm (product page specifications)"
+  ],
+  [
+   "Emitter",
+   "940nm VCSEL, Class 1 eye safety (product page)"
+  ],
+  [
+   "Beam",
+   "about 30° short range (under 200mm) and 21° above (product page)"
+  ],
+  [
+   "I2C address",
+   "0x29, default (guide)"
+  ],
+  [
+   "Supply",
+   "3-5V power or logic (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3-5V. Give it the same voltage as your microcontroller's logic: 5V for an Arduino, 3.3V for a 3.3V board (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Interrupt pin, an open-drain output (guide).",
+   "tags": []
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Enable pin, active high. Pulling it low turns the TMF8806 off and all memory content is lost (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TMF8806 sensor (Eagle file U2)",
+   "text": "The TMF8806 time-of-flight sensor (Eagle file U2)."
+  },
+  {
+   "id": "regulator",
+   "name": "Voltage regulator (Eagle file U3)",
+   "text": "The onboard voltage regulator (Eagle file U3) that makes the sensor's supply from VIN."
+  }
+ ],
+ "gotchas": [
+  "The product page says the chip's firmware implies 10 meter ranging but the authors saw no results past 5 meters: treat it as a 5m sensor (product page, guide).",
+  "EN is active high: pulling it low turns the chip off and all memory content is lost (guide).",
+  "IO0 and IO1 are general-purpose pins that default to output low and are 3V tolerant only (guide). They are on the board's solder pads, not on the 6-pin header.",
+  "INT is an open-drain interrupt (guide)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-TMF8806-Time-of-Flight-Distance-Sensor-PCB (Adafruit TMF8806 Time of Flight Sensor rev B.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes.",
+ "sources": [
+  {
+   "label": "Adafruit product 6501: Adafruit TMF8806 Time of Flight Distance Sensor - 10mm to 5m - STEMMA QT / Qwiic",
+   "url": "https://www.adafruit.com/product/6501",
+   "used_for": "20mm to 5 meters at up to 30 Hz, 1 - 500cm, 940nm VCSEL, beam angles, 3-5V power or logic"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit TMF8806 Time of Flight Distance Sensor: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-tmf8806-time-of-flight-distance-sensor/pinouts",
+   "used_for": "default I2C address 0x29, VIN, GND, SCL, SDA, open-drain INT, active-high EN, IO0 and IO1 (3V only)"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-TMF8806-Time-of-Flight-Distance-Sensor-PCB, Adafruit TMF8806 Time of Flight Sensor rev B.brd)",
+   "url": "https://github.com/adafruit/Adafruit-TMF8806-Time-of-Flight-Distance-Sensor-PCB",
+   "used_for": "board outline, holes, the 6-pin header (labels from Eagle net names), the sensor and regulator positions"
+  }
+ ],
+ "code": {
+  "title": "Find the TMF8806 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_tmf8806/find_tmf8806.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

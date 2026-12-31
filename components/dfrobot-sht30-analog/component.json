@@ -1,0 +1,132 @@
+{
+ "id": "dfrobot-sht30-analog",
+ "name": "DFRobot Gravity analog SHT30 temperature and humidity sensor (DFR0588)",
+ "category": "sensor",
+ "summary": "A 30 x 32 mm module with a Sensirion SHT30 chip. It gives temperature and humidity as two analog voltages.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "IC",
+   "Sensirion SHT30 (wiki)"
+  ],
+  [
+   "Input voltage (VCC)",
+   "3.3 V to 5.5 V (wiki)"
+  ],
+  [
+   "Interface",
+   "Gravity analog, analog voltage output 0.3 to 2.7 V (wiki)"
+  ],
+  [
+   "Quiescent current",
+   "less than 0.5 mA (wiki)"
+  ],
+  [
+   "Temperature range",
+   "-40 C to 125 C (wiki)"
+  ],
+  [
+   "Temperature resolution",
+   "0.01 C, 14 bit (wiki)"
+  ],
+  [
+   "Dimension",
+   "30 x 32 mm (wiki)"
+  ],
+  [
+   "Weight",
+   "4 g (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Power ground (wiki pin 1, '-').",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power, 3.3 V to 5.5 V (wiki pin 2, '+', Power VCC (3.3~5.5V)).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "RH",
+   "name": "RH",
+   "kind": "analog",
+   "text": "Relative humidity analog output, 0.3 V to 2.7 V (wiki pin 3).",
+   "tags": []
+  },
+  {
+   "id": "T",
+   "name": "T",
+   "kind": "analog",
+   "text": "Temperature analog output, 0.3 V to 2.7 V (wiki pin 4).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "SHT30 chip",
+   "text": "The Sensirion SHT30 temperature and humidity chip named in the wiki. The module turns its readings into two analog voltages."
+  },
+  {
+   "id": "vent",
+   "name": "Vent",
+   "text": "The opening over the chip that lets air in. Drawn as a simple shape; the wiki gives no drawing of it."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives the outputs as 0.3 V to 2.7 V. Scale the readings to temperature or humidity with the wiki's ranges, not the 0 V to VCC range of a plain analog pin.",
+  "The wiki gives no conversion formula from voltage to humidity or temperature. The sketch prints volts only.",
+  "The wiki's pinout lists a 2.54 mm 4-pin via, which is the same four pins. Use the header or the via, not both.",
+  "Keep the vent clear. The wiki gives no detail on how it protects the chip."
+ ],
+ "model_notes": "Board size (30 x 32 mm), supply range, analog output range, quiescent current, temperature range and resolution, and the four pin names and numbers are from the wiki's specification table and pinout table. The wiki gives no conversion from voltage to physical value, so none is written. The chip and vent are simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0588 analog SHT30 wiki",
+   "url": "https://wiki.dfrobot.com/dfr0588/",
+   "used_for": "specs (Sensirion SHT30, 3.3 to 5.5 V, 0.3 to 2.7 V analog, less than 0.5 mA, -40 to 125 C, 0.01 C 14 bit, 30 x 32 mm, 4 g), pinout table (1 -, 2 +, 3 RH, 4 T)"
+  }
+ ],
+ "code": {
+  "title": "Print the SHT30 analog outputs",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_sht30/read_sht30.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "RH",
+   "to": "arduino-uno-r3:A0"
+  },
+  {
+   "pin": "T",
+   "to": "arduino-uno-r3:A1"
+  }
+ ]
+}

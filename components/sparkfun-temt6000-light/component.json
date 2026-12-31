@@ -1,0 +1,121 @@
+{
+ "id": "sparkfun-temt6000-light",
+ "name": "TEMT6000 ambient light sensor breakout (SparkFun)",
+ "category": "sensor",
+ "summary": "A small ambient light sensor board whose phototransistor reacts to light about the way the eye does, giving an analog voltage that goes up with brightness.",
+ "interfaces": [
+  "Analog"
+ ],
+ "logic_v": 5.0,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Spectral bandwidth",
+   "440 nm to 800 nm (product page)"
+  ],
+  [
+   "Peak sensitivity",
+   "570 nm (Vishay datasheet)"
+  ],
+  [
+   "Supply",
+   "works at 3.3 V and 5 V; VCC should not exceed 6 V (product page)"
+  ],
+  [
+   "Board",
+   "1 cm x 1 cm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Supply in (the collector voltage of the phototransistor): the product page says it works from 3.3 V or 5 V and VCC should not exceed 6 V.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "SIG",
+   "name": "SIG",
+   "kind": "analog",
+   "text": "Analog output from the voltage divider the sensor sits in: more light, higher voltage (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TEMT6000",
+   "text": "The TEMT6000 from Vishay: a small surface-mount NPN phototransistor tuned to visible light (product page)."
+  }
+ ],
+ "gotchas": [
+  "The output is a voltage from a divider: how much it changes with light depends on the supply voltage and on your ADC, so there is no lux scale until you calibrate it.",
+  "Only visible light changes the reading. The guide says infrared and ultraviolet have no effect (390 nm to 700 nm).",
+  "VCC should not exceed 6 V (product page). The sensor chip's own collector-emitter limit is 6 V (Vishay datasheet), so do not feed it more.",
+  "SIG is an analog output. Read it with analogRead; it is not I2C."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_TEMT6000_Breakout-v12.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The sensor is a very small part and is drawn as a box.",
+ "sources": [
+  {
+   "label": "SparkFun product 8688: TEMT6000 ambient light sensor breakout (SparkFun)",
+   "url": "https://www.sparkfun.com/products/8688",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/temt6000-ambient-light-sensor-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_TEMT6000_Breakout-v12.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/Ambient_Light_Sensor_Breakout-TEMT6000/e330459795e7a05b63107fdf66340e42b33b1c33/Hardware/SparkFun_TEMT6000_Breakout-v12.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: Ambient_Light_Sensor_Breakout-TEMT6000",
+   "url": "https://github.com/sparkfun/Ambient_Light_Sensor_Breakout-TEMT6000",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Vishay TEMT6000 datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/learn_tutorials/2/5/9/temt6000.pdf",
+   "used_for": "peak sensitivity, collector-emitter voltage"
+  }
+ ],
+ "code": {
+  "title": "Read the light level",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_light/read_light.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

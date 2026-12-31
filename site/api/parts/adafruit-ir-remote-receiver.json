@@ -1,0 +1,121 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-ir-remote-receiver",
+  "name": "Infrared IR remote receiver, vertical and horizontal (Adafruit, STEMMA JST PH)",
+  "category": "sensor",
+  "summary": "Two 38KHz IR receiver chips, one vertical and one horizontal, with a slide switch to pick which one drives the signal pin, on a STEMMA JST PH board.",
+  "interfaces": [
+   "GPIO"
+  ],
+  "specs": [
+   [
+    "Carrier",
+    "38KHz IR remote control signals (guide, product page)"
+   ],
+   [
+    "Receivers",
+    "two: one vertical, one horizontal, picked with the V / H slide switch (guide)"
+   ],
+   [
+    "Board",
+    "25.3mm x 17.7mm x 7.1mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "IRH",
+    "name": "IRH",
+    "kind": "sig_out",
+    "text": "Breakout pad for the horizontal infrared receiver's output (guide).",
+    "tags": []
+   },
+   {
+    "id": "IRV",
+    "name": "IRV",
+    "kind": "sig_out",
+    "text": "Breakout pad for the vertical infrared receiver's output (guide).",
+    "tags": []
+   },
+   {
+    "id": "SIG",
+    "name": "Sig",
+    "kind": "sig_out",
+    "text": "Output signal from the selected receiver: the demodulated IR envelope when a 38KHz signal is received (guide).",
+    "tags": []
+   },
+   {
+    "id": "VPLUS",
+    "name": "V+",
+    "kind": "power",
+    "text": "Power in (V+): give it the same power as your microcontroller's logic level, 5V for an Arduino (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "switch",
+    "name": "V / H select switch (Eagle file SW1)",
+    "text": "The slide switch that routes the vertical or horizontal receiver to Sig (guide)."
+   }
+  ],
+  "gotchas": [
+   "The board is for 38KHz IR remote control signals only: it will not work for proximity or distance sensing or other frequencies (guide).",
+   "The slide switch labeled V and H picks the vertical or horizontal receiver for the Sig pin. IRH and IRV are breakout pads for reading each receiver on its own (guide).",
+   "The Sig pin carries the demodulated envelope: your microcontroller still has to decode it (guide).",
+   "The JST PH port carries GND (black), V+ (red) and Sig (white) (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "VPLUS",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5939: Adafruit Infrared IR Remote Receiver - STEMMA JST PH 2mm",
+    "url": "https://www.adafruit.com/product/5939",
+    "used_for": "two selectable IR receiver chips, 38KHz, vertical and horizontal, board dimensions"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit Infrared IR Remote Receiver: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-infrared-ir-remote-receiver/pinouts",
+    "used_for": "V+, GND, Sig output, V/H selection switch, IRH and IRV pads, JST PH wire colors, signal and power LEDs"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-Infrared-IR-Remote-Receiver-PCB, Adafruit Infrared IR Remote Receiver.brd)",
+    "url": "https://github.com/adafruit/Adafruit-Infrared-IR-Remote-Receiver-PCB",
+    "used_for": "board outline, holes, the 5-pin header (labels from the guide and Eagle nets) and the switch position"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-Infrared-IR-Remote-Receiver-PCB (Adafruit Infrared IR Remote Receiver.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the guide and the Eagle net names (OUTH, OUTV, SIGNAL, VIN, GND). The two receiver chips are through-hole parts and are drawn as pads, not as bodies.",
+  "code": {
+   "title": "Print IR remote pulse lengths",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/print_ir_pulses/print_ir_pulses.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-ir-remote-receiver/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-ir-remote-receiver/model.glb"
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-spa06-003",
+  "name": "SPA06-003 pressure and temperature sensor (Adafruit, STEMMA QT)",
+  "category": "sensor",
+  "summary": "A Goertek SPA06-003 barometric pressure and temperature sensor on a STEMMA QT breakout with a 3.3V regulator and level shifting.",
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Pressure range",
+    "300~1100hPa (approximately -500 to +9000m from sea level) (product page)"
+   ],
+   [
+    "Accuracy",
+    "relative +-3 Pa typical, absolute +-30 Pascals; temperature +-1°C (product page)"
+   ],
+   [
+    "I2C address",
+    "0x77 default; 0x76 with SDO to GND or the addr jumper closed (guide)"
+   ],
+   [
+    "Supply",
+    "3-5VDC on Vin; 3.3V out on 3Vo up to 100mA (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in. The chip uses 3VDC, so the onboard regulator takes 3-5VDC; give it the same voltage as your microcontroller's logic (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "3Vo",
+    "name": "3Vo",
+    "kind": "power",
+    "text": "3.3 V output of the onboard regulator, up to 100mA (guide). Do not feed power into it.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCK/SCL",
+    "kind": "io",
+    "text": "SCK/SCL: I2C clock, and the SPI clock. Level shifted (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDO",
+    "name": "SDO/ADR",
+    "kind": "sig_out",
+    "text": "SPI data out from the sensor to your processor (guide). In I2C mode it is the address select: GND makes the address 0x76 (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "SDA",
+    "name": "SDI/SDA",
+    "kind": "io",
+    "text": "SDI/SDA: I2C data, and the SPI data in. Level shifted (guide).",
+    "tags": []
+   },
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "SPI chip select: drop it low to start an SPI transaction. Leave it disconnected for I2C (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "SPA06-003 sensor (Eagle file U1)",
+    "text": "The SPA06-003 pressure sensor (Eagle file U1, 8-pin; the Eagle file reuses the BMX280 footprint)."
+   },
+   {
+    "id": "regulator",
+    "name": "Voltage regulator (Eagle file U2)",
+    "text": "The onboard voltage regulator (Eagle file U2) that makes the sensor's supply from VIN."
+   }
+  ],
+  "gotchas": [
+   "Leave CS disconnected for I2C use (guide).",
+   "SDO is also the I2C address select: connect it to GND (or close the addr jumper on the back) for 0x76 instead of 0x77 (guide).",
+   "The guide says SPI is only implemented in the Arduino driver (guide).",
+   "All pins into the breakout are level shifted: use whatever logic level is on Vin (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 6420: Adafruit SPA06-003 Temperature + Pressure Sensor - STEMMA QT",
+    "url": "https://www.adafruit.com/product/6420",
+    "used_for": "300~1100hPa range, +-3 Pa relative and +-30 Pascals absolute accuracy, +-1 C, 3.3V regulator and level shifting"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit SPA06-003 Temperature + Pressure Sensor: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-spa06-003-temperature-pressure-sensor/pinouts",
+    "used_for": "default I2C address 0x77 or 0x76, Vin, 3Vo (100mA), GND, SCK/SCL, SDI/SDA, SDO, CS, level shifting"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-SPA06-003-Temperature-and-Pressure-Sensor-PCB, Adafruit SPA06-003 Temperature + Pressure Sensor.brd)",
+    "url": "https://github.com/adafruit/Adafruit-SPA06-003-Temperature-and-Pressure-Sensor-PCB",
+    "used_for": "board outline, holes, the 7-pin header (labels from Eagle net names), the sensor and regulator positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-SPA06-003-Temperature-and-Pressure-Sensor-PCB (Adafruit SPA06-003 Temperature + Pressure Sensor.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes.",
+  "code": {
+   "title": "Find the SPA06-003 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_spa06/find_spa06.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-spa06-003/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-spa06-003/model.glb"
+ }
+}

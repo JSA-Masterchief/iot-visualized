@@ -1,0 +1,132 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-bno055-i2c",
+  "name": "DFRobot Fermion BNO055 9-axis sensor breakout (SEN0374)",
+  "category": "sensor",
+  "summary": "A 19 x 21 mm BNO055 breakout on I2C with an accelerometer, gyroscope and magnetometer. It fuses them into orientation output.",
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.3 V to 5.5 V (wiki)"
+   ],
+   [
+    "Communication interface",
+    "I2C (supports 5 V) or SPI (non-I2C ports support 3.3 V only) (wiki)"
+   ],
+   [
+    "Default I2C address",
+    "0x28 (wiki)"
+   ],
+   [
+    "Accelerometer ranges",
+    "+/-2 g, +/-4 g, +/-8 g, +/-16 g (wiki)"
+   ],
+   [
+    "Gyroscope ranges",
+    "+/-125 to +/-2000 degrees/s (wiki)"
+   ],
+   [
+    "Dimension",
+    "19 x 21 mm (wiki)"
+   ],
+   [
+    "Mounting hole",
+    "inner diameter 2 mm, outer diameter 3.7 mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power, 3.3 V to 5.5 V (wiki pinout list; specification table: operating voltage 3.3V-5.5V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground (wiki pinout list).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock (wiki pinout list). The wiki says I2C works at 5 V; SPI is on the non-I2C ports at 3.3 V only.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (wiki pinout list).",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt pin (wiki pinout list).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "BNO055 chip",
+    "text": "The 9-axis intelligent sensor named in the wiki title. It has accelerometer, gyroscope and magnetometer parts, and it runs its own fusion."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives 0x28 as the default I2C address. Check it with the scan before you rely on it.",
+   "The wiki says SPI on the non-I2C ports works only at 3.3 V. Do not connect those lines to a 5 V board.",
+   "The wiki's pinout is a list without pin numbers. The model follows the list order: VCC, GND, SCL, SDA, INT.",
+   "The wiki gives the accelerometer, gyroscope and magnetometer ranges. Check the ranges you need before you read calibrated values."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0374 BNO055 Fermion wiki",
+    "url": "https://wiki.dfrobot.com/sen0374/",
+    "used_for": "specs (3.3 to 5.5 V, I2C with 5 V support or SPI on 3.3 V only, I2C 0x28, accelerometer +/-2 to +/-16 g, gyroscope +/-125 to +/-2000 degrees/s, 19 x 21 mm, 2 mm and 3.7 mm mounting hole), pinout list (VCC, GND, SCL, SDA, INT)"
+   }
+  ],
+  "model_notes": "Board size (19 x 21 mm), supply range, interfaces, the default I2C address, sensor ranges, mounting hole and the five pin names are from the wiki's specification table and pinout list. The wiki gives the pinout as a list, so the header order follows that list. The chip is a simple box placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_i2c/scan_i2c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-bno055-i2c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-bno055-i2c/model.glb"
+ }
+}

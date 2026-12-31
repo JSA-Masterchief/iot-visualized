@@ -1,0 +1,184 @@
+{
+ "id": "sparkfun-nrf24l01-chip-antenna",
+ "name": "SparkFun transceiver breakout nRF24L01+ with chip antenna (WRL-00691)",
+ "category": "wireless",
+ "summary": "A 2.4 GHz nRF24L01+ radio on an 8-pin breakout with an on-board regulator: power it from 3.3 to 7 V, and talk to it over SPI with 5 V-tolerant signal pins.",
+ "interfaces": [
+  "SPI"
+ ],
+ "camera": [
+  35,
+  35,
+  40
+ ],
+ "specs": [
+  [
+   "Band",
+   "2.4GHz (guide)"
+  ],
+  [
+   "Supply (VCC pin)",
+   "3.3V-7V, regulated on-board to 3.3V (guide)"
+  ],
+  [
+   "Signal pins",
+   "3.3V-5V tolerant SPI pins (guide)"
+  ],
+  [
+   "Pins",
+   "8 (the IC has 20) (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin 1"
+   ]
+  },
+  {
+   "id": "IRQ",
+   "name": "IRQ",
+   "kind": "sig_out",
+   "text": "Interrupt pin, active LOW (hookup guide).",
+   "tags": [
+    "pin 2"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "MISO",
+   "name": "MISO",
+   "kind": "sig_out",
+   "text": "SPI slave output; the guide says the signal pins are 3.3V-5V tolerant.",
+   "tags": [
+    "pin 3",
+    "SPI"
+   ],
+   "drives_v": 3.3
+  },
+  {
+   "id": "MOSI",
+   "name": "MOSI",
+   "kind": "sig_in",
+   "text": "SPI slave input, 3.3V-5V tolerant.",
+   "tags": [
+    "pin 4",
+    "SPI"
+   ]
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "sig_in",
+   "text": "SPI clock, 3.3V-5V tolerant.",
+   "tags": [
+    "pin 5",
+    "SPI"
+   ]
+  },
+  {
+   "id": "CSN",
+   "name": "CSN",
+   "kind": "sig_in",
+   "text": "SPI chip select, 3.3V-5V tolerant.",
+   "tags": [
+    "pin 6",
+    "SPI"
+   ]
+  },
+  {
+   "id": "CE",
+   "name": "CE",
+   "kind": "sig_in",
+   "text": "Chip enable, 3.3V-5V tolerant: toggles the chip between transmit, receive, standby and power-down.",
+   "tags": [
+    "pin 7"
+   ]
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Labelled VCC but actually VRAW: regulated on the board down to 3.3 V. Range 3.3V-7V (hookup guide).",
+   "tags": [
+    "pin 8"
+   ],
+   "accepts": [
+    3.3,
+    7
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "nRF24L01+ transceiver",
+   "text": "The Nordic 2.4 GHz radio chip."
+  },
+  {
+   "id": "antenna",
+   "name": "Chip antenna",
+   "text": "A compact on-board antenna: shorter range than the RP-SMA version (hookup guide)."
+  }
+ ],
+ "gotchas": [
+  "The pin labelled VCC is really VRAW (3.3 to 7 V in): the 5V pin of an Uno is fine.",
+  "The chip is 3.3 V; the guide says the signals are 5V tolerant, so an Uno can talk to it directly.",
+  "Transmit bursts draw current spikes: add a capacitor of about 10 uF near the module if you see lost packets (common practice).",
+  "The chip antenna gives less range than the RP-SMA version, and an enclosure reduces it more (guide).",
+  "On an Uno use SPI pins D11 (MOSI), D12 (MISO), D13 (SCK) plus any two pins for CE and CSN."
+ ],
+ "model_notes": "Pin order is read from SparkFun's back-silkscreen photo; the board size, parts and positions are estimates (no dimensions are published).",
+ "sources": [
+  {
+   "label": "SparkFun nRF24L01+ Transceiver Hookup Guide",
+   "url": "https://learn.sparkfun.com/tutorials/nrf24l01-transceiver-hookup-guide/all",
+   "used_for": "pin functions, voltage ranges, antenna options"
+  },
+  {
+   "label": "SparkFun back-of-board pin photo",
+   "url": "https://cdn.sparkfun.com/assets/learn_tutorials/2/9/0/back_pins_crop.jpg",
+   "used_for": "pin order GND, IRQ, MISO, MOSI, SCK, CSN, CE, VCC"
+  }
+ ],
+ "code": {
+  "title": "Check the radio over SPI",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/nrf24_status/nrf24_status.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "MISO",
+   "to": "arduino-uno-r3:D12"
+  },
+  {
+   "pin": "MOSI",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "CSN",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "CE",
+   "to": "arduino-uno-r3:D9"
+  }
+ ]
+}

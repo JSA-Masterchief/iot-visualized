@@ -1,0 +1,111 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-ml8511-uv",
+  "name": "DFRobot Gravity ML8511 analog UV sensor (SEN0175)",
+  "category": "sensor",
+  "summary": "A 30 x 22 mm UV intensity sensor with an analog output. It covers UV-A and UV-B, and its output rises with UV intensity.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply voltage",
+    "3.3 V to 5 V (wiki)"
+   ],
+   [
+    "Interface",
+    "Gravity analog, PH2.0-3P, analog voltage output 1.0 to 2.8 V DC (wiki)"
+   ],
+   [
+    "Sensitivity wavelength",
+    "UV-A 320 to 400 nm; UV-B 280 to 320 nm (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "-20 to 70 C (wiki)"
+   ],
+   [
+    "Dimension",
+    "30 x 22 mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power, 3.3 V or 5 V (wiki pinout text: VCC (3.3V/5V); specification table: 3.3V - 5V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (wiki pinout text).",
+    "tags": []
+   },
+   {
+    "id": "SIG",
+    "name": "Signal",
+    "kind": "sig_out",
+    "text": "Analog output, 1.0 to 2.8 V DC (wiki interface row: analog voltage output 1.0 - 2.8 VDC).",
+    "tags": [],
+    "drives_v": 2.8
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "ML8511 UV chip",
+    "text": "The UV photodiode amplifier named in the wiki's title. The wiki gives UV-A 320 to 400 nm and UV-B 280 to 320 nm."
+   },
+   {
+    "id": "uv_window",
+    "name": "UV window",
+    "text": "The window the UV light passes through. Drawn as a simple plate; the wiki gives no drawing of it."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives an output of 1.0 to 2.8 V. The output does not reach 0 V in darkness, so a reading near 1 V is the dark level, not an error.",
+   "The wiki gives 280 to 400 nm as the sensitivity range. Visible light outside that band does not move the reading.",
+   "The wiki gives no conversion from volts to UV index or mW/cm2. The sketch prints volts only.",
+   "The wiki gives -20 C to 70 C as the operating range. Keep the sensor in that range."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0175 ML8511 UV sensor wiki",
+    "url": "https://wiki.dfrobot.com/sen0175/",
+    "used_for": "specs (3.3 to 5 V, Gravity analog PH2.0-3P, 1.0 to 2.8 V DC, UV-A 320 to 400 nm, UV-B 280 to 320 nm, -20 to 70 C, 30 x 22 mm), pinout text (VCC 3.3V/5V, GND, Signal analog output)"
+   }
+  ],
+  "model_notes": "Board size (30 x 22 mm), supply range, analog output range, wavelength bands, operating temperature and the three pin names and order are from the wiki's specification table and pinout text. The UV window and chip are simple shapes placed by eye.",
+  "code": {
+   "title": "Print the UV sensor voltage on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_uv/read_uv.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-ml8511-uv/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-ml8511-uv/model.glb"
+ }
+}

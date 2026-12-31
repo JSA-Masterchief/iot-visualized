@@ -1,0 +1,134 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-unit-rfid",
+  "name": "M5Stack Unit RFID",
+  "category": "sensor",
+  "summary": "A 13.56 MHz RFID reader and writer built around an MFRC522 chip, on I2C at 0x28.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "RFID chip",
+    "MFRC522"
+   ],
+   [
+    "Frequency",
+    "13.56MHz"
+   ],
+   [
+    "Protocol",
+    "I2C @0x28"
+   ],
+   [
+    "I2C data rate",
+    "Fast mode: up to 400 Kbit/s; High-speed mode: up to 3400 Kbit/s"
+   ],
+   [
+    "Product size",
+    "48.0 x 24.0 x 8.0mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give the port's 5V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (yellow wire). Connect it to your board's SDA.",
+    "tags": [
+     "yellow wire"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (white wire). Connect it to your board's SCL.",
+    "tags": [
+     "white wire"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket for the port."
+   },
+   {
+    "id": "mfrc522",
+    "name": "MFRC522",
+    "text": "The 13.56 MHz reader chip (docs). It reads and writes RF cards (docs: card reading, card writing)."
+   },
+   {
+    "id": "antenna",
+    "name": "Antenna coil",
+    "text": "The coil that makes the 13.56 MHz field. Its exact shape is placed by eye."
+   }
+  ],
+  "gotchas": [
+   "The docs give the address 0x28. The sketch only scans; the card commands are in the MFRC522 datasheet, which the docs name.",
+   "The docs say the reader works at 13.56 MHz. Use cards that work at that frequency; the docs do not list card types.",
+   "The docs give the I2C data rate as up to 400 Kbit/s in fast mode. The Uno's default I2C clock is within that."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit RFID",
+    "url": "https://docs.m5stack.com/en/unit/Unit_RFID",
+    "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+   }
+  ],
+  "model_notes": "Overall size 48.0 x 24.0 x 8.0 mm is exact, from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The case, the connector and the extra parts are placed by eye. The reader chip and the antenna coil are boxes placed by eye. [W9 review] Connector and mounting redone from the M5Stack docs size drawings (Unit ADC and Unit Relay): the HY2.0-4P Grove socket opens on the end face (housing 10 mm wide, 5.2 mm high), here in the red of PORT.A as in the docs product images, with the four pins on the 2.0 mm pitch of the connector; pin anchors sit in the socket opening, in the same black/red/yellow/white order as before. Two 5 mm LEGO holes 16 mm apart and 12 mm from the connector end are cut through the case (read on the ADC and Relay drawings; assumed the same on every 24 mm wide Unit of 32 mm or more). Case corners are rounded roughly; heights of the parts on top are still by eye.",
+  "code": {
+   "title": "Scan the RFID unit's I2C address",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/unit_rfid_scan/unit_rfid_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-rfid/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-rfid/model.glb"
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-current-to-voltage-4-20ma",
+  "name": "DFRobot Gravity analog current-to-voltage converter, 4-20 mA (SEN0262)",
+  "category": "module",
+  "summary": "A 30 x 22 mm converter that turns a 0 to 25 mA current loop into a 0 to 3 V voltage. It lets a 4-20 mA industrial sensor work with an analog input.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Supply voltage",
+    "3.3 to 5.5 V (wiki)"
+   ],
+   [
+    "Detection range",
+    "0 to 25 mA DC (wiki)"
+   ],
+   [
+    "Measurement accuracy",
+    "+/-0.5 % F.S. at 16-bit ADC; +/-2 % F.S. at 10-bit ADC (wiki)"
+   ],
+   [
+    "Termination resistance",
+    "120 ohm (wiki)"
+   ],
+   [
+    "Connector type",
+    "PH2.0-3P (wiki)"
+   ],
+   [
+    "Product size",
+    "30 x 22 mm (wiki)"
+   ],
+   [
+    "Output",
+    "Linear 0 to 3 V for 0 to 25 mA (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Power ground, 0 V (wiki pin 1).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power, 3.3 V to 5.5 V (wiki pin 2; specification table: supply voltage 3.3 to 5.5 V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.5
+    ]
+   },
+   {
+    "id": "SIG",
+    "name": "SIGNAL",
+    "kind": "sig_out",
+    "text": "Voltage signal output (wiki pin 3). The wiki says it converts 0 to 25 mA linearly to 0 to 3 V.",
+    "tags": []
+   },
+   {
+    "id": "IP",
+    "name": "I+",
+    "kind": "lead",
+    "text": "Current input (wiki pin 4). The positive side of the 4-20 mA loop.",
+    "tags": []
+   },
+   {
+    "id": "IM",
+    "name": "I-",
+    "kind": "lead",
+    "text": "Current output (wiki pin 5). The return side of the 4-20 mA loop.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "converter",
+    "name": "Converter circuit",
+    "text": "The circuit that turns the loop current into a voltage on the SIGNAL pin. The wiki gives a 0 to 25 mA input and a 0 to 3 V output."
+   },
+   {
+    "id": "termination_res",
+    "name": "Termination resistor",
+    "text": "The 120 ohm resistor the wiki lists as the termination resistance. Drawn as a simple box."
+   },
+   {
+    "id": "loop_terminals",
+    "name": "Loop terminals",
+    "text": "The I+ and I- pins as screw-free terminals. Drawn as a simple block."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives 0 to 25 mA as the input range. A 4-20 mA sensor fits inside it, but check the sensor's own rating before you connect it.",
+   "The wiki gives a termination resistance of 120 ohm. Check your loop's wiring against the wiki's diagram before you connect a sensor.",
+   "The wiki says the output is linear from 0 to 3 V for 0 to 25 mA. The sketch prints volts only, so scale the readings yourself.",
+   "The wiki gives a supply of 3.3 to 5.5 V. Power it from a supply that matches the sensor loop's requirements."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0262 4-20 mA converter wiki",
+    "url": "https://wiki.dfrobot.com/sen0262/",
+    "used_for": "specs (3.3 to 5.5 V, 0 to 25 mA DC, +/-0.5 % F.S. at 16-bit, +/-2 % at 10-bit, 120 ohm, PH2.0-3P, 30 x 22 mm), pinout table (1 GND, 2 VCC, 3 SIGNAL, 4 I+, 5 I-), page text (0 to 25 mA linearly to 0 to 3 V)"
+   }
+  ],
+  "model_notes": "Board size (30 x 22 mm), supply range, input range, accuracy figures, termination resistance, connector and the five pin names and numbers are from the wiki's specification table and pinout table. The output range is from the wiki's page text. The converter, resistor and loop terminals are simple shapes placed by eye.",
+  "code": {
+   "title": "Print the converter voltage on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_converter/read_converter.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-current-to-voltage-4-20ma/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-current-to-voltage-4-20ma/model.glb"
+ }
+}

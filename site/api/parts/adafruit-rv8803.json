@@ -1,0 +1,165 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-rv8803",
+  "name": "RV-8803 high-accuracy RTC (Adafruit, STEMMA QT)",
+  "category": "sensor",
+  "summary": "A Micro Crystal RV-8803 temperature-compensated real-time clock with a CR1220 battery holder, an event button and a STEMMA QT port.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Accuracy",
+    "+-1.5 ppm from 0 to +50°C; +-3.0 ppm from -40 to +85°C (product page)"
+   ],
+   [
+    "Current",
+    "240 nA at 3 V (product page)"
+   ],
+   [
+    "Supply",
+    "1.5 V to 5.5 V (product page, guide)"
+   ],
+   [
+    "I2C",
+    "address 0x32 (guide); bus up to 400 kHz (product page)"
+   ],
+   [
+    "Clock output",
+    "32.768 kHz, 1.024 kHz or 1 Hz (guide)"
+   ],
+   [
+    "Board",
+    "25.4mm x 17.7mm x 7.9mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 1.5-5.5V (product page); give it the same voltage as your microcontroller's logic (guide).",
+    "tags": [],
+    "accepts": [
+     1.5,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock. 3-5V logic, with a 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. 3-5V logic, with a 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "SQW",
+    "name": "SQW",
+    "kind": "sig_out",
+    "text": "Clock output: when CLOE is high it drives a square wave of 32.768 kHz, 1.024 kHz or 1 Hz; when CLOE is low it is high impedance (guide).",
+    "tags": [],
+    "drives_v": "vcc"
+   },
+   {
+    "id": "EVI",
+    "name": "EVI",
+    "kind": "sig_in",
+    "text": "Event input: pull to GND (or press the button) to trigger an event interrupt or timestamp (guide).",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output, open drain: alarm, countdown timer, time update and event interrupts (guide).",
+    "tags": []
+   },
+   {
+    "id": "CLOE",
+    "name": "CLOE",
+    "kind": "sig_in",
+    "text": "Clock output enable: high puts SQW in output mode, low stops it and makes it high impedance (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "RV-8803 RTC (Eagle file RTC1, DFN-8)",
+    "text": "The RV-8803 real-time clock (Eagle file RTC1, 8-pin DFN)."
+   },
+   {
+    "id": "button",
+    "name": "Event button (Eagle file S1)",
+    "text": "The tactile button in the center of the board, wired to the EVI pin (guide)."
+   }
+  ],
+  "gotchas": [
+   "The product does not come with a CR1220 coin cell: buy one (guide).",
+   "No regulator or level shifter is needed: the RTC runs from 1.5-5.5V (guide). SCL and SDA take 3-5V logic with 10K pullups.",
+   "CLOE enables the SQW square-wave output: when high SQW is an output (32.768 kHz by default); when low it is high impedance (guide).",
+   "The EVI pad and the button in the center are the same signal: press the button or pull EVI to GND to trigger an event interrupt or timestamp (guide).",
+   "INT is an open-drain output for alarm, countdown timer, time update and event interrupts (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 6538: Adafruit RV-8803 High Accuracy Real Time Clock Breakout Board - STEMMA QT / Qwiic",
+    "url": "https://www.adafruit.com/product/6538",
+    "used_for": "+-1.5 ppm accuracy, 240 nA, 1.5 V to 5.5 V, 400 kHz I2C, clock output frequencies, no battery included"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit RV-8803 High Accuracy Real Time Clock: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-rv-8803-high-accuracy-real-time-clock/pinouts",
+    "used_for": "default I2C address 0x32, VIN (1.5V to 5.5V), GND, SCL, SDA, EVI pin and button, CLOE, SQW, open-drain INT"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-RV-8803-High-Accuracy-Real-Time-Clock-PCB, Adafruit RV-8803 RTC Breakout Board.brd)",
+    "url": "https://github.com/adafruit/Adafruit-RV-8803-High-Accuracy-Real-Time-Clock-PCB",
+    "used_for": "board outline, holes, the 8-pin header (labels from Eagle net names), the RTC and button positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-RV-8803-High-Accuracy-Real-Time-Clock-PCB (Adafruit RV-8803 RTC Breakout Board.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes. The CR1220 holder is on the back and is not modelled. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): CR1220 (bottom layer, drawn under the board): CR1220 holder ~3.5 mm: approximate.",
+  "code": {
+   "title": "Find the RV-8803 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_rv8803/find_rv8803.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-rv8803/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-rv8803/model.glb"
+ }
+}

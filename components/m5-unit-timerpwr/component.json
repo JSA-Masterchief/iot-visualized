@@ -1,0 +1,135 @@
+{
+ "id": "m5-unit-timerpwr",
+ "name": "M5Stack Unit TimerPWR",
+ "category": "power",
+ "summary": "A timed power unit: a lithium battery charger, a 5 V boost output on the Grove port, an OLED and an INA3221 monitor, on I2C at 0x56.",
+ "interfaces": [
+  "I2C",
+  "Battery"
+ ],
+ "camera": [
+  40.0,
+  60.0,
+  34
+ ],
+ "specs": [
+  [
+   "MCU",
+   "STM32G031G8U6"
+  ],
+  [
+   "I2C communication address",
+   "0x56"
+  ],
+  [
+   "Battery power",
+   "3.7V lithium polymer battery"
+  ],
+  [
+   "Charging current",
+   "DC 5V@330mA"
+  ],
+  [
+   "Current sensor",
+   "INA3221"
+  ],
+  [
+   "Display",
+   "0.66-inch OLED display, 64x48 resolution, SPI communication"
+  ],
+  [
+   "Product size",
+   "40.0 x 24.0 x 11.0mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V OUT on the Grove port: the boost output for external devices (docs). Do not feed it from the Uno.",
+   "tags": [
+    "red wire"
+   ],
+   "volts": 5.0
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (yellow wire). Connect it to your board's SDA.",
+   "tags": [
+    "yellow wire"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (white wire). Connect it to your board's SCL.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "The 4-wire cable socket for the port."
+  },
+  {
+   "id": "oled",
+   "name": "0.66-inch OLED",
+   "text": "The status display, 64x48 pixels, on SPI (docs)."
+  },
+  {
+   "id": "stm32",
+   "name": "STM32G031G8U6",
+   "text": "The controller that runs the real-time clock and the timed switching (docs)."
+  }
+ ],
+ "gotchas": [
+  "The docs say the Type-C port only charges the battery and cannot power the Grove port. The unit needs its lithium battery to run.",
+  "The docs say the Grove 5V is a boost output (5V output for external devices). Do not connect the Uno's 5 V to it, so the example leaves it unwired.",
+  "The docs give the output by battery: 1400mAh@1C 3.7V gives DC4.96V@800mA. The output depends on the battery, so check it for yours."
+ ],
+ "model_notes": "Overall size 40.0 x 24.0 x 11.0 mm: the width and length are exact from the docs Product Size; the height is not on the docs page and is placed by eye. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The case, the connector and the extra parts are placed by eye. The 5V pin is modelled as the boost output, so it is not wired. The OLED and the chips are boxes placed by eye. [W9 review] Connector and mounting redone from the M5Stack docs size drawings (Unit ADC and Unit Relay): the HY2.0-4P Grove socket opens on the end face (housing 10 mm wide, 5.2 mm high), here in the red of PORT.A as in the docs product images, with the four pins on the 2.0 mm pitch of the connector; pin anchors sit in the socket opening, in the same black/red/yellow/white order as before. Two 5 mm LEGO holes 16 mm apart and 12 mm from the connector end are cut through the case (read on the ADC and Relay drawings; assumed the same on every 24 mm wide Unit of 32 mm or more). Case corners are rounded roughly; heights of the parts on top are still by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit TimerPWR",
+   "url": "https://docs.m5stack.com/en/unit/Unit_TimerPWR",
+   "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+  }
+ ],
+ "code": {
+  "title": "Scan the TimerPWR I2C address",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/unit_timerpwr_scan/unit_timerpwr_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

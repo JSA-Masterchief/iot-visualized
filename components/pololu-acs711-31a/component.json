@@ -1,0 +1,147 @@
+{
+ "id": "pololu-acs711-31a",
+ "name": "ACS711 current sensor carrier -31 A to +31 A (Pololu)",
+ "category": "sensor",
+ "summary": "Hall-effect current sensor for -31 A to +31 A with an over-current FAULT output and a 3 to 5.5 V supply.",
+ "interfaces": [
+  "analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Range",
+   "-31 A to +31 A bidirectional (product page)"
+  ],
+  [
+   "Sensitivity",
+   "45 mV/A at Vcc = 3.3 V, 68 mV/A at Vcc = 5 V (product page)"
+  ],
+  [
+   "Supply (VCC)",
+   "3 V to 5.5 V (product page)"
+  ],
+  [
+   "Bandwidth",
+   "100 kHz (product page)"
+  ],
+  [
+   "Internal resistance",
+   "typically 0.6 mOhm (product page)"
+  ],
+  [
+   "Board",
+   "0.7 in x 0.8 in (specs page)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "ACS711KEXLT",
+   "text": "Allegro's Hall-effect current sensor with an isolated current path and an over-current FAULT output (product page)."
+  }
+ ],
+ "gotchas": [
+  "Once FAULT latches low, the only way to reset it is to remove and re-apply power on Vcc (product page).",
+  "Intended for use below 30 V (product page warning).",
+  "The output sits at Vcc/2 with no current, so a 3.3 V board sees 1.65 V at 0 A; the 31 A and 15.5 A boards use the same PCB: tell them apart by the text on the IC or the green X on the silkscreen (product page).",
+  "Positive current is the +i arrow on the bottom silkscreen."
+ ],
+ "model_notes": "Pin names come from Pololu's ACS711 pinout picture (0J4599): FAULT, OUT, Vcc, GND, GND on a 0.1 in strip at the right edge, IP+ and IP- on the big through-holes at the left. Size 0.7 x 0.8 in is from the specs page. The chip is placed by eye: approximate.",
+ "sources": [
+  {
+   "label": "Pololu product 2453: ACS711 current sensor carrier",
+   "url": "https://www.pololu.com/product/2453",
+   "used_for": "range, sensitivity, supply, pins"
+  },
+  {
+   "label": "Pololu product 2453: specs page",
+   "url": "https://www.pololu.com/product/2453/specs",
+   "used_for": "board size, weight, key specs table"
+  },
+  {
+   "label": "Pololu ACS711 current sensor carrier pinout (picture 0J4599)",
+   "url": "https://a.pololu-files.com/picture/0J4599.1200.jpg",
+   "used_for": "pin names and positions"
+  }
+ ],
+ "code": {
+  "title": "Print the current in amps",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_current/read_current.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND_1",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "OUT",
+   "to": "arduino-uno-r3:A0"
+  }
+ ],
+ "pins": [
+  {
+   "id": "FAULT",
+   "name": "FAULT",
+   "kind": "sig_out",
+   "text": "Over-current fault output (active low): normally high, latches low when the current exceeds the rated range; reset only by cycling power on Vcc (product page).",
+   "tags": [],
+   "drives_v": "vcc"
+  },
+  {
+   "id": "OUT",
+   "name": "OUT",
+   "kind": "analog",
+   "text": "Analog output: Vcc/2 at 0 A, changing by 45 mV per amp at Vcc = 3.3 V or 68 mV per amp at 5 V (product page).",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Sensor supply, 3 V to 5.5 V (product page).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.5
+   ]
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Both GND pads are the same net.",
+   "tags": []
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (second pad).",
+   "tags": []
+  },
+  {
+   "id": "IP_PLUS",
+   "name": "IP+",
+   "kind": "lead",
+   "text": "Current path in (positive current flows IP+ to IP-). Intended for use below 30 V (product page).",
+   "tags": []
+  },
+  {
+   "id": "IP_MINUS",
+   "name": "IP-",
+   "kind": "lead",
+   "text": "Current path out.",
+   "tags": []
+  }
+ ]
+}

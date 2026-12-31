@@ -1,0 +1,412 @@
+{
+ "id": "sparkfun-redboard-qwiic",
+ "name": "SparkFun RedBoard Qwiic",
+ "category": "board",
+ "summary": "An Arduino Uno-compatible board with an ATmega328, a CH340C USB-serial chip, a Qwiic I2C connector and a jumper that sets the I/O level to 5 V or 3.3 V.",
+ "interfaces": [
+  "USB",
+  "UART",
+  "I2C",
+  "SPI",
+  "ADC",
+  "PWM",
+  "Qwiic"
+ ],
+ "logic_v": 5.0,
+ "max_input_v": 5.0,
+ "camera": [
+  0,
+  -10,
+  120
+ ],
+ "specs": [
+  [
+   "Microcontroller",
+   "ATmega328 with the Optiboot (Uno) bootloader, 16 MHz, 32 KB flash (product page)"
+  ],
+  [
+   "I/O level",
+   "5 V as shipped; a solder jumper selects 3.3 V (hookup guide)"
+  ],
+  [
+   "Power",
+   "micro-USB, or the barrel jack / VIN: recommended 7 V to 12 V, can run on 6 V to 20 V (hookup guide)"
+  ],
+  [
+   "3.3 V supply",
+   "AP2112 regulator, up to 600 mA (hookup guide)"
+  ],
+  [
+   "Pin current",
+   "At most 40 mA per I/O pin (hookup guide)"
+  ],
+  [
+   "I/O",
+   "20 digital I/O (6 PWM, 6 analog inputs) (hookup guide)"
+  ],
+  [
+   "Board",
+   "68.58 x 53.34 mm, Arduino Uno R3 shield headers (Eagle file)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "mcu",
+   "name": "ATmega328P microcontroller",
+   "text": "The main processor, the same as the Arduino Uno's. Runs your sketch at 16 MHz."
+  },
+  {
+   "id": "usbchip",
+   "name": "CH340C USB-serial chip",
+   "text": "Connects the USB port to the ATmega328 serial pins (D0 and D1) for programming and Serial. Needs a CH340 driver on some computers."
+  },
+  {
+   "id": "usb",
+   "name": "Micro-USB",
+   "text": "Power and programming."
+  },
+  {
+   "id": "jack",
+   "name": "DC power jack",
+   "text": "Barrel jack, centre positive, 5.5 mm outer and 2.1 mm inner diameter, for a 7 V to 15 V supply (hookup guide)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connector",
+   "text": "A 4-pin 1 mm JST connector wired to the I2C pins A4 and A5 through level converters that keep the Qwiic bus at 3.3 V."
+  },
+  {
+   "id": "reset",
+   "name": "Reset button",
+   "text": "Resets the microcontroller."
+  }
+ ],
+ "gotchas": [
+  "The I/O level is a solder jumper: 5 V as shipped, 3.3 V if you cut it and bridge the 3.3 V pad. Check it before wiring a 3.3 V-only sensor or shield.",
+  "The Qwiic connector is wired to A4 and A5 through the A4/A5 jumpers on the back. To use A4 or A5 as analog inputs, cut those jumpers, or the level-converter pull-ups skew the readings.",
+  "D13 has the status LED and its resistor, so it reads wrong as an input unless you use an external pull-down.",
+  "To program through the ISP header, set the I/O jumper to 5 V, otherwise you can damage the pins or the chip (hookup guide).",
+  "The USB chip is a CH340C, not the Uno's ATmega16U2: you may need the CH340 driver."
+ ],
+ "model_notes": "Exact: the board bounding box 68.58 x 53.34 mm, the four 3.3 mm holes, the header pad positions (JP2, JP10, JP11, JP13: the standard Uno R3 layout) and the positions of the ATmega328P, CH340C, micro-USB, DC jack, Qwiic connector and reset button: from SparkFun's Eagle file RedBoard-Qwiic.brd. Pin names from the net names in that file. Approximate: box heights and sizes; the outline is drawn as a plain rectangle.",
+ "sources": [
+  {
+   "label": "SparkFun RedBoard Qwiic hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/redboard-qwiic-hookup-guide/all",
+   "used_for": "power pins and ranges (VIN 7-12 V, AP2112 600 mA), I/O jumper 5 V / 3.3 V, Qwiic and A4/A5 jumpers, pin functions (PWM 3 5 6 9 10 11), 40 mA per pin"
+  },
+  {
+   "label": "SparkFun RedBoard Qwiic product page (DEV-15123)",
+   "url": "https://www.sparkfun.com/products/15123",
+   "used_for": "ATmega328 with Optiboot, CH340C, 32k flash, 16 MHz"
+  },
+  {
+   "label": "SparkFun RedBoard Qwiic Eagle files (RedBoard-Qwiic.brd)",
+   "url": "https://cdn.sparkfun.com/assets/e/a/2/1/6/RedBoard-Qwiic.zip",
+   "used_for": "outline, holes, header pad positions and net names, part positions"
+  }
+ ],
+ "code": {
+  "title": "Blink the built-in LED and scan I2C",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/blink_scan/blink_scan.ino"
+ },
+ "pins": [
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "gpio",
+   "text": "Digital pin 0, ATmega328P PD0. Serial RX, tied to the CH340C USB-serial chip. Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide). A device wired here can block uploads (hookup guide).",
+   "tags": [
+    "pin D0"
+   ]
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "gpio",
+   "text": "Digital pin 1, ATmega328P PD1. Serial TX, tied to the CH340C USB-serial chip. Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide). A device wired here can block uploads (hookup guide).",
+   "tags": [
+    "pin D1"
+   ]
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "gpio",
+   "text": "Digital pin 2, ATmega328P PD2. External interrupt pin. Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin D2"
+   ]
+  },
+  {
+   "id": "D3",
+   "name": "D3",
+   "kind": "gpio",
+   "text": "Digital pin 3, ATmega328P PD3. External interrupt pin; 8-bit PWM output (analogWrite). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin D3"
+   ]
+  },
+  {
+   "id": "D4",
+   "name": "D4",
+   "kind": "gpio",
+   "text": "Digital pin 4, ATmega328P PD4. Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin D4"
+   ]
+  },
+  {
+   "id": "D5",
+   "name": "D5",
+   "kind": "gpio",
+   "text": "Digital pin 5, ATmega328P PD5. 8-bit PWM output (analogWrite). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin D5"
+   ]
+  },
+  {
+   "id": "D6",
+   "name": "D6",
+   "kind": "gpio",
+   "text": "Digital pin 6, ATmega328P PD6. 8-bit PWM output (analogWrite). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin D6"
+   ]
+  },
+  {
+   "id": "D7",
+   "name": "D7",
+   "kind": "gpio",
+   "text": "Digital pin 7, ATmega328P PD7. Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin D7"
+   ]
+  },
+  {
+   "id": "D8",
+   "name": "D8",
+   "kind": "gpio",
+   "text": "Digital pin 8, ATmega328P PB0. Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin D8"
+   ]
+  },
+  {
+   "id": "D9",
+   "name": "D9",
+   "kind": "gpio",
+   "text": "Digital pin 9, ATmega328P PB1. 8-bit PWM output (analogWrite). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin D9"
+   ]
+  },
+  {
+   "id": "D10",
+   "name": "D10",
+   "kind": "gpio",
+   "text": "Digital pin 10, ATmega328P PB2. 8-bit PWM output (analogWrite); SPI chip select (SS). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin D10"
+   ]
+  },
+  {
+   "id": "D11",
+   "name": "D11",
+   "kind": "gpio",
+   "text": "Digital pin 11, ATmega328P PB3. 8-bit PWM output (analogWrite); SPI data out (MOSI). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin D11"
+   ]
+  },
+  {
+   "id": "D12",
+   "name": "D12",
+   "kind": "gpio",
+   "text": "Digital pin 12, ATmega328P PB4. SPI data in (MISO). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin D12"
+   ]
+  },
+  {
+   "id": "D13",
+   "name": "D13",
+   "kind": "gpio",
+   "text": "Digital pin 13, ATmega328P PB5. Drives the on-board LED; SPI clock (SCK). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide). The status LED with its series resistor is on this pin, so it is hard to use as an input (hookup guide).",
+   "tags": [
+    "pin D13"
+   ]
+  },
+  {
+   "id": "GND_3",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin GND_3"
+   ]
+  },
+  {
+   "id": "AREF",
+   "name": "AREF",
+   "kind": "analog",
+   "text": "Analog reference input: gives the analog inputs a different top voltage, for more resolution at low voltages (hookup guide). Do not drive it above the board's logic voltage.",
+   "tags": [
+    "pin AREF"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "gpio",
+   "text": "SDA, ATmega328P PC4. Analog input (10-bit ADC); I2C data (SDA, Wire). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide). The same signal as A4, and it feeds the Qwiic connector through the A4/A5 jumpers.",
+   "tags": [
+    "pin SDA"
+   ]
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "gpio",
+   "text": "SCL, ATmega328P PC5. Analog input (10-bit ADC); I2C clock (SCL, Wire). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide). The same signal as A5, and it feeds the Qwiic connector through the A4/A5 jumpers.",
+   "tags": [
+    "pin SCL"
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected (no net in SparkFun's Eagle file).",
+   "tags": [
+    "pin NC"
+   ]
+  },
+  {
+   "id": "IOREF",
+   "name": "IOREF",
+   "kind": "power",
+   "text": "The shield-compatible IOREF position. In SparkFun's Eagle file this pad is tied to the 5 V net.",
+   "tags": [
+    "pin IOREF"
+   ],
+   "volts": 5.0
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "ctl",
+   "text": "Tied to the reset pin of the microcontroller and the reset button: pull it low or short it to GND to reset the board (hookup guide).",
+   "tags": [
+    "pin RESET"
+   ]
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "A 3.3 V supply from the on-board AP2112 regulator. Maximum current draw is 600 mA (hookup guide). Do not feed power into it.",
+   "tags": [
+    "pin 3V3"
+   ],
+   "volts": 3.3
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "A regulated 5 V from the on-board regulator, or USB 5 V. Supplying voltage into this pin bypasses the regulator and can damage the board (hookup guide).",
+   "tags": [
+    "pin 5V"
+   ],
+   "volts": 5.0
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin GND_1"
+   ]
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin GND_2"
+   ]
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "The input voltage to the board, directly tied to the barrel jack. Recommended 7 V to 12 V (the board can run on 6 V to 20 V); about 5 V when only USB powers the board (hookup guide).",
+   "tags": [
+    "pin VIN"
+   ],
+   "accepts": [
+    7.0,
+    12.0
+   ]
+  },
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "analog",
+   "text": "Analog input A0, ATmega328P PC0. Analog input (10-bit ADC). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin A0"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "analog",
+   "text": "Analog input A1, ATmega328P PC1. Analog input (10-bit ADC). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin A1"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "analog",
+   "text": "Analog input A2, ATmega328P PC2. Analog input (10-bit ADC). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin A2"
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "A3",
+   "kind": "analog",
+   "text": "Analog input A3, ATmega328P PC3. Analog input (10-bit ADC). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide).",
+   "tags": [
+    "pin A3"
+   ]
+  },
+  {
+   "id": "A4",
+   "name": "A4",
+   "kind": "analog",
+   "text": "Analog input A4, ATmega328P PC4. Analog input (10-bit ADC); I2C data (SDA, Wire). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide). The Qwiic connector is tied to this pin: to read analog values here, cut the A4/A5 jumper on the back (hookup guide).",
+   "tags": [
+    "pin A4"
+   ]
+  },
+  {
+   "id": "A5",
+   "name": "A5",
+   "kind": "analog",
+   "text": "Analog input A5, ATmega328P PC5. Analog input (10-bit ADC); I2C clock (SCL, Wire). Logic level follows the I/O jumper: 5 V as shipped, 3.3 V if you move the jumper (hookup guide). The Qwiic connector is tied to this pin: to read analog values here, cut the A4/A5 jumper on the back (hookup guide).",
+   "tags": [
+    "pin A5"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-unit-rgb-led",
+  "name": "M5Stack Unit RGB LED",
+  "category": "output",
+  "summary": "A programmable SK6812 RGB light strip on a Grove port: one data wire sets the colour of every LED on the strip.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "LED",
+    "SK6812"
+   ],
+   [
+    "Power",
+    "18W/m"
+   ],
+   [
+    "Product size",
+    "10.0 x 100.0/10.0 x 200.0/10.0 x 500.0/10.0 x 1000.0/10.0 x 2000.0mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give the port's 5V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "LED_SIGNAL",
+    "name": "LED Signal",
+    "kind": "sig_in",
+    "text": "The data line for the SK6812 LEDs (yellow wire, docs: LED Signal). Connect it to a digital pin.",
+    "tags": [
+     "yellow wire"
+    ]
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "nc",
+    "text": "Not connected (white wire, docs: NC). Leave it open.",
+    "tags": [
+     "white wire"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket for the port."
+   },
+   {
+    "id": "strip",
+    "name": "SK6812 strip",
+    "text": "The LED strip that the docs describe as programmable, with each LED set by the data line."
+   }
+  ],
+  "gotchas": [
+   "The docs give the power as 18W/m. A strip at full white needs a supply rated for that power; the Uno's 5 V pin is only for a short test.",
+   "The docs' PinMap marks the white wire NC. Leave it open.",
+   "The docs list the strip in 100, 200, 500, 1000 and 2000 mm lengths. The model is drawn as a 100 mm piece, with the height placed by eye."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "LED_SIGNAL",
+    "to": "arduino-uno-r3:D6"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit RGB LED",
+    "url": "https://docs.m5stack.com/en/unit/Unit_RGB_LED",
+    "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+   }
+  ],
+  "model_notes": "Overall size 100.0 x 10.0 x 3.0 mm: the width and length are exact from the docs Product Size; the height is not on the docs page and is placed by eye. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The case, the connector and the extra parts are placed by eye. The strip is a flat box; the LED positions along it are not modelled. [W9 review] Connector and mounting redone from the M5Stack docs size drawings (Unit ADC and Unit Relay): the HY2.0-4P Grove socket opens on the end face (housing 10 mm wide, 5.2 mm high), here in the red of PORT.A as in the docs product images, with the four pins on the 2.0 mm pitch of the connector; pin anchors sit in the socket opening, in the same black/red/yellow/white order as before. Case corners are rounded roughly; heights of the parts on top are still by eye.",
+  "code": {
+   "title": "Light the strip with FastLED",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "FastLED"
+   ],
+   "file": "code/unit_rgb_led_fastled/unit_rgb_led_fastled.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-rgb-led/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-rgb-led/model.glb"
+ }
+}

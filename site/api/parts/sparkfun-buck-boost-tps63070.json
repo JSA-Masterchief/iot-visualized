@@ -1,0 +1,199 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-buck-boost-tps63070",
+  "name": "Buck-Boost converter TPS63070 (SparkFun)",
+  "category": "power",
+  "summary": "A switching converter that makes a steady 3.3 V, 5 V or custom voltage from an input that can be above or below it, with enable, power-save and power-good pins.",
+  "interfaces": [
+   "DC power"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Input voltage",
+    "3 V to 16 V (product page)"
+   ],
+   [
+    "Output voltage",
+    "2.5 V to 9 V, three positions: 3.3 V, 5 V or custom (product page)"
+   ],
+   [
+    "Efficiency",
+    "up to 95% (product page)"
+   ],
+   [
+    "Die temperature",
+    "-40 to +125 C (product page)"
+   ],
+   [
+    "Feedback resistor",
+    "68.1 kOhm fixed, the switch picks the second one (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "power",
+    "text": "Output pin of the converter, on the control header (schematic net VOUT). The voltage is set by the switch on the back: 3.3 V, 5 V or a custom value from 2.5 V to 9 V (product page).",
+    "tags": [],
+    "volts": 5
+   },
+   {
+    "id": "PG",
+    "name": "PG",
+    "kind": "sig_out",
+    "text": "Power good: open-drain output (guide).",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The guide says it can also be used to set an I/O pin low.",
+    "tags": []
+   },
+   {
+    "id": "PS",
+    "name": "PS",
+    "kind": "sig_in",
+    "text": "Power save: pull low for forced PWM, pull high for power-save mode (guide). Pulled up to VIN by 10 kOhm.",
+    "tags": []
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The guide says it can also be used to set an I/O pin low.",
+    "tags": []
+   },
+   {
+    "id": "EN",
+    "name": "EN",
+    "kind": "sig_in",
+    "text": "Enable: pull high to enable the converter, low to disable it (guide). Pulled up to VIN by 10 kOhm.",
+    "tags": []
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Supply input of the power stage (guide); also usable to pass the input power on to the rest of the project.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     16.0
+    ]
+   },
+   {
+    "id": "VIN_IN",
+    "name": "VIN IN",
+    "kind": "power",
+    "text": "Screw terminal power input (schematic net VIN): 3 V to 16 V (product page).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     16.0
+    ]
+   },
+   {
+    "id": "GND_IN",
+    "name": "GND IN",
+    "kind": "gnd",
+    "text": "Screw terminal ground on the input side (schematic net GND).",
+    "tags": []
+   },
+   {
+    "id": "GND_OUT",
+    "name": "GND OUT",
+    "kind": "gnd",
+    "text": "Screw terminal ground on the output side (schematic net GND).",
+    "tags": []
+   },
+   {
+    "id": "VOUT_OUT",
+    "name": "VOUT OUT",
+    "kind": "power",
+    "text": "Screw terminal output (schematic net VOUT): the voltage set by the switch (3.3 V, 5 V or custom).",
+    "tags": [],
+    "volts": 5
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "TPS63070",
+    "text": "The TPS63070 from Texas Instruments: a buck-boost converter that steps the voltage up or down (guide)."
+   }
+  ],
+  "gotchas": [
+   "The output voltage is set by a three-position switch on the back (3.3 V, 5 V or CUST). Check it before you connect a load. The output pins in this model show 5 V, which is only one of the switch positions.",
+   "Maximum output current depends on the input voltage and the chip gets hot under load (guide); check the guide's graph before you draw more than a small current.",
+   "EN is pulled up to VIN through 10 kOhm and PS is pulled up through 10 kOhm (guide). Do not drive them from a pin that is higher than VIN.",
+   "PG is an open-drain output (guide): it needs a pull-up, and it is low when the output is not in regulation."
+  ],
+  "wiring": [
+   {
+    "pin": "EN",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "PG",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 15208: Buck-Boost converter TPS63070 (SparkFun)",
+    "url": "https://www.sparkfun.com/products/15208",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/buck-boost-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_Buck-Boost.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/Buck-Boost/977d85b82b2e424d27c7dbc94ec67f9917fcc6e6/Hardware/SparkFun_Buck-Boost.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: Buck-Boost",
+    "url": "https://github.com/sparkfun/Buck-Boost",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "TI TPS63070 datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/e/4/a/1/4/TPS63070_DataSheet.pdf",
+    "used_for": "the converter chip"
+   },
+   {
+    "label": "SparkFun Buck-Boost Eagle schematic",
+    "url": "https://raw.githubusercontent.com/sparkfun/Buck-Boost/977d85b82b2e424d27c7dbc94ec67f9917fcc6e6/Hardware/SparkFun_Buck-Boost.sch",
+    "used_for": "net names of the screw terminals (VIN, GND, VOUT)"
+   },
+   {
+    "label": "SparkFun Buck-Boost schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/4/b/1/e/9/SparkFun_Buck-Boost_Schematic.pdf",
+    "used_for": "board circuit"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Buck-Boost.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The control header J3 and the two screw terminals J4 and J1 are modelled; the output select switch is drawn as a simple part.",
+  "code": {
+   "title": "Switch the output with EN and read PG",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/enable_and_pg/enable_and_pg.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-buck-boost-tps63070/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-buck-boost-tps63070/model.glb"
+ }
+}

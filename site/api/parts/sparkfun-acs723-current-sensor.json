@@ -1,0 +1,154 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-acs723-current-sensor",
+  "name": "ACS723 current sensor breakout (SparkFun)",
+  "category": "sensor",
+  "summary": "Measures AC or DC current up to 5 A with a Hall-effect chip, so the circuit you measure stays electrically separate from your microcontroller. The output is an analog voltage.",
+  "interfaces": [
+   "Analog"
+  ],
+  "logic_v": 5.0,
+  "specs": [
+   [
+    "Current range",
+    "up to 5 A, AC or DC (product page)"
+   ],
+   [
+    "Sensitivity",
+    "400 mV per amp, 05AB version (ACS723 datasheet)"
+   ],
+   [
+    "Supply",
+    "4.5 V to 5.5 V single supply (ACS723 datasheet)"
+   ],
+   [
+    "Bandwidth",
+    "20 kHz default, 80 kHz with the JP1 jumper closed (product page)"
+   ],
+   [
+    "Conductor resistance",
+    "1.2 mOhm (product page)"
+   ],
+   [
+    "Chip isolation",
+    "2.4 kV RMS (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "5 V supply in: the ACS723 datasheet gives 4.5 V to 5.5 V.",
+    "tags": [],
+    "accepts": [
+     4.5,
+     5.5
+    ]
+   },
+   {
+    "id": "VOUT",
+    "name": "VOUT",
+    "kind": "analog",
+    "text": "Analog output (schematic net VOUT): about half the supply at zero current, changing 400 mV per amp (datasheet).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "IP_N",
+    "name": "IP-",
+    "kind": "lead",
+    "text": "Current input pad IP- (schematic): the sensed current leaves here. Wire it in series with the load.",
+    "tags": []
+   },
+   {
+    "id": "IP_P",
+    "name": "IP+",
+    "kind": "lead",
+    "text": "Current input pad IP+ (schematic): the sensed current enters here. Wire it in series with the load.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "ACS723",
+    "text": "The ACS723 from Allegro: a Hall-effect current sensor with an isolated current path and an analog output (product page)."
+   }
+  ],
+  "gotchas": [
+   "The chip is isolated to 2.4 kV RMS, but the board is not designed for such voltage (product page safety note). Do not use it on mains without proper insulation and enclosure.",
+   "The SparkFun product page lists 185 mV/A in its feature list and 400 mV/A in its overview; the ACS723 datasheet gives 400 mV/A for the 05AB part on this board. Calibrate it against a known current.",
+   "The output sits at half the supply with no current and goes up or down for current in either direction. The reading is ratiometric: change the supply voltage and the zero level moves.",
+   "The sensed current flows through the IP+ and IP- pads, not through the Uno. Wire them in series with the load."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VOUT",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 13679: ACS723 current sensor breakout (SparkFun)",
+    "url": "https://www.sparkfun.com/products/13679",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/current-sensor-breakout-acs723-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_ACS723_Current_Sensor_Breakout.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/Current_Sensor_Breakout-ACS723/3778a458eb5a48f8fab10be27c9621891a34d2aa/Hardware/SparkFun_ACS723_Current_Sensor_Breakout.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: Current_Sensor_Breakout-ACS723",
+    "url": "https://github.com/sparkfun/Current_Sensor_Breakout-ACS723",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "Allegro ACS723 datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/d/0/0/5/e/ACS723-Datasheet.pdf",
+    "used_for": "supply, sensitivity, bandwidth pin"
+   },
+   {
+    "label": "SparkFun ACS723 Eagle schematic",
+    "url": "https://raw.githubusercontent.com/sparkfun/Current_Sensor_Breakout-ACS723/3778a458eb5a48f8fab10be27c9621891a34d2aa/Hardware/SparkFun_ACS723_Current_Sensor_Breakout.sch",
+    "used_for": "net names of the pads (VCC, VOUT, GND, IP+, IP-)"
+   },
+   {
+    "label": "SparkFun ACS723 schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/c/f/4/a/1/SparkFun_ACS723_Current_Sensor_Breakout.pdf",
+    "used_for": "board circuit"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_ACS723_Current_Sensor_Breakout.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The 2-pad IP+/IP- screw-terminal pads are drawn as pads; the standoff soldering points J2 and J4 carry the same current and are not modelled as pins.",
+  "code": {
+   "title": "Read current in amps",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_amps/read_amps.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-acs723-current-sensor/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-acs723-current-sensor/model.glb"
+ }
+}

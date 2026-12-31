@@ -1,0 +1,183 @@
+{
+ "id": "dfrobot-hr8833",
+ "name": "DFRobot Fermion HR8833 dual H-bridge DC motor driver (DRI0040)",
+ "category": "module",
+ "summary": "An 18 x 13 mm dual H-bridge motor driver. It drives two brushed DC motors, or one stepper, at up to 1.5 A per channel.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Logic input voltage (VCC)",
+   "3.3 V to 5 V (wiki)"
+  ],
+  [
+   "Load supply voltage (VM)",
+   "3.3 V to 10 V (wiki)"
+  ],
+  [
+   "Max continuous current",
+   "1500 mA, single channel (wiki)"
+  ],
+  [
+   "PWM speed control",
+   "Not listed as supported in the wiki's specification table (wiki)"
+  ],
+  [
+   "Max power dissipation",
+   "25 W at 75 C (wiki)"
+  ],
+  [
+   "Working temperature",
+   "-20 C to 85 C (wiki)"
+  ],
+  [
+   "Module size",
+   "18 x 13 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Logic power, 3.3 V to 5 V, or an IO port output high (wiki pin 1). Specification table: logic input voltage 3.3-5V.",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Negative power supply (wiki pin 2).",
+   "tags": []
+  },
+  {
+   "id": "IB2",
+   "name": "IB2",
+   "kind": "sig_in",
+   "text": "B channel logic input 2 (wiki pin 3).",
+   "tags": []
+  },
+  {
+   "id": "IB1",
+   "name": "IB1",
+   "kind": "sig_in",
+   "text": "B channel logic input 1 (wiki pin 4).",
+   "tags": []
+  },
+  {
+   "id": "IA2",
+   "name": "IA2",
+   "kind": "sig_in",
+   "text": "A channel logic input 2 (wiki pin 5).",
+   "tags": []
+  },
+  {
+   "id": "IA1",
+   "name": "IA1",
+   "kind": "sig_in",
+   "text": "A channel logic input 1 (wiki pin 6).",
+   "tags": []
+  },
+  {
+   "id": "VM",
+   "name": "VM",
+   "kind": "power",
+   "text": "Motor drive power, 3.3 V to 10 V (wiki pin 7; specification table: load supply voltage 3.3-10V).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    10.0
+   ]
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Negative power supply (wiki pin 8).",
+   "tags": []
+  },
+  {
+   "id": "MB1",
+   "name": "MB1",
+   "kind": "lead",
+   "text": "B output 1 (wiki pin 9). Connects to one side of motor B.",
+   "tags": []
+  },
+  {
+   "id": "MB2",
+   "name": "MB2",
+   "kind": "lead",
+   "text": "B output 2 (wiki pin 10). Connects to the other side of motor B.",
+   "tags": []
+  },
+  {
+   "id": "MA2",
+   "name": "MA2",
+   "kind": "lead",
+   "text": "A output 2 (wiki pin 11). Connects to one side of motor A.",
+   "tags": []
+  },
+  {
+   "id": "MA1",
+   "name": "MA1",
+   "kind": "lead",
+   "text": "A output 1 (wiki pin 12). Connects to the other side of motor A.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "driver",
+   "name": "HR8833 driver chip",
+   "text": "The dual H-bridge chip named in the wiki's product description. Its four outputs leave the module on the MA1, MA2, MB1 and MB2 pins."
+  }
+ ],
+ "gotchas": [
+  "The wiki's specification table has a dash for PWM speed control. Drive the inputs with digital levels, as the example does, and do not rely on PWM.",
+  "VM is the motor supply and is separate from VCC. The wiki gives 3.3 V to 10 V for VM.",
+  "The wiki gives 1500 mA as the continuous current for a single channel and 25 W at 75 C. A stalled motor can draw more, so check its stall current.",
+  "The example does not wire VM or the motors. Add a motor supply and motors before you expect the example to turn anything."
+ ],
+ "model_notes": "Module size (18 x 13 mm), voltage ranges, current, power dissipation, temperature range and the twelve pin names and numbers are from the wiki's specification table and pinout table. The PWM line is a dash in the wiki's table. The pins are placed by eye in two rows of six, following the wiki's numbering; the wiki gives a list, not a drawing, of their positions.",
+ "sources": [
+  {
+   "label": "DFRobot DRI0040 HR8833 motor driver wiki",
+   "url": "https://wiki.dfrobot.com/dri0040/",
+   "used_for": "specs (VCC 3.3 to 5 V, VM 3.3 to 10 V, 1500 mA single, PWM dash, 25 W at 75 C, -20 to 85 C, 18 x 13 mm), pinout table (1 VCC, 2 GND, 3 IB2, 4 IB1, 5 IA2, 6 IA1, 7 VM, 8 GND, 9 MB1, 10 MB2, 11 MA2, 12 MA1)"
+  }
+ ],
+ "code": {
+  "title": "Run motor A forward and back",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/run_motor_a/run_motor_a.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND_1",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "IA1",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "IA2",
+   "to": "arduino-uno-r3:D6"
+  }
+ ]
+}

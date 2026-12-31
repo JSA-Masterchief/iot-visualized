@@ -1,0 +1,149 @@
+{
+ "id": "m5-hat-bugc",
+ "name": "M5Stack Hat BugC",
+ "category": "module",
+ "summary": "A four-motor robot base for StickC with a 16340 battery holder, driven by an STM32F030F4 over I2C at 0x38.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  52.0,
+  82.5,
+  34
+ ],
+ "specs": [
+  [
+   "MCU",
+   "STM32F030F4P6"
+  ],
+  [
+   "Communication protocol",
+   "I2C:0x38"
+  ],
+  [
+   "Motor rated voltage",
+   "3.7V DC"
+  ],
+  [
+   "Motor rated speed",
+   "15000 ~ 20000rpm"
+  ],
+  [
+   "Motor rated current",
+   "50mA"
+  ],
+  [
+   "Motor stall current",
+   "70mA"
+  ],
+  [
+   "LEDs",
+   "2x RGB LED"
+  ],
+  [
+   "Product size",
+   "55 x 40 x 25mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "I2C_SDA",
+   "name": "I2C_SDA",
+   "kind": "io",
+   "text": "I2C data on the Hat-Bus (docs name it I2C_SDA).",
+   "tags": [
+    "bus pin"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "I2C_SCL",
+   "name": "I2C_SCL",
+   "kind": "sig_in",
+   "text": "I2C clock on the Hat-Bus (docs name it I2C_SCL).",
+   "tags": [
+    "bus pin"
+   ]
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V on the Hat-Bus (docs). The example takes it from the board's 3V3 pin.",
+   "tags": [
+    "bus pin"
+   ],
+   "accepts": [
+    3.3,
+    3.3
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground on the Hat-Bus.",
+   "tags": [
+    "bus pin"
+   ]
+  },
+  {
+   "id": "BAT",
+   "name": "BAT",
+   "kind": "io",
+   "text": "Battery pin on the Hat-Bus (docs name it BAT). The docs do not say which way it flows for this Hat, so the example does not wire it.",
+   "tags": [
+    "bus pin"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "mcu",
+   "name": "STM32F030F4P6",
+   "text": "The controller that drives the four motors over I2C at 0x38 (docs)."
+  },
+  {
+   "id": "motor",
+   "name": "DC geared motors (4)",
+   "text": "Four DC geared motors. The docs give the rated voltage 3.7V DC and the rated speed 15000 ~ 20000rpm."
+  }
+ ],
+ "gotchas": [
+  "The docs' PinMap lists the base's pins in one row (SDA, SCL, 3.3V, GND, BAT) but not their positions on the Hat-Bus, so the positions in this model are placed by eye.",
+  "The docs say the base has its own 16340 battery (the Includes list: 1 x 16340 battery (750mAh)). The 3.3 V pin is not the motor supply.",
+  "The docs give the address 0x38. Scan first, and do not drive the motors until the scan finds the base."
+ ],
+ "model_notes": "Overall size 55.0 x 40.0 x 25.0 mm is exact, from the docs Product Size. The Hat-Bus pin names and their front-view order are from the docs PinMap. The bus pin positions along the bottom edge are placed by eye (about 0.5 mm). The chips, the case and the parts on top are simple boxes, placed by eye. The motors and wheels are boxes placed by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Hat BugC",
+   "url": "https://docs.m5stack.com/en/hat/BugC",
+   "used_for": "Hat-Bus pin names (PinMap), I2C address, specifications and Product Size, read from this page"
+  }
+ ],
+ "code": {
+  "title": "Scan the BugC I2C address",
+  "fqbn": "esp32:esp32:esp32",
+  "libraries": [],
+  "file": "code/hat_bugc_scan/hat_bugc_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "esp32-devkitc:J2_1"
+  },
+  {
+   "pin": "GND",
+   "to": "esp32-devkitc:J3_1"
+  },
+  {
+   "pin": "I2C_SDA",
+   "to": "esp32-devkitc:J3_6"
+  },
+  {
+   "pin": "I2C_SCL",
+   "to": "esp32-devkitc:J3_3"
+  }
+ ]
+}

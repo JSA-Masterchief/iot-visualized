@@ -1,0 +1,171 @@
+{
+ "id": "sparkfun-mma8452q-qwiic",
+ "name": "MMA8452Q accelerometer (SparkFun Qwiic)",
+ "category": "sensor",
+ "summary": "A 3-axis accelerometer with 12-bit output on I2C, with two programmable interrupts for tap, orientation and motion. A good first accelerometer.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "specs": [
+  [
+   "Range",
+   "+/-2 g, +/-4 g or +/-8 g, selectable (product page)"
+  ],
+  [
+   "Resolution",
+   "12-bit and 8-bit output (product page)"
+  ],
+  [
+   "Output data rate",
+   "1.56 Hz to 800 Hz (product page)"
+  ],
+  [
+   "Supply",
+   "1.95 V to 3.6 V (product page)"
+  ],
+  [
+   "Interface voltage",
+   "1.6 V to 3.6 V (product page)"
+  ],
+  [
+   "I2C address",
+   "0x1D default (open jumper), 0x1C with the jumper closed (guide)"
+  ],
+  [
+   "Board",
+   "25.4 x 25.4 mm (Eagle file)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "3V3",
+   "name": "3.3V",
+   "kind": "power",
+   "text": "3.3 V supply in. The product page gives 1.95 V to 3.6 V.",
+   "tags": [],
+   "accepts": [
+    1.95,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": []
+  },
+  {
+   "id": "INT1",
+   "name": "INT1",
+   "kind": "sig_out",
+   "text": "Programmable interrupt 1: can indicate data ready, orientation change, tap and more (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "INT2",
+   "name": "INT2",
+   "kind": "sig_out",
+   "text": "Programmable interrupt 2: can indicate data ready, orientation change, tap and more (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "MMA8452Q",
+   "text": "The MMA8452Q from NXP: a 12-bit three-axis accelerometer with motion and orientation detection (product page)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V part (1.95 V to 3.6 V). Do not give it 5 V.",
+  "The pin labels warn that SDA and SCL voltages should not exceed the power supply (guide).",
+  "Closing the address jumper changes the address from 0x1D to 0x1C (guide).",
+  "The two interrupts can each signal data ready, orientation change, tap and more (guide); leave them unconnected if your code polls."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic_Accelerometer-MMA8452Q.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+ "sources": [
+  {
+   "label": "SparkFun product 14587: MMA8452Q accelerometer (SparkFun Qwiic)",
+   "url": "https://www.sparkfun.com/products/14587",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/qwiic-accelerometer-mma8452q-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (Qwiic_Accelerometer-MMA8452Q.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_Accelerometer_MMA8452Q/06ba5d10b21cc80587420c7c02cbcea12b0caaa2/Hardware/Qwiic_Accelerometer-MMA8452Q.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: Qwiic_Accelerometer_MMA8452Q",
+   "url": "https://github.com/sparkfun/Qwiic_Accelerometer_MMA8452Q",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "NXP MMA8452Q datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/datasheets/Sensors/Accelerometers/MMA8452Q-rev8.1.pdf",
+   "used_for": "supply range, interrupts, I2C address"
+  },
+  {
+   "label": "SparkFun Qwiic MMA8452Q schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/f/5/1/8/8/Qwiic_Accelerometer-MMA8452Q.pdf",
+   "used_for": "header pins"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

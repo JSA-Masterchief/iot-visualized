@@ -1,0 +1,153 @@
+{
+ "id": "adafruit-tcs3448",
+ "name": "TCS3448 14-channel light and color sensor (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "An ams OSRAM TCS3448 multi-spectral sensor with 14 channels and a white LED, on a STEMMA QT breakout.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "Channels",
+   "11 visible bands (about 380 nm to 800 nm), one near infrared, one clear and one flicker channel: 14 in total (product page)"
+  ],
+  [
+   "Chip",
+   "25 photodiodes, 3.1 mm x 2 mm x 1 mm package (product page)"
+  ],
+  [
+   "Flicker detection",
+   "up to 1 kHz (product page)"
+  ],
+  [
+   "Field of view",
+   "+-40° (product page)"
+  ],
+  [
+   "I2C address",
+   "0x59 (guide); the AS7343 it refreshes uses 0x39 (product page)"
+  ],
+  [
+   "Board",
+   "25.3mm x 17.7mm x 4.7mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3-5V. Give it the same voltage as your microcontroller's logic: 5V for an Arduino, 3.3V for a 3.3V board (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "GPIO",
+   "name": "GPIO",
+   "kind": "io",
+   "text": "A general-purpose open-drain pin on the chip, usable as input or output (guide).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Open-drain interrupt output (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TCS3448 sensor (Eagle file X1)",
+   "text": "The TCS3448 spectral sensor (Eagle file X1)."
+  },
+  {
+   "id": "led",
+   "name": "White LED (Eagle file LED1)",
+   "text": "The white illumination LED (Eagle file LED1), driven by the chip's LED driver (guide)."
+  },
+  {
+   "id": "regulator",
+   "name": "Voltage regulator (Eagle file U1)",
+   "text": "The onboard voltage regulator (Eagle file U1) that makes the sensor's supply from VIN."
+  }
+ ],
+ "gotchas": [
+  "Not a drop-in for the AS7343 or AS7341: the I2C address changed from 0x39 to 0x59 and you need a new driver (product page).",
+  "INT and GPIO are open-drain: GPIO can be used as an input or an output (guide).",
+  "The white LED on the front is driven by the chip's LED driver and is controlled from the library (guide).",
+  "The address is fixed at 0x59, so two boards need an I2C multiplexer."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-TCS3448-14-Channel-Light-Color-Sensor-Breakout-PCB (Adafruit TCS3448 14-Channel Light Color Sensor Breakout rev E.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes.",
+ "sources": [
+  {
+   "label": "Adafruit product 6525: Adafruit TCS3448 14-Channel Light / Color Sensor Breakout - STEMMA QT / Qwiic",
+   "url": "https://www.adafruit.com/product/6525",
+   "used_for": "14 channels, 25 photodiodes, 3.1 mm x 2 mm x 1 mm, flicker up to 1 kHz, +-40 degree field of view, address 0x59, level shifting"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit TCS3448 14-Channel Light / Color Sensor Breakout: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-tcs3448-14-channel-light-color-sensor-breakout/pinouts",
+   "used_for": "default I2C address 0x59, VIN, GND, SCL, SDA, open-drain INT and GPIO, white LED"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-TCS3448-14-Channel-Light-Color-Sensor-Breakout-PCB, Adafruit TCS3448 14-Channel Light Color Sensor Breakout rev E.brd)",
+   "url": "https://github.com/adafruit/Adafruit-TCS3448-14-Channel-Light-Color-Sensor-Breakout-PCB",
+   "used_for": "board outline, holes, the 6-pin header (labels from Eagle net names), the sensor, LED and regulator positions"
+  }
+ ],
+ "code": {
+  "title": "Find the TCS3448 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_tcs3448/find_tcs3448.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "id": "adafruit-tsl2585",
+ "name": "TSL2585 UVA and ambient light sensor (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "An ams OSRAM TSL2585 with an ambient light channel, an infrared channel and a 315-400 nm UVA channel, on a STEMMA QT breakout.",
+ "interfaces": [
+  "I2C"
+ ],
+ "specs": [
+  [
+   "Channels",
+   "ambient light, infrared and UVA (315nm-400nm) (product page)"
+  ],
+  [
+   "Gain and resolution",
+   "up to 4096x gain, 20-bit resolution (product page)"
+  ],
+  [
+   "Sampling",
+   "3 modulators, up to 14kHz fast sampling (product page)"
+  ],
+  [
+   "I2C",
+   "address 0x39 (guide); interface up to 1MHz (product page)"
+  ],
+  [
+   "Operating temperature",
+   "-30 °C to 85 °C (product page)"
+  ],
+  [
+   "Board",
+   "25.5mm x 18.0mm x 5.0mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3-5V. Give it the same voltage as your microcontroller's logic: 5V for an Arduino, 3.3V for a 3.3V board (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "SYNC",
+   "name": "SYNC",
+   "kind": "io",
+   "text": "Input that can trigger synchronous readings from an external pulse; can also be configured as an open-drain GPIO (guide).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Open-drain interrupt output; can alert you when a conversion is complete (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TSL2585 sensor (Eagle file U2)",
+   "text": "The TSL2585 light sensor (Eagle file U2, 6-pin OLGA)."
+  },
+  {
+   "id": "regulator",
+   "name": "Voltage regulator (Eagle file U1)",
+   "text": "The onboard voltage regulator (Eagle file U1) that makes the sensor's supply from VIN."
+  }
+ ],
+ "gotchas": [
+  "The ambient light channel gives counts, not lux: the product page says it is not lux calibrated (product page).",
+  "SYNC is an input that triggers synchronous readings from an external pulse; it can also be an open-drain GPIO (guide).",
+  "INT is an open-drain output that can signal a finished conversion (guide).",
+  "The chip normally runs at 1.8V power and logic; the board's regulator and level shifter handle that (product page)."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-TSL2585-Digital-UVA-and-Ambient-Light-Sensor-PCB (Adafruit TSL2585 Digital UVA and Ambient Light Sensor - STEMMA QT.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes.",
+ "sources": [
+  {
+   "label": "Adafruit product 6524: Adafruit TSL2585 Digital UVA and Ambient Light Sensor - STEMMA QT",
+   "url": "https://www.adafruit.com/product/6524",
+   "used_for": "ambient, infrared and 315-400 nm UVA channels, 4096x gain, 20-bit, 14kHz sampling, 1MHz I2C, -30 to 85 C, not lux calibrated"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit TSL2585 Digital UVA and Ambient Light Sensor: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-tsl2585-digital-uva-and-ambient-light-sensor/pinouts",
+   "used_for": "default I2C address 0x39, VIN, GND, SCL, SDA, SYNC, open-drain INT"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-TSL2585-Digital-UVA-and-Ambient-Light-Sensor-PCB, Adafruit TSL2585 Digital UVA and Ambient Light Sensor - STEMMA QT.brd)",
+   "url": "https://github.com/adafruit/Adafruit-TSL2585-Digital-UVA-and-Ambient-Light-Sensor-PCB",
+   "used_for": "board outline, holes, the 6-pin header (labels from Eagle net names), the sensor and regulator positions"
+  }
+ ],
+ "code": {
+  "title": "Find the TSL2585 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_tsl2585/find_tsl2585.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

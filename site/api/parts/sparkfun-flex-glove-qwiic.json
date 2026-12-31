@@ -1,0 +1,148 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-flex-glove-qwiic",
+  "name": "Qwiic Flex Glove Controller (SparkFun)",
+  "category": "sensor",
+  "summary": "A small board with a 12-bit ADS1015 ADC that reads a flex sensor over I2C, made to be sewn into a glove so the fragile sensor tail can be rigidly mounted.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "ADC",
+    "ADS1015, 12-bit (guide)"
+   ],
+   [
+    "Chip supply",
+    "2.0 V to 5.5 V (guide)"
+   ],
+   [
+    "Pin supply range",
+    "2.2 V to 3.6 V on the 3.3V pin (guide)"
+   ],
+   [
+    "I2C address",
+    "0x48 default; 0x49, 0x4A, 0x4B by jumper (guide)"
+   ],
+   [
+    "Sample rate",
+    "128 Hz to 3.3 kHz (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "3V3",
+    "name": "3.3V",
+    "kind": "power",
+    "text": "3.3 V supply in; the guide says it should be between 2.2 V and 3.6 V.",
+    "tags": [],
+    "accepts": [
+     2.2,
+     3.6
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "ADS1015",
+    "text": "The ADS1015 from Texas Instruments: a 12-bit I2C analog to digital converter (guide)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "The product is retired from SparkFun's catalog (product page), so this is for reference or for people who own one.",
+   "It reads a flex sensor only if you solder one on. The flex sensor's fragile bend point must not be creased where it meets the board (guide).",
+   "The address is picked by wiring the ADDR jumper to GND, VCC, SDA or SCL (0x48, 0x49, 0x4A, 0x4B). Four boards fill every address of the ADS1015 (guide).",
+   "The I2C lines have pull-up resistors on the board (a jumper on the back); cut it if several boards share one bus (guide)."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 14666: Qwiic Flex Glove Controller (SparkFun)",
+    "url": "https://www.sparkfun.com/products/14666",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/qwiic-flex-glove-controller-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (Qwiic Flex Glove Controller.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_Flex_Glove_Controller/98ef9c0e35209480c9cf1f5288c5c7142c99c8d5/Hardware/Qwiic%20Flex%20Glove%20Controller.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: Qwiic_Flex_Glove_Controller",
+    "url": "https://github.com/sparkfun/Qwiic_Flex_Glove_Controller",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "TI ADS1015 datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/1/8/1/0/d/ads1015.pdf",
+    "used_for": "the ADC chip"
+   },
+   {
+    "label": "SparkFun Qwiic Flex Glove Controller schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/c/b/9/4/7/SparkFun_Qwiic_Flex_Glove_Controller.pdf",
+    "used_for": "header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic Flex Glove Controller.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The flex sensor solder pads and sewing holes are exact positions but are not modelled as pins.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-flex-glove-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-flex-glove-qwiic/model.glb"
+ }
+}

@@ -1,0 +1,428 @@
+{
+ "id": "arduino-uno-wifi-rev2",
+ "name": "Arduino UNO WiFi Rev2",
+ "category": "board",
+ "summary": "An Uno-format board with an ATmega4809, a Wi-Fi and Bluetooth module and a motion sensor, at 5 V logic and with the Uno's shield-compatible headers.",
+ "interfaces": [
+  "Wi-Fi",
+  "Bluetooth",
+  "USB",
+  "UART",
+  "I2C",
+  "SPI",
+  "ADC",
+  "PWM"
+ ],
+ "logic_v": 5.0,
+ "max_input_v": 5.0,
+ "camera": [
+  0,
+  -10,
+  120
+ ],
+ "specs": [
+  [
+   "Microcontroller",
+   "ATmega4809 (store page, tech specs)"
+  ],
+  [
+   "Operating voltage",
+   "5 V (store page)"
+  ],
+  [
+   "Input voltage",
+   "7 to 12 V (pinout PDF); 6 to 20 V recommended on the store page"
+  ],
+  [
+   "Current",
+   "20 mA per I/O pin recommended, 40 mA maximum (pinout PDF); 50 mA on the 3.3 V pin (store page)"
+  ],
+  [
+   "Memory",
+   "48 KB flash and 6,144 bytes SRAM (store page)"
+  ],
+  [
+   "Clock",
+   "16 MHz (store page)"
+  ],
+  [
+   "Size",
+   "68.6 x 53.4 mm (store page and Eagle file)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "mcu",
+   "name": "ATmega4809",
+   "text": "The main microcontroller. It runs your sketch at 5 V and 16 MHz."
+  },
+  {
+   "id": "wifi",
+   "name": "NINA-W132 module",
+   "text": "The u-blox Wi-Fi and Bluetooth module (u-blox NINA-W13). The main chip talks to it over a serial link (NINA TX and RX pins that are not on the headers)."
+  },
+  {
+   "id": "usbchip",
+   "name": "ATmega32U4 USB bridge",
+   "text": "The chip that connects the USB port to the ATmega4809 for programming and serial."
+  },
+  {
+   "id": "crypto",
+   "name": "ECC608 crypto chip",
+   "text": "A secure element for storing keys and certificates."
+  },
+  {
+   "id": "usb",
+   "name": "USB-B connector",
+   "text": "Power and programming (USB-B, as on the Uno R3)."
+  },
+  {
+   "id": "jack",
+   "name": "DC power jack",
+   "text": "The barrel jack for the 7 to 12 V supply."
+  },
+  {
+   "id": "reset",
+   "name": "Reset button",
+   "text": "Resets the board."
+  },
+  {
+   "id": "rgb",
+   "name": "RGB LED",
+   "text": "A three-colour LED controlled by the Wi-Fi module, not by a header pin (pinout PDF: 'Controlled by NINA')."
+  }
+ ],
+ "gotchas": [
+  "Pins D11, D12 and D13 are plain digital pins here, not the hardware SPI pins. SPI comes out on the 6-pin SPI header (PC0 to PC2), so shields that rely on D11 to D13 for SPI will not work.",
+  "SDA and SCL are their own pins (digital pins 20 and 21) and are separate from A4 and A5, which are plain analog inputs on this board.",
+  "Only D3, D5, D6, D9 and D10 have PWM, the same as the Uno R3 (digitalPinHasPWM).",
+  "The built-in LED is on pin 25 (PD6) and is not on a header pin. D13 is an ordinary pin with no LED.",
+  "The RGB LED is controlled by the Wi-Fi module, so a sketch cannot drive it directly."
+ ],
+ "model_notes": "Exact: the board bounding box 68.58 x 53.34 mm, the four 3.0 mm holes, the two digital header rows (JDIGITAL: 8 and 10 pins) and the analog row (JANALOG: 8 power and 6 analog pins), and the position and pad size of the ATmega4809, NINA-W132, ATmega32U4, ECC608, RGB LED, USB-B connector, DC jack and reset button: from Arduino's Eagle file UNOWiFiREV2V4.0.brd. Pin names and order from the full pinout PDF. Approximate: heights of every box; the outline is drawn as a rectangle (the Eagle file gives only its bounding box, and the real board has chamfered corners).",
+ "sources": [
+  {
+   "label": "Arduino UNO WiFi Rev2 full pinout (PDF)",
+   "url": "https://docs.arduino.cc/resources/pinouts/ABX00021-full-pinout.pdf",
+   "used_for": "header pin names and order, port pin of every pin, RGB LED controlled by NINA, VIN 7-12 V, 40 mA / 20 mA recommended per pin"
+  },
+  {
+   "label": "Arduino UNO WiFi Rev2 store page (tech specs)",
+   "url": "https://store.arduino.cc/products/arduino-uno-wifi-rev2",
+   "used_for": "operating voltage 5 V, input 6-20 V, 20 mA per pin, 50 mA on 3.3 V, 48 KB flash, 6144 bytes SRAM, 16 MHz, size 68.6 x 53.4 mm"
+  },
+  {
+   "label": "Arduino UNO WiFi Rev2 Eagle file (UNOWiFiREV2V4.0.brd)",
+   "url": "https://content.arduino.cc/assets/UNOWiFiREV2-reference.zip",
+   "used_for": "outline, holes, header pads, chip and connector positions"
+  },
+  {
+   "label": "ArduinoCore-megaavr 1.8.8 variants/uno2018/pins_arduino.h",
+   "url": "https://github.com/arduino/ArduinoCore-megaavr/blob/1.8.8/variants/uno2018/pins_arduino.h",
+   "used_for": "Arduino pin to port map, PWM pins (3, 5, 6, 9, 10), SDA 20 and SCL 21, SPI on PC0 to PC2, LED_BUILTIN 25"
+  }
+ ],
+ "code": {
+  "title": "Blink the built-in LED and scan I2C",
+  "fqbn": "arduino:megaavr:uno2018",
+  "libraries": [],
+  "file": "code/unowifi_blink_scan/unowifi_blink_scan.ino"
+ },
+ "pins": [
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "gpio",
+   "text": "Digital pin 0, ATmega4809 PC5. Can raise an interrupt (the core declares 48 external interrupts). Serial1 RX. 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin D0"
+   ]
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "gpio",
+   "text": "Digital pin 1, ATmega4809 PC4. Can raise an interrupt (the core declares 48 external interrupts). Serial1 TX. 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin D1"
+   ]
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "gpio",
+   "text": "Digital pin 2, ATmega4809 PA0. Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin D2"
+   ]
+  },
+  {
+   "id": "D3",
+   "name": "D3",
+   "kind": "gpio",
+   "text": "Digital pin 3, ATmega4809 PF5. PWM output (digitalPinHasPWM). Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin D3"
+   ]
+  },
+  {
+   "id": "D4",
+   "name": "D4",
+   "kind": "gpio",
+   "text": "Digital pin 4, ATmega4809 PC6. Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin D4"
+   ]
+  },
+  {
+   "id": "D5",
+   "name": "D5",
+   "kind": "gpio",
+   "text": "Digital pin 5, ATmega4809 PB2. PWM output (digitalPinHasPWM). Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin D5"
+   ]
+  },
+  {
+   "id": "D6",
+   "name": "D6",
+   "kind": "gpio",
+   "text": "Digital pin 6, ATmega4809 PF4. PWM output (digitalPinHasPWM). Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin D6"
+   ]
+  },
+  {
+   "id": "D7",
+   "name": "D7",
+   "kind": "gpio",
+   "text": "Digital pin 7, ATmega4809 PA1. Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin D7"
+   ]
+  },
+  {
+   "id": "D8",
+   "name": "D8",
+   "kind": "gpio",
+   "text": "Digital pin 8, ATmega4809 PE3. Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin D8"
+   ]
+  },
+  {
+   "id": "D9",
+   "name": "D9",
+   "kind": "gpio",
+   "text": "Digital pin 9, ATmega4809 PB0. PWM output (digitalPinHasPWM). Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin D9"
+   ]
+  },
+  {
+   "id": "D10",
+   "name": "D10",
+   "kind": "gpio",
+   "text": "Digital pin 10, ATmega4809 PB1. PWM output (digitalPinHasPWM). Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin D10"
+   ]
+  },
+  {
+   "id": "D11",
+   "name": "D11",
+   "kind": "gpio",
+   "text": "Digital pin 11, ATmega4809 PE0. Can raise an interrupt (the core declares 48 external interrupts). Not a hardware SPI pin on this board (SPI is on the SPI header). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin D11"
+   ]
+  },
+  {
+   "id": "D12",
+   "name": "D12",
+   "kind": "gpio",
+   "text": "Digital pin 12, ATmega4809 PE1. Can raise an interrupt (the core declares 48 external interrupts). Not a hardware SPI pin on this board (SPI is on the SPI header). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin D12"
+   ]
+  },
+  {
+   "id": "D13",
+   "name": "D13",
+   "kind": "gpio",
+   "text": "Digital pin 13, ATmega4809 PE2. Can raise an interrupt (the core declares 48 external interrupts). Not a hardware SPI pin on this board (SPI is on the SPI header). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin D13"
+   ]
+  },
+  {
+   "id": "GND_3",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin GND_3"
+   ]
+  },
+  {
+   "id": "AREF",
+   "name": "AREF",
+   "kind": "analog",
+   "text": "Analog reference input (PD7, VREF). Do not apply more than 5 V.",
+   "tags": [
+    "pin AREF"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "gpio",
+   "text": "SDA, ATmega4809 PA2. Can raise an interrupt (the core declares 48 external interrupts). The default I2C data line (Wire). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin SDA"
+   ]
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "gpio",
+   "text": "SCL, ATmega4809 PA3. Can raise an interrupt (the core declares 48 external interrupts). The default I2C clock line (Wire). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin SCL"
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected.",
+   "tags": [
+    "pin NC"
+   ]
+  },
+  {
+   "id": "IOREF",
+   "name": "IOREF",
+   "kind": "power",
+   "text": "Tells shields the board's logic voltage: 5 V on this board.",
+   "tags": [
+    "pin IOREF"
+   ],
+   "volts": 5.0
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "ctl",
+   "text": "Active-low reset. Pull it to ground to reset the board.",
+   "tags": [
+    "pin RESET"
+   ]
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V output. The store page gives 50 mA for this pin. Do not feed power into it.",
+   "tags": [
+    "pin 3V3"
+   ],
+   "volts": 3.3
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V rail, output when the board is powered through USB or VIN.",
+   "tags": [
+    "pin 5V"
+   ],
+   "volts": 5.0
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin GND_1"
+   ]
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin GND_2"
+   ]
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Input to the board's regulator: 7 to 12 V (pinout PDF); the store page recommends 6 to 20 V. Use 7 to 12 V.",
+   "tags": [
+    "pin VIN"
+   ],
+   "accepts": [
+    7.0,
+    12.0
+   ]
+  },
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "analog",
+   "text": "Analog input A0 (digital pin 14), ATmega4809 PD0. Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin A0"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "analog",
+   "text": "Analog input A1 (digital pin 15), ATmega4809 PD1. Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin A1"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "analog",
+   "text": "Analog input A2 (digital pin 16), ATmega4809 PD2. Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin A2"
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "A3",
+   "kind": "analog",
+   "text": "Analog input A3 (digital pin 17), ATmega4809 PD3. Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin A3"
+   ]
+  },
+  {
+   "id": "A4",
+   "name": "A4",
+   "kind": "analog",
+   "text": "Analog input A4 (digital pin 18), ATmega4809 PD4. Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin A4"
+   ]
+  },
+  {
+   "id": "A5",
+   "name": "A5",
+   "kind": "analog",
+   "text": "Analog input A5 (digital pin 19), ATmega4809 PD5. Can raise an interrupt (the core declares 48 external interrupts). 5 V logic. Do not drive it above 5 V.",
+   "tags": [
+    "pin A5"
+   ]
+  }
+ ]
+}

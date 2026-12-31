@@ -1,0 +1,137 @@
+{
+ "id": "m5-unit-ain4-20ma",
+ "name": "M5Stack Unit AIN4-20mA",
+ "category": "sensor",
+ "summary": "A single-channel 4 to 20 mA current input unit with an isolation amplifier, read over I2C at 0x55.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  52.8,
+  84.0,
+  34
+ ],
+ "specs": [
+  [
+   "MCU",
+   "STM32G030F6P6"
+  ],
+  [
+   "Signal isolation chip",
+   "HCNR200"
+  ],
+  [
+   "Op-amp chip",
+   "SGM321YC5/TR"
+  ],
+  [
+   "Communication interface",
+   "I2C @0x55"
+  ],
+  [
+   "IN+ and IN- input impedance (typical)",
+   "200Ω"
+  ],
+  [
+   "Product size",
+   "56.0 x 24.0 x 11.3mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give the port's 5V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (yellow wire). Connect it to your board's SDA.",
+   "tags": [
+    "yellow wire"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (white wire). Connect it to your board's SCL.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "The 4-wire cable socket for the port."
+  },
+  {
+   "id": "isolator",
+   "name": "HCNR200 isolation amplifier",
+   "text": "The isolation amplifier that separates the sensor input from the I2C side (docs: Signal Isolation Chip HCNR200)."
+  },
+  {
+   "id": "terminal",
+   "name": "Input terminal (HT3.96-4P)",
+   "text": "The 4-pole terminal for the sensor signal (IN+, IN-) and the 24 V supply for a passive sensor (docs). Its poles are not all named on the page, so they are not modelled."
+  }
+ ],
+ "gotchas": [
+  "The docs' Learn section says a passive current sensor needs a DC 24V power supply on the input, and an active sensor does not. Set the jumper cap as the docs' figure shows.",
+  "The docs say the unit supports 2-wire and 4-wire sensors, switched by three jumper caps (the Includes list gives 3 x Jumper Cap).",
+  "The docs give the address 0x55. The sketch only scans, because the docs page has no register map."
+ ],
+ "model_notes": "Overall size 56.0 x 24.0 x 11.3 mm is exact, from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The case, the connector and the extra parts are placed by eye. The terminal's poles are not modelled. The isolator and the terminal are boxes placed by eye. [W9 review] Connector and mounting redone from the M5Stack docs size drawings (Unit ADC and Unit Relay): the HY2.0-4P Grove socket opens on the end face (housing 10 mm wide, 5.2 mm high), here in the red of PORT.A as in the docs product images, with the four pins on the 2.0 mm pitch of the connector; pin anchors sit in the socket opening, in the same black/red/yellow/white order as before. Two 5 mm LEGO holes 16 mm apart and 12 mm from the connector end are cut through the case (read on the ADC and Relay drawings; assumed the same on every 24 mm wide Unit of 32 mm or more). Case corners are rounded roughly; heights of the parts on top are still by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit AIN4-20mA",
+   "url": "https://docs.m5stack.com/en/unit/Unit_AIN4-20mA",
+   "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+  }
+ ],
+ "code": {
+  "title": "Scan the AIN4-20mA I2C address",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/ain4_20ma_scan/ain4_20ma_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

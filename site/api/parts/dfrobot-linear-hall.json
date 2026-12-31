@@ -1,0 +1,122 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-linear-hall",
+  "name": "DFRobot Gravity linear Hall sensor (DFR1132)",
+  "category": "sensor",
+  "summary": "A 27 x 32 mm linear Hall sensor with an analog output and an on-board LED. It reads magnetic field strength up to plus or minus 1200 gauss.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.3 V to 5 V (wiki)"
+   ],
+   [
+    "Power supply current",
+    "4.2 to 8 mA (wiki)"
+   ],
+   [
+    "Magnetic field range",
+    "+/-1200 GS (wiki)"
+   ],
+   [
+    "Onboard indicator",
+    "LED (wiki)"
+   ],
+   [
+    "Detection distance",
+    "less than 1 cm; depends on the field strength and direction (wiki)"
+   ],
+   [
+    "Data type",
+    "Analog (wiki)"
+   ],
+   [
+    "Interface type",
+    "PH2.0-3P (wiki)"
+   ],
+   [
+    "Dimensions",
+    "27 x 32 mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SIG",
+    "name": "A",
+    "kind": "analog",
+    "text": "Output signal, analog (wiki pin 1, Output Signal). The voltage follows the magnetic field strength.",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power supply (positive), 3.3 V to 5 V (wiki pin 2; specification table: operating voltage 3.3~5V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Power supply (negative) (wiki pin 3).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "Linear Hall chip",
+    "text": "The Hall-effect chip that gives an analog voltage for the field strength. The wiki gives a range of plus or minus 1200 gauss."
+   },
+   {
+    "id": "indicator_led",
+    "name": "Indicator LED",
+    "text": "The on-board LED (wiki: LED). The wiki gives no rule for when it lights."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives less than 1 cm as the detection distance, and the figure depends on the field strength and direction. Test with your magnet first.",
+   "The wiki gives plus or minus 1200 gauss as the range. A stronger magnet gives a reading at the end of the scale, not more detail.",
+   "The wiki gives 3.3 V to 5 V for the supply, so the Uno's 5 V pin is inside the range.",
+   "The wiki gives no volt-to-gauss formula. The sketch prints volts only."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR1132 linear Hall sensor wiki",
+    "url": "https://wiki.dfrobot.com/dfr1132/",
+    "used_for": "specs (3.3 to 5 V, 4.2 to 8 mA, +/-1200 GS, LED, less than 1 cm, analog, PH2.0-3P, 27 x 32 mm), pinout table (1 A output signal, 2 VCC, 3 GND)"
+   }
+  ],
+  "model_notes": "Board size (27 x 32 mm), supply range, current, field range, detection distance, the analog output, the connector and the three pin names and numbers are from the wiki's specification table and pinout table. The chip, LED and connector are simple shapes placed by eye.",
+  "code": {
+   "title": "Print the Hall sensor voltage on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_hall/read_hall.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-linear-hall/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-linear-hall/model.glb"
+ }
+}

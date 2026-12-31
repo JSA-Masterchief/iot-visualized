@@ -1,0 +1,179 @@
+{
+ "id": "waveshare-2-42-oled-module",
+ "name": "Waveshare 2.42 inch OLED module (SSD1309, 128 x 64)",
+ "category": "display",
+ "summary": "A 2.42 inch white OLED, 128 x 64 pixels, with a 4-wire SPI default and an I2C option. The SSD1309 controller is on the module.",
+ "interfaces": [
+  "SPI",
+  "I2C"
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3V / 5V (wiki)"
+  ],
+  [
+   "Communication interface",
+   "4-wire SPI (default) / I2C (wiki)"
+  ],
+  [
+   "Driver chip",
+   "SSD1309 (wiki)"
+  ],
+  [
+   "Resolution",
+   "128 x 64 pixels (wiki)"
+  ],
+  [
+   "Display size",
+   "55.01 x 27.49 mm (wiki)"
+  ],
+  [
+   "Pixel size",
+   "0.4 x 0.4 mm (wiki)"
+  ],
+  [
+   "Module size",
+   "61.50 x 39.50 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "3.3V/5V power input (wiki pinout table).",
+   "tags": [
+    "3.3 V / 5 V input"
+   ],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "DIN",
+   "name": "DIN",
+   "kind": "sig_in",
+   "text": "SPI data input. In I2C mode this pin is SDA (wiki).",
+   "tags": [
+    "SPI MOSI"
+   ]
+  },
+  {
+   "id": "CLK",
+   "name": "CLK",
+   "kind": "sig_in",
+   "text": "SPI clock input. In I2C mode this pin is SCL (wiki).",
+   "tags": [
+    "SPI SCK"
+   ]
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "Chip selection, low active (wiki).",
+   "tags": [
+    "SPI CS"
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "kind": "nc",
+   "text": "Not connected (wiki pinout table).",
+   "tags": []
+  },
+  {
+   "id": "DC",
+   "name": "DC",
+   "kind": "sig_in",
+   "text": "Data/command: low for command, high for data (wiki).",
+   "tags": [
+    "D/C"
+   ]
+  },
+  {
+   "id": "ADDR",
+   "name": "Address",
+   "kind": "sig_in",
+   "text": "I2C address selection in I2C mode (wiki pinout table).",
+   "tags": [
+    "I2C address"
+   ]
+  },
+  {
+   "id": "RST",
+   "name": "RES",
+   "kind": "sig_in",
+   "text": "Reset, low active (wiki labels it RES).",
+   "tags": [
+    "reset"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "display",
+   "name": "Display panel",
+   "text": "The display panel (glass, drawn as a box placed by eye)."
+  }
+ ],
+ "gotchas": [
+  "The wiki's default bus is 4-wire SPI. Switching to I2C changes what DIN, CLK and DC do, so set the module's bus before you wire.",
+  "The panel is large: the wiki's module size (61.50 x 39.50 mm) is about three times the 1.54 inch module's, so check the mounting space.",
+  "The wiki's FAQ sets the 2.42 inch OLED's full-on current at about 196 mA at 3.3 V (wiki FAQ). Power it from a supply that can deliver that."
+ ],
+ "model_notes": "Module outline and display area are exact from the wiki. The nine pins are drawn in the wiki's table order at 2.54 mm pitch, a model choice. The board thickness (1.6 mm) is a typical value. The wiring example uses SPI.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: 2.42inch OLED Module",
+   "url": "https://www.waveshare.com/wiki/2.42inch_OLED_Module",
+   "used_for": "parameters (3.3V/5V, 4-wire SPI default / I2C, SSD1309, 128 x 64, display 55.01 x 27.49 mm, module 61.50 x 39.50 mm), pinout table, FAQ current 196 mA"
+  }
+ ],
+ "code": {
+  "title": "Pulse the OLED reset (wiring check)",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/spi_reset_check/spi_reset_check.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "DIN",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "CLK",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "DC",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "RST",
+   "to": "arduino-uno-r3:D8"
+  }
+ ]
+}

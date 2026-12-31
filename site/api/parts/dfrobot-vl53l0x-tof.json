@@ -1,0 +1,141 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-vl53l0x-tof",
+  "name": "DFRobot Gravity VL53L0X time-of-flight distance sensor (SEN0245)",
+  "category": "sensor",
+  "summary": "A small laser time-of-flight distance sensor on a Gravity I2C lead. It measures from 30 to 2000 mm with a 940 nm infrared emitter.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Power supply",
+    "3.3 V to 5 V DC (wiki)"
+   ],
+   [
+    "Operating voltage",
+    "2.8 V (wiki)"
+   ],
+   [
+    "Infrared emitter",
+    "940 nm (wiki)"
+   ],
+   [
+    "Range",
+    "30 to 2000 mm (wiki)"
+   ],
+   [
+    "Field of view",
+    "25 degrees (wiki)"
+   ],
+   [
+    "Ranging accuracy",
+    "+/-3 % (wiki)"
+   ],
+   [
+    "Sampling time",
+    "30 ms or less (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "-20 to 70 C (wiki)"
+   ],
+   [
+    "Interface",
+    "Gravity-I2C (wiki)"
+   ],
+   [
+    "Product size",
+    "0.79 x 0.87 in (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "io",
+    "text": "I2C data (wiki pin 1, green wire, 'D' = DATA).",
+    "tags": []
+   },
+   {
+    "id": "C",
+    "name": "C",
+    "kind": "io",
+    "text": "I2C clock (wiki pin 2, blue wire, 'C' = CLK).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground (wiki pin 3, black wire, '-' = GND).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power, 3.3 V to 5 V DC (wiki pin 4, red wire, '+' = VCC; specification table: 3.3-5V DC).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "VL53L0X ranging chip",
+    "text": "The time-of-flight chip named in the wiki title. It sends a 940 nm pulse and times the return; the wiki gives a 25 degree field of view."
+   },
+   {
+    "id": "window",
+    "name": "Optical window",
+    "text": "The clear window the emitter and detector look through. Drawn as a simple box; the wiki gives no drawing of it."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives a range of 30 to 2000 mm and a field of view of 25 degrees. Objects outside the cone are not seen.",
+   "The wiki gives 2.8 V as the operating voltage and 3.3 to 5 V as the supply. Use the supply range for the board's power.",
+   "The wiki lists GPIO1 as an interrupt output pin and XSHUT as a shutdown pin. Neither is on the four-wire lead, so this example does not use them.",
+   "The wiki gives the wire colours green for D, blue for C, black for GND and red for VCC. Check the colours against your cable before you wire it."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "C",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0245 VL53L0X wiki",
+    "url": "https://wiki.dfrobot.com/sen0245/",
+    "used_for": "specs (3.3 to 5 V DC, 2.8 V, 940 nm, 30 to 2000 mm, 25 degree FOV, +/-3 %, 30 ms, -20 to 70 C, Gravity-I2C, 0.79 x 0.87 in), pinout table (1 green D, 2 blue C, 3 black GND, 4 red VCC)"
+   }
+  ],
+  "model_notes": "The supply range, operating voltage, emitter wavelength, range, field of view, accuracy, sampling time, temperature range and the four wire names and order are from the wiki's specification and pinout tables. The board size is converted from the wiki's inches. The chip, window and emitter are simple shapes placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_i2c/scan_i2c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-vl53l0x-tof/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-vl53l0x-tof/model.glb"
+ }
+}

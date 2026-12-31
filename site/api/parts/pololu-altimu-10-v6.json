@@ -1,0 +1,150 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pololu-altimu-10-v6",
+  "name": "AltIMU-10 v6 gyro, accelerometer, compass and altimeter (Pololu)",
+  "category": "sensor",
+  "summary": "Ten degrees of freedom on a 1.0 x 0.5 in board: LSM6DSO gyro and accelerometer, LIS3MDL compass and LPS22DF barometer on one I2C bus.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Supply (VIN)",
+    "2.5 V to 5.5 V (product page)"
+   ],
+   [
+    "Supply current",
+    "5 mA (product page)"
+   ],
+   [
+    "Barometer",
+    "24-bit pressure reading, 260 mbar to 1260 mbar (26 kPa to 126 kPa) (product page)"
+   ],
+   [
+    "I2C addresses (default / SA0 low)",
+    "LSM6DSO 1101011b / 1101010b; LIS3MDL 0011110b / 0011100b; LPS22DF 1011101b / 1011100b (product page)"
+   ],
+   [
+    "Board",
+    "1.0 in x 0.5 in x 0.1 in (25 x 13 mm x 3 mm) (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "Level-shifted I2C clock line: HIGH is VIN, LOW is 0 V (product page).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "Level-shifted I2C data line: HIGH is VIN, LOW is 0 V (product page).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (0 V). Your I2C controller must share it (product page).",
+    "tags": []
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Main power supply, 2.5 V to 5.5 V (product page).",
+    "tags": [],
+    "accepts": [
+     2.5,
+     5.5
+    ]
+   },
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Regulated 3.3 V output (about 150 mA) when VIN is above 3.3 V. With VIN left open it can instead be fed 2.5 V to 3.3 V directly. Never feed VDD while VIN is connected, never above 3.6 V (product page).",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "SA0",
+    "name": "SA0",
+    "kind": "sig_in",
+    "text": "3.3 V-logic input that sets the I2C addresses of all three ICs; pulled high through 10 kOhm. Not level-shifted, not 5 V-tolerant (product page).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "gyro_accel",
+    "name": "LSM6DSO gyro and accelerometer",
+    "text": "ST's three-axis accelerometer and gyro (product page)."
+   },
+   {
+    "id": "mag",
+    "name": "LIS3MDL magnetometer",
+    "text": "ST's three-axis compass sensor (product page)."
+   },
+   {
+    "id": "baro",
+    "name": "LPS22DF barometer",
+    "text": "ST's absolute pressure sensor for altitude estimates (product page)."
+   }
+  ],
+  "gotchas": [
+   "The CS, data-ready and interrupt pins of the three chips are not broken out, so there is no SPI on the AltIMU-10 v6 (product page).",
+   "One SA0 pad switches all three addresses at once, so you can fit only two AltIMU boards on one bus (product page).",
+   "Never supply voltage to VDD while VIN is connected, and never more than 3.6 V."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pololu product 2863: AltIMU-10 v6",
+    "url": "https://www.pololu.com/product/2863",
+    "used_for": "pin table, ranges, addresses, size"
+   },
+   {
+    "label": "Pololu product 2863: specs page",
+    "url": "https://www.pololu.com/product/2863/specs",
+    "used_for": "board size, weight, key specs table"
+   },
+   {
+    "label": "Pololu AltIMU-10 v6 pinout picture (0J12185)",
+    "url": "https://a.pololu-files.com/picture/0J12185.1200.jpg",
+    "used_for": "pin names and order"
+   }
+  ],
+  "model_notes": "Pin names and order come from Pololu's pinout picture (0J12185): five holes in a column (SCL, SDA, GND, VIN, VDD) and SA0 in a second column beside GND, same as the MinIMU-9 v6. Size 1.0 x 0.5 in is from the product page. The three sensors are placed by eye: approximate.",
+  "code": {
+   "title": "I2C bus scan",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/i2c_scan/i2c_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-altimu-10-v6/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-altimu-10-v6/model.glb"
+ }
+}

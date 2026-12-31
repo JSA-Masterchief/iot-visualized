@@ -1,0 +1,231 @@
+{
+ "id": "adafruit-qt-py-samd21",
+ "name": "Adafruit QT Py SAMD21",
+ "category": "board",
+ "summary": "A tiny castellated board with a SAMD21 microcontroller, USB-C, a NeoPixel and a STEMMA QT / Qwiic I2C connector, at 3.3 V logic.",
+ "interfaces": [
+  "USB",
+  "UART",
+  "I2C",
+  "SPI",
+  "ADC",
+  "DAC",
+  "PWM"
+ ],
+ "logic_v": 3.3,
+ "max_input_v": 3.3,
+ "camera": [
+  0,
+  10,
+  30
+ ],
+ "specs": [
+  [
+   "Processor",
+   "ATSAMD21E 32-bit Arm Cortex-M0+ at 48 MHz (product page and learn guide)"
+  ],
+  [
+   "Memory",
+   "256 KB flash (learn guide); room for an optional 2 MB SPI flash chip on the back"
+  ],
+  [
+   "Power",
+   "USB-C; the 3.3 V regulator supplies 500 mA (Adafruit learn guide)"
+  ],
+  [
+   "Pin current",
+   "Default drive about 2 mA out / 2.5 mA in, up to 7 mA out / 10 mA in with the high-drive setting (SAM D21 data sheet, Table 37-15)"
+  ],
+  [
+   "Connector",
+   "STEMMA QT / Qwiic 4-pin JST-SH on the same I2C bus as the SDA and SCL pads (learn guide)"
+  ],
+  [
+   "Board",
+   "17.78 x 20.7 mm, two rows of 7 pads at 2.54 mm pitch (Eagle file)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "mcu",
+   "name": "ATSAMD21E microcontroller",
+   "text": "The main processor, an Arm Cortex-M0+ at 48 MHz."
+  },
+  {
+   "id": "usb",
+   "name": "USB-C",
+   "text": "Power, programming and the serial port."
+  },
+  {
+   "id": "qt",
+   "name": "STEMMA QT connector",
+   "text": "A 4-pin JST-SH I2C connector wired to the SDA and SCL pads, for Qwiic and STEMMA QT sensors."
+  },
+  {
+   "id": "reset",
+   "name": "Reset button",
+   "text": "Restarts the chip; double-tap for the bootloader."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V board. A 5 V signal on any I/O pin can damage the chip: use a level shifter for 5 V devices.",
+  "SDA and SCL have no pull-up resistors on the board (Adafruit learn guide): add 2.2 K to 10 K pull-ups to 3.3 V if your sensor breakout does not have them.",
+  "The same I2C bus comes out on the SDA and SCL pads and on the STEMMA QT connector; the sensor breakouts carry the pull-ups (learn guide).",
+  "There is no plain LED: LED_BUILTIN exists in the core but the board has only a NeoPixel (on Arduino pin 11, powered through pin 12).",
+  "Only A0 is a true analog output (the DAC)."
+ ],
+ "model_notes": "Exact: the board outline 17.78 x 20.7 mm, both 7-pad rows (2.54 mm pitch, 15.24 mm apart) and the positions of the chip, STEMMA QT connector and button: from Adafruit's Eagle file. Pin names come from the net names in the file, checked against Adafruit's pinout diagram. The half-hole castellations on the edge are the same signals as the through-hole pads and are not drawn. Approximate: heights.",
+ "sources": [
+  {
+   "label": "Adafruit product 4600: QT Py SAMD21",
+   "url": "https://www.adafruit.com/product/4600",
+   "used_for": "SAMD21 chip, STEMMA QT connector, reset button, USB-C, optional 2 MB flash"
+  },
+  {
+   "label": "Adafruit learn guide: QT Py SAMD21 pinouts",
+   "url": "https://learn.adafruit.com/adafruit-qt-py/pinouts",
+   "used_for": "3V 500 mA, 5V pin, A0 DAC, I2C pins, no I2C pull-ups, 256 KB flash, GD25Q16 pads"
+  },
+  {
+   "label": "Adafruit Adafruit QT Py.brd (Eagle PCB file)",
+   "url": "https://github.com/adafruit/Adafruit-QT-Py-PCB/blob/master/Adafruit%20QT%20Py.brd",
+   "used_for": "outline, holes, header pad positions and net names"
+  }
+ ],
+ "code": {
+  "title": "Scan I2C on the default Wire pins",
+  "fqbn": "adafruit:samd:adafruit_qtpy_m0",
+  "libraries": [],
+  "file": "code/samd_i2c_scan/samd_i2c_scan.ino"
+ },
+ "pins": [
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "analog",
+   "text": "Analog input A0 (Arduino pin 0), SAMD21 PA02. ADC input AIN[0] (variant.cpp). It is also the DAC output (DAC0), the chip's only true analog output. External interrupt line 2 (variant.cpp). Capacitive touch capable (learn guide). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A0"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "analog",
+   "text": "Analog input A1 (Arduino pin 1), SAMD21 PA03. ADC input AIN[1] (variant.cpp). External interrupt line 3 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A1"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "analog",
+   "text": "Analog input A2 (Arduino pin 2), SAMD21 PA04. ADC input AIN[4] (variant.cpp). PWM output (PWM0_CH0 in variant.cpp). External interrupt line 4 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A2"
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "A3",
+   "kind": "analog",
+   "text": "Analog input A3 (Arduino pin 3), SAMD21 PA05. ADC input AIN[5] (variant.cpp). PWM output (PWM0_CH1 in variant.cpp). External interrupt line 5 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A3"
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "gpio",
+   "text": "SDA (Arduino pin 4), SAMD21 PA16. PWM output (PWM2_CH0 in variant.cpp). External interrupt line 0 (variant.cpp). It is the default I2C data line (Wire SDA) (variant.h). Also the data line of the STEMMA QT connector: the same bus as the connector (no analog on this pin, learn guide). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin SDA"
+   ]
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "gpio",
+   "text": "SCL (Arduino pin 5), SAMD21 PA17. PWM output (PWM2_CH1 in variant.cpp). External interrupt line 1 (variant.cpp). It is the default I2C clock line (Wire SCL) (variant.h). Also the clock line of the STEMMA QT connector (no analog on this pin, learn guide). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin SCL"
+   ]
+  },
+  {
+   "id": "TX",
+   "name": "TX",
+   "kind": "gpio",
+   "text": "TX (Arduino pin 6), SAMD21 PA06. ADC input AIN[6] (variant.cpp). PWM output (PWM1_CH0 in variant.cpp). External interrupt line 6 (variant.cpp). It is the transmit pin of Serial1 (TX) (variant.h). Also analog input A6 (the pad is labelled TX). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin TX"
+   ]
+  },
+  {
+   "id": "RX",
+   "name": "RX",
+   "kind": "gpio",
+   "text": "RX (Arduino pin 7), SAMD21 PA07. ADC input AIN[7] (variant.cpp). PWM output (PWM1_CH1 in variant.cpp). External interrupt line 7 (variant.cpp). It is the receive pin of Serial1 (RX) (variant.h). Also analog input A7 (the pad is labelled RX). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin RX"
+   ]
+  },
+  {
+   "id": "SCK",
+   "name": "SCK",
+   "kind": "gpio",
+   "text": "SCK (Arduino pin 8), SAMD21 PA11. ADC input AIN[19] (variant.cpp). PWM output (PWM0_CH3 in variant.cpp). External interrupt line 11 (variant.cpp). It is the default SPI clock (SCK) (variant.h). Also analog input A8. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin SCK"
+   ]
+  },
+  {
+   "id": "MISO",
+   "name": "MISO",
+   "kind": "gpio",
+   "text": "MISO (Arduino pin 9), SAMD21 PA09. ADC input AIN[17] (variant.cpp). PWM output (PWM1_CH3 in variant.cpp). External interrupt line 9 (variant.cpp). It is the default SPI data in (MISO, CIPO) (variant.h). Also analog input A9. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin MISO"
+   ]
+  },
+  {
+   "id": "MOSI",
+   "name": "MOSI",
+   "kind": "gpio",
+   "text": "MOSI (Arduino pin 10), SAMD21 PA10. ADC input AIN[18] (variant.cpp). PWM output (PWM0_CH2 in variant.cpp). External interrupt line 10 (variant.cpp). It is the default SPI data out (MOSI, COPI) (variant.h). Also analog input A10. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin MOSI"
+   ]
+  },
+  {
+   "id": "3V3",
+   "name": "3V",
+   "kind": "power",
+   "text": "Regulated 3.3 V output: you can draw 500 mA (Adafruit learn guide).",
+   "tags": [
+    "pin 3V3"
+   ],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin GND"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V out from the USB port. It can also be used as an input if you put a diode between your supply and this pin; supplying it does not power the USB port, because a protection diode blocks that (Adafruit learn guide).",
+   "tags": [
+    "pin 5V"
+   ],
+   "volts": 5.0
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-xa1110-gps-qwiic",
+  "name": "XA1110 GPS breakout (SparkFun Qwiic)",
+  "category": "sensor",
+  "summary": "A small GPS and GLONASS receiver (MediaTek MT3333 inside a GTOP XA1110 module) that sends NMEA position data over I2C or serial, with a battery for fast restarts and a U.FL antenna connector.",
+  "interfaces": [
+   "I2C",
+   "UART"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "I2C address",
+    "0x10, fixed (guide)"
+   ],
+   [
+    "Supply",
+    "3.3 V, regulated to 1.8 V to 3.6 V (guide)"
+   ],
+   [
+    "Current",
+    "25 mA typical (guide)"
+   ],
+   [
+    "Start times",
+    "hot 1 s, warm 5 s, cold 15 s (guide)"
+   ],
+   [
+    "Update rate",
+    "1 Hz default, 0.1 to 10 Hz (guide)"
+   ],
+   [
+    "UART",
+    "9600 bps default (guide)"
+   ],
+   [
+    "Sensitivity",
+    "-148 dBm acquisition, -165 dBm tracking (guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "3V3",
+    "name": "3.3V",
+    "kind": "power",
+    "text": "3.3 V supply in. The guide gives the operating voltage as 3.3 V, regulated to 1.8 V to 3.6 V.",
+    "tags": [],
+    "accepts": [
+     1.8,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "INT_N",
+    "name": "!INT",
+    "kind": "sig_out",
+    "text": "Interrupt output: goes low when NMEA data is ready, then back high after the packet is read (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "WAKE",
+    "name": "WAKE",
+    "kind": "sig_in",
+    "text": "Wake-up input (guide).",
+    "tags": []
+   },
+   {
+    "id": "RST_N",
+    "name": "!RST",
+    "kind": "sig_in",
+    "text": "Reset input: pulling it low resets the module (guide).",
+    "tags": []
+   },
+   {
+    "id": "PPS",
+    "name": "PPS",
+    "kind": "sig_out",
+    "text": "One pulse per second output, once the receiver has a fix (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "RX",
+    "name": "RX",
+    "kind": "sig_in",
+    "text": "UART receive: the module's input for commands (guide). Connect your board's TX to it.",
+    "tags": []
+   },
+   {
+    "id": "TX",
+    "name": "TX",
+    "kind": "sig_out",
+    "text": "UART transmit: the module's output of GPS data, 9600 bps by default (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "XA1110",
+    "text": "The XA1110 GPS module from GTOP, built on the MediaTek MT3333 chipset with SparkFun's firmware that enables I2C and serial together (product page)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V board. Its UART pins are 3.3 V too: do not connect them straight to a 5 V Uno's pins without a level shifter.",
+   "It needs sky view. Indoors it will usually never get a fix; put the antenna near a window or use an external antenna on the U.FL connector.",
+   "On I2C you read the NMEA text a few bytes at a time (the library's check, available and read calls) instead of a serial stream (guide).",
+   "The RX and TX labels are the module's own: RX receives commands, TX sends GPS data (guide). Connect board TX to your RX."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 14414: XA1110 GPS breakout (SparkFun Qwiic)",
+    "url": "https://www.sparkfun.com/products/14414",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/sparkfun-gps-breakout---xa1110-qwiic-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (Qwiic GPS - Titan X1.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_GPS_Breakout_XA1110_Qwiic/7087523171f5af561265c4c265e2ac88ed164452/Hardware/Qwiic%20GPS%20-%20Titan%20X1.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: SparkFun_GPS_Breakout_XA1110_Qwiic",
+    "url": "https://github.com/sparkfun/SparkFun_GPS_Breakout_XA1110_Qwiic",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "SparkFun Qwiic GPS Titan X1 schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/4/e/b/c/c/Qwiic_GPS_-_Titan_X1_v10.pdf",
+    "used_for": "header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic GPS - Titan X1.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The U.FL antenna connector and the RTC battery are drawn as simple boxes; the antenna itself is not modelled.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-xa1110-gps-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-xa1110-gps-qwiic/model.glb"
+ }
+}

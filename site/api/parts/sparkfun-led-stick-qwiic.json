@@ -1,0 +1,200 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-led-stick-qwiic",
+  "name": "Qwiic LED Stick APA102C (SparkFun)",
+  "category": "sensor",
+  "summary": "A strip of ten APA102C RGB LEDs that you control over I2C: an ATtiny85 on the board handles the LED protocol, so you only send colours.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "LEDs",
+    "10 APA102C addressable LEDs (product page)"
+   ],
+   [
+    "I2C address",
+    "0x23 default, 0x22 by jumper, changeable in software (product page)"
+   ],
+   [
+    "LED supply",
+    "3.0 V to 5.5 V on the APA102C (guide)"
+   ],
+   [
+    "Daisy chain",
+    "up to 10 sticks on one bus (product page)"
+   ],
+   [
+    "Board",
+    "91.44 mm x 25.4 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "3V3",
+    "name": "3.3V",
+    "kind": "power",
+    "text": "3.3 V supply in; powers the ATtiny85 and, by default, the LEDs (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     3.6
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "VLED",
+    "name": "VLED",
+    "kind": "power",
+    "text": "The LED supply pad of the header on the far edge (silkscreen VLED); the APA102C accepts 3.0 V to 5.5 V (guide). It is tied to the LEDs' supply; see the VLED jumper.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.5
+    ]
+   },
+   {
+    "id": "CO",
+    "name": "CO",
+    "kind": "sig_out",
+    "text": "APA102 clock out, driven by the ATtiny85, for more LEDs at the end of the stick (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "DO",
+    "name": "DO",
+    "kind": "sig_out",
+    "text": "APA102 data out, driven by the ATtiny85, for more LEDs at the end of the stick (guide).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "GND_END",
+    "name": "GND END",
+    "kind": "gnd",
+    "text": "Ground on the LED output header.",
+    "tags": []
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Dedicated LED power input for long chains (guide). Enable it by adjusting the VLED jumper; the APA102C accepts 3.0 V to 5.5 V.",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.5
+    ]
+   },
+   {
+    "id": "GND_VIN",
+    "name": "GND VIN",
+    "kind": "gnd",
+    "text": "Spare ground beside the VIN pad (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "ATTINY85",
+    "text": "The ATtiny85 microcontroller that receives I2C commands and drives the ten APA102C LEDs (guide)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "By default the LEDs run from the Qwiic 3.3 V. If you expect the LEDs to draw more than 600 mA, power them from the VIN pin and set the VLED jumper (product page, guide).",
+   "The ATtiny85 and the LEDs run at 3.3 V logic (guide). Do not put 5 V on SDA or SCL.",
+   "The CO and DO header on the far edge carries the APA102 clock and data, to add more LEDs at the end of the stick (guide). It is not an I2C pin.",
+   "The strip does not remember colours when it loses power; send them again."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 18354: Qwiic LED Stick APA102C (SparkFun)",
+    "url": "https://www.sparkfun.com/products/18354",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/qwiic-led-stick---apa102c-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (Qwiic LED Stick.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_LED_Stick/50bdbbc7337922b885718b4de083cadc6d7c15e6/Hardware/Qwiic%20LED%20Stick.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: SparkFun_Qwiic_LED_Stick",
+    "url": "https://github.com/sparkfun/SparkFun_Qwiic_LED_Stick",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "Microchip ATtiny85 datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/6/4/3/e/6/Atmel-2586-AVR-8-bit-Microcontroller-ATtiny25-ATtiny45-ATtiny85_Datasheet.pdf",
+    "used_for": "the ATtiny85 that runs the I2C firmware"
+   },
+   {
+    "label": "SparkFun Qwiic LED Stick schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/b/c/9/c/1/Qwiic_LED_Stick_-_Schematic.pdf",
+    "used_for": "header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic LED Stick.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The ten LEDs are drawn as small boxes. The 2x3 programming pads on the back are not pins.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-led-stick-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-led-stick-qwiic/model.glb"
+ }
+}

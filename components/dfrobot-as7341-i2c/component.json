@@ -1,0 +1,132 @@
+{
+ "id": "dfrobot-as7341-i2c",
+ "name": "DFRobot Gravity AS7341 11-channel visible light sensor (SEN0364)",
+ "category": "sensor",
+ "summary": "A 22 x 20 mm eight-band spectral light sensor on I2C. It reads eight visible colour channels from 405 to 690 nm.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Power supply",
+   "3.3 V to 5 V (wiki)"
+  ],
+  [
+   "Visible light channels",
+   "F1 405-425 nm, F2 435-455 nm, F3 470-490 nm, F4 505-525 nm, F5 545-565 nm, F6 580-600 nm, F7 620-640 nm, F8 670-690 nm (wiki)"
+  ],
+  [
+   "Operating current (LED off)",
+   "less than 5 mA (wiki)"
+  ],
+  [
+   "LED driving current",
+   "class 1 to 20 (4 to 42 mA) (wiki)"
+  ],
+  [
+   "I2C address",
+   "0x39 (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-30 C to 85 C (wiki)"
+  ],
+  [
+   "Operating humidity",
+   "5 % to 85 % RH (wiki)"
+  ],
+  [
+   "Dimension",
+   "22 x 20 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Positive, 3.3 V to 5 V (wiki pin 1; specification table: power supply 3.3V~5V).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Negative (wiki pin 2).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock line (wiki pin 3).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data line (wiki pin 4).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "AS7341 spectral chip",
+   "text": "The eight-channel spectral sensor named in the wiki title. The wiki lists the eight channel bands F1 to F8."
+  },
+  {
+   "id": "window",
+   "name": "Sensor window",
+   "text": "The window the light enters through. Drawn as a simple box; the wiki gives no drawing of it."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives the I2C address as 0x39. Check it with the scan before you write code to it.",
+  "The wiki gives the LED driving current as class 1 to 20, which is 4 to 42 mA. Use the lowest current that gives a reading.",
+  "The wiki gives the channels as bands, not as calibrated colours. Calibrate with known light sources before you name a colour.",
+  "The wiki gives -30 C to 85 C as the operating range and 5 % to 85 % RH as the humidity range."
+ ],
+ "model_notes": "Board size (22 x 20 mm), supply, channel bands, current, LED current class, I2C address, temperature and humidity ranges and the four pin names and numbers are from the wiki's specification table and pinout table. The chip and window are simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0364 AS7341 Gravity wiki",
+   "url": "https://wiki.dfrobot.com/sen0364/",
+   "used_for": "specs (3.3 to 5 V, F1 to F8 bands, less than 5 mA, class 1 to 20 (4 to 42 mA), I2C 0x39, -30 to 85 C, 5 to 85 %RH, 22 x 20 mm), pinout table (1 +, 2 -, 3 SCL, 4 SDA)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_i2c/scan_i2c.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

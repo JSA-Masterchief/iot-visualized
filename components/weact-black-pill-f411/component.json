@@ -1,0 +1,537 @@
+{
+ "id": "weact-black-pill-f411",
+ "name": "WeAct Black Pill F411CE (V3.1)",
+ "category": "board",
+ "summary": "A small breadboard-friendly board with an STM32F411CEU6 (100 MHz Cortex-M4F, 512 KB flash, 128 KB RAM), USB-C, three buttons, a user LED and SWD pads, at 3.3 V logic.",
+ "interfaces": [
+  "USB",
+  "UART",
+  "I2C",
+  "SPI",
+  "ADC",
+  "PWM",
+  "SWD"
+ ],
+ "logic_v": 3.3,
+ "max_input_v": 3.3,
+ "camera": [
+  0,
+  20,
+  60
+ ],
+ "specs": [
+  [
+   "Microcontroller",
+   "STM32F411CEU6, 100 MHz, 512 KB flash, 128 KB RAM (WeAct README)"
+  ],
+  [
+   "Clocks",
+   "25 MHz crystal and a 32.768 kHz crystal (WeAct README)"
+  ],
+  [
+   "USB",
+   "USB-C; V3.1 supports 5 V output and USB host (release notes)"
+  ],
+  [
+   "Buttons",
+   "Reset, BOOT0 and a user KEY on PA0 (README, release notes)"
+  ],
+  [
+   "LED",
+   "Blue user LED on PC13 (pinout diagram)"
+  ],
+  [
+   "Voltage regulator",
+   "ME6231A33M3G, 3.3 V (hardware release notes V3.1)"
+  ],
+  [
+   "Board",
+   "52.81 x 20.78 mm, two rows of 20 pads 15.24 mm apart at 2.54 mm pitch, plus a 4-pad SWD row (board shape drawing and KiCad footprint)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "mcu",
+   "name": "STM32F411CEU6 microcontroller",
+   "text": "The main processor: an Arm Cortex-M4 with FPU at up to 100 MHz, in a 48-pin package."
+  },
+  {
+   "id": "usb",
+   "name": "USB-C connector",
+   "text": "Power, programming and USB device or host (V3.1 supports USB host, release notes)."
+  },
+  {
+   "id": "reset",
+   "name": "NRST button",
+   "text": "Resets the chip."
+  },
+  {
+   "id": "boot0",
+   "name": "BOOT0 button",
+   "text": "Press it together with the reset button to enter ISP (bootloader) mode (README, How to enter ISP mode)."
+  },
+  {
+   "id": "key",
+   "name": "User KEY button",
+   "text": "A user button on PA0 with a 330 ohm resistor in series (release notes V3.0)."
+  },
+  {
+   "id": "led",
+   "name": "User LED (PC13)",
+   "text": "A blue LED on PC13."
+  }
+ ],
+ "gotchas": [
+  "Every I/O is 3.3 V logic. On this F411 chip all pins except PA0 and PB5 tolerate 5 V as inputs (datasheet), but the outputs are 3.3 V: do not drive 5 V into PA0 or PB5.",
+  "The pad rows are labelled with short names: A0 to A15 mean PA0 to PA15, B0 to B15 mean PB0 to PB15 and so on, and R is NRST. The 5V, G and 3V3 pads appear on both rows.",
+  "PA11 and PA12 are the USB data lines (D- and D+), PA13 and PA14 are the SWD debug pins (also on the 4-pad SWD row), PB2 is BOOT1 and PC13 drives the user LED.",
+  "PC14 and PC15 carry the 32.768 kHz crystal and PH0 and PH1 the 25 MHz crystal on this board, so use PC14 and PC15 as GPIO only knowing the crystal is on them.",
+  "WeAct sells several versions (V1.3 to V3.1) and clones exist; this model is the V3.1 board (size and pin definition have not changed since V2.0 according to the release notes)."
+ ],
+ "model_notes": "Exact: the board outline 52.81 x 20.78 mm and the pad rows (2 x 20 pads, 2.54 mm pitch, 15.24 mm apart) come from WeAct's V3.1 board-shape drawing and KiCad footprint; the 4 SWD pads are at the footprint's position. Pin names come from the pinout diagram and the KiCad symbol. Approximate: the USB-C port, the chip, the three buttons and the LED are simple boxes placed by eye from the board-shape drawing.",
+ "sources": [
+  {
+   "label": "WeAct Black Pill STM32F4x1 v2.0+ pin layout (PDF)",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/General%20document/STM32F4x1%20v2.0%2B%20Pin%20Layout.pdf",
+   "used_for": "pad names of both rows in order, SWD pads, function of each pin, 5 V tolerance note"
+  },
+  {
+   "label": "WeAct Black Pill KiCad footprint (DIP-40 W15.24 mm with SWD)",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Hardware/KiCAD/WeAct.pretty/WeAct-BlackPill_DIP-40_W15.24mm-SWD.kicad_mod",
+   "used_for": "pad positions: 2 x 20 pads 15.24 mm apart plus 4 SWD pads"
+  },
+  {
+   "label": "WeAct Black Pill V3.1 board shape (PDF)",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Hardware/MiniF4x1Cx_V31%20Board%20Shape%20%E5%A4%96%E5%BD%A2.pdf",
+   "used_for": "board size 52.81 x 20.78 mm, pad row labels, SWD pad labels"
+  },
+  {
+   "label": "WeAct Black Pill README (MiniSTM32F4x1)",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/README.md",
+   "used_for": "chip options, clocks, buttons"
+  },
+  {
+   "label": "WeAct Black Pill hardware release notes",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Hardware/README.md",
+   "used_for": "V3.0 / V3.1 changes: KEY 330 ohm, regulator, 5 V output"
+  },
+  {
+   "label": "STM32F411xC/xE datasheet DS10314 Rev 8 (ST)",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f411ce.pdf",
+   "used_for": "I/O structure FT or TC of every pin (Table 8), alternate functions"
+  }
+ ],
+ "code": {
+  "title": "Blink the user LED and print over Serial",
+  "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE",
+  "libraries": [],
+  "file": "code/blink_led/blink_led.ino"
+ },
+ "pins": [
+  {
+   "id": "PB12",
+   "name": "PB12",
+   "kind": "gpio",
+   "text": "Pad PB12 (STM32F411 pin PB12). Can be: SPI SCK, SPI chip select (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PB12"
+   ]
+  },
+  {
+   "id": "PB13",
+   "name": "PB13",
+   "kind": "gpio",
+   "text": "Pad PB13 (STM32F411 pin PB13). Can be: timer PWM output, SPI SCK (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PB13"
+   ]
+  },
+  {
+   "id": "PB14",
+   "name": "PB14",
+   "kind": "gpio",
+   "text": "Pad PB14 (STM32F411 pin PB14). Can be: timer PWM output, SPI MISO (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PB14"
+   ]
+  },
+  {
+   "id": "PB15",
+   "name": "PB15",
+   "kind": "gpio",
+   "text": "Pad PB15 (STM32F411 pin PB15). Can be: timer PWM output, SPI MOSI (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PB15"
+   ]
+  },
+  {
+   "id": "PA8",
+   "name": "PA8",
+   "kind": "gpio",
+   "text": "Pad PA8 (STM32F411 pin PA8). Can be: timer PWM output, I2C SCL (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PA8"
+   ]
+  },
+  {
+   "id": "PA9",
+   "name": "PA9",
+   "kind": "gpio",
+   "text": "Pad PA9 (STM32F411 pin PA9). Can be: timer PWM output, UART TX (core PeripheralPins). Arduino's default Serial transmit (USART1 TX). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PA9"
+   ]
+  },
+  {
+   "id": "PA10",
+   "name": "PA10",
+   "kind": "gpio",
+   "text": "Pad PA10 (STM32F411 pin PA10). Can be: timer PWM output, SPI MOSI, UART RX (core PeripheralPins). Arduino's default Serial receive (USART1 RX). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PA10"
+   ]
+  },
+  {
+   "id": "PA11",
+   "name": "PA11",
+   "kind": "gpio",
+   "text": "Pad PA11 (STM32F411 pin PA11). Can be: timer PWM output, SPI MISO, UART TX (core PeripheralPins). USB full-speed D- (USB FS DM, pinout diagram). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PA11"
+   ]
+  },
+  {
+   "id": "PA12",
+   "name": "PA12",
+   "kind": "gpio",
+   "text": "Pad PA12 (STM32F411 pin PA12). Can be: SPI MISO, UART RX (core PeripheralPins). USB full-speed D+ (USB FS DP, pinout diagram). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PA12"
+   ]
+  },
+  {
+   "id": "PA15",
+   "name": "PA15",
+   "kind": "gpio",
+   "text": "Pad PA15 (STM32F411 pin PA15). Can be: timer PWM output, SPI chip select, UART TX (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PA15"
+   ]
+  },
+  {
+   "id": "PB3",
+   "name": "PB3",
+   "kind": "gpio",
+   "text": "Pad PB3 (STM32F411 pin PB3). Can be: timer PWM output, I2C SDA, SPI SCK, UART RX (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PB3"
+   ]
+  },
+  {
+   "id": "PB4",
+   "name": "PB4",
+   "kind": "gpio",
+   "text": "Pad PB4 (STM32F411 pin PB4). Can be: timer PWM output, I2C SDA, SPI MISO (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PB4"
+   ]
+  },
+  {
+   "id": "PB5",
+   "name": "PB5",
+   "kind": "gpio",
+   "text": "Pad PB5 (STM32F411 pin PB5). Can be: timer PWM output, SPI MOSI (core PeripheralPins). Not 5 V tolerant on the F411 (datasheet Table 8: standard 3.3 V I/O). 3.3 V logic, not 5 V tolerant (TC).",
+   "tags": [
+    "pin PB5"
+   ]
+  },
+  {
+   "id": "PB6",
+   "name": "PB6",
+   "kind": "gpio",
+   "text": "Pad PB6 (STM32F411 pin PB6). Can be: timer PWM output, I2C SCL, UART TX (core PeripheralPins). Arduino's default I2C clock (Wire SCL). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PB6"
+   ]
+  },
+  {
+   "id": "PB7",
+   "name": "PB7",
+   "kind": "gpio",
+   "text": "Pad PB7 (STM32F411 pin PB7). Can be: timer PWM output, I2C SDA, UART RX (core PeripheralPins). Arduino's default I2C data (Wire SDA). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PB7"
+   ]
+  },
+  {
+   "id": "PB8",
+   "name": "PB8",
+   "kind": "gpio",
+   "text": "Pad PB8 (STM32F411 pin PB8). Can be: timer PWM output, I2C SCL, SPI MOSI (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PB8"
+   ]
+  },
+  {
+   "id": "PB9",
+   "name": "PB9",
+   "kind": "gpio",
+   "text": "Pad PB9 (STM32F411 pin PB9). Can be: timer PWM output, I2C SDA, SPI chip select (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PB9"
+   ]
+  },
+  {
+   "id": "5V_1",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V: the USB-C connector's 5 V (the V3.1 release notes say USB-C supports 5 V output), which feeds the 3.3 V regulator.",
+   "tags": [
+    "pin 5V_1"
+   ],
+   "volts": 5.0
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin GND_1"
+   ]
+  },
+  {
+   "id": "3V3_1",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V from the on-board regulator (ME6231A33M3G on V3.1, hardware release notes). Feed external 3.3 V parts from it; do not apply 5 V.",
+   "tags": [
+    "pin 3V3_1"
+   ],
+   "volts": 3.3
+  },
+  {
+   "id": "5V_2",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V: the USB-C connector's 5 V (the V3.1 release notes say USB-C supports 5 V output), which feeds the 3.3 V regulator.",
+   "tags": [
+    "pin 5V_2"
+   ],
+   "volts": 5.0
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin GND_2"
+   ]
+  },
+  {
+   "id": "3V3_2",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V from the on-board regulator (ME6231A33M3G on V3.1, hardware release notes). Feed external 3.3 V parts from it; do not apply 5 V.",
+   "tags": [
+    "pin 3V3_2"
+   ],
+   "volts": 3.3
+  },
+  {
+   "id": "PB10",
+   "name": "PB10",
+   "kind": "gpio",
+   "text": "Pad PB10 (STM32F411 pin PB10). Can be: timer PWM output, I2C SCL, SPI SCK (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PB10"
+   ]
+  },
+  {
+   "id": "PB2",
+   "name": "PB2",
+   "kind": "gpio",
+   "text": "Pad PB2 (STM32F411 pin PB2). BOOT1: the datasheet lists BOOT1 as this pin's additional function and the pinout diagram marks it BOOT1; do not load it at reset. 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PB2"
+   ]
+  },
+  {
+   "id": "PB1",
+   "name": "PB1",
+   "kind": "analog",
+   "text": "Pad PB1 (STM32F411 pin PB1, Arduino analog A9). Can be: ADC input, timer PWM output, SPI chip select (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PB1"
+   ]
+  },
+  {
+   "id": "PB0",
+   "name": "PB0",
+   "kind": "analog",
+   "text": "Pad PB0 (STM32F411 pin PB0, Arduino analog A8). Can be: ADC input, timer PWM output, SPI SCK (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PB0"
+   ]
+  },
+  {
+   "id": "PA7",
+   "name": "PA7",
+   "kind": "analog",
+   "text": "Pad PA7 (STM32F411 pin PA7, Arduino analog A7). Can be: ADC input, timer PWM output, SPI MOSI (core PeripheralPins). Arduino's default SPI MOSI. 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PA7"
+   ]
+  },
+  {
+   "id": "PA6",
+   "name": "PA6",
+   "kind": "analog",
+   "text": "Pad PA6 (STM32F411 pin PA6, Arduino analog A6). Can be: ADC input, timer PWM output, SPI MISO (core PeripheralPins). Arduino's default SPI MISO. 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PA6"
+   ]
+  },
+  {
+   "id": "PA5",
+   "name": "PA5",
+   "kind": "analog",
+   "text": "Pad PA5 (STM32F411 pin PA5, Arduino analog A5). Can be: ADC input, timer PWM output, SPI SCK (core PeripheralPins). Arduino's default SPI clock (SCK). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PA5"
+   ]
+  },
+  {
+   "id": "PA4",
+   "name": "PA4",
+   "kind": "analog",
+   "text": "Pad PA4 (STM32F411 pin PA4, Arduino analog A4). Can be: ADC input, SPI chip select (core PeripheralPins). Arduino's default SPI chip select (SS). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PA4"
+   ]
+  },
+  {
+   "id": "PA3",
+   "name": "PA3",
+   "kind": "analog",
+   "text": "Pad PA3 (STM32F411 pin PA3, Arduino analog A3). Can be: ADC input, timer PWM output, UART RX (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PA3"
+   ]
+  },
+  {
+   "id": "PA2",
+   "name": "PA2",
+   "kind": "analog",
+   "text": "Pad PA2 (STM32F411 pin PA2, Arduino analog A2). Can be: ADC input, timer PWM output, UART TX (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PA2"
+   ]
+  },
+  {
+   "id": "PA1",
+   "name": "PA1",
+   "kind": "analog",
+   "text": "Pad PA1 (STM32F411 pin PA1, Arduino analog A1). Can be: ADC input, timer PWM output, SPI MOSI (core PeripheralPins). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PA1"
+   ]
+  },
+  {
+   "id": "PA0",
+   "name": "PA0",
+   "kind": "analog",
+   "text": "Pad PA0 (STM32F411 pin PA0, Arduino analog A0). Can be: ADC input, timer PWM output (core PeripheralPins). The user KEY button is on this pin (wired through a 330 ohm resistor, release notes V3.0); it also has the WKUP1 wake-up function (datasheet Table 8). Not 5 V tolerant on the F411. 3.3 V logic, not 5 V tolerant (TC).",
+   "tags": [
+    "pin PA0"
+   ]
+  },
+  {
+   "id": "NRST",
+   "name": "R (NRST)",
+   "kind": "ctl",
+   "text": "Reset pad (marked R). Pull it low to reset the chip; the board has a reset button.",
+   "tags": [
+    "pin NRST"
+   ]
+  },
+  {
+   "id": "PC15",
+   "name": "PC15",
+   "kind": "gpio",
+   "text": "Pad PC15 (STM32F411 pin PC15). Shared with the 32.768 kHz crystal output (OSC32_OUT, datasheet Table 8): the board has the crystal fitted (README). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PC15"
+   ]
+  },
+  {
+   "id": "PC14",
+   "name": "PC14",
+   "kind": "gpio",
+   "text": "Pad PC14 (STM32F411 pin PC14). Shared with the 32.768 kHz crystal input (OSC32_IN, datasheet Table 8): the board has the crystal fitted (README). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PC14"
+   ]
+  },
+  {
+   "id": "PC13",
+   "name": "PC13",
+   "kind": "gpio",
+   "text": "Pad PC13 (STM32F411 pin PC13). Drives the board's blue user LED (pinout diagram: LED BLUE on PC13). 3.3 V logic, 5 V tolerant (FT) as an input.",
+   "tags": [
+    "pin PC13"
+   ]
+  },
+  {
+   "id": "VBAT",
+   "name": "VBAT",
+   "kind": "power",
+   "text": "The chip's backup supply (VBAT): it powers the real-time clock, the 32 kHz oscillator and the backup registers when the main supply is off, from 1.65 V to 3.6 V (datasheet). A coin cell can go here.",
+   "tags": [
+    "pin VBAT"
+   ],
+   "accepts": [
+    1.65,
+    3.6
+   ]
+  },
+  {
+   "id": "3V3_3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V, on the SWD pad row (pinout diagram: 3V3, SWDIO, SWCLK, GND).",
+   "tags": [
+    "pin 3V3_3"
+   ],
+   "volts": 3.3
+  },
+  {
+   "id": "SWDIO",
+   "name": "SWDIO",
+   "kind": "gpio",
+   "text": "SWD pad SWDIO (serial wire data), the same pin as PA13. Used with an ST-LINK to flash and debug. 3.3 V logic.",
+   "tags": [
+    "pin SWDIO"
+   ]
+  },
+  {
+   "id": "SWCLK",
+   "name": "SWCLK",
+   "kind": "gpio",
+   "text": "SWD pad SWCLK (serial wire clock), the same pin as PA14. Used with an ST-LINK to flash and debug. 3.3 V logic.",
+   "tags": [
+    "pin SWCLK"
+   ]
+  },
+  {
+   "id": "GND_3",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, on the SWD pad row.",
+   "tags": [
+    "pin GND_3"
+   ]
+  }
+ ]
+}

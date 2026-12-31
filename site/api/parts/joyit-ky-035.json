@@ -1,0 +1,101 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "joyit-ky-035",
+  "name": "Joy-IT KY-035 analog magnetic sensor (AH49E)",
+  "category": "sensor",
+  "summary": "An analog Hall-effect sensor based on the AH49E chip. Its output voltage follows the strength of the magnetic field, so it reads how strong a magnet is, not only whether it is there.",
+  "interfaces": [
+   "Analog"
+  ],
+  "specs": [
+   [
+    "Sensing chip",
+    "AH49E Hall effect sensor (datasheet)"
+   ],
+   [
+    "Output",
+    "analog, proportional to the magnetic field strength (datasheet)"
+   ],
+   [
+    "Operation",
+    "with 5 V (datasheet)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Ground pin (manual pin table: 1 - Ground Pin).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Supply pin (manual pin table: 2 + power supply). Operation with 5 V (datasheet).",
+    "tags": [],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "SIG",
+    "name": "S",
+    "kind": "analog",
+    "text": "Sensor signal output (manual pin table: 3 S Sensor signal output). The output is proportional to the field strength.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "hall_element",
+    "name": "AH49E Hall element",
+    "text": "The Hall-effect chip that senses the field (datasheet: integrated AH49E Hall effect sensor)."
+   }
+  ],
+  "gotchas": [
+   "With no field the output rests at about half the supply voltage. A field towards the marked side pushes it up; the other pole pulls it down.",
+   "The output is analog, so read it with analogRead and convert with the supply voltage. Calibrate with a known magnet.",
+   "The datasheet gives no output-voltage figures in the text used here, so the sketch does not claim any calibration values."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:A0"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Joy-IT KY-035 manual (SEN-KY035BM)",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-KY035BM/SEN-KY035BM_Manual_2024-04-26.pdf",
+    "used_for": "pin table (1 Ground, 2 +, 3 S), Arduino wiring"
+   },
+   {
+    "label": "Joy-IT KY-035 datasheet (SEN-KY035BM)",
+    "url": "https://joy-it.net/files/files/Produkte/SEN-KY035BM/SEN-KY035BM_Datasheet-EN_2025-07-28.pdf",
+    "used_for": "AH49E Hall effect sensor, analog output, operation with 5 V"
+   }
+  ],
+  "model_notes": "Pin order (-, +, S) is the numbered pin table in Joy-IT's manual (1 Ground, 2 +, 3 S). The AH49E chip and the 5 V operation are from the datasheet. The 30 x 20 mm outline and the Hall element are placed by eye.",
+  "code": {
+   "title": "Read the KY-035 Hall output on A0",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_hall/read_hall.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-035/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/joyit-ky-035/model.glb"
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-9dof-ism330dhcx-mmc5983ma-qwiic",
+  "name": "9DoF IMU ISM330DHCX + MMC5983MA (SparkFun Qwiic)",
+  "category": "sensor",
+  "summary": "A nine-axis motion sensor: an ST accelerometer and gyroscope plus a MEMSIC magnetometer (compass) on one board, over I2C.",
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Accelerometer",
+    "+/-2/4/8/16 g (product page)"
+   ],
+   [
+    "Gyroscope",
+    "+/-125 to +/-4000 dps (product page)"
+   ],
+   [
+    "Magnetometer",
+    "+/-8 G full scale, 18-bit, 0.4 mG RMS noise (product page)"
+   ],
+   [
+    "ISM330DHCX supply",
+    "1.71 V to 3.6 V (product page)"
+   ],
+   [
+    "MMC5983MA supply",
+    "2.8 V to 3.6 V (product page)"
+   ],
+   [
+    "I2C addresses",
+    "ISM330DHCX 0x6B default or 0x6A; MMC5983MA 0x30 (product page)"
+   ],
+   [
+    "Board",
+    "25.4 x 25.4 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "POCI",
+    "name": "POCI",
+    "kind": "sig_out",
+    "text": "SPI data out. The schematic net is POCI/SA0: it joins the data-out pin of both chips (the ISM330DHCX's SDO/SA0 and the MMC5983MA's SDO), so it also sets the IMU's lowest address bit.",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "ACS",
+    "name": "ACS",
+    "kind": "sig_in",
+    "text": "SPI chip select of the ISM330DHCX (schematic net !ISM_CS!). Leave it alone for I2C.",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (schematic net SCL/SCK), shared by both chips. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (schematic net SDA/PICO), shared by both chips. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "V3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V supply in. The magnetometer needs 2.8 V to 3.6 V and the IMU 1.71 V to 3.6 V (product page).",
+    "tags": [],
+    "accepts": [
+     2.8,
+     3.6
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "INT1",
+    "name": "INT1",
+    "kind": "sig_out",
+    "text": "First interrupt output of the ISM330DHCX (schematic net ISM_INT1).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "INT2",
+    "name": "INT2",
+    "kind": "sig_out",
+    "text": "Second interrupt output of the ISM330DHCX (schematic net ISM_INT2). The ISM330DHCX guide says INT2 can also be an input in sensor-hub mode.",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "MINT",
+    "name": "MINT",
+    "kind": "sig_out",
+    "text": "Interrupt output of the MMC5983MA magnetometer (schematic net MAG_INT).",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "MCS",
+    "name": "MCS",
+    "kind": "sig_in",
+    "text": "SPI chip select of the MMC5983MA (schematic net !MAG_CS!). Leave it alone for I2C.",
+    "tags": []
+   },
+   {
+    "id": "SDX",
+    "name": "SDX",
+    "kind": "io",
+    "text": "Data of the ISM330DHCX's second I2C bus for sensor-hub mode (schematic net SDX, ISM330DHCX pin SDX).",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCX",
+    "name": "SCX",
+    "kind": "io",
+    "text": "Clock of the ISM330DHCX's second I2C bus for sensor-hub mode (schematic net SCX, ISM330DHCX pin SCX).",
+    "tags": [],
+    "drives_v": 0
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "ISM330DHCX",
+    "text": "The ISM330DHCX from STMicroelectronics: a 3D accelerometer and gyroscope (product page)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   },
+   {
+    "id": "mag",
+    "name": "MMC5983MA magnetometer",
+    "text": "The MEMSIC MMC5983MA three-axis magnetometer: the compass half of this board (product page)."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V board: the magnetometer needs 2.8 V to 3.6 V (product page). Do not give it 5 V.",
+   "Two chips share the I2C bus, so a scan finds two addresses: 0x6B (or 0x6A) for the IMU and 0x30 for the magnetometer.",
+   "The pads labelled POCI, ACS, MCS, MINT, INT1, INT2, SDX and SCX only matter for SPI or the sensor-hub mode. Leave them alone for plain I2C use.",
+   "Keep the board away from magnets and steel when you use the compass: they bend the field the MMC5983MA measures."
+  ],
+  "wiring": [
+   {
+    "pin": "V3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 19895: 9DoF IMU ISM330DHCX + MMC5983MA (SparkFun Qwiic)",
+    "url": "https://www.sparkfun.com/products/19895",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_9DoF_ISM330DHCX-MMC5983MA.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_9DoF-ISM330DHCX-MMC5983MA/9c8121b2a3b32cf7ad2fb8e96421352465194578/Hardware/SparkFun_9DoF_ISM330DHCX-MMC5983MA.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: SparkFun_Qwiic_9DoF-ISM330DHCX-MMC5983MA",
+    "url": "https://github.com/sparkfun/SparkFun_Qwiic_9DoF-ISM330DHCX-MMC5983MA",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "ST ISM330DHCX datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/d/4/6/d/f/ism330dhcx_Datasheet.pdf",
+    "used_for": "the IMU chip"
+   },
+   {
+    "label": "SparkFun 9DoF ISM330DHCX/MMC5983MA Eagle schematic",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_9DoF-ISM330DHCX-MMC5983MA/9c8121b2a3b32cf7ad2fb8e96421352465194578/Hardware/SparkFun_9DoF_ISM330DHCX-MMC5983MA.sch",
+    "used_for": "net names of every header pin (JP1 and JP3)"
+   },
+   {
+    "label": "MEMSIC MMC5983MA datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/a/b/7/7/2/19921-09102019_MMC5983MA_Datasheet_Rev_A-1635338.pdf",
+    "used_for": "the magnetometer chip"
+   },
+   {
+    "label": "SparkFun 9DoF IMU schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/b/0/e/4/9/SparkFun_9DoF_ISM330DHCX-MMC5983MA.pdf",
+    "used_for": "header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_9DoF_ISM330DHCX-MMC5983MA.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. Header names come from the Eagle schematic's nets on each header pad.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-9dof-ism330dhcx-mmc5983ma-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-9dof-ism330dhcx-mmc5983ma-qwiic/model.glb"
+ }
+}

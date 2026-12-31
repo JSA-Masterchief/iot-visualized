@@ -1,0 +1,922 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "nucleo-g431rb",
+  "name": "STM32 Nucleo-64 G431RB",
+  "category": "board",
+  "summary": "ST's Nucleo-64 board with an STM32G431RB: a 170 MHz Cortex-M4 with 128 KB of flash and 32 KB of RAM, an on-board STLINK-V3E programmer and virtual COM port, and the Arduino Uno pin layout.",
+  "interfaces": [
+   "GPIO",
+   "PWM",
+   "ADC",
+   "I2C",
+   "SPI",
+   "UART"
+  ],
+  "logic_v": 3.3,
+  "max_input_v": 3.3,
+  "specs": [
+   [
+    "Microcontroller",
+    "STM32G431RBT6, Arm Cortex-M4 with FPU, up to 170 MHz (UM2505 features and datasheet)"
+   ],
+   [
+    "Memory",
+    "128 KB flash and 32 KB SRAM (UM2505 features)"
+   ],
+   [
+    "Logic level",
+    "3.3 V (IOREF, UM2505 Table 15)"
+   ],
+   [
+    "Power in",
+    "USB (ST-LINK), VIN 7 V to 12 V, E5V 5 V, a 5 V USB charger, or 3V3 (UM2505, section 7.4)"
+   ],
+   [
+    "Debugger",
+    "On-board STLINK-V3E with a virtual COM port (UM2505)"
+   ],
+   [
+    "Board",
+    "70 x 82.5 mm (UM2505 Figure 6)"
+   ],
+   [
+    "Headers",
+    "Arduino Uno V3 pinout (CN5, CN6, CN8, CN9). ST morpho CN7 and CN10 are not listed as pins."
+   ]
+  ],
+  "pins": [
+   {
+    "id": "IOREF",
+    "name": "IOREF",
+    "kind": "power",
+    "text": "IOREF: the board's logic reference, 3.3 V (UM2505 Table 15, CN6 pin 2; solder bridge SB39 ties it to 3V3 by default). Shields read it to match their logic level.",
+    "tags": [
+     "pin IOREF"
+    ],
+    "volts": 3.3
+   },
+   {
+    "id": "RESET",
+    "name": "RESET",
+    "kind": "ctl",
+    "text": "Reset (CN6 pin 3, NRST). Pulling it LOW resets the chip. The board has its own reset button B2.",
+    "tags": [
+     "pin RESET"
+    ]
+   },
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V input / output (CN6 pin 4). The board's 3.3 V rail can power a shield, and a 3.3 V supply can power the board. Never feed 5 V here.",
+    "tags": [
+     "pin 3V3"
+    ],
+    "volts": 3.3
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V output (CN6 pin 5), from the USB connection or another selected 5 V source. Do not feed a second supply into it.",
+    "tags": [
+     "pin 5V"
+    ],
+    "volts": 5.0
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "External power input, 7 V to 12 V (UM2505 Table 15, CN6 pin 8). Power the board from one source at a time.",
+    "tags": [
+     "pin VIN"
+    ],
+    "accepts": [
+     7,
+     12
+    ]
+   },
+   {
+    "id": "GND_1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (CN6 pin 6).",
+    "tags": [
+     "pin GND_1"
+    ]
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (CN6 pin 7).",
+    "tags": [
+     "pin GND_2"
+    ]
+   },
+   {
+    "id": "GND_3",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (CN5 pin 7).",
+    "tags": [
+     "pin GND_3"
+    ]
+   },
+   {
+    "id": "VREFP",
+    "name": "VREF+",
+    "kind": "analog",
+    "text": "VREFP: the chip's analog reference voltage pin VREF+ (UM2505 Table 15, CN5 pin 8). It is the analog reference supply, not a free input: do not drive it.",
+    "tags": [
+     "pin VREFP"
+    ]
+   },
+   {
+    "id": "D0",
+    "name": "D0",
+    "kind": "uart",
+    "text": "Digital pin D0, STM32 pin PC5. USART1 RX by default (LPUART1 RX on PA3 as the alternative). 3.3 V logic, not 5 V tolerant (TT: 3.6 V tolerant). The ST-LINK virtual COM port is on LPUART1 (PA2 and PA3) by default, so a module wired here does not block uploads (UM2505, section 7.6.5).",
+    "tags": [
+     "pin D0"
+    ],
+    "chipio": "PC5",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "warn",
+      "title": "Not 5 V tolerant",
+      "text": "The pin table marks this pin TT_a (3.6 V tolerant): the datasheet limits it to 4.0 V absolute maximum, so a 5 V signal can damage it. Use a divider or level shifter.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics (TT_xx pins)",
+      "src": [
+       0
+      ]
+     },
+     {
+      "kind": "uart",
+      "sev": "info",
+      "title": "D1/D0 are USART1 here; the ST-LINK serial port is LPUART1",
+      "text": "By default the Arduino D0 and D1 pins are USART1 on PC5 and PC4, and the ST-LINK virtual COM port is on LPUART1 (PA2, PA3). Solder bridges can swap them, so check SB12, SB13, SB17 to SB20, SB22 and SB23 on your board.",
+      "ref": "UM2505 section 7.6.5, Tables 10 and 11",
+      "src": [
+       1
+      ]
+     }
+    ],
+    "caps": [
+     "adc",
+     "pwm",
+     "uart_rx"
+    ],
+    "capnote": "USART1 RX on the Arduino connector by default (UM2505 note under Table 15)."
+   },
+   {
+    "id": "D1",
+    "name": "D1",
+    "kind": "uart",
+    "text": "Digital pin D1, STM32 pin PC4. USART1 TX by default (LPUART1 TX on PA2 as the alternative). 3.3 V logic, 5 V tolerant as an input (FT). The ST-LINK virtual COM port is on LPUART1 (PA2 and PA3) by default, so a module wired here does not block uploads (UM2505, section 7.6.5).",
+    "tags": [
+     "pin D1"
+    ],
+    "chipio": "PC4",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "info",
+      "title": "5 V tolerant (FT) pin",
+      "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum VDD + 4.0 V as an input (FT_c pins: 5.5 V). This limit is for the pin used as a digital input; do not put 5 V on it while it is an output or in analog mode.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics",
+      "src": [
+       0
+      ]
+     },
+     {
+      "kind": "uart",
+      "sev": "info",
+      "title": "D1/D0 are USART1 here; the ST-LINK serial port is LPUART1",
+      "text": "By default the Arduino D0 and D1 pins are USART1 on PC5 and PC4, and the ST-LINK virtual COM port is on LPUART1 (PA2, PA3). Solder bridges can swap them, so check SB12, SB13, SB17 to SB20, SB22 and SB23 on your board.",
+      "ref": "UM2505 section 7.6.5, Tables 10 and 11",
+      "src": [
+       1
+      ]
+     }
+    ],
+    "caps": [
+     "adc",
+     "i2c_scl",
+     "uart_tx"
+    ],
+    "capnote": "USART1 TX on the Arduino connector by default (UM2505 note under Table 15)."
+   },
+   {
+    "id": "D2",
+    "name": "D2",
+    "kind": "gpio",
+    "text": "Digital pin D2, STM32 pin PA10. No alternate function listed. 3.3 V logic, 5 V tolerant as an input (FT).",
+    "tags": [
+     "pin D2"
+    ],
+    "chipio": "PA10",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "info",
+      "title": "5 V tolerant (FT) pin",
+      "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum VDD + 4.0 V as an input (FT_c pins: 5.5 V). This limit is for the pin used as a digital input; do not put 5 V on it while it is an output or in analog mode.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "pwm",
+     "spi_miso",
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "D3",
+    "name": "D3",
+    "kind": "gpio",
+    "text": "Digital pin D3, STM32 pin PB3. TIM2 channel 2 (PWM). 3.3 V logic, 5 V tolerant as an input (FT).",
+    "tags": [
+     "pin D3"
+    ],
+    "chipio": "PB3",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "info",
+      "title": "5 V tolerant (FT) pin",
+      "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum VDD + 4.0 V as an input (FT_c pins: 5.5 V). This limit is for the pin used as a digital input; do not put 5 V on it while it is an output or in analog mode.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "pwm",
+     "spi_sck",
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "D4",
+    "name": "D4",
+    "kind": "gpio",
+    "text": "Digital pin D4, STM32 pin PB5. No alternate function listed. 3.3 V logic, 5 V tolerant as an input (FT).",
+    "tags": [
+     "pin D4"
+    ],
+    "chipio": "PB5",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "info",
+      "title": "5 V tolerant (FT) pin",
+      "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum VDD + 4.0 V as an input (FT_c pins: 5.5 V). This limit is for the pin used as a digital input; do not put 5 V on it while it is an output or in analog mode.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "i2c_sda",
+     "pwm",
+     "spi_mosi"
+    ]
+   },
+   {
+    "id": "D5",
+    "name": "D5",
+    "kind": "gpio",
+    "text": "Digital pin D5, STM32 pin PB4. TIM3 channel 1 (PWM). 3.3 V logic, 5 V tolerant as an input (FT).",
+    "tags": [
+     "pin D5"
+    ],
+    "chipio": "PB4",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "info",
+      "title": "5 V tolerant (FT) pin",
+      "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum VDD + 4.0 V as an input (FT_c pins: 5.5 V). This limit is for the pin used as a digital input; do not put 5 V on it while it is an output or in analog mode.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "pwm",
+     "spi_miso",
+     "uart_rx"
+    ]
+   },
+   {
+    "id": "D6",
+    "name": "D6",
+    "kind": "gpio",
+    "text": "Digital pin D6, STM32 pin PB10. TIM2 channel 3 (PWM). 3.3 V logic, not 5 V tolerant (TT: 3.6 V tolerant).",
+    "tags": [
+     "pin D6"
+    ],
+    "chipio": "PB10",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "warn",
+      "title": "Not 5 V tolerant",
+      "text": "The pin table marks this pin TT_a (3.6 V tolerant): the datasheet limits it to 4.0 V absolute maximum, so a 5 V signal can damage it. Use a divider or level shifter.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics (TT_xx pins)",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "pwm",
+     "uart_rx",
+     "uart_tx"
+    ],
+    "capnote": "Not 5 V tolerant (TT_a in the datasheet pin table)."
+   },
+   {
+    "id": "D7",
+    "name": "D7",
+    "kind": "gpio",
+    "text": "Digital pin D7, STM32 pin PA8. No alternate function listed. 3.3 V logic, 5 V tolerant as an input (FT).",
+    "tags": [
+     "pin D7"
+    ],
+    "chipio": "PA8",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "info",
+      "title": "5 V tolerant (FT) pin",
+      "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum VDD + 4.0 V as an input (FT_c pins: 5.5 V). This limit is for the pin used as a digital input; do not put 5 V on it while it is an output or in analog mode.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "i2c_scl",
+     "i2c_sda",
+     "pwm"
+    ]
+   },
+   {
+    "id": "D8",
+    "name": "D8",
+    "kind": "gpio",
+    "text": "Digital pin D8, STM32 pin PA9. No alternate function listed. 3.3 V logic, 5 V tolerant as an input (FT).",
+    "tags": [
+     "pin D8"
+    ],
+    "chipio": "PA9",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "info",
+      "title": "5 V tolerant (FT) pin",
+      "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum VDD + 4.0 V as an input (FT_c pins: 5.5 V). This limit is for the pin used as a digital input; do not put 5 V on it while it is an output or in analog mode.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "i2c_scl",
+     "pwm",
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "D9",
+    "name": "D9",
+    "kind": "gpio",
+    "text": "Digital pin D9, STM32 pin PC7. TIM3 channel 2 or TIM8 channel 2 (PWM). 3.3 V logic, 5 V tolerant as an input (FT).",
+    "tags": [
+     "pin D9"
+    ],
+    "chipio": "PC7",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "info",
+      "title": "5 V tolerant (FT) pin",
+      "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum VDD + 4.0 V as an input (FT_c pins: 5.5 V). This limit is for the pin used as a digital input; do not put 5 V on it while it is an output or in analog mode.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "pwm"
+    ]
+   },
+   {
+    "id": "D10",
+    "name": "D10",
+    "kind": "gpio",
+    "text": "Digital pin D10, STM32 pin PB6. TIM4 channel 1 (PWM) or SPI chip select. 3.3 V logic, 5 V tolerant as an input (FT).",
+    "tags": [
+     "pin D10"
+    ],
+    "chipio": "PB6",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "info",
+      "title": "5 V tolerant (FT) pin",
+      "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum VDD + 4.0 V as an input (FT_c pins: 5.5 V). This limit is for the pin used as a digital input; do not put 5 V on it while it is an output or in analog mode.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "pwm",
+     "uart_tx"
+    ]
+   },
+   {
+    "id": "D11",
+    "name": "D11",
+    "kind": "gpio",
+    "text": "Digital pin D11, STM32 pin PA7. TIM3 channel 2 (PWM) or SPI1 MOSI. 3.3 V logic, not 5 V tolerant (TT: 3.6 V tolerant).",
+    "tags": [
+     "pin D11"
+    ],
+    "chipio": "PA7",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "warn",
+      "title": "Not 5 V tolerant",
+      "text": "The pin table marks this pin TT_a (3.6 V tolerant): the datasheet limits it to 4.0 V absolute maximum, so a 5 V signal can damage it. Use a divider or level shifter.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics (TT_xx pins)",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "adc",
+     "pwm",
+     "spi_mosi"
+    ],
+    "capnote": "Not 5 V tolerant (TT_a in the datasheet pin table)."
+   },
+   {
+    "id": "D12",
+    "name": "D12",
+    "kind": "gpio",
+    "text": "Digital pin D12, STM32 pin PA6. SPI1 MISO. 3.3 V logic, not 5 V tolerant (TT: 3.6 V tolerant).",
+    "tags": [
+     "pin D12"
+    ],
+    "chipio": "PA6",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "warn",
+      "title": "Not 5 V tolerant",
+      "text": "The pin table marks this pin TT_a (3.6 V tolerant): the datasheet limits it to 4.0 V absolute maximum, so a 5 V signal can damage it. Use a divider or level shifter.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics (TT_xx pins)",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "adc",
+     "pwm",
+     "spi_miso"
+    ],
+    "capnote": "Not 5 V tolerant (TT_a in the datasheet pin table)."
+   },
+   {
+    "id": "D13",
+    "name": "D13",
+    "kind": "gpio",
+    "text": "Digital pin D13, STM32 pin PA5. SPI1 clock; this pin also drives the green user LED LD2. 3.3 V logic, not 5 V tolerant (TT: 3.6 V tolerant).",
+    "tags": [
+     "pin D13"
+    ],
+    "chipio": "PA5",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "warn",
+      "title": "Not 5 V tolerant",
+      "text": "The pin table marks this pin TT_a (3.6 V tolerant): the datasheet limits it to 4.0 V absolute maximum, so a 5 V signal can damage it. Use a divider or level shifter.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics (TT_xx pins)",
+      "src": [
+       0
+      ]
+     },
+     {
+      "kind": "board",
+      "sev": "info",
+      "title": "D13 also drives the green LED LD2",
+      "text": "The green user LED LD2 is on Arduino D13 (SB6 ON by default), so SPI clock on D13 makes it flicker and the LED loads the pin a little.",
+      "ref": "UM2505 solder bridge table (SB6 LD2); section 7.6.2",
+      "src": [
+       1
+      ]
+     }
+    ],
+    "caps": [
+     "adc",
+     "dac",
+     "led",
+     "pwm",
+     "spi_sck"
+    ],
+    "capnote": "SPI1 clock, and the green user LED LD2 (SB6 closed by default)."
+   },
+   {
+    "id": "D14",
+    "name": "D14",
+    "kind": "gpio",
+    "text": "Digital pin D14, STM32 pin PB9. I2C1 SDA. 3.3 V logic, 5 V tolerant as an input (FT).",
+    "tags": [
+     "pin D14"
+    ],
+    "chipio": "PB9",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "info",
+      "title": "5 V tolerant (FT) pin",
+      "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum VDD + 4.0 V as an input (FT_c pins: 5.5 V). This limit is for the pin used as a digital input; do not put 5 V on it while it is an output or in analog mode.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "i2c_sda",
+     "pwm",
+     "uart_tx"
+    ],
+    "capnote": "I2C1 SDA, the core's default Wire SDA (variant file)."
+   },
+   {
+    "id": "D15",
+    "name": "D15",
+    "kind": "gpio",
+    "text": "Digital pin D15, STM32 pin PB8. I2C1 SCL. 3.3 V logic, 5 V tolerant as an input (FT).",
+    "tags": [
+     "pin D15"
+    ],
+    "chipio": "PB8",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "info",
+      "title": "5 V tolerant (FT) pin",
+      "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum VDD + 4.0 V as an input (FT_c pins: 5.5 V). This limit is for the pin used as a digital input; do not put 5 V on it while it is an output or in analog mode.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "i2c_scl",
+     "pwm",
+     "uart_rx"
+    ],
+    "capnote": "I2C1 SCL, the core's default Wire SCL (variant file)."
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "analog",
+    "text": "Analog input A0, STM32 pin PA0. ADC12 input 1. 3.3 V logic, not 5 V tolerant (TT: 3.6 V tolerant).",
+    "tags": [
+     "pin A0"
+    ],
+    "chipio": "PA0",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "warn",
+      "title": "Not 5 V tolerant",
+      "text": "The pin table marks this pin TT_a (3.6 V tolerant): the datasheet limits it to 4.0 V absolute maximum, so a 5 V signal can damage it. Use a divider or level shifter.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics (TT_xx pins)",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "adc",
+     "pwm"
+    ],
+    "capnote": "Not 5 V tolerant (TT_a in the datasheet pin table)."
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "analog",
+    "text": "Analog input A1, STM32 pin PA1. ADC12 input 2. 3.3 V logic, not 5 V tolerant (TT: 3.6 V tolerant).",
+    "tags": [
+     "pin A1"
+    ],
+    "chipio": "PA1",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "warn",
+      "title": "Not 5 V tolerant",
+      "text": "The pin table marks this pin TT_a (3.6 V tolerant): the datasheet limits it to 4.0 V absolute maximum, so a 5 V signal can damage it. Use a divider or level shifter.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics (TT_xx pins)",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "adc",
+     "pwm"
+    ],
+    "capnote": "Not 5 V tolerant (TT_a in the datasheet pin table)."
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "analog",
+    "text": "Analog input A2, STM32 pin PA4. ADC2 input 17. 3.3 V logic, not 5 V tolerant (TT: 3.6 V tolerant).",
+    "tags": [
+     "pin A2"
+    ],
+    "chipio": "PA4",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "warn",
+      "title": "Not 5 V tolerant",
+      "text": "The pin table marks this pin TT_a (3.6 V tolerant): the datasheet limits it to 4.0 V absolute maximum, so a 5 V signal can damage it. Use a divider or level shifter.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics (TT_xx pins)",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "adc",
+     "dac",
+     "pwm",
+     "spi_cs"
+    ],
+    "capnote": "Not 5 V tolerant (TT_a in the datasheet pin table)."
+   },
+   {
+    "id": "A3",
+    "name": "A3",
+    "kind": "analog",
+    "text": "Analog input A3, STM32 pin PB0. ADC3 input 12 or ADC1 input 15. 3.3 V logic, not 5 V tolerant (TT: 3.6 V tolerant).",
+    "tags": [
+     "pin A3"
+    ],
+    "chipio": "PB0",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "warn",
+      "title": "Not 5 V tolerant",
+      "text": "The pin table marks this pin TT_a (3.6 V tolerant): the datasheet limits it to 4.0 V absolute maximum, so a 5 V signal can damage it. Use a divider or level shifter.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics (TT_xx pins)",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "adc",
+     "pwm"
+    ],
+    "capnote": "Not 5 V tolerant (TT_a in the datasheet pin table)."
+   },
+   {
+    "id": "A4",
+    "name": "A4",
+    "kind": "analog",
+    "text": "Analog input A4, STM32 pin PC1. ADC12 input 7 by default; PB9 (I2C1 SDA) when SB34 is closed and SB35 open. 3.3 V logic, not 5 V tolerant (TT: 3.6 V tolerant).",
+    "tags": [
+     "pin A4"
+    ],
+    "chipio": "PC1",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "warn",
+      "title": "Not 5 V tolerant",
+      "text": "The pin table marks this pin TT_a (3.6 V tolerant): the datasheet limits it to 4.0 V absolute maximum, so a 5 V signal can damage it. Use a divider or level shifter.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics (TT_xx pins)",
+      "src": [
+       0
+      ]
+     },
+     {
+      "kind": "board",
+      "sev": "info",
+      "title": "A4/A5 become I2C pins after a solder-bridge change",
+      "text": "A4 and A5 are PC1 and PC0 (ADC) with SB35 and SB36 closed, the default. Closing SB34 and SB37 instead (and opening SB35, SB36) puts PB9 and PA15 (I2C1) on A4 and A5.",
+      "ref": "UM2505 solder bridge table (SB34 to SB37, defaults in bold)",
+      "src": [
+       1
+      ]
+     }
+    ],
+    "caps": [
+     "adc",
+     "pwm",
+     "uart_tx"
+    ],
+    "capnote": "ADC12 input 7 by default; PB9 (I2C1 SDA) when SB34 is closed and SB35 open"
+   },
+   {
+    "id": "A5",
+    "name": "A5",
+    "kind": "analog",
+    "text": "Analog input A5, STM32 pin PC0. ADC12 input 6 by default; PA15 (I2C1 SCL) when SB37 is closed and SB36 open. 3.3 V logic, 5 V tolerant as an input (FT).",
+    "tags": [
+     "pin A5"
+    ],
+    "chipio": "PC0",
+    "traps": [
+     {
+      "kind": "voltage",
+      "sev": "info",
+      "title": "5 V tolerant (FT) pin",
+      "text": "The pin table marks this pin FT (5 V tolerant): absolute maximum VDD + 4.0 V as an input (FT_c pins: 5.5 V). This limit is for the pin used as a digital input; do not put 5 V on it while it is an output or in analog mode.",
+      "ref": "Table 12 STM32G431x6/x8/xB pin definition (I/O structure column; legend Table 11); Table 14 Voltage characteristics",
+      "src": [
+       0
+      ]
+     },
+     {
+      "kind": "board",
+      "sev": "info",
+      "title": "A4/A5 become I2C pins after a solder-bridge change",
+      "text": "A4 and A5 are PC1 and PC0 (ADC) with SB35 and SB36 closed, the default. Closing SB34 and SB37 instead (and opening SB35, SB36) puts PB9 and PA15 (I2C1) on A4 and A5.",
+      "ref": "UM2505 solder bridge table (SB34 to SB37, defaults in bold)",
+      "src": [
+       1
+      ]
+     }
+    ],
+    "caps": [
+     "adc",
+     "pwm",
+     "uart_rx"
+    ],
+    "capnote": "ADC12 input 6 by default; PA15 (I2C1 SCL) when SB37 is closed and SB36 open"
+   }
+  ],
+  "parts": [
+   {
+    "id": "mcu",
+    "name": "STM32G431RB processor, LQFP64 (10 x 10 mm body)",
+    "text": "STM32G431RB processor, LQFP64 (10 x 10 mm body)"
+   },
+   {
+    "id": "stlink",
+    "name": "STLINK-V3E programmer chip",
+    "text": "STLINK-V3E programmer chip"
+   },
+   {
+    "id": "usb",
+    "name": "USB Micro-B connector CN1 (powers the board, carries the programmer and the serial link)",
+    "text": "USB Micro-B connector CN1 (powers the board, carries the programmer and the serial link)"
+   },
+   {
+    "id": "user_button",
+    "name": "User button B1, on PC13 by default",
+    "text": "User button B1, on PC13 by default"
+   },
+   {
+    "id": "reset_button",
+    "name": "Reset button B2",
+    "text": "Reset button B2"
+   },
+   {
+    "id": "user_led",
+    "name": "Green user LED LD2, on D13 (PA5)",
+    "text": "Green user LED LD2, on D13 (PA5)"
+   }
+  ],
+  "gotchas": [
+   "Every I/O here is 3.3 V logic. Ten of the Arduino pins (A0 to A4, D6, D0, D11, D12, D13) are TT_a pins that tolerate only 3.6 V (datasheet): a 5 V signal on them can damage the chip. Feed 3.3 V.",
+   "D0 and D1 are USART1 (PC5 and PC4) by default. The ST-LINK virtual COM port, which Serial uses, is LPUART1 on PA2 and PA3, so a module on D0 and D1 does not block uploads (UM2505, section 7.6.5).",
+   "A4 and A5 are the analog pins PC1 and PC0 by default (SB35 and SB36 closed). They become the I2C1 pins PB9 and PA15 only after the solder bridges change (UM2505, solder bridge table); the I2C pins also come out on D14 and D15.",
+   "D13 also drives the green user LED LD2, so using the SPI clock on D13 flickers the LED.",
+   "VIN takes 7 V to 12 V. The 5V pin is an output; do not feed a second supply into it."
+  ],
+  "sources": [
+   {
+    "label": "ST UM2505 Rev 7, STM32G4 Nucleo-64 boards (MB1367) user manual",
+    "url": "https://www.st.com/resource/en/user_manual/um2505-stm32g4-nucleo64-boards-mb1367-stmicroelectronics.pdf",
+    "used_for": "Arduino connector pin names and STM32 pins (Table 15), VIN range (7 V to 12 V), board size (Figure 6), user button PC13, user LED on D13, USART1 and LPUART1 virtual COM port (section 7.6.5), solder bridges SB34 to SB37"
+   },
+   {
+    "label": "ST STM32G431x6/x8/xB datasheet DS12589 Rev 6",
+    "url": "https://www.st.com/resource/en/datasheet/stm32g431rb.pdf",
+    "used_for": "I/O structure FT / TT of every pin (Table 12), absolute maximum ratings (Tables 14 and 15), features"
+   },
+   {
+    "label": "STM32duino Arduino_Core_STM32 3.1.0, variant_NUCLEO_G431RB.cpp",
+    "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/3.1.0/variants/STM32G4xx/G431R%286-8%29%28I-T%29_G431RB%28I-T%29x%28Z%29_G441RB%28I-T%29/variant_NUCLEO_G431RB.cpp",
+    "used_for": "Dn to STM32 pin order (digitalPin list), LED_BUILTIN (PA5)"
+   },
+   {
+    "label": "STM32duino Arduino_Core_STM32 3.1.0, PeripheralPins.c (from ST's CubeMX pin data)",
+    "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/3.1.0/variants/STM32G4xx/G431R%286-8%29%28I-T%29_G431RB%28I-T%29x%28Z%29_G441RB%28I-T%29/PeripheralPins.c",
+    "used_for": "ADC, PWM, I2C, SPI, UART and DAC capabilities of each pin"
+   },
+   {
+    "label": "ST UM2505 Rev 7, STM32G4 Nucleo-64 boards (MB1367) user manual",
+    "url": "https://www.st.com/resource/en/user_manual/um2505-stm32g4-nucleo64-boards-mb1367-stmicroelectronics.pdf",
+    "used_for": "pin capabilities: which STM32 pin each Arduino connector label is on (Table 15), and the manual's notes on those pins"
+   },
+   {
+    "label": "STM32duino Arduino_Core_STM32 3.1.0, variant_NUCLEO_G431RB.cpp / .h",
+    "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/3.1.0/variants/STM32G4xx/G431R%286-8%29%28I-T%29_G431RB%28I-T%29x%28Z%29_G441RB%28I-T%29/variant_NUCLEO_G431RB.cpp",
+    "used_for": "pin capabilities: digitalPin list (Dn to STM32 pin order), checked against the manual table; LED_BUILTIN"
+   },
+   {
+    "label": "STM32duino Arduino_Core_STM32 3.1.0, PeripheralPins.c (from ST's CubeMX pin data)",
+    "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/3.1.0/variants/STM32G4xx/G431R%286-8%29%28I-T%29_G431RB%28I-T%29x%28Z%29_G441RB%28I-T%29/PeripheralPins.c",
+    "used_for": "pin capabilities: which peripherals each STM32 pin can take: ADC, timer PWM, I2C, SPI, UART, DAC"
+   }
+  ],
+  "model_notes": "The outline (70 x 82.5 mm) and the connector columns come from UM2505 Figure 6 (the same dimensions as the other Nucleo-64 boards: 10.87 mm from the board edge to the power and analog column and 48.26 mm between the columns), read to about 0.5 mm. Pin rows are 2.54 mm apart. The MCU, ST-LINK chip, USB connector, buttons and user LED are placed by eye and are not to scale. The ST morpho headers, solder bridges and mounting holes are not modelled. Every pin in component.json has one anchor, on the outside of its header.",
+  "code": {
+   "title": "Blink the user LED and print over Serial",
+   "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_G431RB",
+   "libraries": [],
+   "file": "code/blink_led/blink_led.ino"
+  },
+  "chip": {
+   "id": "stm32g431rb",
+   "name": "STM32G431RB",
+   "sources": [
+    {
+     "label": "STM32G431x6/x8/xB datasheet DS12589 Rev 6 (ST)",
+     "url": "https://www.st.com/resource/en/datasheet/stm32g431rb.pdf",
+     "used_for": "pin I/O structure (FT = 5 V tolerant, TT = 3.6 V tolerant), absolute maximum ratings, output current limits"
+    },
+    {
+     "label": "UM2505 STM32G4 Nucleo-64 boards (MB1367), Rev 7 (ST)",
+     "url": "https://www.st.com/resource/en/user_manual/um2505-stm32g4-nucleo64-boards-mb1367-stmicroelectronics.pdf",
+     "used_for": "Arduino connector wiring, ST-LINK virtual COM port, LED and solder bridges of the Nucleo-64 board"
+    }
+   ],
+   "general": [
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Only FT pins take 5 V; TT pins stop at 4.0 V",
+     "text": "The Nucleo runs its I/O at 3.3 V (IOREF is the 3.3 V reference), but Arduino shields assume 5 V. A pin marked TT in the datasheet must stay at or below 4.0 V absolute maximum; an FT pin may go to VDD + 4.0 V (FT_c pins up to 5.5 V) as an input. When in doubt, level-shift to 3.3 V.",
+     "ref": "Table 14 Voltage characteristics (VIN on FT_xxx, FT_c and TT_xx pins); UM2505 Table 15 (IOREF)",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "current",
+     "sev": "info",
+     "title": "Current per pin",
+     "text": "Absolute maximum 20 mA sunk or sourced by any I/O pin. Treat it as a ceiling, not a design value: keep real loads well below it.",
+     "ref": "Table 15 Current characteristics (IIO(PIN))",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 22,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip pins by the core's pin tables."
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/nucleo-g431rb/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/nucleo-g431rb/model.glb"
+ }
+}

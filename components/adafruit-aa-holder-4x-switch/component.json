@@ -1,0 +1,102 @@
+{
+ "id": "adafruit-aa-holder-4x-switch",
+ "name": "Adafruit 4 x AA battery holder with on/off switch (830)",
+ "category": "power",
+ "summary": "A plastic case for four AA cells in series (6 V alkaline, 4.8 V rechargeable) with a slide switch and a 6 inch cable ending in 0.1 inch header pins.",
+ "interfaces": [],
+ "camera": [
+  100,
+  100,
+  80
+ ],
+ "specs": [
+  [
+   "Cells",
+   "4 x AA, in series (page)"
+  ],
+  [
+   "Alkaline",
+   "nominal 6V DC (6.4V when fresh, 4V when dead) (page)"
+  ],
+  [
+   "Rechargeable",
+   "4.8V DC (5.2V fully charged, 4.4V discharged) (page)"
+  ],
+  [
+   "Box",
+   "2.5 x 2.75 x 0.75 +-0.1\" (page)"
+  ],
+  [
+   "Cable",
+   "6\" long, 0.1\" headers on the ends (page)"
+  ],
+  [
+   "Weight",
+   "34.9g (page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "PLUS",
+   "name": "+ (output)",
+   "kind": "power",
+   "text": "Positive output through the switch: about 6 V from fresh alkalines (6.4 V new, 4 V dead), 4.8 V from rechargeables. Wire colours are not stated on the page; check which lead is positive before using it.",
+   "tags": [
+    "cable"
+   ],
+   "volts": 6.0
+  },
+  {
+   "id": "MINUS",
+   "name": "- (output)",
+   "kind": "gnd",
+   "text": "Negative output.",
+   "tags": [
+    "cable"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "switch",
+   "name": "On/off switch",
+   "text": "Cuts the output without removing the batteries."
+  },
+  {
+   "id": "cells",
+   "name": "Four AA cells in series",
+   "text": "Four cells in series: nominal 6V DC for alkaline, 4.8V DC for rechargeables (page)."
+  }
+ ],
+ "gotchas": [
+  "Fresh alkalines give about 6.4 V, too high for a 5 V logic board: the page suggests a 1N4001 diode in series to drop 6 V to about 5.3 V, or use rechargeables (4.8 V).",
+  "Do not mix old and new cells, or alkaline and rechargeable, in the holder.",
+  "A 6 V pack is awkward for an Uno: use a regulator or boost board for 5 V, or step the voltage down/up as needed; never feed 6 V into the 5V pin.",
+  "The switch turns the whole holder off; the Uno does not need it when USB-powered."
+ ],
+ "model_notes": "Box size follows the product page; the switch, cover and cable are approximate.",
+ "sources": [
+  {
+   "label": "Adafruit product page 830",
+   "url": "https://www.adafruit.com/product/830",
+   "used_for": "cell count, voltages, box size, cable, weight"
+  }
+ ],
+ "code": {
+  "title": "Read the pack voltage",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/aa_pack/aa_pack.ino"
+ },
+ "wiring": [
+  {
+   "pin": "PLUS",
+   "to": "arduino-uno-r3:A0",
+   "via": "10 kOhm"
+  },
+  {
+   "pin": "MINUS",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

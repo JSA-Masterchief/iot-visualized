@@ -1,0 +1,136 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-bmp280-i2c",
+  "name": "DFRobot Gravity I2C BMP280 barometer sensor (SEN0226)",
+  "category": "sensor",
+  "summary": "A 30 x 22 mm pressure and temperature sensor on a Gravity I2C lead. It reads air pressure from 300 to 1100 hPa.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.3 V/5 V (wiki)"
+   ],
+   [
+    "Operating current",
+    "2.7 uA at 1 Hz sampling (wiki)"
+   ],
+   [
+    "Pressure range",
+    "300 to 1100 hPa (wiki)"
+   ],
+   [
+    "Relative accuracy",
+    "+/-0.12 hPa, equal to +/-1 m (wiki, 25 C)"
+   ],
+   [
+    "Temperature range",
+    "0 to 65 C (wiki)"
+   ],
+   [
+    "Temperature accuracy",
+    "0.01 C (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "-40 C to 85 C (wiki)"
+   ],
+   [
+    "Interface",
+    "Gravity-I2C 4 pin (wiki)"
+   ],
+   [
+    "Dimension",
+    "30 mm x 22 mm (wiki)"
+   ],
+   [
+    "Weight",
+    "12 g (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (wiki pinout table: SDA, I2C Data).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock (wiki pinout table: SCL, I2C Clock).",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (wiki pinout table: GND).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Power, 3.3 V or 5 V (wiki pinout table: VCC 3.3/5V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "sensor",
+    "name": "BMP280 sensor chip",
+    "text": "The Bosch pressure and temperature chip named in the wiki title. The wiki says it is piezo-resistive."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives a pressure range of 300 to 1100 hPa. Readings outside that range are not covered by the wiki's accuracy figures.",
+   "The wiki gives 3.3 V/5 V for VCC, so this board runs from either supply. Do not connect a 5 V signal to the SDA or SCL lines of a 3.3 V-only host.",
+   "The wiki gives no I2C address. Run the scan in the sketch first and use the address it prints.",
+   "Pressure changes with weather as well as altitude. The wiki's +/-1 m figure is a relative accuracy at 25 C, not an absolute height."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot SEN0226 BMP280 wiki",
+    "url": "https://wiki.dfrobot.com/sen0226/",
+    "used_for": "specs (3.3 V/5 V, 2.7 uA, 300 to 1100 hPa, +/-0.12 hPa, 0 to 65 C, 0.01 C, -40 to 85 C, Gravity-I2C 4 pin, 30 x 22 mm, 12 g), pinout table (SDA, SCL, GND, VCC)"
+   }
+  ],
+  "model_notes": "Board size (30 x 22 mm), supply (3.3 V/5 V), current, pressure and temperature ranges and accuracies, the Gravity 4-pin interface and the pin names and order are from the wiki's specification and pinout tables. The pins follow the wiki's pinout table order. The chip and connector are simple shapes placed by eye.",
+  "code": {
+   "title": "Scan the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_i2c/scan_i2c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-bmp280-i2c/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-bmp280-i2c/model.glb"
+ }
+}

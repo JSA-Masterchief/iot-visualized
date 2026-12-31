@@ -1,0 +1,376 @@
+{
+ "id": "arduino-mkr-wifi-1010",
+ "name": "Arduino MKR WiFi 1010",
+ "category": "board",
+ "summary": "A small board in the MKR format with a SAMD21 microcontroller, a Wi-Fi and Bluetooth module, a crypto chip and a LiPo battery charger, at 3.3 V logic.",
+ "interfaces": [
+  "Wi-Fi",
+  "Bluetooth",
+  "USB",
+  "UART",
+  "I2C",
+  "SPI",
+  "ADC",
+  "DAC",
+  "PWM"
+ ],
+ "logic_v": 3.3,
+ "max_input_v": 3.3,
+ "camera": [
+  0,
+  140,
+  90
+ ],
+ "specs": [
+  [
+   "Processor",
+   "SAMD21G18A, Arm Cortex-M0+ at up to 48 MHz, 256 kB flash and 32 kB SRAM (user manual, features)"
+  ],
+  [
+   "Wireless",
+   "u-blox NINA-W102 module (ESP32-based): Wi-Fi 802.11 b/g/n 2.4 GHz, Bluetooth BR/EDR and LE 5.0 (user manual, features)"
+  ],
+  [
+   "Logic level",
+   "3.3 V I/O only, not 5 V tolerant (user manual, section 1)"
+  ],
+  [
+   "Power in",
+   "micro-USB, VIN (5.5 V maximum, user manual ratings table) or a LiPo battery on the JST connector with a BQ24195L charger, at least 512 mA charge current (user manual, section 1)"
+  ],
+  [
+   "Pin current",
+   "7 mA per pin, 46 mA source and 65 mA sink per pin group (full pinout PDF)"
+  ],
+  [
+   "On board",
+   "ECC508 crypto chip (user manual, features)"
+  ],
+  [
+   "Board",
+   "61.50 x 25.00 mm (user manual, board outline drawing)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "mcu",
+   "name": "SAMD21G18A microcontroller",
+   "text": "The main processor, an Arm Cortex-M0+ at up to 48 MHz. Most header pins connect to it."
+  },
+  {
+   "id": "wifi",
+   "name": "NINA-W102 module",
+   "text": "The u-blox Wi-Fi and Bluetooth module (an ESP32 inside), connected to the SAMD21 by SPI and UART on internal pins."
+  },
+  {
+   "id": "usb",
+   "name": "Micro-USB",
+   "text": "Power and programming (connector J1 in the datasheet)."
+  },
+  {
+   "id": "battery",
+   "name": "Battery connector",
+   "text": "A JST connector for a single-cell lithium or LiPo battery, charged by the on-board BQ24195L charger."
+  },
+  {
+   "id": "reset",
+   "name": "Reset button",
+   "text": "Restarts the board. Double-tap it to enter the bootloader."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V board. A 5 V signal on any I/O pin can damage it. The 5V pin is not a regulated output: it is tied to the USB (or VIN) supply.",
+  "D11 and D12 are the I2C pins (SDA, SCL) and D8, D9, D10 the SPI pins (COPI, SCK, CIPO), D13 and D14 are Serial1 RX and TX: the MKR numbering differs from the Uno.",
+  "Pin maximum current is only 7 mA per pin (pinout PDF), much lower than an Uno's 20 mA: drive an LED through a 1 K resistor or use a transistor for loads.",
+  "The battery charger has a minimum charge current of 512 mA (user manual): check that your battery can take it before you plug it in."
+ ],
+ "model_notes": "Exact: the 61.5 x 25.0 mm outline from the user manual drawing, and the hole and header pad positions (pad pitch 2.54 mm, rows 20.32 mm apart, holes 2.2 mm on a 57.0 x 20.5 mm grid) from Arduino's MKR Zero Eagle file MKRZero_V5.0.brd: the MKR WiFi 1010 uses the same MKR form factor, and its mechanical drawing shows the same outline and hole spacing (2.31 mm from the edges). Pin names and order from the user manual's header table and the full pinout PDF (bottom row AREF, A0 to A6, D0 to D5; top row +5V, VIN, +3V3, GND, RESET, D14 down to D6, with the USB end on the left). Approximate: the SAMD21, the NINA module, the USB connector, the battery connector and the button are boxes placed by eye from the user manual drawing.",
+ "sources": [
+  {
+   "label": "Arduino MKR WiFi 1010 user manual (ABX00023)",
+   "url": "https://docs.arduino.cc/resources/datasheets/ABX00023-datasheet.pdf",
+   "used_for": "features, 3.3 V I/O only warning, ratings (VIN max 5.5 V), header pin table (pins 1-28), battery charger note, outline 61.50 x 25.00 mm"
+  },
+  {
+   "label": "Arduino MKR WiFi 1010 full pinout (PDF)",
+   "url": "https://docs.arduino.cc/resources/pinouts/ABX00023-full-pinout.pdf",
+   "used_for": "SAMD21 port pin and ADC input of every header pin; maximum pin currents"
+  },
+  {
+   "label": "Arduino MKR Zero Eagle files (MKRZero_V5.0.brd)",
+   "url": "https://content.arduino.cc/assets/MKRZero-reference.zip",
+   "used_for": "MKR form factor: outline, hole and header pad positions (the MKR WiFi 1010 shares them)"
+  },
+  {
+   "label": "ArduinoCore-samd 1.8.14 variants/mkrwifi1010/variant.cpp",
+   "url": "https://github.com/arduino/ArduinoCore-samd/blob/1.8.14/variants/mkrwifi1010/variant.cpp",
+   "used_for": "ADC channel, PWM channel and external interrupt of every Arduino pin number"
+  }
+ ],
+ "code": {
+  "title": "Blink the built-in LED and scan I2C",
+  "fqbn": "arduino:samd:mkrwifi1010",
+  "libraries": [],
+  "file": "code/samd_blink_scan/samd_blink_scan.ino"
+ },
+ "pins": [
+  {
+   "id": "AREF",
+   "name": "AREF",
+   "kind": "analog",
+   "text": "Analog reference pin PA03 (AREF/AIN[1] in the pinout). Never give it more than 3.3 V.",
+   "tags": [
+    "pin AREF"
+   ]
+  },
+  {
+   "id": "A0",
+   "name": "A0",
+   "kind": "analog",
+   "text": "Analog input A0 (Arduino pin 15), SAMD21 PA02. ADC input AIN[0] (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A0"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "kind": "analog",
+   "text": "Analog input A1 (Arduino pin 16), SAMD21 PB02. ADC input AIN[10] (variant.cpp). External interrupt line 2 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A1"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "kind": "analog",
+   "text": "Analog input A2 (Arduino pin 17), SAMD21 PB03. ADC input AIN[11] (variant.cpp). External interrupt line 3 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A2"
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "A3",
+   "kind": "analog",
+   "text": "Analog input A3 (Arduino pin 18), SAMD21 PA04. ADC input AIN[4] (variant.cpp). PWM output (PWM0_CH0 in variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A3"
+   ]
+  },
+  {
+   "id": "A4",
+   "name": "A4",
+   "kind": "analog",
+   "text": "Analog input A4 (Arduino pin 19), SAMD21 PA05. ADC input AIN[5] (variant.cpp). PWM output (PWM0_CH1 in variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A4"
+   ]
+  },
+  {
+   "id": "A5",
+   "name": "A5",
+   "kind": "analog",
+   "text": "Analog input A5 (Arduino pin 20), SAMD21 PA06. ADC input AIN[6] (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A5"
+   ]
+  },
+  {
+   "id": "A6",
+   "name": "A6",
+   "kind": "analog",
+   "text": "Analog input A6 (Arduino pin 21), SAMD21 PA07. ADC input AIN[7] (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin A6"
+   ]
+  },
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "gpio",
+   "text": "Digital pin 0 (Arduino pin 0), SAMD21 PA22. PWM output (PWM4_CH0 in variant.cpp). External interrupt line 6 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D0"
+   ]
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "gpio",
+   "text": "Digital pin 1 (Arduino pin 1), SAMD21 PA23. PWM output (PWM4_CH1 in variant.cpp). External interrupt line 7 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D1"
+   ]
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "gpio",
+   "text": "Digital pin 2 (Arduino pin 2), SAMD21 PA10. ADC input AIN[18] (variant.cpp). PWM output (PWM1_CH0 in variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D2"
+   ]
+  },
+  {
+   "id": "D3",
+   "name": "D3",
+   "kind": "gpio",
+   "text": "Digital pin 3 (Arduino pin 3), SAMD21 PA11. ADC input AIN[19] (variant.cpp). PWM output (PWM1_CH1 in variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D3"
+   ]
+  },
+  {
+   "id": "D4",
+   "name": "D4",
+   "kind": "gpio",
+   "text": "Digital pin 4 (Arduino pin 4), SAMD21 PB10. PWM output (PWM5_CH0 in variant.cpp). External interrupt line 10 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D4"
+   ]
+  },
+  {
+   "id": "D5",
+   "name": "D5",
+   "kind": "gpio",
+   "text": "Digital pin 5 (Arduino pin 5), SAMD21 PB11. PWM output (PWM5_CH1 in variant.cpp). External interrupt line 11 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D5"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "Header pin 28 ('+5V, Power Out'). The datasheet says this pin does not supply a voltage of its own: it is connected, through a jumper, to the USB power input. It is not a regulated 5 V supply.",
+   "tags": [
+    "pin 5V"
+   ],
+   "volts": 5.0
+  },
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power input to the board. The datasheet gives 5.5 V as the maximum input from the VIN pad and Arduino's MKR boards are meant to run from a regulated 5 V supply; do not exceed 5.5 V.",
+   "tags": [
+    "pin VIN"
+   ],
+   "accepts": [
+    5.0,
+    5.5
+   ]
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V output from the board's regulator, for external devices ('Power Out' in the datasheet). Do not feed power into this pin.",
+   "tags": [
+    "pin 3V3"
+   ],
+   "volts": 3.3
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin GND"
+   ]
+  },
+  {
+   "id": "RESET",
+   "name": "RESET",
+   "kind": "ctl",
+   "text": "Active-low reset input. Pull it to ground to reset the board; double-tap the button for the bootloader.",
+   "tags": [
+    "pin RESET"
+   ]
+  },
+  {
+   "id": "D14",
+   "name": "D14",
+   "kind": "gpio",
+   "text": "Digital pin 14 (Arduino pin 14), SAMD21 PB22. It is the transmit pin of Serial1 (TX) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D14"
+   ]
+  },
+  {
+   "id": "D13",
+   "name": "D13",
+   "kind": "gpio",
+   "text": "Digital pin 13 (Arduino pin 13), SAMD21 PB23. It is the receive pin of Serial1 (RX) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D13"
+   ]
+  },
+  {
+   "id": "D12",
+   "name": "D12",
+   "kind": "gpio",
+   "text": "Digital pin 12 (Arduino pin 12), SAMD21 PA09. ADC input AIN[17] (variant.cpp). It is the default I2C clock line (Wire SCL) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D12"
+   ]
+  },
+  {
+   "id": "D11",
+   "name": "D11",
+   "kind": "gpio",
+   "text": "Digital pin 11 (Arduino pin 11), SAMD21 PA08. ADC input AIN[16] (variant.cpp). It is the default I2C data line (Wire SDA) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D11"
+   ]
+  },
+  {
+   "id": "D10",
+   "name": "D10",
+   "kind": "gpio",
+   "text": "Digital pin 10 (Arduino pin 10), SAMD21 PA19. PWM output (PWM3_CH1 in variant.cpp). It is the default SPI data in (CIPO, formerly MISO) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D10"
+   ]
+  },
+  {
+   "id": "D9",
+   "name": "D9",
+   "kind": "gpio",
+   "text": "Digital pin 9 (Arduino pin 9), SAMD21 PA17. External interrupt line 1 (variant.cpp). It is the default SPI clock (SCK) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D9"
+   ]
+  },
+  {
+   "id": "D8",
+   "name": "D8",
+   "kind": "gpio",
+   "text": "Digital pin 8 (Arduino pin 8), SAMD21 PA16. PWM output (PWM2_CH0 in variant.cpp). External interrupt line 0 (variant.cpp). It is the default SPI data out (COPI, formerly MOSI) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D8"
+   ]
+  },
+  {
+   "id": "D7",
+   "name": "D7",
+   "kind": "gpio",
+   "text": "Digital pin 7 (Arduino pin 7), SAMD21 PA21. PWM output (PWM0_CH7 in variant.cpp). External interrupt line 5 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D7"
+   ]
+  },
+  {
+   "id": "D6",
+   "name": "D6",
+   "kind": "gpio",
+   "text": "Digital pin 6 (Arduino pin 6), SAMD21 PA20. PWM output (PWM0_CH6 in variant.cpp). External interrupt line 4 (variant.cpp). It also drives the on-board LED (LED_BUILTIN). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D6"
+   ]
+  }
+ ]
+}

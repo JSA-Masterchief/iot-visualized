@@ -1,0 +1,118 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-ws2812-rgb",
+  "name": "DFRobot Gravity digital WS2812 RGB LED module (DFR0605)",
+  "category": "output",
+  "summary": "A 30 x 22 mm cascadable single RGB LED module with a WS2812 driver. Several modules can be chained on one data line.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "LED type",
+    "WS2812 RGB 5050 LED (wiki)"
+   ],
+   [
+    "Input voltage",
+    "3.3 V to 5.5 V (wiki)"
+   ],
+   [
+    "Maximum current",
+    "48 mA (wiki)"
+   ],
+   [
+    "Quiescent current",
+    "0.7 mA (wiki)"
+   ],
+   [
+    "Interface",
+    "Gravity 3P digital (wiki)"
+   ],
+   [
+    "Dimension",
+    "30.0 mm x 22.0 mm (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Power supply ground (wiki pin 1, '-').",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power supply, 3.3 V to 5.3 V (wiki pin 2, '+'; specification table: 3.3 V to 5.5 V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.5
+    ]
+   },
+   {
+    "id": "DI",
+    "name": "DI",
+    "kind": "sig_in",
+    "text": "Control data input (wiki pin 3, DI). Feed it the data from the host board.",
+    "tags": []
+   },
+   {
+    "id": "DO",
+    "name": "DO",
+    "kind": "sig_out",
+    "text": "Control data output (wiki pin 4, DO). Connects to the DI of the next module in a chain.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "led",
+    "name": "WS2812 RGB LED",
+    "text": "The RGB LED with its built-in driver. The wiki gives a 48 mA maximum current."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives 48 mA as the maximum current for the module. Plan the supply for the number of modules you chain.",
+   "The data line works in one direction: DI in, DO out. Connect the DO of one module to the DI of the next.",
+   "The wiki lists four pins, but its title says Gravity 3P. The model follows the wiki's four-pin table.",
+   "The sketch uses the Adafruit NeoPixel library. Its timing needs a plain digital pin, so use D6 as in the wiring."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "DI",
+    "to": "arduino-uno-r3:D6"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR0605 WS2812 RGB LED module wiki",
+    "url": "https://wiki.dfrobot.com/dfr0605/",
+    "used_for": "specs (WS2812 RGB 5050, 3.3 to 5.5 V, 48 mA, 0.7 mA, Gravity 3P digital, 30.0 x 22.0 mm), pinout table (1 -, 2 +, 3 DI, 4 DO)"
+   }
+  ],
+  "model_notes": "Module size (30 x 22 mm), supply range (3.3 V to 5.5 V), current figures, interface name and the four pin names and numbers are from the wiki's specification table and pinout table. The LED package is a simple shape placed by eye.",
+  "code": {
+   "title": "Blink one pixel red and blue",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "Adafruit NeoPixel"
+   ],
+   "file": "code/blink_pixel/blink_pixel.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-ws2812-rgb/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-ws2812-rgb/model.glb"
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-pca9546-qt",
+  "name": "PCA9546 4-channel STEMMA QT I2C multiplexer (Adafruit)",
+  "category": "sensor",
+  "summary": "A PCA9546 (TCA9546A compatible) multiplexer that gives four separate I2C buses on STEMMA QT ports, so identical-address sensors can share one microcontroller.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Channels",
+    "4 multiplexed STEMMA QT ports, SD0/SC0 to SD3/SC3 (guide)"
+   ],
+   [
+    "I2C address",
+    "0x70 default, up to 8 boards with A0, A1, A2 jumpers (guide)"
+   ],
+   [
+    "Supply",
+    "3-5 VDC on V+ (guide)"
+   ],
+   [
+    "Port power",
+    "V+ (3-5 VDC) by default, or 3.3V 500mA from the onboard regulator with the Vout jumpers (guide)"
+   ],
+   [
+    "Board",
+    "25.3mm x 20.3mm x 4.8mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "V+",
+    "kind": "power",
+    "text": "Power in (V+ on the silkscreen), 3-5 VDC. Give it the same voltage as your microcontroller's logic (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "Control-side I2C clock, level shifted for 3-5V logic, 10K pullup; shared with the STEMMA QT port at the end (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "Control-side I2C data, level shifted for 3-5V logic, 10K pullup; shared with the STEMMA QT port at the end (guide).",
+    "tags": []
+   },
+   {
+    "id": "RST",
+    "name": "RST",
+    "kind": "sig_in",
+    "text": "Reset pin for the multiplexer chip. Pulled high by default; connect to ground to reset (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "PCA9546 multiplexer (Eagle file U3, TSSOP-16)",
+    "text": "The PCA9546 multiplexer (Eagle file U3, 16-pin TSSOP)."
+   },
+   {
+    "id": "regulator",
+    "name": "Voltage regulator (Eagle file U2)",
+    "text": "The onboard voltage regulator (Eagle file U2) that makes the chip's supply from VIN."
+   }
+  ],
+  "gotchas": [
+   "The multiplexed ports have no pullups: add them if a sensor breakout has none (guide).",
+   "RST is pulled high by default; connect it to ground to reset the multiplexer (guide).",
+   "The four multiplexed ports are STEMMA QT connectors, not header pins; only the control-side header is listed here.",
+   "The final address is 0x70 plus A0 (1), A1 (2) and A2 (4) when those back jumpers are closed (guide).",
+   "The product page notes the PCA9546 is the 'fraternal twin' of the TCA9546A rather than the same chip."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5664: Adafruit PCA9546 4-Channel STEMMA QT / Qwiic I2C Multiplexer - TCA9546A Compatible",
+    "url": "https://www.adafruit.com/product/5664",
+    "used_for": "4-channel I2C multiplexer, TCA9546A compatible, 25.3mm x 20.3mm x 4.8mm"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit PCA9546 4-Channel STEMMA QT Multiplexer: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-pca9546-4-channel-stemma-qt-multiplexer/pinouts",
+    "used_for": "default I2C address 0x70, V+ (3-5 VDC), GND, SCL, SDA, RST, four multiplexed ports, A0-A2 jumpers, Vout jumpers (3.3V 500mA)"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-PCA9546-PCB, PCA9546 STEMMA QT.brd)",
+    "url": "https://github.com/adafruit/Adafruit-PCA9546-PCB",
+    "used_for": "board outline, holes, the 5-pin header (labels from Eagle net names), the multiplexer and regulator positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-PCA9546-PCB (PCA9546 STEMMA QT.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes. This is the STEMMA QT version; Adafruit's repository also holds a plain breakout variant.",
+  "code": {
+   "title": "Find the PCA9546 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_pca9546/find_pca9546.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-pca9546-qt/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-pca9546-qt/model.glb"
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-unit-dac2",
+  "name": "M5Stack Unit DAC2",
+  "category": "output",
+  "summary": "A two-channel 15-bit GP8413 DAC unit on I2C: each channel outputs 0 to 5 V or 0 to 10 V, set over the bus at 0x59 by default.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "DAC chip",
+    "GP8413, 15-bit"
+   ],
+   [
+    "Output range",
+    "DC 0 ~ 5V or DC 0 ~ 10V per channel"
+   ],
+   [
+    "Maximum output voltage",
+    "10V"
+   ],
+   [
+    "Output voltage error",
+    "<0.2%"
+   ],
+   [
+    "Communication interface",
+    "I2C Communication @0x58 ~ 0x5F, default @0x59"
+   ],
+   [
+    "Product size",
+    "32.0 x 24.0 x 10.2mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give the port's 5V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (yellow wire). Connect it to your board's SDA.",
+    "tags": [
+     "yellow wire"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (white wire). Connect it to your board's SCL.",
+    "tags": [
+     "white wire"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket for the port."
+   },
+   {
+    "id": "gp8413",
+    "name": "GP8413 DAC",
+    "text": "The 15-bit DAC with two outputs (docs: dual-channel DAC built around the GP8413)."
+   },
+   {
+    "id": "terminal",
+    "name": "Output terminal",
+    "text": "The output terminal for the two channels. The docs do not name its poles, so they are not modelled."
+   }
+  ],
+  "gotchas": [
+   "The docs give the default address as 0x59 within the range 0x58 ~ 0x5F. Scan first, since the address is set on the unit.",
+   "The docs give each channel as 0 ~ 5V or 0 ~ 10V. Check the range the device you drive needs before you connect it.",
+   "The docs give the output error as <0.2% (spec table). The docs give no register map, so the sketch only scans."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit DAC2",
+    "url": "https://docs.m5stack.com/en/unit/Unit_DAC2",
+    "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+   }
+  ],
+  "model_notes": "Overall size 32.0 x 24.0 x 10.2 mm: the width and length are exact from the docs Product Size; the height is not on the docs page and is placed by eye. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The case, the connector and the extra parts are placed by eye. The output terminal is not modelled as pins: the docs do not name its poles. [W9 review] Connector and mounting redone from the M5Stack docs size drawings (Unit ADC and Unit Relay): the HY2.0-4P Grove socket opens on the end face (housing 10 mm wide, 5.2 mm high), here in the red of PORT.A as in the docs product images, with the four pins on the 2.0 mm pitch of the connector; pin anchors sit in the socket opening, in the same black/red/yellow/white order as before. Two 5 mm LEGO holes 16 mm apart and 12 mm from the connector end are cut through the case (read on the ADC and Relay drawings; assumed the same on every 24 mm wide Unit of 32 mm or more). Case corners are rounded roughly; heights of the parts on top are still by eye.",
+  "code": {
+   "title": "Scan the DAC2 I2C address",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/unit_dac2_scan/unit_dac2_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-dac2/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-dac2/model.glb"
+ }
+}

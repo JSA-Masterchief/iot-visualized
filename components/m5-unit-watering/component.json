@@ -1,0 +1,125 @@
+{
+ "id": "m5-unit-watering",
+ "name": "M5Stack Unit Watering",
+ "category": "module",
+ "summary": "A soil moisture unit: a capacitive measurement plate reads the soil on an analog output, and a 5 W pump is switched by PUMP_EN.",
+ "interfaces": [
+  "Analog",
+  "GPIO"
+ ],
+ "camera": [
+  162.2,
+  289.2,
+  34
+ ],
+ "specs": [
+  [
+   "Pump power",
+   "5W"
+  ],
+  [
+   "Measurement plate",
+   "capacitive design (docs)"
+  ],
+  [
+   "Product size",
+   "192.8 x 26.5 x 33.0mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give the port's 5V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "PUMP_EN",
+   "name": "PUMP_EN",
+   "kind": "sig_in",
+   "text": "Pump enable from the host (yellow wire, docs: PUMP_EN). The docs do not say whether HIGH switches the pump on.",
+   "tags": [
+    "yellow wire"
+   ]
+  },
+  {
+   "id": "ANALOG_OUT",
+   "name": "Analog Output",
+   "kind": "analog",
+   "text": "The moisture reading as an analog voltage (white wire, docs: Analog Output).",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "The 4-wire cable socket for the port."
+  },
+  {
+   "id": "pump",
+   "name": "5W water pump",
+   "text": "The water pump (docs: Pump Power 5W)."
+  },
+  {
+   "id": "plate",
+   "name": "Measurement plate",
+   "text": "The capacitive soil measurement plate (docs: capacitive design)."
+  }
+ ],
+ "gotchas": [
+  "The docs name the pump input PUMP_EN but do not say whether HIGH turns the pump on. Test it with the pump out of water first.",
+  "The docs do not say which way the reading moves when the soil gets wetter. Measure dry and wet soil and note both values.",
+  "The pump is rated 5W (docs). Power the pump from a supply that can give that power; do not run it from the Uno's 5 V pin."
+ ],
+ "model_notes": "Overall size 192.8 x 26.5 x 33.0 mm: the width and length are exact from the docs Product Size; the height is not on the docs page and is placed by eye. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The case, the connector and the extra parts are placed by eye. The pump and the plate are boxes placed by eye. [W9 review] Connector and mounting redone from the M5Stack docs size drawings (Unit ADC and Unit Relay): the HY2.0-4P Grove socket opens on the end face (housing 10 mm wide, 5.2 mm high), here in the red of PORT.A as in the docs product images, with the four pins on the 2.0 mm pitch of the connector; pin anchors sit in the socket opening, in the same black/red/yellow/white order as before. Case corners are rounded roughly; heights of the parts on top are still by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit Watering",
+   "url": "https://docs.m5stack.com/en/unit/Unit_Watering",
+   "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+  }
+ ],
+ "code": {
+  "title": "Read the soil moisture on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/unit_watering_read/unit_watering_read.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "PUMP_EN",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "ANALOG_OUT",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

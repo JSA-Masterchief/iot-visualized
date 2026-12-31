@@ -1,0 +1,719 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "arduino-nano-33-ble-rev2",
+  "name": "Arduino Nano 33 BLE Rev2",
+  "category": "board",
+  "summary": "A Nano-format board with an nRF52840 Bluetooth Low Energy module, a 9-axis IMU and a 3.3 V logic level, for wearable and wireless projects.",
+  "interfaces": [
+   "Bluetooth",
+   "USB",
+   "UART",
+   "I2C",
+   "SPI",
+   "ADC",
+   "PWM"
+  ],
+  "logic_v": 3.3,
+  "max_input_v": 3.3,
+  "specs": [
+   [
+    "Processor",
+    "NINA-B306 module with a Nordic nRF52840, Arm Cortex-M4F at 64 MHz, 1 MB flash and 256 kB RAM (user manual, features)"
+   ],
+   [
+    "Radio",
+    "Bluetooth 5 multiprotocol radio, also IEEE 802.15.4 (Thread, Zigbee), +8 dBm TX power (user manual, features)"
+   ],
+   [
+    "Logic level",
+    "3.3 V I/O only, not 5 V tolerant (user manual, section 1)"
+   ],
+   [
+    "Power in",
+    "micro-USB, or VIN up to 21 V through an MP2322 step-down converter whose minimum input is 4.5 V (user manual, features and power tree note)"
+   ],
+   [
+    "Pin current",
+    "output 15 mA per pin, input 5 mA per pin, 25 mA for the sum of all GPIOs and VDDs (full pinout PDF)"
+   ],
+   [
+    "Sensors on board",
+    "BMI270 6-axis IMU and BMM150 magnetometer (user manual, features)"
+   ],
+   [
+    "Board",
+    "43.18 x 17.78 mm, two 15-pin rows 15.24 mm apart (user manual, mechanical drawing)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "D13",
+    "name": "D13",
+    "kind": "gpio",
+    "text": "Digital pin 13 (header pin 1), nRF52840 P0.13. The default SPI clock (SCK) and the on-board LED (LED_BUILTIN) in the core. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin D13"
+    ],
+    "chipio": "P0.13",
+    "caps": [
+     "spi_sck",
+     "led"
+    ],
+    "capnote": "Default SPI SCK. It also drives the on-board LED through a transistor, so SPI traffic blinks the LED."
+   },
+   {
+    "id": "3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V output from the board's regulator, for external devices (datasheet pin 2, 'Power Out'). Do not feed power into this pin.",
+    "tags": [
+     "pin 3V3"
+    ],
+    "volts": 3.3
+   },
+   {
+    "id": "AREF",
+    "name": "AREF",
+    "kind": "analog",
+    "text": "Analog reference pin (datasheet pin 3). It can also be used as a GPIO. Never give it more than 3.3 V.",
+    "tags": [
+     "pin AREF"
+    ]
+   },
+   {
+    "id": "A0",
+    "name": "A0",
+    "kind": "analog",
+    "text": "Analog input A0 (also digital pin 14), nRF52840 P0.04, ADC input AIN2. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin A0"
+    ],
+    "chipio": "P0.04",
+    "caps": [
+     "adc"
+    ]
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "analog",
+    "text": "Analog input A1 (also digital pin 15), nRF52840 P0.05, ADC input AIN3. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin A1"
+    ],
+    "chipio": "P0.05",
+    "caps": [
+     "adc"
+    ]
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "analog",
+    "text": "Analog input A2 (also digital pin 16), nRF52840 P0.30, ADC input AIN6. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin A2"
+    ],
+    "chipio": "P0.30",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "adc"
+    ]
+   },
+   {
+    "id": "A3",
+    "name": "A3",
+    "kind": "analog",
+    "text": "Analog input A3 (also digital pin 17), nRF52840 P0.29, ADC input AIN5. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin A3"
+    ],
+    "chipio": "P0.29",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "adc"
+    ]
+   },
+   {
+    "id": "A4",
+    "name": "A4",
+    "kind": "analog",
+    "text": "Analog input A4 (header pin 8), nRF52840 P0.31, ADC input AIN7. The default I2C data line (SDA). The board gives this pin an internal pull-up and the datasheet says not to use it as an analog input. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin A4"
+    ],
+    "chipio": "P0.31",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "adc",
+     "i2c_sda"
+    ],
+    "capnote": "The default Wire SDA, with an internal pull-up. The datasheet advises against using it as an analog input."
+   },
+   {
+    "id": "A5",
+    "name": "A5",
+    "kind": "analog",
+    "text": "Analog input A5 (header pin 9), nRF52840 P0.02, ADC input AIN0. The default I2C clock line (SCL). The board gives this pin an internal pull-up and the datasheet says not to use it as an analog input. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin A5"
+    ],
+    "chipio": "P0.02",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "adc",
+     "i2c_scl"
+    ],
+    "capnote": "The default Wire SCL, with an internal pull-up. The datasheet advises against using it as an analog input."
+   },
+   {
+    "id": "A6",
+    "name": "A6",
+    "kind": "analog",
+    "text": "Analog input A6 (also digital pin 20), nRF52840 P0.28, ADC input AIN4. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin A6"
+    ],
+    "chipio": "P0.28",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "adc"
+    ]
+   },
+   {
+    "id": "A7",
+    "name": "A7",
+    "kind": "analog",
+    "text": "Analog input A7 (also digital pin 21), nRF52840 P0.03, ADC input AIN1. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin A7"
+    ],
+    "chipio": "P0.03",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "adc"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "Header pin 12, labelled VUSB in the datasheet and 5V in the pinout. It is not connected until you short the VUSB jumper on the back; then it carries the USB 5 V rail (in or out). It is not a regulated 5 V output.",
+    "tags": [
+     "pin 5V"
+    ],
+    "volts": 5.0
+   },
+   {
+    "id": "RESET_2",
+    "name": "RESET_2",
+    "kind": "ctl",
+    "text": "Active-low reset input (datasheet pins 13 and 18 are the same signal). Pull it to ground to reset the board; double-tap it to enter the bootloader.",
+    "tags": [
+     "pin RESET_2"
+    ]
+   },
+   {
+    "id": "GND_2",
+    "name": "GND_2",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin GND_2"
+    ]
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power input to the board's step-down converter (MP2322): up to 21 V (datasheet features and pinout), but the converter's specified minimum is 4.5 V (datasheet power tree note). Use at least 4.5 V.",
+    "tags": [
+     "pin VIN"
+    ],
+    "accepts": [
+     4.5,
+     21.0
+    ]
+   },
+   {
+    "id": "D0",
+    "name": "D0",
+    "kind": "gpio",
+    "text": "Digital pin 0 (header pin 16), nRF52840 P1.03. It is the UART TX of Serial1 in the core (D0/TX), the opposite of the classic Nano where D1 is TX. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin D0"
+    ],
+    "chipio": "P1.03",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "uart_tx"
+    ],
+    "capnote": "Serial1 TX: this is D0 on this board, not D1 as on the classic Nano."
+   },
+   {
+    "id": "D1",
+    "name": "D1",
+    "kind": "gpio",
+    "text": "Digital pin 1 (header pin 17), nRF52840 P1.10. It is the UART RX of Serial1 in the core (D1/RX), the opposite of the classic Nano where D0 is RX. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin D1"
+    ],
+    "chipio": "P1.10",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "uart_rx"
+    ],
+    "capnote": "Serial1 RX: this is D1 on this board, not D0 as on the classic Nano."
+   },
+   {
+    "id": "RESET_1",
+    "name": "RESET_1",
+    "kind": "ctl",
+    "text": "Active-low reset input (datasheet pins 13 and 18 are the same signal). Pull it to ground to reset the board; double-tap it to enter the bootloader.",
+    "tags": [
+     "pin RESET_1"
+    ]
+   },
+   {
+    "id": "GND_1",
+    "name": "GND_1",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": [
+     "pin GND_1"
+    ]
+   },
+   {
+    "id": "D2",
+    "name": "D2",
+    "kind": "gpio",
+    "text": "Digital pin 2, nRF52840 P1.11. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin D2"
+    ],
+    "chipio": "P1.11",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [],
+    "capnote": "Plain digital pin on nRF52840 P1.11; no default special role."
+   },
+   {
+    "id": "D3",
+    "name": "D3",
+    "kind": "gpio",
+    "text": "Digital pin 3, nRF52840 P1.12. It can do PWM (datasheet header table). 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin D3"
+    ],
+    "chipio": "P1.12",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "pwm"
+    ]
+   },
+   {
+    "id": "D4",
+    "name": "D4",
+    "kind": "gpio",
+    "text": "Digital pin 4, nRF52840 P1.15. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin D4"
+    ],
+    "chipio": "P1.15",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [],
+    "capnote": "Plain digital pin on nRF52840 P1.15; no default special role."
+   },
+   {
+    "id": "D5",
+    "name": "D5",
+    "kind": "gpio",
+    "text": "Digital pin 5, nRF52840 P1.13. It can do PWM (datasheet header table). 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin D5"
+    ],
+    "chipio": "P1.13",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "pwm"
+    ]
+   },
+   {
+    "id": "D6",
+    "name": "D6",
+    "kind": "gpio",
+    "text": "Digital pin 6, nRF52840 P1.14. It can do PWM (datasheet header table). 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin D6"
+    ],
+    "chipio": "P1.14",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "pwm"
+    ]
+   },
+   {
+    "id": "D7",
+    "name": "D7",
+    "kind": "gpio",
+    "text": "Digital pin 7, nRF52840 P0.23. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin D7"
+    ],
+    "chipio": "P0.23",
+    "caps": [],
+    "capnote": "Plain digital pin on nRF52840 P0.23; no default special role."
+   },
+   {
+    "id": "D8",
+    "name": "D8",
+    "kind": "gpio",
+    "text": "Digital pin 8, nRF52840 P0.21. 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin D8"
+    ],
+    "chipio": "P0.21",
+    "caps": [],
+    "capnote": "Plain digital pin on nRF52840 P0.21; no default special role."
+   },
+   {
+    "id": "D9",
+    "name": "D9",
+    "kind": "gpio",
+    "text": "Digital pin 9, nRF52840 P0.27. It can do PWM (datasheet header table). 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin D9"
+    ],
+    "chipio": "P0.27",
+    "caps": [
+     "pwm"
+    ]
+   },
+   {
+    "id": "D10",
+    "name": "D10",
+    "kind": "gpio",
+    "text": "Digital pin 10, nRF52840 P1.02. It can do PWM (datasheet header table). 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin D10"
+    ],
+    "chipio": "P1.02",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "pwm"
+    ]
+   },
+   {
+    "id": "D11",
+    "name": "D11",
+    "kind": "gpio",
+    "text": "Digital pin 11 (header pin 29), nRF52840 P1.01. The default SPI data out (COPI, formerly called MOSI). 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin D11"
+    ],
+    "chipio": "P1.01",
+    "traps": [
+     {
+      "kind": "lowfreq",
+      "sev": "info",
+      "title": "Recommended for standard drive and low frequency only",
+      "text": "The pin assignment table recommends these pins for standard-drive, low-frequency I/O only (signals up to 10 kHz). They sit near the radio and crystal pins and are the ones to avoid for SPI clocks, PWM at high frequency or fast edges.",
+      "ref": "Section 7.1.1 Table 142 aQFN73 ball assignments (Recommended usage); note on low-frequency I/O",
+      "src": [
+       0
+      ]
+     }
+    ],
+    "caps": [
+     "spi_mosi"
+    ],
+    "capnote": "The default SPI COPI (MOSI)."
+   },
+   {
+    "id": "D12",
+    "name": "D12",
+    "kind": "gpio",
+    "text": "Digital pin 12 (header pin 30), nRF52840 P1.08. The default SPI data in (CIPO, formerly called MISO). 3.3 V logic, not 5 V tolerant (datasheet, section 1).",
+    "tags": [
+     "pin D12"
+    ],
+    "chipio": "P1.08",
+    "caps": [
+     "spi_miso"
+    ],
+    "capnote": "The default SPI CIPO (MISO)."
+   }
+  ],
+  "parts": [
+   {
+    "id": "mcu",
+    "name": "NINA-B306 module",
+    "text": "The Bluetooth module that contains the nRF52840 microcontroller. It is the main processor, and most header pins connect to it."
+   },
+   {
+    "id": "usb",
+    "name": "Micro-USB",
+    "text": "Power and programming. The board's USB connector is a micro-USB socket (user manual, section 3.1)."
+   },
+   {
+    "id": "reset",
+    "name": "Reset button",
+    "text": "Resets the board. Double-tap it right after power-up to enter the bootloader (user manual, 3.6)."
+   },
+   {
+    "id": "imu",
+    "name": "BMI270 and BMM150",
+    "text": "The 6-axis motion sensor and the magnetometer that together make the 9-axis IMU. They talk to the processor over an internal I2C bus."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V board. A 5 V signal on any pin can damage it, and the 5V pin does not supply 5 V: it is only connected to the USB rail after you close the VUSB jumper.",
+   "D0 is TX and D1 is RX, the opposite of the classic Nano. Wiring a serial device the 'Nano way' swaps the two lines.",
+   "A4 and A5 default to the I2C bus and have internal pull-ups, so do not use them as analog inputs.",
+   "The datasheet lists PWM only on D3, D5, D6, D9 and D10, while Arduino's pinout drawing marks more pins with a tilde. Check analogWrite on any other pin before you rely on it.",
+   "The user manual's header table labels A0 'A0/DAC0 ... ADC in/DAC out', but the nRF52840 product specification describes no DAC, and the pinout drawing shows A0 as an ADC input only. Treat A0 as an analog input."
+  ],
+  "sources": [
+   {
+    "label": "Arduino Nano 33 BLE Rev2 user manual (ABX00071)",
+    "url": "https://docs.arduino.cc/resources/datasheets/ABX00071-datasheet.pdf",
+    "used_for": "features, ratings, power tree, header pin table (pins 1-30), 3.3 V I/O warning, mechanical drawing 43.18 x 17.78 mm"
+   },
+   {
+    "label": "Arduino Nano 33 BLE Rev2 full pinout (PDF)",
+    "url": "https://docs.arduino.cc/resources/pinouts/ABX00071-full-pinout.pdf",
+    "used_for": "nRF52840 port pin (P0.xx, P1.xx), ADC input and default role of every header pin; maximum pin currents"
+   },
+   {
+    "label": "ArduinoCore-mbed 4.6.0 variants/ARDUINO_NANO33BLE/pins_arduino.h",
+    "url": "https://github.com/arduino/ArduinoCore-mbed/blob/4.6.0/variants/ARDUINO_NANO33BLE/pins_arduino.h",
+    "used_for": "D0/TX and D1/RX, LED_BUILTIN is D13, SPI and Wire default pins"
+   },
+   {
+    "label": "Arduino Arduino Nano 33 BLE Rev2 full pinout (PDF)",
+    "url": "https://docs.arduino.cc/resources/pinouts/ABX00071-full-pinout.pdf",
+    "used_for": "pin capabilities: nRF52840 port pin, ADC input and default role of every header pin; output current limits"
+   },
+   {
+    "label": "ArduinoCore-mbed 4.6.0 variants/ARDUINO_NANO33BLE/pins_arduino.h",
+    "url": "https://github.com/arduino/ArduinoCore-mbed/blob/4.6.0/variants/ARDUINO_NANO33BLE/pins_arduino.h",
+    "used_for": "pin capabilities: Arduino pin numbers D0 to D13 and A0 to A7, LED_BUILTIN 13, SPI pins 11/12/13, Wire pins A4/A5, Serial1 TX D0 and RX D1"
+   },
+   {
+    "label": "Arduino Arduino Nano 33 BLE Rev2 user manual (ABX00071)",
+    "url": "https://docs.arduino.cc/resources/datasheets/ABX00071-datasheet.pdf",
+    "used_for": "pin capabilities: header pin table: which pins are PWM (D3, D5, D6, D9, D10) and that A4 and A5 default to I2C with internal pull-ups"
+   }
+  ],
+  "model_notes": "Exact: the board outline 43.18 x 17.78 mm, the four 1.65 mm holes (40.64 x 15.24 mm grid) and the two 15-pin header rows 15.24 mm apart at 2.54 mm pitch (the mechanical drawing in the ABX00071 user manual). Pin names and order: the manual's header table and the full pinout PDF (pin 1 = D13 at the USB end, pin 16 = D0/TX at the far end, pin 30 = D12). Approximate: every other part (the NINA-B306 module, the USB connector, the reset button and the sensor chips) is a simple box placed by eye from the pinout drawing; the module's size is not from a datasheet.",
+  "code": {
+   "title": "Blink the built-in LED and scan I2C",
+   "fqbn": "arduino:mbed_nano:nano33ble",
+   "libraries": [],
+   "file": "code/nano33ble_blink/nano33ble_blink.ino"
+  },
+  "chip": {
+   "id": "nrf52840",
+   "name": "nRF52840",
+   "sources": [
+    {
+     "label": "nRF52840 Product Specification v1.1 (Nordic, PDF hosted by Arduino)",
+     "url": "https://content.arduino.cc/assets/Nano_BLE_MCU-nRF52840_PS_v1.1.pdf",
+     "used_for": "absolute maximum ratings, GPIO electrical specification, NFC pins, pin assignments with recommended usage"
+    }
+   ],
+   "general": [
+    {
+     "kind": "voltage",
+     "sev": "warn",
+     "title": "Not 5 V tolerant: VDD + 0.3 V at most",
+     "text": "The absolute maximum on a GPIO is VDD + 0.3 V (3.9 V if VDD is above 3.6 V). A 5 V signal damages the chip: use a divider or a level shifter. USB VBUS and VDDH are separate pins with their own 5.8 V rating.",
+     "ref": "Chapter 9 Absolute maximum ratings, Table 173 (VI/O)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "current",
+     "sev": "info",
+     "title": "Standard drive is weak; high drive is opt-in",
+     "text": "Every pin starts in standard drive (S0S1): about 2 mA typical, 1 mA minimum, 4 mA maximum at VOL/VOH of 0.4 V. High drive (H0H1, set in PIN_CNF.DRIVE) is about 10 mA typical (6 mA minimum) at VDD 2.7 V or more. Even then it is not an LED-strip driver: use a transistor for loads above a few mA.",
+     "ref": "Section 6.9.3.1 GPIO Electrical Specification (IOL,SD, IOH,SD, IOL,HDH, IOH,HDH); Section 6.9.2.10 PIN_CNF (DRIVE reset value S0S1)",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "pull",
+     "sev": "info",
+     "title": "Internal pull resistors",
+     "text": "Pull-up and pull-down resistors are 11 to 16 kOhm, typically 13 kOhm: stronger than on most chips, which matters for I2C bus loading and for high-impedance sensing.",
+     "ref": "Section 6.9.3.1 GPIO Electrical Specification (RPU, RPD)",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "mapped": 22,
+   "drop_why": "",
+   "map_note": "Header pins matched to chip pins by the core's pin tables."
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/arduino-nano-33-ble-rev2/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/arduino-nano-33-ble-rev2/model.glb"
+ }
+}

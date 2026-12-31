@@ -1,0 +1,246 @@
+{
+ "id": "sparkfun-prodriver-tc78h670ftg",
+ "name": "ProDriver stepper driver TC78H670FTG (SparkFun)",
+ "category": "module",
+ "summary": "A bipolar stepper motor driver board with microstepping down to 1/128 of a step. You can move it with a plain clock pulse per step, or set phase, torque and current limit with serial commands.",
+ "interfaces": [
+  "Clock-in step/dir",
+  "Serial (3-wire)"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  40,
+  81,
+  76
+ ],
+ "specs": [
+  [
+   "Motor supply",
+   "3.3 V to 16 V, at least 2 A available (guide)"
+  ],
+  [
+   "Output current",
+   "2.0 A maximum (guide)"
+  ],
+  [
+   "Step size",
+   "full step down to 1/128 step (guide)"
+  ],
+  [
+   "Clock-in rate",
+   "up to 400 kHz (guide)"
+  ],
+  [
+   "Serial clock",
+   "1 MHz to 15 MHz (guide)"
+  ],
+  [
+   "Current limit",
+   "Iout(max) = 1.1 x Vref, Vref 0 to 1.8 V, set by a 10 kOhm pot (guide)"
+  ],
+  [
+   "Control inputs",
+   "3.3 V or 5 V logic, 5.5 V maximum (guide)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VREF",
+   "name": "VREF",
+   "kind": "analog",
+   "text": "Current threshold reference: connected to the 10 kOhm pot that sets the maximum coil current, Iout(max) = 1.1 x Vref, Vref 0 to 1.8 V (guide). Leave it unconnected unless you know what you are doing.",
+   "tags": []
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V from the board's regulator, powered by the motor supply (guide). It supplies the pull-ups and the VREF divider; it is an output, not a supply input.",
+   "tags": [],
+   "volts": 3.3
+  },
+  {
+   "id": "MODE3",
+   "name": "MODE3",
+   "kind": "sig_in",
+   "text": "MODE3 / CW-CCW. In clock-in mode this is the direction: low is counter-clockwise, high is clockwise (guide). Serial mode does not use it.",
+   "tags": []
+  },
+  {
+   "id": "MODE2",
+   "name": "MODE2",
+   "kind": "sig_in",
+   "text": "MODE2 / CLK / S_CLK. In clock-in mode this is the step clock: each rising edge moves one step (guide). In serial mode it is the serial clock.",
+   "tags": []
+  },
+  {
+   "id": "MODE1",
+   "name": "MODE1",
+   "kind": "sig_in",
+   "text": "MODE1 / SET_EN / LATCH. In serial mode it is the latch that ends a command; in clock-in mode it enables step-size changes (guide). Pulled high on the board.",
+   "tags": []
+  },
+  {
+   "id": "MODE0",
+   "name": "MODE0",
+   "kind": "sig_in",
+   "text": "MODE0 / UP-DW / S_DATA. In serial mode it is the serial data input; in clock-in mode it moves the step size up or down (guide). Pulled high on the board.",
+   "tags": []
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "kind": "sig_in",
+   "text": "Enable (clock-in mode): high turns the motor outputs on, low switches all of them off (guide). It shares one chip pin with ERR.",
+   "tags": []
+  },
+  {
+   "id": "ERR",
+   "name": "ERR",
+   "kind": "sig_out",
+   "text": "Error flag: pulled low when thermal shutdown, over-current or an open motor load is detected; otherwise it follows the EN level (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  },
+  {
+   "id": "STBY",
+   "name": "STBY",
+   "kind": "sig_in",
+   "text": "Standby: low puts the driver in standby and releases the motor; the rising edge reads the MODE pins to choose the control method (guide).",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "B_P",
+   "name": "B+",
+   "kind": "lead",
+   "text": "Motor coil B, positive end (net OUT_B+). Connect one coil of a bipolar stepper between B+ and B-.",
+   "tags": []
+  },
+  {
+   "id": "B_N",
+   "name": "B-",
+   "kind": "lead",
+   "text": "Motor coil B, negative end (net OUT_B-).",
+   "tags": []
+  },
+  {
+   "id": "A_N",
+   "name": "A-",
+   "kind": "lead",
+   "text": "Motor coil A, negative end (net OUT_A-).",
+   "tags": []
+  },
+  {
+   "id": "A_P",
+   "name": "A+",
+   "kind": "lead",
+   "text": "Motor coil A, positive end (net OUT_A+). Connect the other coil between A+ and A-.",
+   "tags": []
+  },
+  {
+   "id": "GND_PWR",
+   "name": "GND PWR",
+   "kind": "gnd",
+   "text": "Ground next to the motor supply pin (net GND).",
+   "tags": []
+  },
+  {
+   "id": "VM",
+   "name": "VM",
+   "kind": "power",
+   "text": "Motor power supply in (net RAW on the schematic, label VM): 3.3 V to 16 V, at least 2 A available (guide).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    16.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "TC78H670",
+   "text": "The TC78H670FTG from Toshiba: a two-phase bipolar stepping motor driver with a built-in clock-in decoder and a serial command mode (guide)."
+  }
+ ],
+ "gotchas": [
+  "Do not connect or disconnect the motor while the board is powered: the guide says it can damage the driver chip.",
+  "The control mode is chosen when STBY is released: all four MODE pins low gives serial mode, any other state gives clock-in mode (datasheet). The board pulls the MODE pins up to 3.3 V, so clock-in mode is the default.",
+  "EN and ERR are two pins on the board, but the same pin on the chip. Drive EN as an input and read ERR, and do not hold EN against an error flag (guide).",
+  "The 3V3 pin is the output of a small regulator fed from the motor supply. It sets the logic level of the pulled-up pins; do not use it as a power source (guide)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_ProDriver_TC78H670FTG.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. Only the 0.1 inch through-hole pins are modelled (J6, J8 and J3). The four latch terminals carry the same signals and are drawn as plain parts. The J3 power pins are shown with the board's own labels (GND, VM).",
+ "sources": [
+  {
+   "label": "SparkFun product 16836: ProDriver stepper driver TC78H670FTG (SparkFun)",
+   "url": "https://www.sparkfun.com/products/16836",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/sparkfun-prodriver-and-mini-stepper-motor-driver-hookup-guide/hardware-overview---prodriver",
+   "used_for": "power, the pin table, control pins and the chip's characteristics (the hardware overview page of the hookup guide)"
+  },
+  {
+   "label": "SparkFun Eagle files (SparkFun_ProDriver_TC78H670FTG.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_ProDriver_TC78H670FTG/fdb838258660af9c383c6d4891626c59fbfcd573/Hardware/SparkFun_ProDriver_TC78H670FTG.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: SparkFun_ProDriver_TC78H670FTG",
+   "url": "https://github.com/sparkfun/SparkFun_ProDriver_TC78H670FTG",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Toshiba TC78H670FTG datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/9/9/6/d/1/TC78H670FTG_datasheet.pdf",
+   "used_for": "control mode selection by the MODE pins, pin functions"
+  },
+  {
+   "label": "SparkFun ProDriver Eagle schematic",
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_ProDriver_TC78H670FTG/fdb838258660af9c383c6d4891626c59fbfcd573/Hardware/SparkFun_ProDriver_TC78H670FTG.sch",
+   "used_for": "net names of the pads (OUT_A+, OUT_A-, OUT_B+, OUT_B-, RAW, MODE0 to MODE3, EN, !ERR, !STBY, VREF, 3.3V)"
+  },
+  {
+   "label": "SparkFun ProDriver schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/a/c/a/a/5/SparkFun_ProDriver_TC78H670FTG_schematic.pdf",
+   "used_for": "board circuit"
+  }
+ ],
+ "code": {
+  "title": "Step a motor in clock-in mode",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/clock_in_step/clock_in_step.ino"
+ },
+ "max_input_v": 5.5,
+ "wiring": [
+  {
+   "pin": "MODE2",
+   "to": "arduino-uno-r3:D2"
+  },
+  {
+   "pin": "MODE3",
+   "to": "arduino-uno-r3:D3"
+  },
+  {
+   "pin": "STBY",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "EN",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

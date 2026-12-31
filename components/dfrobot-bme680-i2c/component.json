@@ -1,0 +1,144 @@
+{
+ "id": "dfrobot-bme680-i2c",
+ "name": "DFRobot Gravity I2C BME680 environmental sensor (SEN0248)",
+ "category": "sensor",
+ "summary": "A 30 x 22 mm module with a BME680 sensor that reads temperature, humidity, pressure and an air quality index (IAQ) on a Gravity I2C lead.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Input voltage",
+   "3.3 V to 5.0 V (wiki)"
+  ],
+  [
+   "Operating current",
+   "5 mA (25 mA in VOC mode) (wiki)"
+  ],
+  [
+   "Temperature range",
+   "-40 C to 85 C (wiki)"
+  ],
+  [
+   "Temperature precision",
+   "+/-1.0 C (0 to 65 C) (wiki)"
+  ],
+  [
+   "Humidity range",
+   "0 to 100 % RH (wiki)"
+  ],
+  [
+   "Humidity precision",
+   "+/-3 % RH (20 to 80 % RH, 25 C) (wiki)"
+  ],
+  [
+   "Pressure range",
+   "300 to 1100 hPa (wiki)"
+  ],
+  [
+   "Pressure precision",
+   "+/-0.6 hPa (300 to 1100 hPa, 0 to 65 C) (wiki)"
+  ],
+  [
+   "IAQ range",
+   "0 to 500, the larger the worse (wiki)"
+  ],
+  [
+   "Wire connector",
+   "Gravity I2C (wiki); SPI listed as connector in reserve (wiki)"
+  ],
+  [
+   "Module size",
+   "30 x 22 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power input, 3.3 V to 5.0 V (wiki pinout table, '+', VCC: Power Input).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Power ground, 0 V (wiki pinout table, '-', GND).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "C",
+   "kind": "io",
+   "text": "I2C clock (wiki pinout table, 'C', SCL: I2C Clock Signal).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "D",
+   "kind": "io",
+   "text": "I2C data (wiki pinout table, 'D', SDA: I2C Data Signal).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "BME680 sensor chip",
+   "text": "The 4-in-1 MEMS chip named in the wiki: VOC (gas), temperature, humidity and barometer. The wiki gives its IAQ range as 0 to 500."
+  },
+  {
+   "id": "lid",
+   "name": "Metal lid",
+   "text": "The shield on top of the chip. Drawn as a simple box; the wiki has no drawing of it."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 5 mA for the module and 25 mA in VOC mode. Power it from a supply that covers 25 mA, not just the 5 mA normal figure.",
+  "The IAQ value runs from 0 to 500 and the wiki says the larger the worse. It is an index, not a concentration.",
+  "The wiki's humidity precision of +/-3 % RH applies at 20 to 80 % RH and 25 C only.",
+  "The wiki lists SPI as a connector in reserve. This example uses the I2C lines only."
+ ],
+ "model_notes": "Board size, supply range, current, temperature, humidity, pressure and IAQ ranges and precisions, and the four pin names and order (+, -, C, D) are from the wiki's specification and pinout tables. The chip and lid are simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0248 BME680 wiki",
+   "url": "https://wiki.dfrobot.com/sen0248/",
+   "used_for": "specs (3.3 to 5.0 V, 5 mA and 25 mA VOC, -40 to 85 C, +/-1.0 C, 0 to 100 %RH, +/-3 %RH, 300 to 1100 hPa, +/-0.6 hPa, IAQ 0 to 500, 30 x 22 mm), pinout table (+ VCC, - GND, C SCL, D SDA)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_i2c/scan_i2c.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

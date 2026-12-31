@@ -1,0 +1,16 @@
+"""Adafruit 1578 LiPo 500 mAh. Units: mm. 29 x 36 x 4.75 mm from the page; the protection board and cable are approximate."""
+import kit
+kit.start()
+P = kit.palette()
+kit.box("cell", 29.0, 36.0, 4.75, 0, 0, 0, kit.mat("lipo_foil", (0.55, 0.57, 0.65), 0.6, .4), 0.5)
+kit.box("label", 29.0 - 4.0, 36.0 - 12.0, 0.1, 0, -2.0, 4.75, kit.mat("lipo_label", (0.85, 0.85, 0.8), 0, .6))
+kit.box("pcm", 29.0 - 2.0, 4.0, 4.75 * 0.6, 0, 36.0 / 2 + 2.0, 4.75 * 0.2, kit.mat("pcm_g", (0.05, 0.2, 0.1), 0, .5), 0.2)
+kit.part_anchor("cell", 0, -2.0, 4.75 + 0.3)
+kit.part_anchor("protection", 0, 36.0 / 2 + 2.0, 4.75 + 0.5)
+kit.cyl("wire_PLUS", 0.6, 40.0, -1.0, 36.0 / 2 + 24.0, 4.75 / 2, kit.mat("w_r", (0.85, 0.08, 0.05), 0, .5), 12, axis="Y")
+kit.cyl("wire_MINUS", 0.6, 40.0, 1.0, 36.0 / 2 + 24.0, 4.75 / 2, kit.mat("w_k", (0.05, 0.05, 0.05), 0, .5), 12, axis="Y")
+kit.box("jst", 8.0, 6.0, 4.5, 0, 36.0 / 2 + 46.0, 4.75 / 2 - 2.0, kit.mat("jst_white", (0.9, 0.9, 0.85), 0, .5), 0.3)
+kit.part_anchor("jst", 0, 36.0 / 2 + 46.0, 4.75 / 2 + 3.0)
+kit.pin_anchor("PLUS", -1.0, 36.0 / 2 + 50.0, 4.75 / 2)
+kit.pin_anchor("MINUS", 1.0, 36.0 / 2 + 50.0, 4.75 / 2)
+kit.export()

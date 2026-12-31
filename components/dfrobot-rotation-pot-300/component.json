@@ -1,0 +1,97 @@
+{
+ "id": "dfrobot-rotation-pot-300",
+ "name": "DFRobot Gravity analog rotation potentiometer, 300 degree (DFR0054)",
+ "category": "sensor",
+ "summary": "A 300 degree analog rotation sensor with a three-pin Gravity lead. Turning the dial changes the analog voltage on the signal pin.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Interface type",
+   "Analog (wiki)"
+  ],
+  [
+   "Rotation range",
+   "300 degrees (wiki)"
+  ],
+  [
+   "Pinout",
+   "1 Signal Output, 2 GND, 3 Power (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SIG",
+   "name": "Signal",
+   "kind": "sig_out",
+   "text": "Analog signal output (wiki pin 1, Signal Output). The voltage changes with the dial position.",
+   "tags": []
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki pin 2, GND).",
+   "tags": []
+  },
+  {
+   "id": "PWR",
+   "name": "Power",
+   "kind": "lead",
+   "text": "Power (wiki pin 3, 'Power'). The wiki gives no voltage range for this part, so no range is stated here.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "pot",
+   "name": "Rotary potentiometer",
+   "text": "The potentiometer that turns with the dial. Its wiper goes to the signal pin. The wiki gives a 300 degree range."
+  },
+  {
+   "id": "dial",
+   "name": "Dial",
+   "text": "The knob on top of the potentiometer. Drawn as a simple cylinder."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives a 300 degree rotation range. The reading is not a full turn, so it does not wrap around.",
+  "The wiki gives no supply voltage for this part. The example uses the Uno's 5 V pin. Check the part you have before you connect it.",
+  "The wiki's pinout names the pins Signal Output, GND and Power. The signal pin is the analog output, so it goes to an analog input, not a digital pin.",
+  "The wiki gives no board size. The model's board is a placeholder."
+ ],
+ "model_notes": "The interface, 300 degree rotation range and the three pin names and order are from the wiki's specification and pinout tables. The wiki gives no size, supply range or output range, so none is stated. The board, potentiometer body and dial are simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0054 rotation potentiometer wiki",
+   "url": "https://wiki.dfrobot.com/dfr0054/",
+   "used_for": "specs (analog, 300 degrees), pinout table (1 Signal Output, 2 GND, 3 Power)"
+  }
+ ],
+ "code": {
+  "title": "Print the dial reading on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_pot/read_pot.ino"
+ },
+ "wiring": [
+  {
+   "pin": "PWR",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-mlx90632",
+  "name": "MLX90632 remote infrared thermometer (Adafruit, STEMMA QT)",
+  "category": "sensor",
+  "summary": "A Melexis MLX90632 medical-grade far-infrared sensor that measures object and ambient temperature without contact, on a STEMMA QT breakout.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Sensor",
+    "Melexis MLX90632SLD-DCB, medical grade, factory calibrated (product page)"
+   ],
+   [
+    "Field of view",
+    "50° (product page)"
+   ],
+   [
+    "Resolution",
+    "0.02°C standard, 0.01°C medical (product page)"
+   ],
+   [
+    "Medical accuracy",
+    "+-0.2°C for object temperatures from 35 to 42°C; extended mode for -20 to 100°C (product page)"
+   ],
+   [
+    "Refresh rate",
+    "0.5s default, configurable between 16ms and 2s (product page)"
+   ],
+   [
+    "I2C address",
+    "0x3A default, 0x3B with the A0 jumper or ADDR tied to VIN (guide)"
+   ],
+   [
+    "Supply",
+    "3V or 5V on VIN; 3.3V out on 3Vo up to 100mA (product page, guide)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in, 3V or 5V; give it the same voltage as your microcontroller's logic (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "3Vo",
+    "name": "3Vo",
+    "kind": "power",
+    "text": "3.3 V output of the onboard regulator, up to 100mA (guide). Do not feed power into it.",
+    "tags": [],
+    "volts": 3.3
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data. Level shifted, so 3-5V logic works, with a 10K pullup (guide).",
+    "tags": []
+   },
+   {
+    "id": "ADDR",
+    "name": "ADDR",
+    "kind": "sig_in",
+    "text": "Address select: tie it to VIN (or close the A0 jumper on the back) to change the address from 0x3A to 0x3B (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "MLX90632 sensor (Eagle file U1)",
+    "text": "The MLX90632 infrared sensor (Eagle file U1)."
+   },
+   {
+    "id": "regulator",
+    "name": "Voltage regulator (Eagle file U2)",
+    "text": "The onboard voltage regulator (Eagle file U2) that makes the sensor's supply from VIN."
+   }
+  ],
+  "gotchas": [
+   "The sensor has a 50° field of view, so it works best a few cm from the object; farther away it averages a large area (product page).",
+   "The ADDR pin or the A0 jumper on the back sets the lowest address bit: 0x3A open, 0x3B closed or tied to VIN (guide).",
+   "All I2C pins are level shifted, so use whatever logic level is on VIN (product page)."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 6403: Adafruit MLX90632 FIR Remote Thermal Temperature Sensor - Medical Grade STEMMA QT / Qwiic",
+    "url": "https://www.adafruit.com/product/6403",
+    "used_for": "medical grade, 50 degree field of view, resolution, accuracy and extended mode, refresh rate, 3V or 5V with level shifting"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit MLX90632 FIR Remote Thermal Temperature Sensor: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-mlx90632-fir-remote-thermal-temperature-sensor/pinouts",
+    "used_for": "default I2C address 0x3A, VIN, 3Vo (100mA), GND, SCL, SDA, ADDR pin and A0 jumper"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-MLX90632-FIR-Remote-Thermal-Temperature-Sensor-PCB, Adafruit MLX90632 FIR Remote Temperature Sensor.brd)",
+    "url": "https://github.com/adafruit/Adafruit-MLX90632-FIR-Remote-Thermal-Temperature-Sensor-PCB",
+    "used_for": "board outline, holes, the 6-pin header (labels from Eagle net names), the sensor and regulator positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-MLX90632-FIR-Remote-Thermal-Temperature-Sensor-PCB (Adafruit MLX90632 FIR Remote Temperature Sensor.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes.",
+  "code": {
+   "title": "Find the MLX90632 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_mlx90632/find_mlx90632.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-mlx90632/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-mlx90632/model.glb"
+ }
+}

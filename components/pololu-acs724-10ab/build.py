@@ -1,0 +1,23 @@
+"""ACS724LLCTR-10AB current sensor carrier (Pololu 4043). Units: mm. Z up, board bottom at z=0."""
+import kit, fam
+kit.start()
+P = kit.palette()
+BT = 1.6
+kit.box("pcb", 20.32, 17.78, BT, 0, 0, 0, kit.mat("pcb", (0.04, 0.32, 0.1), 0, .5), 0.0)
+kit.cyl("pad", 0.85, 0.04, 8.890, 2.540, BT, P["gold"], 20)
+kit.male_pin("h0", 8.890, 2.540, BT, P["gold"], P["plastic"])
+kit.pin_anchor("OUT", 11.900, 2.540, BT + 0.8)
+kit.cyl("pad", 0.85, 0.04, 8.890, 0.000, BT, P["gold"], 20)
+kit.male_pin("h1", 8.890, 0.000, BT, P["gold"], P["plastic"])
+kit.pin_anchor("VCC", 11.900, 0.000, BT + 0.8)
+kit.cyl("pad", 0.85, 0.04, 8.890, -2.540, BT, P["gold"], 20)
+kit.male_pin("h2", 8.890, -2.540, BT, P["gold"], P["plastic"])
+kit.pin_anchor("GND", 11.900, -2.540, BT + 0.8)
+kit.cyl("pad", 0.85, 0.04, -6.700, 5.300, BT, P["gold"], 20)
+kit.pin_anchor("IP_PLUS", -9.700, 5.300, BT + 0.8)
+kit.cyl("pad", 0.85, 0.04, -6.700, -5.100, BT, P["gold"], 20)
+kit.pin_anchor("IP_MINUS", -9.700, -5.100, BT + 0.8)
+kit.box("sensor", 5.0, 4.0, 1.5, 0.0, 0.0, BT, P["ic"], 0.05)
+fam.chip_text("10AB", 0.80, 0.0, 0.0, BT + 1.5 + 0.01)
+kit.part_anchor("sensor", 0.0, 0.0, 3.8000000000000003)
+kit.export()

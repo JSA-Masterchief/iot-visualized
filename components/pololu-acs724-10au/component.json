@@ -1,0 +1,136 @@
+{
+ "id": "pololu-acs724-10au",
+ "name": "ACS724LLCTR-10AU current sensor carrier 0A to 10A (Pololu)",
+ "category": "sensor",
+ "summary": "Hall-effect current sensor, 0 A to 10 A, analog output, 4.5 to 5.5 V supply; the current path is isolated from the electronics.",
+ "interfaces": [
+  "analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Range",
+   "0 A to 10 A (unidirectional) (product page)"
+  ],
+  [
+   "Sensitivity",
+   "400 mV per amp at Vcc = 5 V (product page)"
+  ],
+  [
+   "Zero point",
+   "0.5 V at Vcc = 5 V (Vcc / 10) (product page)"
+  ],
+  [
+   "Supply (VCC)",
+   "4.5 V to 5.5 V (product page)"
+  ],
+  [
+   "Bandwidth",
+   "120 kHz, about 90 kHz on this board without extra filter capacitor (product page)"
+  ],
+  [
+   "Internal resistance",
+   "typically 1.2 mOhm (product page)"
+  ],
+  [
+   "Board",
+   "0.7 in x 0.8 in (specs page)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "ACS724LLCTR-10AU",
+   "text": "Allegro's Hall-effect current sensor in an SOIC-8 package with an isolated current path (product page)."
+  }
+ ],
+ "gotchas": [
+  "Intended for use below 30 V. Do not treat it as a mains-rated current probe (product page warning).",
+  "The output and sensitivity scale with Vcc: sensitivity changes by the formula on the product page, so use a stable 5 V supply.",
+  "Only five pads matter here: IP+ and IP- (current path) and VCC, GND, OUT. A separate FILTER pad (with a ground pad next to it) lets you add a capacitor to lower the bandwidth.",
+  "Positive current is the direction of the +i arrow on the bottom silkscreen, from IP+ to IP-."
+ ],
+ "model_notes": "Pin names come from Pololu's ACS724 pinout picture (0J10117): OUT, VCC, GND on a 0.1 in pitch strip at the right edge, IP+ and IP- on the large through-holes at the left. Size 0.7 x 0.8 in is from the specs page. The SOIC-8 chip is placed by eye: approximate. The FILTER pad is not modelled.",
+ "sources": [
+  {
+   "label": "Pololu product 4042: ACS724LLCTR-10AU current sensor carrier",
+   "url": "https://www.pololu.com/product/4042",
+   "used_for": "range, sensitivity, zero point, pins"
+  },
+  {
+   "label": "Pololu product 4042: specs page",
+   "url": "https://www.pololu.com/product/4042/specs",
+   "used_for": "board size, weight, key specs table"
+  },
+  {
+   "label": "Pololu ACS724 current sensor carrier pinout (picture 0J10117)",
+   "url": "https://a.pololu-files.com/picture/0J10117.1200.jpg",
+   "used_for": "pin names and positions"
+  }
+ ],
+ "code": {
+  "title": "Print the current in amps",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_current/read_current.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "OUT",
+   "to": "arduino-uno-r3:A0"
+  }
+ ],
+ "pins": [
+  {
+   "id": "IP_PLUS",
+   "name": "IP+",
+   "kind": "lead",
+   "text": "Current path in (positive current flows from IP+ to IP-, the +i arrow on the silkscreen). Electrically isolated from the logic pins (product page). Intended for use below 30 V (product page).",
+   "tags": []
+  },
+  {
+   "id": "IP_MINUS",
+   "name": "IP-",
+   "kind": "lead",
+   "text": "Current path out. Large through-holes take 8 AWG wires, the next size 12 AWG (product page).",
+   "tags": []
+  },
+  {
+   "id": "OUT",
+   "name": "OUT",
+   "kind": "analog",
+   "text": "Analog output (VIOUT): zero point 0.5 V at Vcc = 5 V, 400 mV per amp (product page). Output follows Vcc, so keep Vcc at 5 V when using an Uno ADC with a 5 V reference.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Sensor supply, 4.5 V to 5.5 V (product page).",
+   "tags": [],
+   "accepts": [
+    4.5,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. Share it with your microcontroller.",
+   "tags": []
+  }
+ ]
+}

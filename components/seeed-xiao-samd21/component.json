@@ -1,0 +1,226 @@
+{
+ "id": "seeed-xiao-samd21",
+ "name": "Seeed Studio XIAO SAMD21",
+ "category": "board",
+ "summary": "A thumb-sized board with a SAMD21 microcontroller, USB-C and 11 GPIO pins on two rows of 7 edge pads, at 3.3 V logic.",
+ "interfaces": [
+  "USB",
+  "UART",
+  "I2C",
+  "SPI",
+  "ADC",
+  "DAC",
+  "PWM"
+ ],
+ "logic_v": 3.3,
+ "max_input_v": 3.3,
+ "camera": [
+  0,
+  10,
+  35
+ ],
+ "specs": [
+  [
+   "Microcontroller",
+   "Microchip SAMD21G18, Arm Cortex-M0+ at up to 48 MHz (Seeed wiki)"
+  ],
+  [
+   "Memory",
+   "256 KB flash and 32 KB SRAM (Seeed wiki)"
+  ],
+  [
+   "Interfaces",
+   "11 digital pins, 11 analog pins (the pad names A0 to A10), 1 DAC, 1 I2C, 1 UART, 1 SPI (Seeed wiki)"
+  ],
+  [
+   "Power in",
+   "USB-C 5 V, or 5 V on the 5V pad; no battery input or charger (Seeed wiki)"
+  ],
+  [
+   "On board",
+   "User LED, power LED and TX / RX status LEDs (Seeed wiki)"
+  ],
+  [
+   "Board",
+   "21 x 17.8 mm (Seeed wiki)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "mcu",
+   "name": "SAMD21G18 microcontroller",
+   "text": "The main processor, an Arm Cortex-M0+ at up to 48 MHz. Every pad goes to it."
+  },
+  {
+   "id": "usb",
+   "name": "USB-C",
+   "text": "Power, programming and the USB serial port; the chip has USB built in."
+  },
+  {
+   "id": "shield",
+   "name": "Shield can",
+   "text": "A metal cover over the chip area; the wiki says not to lift it."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V board. A voltage above 3.3 V on a GPIO pad may damage the chip (Seeed wiki caution).",
+  "D0 is the only analog output (the DAC) and has no hardware PWM; D4 and D5 are the default I2C pins, D6 and D7 the UART and D8 to D10 the SPI (Seeed wiki).",
+  "The 5V pad is a USB 5 V input / output, not a battery input: the board has no charger or battery protection (Seeed wiki).",
+  "The wiki also lists D11 to D13 for the TX / RX / user LEDs: they are not on the header pads.",
+  "The XIAO SAMD21 Plus is a different board with extra back pads; this entry is the plain XIAO SAMD21."
+ ],
+ "model_notes": "Exact: the 14 edge pads (2.54 mm pitch, 16.2 mm apart) are from Seeed's KiCad footprint XIAO-SAMD21-SMD; the board is 21 x 17.8 mm (wiki). Pad names from the wiki pin map and the footprint order (pad 1 = D0 top left, pad 14 = 5V top right). Approximate: the chip, the shield can and the USB-C port are simple boxes placed by eye.",
+ "sources": [
+  {
+   "label": "Seeed Studio XIAO SAMD21 wiki",
+   "url": "https://wiki.seeedstudio.com/Seeeduino-XIAO/",
+   "used_for": "specification (SAMD21G18, 48 MHz, 256 KB flash, 32 KB SRAM, 21 x 17.8 mm), pin map: XIAO pin, SAMD21 port pin and function, power notes and caution"
+  },
+  {
+   "label": "Seeed OSHW XIAO footprint XIAO-SAMD21-SMD (KiCad)",
+   "url": "https://github.com/Seeed-Studio/OSHW-XIAO-Series/blob/main/Seeed%20Studio%20XIAO%20Series%20Library/XIAO-SAMD21-SMD.kicad_mod",
+   "used_for": "edge pad positions and pad numbers"
+  },
+  {
+   "label": "Seeeduino core 1.8.6 variants/XIAO_m0/variant.cpp",
+   "url": "https://github.com/Seeed-Studio/ArduinoCore-samd/blob/v1.8.6/variants/XIAO_m0/variant.cpp",
+   "used_for": "ADC channel, PWM channel and external interrupt of every pin"
+  }
+ ],
+ "code": {
+  "title": "Blink the user LED and scan I2C",
+  "fqbn": "Seeeduino:samd:seeed_XIAO_m0",
+  "libraries": [],
+  "file": "code/samd_blink_scan/samd_blink_scan.ino"
+ },
+ "pins": [
+  {
+   "id": "D0",
+   "name": "D0",
+   "kind": "analog",
+   "text": "Digital pin 0 (Seeed wiki pin map), SAMD21 PA02. A0 / DAC output, ADC AIN0; no hardware PWM. ADC input AIN[0] (variant.cpp). External interrupt line 2 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D0"
+   ]
+  },
+  {
+   "id": "D1",
+   "name": "D1",
+   "kind": "analog",
+   "text": "Digital pin 1 (Seeed wiki pin map), SAMD21 PA04. A1, ADC AIN4. ADC input AIN[4] (variant.cpp). PWM output (PWM0_CH0 in variant.cpp). External interrupt line 4 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D1"
+   ]
+  },
+  {
+   "id": "D2",
+   "name": "D2",
+   "kind": "analog",
+   "text": "Digital pin 2 (Seeed wiki pin map), SAMD21 PA10. A2, ADC AIN18. ADC input AIN[18] (variant.cpp). PWM output (PWM0_CH2 in variant.cpp). External interrupt line 10 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D2"
+   ]
+  },
+  {
+   "id": "D3",
+   "name": "D3",
+   "kind": "analog",
+   "text": "Digital pin 3 (Seeed wiki pin map), SAMD21 PA11. A3, ADC AIN19. ADC input AIN[19] (variant.cpp). PWM output (PWM0_CH3 in variant.cpp). External interrupt line 11 (variant.cpp). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D3"
+   ]
+  },
+  {
+   "id": "D4",
+   "name": "D4",
+   "kind": "analog",
+   "text": "Digital pin 4 (Seeed wiki pin map), SAMD21 PA08. A4 / SDA, ADC AIN16, I2C data. ADC input AIN[16] (variant.cpp). PWM output (PWM1_CH2 in variant.cpp). It is the default I2C data line (Wire SDA) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D4"
+   ]
+  },
+  {
+   "id": "D5",
+   "name": "D5",
+   "kind": "analog",
+   "text": "Digital pin 5 (Seeed wiki pin map), SAMD21 PA09. A5 / SCL, ADC AIN17, I2C clock. ADC input AIN[17] (variant.cpp). PWM output (PWM1_CH3 in variant.cpp). External interrupt line 9 (variant.cpp). It is the default I2C clock line (Wire SCL) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D5"
+   ]
+  },
+  {
+   "id": "D6",
+   "name": "D6",
+   "kind": "analog",
+   "text": "Digital pin 6 (Seeed wiki pin map), SAMD21 PB08. A6 / TX, ADC AIN2, UART transmit. ADC input AIN[2] (variant.cpp). PWM output (PWM4_CH0 in variant.cpp). External interrupt line 8 (variant.cpp). It is the transmit pin of Serial1 (TX) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D6"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "USB 5 V power input/output (Seeed wiki pin map: 5V is VBUS). The built-in DC-DC converter turns 5 V into 3.3 V, so a 5 V supply on this pin powers the board; it is not a battery input.",
+   "tags": [
+    "pin 5V"
+   ],
+   "volts": 5.0
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin GND"
+   ]
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V power output (Seeed wiki pin map: 3V3_OUT). Do not feed power into this pin.",
+   "tags": [
+    "pin 3V3"
+   ],
+   "volts": 3.3
+  },
+  {
+   "id": "D10",
+   "name": "D10",
+   "kind": "analog",
+   "text": "Digital pin 10 (Seeed wiki pin map), SAMD21 PA06. A10 / MOSI, ADC AIN6, SPI data output. ADC input AIN[6] (variant.cpp). PWM output (PWM1_CH0 in variant.cpp). External interrupt line 6 (variant.cpp). It is the default SPI data out (MOSI) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D10"
+   ]
+  },
+  {
+   "id": "D9",
+   "name": "D9",
+   "kind": "analog",
+   "text": "Digital pin 9 (Seeed wiki pin map), SAMD21 PA05. A9 / MISO, ADC AIN5, SPI data input. ADC input AIN[5] (variant.cpp). PWM output (PWM0_CH1 in variant.cpp). External interrupt line 5 (variant.cpp). It is the default SPI data in (MISO) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D9"
+   ]
+  },
+  {
+   "id": "D8",
+   "name": "D8",
+   "kind": "analog",
+   "text": "Digital pin 8 (Seeed wiki pin map), SAMD21 PA07. A8 / SCK, ADC AIN7, SPI clock. ADC input AIN[7] (variant.cpp). PWM output (PWM1_CH1 in variant.cpp). External interrupt line 7 (variant.cpp). It is the default SPI clock (SCK) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D8"
+   ]
+  },
+  {
+   "id": "D7",
+   "name": "D7",
+   "kind": "analog",
+   "text": "Digital pin 7 (Seeed wiki pin map), SAMD21 PB09. A7 / RX, ADC AIN3, UART receive. ADC input AIN[3] (variant.cpp). PWM output (PWM4_CH1 in variant.cpp). External interrupt line 9 (variant.cpp). It is the receive pin of Serial1 (RX) (variant.h). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin D7"
+   ]
+  }
+ ]
+}

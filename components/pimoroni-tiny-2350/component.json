@@ -1,0 +1,261 @@
+{
+ "id": "pimoroni-tiny-2350",
+ "name": "Pimoroni Tiny 2350",
+ "category": "board",
+ "summary": "A postage-stamp RP2350A board with USB-C, 4 MB of flash, an RGB LED, two buttons and a Qw/ST connector, at 3.3 V logic.",
+ "interfaces": [
+  "USB",
+  "UART",
+  "I2C",
+  "SPI",
+  "ADC",
+  "PWM",
+  "Qw/ST"
+ ],
+ "logic_v": 3.3,
+ "max_input_v": 3.3,
+ "camera": [
+  0,
+  10,
+  35
+ ],
+ "specs": [
+  [
+   "Microcontroller",
+   "RP2350A (pinout diagram)"
+  ],
+  [
+   "Flash",
+   "4 MB (pinout diagram and product page)"
+  ],
+  [
+   "Pins",
+   "16 pins, 12 of them GPIO (pinout diagram)"
+  ],
+  [
+   "Power in",
+   "3 V to 5.5 V (pinout diagram)"
+  ],
+  [
+   "On board",
+   "RGB LED on GP18, GP19, GP20 (active low), reset button, user/boot button on GP23 (active low), Qw/ST connector on GP12 and GP13 (pinout diagram)"
+  ],
+  [
+   "Board",
+   "18.0 x 21.3 mm (pinout diagram)"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "mcu",
+   "name": "RP2350A microcontroller",
+   "text": "The main processor, with two Arm Cortex-M33 (or Hazard3) cores."
+  },
+  {
+   "id": "usb",
+   "name": "USB-C",
+   "text": "Power, programming and the USB serial port."
+  },
+  {
+   "id": "reset",
+   "name": "Reset button",
+   "text": "Restarts the RP2350 (active low)."
+  },
+  {
+   "id": "boot",
+   "name": "Boot / user button",
+   "text": "Connected to GP23 (active low), readable as a user button (pinout diagram: BOOT / USER)."
+  },
+  {
+   "id": "qwst",
+   "name": "Qw/ST connector",
+   "text": "A 4-pin JST-SH connector (Qwiic and STEMMA QT compatible) on I2C0: SDA is GP12 and SCL is GP13. These two GPIOs are not on the header pads."
+  },
+  {
+   "id": "rgb",
+   "name": "RGB LED",
+   "text": "A red, green and blue LED on GP18, GP19 and GP20; each is switched on by pulling its GPIO low."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V board. A 5 V signal on any GPIO can damage the RP2350: use a level shifter for 5 V devices.",
+  "The RGB LED is active low: setting GP18, GP19 or GP20 low lights it. LED_BUILTIN is GP19 (the green LED) in the Arduino core.",
+  "Only 12 GPIO are on the pads: GP0 to GP7 and GP26 to GP29. GP12 and GP13 are taken by the Qw/ST connector.",
+  "The pad names are Pimoroni's; the analog pads are A0 to A3 on GP26 to GP29."
+ ],
+ "model_notes": "Exact: the board size 18.0 x 21.3 mm and the 16-pin layout (two rows of 8, 2.54 mm pitch) are from Pimoroni's pinout diagram. The pad positions along the board are read from that picture to about 0.5 mm, the same way as for the Tiny 2040 on this site. Approximate: the USB-C port, the RP2350, the buttons, the Qw/ST connector and the RGB LED are simple boxes placed by eye.",
+ "sources": [
+  {
+   "label": "Pimoroni Tiny 2350 pinout diagram (PDF)",
+   "url": "https://cdn.shopify.com/s/files/1/0174/1800/files/tiny2350_pinout_diagram.pdf?v=1723124465",
+   "used_for": "pad names and GPIO numbers, functions per pad, 16 pins (12 GPIO), 4 MB flash, USB-C, input 3 V to 5.5 V, 18.0 x 21.3 mm, RGB LED GP18-GP20, boot button GP23, Qw/ST connector"
+  },
+  {
+   "label": "Pimoroni Tiny 2350 product page",
+   "url": "https://shop.pimoroni.com/en-us/products/tiny-2350",
+   "used_for": "product name, 4 MB flash, RP2350, USB-C"
+  },
+  {
+   "label": "Pimoroni Tiny 2350 schematic (PDF)",
+   "url": "https://cdn-shop.adafruit.com/product-files/6248/Pimoroni_Tiny_2350_Schematic.pdf",
+   "used_for": "4 MB W25Q32 flash chip, USB-C connector"
+  }
+ ],
+ "code": {
+  "title": "Scan I2C on the Qw/ST connector",
+  "fqbn": "rp2040:rp2040:pimoroni_tiny2350",
+  "libraries": [],
+  "file": "code/i2c_scan/i2c_scan.ino"
+ },
+ "pins": [
+  {
+   "id": "VBUS",
+   "name": "VBUS",
+   "kind": "power",
+   "text": "The 5 V from the USB-C port when connected. The board takes 3 V to 5.5 V in (pinout diagram), so this pad can also be used to power it.",
+   "tags": [
+    "pin VBUS"
+   ],
+   "accepts": [
+    3.0,
+    5.5
+   ]
+  },
+  {
+   "id": "GND_1",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin GND_1"
+   ]
+  },
+  {
+   "id": "3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "The 3.3 V rail of the board (pinout diagram power table).",
+   "tags": [
+    "pin 3V3"
+   ],
+   "volts": 3.3
+  },
+  {
+   "id": "GP29",
+   "name": "A3 (GP29)",
+   "kind": "analog",
+   "text": "Pad A3 GPIO 29. Can be PWM slice 6 channel B, SPI1 SPI CSn, UART1 RX and I2C0 SCL (datasheet GPIO function table). Also ADC input 3. Arduino's default SPI1 chip select. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin GP29"
+   ]
+  },
+  {
+   "id": "GP28",
+   "name": "A2 (GP28)",
+   "kind": "analog",
+   "text": "Pad A2 GPIO 28. Can be PWM slice 6 channel A, SPI1 SPI RX (MISO), UART1 TX and I2C0 SDA (datasheet GPIO function table). Also ADC input 2. Arduino's default SPI1 MISO. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin GP28"
+   ]
+  },
+  {
+   "id": "GP27",
+   "name": "A1 (GP27)",
+   "kind": "analog",
+   "text": "Pad A1 GPIO 27. Can be PWM slice 5 channel B, SPI1 SPI TX (MOSI), UART0 RX (alternate function F11) and I2C1 SCL (datasheet GPIO function table). Also ADC input 1. Arduino's default SPI1 MOSI. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin GP27"
+   ]
+  },
+  {
+   "id": "GP26",
+   "name": "A0 (GP26)",
+   "kind": "analog",
+   "text": "Pad A0 GPIO 26. Can be PWM slice 5 channel A, SPI1 SPI SCK, UART0 TX (alternate function F11) and I2C1 SDA (datasheet GPIO function table). Also ADC input 0. Arduino's default SPI1 clock. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin GP26"
+   ]
+  },
+  {
+   "id": "GND_2",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": [
+    "pin GND_2"
+   ]
+  },
+  {
+   "id": "GP0",
+   "name": "GP0",
+   "kind": "gpio",
+   "text": "Pad 0 GPIO 0. Can be PWM slice 0 channel A, SPI0 SPI RX (MISO), UART0 TX and I2C0 SDA (datasheet GPIO function table). Arduino's default Serial1 TX. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin GP0"
+   ]
+  },
+  {
+   "id": "GP1",
+   "name": "GP1",
+   "kind": "gpio",
+   "text": "Pad 1 GPIO 1. Can be PWM slice 0 channel B, SPI0 SPI CSn, UART0 RX and I2C0 SCL (datasheet GPIO function table). Arduino's default Serial1 RX. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin GP1"
+   ]
+  },
+  {
+   "id": "GP2",
+   "name": "GP2",
+   "kind": "gpio",
+   "text": "Pad 2 GPIO 2. Can be PWM slice 1 channel A, SPI0 SPI SCK, UART1 TX (alternate function F11) and I2C1 SDA (datasheet GPIO function table). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin GP2"
+   ]
+  },
+  {
+   "id": "GP3",
+   "name": "GP3",
+   "kind": "gpio",
+   "text": "Pad 3 GPIO 3. Can be PWM slice 1 channel B, SPI0 SPI TX (MOSI), UART1 RX (alternate function F11) and I2C1 SCL (datasheet GPIO function table). 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin GP3"
+   ]
+  },
+  {
+   "id": "GP4",
+   "name": "GP4",
+   "kind": "gpio",
+   "text": "Pad 4 GPIO 4. Can be PWM slice 2 channel A, SPI0 SPI RX (MISO), UART0 TX and I2C0 SDA (datasheet GPIO function table). Arduino's default SPI MISO and Serial2 TX. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin GP4"
+   ]
+  },
+  {
+   "id": "GP5",
+   "name": "GP5",
+   "kind": "gpio",
+   "text": "Pad 5 GPIO 5. Can be PWM slice 2 channel B, SPI0 SPI CSn, UART0 RX and I2C0 SCL (datasheet GPIO function table). Arduino's default SPI chip select and Serial2 RX. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin GP5"
+   ]
+  },
+  {
+   "id": "GP6",
+   "name": "GP6",
+   "kind": "gpio",
+   "text": "Pad 6 GPIO 6. Can be PWM slice 3 channel A, SPI0 SPI SCK, UART1 TX (alternate function F11) and I2C1 SDA (datasheet GPIO function table). Arduino's default SPI clock; also the second I2C bus (Wire1) data line. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin GP6"
+   ]
+  },
+  {
+   "id": "GP7",
+   "name": "GP7",
+   "kind": "gpio",
+   "text": "Pad 7 GPIO 7. Can be PWM slice 3 channel B, SPI0 SPI TX (MOSI), UART1 RX (alternate function F11) and I2C1 SCL (datasheet GPIO function table). Arduino's default SPI MOSI; also the second I2C bus (Wire1) clock line. 3.3 V logic, not 5 V tolerant.",
+   "tags": [
+    "pin GP7"
+   ]
+  }
+ ]
+}

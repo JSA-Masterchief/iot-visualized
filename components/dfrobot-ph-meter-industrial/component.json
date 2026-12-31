@@ -1,0 +1,135 @@
+{
+ "id": "dfrobot-ph-meter-industrial",
+ "name": "DFRobot Gravity industrial pH meter kit, signal board (SEN0169)",
+ "category": "sensor",
+ "summary": "A 43 x 32 mm pH signal board with a BNC probe socket. It gives an analog voltage for a pH probe and covers 0 to 14 pH.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Module power",
+   "5.00 V (wiki)"
+  ],
+  [
+   "Module size",
+   "43 x 32 mm (wiki)"
+  ],
+  [
+   "Measuring range",
+   "0 to 14 pH (wiki)"
+  ],
+  [
+   "Measuring temperature",
+   "0 to 60 C (wiki)"
+  ],
+  [
+   "Accuracy",
+   "+/-0.1 pH at 25 C (wiki)"
+  ],
+  [
+   "Response time",
+   "1 min or less (wiki)"
+  ],
+  [
+   "pH probe connector",
+   "BNC (wiki)"
+  ],
+  [
+   "Signal conditioner interface",
+   "PH2.0 (3-pin) (wiki)"
+  ],
+  [
+   "Other",
+   "Gain potentiometer and power LED (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Power GND (wiki pin 1, '-').",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power VCC, 5.00 V module power (wiki pin 2, '+'; specification table: Module Power 5.00V).",
+   "tags": [],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "ANA",
+   "name": "A",
+   "kind": "analog",
+   "text": "Analog signal output (wiki pin 3, 'A'). The reading is a voltage that tracks the pH.",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "signal",
+   "name": "Signal conditioner circuit",
+   "text": "The circuit that amplifies the probe's signal to the analog output. The wiki gives the gain potentiometer as an adjustment."
+  },
+  {
+   "id": "probe_socket",
+   "name": "BNC probe socket",
+   "text": "The socket the pH probe plugs into. The probe itself is not modelled; the wiki gives the connector type only."
+  },
+  {
+   "id": "gain_pot",
+   "name": "Gain potentiometer",
+   "text": "The gain adjustment (wiki: gain potentiometer). Drawn as a simple cylinder."
+  },
+  {
+   "id": "power_led",
+   "name": "Power LED",
+   "text": "The power indicator (wiki: power LED). Drawn as a simple LED."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives 0 to 14 pH and an accuracy of +/-0.1 pH at 25 C. Calibrate with two buffer solutions before you trust the readings.",
+  "The wiki gives 0 to 60 C as the measuring temperature. Keep the probe in that range.",
+  "The wiki gives a response time of 1 min or less. Wait for the reading to settle after you change the solution.",
+  "The wiki gives no pH-to-voltage formula. The sketch prints volts only, so scale the reading with your own calibration."
+ ],
+ "model_notes": "Module size (43 x 32 mm), module power (5.00 V), measuring range, temperature, accuracy, response time, connectors and the three pin names and numbers are from the wiki's specification table and pinout table. The BNC socket, gain pot and LED are simple shapes placed by eye. The probe itself is not modelled.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0169 industrial pH meter kit wiki",
+   "url": "https://wiki.dfrobot.com/sen0169/",
+   "used_for": "specs (5.00 V, 43 x 32 mm, 0 to 14 pH, 0 to 60 C, +/-0.1 pH at 25 C, 1 min response, BNC, PH2.0 3-pin, gain potentiometer, power LED), pinout table (1 -, 2 +, 3 A analog output)"
+  }
+ ],
+ "code": {
+  "title": "Print the pH signal voltage on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_ph/read_ph.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "ANA",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

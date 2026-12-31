@@ -1,0 +1,188 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-hx711",
+  "name": "HX711 24-bit load cell ADC (Adafruit)",
+  "category": "sensor",
+  "summary": "An Avia HX711 24-bit differential ADC with gain amplifier for load cells and strain gauges, on a breakout with a 6-way terminal block.",
+  "interfaces": [
+   "analog",
+   "GPIO"
+  ],
+  "specs": [
+   [
+    "Inputs",
+    "two selectable differential input channels (product page)"
+   ],
+   [
+    "Gain",
+    "32 on channel B, 64 or 128 on channel A (product page)"
+   ],
+   [
+    "Data rate",
+    "selectable 10SPS or 80SPS (product page)"
+   ],
+   [
+    "Supply",
+    "2.6 ~ 5.5V operation (product page)"
+   ],
+   [
+    "Current",
+    "normal operation < 1.5mA, power down < 1uA (product page)"
+   ],
+   [
+    "Board",
+    "25.5mm x 23.0mm x 12.1mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in; give it the same voltage as your microcontroller's logic: 5V for an Arduino (guide). The chip runs on 2.6 ~ 5.5V (product page).",
+    "tags": [],
+    "accepts": [
+     2.6,
+     5.5
+    ]
+   },
+   {
+    "id": "VIO",
+    "name": "VIO",
+    "kind": "analog",
+    "text": "Output of the HX711's on-chip regulator for its digital supply (guide). The guide gives no voltage. Do not feed power into it.",
+    "tags": []
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   },
+   {
+    "id": "SCK",
+    "name": "SCK",
+    "kind": "sig_in",
+    "text": "Serial clock input (guide).",
+    "tags": []
+   },
+   {
+    "id": "DATA",
+    "name": "DATA",
+    "kind": "sig_out",
+    "text": "Serial data output (guide).",
+    "tags": []
+   },
+   {
+    "id": "RATE",
+    "name": "RATE",
+    "kind": "sig_in",
+    "text": "Output data rate control: low is 10 SPS, high is 80 SPS (guide). The Rate slide switch drives it.",
+    "tags": []
+   },
+   {
+    "id": "EXC_P",
+    "name": "E+",
+    "kind": "analog",
+    "text": "E+: the analog power output for the strain gauge (red wire) (guide). Do not feed power into it.",
+    "tags": []
+   },
+   {
+    "id": "EXC_N",
+    "name": "E-",
+    "kind": "gnd",
+    "text": "E-: common ground for the strain gauge (black wire) (guide).",
+    "tags": []
+   },
+   {
+    "id": "A_P",
+    "name": "A+",
+    "kind": "analog",
+    "text": "Channel A positive input (green wire on a strain gauge) (guide).",
+    "tags": []
+   },
+   {
+    "id": "A_N",
+    "name": "A-",
+    "kind": "analog",
+    "text": "Channel A negative input (white wire on a strain gauge) (guide).",
+    "tags": []
+   },
+   {
+    "id": "B_P",
+    "name": "B+",
+    "kind": "analog",
+    "text": "Channel B positive input, the secondary input (guide).",
+    "tags": []
+   },
+   {
+    "id": "B_N",
+    "name": "B-",
+    "kind": "analog",
+    "text": "Channel B negative input, the secondary input (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "HX711 ADC (Eagle file X3, SO-16)",
+    "text": "The HX711 24-bit ADC (Eagle file X3, 16-pin SOP)."
+   }
+  ],
+  "gotchas": [
+   "The HX711 uses pseudo-SPI: any two digital pins work for SCK and DATA (guide).",
+   "RATE low gives 10 SPS and high gives 80 SPS. The slide switch on the board labeled Rate (L or H) sets it (guide).",
+   "Wire a strain gauge as E- black, E+ red, A+ green, A- white (guide).",
+   "VIO is the output of the chip's regulator for its digital supply. Soldering the open jumper on the back closed connects VIN to VIO (guide).",
+   "The sketch here gives raw counts; taring and scaling to units is up to you."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SCK",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "DATA",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5974: Adafruit HX711 24-bit ADC for Load Cells / Strain Gauges",
+    "url": "https://www.adafruit.com/product/5974",
+    "used_for": "two differential channels, gains 32, 64, 128, 10SPS or 80SPS, 2.6 ~ 5.5V supply, current, board dimensions"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit HX711 24-bit ADC: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-hx711-24-bit-adc/pinouts",
+    "used_for": "VIN, VIO, GND, SCK, DATA, RATE (low 10 SPS, high 80 SPS), RATE switch, 6-pin terminal block E+ E- A+ A- B+ B-"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-HX711-24-bit-ADC-PCB, Adafruit HX711 ADC Breakout.brd)",
+    "url": "https://github.com/adafruit/Adafruit-HX711-24-bit-ADC-PCB",
+    "used_for": "board outline, holes, the 6-pin header and the 6-pin terminal block (labels from Eagle net names), the HX711 and switch positions"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-HX711-24-bit-ADC-PCB (Adafruit HX711 ADC Breakout.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes. The terminal-block pads are named from the Eagle nets (VPP is E+, GND is E-).",
+  "code": {
+   "title": "Read raw HX711 counts",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_hx711/read_hx711.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-hx711/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-hx711/model.glb"
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "id": "sparkfun-haptic-da7280-qwiic",
+ "name": "Haptic driver DA7280 with LRA motor (SparkFun Qwiic)",
+ "category": "sensor",
+ "summary": "A vibration (haptic) driver with a tiny linear resonant actuator motor soldered on, controlled over I2C, for buzz feedback in wearables and controllers.",
+ "interfaces": [
+  "I2C"
+ ],
+ "logic_v": 3.3,
+ "camera": [
+  21,
+  41,
+  39
+ ],
+ "specs": [
+  [
+   "Motor",
+   "1x built-in LRA vibration motor (product page)"
+  ],
+  [
+   "Recommended input",
+   "3.3 V; the chip can take 2.8 V to 5.5 V (guide)"
+  ],
+  [
+   "I2C address",
+   "0x4A (guide)"
+  ],
+  [
+   "Logic level",
+   "VDDIO is tied to 3V3/VDD on this board (guide)"
+  ],
+  [
+   "Board",
+   "outline taken from the Eagle file"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground, shared with your board.",
+   "tags": []
+  },
+  {
+   "id": "V3V3",
+   "name": "3V3",
+   "kind": "power",
+   "text": "3.3 V supply in (labelled 3V3/VDD in the guide). The guide recommends 3.3 V and says the chip can run from 2.8 V to 5.5 V.",
+   "tags": [],
+   "accepts": [
+    2.8,
+    3.6
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": [],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+   "tags": []
+  },
+  {
+   "id": "GPI0",
+   "name": "GPI0",
+   "kind": "sig_in",
+   "text": "General purpose input GPI0 of the DA7280. The guide uses it as the PWM input when the chip is set to PWM mode.",
+   "tags": []
+  },
+  {
+   "id": "GPI1",
+   "name": "GPI1",
+   "kind": "sig_in",
+   "text": "General purpose input GPI1 of the DA7280 (guide: recommended grounded in the datasheet when unused).",
+   "tags": []
+  },
+  {
+   "id": "GPI2",
+   "name": "GPI2",
+   "kind": "sig_in",
+   "text": "General purpose input GPI2 of the DA7280 (guide: recommended grounded in the datasheet when unused).",
+   "tags": []
+  },
+  {
+   "id": "INT",
+   "name": "INT",
+   "kind": "sig_out",
+   "text": "Optional interrupt output of the DA7280 (guide).",
+   "tags": [],
+   "drives_v": 3.3
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "DA7280",
+   "text": "The DA7280 from Dialog Semiconductor: a haptic driver for LRA and ERM motors (guide)."
+  },
+  {
+   "id": "qwiic",
+   "name": "Qwiic connectors",
+   "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+  }
+ ],
+ "gotchas": [
+  "It is a 3.3 V board: the guide recommends 3.3 V. The datasheet allows 2.8 V to 5.5 V on the chip, but the board ties the logic level to the same pad.",
+  "A second way to drive the motor is a PWM signal on the GPI0 pin after the chip is set to PWM mode (guide).",
+  "The guide says the datasheet recommends grounding GPI0, GPI1 and GPI2 when they are unused.",
+  "The interrupt output is optional: you only wire INT if your code uses it (guide)."
+ ],
+ "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic_Haptic_Driver_DA7280.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them. The LRA motor M1 is through-hole castellated and is not drawn as a separate part.",
+ "sources": [
+  {
+   "label": "SparkFun product 17590: Haptic driver DA7280 with LRA motor (SparkFun Qwiic)",
+   "url": "https://www.sparkfun.com/products/17590",
+   "used_for": "features, specifications, supply voltage, documentation links"
+  },
+  {
+   "label": "SparkFun hookup guide",
+   "url": "https://learn.sparkfun.com/tutorials/qwiic-haptic-driver-da7280-hookup-guide",
+   "used_for": "pinout and what each pin does, I2C address, jumpers"
+  },
+  {
+   "label": "SparkFun Eagle files (Qwiic_Haptic_Driver_DA7280.brd)",
+   "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_Haptic_Driver_DA7280/f80f04f1061224f3cf482133ea2c13ca03d3e08d/Hardware/Qwiic_Haptic_Driver_DA7280.brd",
+   "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+  },
+  {
+   "label": "SparkFun GitHub: Qwiic_Haptic_Driver_DA7280",
+   "url": "https://github.com/sparkfun/Qwiic_Haptic_Driver_DA7280",
+   "used_for": "design files and example code"
+  },
+  {
+   "label": "Dialog DA7280 datasheet (SparkFun copy)",
+   "url": "https://cdn.sparkfun.com/assets/a/e/d/1/9/da7280_datasheet_3v0.pdf",
+   "used_for": "the driver chip"
+  },
+  {
+   "label": "SparkFun Qwiic Haptic DA7280 schematic (PDF)",
+   "url": "https://cdn.sparkfun.com/assets/7/f/2/5/3/SparkFun_Qwiic_Haptic_Motor_Driver_DA7280_Schematic.pdf",
+   "used_for": "header pins"
+  },
+  {
+   "label": "G1040003D LRA vibration motor datasheet",
+   "url": "https://cdn.sparkfun.com/assets/d/0/4/c/d/G1040003D.pdf",
+   "used_for": "the motor"
+  }
+ ],
+ "code": {
+  "title": "Find it on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_it/find_it.ino"
+ },
+ "wiring": [
+  {
+   "pin": "V3V3",
+   "to": "arduino-uno-r3:3V3"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

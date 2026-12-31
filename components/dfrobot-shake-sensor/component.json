@@ -1,0 +1,114 @@
+{
+ "id": "dfrobot-shake-sensor",
+ "name": "DFRobot Gravity digital shake sensor (SEN0289)",
+ "category": "sensor",
+ "summary": "A 30 x 22 mm shake switch with a digital output. It gives a low pulse when the board is shaken, and it needs no accelerometer.",
+ "interfaces": [
+  "Digital"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Input voltage (VCC)",
+   "3.3 V to 5.0 V (wiki specification table); 3.3 V to 5.5 V (wiki pinout)"
+  ],
+  [
+   "Switch life span",
+   "more than 200,000 times (wiki)"
+  ],
+  [
+   "Interface",
+   "Gravity 3-pin digital (wiki)"
+  ],
+  [
+   "Dimension",
+   "30.0 mm x 22.0 mm (wiki)"
+  ],
+  [
+   "Indicators",
+   "Red power LED; blue shake LED (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "+",
+   "kind": "power",
+   "text": "Power VCC, 3.3 V to 5.5 V (wiki pinout list: Power VCC (3.3~5.5V); specification table: 3.3V~5.0V).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.5
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "-",
+   "kind": "gnd",
+   "text": "Power GND (wiki pinout list).",
+   "tags": []
+  },
+  {
+   "id": "DO",
+   "name": "D",
+   "kind": "sig_out",
+   "text": "Digital output. HIGH when the sensor is still, and a LOW pulse when it is shaken (wiki pinout list).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "switch",
+   "name": "Shake switch",
+   "text": "The switch that closes with motion. The wiki gives a life span of more than 200,000 times."
+  },
+  {
+   "id": "power_led",
+   "name": "Power LED",
+   "text": "The red LED lit when the module has power (wiki: PWR)."
+  },
+  {
+   "id": "shake_led",
+   "name": "Shake LED",
+   "text": "The blue LED lit when a shake is detected (wiki: ON). Drawn as a simple LED."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives a high level when still and a low pulse when shaken. Watch for the falling edge, not a steady low.",
+  "The wiki gives two supply ranges: 3.3 V to 5.0 V in the specification table and 3.3 V to 5.5 V in the pinout. Use 5 V from the Uno, which is inside both.",
+  "The wiki gives a switch life of more than 200,000 times. A shake switch wears like any mechanical contact.",
+  "The wiki's pinout is a list without pin numbers. The model follows the list order: VCC, GND, Digital."
+ ],
+ "model_notes": "Board size (30.0 x 22.0 mm), supply ranges, switch life, interface and the three pin names are from the wiki's specification table and pinout list. The wiki gives the pinout as a list, so the header order follows that list. The switch and LEDs are simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0289 digital shake sensor wiki",
+   "url": "https://wiki.dfrobot.com/sen0289/",
+   "used_for": "specs (3.3 to 5.0 V, 3.3 to 5.5 V in pinout, more than 200,000 times, Gravity 3P digital, 30.0 x 22.0 mm), pinout list (+ VCC, - GND, D digital output)"
+  }
+ ],
+ "code": {
+  "title": "Print the shake sensor state",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_shake/read_shake.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "DO",
+   "to": "arduino-uno-r3:D2"
+  }
+ ]
+}

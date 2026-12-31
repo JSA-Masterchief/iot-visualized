@@ -1,0 +1,182 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-2ch-uart-to-eth",
+  "name": "Waveshare 2-CH UART to Ethernet module (CH9121)",
+  "category": "display",
+  "summary": "A 53 x 22 mm module that turns two UART serial ports into 10/100M Ethernet, using a CH9121 chip and an RJ45 jack.",
+  "interfaces": [
+   "UART",
+   "Ethernet"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.3V/5V (wiki)"
+   ],
+   [
+    "Communication interface",
+    "10/100M Ethernet RJ45 (wiki)"
+   ],
+   [
+    "Dimensions",
+    "53.00 x 22.00 mm (wiki)"
+   ],
+   [
+    "Operating temperature",
+    "-40 C to 85 C (wiki)"
+   ],
+   [
+    "Chip",
+    "CH9121 (wiki)"
+   ],
+   [
+    "UARTs",
+    "two, UART1 and UART2 (wiki pinout)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "5V",
+    "name": "5V/3V3",
+    "kind": "power",
+    "text": "Power in: use either the 5V or the 3V3 pin of the host (wiki: any 5V/3.3V pin).",
+    "tags": [
+     "5V or 3V3"
+    ],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (wiki).",
+    "tags": []
+   },
+   {
+    "id": "RST1",
+    "name": "RST1",
+    "kind": "sig_in",
+    "text": "External reset input, low active (wiki).",
+    "tags": []
+   },
+   {
+    "id": "RESET",
+    "name": "RESET",
+    "kind": "ctl",
+    "text": "Restore to factory settings; detected at power-on, low active (wiki).",
+    "tags": []
+   },
+   {
+    "id": "TXD1",
+    "name": "TXD1",
+    "kind": "uart",
+    "text": "UART 1 data output, asynchronous, enabled by default (wiki). Wire it to the host's RX.",
+    "tags": [
+     "UART1 TX out"
+    ]
+   },
+   {
+    "id": "TXD2",
+    "name": "TXD2",
+    "kind": "uart",
+    "text": "UART 2 data output, disabled by default (wiki).",
+    "tags": []
+   },
+   {
+    "id": "RXD1",
+    "name": "RXD1",
+    "kind": "uart",
+    "text": "UART 1 data input, enabled by default (wiki). Wire it to the host's TX.",
+    "tags": [
+     "UART1 RX in"
+    ]
+   },
+   {
+    "id": "RXD2",
+    "name": "RXD2",
+    "kind": "uart",
+    "text": "UART 2 data input, disabled by default (wiki).",
+    "tags": []
+   },
+   {
+    "id": "CFG0",
+    "name": "CFG0",
+    "kind": "ctl",
+    "text": "UART config mode: low to enter configuration, high to exit (wiki).",
+    "tags": []
+   },
+   {
+    "id": "RUN",
+    "name": "RUN",
+    "kind": "sig_out",
+    "text": "Operating status indicating pin (wiki).",
+    "tags": []
+   },
+   {
+    "id": "DIR1",
+    "name": "DIR1",
+    "kind": "ctl",
+    "text": "UART 1 RS485 RX/TX switch, to an external RS485 controller (wiki).",
+    "tags": []
+   },
+   {
+    "id": "DIR2",
+    "name": "DIR2",
+    "kind": "ctl",
+    "text": "UART 2 RS485 RX/TX switch, to an external RS485 controller (wiki).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "display",
+    "name": "Display panel",
+    "text": "The display panel (glass, drawn as a box placed by eye)."
+   }
+  ],
+  "gotchas": [
+   "Serial wiring crosses: the module's TXD1 goes to the board's receive pin (D2 here, a SoftwareSerial RX) and RXD1 to its transmit pin (D3). D0 and D1 are the USB serial pins, so they are not used.",
+   "The wiki lists 5V/3V3 as the power pin: the module takes either rail, so do not feed it from the Uno's 5V and a different supply at once.",
+   "The module's network settings come from host software or UART commands (wiki). A factory reset comes from the RESET pin at power-on."
+  ],
+  "wiring": [
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "TXD1",
+    "to": "arduino-uno-r3:D2"
+   },
+   {
+    "pin": "RXD1",
+    "to": "arduino-uno-r3:D3"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: 2-CH UART to ETH",
+    "url": "https://www.waveshare.com/wiki/2-CH_UART_TO_ETH",
+    "used_for": "features (10/100M RJ45, UART config), operating voltage 3.3V/5V, dimensions 53.00 x 22.00 mm, operating temperature -40 C to 85 C, pinout list (5V/3V3, GND, RST1, RESET, TXD1, TXD2, RXD1, RXD2, CFG0, RUN, DIR1, DIR2)"
+   }
+  ],
+  "model_notes": "Board outline 53.00 x 22.00 mm is exact from the wiki. The 12 pins are drawn in the wiki's listed order at 2.54 mm pitch, a model choice (the wiki prints no pin numbers). The RJ45 jack and the CH9121 chip are simplified boxes placed by eye. The board thickness (1.6 mm) is a typical value.",
+  "code": {
+   "title": "Echo bytes from the module's UART1 to the USB monitor",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/uart_eth_read/uart_eth_read.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-2ch-uart-to-eth/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-2ch-uart-to-eth/model.glb"
+ }
+}

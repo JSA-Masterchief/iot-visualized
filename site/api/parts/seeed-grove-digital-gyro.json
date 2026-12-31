@@ -1,0 +1,128 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "seeed-grove-digital-gyro",
+  "name": "Grove 3-axis digital gyro (ITG-3200)",
+  "category": "sensor",
+  "summary": "A 3-axis gyroscope on a Grove board. It reports angular rate over I2C in a ±2000 degrees per second range.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Supply voltage",
+    "3.3 V, 5 V (wiki Features)"
+   ],
+   [
+    "Operation current",
+    "6.5 mA (wiki Features)"
+   ],
+   [
+    "Standby current",
+    "5 μA (wiki Features)"
+   ],
+   [
+    "Full scale range",
+    "±2000 °/s (wiki Features)"
+   ],
+   [
+    "Sensitivity",
+    "14 LSB per °/s (wiki Features); 14.375 LSB per °/s (wiki Features list)"
+   ],
+   [
+    "Acceleration tolerance",
+    "10,000 g for 0.3 ms (wiki Features)"
+   ],
+   [
+    "Bus",
+    "Fast-Mode I2C (400 kHz) (wiki Features)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground (black lead).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "Supply voltage 3.3 V or 5 V (wiki Features).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (white lead in the wiki's Grove socket order). Connect to the board's SDA pin.",
+    "tags": []
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock (yellow lead in the wiki's Grove socket order). Connect to the board's SCL pin.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "itg3200",
+    "name": "ITG-3200 gyro",
+    "text": "ITG-3200 3-axis digital gyro on a Grove board (wiki: based on ITG 3200)."
+   }
+  ],
+  "gotchas": [
+   "The wiki gives two sensitivity numbers: 14 LSB per °/s and 14.375 LSB per °/s, both in its Features list. Check the chip datasheet before you convert raw data.",
+   "A gyro reports rotation rate, not angle. Integrate over time and expect drift.",
+   "The wiki gives 5 μA standby current and 6.5 mA operation current. Plan power budgets with the operating figure."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Seeed wiki: Grove 3 Axis Digital Gyro",
+    "url": "https://wiki.seeedstudio.com/Grove-3-Axis_Digital_Gyro/",
+    "used_for": "based on ITG 3200; supply 3.3 V / 5 V; operation current 6.5 mA; standby 5 μA; sensitivity 14 LSB per °/s; ±2000 °/s; 14.375 LSB per °/s; Fast-Mode I2C 400 kHz"
+   },
+   {
+    "label": "Seeed wiki: Grove System",
+    "url": "https://wiki.seeedstudio.com/Grove_System/",
+    "used_for": "Grove socket order: pin 1 yellow, pin 2 white, pin 3 red VCC, pin 4 black GND; I2C modules: SCL yellow, SDA white"
+   }
+  ],
+  "model_notes": "The wiki gives no board size, so the 20 x 20 mm outline is approximate. Pin order follows the Grove socket order on the Grove System page. The wiki does not give an I2C address, so the scan has no expected value. [W9 review] The 20 x 20 mm board now has Seeed's Grove outline: R0.8 corners, two R2.0 ears around 2.2 mm mounting holes (left and right edge, as the drawing rotated to put the socket at the bottom) and the 1.7 mm radius notch on the opposite edge from the socket. The HY2.0-4P Grove socket is now 10.0 x 5.0 mm (the drawing's 10.0 and 5.0 dimensions), 1.2 mm in from the board edge, top-entry with the four pins on a 2.0 mm pitch along the socket; its 6.0 mm height is a typical HY2.0-4P value (the drawing's side view is not dimensioned for it). The pin anchors, in the same order as before, now sit on top of the socket pins instead of beyond the board edge. Outline and socket come from the Grove_System drawing of the 20 x 20 mm DIP module; boards of other sizes keep their earlier outlines.",
+  "code": {
+   "title": "Scan the ITG-3200 on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_itg3200/scan_itg3200.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-digital-gyro/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/seeed-grove-digital-gyro/model.glb"
+ }
+}

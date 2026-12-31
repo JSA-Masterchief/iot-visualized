@@ -1,0 +1,199 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pololu-drv8874",
+  "name": "DRV8874 single brushed DC motor driver carrier (Pololu)",
+  "category": "output",
+  "summary": "Drives one brushed DC motor both ways from 4.5 to 37 V, with a current limit, a sense output and a fault pin.",
+  "interfaces": [
+   "PWM",
+   "digital direction",
+   "analog"
+  ],
+  "specs": [
+   [
+    "Motor supply (VIN)",
+    "4.5 V to 37 V (product page)"
+   ],
+   [
+    "Peak current",
+    "6 A peak for the DRV8874 chip; the carrier's default current limit is 4.4 A (product page)"
+   ],
+   [
+    "Current sense",
+    "about 1.1 V per amp on the DRV8874 (product page)"
+   ],
+   [
+    "Control modes",
+    "PHASE/ENABLE, PWM (IN/IN) or independent half-bridge, selected by PMODE (product page)"
+   ],
+   [
+    "Board",
+    "0.6 in x 0.7 in (0.6″×0.7″) (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VM",
+    "name": "VM",
+    "kind": "lead",
+    "text": "Motor supply after the reverse-voltage protection MOSFET. Intended as an output for other parts (product page).",
+    "tags": []
+   },
+   {
+    "id": "GND_1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for the motor and logic supplies (product page).",
+    "tags": []
+   },
+   {
+    "id": "EN_IN1",
+    "name": "EN/IN1",
+    "kind": "sig_in",
+    "text": "Motor control input 1. In PHASE/ENABLE mode it is the enable input (use PWM for speed). In PWM (IN/IN) mode it is input 1 (product page).",
+    "tags": []
+   },
+   {
+    "id": "PH_IN2",
+    "name": "PH/IN2",
+    "kind": "sig_in",
+    "text": "Motor control input 2. In PHASE/ENABLE mode it is the direction input. In PWM (IN/IN) mode it is input 2 (product page).",
+    "tags": []
+   },
+   {
+    "id": "PMODE",
+    "name": "PMODE",
+    "kind": "sig_in",
+    "text": "Selects the control interface when the driver is enabled through SLEEP. Low gives PHASE/ENABLE, high gives PWM (IN/IN), floating gives independent half-bridge control (product page).",
+    "tags": []
+   },
+   {
+    "id": "SLEEP",
+    "name": "SLEEP",
+    "kind": "sig_in",
+    "text": "Sleep input. Driven low, the driver is in low-power sleep and its outputs are high-impedance (coast). The board pulls VREF up to SLEEP (product page).",
+    "tags": []
+   },
+   {
+    "id": "VREF",
+    "name": "VREF",
+    "kind": "analog",
+    "text": "Current-limit reference voltage. The board pulls it up to SLEEP through 10 kOhm (product page).",
+    "tags": []
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Motor supply, 4.5 V to 37 V board power supply input (product page).",
+    "tags": [],
+    "accepts": [
+     4.5,
+     37.0
+    ]
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, the second GND pin (same net as GND_1).",
+    "tags": []
+   },
+   {
+    "id": "OUT1",
+    "name": "OUT1",
+    "kind": "lead",
+    "text": "Motor output 1. One motor terminal.",
+    "tags": []
+   },
+   {
+    "id": "OUT2",
+    "name": "OUT2",
+    "kind": "lead",
+    "text": "Motor output 2. The other motor terminal.",
+    "tags": []
+   },
+   {
+    "id": "IMODE",
+    "name": "IMODE",
+    "kind": "sig_in",
+    "text": "Four-state input for current regulation and over-current mode. The board pulls it down to GND through 20 kOhm, which sets cycle-by-cycle current chopping (product page).",
+    "tags": []
+   },
+   {
+    "id": "FAULT",
+    "name": "FAULT",
+    "kind": "io",
+    "text": "Open-drain, active-low fault output. It goes low on over-current, over-temperature or under-voltage. An external pull-up resistor is required (product page).",
+    "tags": []
+   },
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "analog",
+    "text": "Current-sense output, about 1.1 V per amp on the DRV8874 by default (product page).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "driver",
+    "name": "DRV8874 driver IC",
+    "text": "Texas Instruments' brushed DC motor driver with current regulation and fault reporting. The product page covers the DRV8874 and DRV8876 carriers; this entry is the DRV8874 pinout."
+   }
+  ],
+  "gotchas": [
+   "PMODE selects the control mode only when the driver is enabled through SLEEP. Tie it to GND before SLEEP goes high for PHASE/ENABLE mode, or it stays in the wrong mode.",
+   "FAULT is open-drain and needs an external pull-up resistor before it reads high (product page). The sketch leaves it unwired.",
+   "The DRV8874 is rated for a 6 A peak but overheats at high current; the product page says the default 4.4 A limit lasts only a few seconds before thermal shutdown.",
+   "The motor supply on VIN is 4.5 V to 37 V. Do not power the motor from the Uno's 5V pin."
+  ],
+  "wiring": [
+   {
+    "pin": "PMODE",
+    "to": "arduino-uno-r3:GND_1",
+    "tie": true
+   },
+   {
+    "pin": "SLEEP",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "GND_1",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "EN_IN1",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "PH_IN2",
+    "to": "arduino-uno-r3:D8"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pololu product 4035: DRV8874 Single Brushed DC Motor Driver Carrier",
+    "url": "https://www.pololu.com/product/4035",
+    "used_for": "pin table, VIN range, current ratings, PMODE, FAULT, CS, board size"
+   },
+   {
+    "label": "Pololu DRV8874 carrier, labelled top view (picture 0J11426)",
+    "url": "https://a.pololu-files.com/picture/0J11426.1200.jpg",
+    "used_for": "pin names and positions"
+   }
+  ],
+  "model_notes": "Pin names and their order come from Pololu's labelled top view (picture 0J11426, which shows the DRV8874 board). Board size 0.6 in x 0.7 in is from the product page text. Pad columns are 0.5 in apart and rows 0.1 in apart. The DRV8874 chip is placed by eye and shown as a block; the current-limit resistor and capacitors are not modelled.",
+  "code": {
+   "title": "Ramp the motor forward and back with PWM",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ramp_both_ways/ramp_both_ways.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-drv8874/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-drv8874/model.glb"
+ }
+}

@@ -1,0 +1,232 @@
+{
+ "id": "dfrobot-l298n-dri0002",
+ "name": "DFRobot L298N MDV 2x2A DC motor controller (DRI0002)",
+ "category": "module",
+ "summary": "A dual H-bridge board built on the L298N: two DC motors, 4.8 to 46 V motor supply, 2 A each. Four logic pins (enable and direction per motor).",
+ "interfaces": [
+  "Digital + PWM"
+ ],
+ "camera": [
+  60,
+  70,
+  50
+ ],
+ "specs": [
+  [
+   "Logic supply",
+   "6.5~12V (wiki details); 6 ~ 12V (wiki table)"
+  ],
+  [
+   "Motor supply Vs",
+   "4.8 ~ 46V (wiki)"
+  ],
+  [
+   "Logic current",
+   "36mA (wiki)"
+  ],
+  [
+   "Drive current",
+   "2A (wiki)"
+  ],
+  [
+   "Max power dissipation",
+   "25W (T = 75 degree Celsius) (wiki)"
+  ],
+  [
+   "Control signal high",
+   "2.3V = Vin = Vss (wiki)"
+  ],
+  [
+   "Control signal low",
+   "-0.3V = Vin = 1.5V (wiki)"
+  ],
+  [
+   "Module size",
+   "47 mm × 53mm (wiki)"
+  ],
+  [
+   "Weight",
+   "About 29g (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "E1",
+   "name": "E1",
+   "kind": "sig_in",
+   "text": "Motor 1 enable (PWM): LOW stops the motor; PWM sets the speed (wiki).",
+   "tags": [
+    "motor 1",
+    "PWM"
+   ]
+  },
+  {
+   "id": "M1",
+   "name": "M1",
+   "kind": "sig_in",
+   "text": "Motor 1 direction: with E1 HIGH, M1 = 0 turns forward, M1 = 1 turns back (wiki).",
+   "tags": [
+    "motor 1"
+   ]
+  },
+  {
+   "id": "E2",
+   "name": "E2",
+   "kind": "sig_in",
+   "text": "Motor 2 enable (PWM).",
+   "tags": [
+    "motor 2",
+    "PWM"
+   ]
+  },
+  {
+   "id": "M2",
+   "name": "M2",
+   "kind": "sig_in",
+   "text": "Motor 2 direction.",
+   "tags": [
+    "motor 2"
+   ]
+  },
+  {
+   "id": "VD",
+   "name": "VD",
+   "kind": "power",
+   "text": "Logic supply, 6.5 to 12 V (wiki). Needs a supply above 5 V: do not connect it to the Uno's 5V pin.",
+   "tags": [
+    "logic supply"
+   ],
+   "accepts": [
+    6.5,
+    12
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Common ground of the logic and motor supplies: join it to the Arduino's GND.",
+   "tags": [
+    "ground"
+   ]
+  },
+  {
+   "id": "VS",
+   "name": "VS",
+   "kind": "power",
+   "text": "Motor supply, 4.8 to 46 V (wiki).",
+   "tags": [
+    "motor supply"
+   ],
+   "accepts": [
+    4.8,
+    46
+   ]
+  },
+  {
+   "id": "M1_PLUS",
+   "name": "M1 +",
+   "kind": "lead",
+   "text": "Motor 1 terminal marked + (the motor's polarity mark).",
+   "tags": [
+    "motor 1"
+   ]
+  },
+  {
+   "id": "M1_MINUS",
+   "name": "M1 -",
+   "kind": "lead",
+   "text": "Motor 1 terminal marked -.",
+   "tags": [
+    "motor 1"
+   ]
+  },
+  {
+   "id": "M2_PLUS",
+   "name": "M2 +",
+   "kind": "lead",
+   "text": "Motor 2 terminal marked +.",
+   "tags": [
+    "motor 2"
+   ]
+  },
+  {
+   "id": "M2_MINUS",
+   "name": "M2 -",
+   "kind": "lead",
+   "text": "Motor 2 terminal marked -.",
+   "tags": [
+    "motor 2"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "l298",
+   "name": "L298N driver",
+   "text": "The dual full-bridge driver chip with its heatsink."
+  },
+  {
+   "id": "motor_a",
+   "name": "Motor 1 terminal",
+   "text": "Screw terminal for the first motor."
+  },
+  {
+   "id": "motor_b",
+   "name": "Motor 2 terminal",
+   "text": "Screw terminal for the second motor."
+  },
+  {
+   "id": "power",
+   "name": "Power terminal",
+   "text": "VD, GND and VS screw terminals."
+  }
+ ],
+ "gotchas": [
+  "The logic part needs 6.5 to 12 V on VD, so this board needs a supply above 5 V. With the VD=VS jumper shorted, the motor supply also powers the logic: use that only when the motor supply is under 12 V (wiki).",
+  "Join the grounds: the board's GND to the Arduino GND, or the logic inputs have no reference.",
+  "An L298N drops a lot of voltage inside, so the motors see noticeably less than VS; for low-voltage or battery motors a drv8833 or tb6612fng wastes less.",
+  "Each motor uses an enable (PWM) pin and a direction pin; there is no separate brake or standby pin on this board."
+ ],
+ "model_notes": "Board size follows the wiki; the terminal blocks, header pins and the L298N position are placed from the wiki's board drawing, approximate.",
+ "sources": [
+  {
+   "label": "DFRobot DRI0002 wiki",
+   "url": "https://wiki.dfrobot.com/dri0002/",
+   "used_for": "specification table, pin labels, power and jumper description, control table"
+  },
+  {
+   "label": "DFRobot DRI0002 datasheet (PDF)",
+   "url": "https://dfimg.dfrobot.com/wiki/17611/DRI0002_l298n-dual-motor-controller-module_datasheet_1.0.pdf",
+   "used_for": "manufacturer datasheet"
+  }
+ ],
+ "code": {
+  "title": "Two motors, forward and back",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/l298n_dri0002/l298n_dri0002.ino"
+ },
+ "wiring": [
+  {
+   "pin": "E1",
+   "to": "arduino-uno-r3:D5"
+  },
+  {
+   "pin": "M1",
+   "to": "arduino-uno-r3:D4"
+  },
+  {
+   "pin": "E2",
+   "to": "arduino-uno-r3:D6"
+  },
+  {
+   "pin": "M2",
+   "to": "arduino-uno-r3:D7"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  }
+ ]
+}

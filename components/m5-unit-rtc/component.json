@@ -1,0 +1,124 @@
+{
+ "id": "m5-unit-rtc",
+ "name": "M5Stack Unit RTC",
+ "category": "sensor",
+ "summary": "A real-time clock unit built around an HYM8563 chip, on I2C at 0x51.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  46.4,
+  72.0,
+  34
+ ],
+ "specs": [
+  [
+   "RTC chip",
+   "HYM8563 (low-power CMOS real-time clock/calendar)"
+  ],
+  [
+   "Communication interface",
+   "I2C @0x51, maximum bus speed 400Kbps"
+  ],
+  [
+   "Power supply",
+   "DC 5V"
+  ],
+  [
+   "Product size",
+   "48.0 x 24.0 x 8.0mm"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+   "tags": [
+    "black wire"
+   ]
+  },
+  {
+   "id": "5V",
+   "name": "5V",
+   "kind": "power",
+   "text": "5 V supply in (red wire). The docs give the port's 5V.",
+   "tags": [
+    "red wire"
+   ],
+   "accepts": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data (yellow wire). Connect it to your board's SDA.",
+   "tags": [
+    "yellow wire"
+   ],
+   "drives_v": 0
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "I2C clock (white wire). Connect it to your board's SCL.",
+   "tags": [
+    "white wire"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "connector",
+   "name": "Grove connector (HY2.0-4P)",
+   "text": "The 4-wire cable socket for the port."
+  },
+  {
+   "id": "hym8563",
+   "name": "HYM8563",
+   "text": "The low-power CMOS real-time clock and calendar chip (docs)."
+  }
+ ],
+ "gotchas": [
+  "The docs give the maximum bus speed as 400 Kbps. Keep the I2C clock at or below that.",
+  "The docs list 'power-off time synchronization' as a feature but do not say how it is kept powered. Check the unit's own page before you rely on the time after power loss.",
+  "The docs give the address 0x51. The register map is in the HYM8563 datasheet; the sketch only scans."
+ ],
+ "model_notes": "Overall size 48.0 x 24.0 x 8.0 mm is exact, from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The case, the connector and the extra parts are placed by eye. The HYM8563 is a box placed by eye. [W9 review] Connector and mounting redone from the M5Stack docs size drawings (Unit ADC and Unit Relay): the HY2.0-4P Grove socket opens on the end face (housing 10 mm wide, 5.2 mm high), here in the red of PORT.A as in the docs product images, with the four pins on the 2.0 mm pitch of the connector; pin anchors sit in the socket opening, in the same black/red/yellow/white order as before. Two 5 mm LEGO holes 16 mm apart and 12 mm from the connector end are cut through the case (read on the ADC and Relay drawings; assumed the same on every 24 mm wide Unit of 32 mm or more). Case corners are rounded roughly; heights of the parts on top are still by eye.",
+ "sources": [
+  {
+   "label": "M5Stack docs: M5Stack Unit RTC",
+   "url": "https://docs.m5stack.com/en/unit/Unit_RTC",
+   "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+  }
+ ],
+ "code": {
+  "title": "Scan the RTC unit's I2C address",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/unit_rtc_scan/unit_rtc_scan.ino"
+ },
+ "wiring": [
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "5V",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

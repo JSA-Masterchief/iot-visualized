@@ -1,0 +1,15 @@
+"""Adafruit 830 4xAA holder with switch. Units: mm. Box 2.5 x 2.75 x 0.75 in = 63.5 x 69.9 x 19.1 mm from the page; switch and cable approximate."""
+import kit
+kit.start()
+P = kit.palette()
+kit.box("case", 63.5, 69.9, 19.0, 0, 0, 0, kit.mat("aa_black", (0.03, 0.03, 0.035), 0, .6), 1.0)
+kit.box("cover", 60.0, 66.0, 1.0, 0, 0, 19.0, kit.mat("aa_cover", (0.06, 0.06, 0.065), 0, .6), 0.5)
+kit.box("switch", 10.0, 4.0, 3.0, 20.0, 36.5, 12.0, P["white"], 0.4)
+kit.part_anchor("switch", 20.0, 37.0, 16.0)
+kit.part_anchor("cells", 0, 0, 20.5)
+kit.cyl("wire_PLUS", 0.6, 60.0, -1.27, -65.0, 9.5, kit.mat("w_r", (0.85, 0.08, 0.05), 0, .5), 12, axis="Y")
+kit.cyl("wire_MINUS", 0.6, 60.0, 1.27, -65.0, 9.5, kit.mat("w_k", (0.05, 0.05, 0.05), 0, .5), 12, axis="Y")
+kit.box("dupont", 5.2, 8.0, 2.5, 0, -97.0, 8.2, P["plastic"], 0.2)
+kit.pin_anchor("PLUS", -1.27, -102.0, 9.5)
+kit.pin_anchor("MINUS", 1.27, -102.0, 9.5)
+kit.export()

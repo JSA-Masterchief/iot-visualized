@@ -1,0 +1,135 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-unit-neco",
+  "name": "M5Stack Unit Neco",
+  "category": "output",
+  "summary": "A cat-ear shaped RGB panel with 35 WS2812C-2020 LEDs, a tactile button and two Grove ports for chaining.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "LED model",
+    "WS2812C-2020"
+   ],
+   [
+    "LED count",
+    "35"
+   ],
+   [
+    "Current per LED",
+    "5mA"
+   ],
+   [
+    "Brightness levels",
+    "256 levels"
+   ],
+   [
+    "Connection type",
+    "Serial cascading interface"
+   ],
+   [
+    "Product size",
+    "47.1 x 44.6 x 10.1mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give the port's 5V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "DATA",
+    "name": "DATA",
+    "kind": "sig_in",
+    "text": "LED data (yellow wire, docs: DATA). Connect it to a digital pin.",
+    "tags": [
+     "yellow wire"
+    ]
+   },
+   {
+    "id": "BTN",
+    "name": "BTN",
+    "kind": "input",
+    "text": "The tactile button (white wire, docs: BTN). The docs do not give its logic level.",
+    "tags": [
+     "white wire"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket for the port."
+   },
+   {
+    "id": "panel",
+    "name": "Cat-ear LED panel",
+    "text": "The panel with 35 WS2812C-2020 LEDs (docs)."
+   },
+   {
+    "id": "button",
+    "name": "Tactile button",
+    "text": "The button that switches the lighting effects (docs)."
+   }
+  ],
+  "gotchas": [
+   "The docs recommend a brightness around 20 and say not to keep the LEDs fully lit for long periods.",
+   "The docs give 5mA per LED (spec table). With many LEDs lit at once, the panel's current adds up; a high brightness draws more.",
+   "The docs do not give the button's logic level, so the example does not read it."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "DATA",
+    "to": "arduino-uno-r3:D6"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit Neco",
+    "url": "https://docs.m5stack.com/en/unit/Unit_Neco",
+    "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+   }
+  ],
+  "model_notes": "Overall size 47.1 x 44.6 x 10.1 mm: the width and length are exact from the docs Product Size; the height is not on the docs page and is placed by eye. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The case, the connector and the extra parts are placed by eye. The LED positions are not modelled; the panel is a flat box. [W9 review] Connector and mounting redone from the M5Stack docs size drawings (Unit ADC and Unit Relay): the HY2.0-4P Grove socket opens on the end face (housing 10 mm wide, 5.2 mm high), here in the red of PORT.A as in the docs product images, with the four pins on the 2.0 mm pitch of the connector; pin anchors sit in the socket opening, in the same black/red/yellow/white order as before. Case corners are rounded roughly; heights of the parts on top are still by eye.",
+  "code": {
+   "title": "Animate the 35 LEDs with FastLED",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [
+    "FastLED"
+   ],
+   "file": "code/unit_neco_fastled/unit_neco_fastled.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-neco/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-neco/model.glb"
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-0-85-lcd-module",
+  "name": "Waveshare 0.85 inch LCD module (GC9107, 128 x 128, 3.3 V)",
+  "category": "display",
+  "summary": "A 0.85 inch IPS colour LCD, 128 x 128 pixels, on an 8-pin SPI cable that runs at 3.3 V only. The GC9107 controller is on the module.",
+  "interfaces": [
+   "SPI"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "3.3V (wiki); keep supply and logic voltage the same"
+   ],
+   [
+    "Communication interface",
+    "SPI (wiki)"
+   ],
+   [
+    "Screen type",
+    "IPS (wiki)"
+   ],
+   [
+    "Controller",
+    "GC9107 (wiki)"
+   ],
+   [
+    "Resolution",
+    "128(H) RGB x 128(V) (wiki)"
+   ],
+   [
+    "Display size",
+    "15.2064 x 15.2064 mm (wiki)"
+   ],
+   [
+    "Dimensions",
+    "19.0 x 22.5 mm (wiki)"
+   ],
+   [
+    "Connector",
+    "MX1.25 8PIN (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "3.3V power input only (wiki). Use a 3.3 V supply, not the Uno's 5V pin.",
+    "tags": [
+     "3.3 V input"
+    ],
+    "accepts": [
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "DIN",
+    "name": "DIN",
+    "kind": "sig_in",
+    "text": "SPI data input (MOSI). 3.3 V logic only.",
+    "tags": [
+     "SPI MOSI"
+    ]
+   },
+   {
+    "id": "CLK",
+    "name": "CLK",
+    "kind": "sig_in",
+    "text": "SPI clock input (SCLK). 3.3 V logic only.",
+    "tags": [
+     "SPI SCK"
+    ]
+   },
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select, low active. 3.3 V logic only.",
+    "tags": [
+     "SPI CS"
+    ]
+   },
+   {
+    "id": "DC",
+    "name": "DC",
+    "kind": "sig_in",
+    "text": "Data/command select. 3.3 V logic only.",
+    "tags": [
+     "D/C"
+    ]
+   },
+   {
+    "id": "RST",
+    "name": "RST",
+    "kind": "sig_in",
+    "text": "Reset, low active. 3.3 V logic only.",
+    "tags": [
+     "reset"
+    ]
+   },
+   {
+    "id": "BL",
+    "name": "BL",
+    "kind": "sig_in",
+    "text": "Backlight input. 3.3 V logic only.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "display",
+    "name": "Display panel",
+    "text": "The display panel (glass, drawn as a box placed by eye)."
+   }
+  ],
+  "gotchas": [
+   "The wiki lists this module as 3.3 V only. A 5 V Uno pin on DIN, CLK, CS, DC, RST or BL would overdrive it, so only VCC and GND are wired in the example.",
+   "Give the data lines a 3.3 V source (an ESP32 or RP2040 board, or a level shifter) before you drive the screen.",
+   "The wiki's cable is MX1.25 8PIN (wiki). Check the connector before soldering a header."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: 0.85inch LCD Module",
+    "url": "https://www.waveshare.com/wiki/0.85inch_LCD_Module",
+    "used_for": "parameters (3.3V only, SPI, IPS, GC9107, 128 x 128, display 15.2064 x 15.2064 mm, dimensions 19.0 x 22.5 mm) and the 8-pin table VCC GND DIN CLK CS DC RST BL"
+   }
+  ],
+  "model_notes": "Outline and display are exact from the wiki. The eight pins are drawn in the wiki's cable order at 2.54 mm pitch, a model choice. The wiki's Raspberry Pi table lists the 8 cable pins in this order: VCC, GND, DIN (MOSI), CLK (SCLK), CS (CE0), DC, RST, BL. The wiki gives no pin numbers, so check the connector's own wire colours. The example wires only VCC and GND, because the module is 3.3 V only. The board thickness (1.6 mm) is a typical value.",
+  "code": {
+   "title": "Show only the wiring check (3.3 V board)",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/lcd_reset_check/lcd_reset_check.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-0-85-lcd-module/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-0-85-lcd-module/model.glb"
+ }
+}

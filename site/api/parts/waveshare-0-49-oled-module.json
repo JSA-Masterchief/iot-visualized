@@ -1,0 +1,134 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "waveshare-0-49-oled-module",
+  "name": "Waveshare 0.49 inch OLED module (SSD1315, 64 x 32, I2C)",
+  "category": "display",
+  "summary": "A 15.5 x 13 mm OLED with 64 x 32 pixels on a four-pin I2C connection. The SSD1315 controller is on the module.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Operating voltage",
+    "5V/3.3V (wiki specification list)"
+   ],
+   [
+    "Interface",
+    "I2C (wiki)"
+   ],
+   [
+    "Chip",
+    "SSD1315 (wiki)"
+   ],
+   [
+    "Resolution",
+    "64 x 32 (wiki)"
+   ],
+   [
+    "Board size",
+    "15.50 x 13.00 mm (wiki)"
+   ],
+   [
+    "Display size",
+    "14.4 x 11.5 mm (wiki)"
+   ],
+   [
+    "Pixel size",
+    "0.155 x 0.155 mm (wiki)"
+   ],
+   [
+    "Display colour",
+    "Black, White (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VCC",
+    "name": "VCC",
+    "kind": "power",
+    "text": "3.3V / 5V power input (wiki pinout table).",
+    "tags": [
+     "3.3 V / 5 V input"
+    ],
+    "accepts": [
+     3.3,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground.",
+    "tags": []
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (bidirectional). Needs pull-up resistors on the host bus (the module's own pull-ups are not stated on the wiki).",
+    "tags": [
+     "I2C SDA"
+    ]
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "io",
+    "text": "I2C clock. Needs pull-up resistors on the host bus.",
+    "tags": [
+     "I2C SCL"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "display",
+    "name": "Display panel",
+    "text": "The display panel (glass, drawn as a box placed by eye)."
+   }
+  ],
+  "gotchas": [
+   "The module is I2C only (wiki). It has no SPI option, so the four pins are all it needs.",
+   "The SSD1315 has 128 x 64 pixels but this panel uses only the top half of its buffer, 64 x 32 (wiki). Set the driver to 64 x 32 columns and rows.",
+   "The wiki does not state the module's I2C pull-up resistors. If the scan finds nothing, check the bus pull-ups.",
+   "At this size the header pads are fine-pitch on many units; solder with care."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Waveshare wiki: 0.49inch OLED Module",
+    "url": "https://www.waveshare.com/wiki/0.49inch_OLED_Module",
+    "used_for": "specification list (5V/3.3V, I2C, SSD1315, 64 x 32, board 15.50 x 13.00 mm, display 14.4 x 11.5 mm, pixel 0.155 mm), pinout VCC GND SDA SCL"
+   }
+  ],
+  "model_notes": "Board outline and display area are exact from the wiki. The four pins are drawn in the wiki's order at 2.54 mm pitch on one edge, a model choice because the wiki prints no pad drawing. The board thickness (1.6 mm) is a typical value.",
+  "code": {
+   "title": "Scan the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/scan_i2c/scan_i2c.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-0-49-oled-module/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/waveshare-0-49-oled-module/model.glb"
+ }
+}

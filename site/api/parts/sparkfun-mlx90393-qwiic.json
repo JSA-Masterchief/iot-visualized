@@ -1,0 +1,216 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-mlx90393-qwiic",
+  "name": "MLX90393 3-axis magnetometer (SparkFun Qwiic)",
+  "category": "sensor",
+  "summary": "A three-axis magnetic field sensor from Melexis on I2C or SPI, for compasses, joysticks and position sensing with a magnet.",
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Operating voltage",
+    "2.2 V to 3.6 V (product page)"
+   ],
+   [
+    "Current",
+    "100 uA typical (product page)"
+   ],
+   [
+    "Operating temperature",
+    "-20 C to 85 C (product page)"
+   ],
+   [
+    "Resolution",
+    "0.161 uT (product page)"
+   ],
+   [
+    "I2C address",
+    "listed as 0xC0 on the product page; datasheet 7-bit addresses for the chip are 0x0C to 0x0F"
+   ],
+   [
+    "Board",
+    "25.4 x 25.4 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "3V3",
+    "name": "3.3V",
+    "kind": "power",
+    "text": "3.3 V supply in. The guide says it should be between 2.2 V and 3.6 V.",
+    "tags": [],
+    "accepts": [
+     2.2,
+     3.6
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output, active high (guide). Also configurable as a data-ready pin.",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "TRIG",
+    "name": "TRIG",
+    "kind": "io",
+    "text": "Trigger pin, active high (guide). Also configurable as an interrupt pin.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "3V3_2",
+    "name": "3.3V",
+    "kind": "power",
+    "text": "3.3 V supply in. The guide says it should be between 2.2 V and 3.6 V.",
+    "tags": [],
+    "accepts": [
+     2.2,
+     3.6
+    ]
+   },
+   {
+    "id": "SCLK",
+    "name": "SCLK",
+    "kind": "sig_in",
+    "text": "SPI clock (the guide calls the I2C clock pin SCL/SCLK).",
+    "tags": []
+   },
+   {
+    "id": "MOSI",
+    "name": "MOSI",
+    "kind": "sig_in",
+    "text": "SPI data into the sensor.",
+    "tags": []
+   },
+   {
+    "id": "MISO",
+    "name": "MISO",
+    "kind": "sig_out",
+    "text": "SPI data out of the sensor.",
+    "tags": [],
+    "drives_v": 3.3
+   },
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "sig_in",
+    "text": "Chip select. The guide says it is tied high for I2C; to use SPI, cut the trace jumper and tie it low.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "MLX90393",
+    "text": "The MLX90393 from Melexis: a three-axis Hall-effect magnetometer with a built-in converter (product page)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "It is a 3.3 V part (2.2 V to 3.6 V on the product page). Do not give it 5 V.",
+   "The product page's 0xC0 is not what Arduino's 7-bit scan shows. The datasheet gives 7-bit addresses 0x0C to 0x0F depending on the A0 and A1 jumpers, so expect a scan to find 0x0C.",
+   "To use SPI, cut the chip-select trace jumper and tie CS low (guide). CS is tied high for I2C.",
+   "The two sides of the board each have a header: one is I2C plus INT and TRIG, the other is SPI. The Qwiic connectors carry only I2C."
+  ],
+  "wiring": [
+   {
+    "pin": "3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 14571: MLX90393 3-axis magnetometer (SparkFun Qwiic)",
+    "url": "https://www.sparkfun.com/products/14571",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/qwiic-magnetometer-mlx90393-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (Qwiic_MLX90393_Magnetometer.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_Magnetometer_MLX90393/9167ef00efc6b20c69a5dd715c359d926beadd56/Hardware/Qwiic_MLX90393_Magnetometer.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: Qwiic_Magnetometer_MLX90393",
+    "url": "https://github.com/sparkfun/Qwiic_Magnetometer_MLX90393",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "Melexis MLX90393 datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/2/2/4/d/6/MLX90393-Datasheet-Melexis_revision_003.pdf",
+    "used_for": "7-bit I2C addresses 0x0C to 0x0F"
+   },
+   {
+    "label": "SparkFun Qwiic MLX90393 schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/b/b/3/5/a/Qwiic_MLX90393_Magnetometer.pdf",
+    "used_for": "header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file Qwiic_MLX90393_Magnetometer.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-mlx90393-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-mlx90393-qwiic/model.glb"
+ }
+}

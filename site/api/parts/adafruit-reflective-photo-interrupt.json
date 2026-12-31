@@ -1,0 +1,97 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "adafruit-reflective-photo-interrupt",
+  "name": "STEMMA reflective photo interrupt sensor, TCRT1000 (Adafruit)",
+  "category": "sensor",
+  "summary": "A Vishay TCRT1000 reflective optical sensor (IR LED plus phototransistor) with a sensitivity potentiometer, a 3-pin STEMMA JST PH port and a 3-pin header.",
+  "interfaces": [
+   "GPIO"
+  ],
+  "specs": [
+   [
+    "Emitter current",
+    "about 10mA with the potentiometer all the way down, about 100mA all the way up (guide)"
+   ],
+   [
+    "Board",
+    "25.5mm x 17.5mm x 8.0mm (product page)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "SIG",
+    "name": "SIG",
+    "kind": "sig_out",
+    "text": "Output signal from the TCRT1000 stage: high when no IR light is detected, dropping toward 0V when reflected light arrives (guide).",
+    "tags": []
+   },
+   {
+    "id": "VIN",
+    "name": "VIN",
+    "kind": "power",
+    "text": "Power in; give it the same voltage as your microcontroller's logic: 5V for an Arduino (guide).",
+    "tags": [],
+    "accepts": [
+     3.0,
+     5.0
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for power and logic (guide).",
+    "tags": []
+   }
+  ],
+  "parts": [],
+  "gotchas": [
+   "SIG is high when no IR light comes back and drops toward 0V when an object reflects light (guide).",
+   "The potentiometer sets the IR emitter brightness: about 10mA lowers sensitivity, about 100mA raises it (guide).",
+   "The red LED lights when an object is detected; its jumper on the back cuts it (guide).",
+   "The JST PH port carries GND (black), VIN/V+ (red) and SIG (white) (guide). The breadboard header and the JST port are the same three nets."
+  ],
+  "wiring": [
+   {
+    "pin": "VIN",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SIG",
+    "to": "arduino-uno-r3:D2"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Adafruit product 5913: Adafruit STEMMA Reflective Photo Interrupt Sensor - TCRT1000",
+    "url": "https://www.adafruit.com/product/5913",
+    "used_for": "IR LED plus phototransistor reflective sensor, board dimensions"
+   },
+   {
+    "label": "Adafruit learn guide, Adafruit STEMMA Reflective Photo Interrupt Sensor: pinouts",
+    "url": "https://learn.adafruit.com/adafruit-stemma-reflective-photo-interrupt-sensor/pinouts",
+    "used_for": "VIN, GND, SIG output (high with no reflection), sensitivity potentiometer 10mA to 100mA, signal and power LEDs, JST PH wire colors"
+   },
+   {
+    "label": "Adafruit Eagle file (Adafruit-STEMMA-Reflective-Photo-Interrupt-Sensor-PCB, Adafruit STEMMA Reflective Photo Interrupt Sensor.brd)",
+    "url": "https://github.com/adafruit/Adafruit-STEMMA-Reflective-Photo-Interrupt-Sensor-PCB",
+    "used_for": "board outline, holes, the 3-pin header (labels from Eagle net names) and the TCRT1000 pads"
+   }
+  ],
+  "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-STEMMA-Reflective-Photo-Interrupt-Sensor-PCB (Adafruit STEMMA Reflective Photo Interrupt Sensor.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names (SIGNAL, VIN, GND). The TCRT1000 is a through-hole part, drawn as pads and not modelled as a body.",
+  "code": {
+   "title": "Read the reflective sensor",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/read_reflective/read_reflective.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-reflective-photo-interrupt/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/adafruit-reflective-photo-interrupt/model.glb"
+ }
+}

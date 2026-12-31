@@ -1,0 +1,188 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pololu-drv8801",
+  "name": "DRV8801 single brushed DC motor driver carrier (Pololu)",
+  "category": "output",
+  "summary": "Drives one brushed DC motor from 8 to 36 V at 1 A continuous (2.8 A peak) with a current-sense output.",
+  "interfaces": [
+   "PWM",
+   "digital direction",
+   "analog"
+  ],
+  "specs": [
+   [
+    "Motor supply (VMM)",
+    "8 V to 36 V (product page)"
+   ],
+   [
+    "Logic supply (VDD)",
+    "3.3 V to 6.5 V, only for the carrier's pull-ups (product page)"
+   ],
+   [
+    "Output current",
+    "1 A continuous, 2.8 A peak (product page)"
+   ],
+   [
+    "Current sense",
+    "about 500 mV per A (product page)"
+   ],
+   [
+    "Board",
+    "0.6 in x 0.6 in (product page specs)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "VDD",
+    "name": "VDD",
+    "kind": "power",
+    "text": "Logic supply, 3.3 V to 6.5 V. It only powers the FAULT, SLEEP and BRAKE pull-up resistors on the carrier; the chip has its own regulator (product page).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     6.5
+    ]
+   },
+   {
+    "id": "BRAKE",
+    "name": "BRAKE",
+    "kind": "sig_in",
+    "text": "Brake/coast select (MODE1 in the datasheet), pulled HIGH: high brakes low when PWM is low, low lets the motor coast (product page).",
+    "tags": []
+   },
+   {
+    "id": "SLEEP",
+    "name": "SLEEP",
+    "kind": "sig_in",
+    "text": "Active-low sleep input, pulled high through 10 kOhm; can be left unconnected (product page).",
+    "tags": []
+   },
+   {
+    "id": "DIR",
+    "name": "DIR",
+    "kind": "sig_in",
+    "text": "Direction input (PHASE in the datasheet).",
+    "tags": []
+   },
+   {
+    "id": "PWM",
+    "name": "PWM",
+    "kind": "sig_in",
+    "text": "Enable / speed input (ENABLE in the datasheet); apply PWM here. Default state LOW (product page).",
+    "tags": []
+   },
+   {
+    "id": "GND_1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for the motor and logic supplies (product page).",
+    "tags": []
+   },
+   {
+    "id": "FAULT",
+    "name": "FAULT",
+    "kind": "io",
+    "text": "Active-low fault output; the carrier pulls it up to VDD. Low on over-current, over-temperature or under-voltage. It is status only and does not disable the outputs (product page).",
+    "tags": []
+   },
+   {
+    "id": "CS",
+    "name": "CS",
+    "kind": "analog",
+    "text": "Current-sense output, about 500 mV per amp (VPROPI in the datasheet). It reads 0 V in slow-decay (braking) mode (product page).",
+    "tags": []
+   },
+   {
+    "id": "VMM",
+    "name": "VMM",
+    "kind": "power",
+    "text": "Motor supply, 8 V to 36 V (VBB in the datasheet) (product page).",
+    "tags": [],
+    "accepts": [
+     8.0,
+     36.0
+    ]
+   },
+   {
+    "id": "OUT_N",
+    "name": "OUT-",
+    "kind": "lead",
+    "text": "H-bridge output -. One motor terminal.",
+    "tags": []
+   },
+   {
+    "id": "OUT_P",
+    "name": "OUT+",
+    "kind": "lead",
+    "text": "H-bridge output +. The other motor terminal.",
+    "tags": []
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, the second GND pin (same net).",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "driver",
+    "name": "DRV8801 driver IC",
+    "text": "TI's single H-bridge motor driver with an internal logic regulator (product page)."
+   }
+  ],
+  "gotchas": [
+   "FAULT can read low until the motor supply reaches about 12 V, even though the driver works from 8 V (product page).",
+   "CS reads 0 V whenever BRAKE is high (slow-decay mode), so you only see motor current while coasting.",
+   "The chip overheats well below its 2.8 A rating: in Pololu's tests it held 1.4 A for roughly 30 s at room temperature with no airflow.",
+   "The motor supply goes on VMM, not on the Uno."
+  ],
+  "wiring": [
+   {
+    "pin": "GND_1",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "DIR",
+    "to": "arduino-uno-r3:D8"
+   },
+   {
+    "pin": "PWM",
+    "to": "arduino-uno-r3:D9"
+   },
+   {
+    "pin": "VDD",
+    "to": "arduino-uno-r3:5V"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pololu product 2136: DRV8801 Single Brushed DC Motor Driver Carrier",
+    "url": "https://www.pololu.com/product/2136",
+    "used_for": "pin table, ratings, truth table"
+   },
+   {
+    "label": "Pololu product 2136: specs page",
+    "url": "https://www.pololu.com/product/2136/specs",
+    "used_for": "board size, weight, key specs table"
+   },
+   {
+    "label": "Pololu DRV8801 carrier labelled top view (picture 0J4247)",
+    "url": "https://a.pololu-files.com/picture/0J4247.1200.jpg",
+    "used_for": "pin names and positions"
+   }
+  ],
+  "model_notes": "Pin names and positions come from Pololu's labelled top view (picture 0J4247): two columns of six holes, 0.5 in apart, rows 0.1 in apart. Size 0.6 x 0.6 in is from the product specs page. The chip is placed by eye: approximate.",
+  "code": {
+   "title": "Ramp the motor both ways with DIR and PWM",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/ramp_both_ways/ramp_both_ways.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-drv8801/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-drv8801/model.glb"
+ }
+}

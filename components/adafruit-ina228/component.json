@@ -1,0 +1,159 @@
+{
+ "id": "adafruit-ina228",
+ "name": "INA228 85V 20-bit power monitor (Adafruit, STEMMA QT)",
+ "category": "sensor",
+ "summary": "A TI INA228 high or low side current, bus voltage and power monitor with a 20-bit ADC, on a STEMMA QT breakout with a screw terminal.",
+ "interfaces": [
+  "I2C",
+  "analog"
+ ],
+ "specs": [
+  [
+   "Common-mode range",
+   "up to 85VDC, high or low side (product page)"
+  ],
+  [
+   "ADC",
+   "20-bit (product page)"
+  ],
+  [
+   "Accuracy",
+   "better than 1% (product page)"
+  ],
+  [
+   "I2C address",
+   "0x40 default; up to 4 boards with the A0 and A1 jumpers (guide)"
+  ],
+  [
+   "Supply",
+   "3V or 5V on VIN (guide)"
+  ],
+  [
+   "Board",
+   "25.8mm x 20.2mm x 10.1mm (product page)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VIN",
+   "name": "VIN",
+   "kind": "power",
+   "text": "Power in, 3V or 5V; give it the same voltage as your microcontroller's logic (guide).",
+   "tags": [],
+   "accepts": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground for power and logic (guide).",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock. 3-5V logic, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data. 3-5V logic, with a 10K pullup (guide).",
+   "tags": []
+  },
+  {
+   "id": "VBUS",
+   "name": "VBUS",
+   "kind": "analog",
+   "text": "Bus voltage input, up to 85V. The VBUS jumper on the back joins it to VIN+ for high-side measurement (guide).",
+   "tags": []
+  },
+  {
+   "id": "VINM",
+   "name": "VIN-",
+   "kind": "analog",
+   "text": "Negative shunt input (VIN-): to ground for low-side measurement, or to the load's highest potential for high-side (guide).",
+   "tags": []
+  },
+  {
+   "id": "VINP",
+   "name": "VIN+",
+   "kind": "analog",
+   "text": "Positive shunt input (VIN+) (guide).",
+   "tags": []
+  },
+  {
+   "id": "ALRT",
+   "name": "ALRT",
+   "kind": "sig_out",
+   "text": "Alert / interrupt pin, active low by default (guide).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "chip",
+   "name": "INA228 (Eagle file IC1, MSOP-10)",
+   "text": "The INA228 power monitor (Eagle file IC1, 10-pin MSOP)."
+  }
+ ],
+ "gotchas": [
+  "Low-side by default: the VBUS jumper on the back is open. Close it to connect VBUS to VIN+ for high-side measurement (guide).",
+  "For low-side measurement connect VIN- to ground and VIN+ to the load's lowest potential, and VBUS to the highest project voltage, up to 85V (guide).",
+  "For high-side measurement connect VIN+ to VBUS (the highest project voltage) and VIN- to the load's highest potential (guide).",
+  "ALRT is the alert pin; its default state is active low (guide).",
+  "The measurement inputs also appear on the 3-pin terminal block on the top edge; its pads are drawn but not listed."
+ ],
+ "model_notes": "Outline, holes, header pads and surface-mount positions are exact, from https://github.com/adafruit/Adafruit-INA228-PCB (Adafruit INA228 I2C Power Monitor.brd). Header pad labels are the board's silkscreen text, or the Eagle net names where the silkscreen is drawn as shapes. Small component bodies are simplified boxes sized to their pads. Pins are only those the product page or guide describes; header pads without a described function are drawn but not listed (none). Header pads are named from the Eagle net names because the silkscreen is drawn as shapes. Large components are drawn as boxes/cylinders on the Eagle package outline (footprint and position from the Eagle file, body height from the datasheet value or typical size named here, not from the Eagle file): TERMBLOCK_1X3-3.5MM (top layer): 3.5 mm pitch PCB screw terminal ~8.5 mm: typical.",
+ "sources": [
+  {
+   "label": "Adafruit product 5832: Adafruit INA228 - I2C 85V, 20-bit High or Low Side Power Monitor - STEMMA QT / Qwiic",
+   "url": "https://www.adafruit.com/product/5832",
+   "used_for": "85VDC common-mode, 20-bit ADC, better than 1% accuracy, 3V or 5V logic, board dimensions"
+  },
+  {
+   "label": "Adafruit learn guide, Adafruit INA228 I2C Power Monitor: pinouts",
+   "url": "https://learn.adafruit.com/adafruit-ina228-i2c-power-monitor/pinouts",
+   "used_for": "default I2C address 0x40, VIN, GND, SCL, SDA, VIN+, VIN-, VBUS, VBUS jumper, ALRT, A0 and A1 jumpers"
+  },
+  {
+   "label": "Adafruit Eagle file (Adafruit-INA228-PCB, Adafruit INA228 I2C Power Monitor.brd)",
+   "url": "https://github.com/adafruit/Adafruit-INA228-PCB",
+   "used_for": "board outline, holes, the 8-pin header (labels from Eagle net names), the terminal block and the INA228 position"
+  }
+ ],
+ "code": {
+  "title": "Find the INA228 on the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/find_ina228/find_ina228.ino"
+ },
+ "camera": [
+  18,
+  36,
+  34
+ ],
+ "wiring": [
+  {
+   "pin": "VIN",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  }
+ ]
+}

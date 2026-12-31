@@ -1,0 +1,220 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "pololu-drv8434a",
+  "name": "DRV8434A stepper motor driver carrier (Pololu)",
+  "category": "output",
+  "summary": "Microstepping bipolar stepper driver, 4.5 to 48 V, 1.2 A per phase, with built-in stall detection.",
+  "interfaces": [
+   "digital",
+   "analog"
+  ],
+  "specs": [
+   [
+    "Motor supply (VMOT)",
+    "4.5 V to 48 V (product page)"
+   ],
+   [
+    "Output current",
+    "1.2 A continuous per phase without cooling, 2 A peak (product page)"
+   ],
+   [
+    "Microstepping",
+    "full-step to 1/256-step, eleven resolutions; default 1/128 (product page)"
+   ],
+   [
+    "Current limit",
+    "set with the on-board trimmer, current limit = VREF / 1.32 (product page)"
+   ],
+   [
+    "Board",
+    "0.6 in x 0.8 in (product page specs)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "ENABLE",
+    "name": "ENABLE",
+    "kind": "sig_in",
+    "text": "Enable input: the driver is enabled when this pin is floating or high (the opposite of the A4988's ENABLE). Also selects latched or automatic-retry protection; on the A it also picks the torque-count and stall-threshold scaling (product page).",
+    "tags": []
+   },
+   {
+    "id": "M0",
+    "name": "M0",
+    "kind": "sig_in",
+    "text": "Microstep select, a tri-level pin (low, high, or floating Hi-Z). Must be above 2.7 V to read high (product page). Default is 1/128-step.",
+    "tags": []
+   },
+   {
+    "id": "M1",
+    "name": "M1",
+    "kind": "sig_in",
+    "text": "Microstep select, a quad-level pin (low, high, Hi-Z, or 330 kOhm to GND). Together with M0 selects one of eleven step modes (product page).",
+    "tags": []
+   },
+   {
+    "id": "STL_MODE",
+    "name": "STL_MODE",
+    "kind": "sig_in",
+    "text": "Stall-detection mode pin (silkscreen SMD). The same pad sets decay mode on the plain DRV8434 (product page).",
+    "tags": []
+   },
+   {
+    "id": "TRQ_CNT_STL_TH",
+    "name": "TRQ_CNT/STL_TH",
+    "kind": "sig_in",
+    "text": "Torque-count / stall-threshold pin (silkscreen STH). The same pad sets decay mode on the plain DRV8434 (product page).",
+    "tags": []
+   },
+   {
+    "id": "SLEEP",
+    "name": "SLEEP",
+    "kind": "sig_in",
+    "text": "Sleep input (active-low name), pulled low internally: it must be driven high (1.8 V to 5 V) to enable the driver. A 20 microsecond pulse clears latched faults (product page).",
+    "tags": []
+   },
+   {
+    "id": "STEP",
+    "name": "STEP",
+    "kind": "sig_in",
+    "text": "Each rising edge moves the motor one microstep. Pulled low by default (product page).",
+    "tags": []
+   },
+   {
+    "id": "DIR",
+    "name": "DIR",
+    "kind": "sig_in",
+    "text": "Direction input, pulled low by default (product page).",
+    "tags": []
+   },
+   {
+    "id": "VMOT",
+    "name": "VMOT",
+    "kind": "power",
+    "text": "Motor supply, 4.5 V to 48 V. Supplies below 6 V limit the maximum current setting (product page).",
+    "tags": [],
+    "accepts": [
+     4.5,
+     48.0
+    ]
+   },
+   {
+    "id": "GND_1",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground for the motor supply.",
+    "tags": []
+   },
+   {
+    "id": "B1",
+    "name": "B1",
+    "kind": "lead",
+    "text": "Motor coil B, end 1.",
+    "tags": []
+   },
+   {
+    "id": "B2",
+    "name": "B2",
+    "kind": "lead",
+    "text": "Motor coil B, end 2.",
+    "tags": []
+   },
+   {
+    "id": "A2",
+    "name": "A2",
+    "kind": "lead",
+    "text": "Motor coil A, end 2.",
+    "tags": []
+   },
+   {
+    "id": "A1",
+    "name": "A1",
+    "kind": "lead",
+    "text": "Motor coil A, end 1.",
+    "tags": []
+   },
+   {
+    "id": "FAULT",
+    "name": "FAULT",
+    "kind": "io",
+    "text": "Open-drain, active-low fault output (under-voltage, over-current, open load, stall, thermal). The carrier ties it to SLEEP through 10 kOhm as a pull-up and adds a 1.5 kOhm series resistor, so it is safe to connect to a logic supply (product page).",
+    "tags": []
+   },
+   {
+    "id": "GND_2",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, second GND pin.",
+    "tags": []
+   },
+   {
+    "id": "STL_REP",
+    "name": "STL_REP",
+    "kind": "sig_in",
+    "text": "Stall-report pin, on the extra hole at the bottom edge (product page). A header here can stop the board fitting A4988 sockets.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "driver",
+    "name": "DRV8434A driver IC",
+    "text": "TI's microstepping stepper driver with an internal logic regulator, so no logic supply is needed (product page)."
+   }
+  ],
+  "gotchas": [
+   "Never connect or disconnect the motor while the driver is powered: it can destroy the driver (product page).",
+   "SLEEP is pulled low on the DRV8434 carrier, so the driver stays off until you drive SLEEP high. The A4988's logic-supply pin is the FAULT pin here (product page).",
+   "There is one extra hole (STL_REP) at the bottom edge; a header pin there can stop the board fitting an A4988 socket (product page).",
+   "Below 6 V the on-board trimmer cannot set the full current: at 4.5 V the maximum is 1.75 A (product page).",
+   "The A version's stall detection (STL_MODE, TRQ_CNT/STL_TH, STL_REP) shares pads with the decay pins of the plain DRV8434, so check the silkscreen: only the SMD, STH and SREP labels apply (product page)."
+  ],
+  "wiring": [
+   {
+    "pin": "GND_2",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SLEEP",
+    "to": "arduino-uno-r3:5V",
+    "tie": true
+   },
+   {
+    "pin": "STEP",
+    "to": "arduino-uno-r3:D3"
+   },
+   {
+    "pin": "DIR",
+    "to": "arduino-uno-r3:D4"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Pololu product 3764: DRV8434A Stepper Motor Driver Carrier",
+    "url": "https://www.pololu.com/product/3764",
+    "used_for": "pin names, ratings, modes"
+   },
+   {
+    "label": "Pololu product 3764: specs page",
+    "url": "https://www.pololu.com/product/3764/specs",
+    "used_for": "board size, weight, key specs table"
+   },
+   {
+    "label": "Pololu DRV8434A minimal wiring diagram (picture 0J11772)",
+    "url": "https://a.pololu-files.com/picture/0J11772.1200.jpg",
+    "used_for": "pin names and positions"
+   }
+  ],
+  "model_notes": "Pin names and positions come from Pololu's minimal wiring diagram for the DRV8434A carrier (picture 0J11772) and its top-view photo: 2 x 8 holes 0.6 in apart, plus the extra bottom hole one column in. Size 0.6 x 0.8 in is from the product specs page. The trimmer and chip are placed by eye: approximate.",
+  "code": {
+   "title": "One revolution each way with STEP and DIR",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/step_dir_turn/step_dir_turn.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-drv8434a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/pololu-drv8434a/model.glb"
+ }
+}

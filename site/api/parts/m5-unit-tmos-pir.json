@@ -1,0 +1,121 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "m5-unit-tmos-pir",
+  "name": "M5Stack Unit TMOS PIR",
+  "category": "sensor",
+  "summary": "A high-sensitivity infrared presence and motion sensor unit built around an STHS34PF80 chip, on I2C at 0x5A.",
+  "interfaces": [
+   "I2C"
+  ],
+  "specs": [
+   [
+    "Sensor chip",
+    "STHS34PF80"
+   ],
+   [
+    "Communication interface",
+    "I2C Communication @0x5A"
+   ],
+   [
+    "Product size",
+    "32.0 x 24.0 x 8.0mm"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground. The black wire of the Grove cable. Connect it to your board's ground.",
+    "tags": [
+     "black wire"
+    ]
+   },
+   {
+    "id": "5V",
+    "name": "5V",
+    "kind": "power",
+    "text": "5 V supply in (red wire). The docs give the port's 5V.",
+    "tags": [
+     "red wire"
+    ],
+    "accepts": [
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data (yellow wire). Connect it to your board's SDA.",
+    "tags": [
+     "yellow wire"
+    ],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock (white wire). Connect it to your board's SCL.",
+    "tags": [
+     "white wire"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "connector",
+    "name": "Grove connector (HY2.0-4P)",
+    "text": "The 4-wire cable socket for the port."
+   },
+   {
+    "id": "sths34pf80",
+    "name": "STHS34PF80",
+    "text": "The infrared presence and motion sensor chip (docs)."
+   }
+  ],
+  "gotchas": [
+   "The docs give the address 0x5A. The Unit Trace in this library also uses 0x5A, so keep them on separate buses.",
+   "The docs say the calibration register reverts to its default each time the device starts. If the application needs the wide operating mode, set it again at each start-up.",
+   "The sketch only scans. The register map for the presence and motion bits is in the STHS34PF80 datasheet."
+  ],
+  "wiring": [
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "5V",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "M5Stack docs: M5Stack Unit TMOS PIR",
+    "url": "https://docs.m5stack.com/en/unit/Unit_TMOS_PIR",
+    "used_for": "Specifications, Product Size and the HY2.0-4P PinMap (wire colours) read from this page"
+   }
+  ],
+  "model_notes": "Overall size 32.0 x 24.0 x 8.0 mm is exact, from the docs Product Size. The port is HY2.0-4P (Grove); the wire colours are the docs' PinMap table. The case, the connector and the extra parts are placed by eye. The sensor chip is a box placed by eye. [W9 review] Connector and mounting redone from the M5Stack docs size drawings (Unit ADC and Unit Relay): the HY2.0-4P Grove socket opens on the end face (housing 10 mm wide, 5.2 mm high), here in the red of PORT.A as in the docs product images, with the four pins on the 2.0 mm pitch of the connector; pin anchors sit in the socket opening, in the same black/red/yellow/white order as before. Two 5 mm LEGO holes 16 mm apart and 12 mm from the connector end are cut through the case (read on the ADC and Relay drawings; assumed the same on every 24 mm wide Unit of 32 mm or more). Case corners are rounded roughly; heights of the parts on top are still by eye.",
+  "code": {
+   "title": "Scan the TMOS PIR I2C address",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/unit_tmos_pir_scan/unit_tmos_pir_scan.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-tmos-pir/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/m5-unit-tmos-pir/model.glb"
+ }
+}

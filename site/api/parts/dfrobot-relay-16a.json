@@ -1,0 +1,166 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "dfrobot-relay-16a",
+  "name": "DFRobot Gravity digital 16 A relay module (DFR0251)",
+  "category": "output",
+  "summary": "A 47 x 32 x 27 mm relay module with a digital control input and a status LED. It switches up to 16 A on its COM to NO contacts.",
+  "interfaces": [
+   "Digital"
+  ],
+  "specs": [
+   [
+    "Input voltage (VCC)",
+    "3.3 V to 5.5 V (wiki)"
+   ],
+   [
+    "Digital input high",
+    "3.0 V or above (wiki)"
+   ],
+   [
+    "Digital input low",
+    "0.9 V or below (wiki)"
+   ],
+   [
+    "Contact resistance",
+    "100 mOhm (1 A 24 VDC) (wiki)"
+   ],
+   [
+    "Max current, resistive load",
+    "16 A between COM and NO; 7 A between COM and NC (wiki)"
+   ],
+   [
+    "Max switching voltage",
+    "400 VAC between COM and NO (wiki)"
+   ],
+   [
+    "Max switching power",
+    "4700 VA (wiki)"
+   ],
+   [
+    "Mechanical endurance",
+    "10 million or more (wiki)"
+   ],
+   [
+    "Electrical endurance",
+    "50 thousand or more at 16 A resistive load (wiki)"
+   ],
+   [
+    "Operate time",
+    "10 ms or less (wiki)"
+   ],
+   [
+    "Release time",
+    "5 ms or less (wiki)"
+   ],
+   [
+    "Dimension",
+    "47 x 32 x 27 mm, without shell (wiki)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "D",
+    "name": "D",
+    "kind": "sig_in",
+    "text": "Digital control input (wiki pin 1). High level 3.0 V or above turns the relay on (COM to NO); low level 0.9 V or below turns it off (COM to NC).",
+    "tags": []
+   },
+   {
+    "id": "VCC",
+    "name": "+",
+    "kind": "power",
+    "text": "Power positive, 3.3 V to 5.5 V (wiki pin 2, '+'; specification table: 3.3 V to 5.5 V).",
+    "tags": [],
+    "accepts": [
+     3.3,
+     5.5
+    ]
+   },
+   {
+    "id": "GND",
+    "name": "-",
+    "kind": "gnd",
+    "text": "Power negative (wiki pin 3, '-').",
+    "tags": []
+   },
+   {
+    "id": "NC",
+    "name": "NC",
+    "kind": "lead",
+    "text": "Normally closed contact (wiki pin 4). Connected to COM when the relay is off.",
+    "tags": []
+   },
+   {
+    "id": "COM",
+    "name": "COM",
+    "kind": "lead",
+    "text": "Common contact (wiki pin 5). The load's one side connects here.",
+    "tags": []
+   },
+   {
+    "id": "NO",
+    "name": "NO",
+    "kind": "lead",
+    "text": "Normally open contact (wiki pin 6). Connected to COM when the relay is on.",
+    "tags": []
+   },
+   {
+    "id": "LED",
+    "name": "LED",
+    "kind": "lead",
+    "text": "Relay status indicator, red (wiki pin 7). Lit when COM connects to NO.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "relay",
+    "name": "Relay",
+    "text": "The switching relay. The wiki gives 16 A between COM and NO and 7 A between COM and NC."
+   },
+   {
+    "id": "terminals",
+    "name": "Load terminals",
+    "text": "The contacts for the load: COM, NO and NC. Drawn as a simple block; the wiki's pins for them are on the control header."
+   }
+  ],
+  "gotchas": [
+   "Mains voltage is dangerous. The wiki rates the contacts at 400 VAC between COM and NO. Do not use this module on mains unless its enclosure and wiring are built for it.",
+   "The wiki gives 16 A for COM to NO and only 7 A for COM to NC. Put a load that switches on the NC side within 7 A.",
+   "The wiki gives 3.0 V as the minimum high level and 0.9 V as the maximum low level. A 3.3 V output is just above the high level, so check the margin.",
+   "The wiki gives 50 thousand electrical operations at 16 A. Heavy switching wears the contacts before the mechanical life runs out."
+  ],
+  "wiring": [
+   {
+    "pin": "VCC",
+    "to": "arduino-uno-r3:5V"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "D",
+    "to": "arduino-uno-r3:D7"
+   }
+  ],
+  "sources": [
+   {
+    "label": "DFRobot DFR0251 16 A relay wiki",
+    "url": "https://wiki.dfrobot.com/dfr0251/",
+    "used_for": "specs (3.3 to 5.5 V, high 3.0 V, low 0.9 V, 100 mOhm, 16 A and 7 A, 400 VAC, 4700 VA, 10 million, 50 thousand, 10 ms, 5 ms, 47 x 32 x 27 mm), pinout table (1 D, 2 +, 3 -, 4 NC, 5 COM, 6 NO, 7 LED)"
+   }
+  ],
+  "model_notes": "Dimensions, supply range, input levels, contact ratings, endurance figures, operate and release times and the seven pin names and numbers are from the wiki's specification table and pinout table. The board outline uses the wiki's 47 x 32 mm; the relay and the load terminals are simple shapes placed by eye.",
+  "code": {
+   "title": "Toggle the relay every two seconds",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/toggle_relay/toggle_relay.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-relay-16a/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/dfrobot-relay-16a/model.glb"
+ }
+}

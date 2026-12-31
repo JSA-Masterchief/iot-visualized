@@ -1,0 +1,162 @@
+{
+ "id": "waveshare-1-27-rgb-oled-module",
+ "name": "Waveshare 1.27 inch RGB OLED module (SSD1351, 128 x 96)",
+ "category": "display",
+ "summary": "A 1.27 inch full-colour OLED with 128 x 96 pixels and 262K colours, on a 4-wire SPI bus. The SSD1351 controller is on the module.",
+ "interfaces": [
+  "SPI"
+ ],
+ "specs": [
+  [
+   "Operating voltage",
+   "3.3V/5V (wiki); the power and logic voltage must match"
+  ],
+  [
+   "Interface",
+   "4-wire SPI, 3-wire SPI (wiki)"
+  ],
+  [
+   "Controller",
+   "SSD1351 (wiki)"
+  ],
+  [
+   "Resolution",
+   "128(H) RGB x 96(V) (wiki)"
+  ],
+  [
+   "Dimension",
+   "25.708 x 19.28 mm (wiki)"
+  ],
+  [
+   "Pixel size",
+   "0.047 x 0.185 mm (wiki)"
+  ],
+  [
+   "Display colour",
+   "262K colour (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power input, 3.3V/5V (wiki). Keep the power and logic voltage the same.",
+   "tags": [
+    "3.3 V / 5 V input"
+   ],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground.",
+   "tags": []
+  },
+  {
+   "id": "DIN",
+   "name": "DIN",
+   "kind": "sig_in",
+   "text": "SPI data input (MOSI).",
+   "tags": [
+    "SPI MOSI"
+   ]
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "sig_in",
+   "text": "SPI clock input (wiki labels it SCL).",
+   "tags": [
+    "SPI SCK"
+   ]
+  },
+  {
+   "id": "CS",
+   "name": "CS",
+   "kind": "sig_in",
+   "text": "Chip select, active low (wiki).",
+   "tags": [
+    "SPI CS"
+   ]
+  },
+  {
+   "id": "DC",
+   "name": "DC",
+   "kind": "sig_in",
+   "text": "Data/command: low for command, high for data (wiki).",
+   "tags": [
+    "D/C"
+   ]
+  },
+  {
+   "id": "RST",
+   "name": "RST",
+   "kind": "sig_in",
+   "text": "Reset signal, active low (wiki).",
+   "tags": [
+    "reset"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "display",
+   "name": "Display panel",
+   "text": "The display panel (glass, drawn as a box placed by eye)."
+  }
+ ],
+ "gotchas": [
+  "The module is SPI only (wiki). Its PS note says to pay attention to the bus; wire DIN and SCL to the SPI pins.",
+  "Keep the power and logic voltage the same: the wiki warns the module will not work properly otherwise.",
+  "The wiki gives one dimension (25.708 x 19.28 mm) and does not say whether it is the module or the active area. The model uses it as the module outline."
+ ],
+ "model_notes": "The outline is the wiki's only dimension and is used as the module outline (the wiki does not say module or active area). The active-area box is a placeholder by eye. Seven pins are drawn in the wiki's order at 2.54 mm pitch, a model choice. The board thickness (1.6 mm) is a typical value.",
+ "sources": [
+  {
+   "label": "Waveshare wiki: 1.27inch RGB OLED Module",
+   "url": "https://www.waveshare.com/wiki/1.27inch_RGB_OLED_Module",
+   "used_for": "specification list (SSD1351, 128(H) RGB x 96(V), 25.708 x 19.28 mm, 262K colour, 3.3V/5V) and pinout table VCC GND DIN SCL CS DC RST"
+  }
+ ],
+ "code": {
+  "title": "Pulse the OLED reset (wiring check)",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/spi_reset_check/spi_reset_check.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "DIN",
+   "to": "arduino-uno-r3:D11"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:D13"
+  },
+  {
+   "pin": "CS",
+   "to": "arduino-uno-r3:D10"
+  },
+  {
+   "pin": "DC",
+   "to": "arduino-uno-r3:D9"
+  },
+  {
+   "pin": "RST",
+   "to": "arduino-uno-r3:D8"
+  }
+ ]
+}

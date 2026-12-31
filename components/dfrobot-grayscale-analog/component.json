@@ -1,0 +1,104 @@
+{
+ "id": "dfrobot-grayscale-analog",
+ "name": "DFRobot Gravity analog grayscale sensor (DFR0022)",
+ "category": "sensor",
+ "summary": "A 22 x 30 mm reflective light sensor with an analog output. It reads how light or dark a surface is, which suits line following and marks on paper.",
+ "interfaces": [
+  "Analog"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Supply voltage",
+   "3.3 V to 5 V (wiki)"
+  ],
+  [
+   "Interface",
+   "Analog (wiki)"
+  ],
+  [
+   "Size",
+   "22 x 30 mm (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "0 to 70 C (wiki)"
+  ],
+  [
+   "Protection",
+   "Not waterproof and not dustproof (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "SIG",
+   "name": "A",
+   "kind": "sig_out",
+   "text": "Analog output (wiki pinout table: Blue, Analog). The voltage tracks the light the sensor sees.",
+   "tags": []
+  },
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power, 3.3 V to 5 V (wiki pinout table: Red, VCC; specification table: 3.3V to 5V).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki pinout table: Black, GND).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "Photodiode and amplifier",
+   "text": "The light-sensing part on the front of the board. The wiki says the reading depends on the ambient light and on the reflectance of the surface."
+  }
+ ],
+ "gotchas": [
+  "The wiki says the reading depends on the room's light and on how much light the surface reflects. Calibrate on your own light and surface.",
+  "The wiki says the sensor is not waterproof or dustproof.",
+  "The wiki gives the wires as Blue (analog), Red (VCC) and Black (GND). The wiki gives no output voltage range, so read the raw count and scale it yourself.",
+  "The example wires VCC to the Uno's 5 V pin. The wiki gives 3.3 V to 5 V as the supply, so 5 V is inside that range."
+ ],
+ "model_notes": "Board size (22 x 30 mm), supply range (3.3 V to 5 V), analog interface, operating temperature and the three wire colours and names are from the wiki's specification and pinout tables. The output is shown as analog. The photodiode and amplifier are simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot DFR0022 grayscale sensor wiki",
+   "url": "https://wiki.dfrobot.com/dfr0022/",
+   "used_for": "specs (3.3V to 5V, analog, 22 x 30 mm, 0 to 70 C, not waterproof), pinout table (Blue Analog, Red VCC, Black GND)"
+  }
+ ],
+ "code": {
+  "title": "Print the grayscale reading on A0",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/read_gray/read_gray.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SIG",
+   "to": "arduino-uno-r3:A0"
+  }
+ ]
+}

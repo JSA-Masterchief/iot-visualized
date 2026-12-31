@@ -1,0 +1,144 @@
+{
+ "id": "dfrobot-sgp40-voc-fermion",
+ "name": "DFRobot Fermion SGP40 VOC air quality sensor breakout (SEN0392)",
+ "category": "sensor",
+ "summary": "An 18 x 11.5 mm SGP40 breakout on I2C. It gives a VOC index from 0 to 500 for the air around it.",
+ "interfaces": [
+  "I2C"
+ ],
+ "camera": [
+  16,
+  22,
+  34
+ ],
+ "specs": [
+  [
+   "Power supply",
+   "3.3 V to 5 V (wiki)"
+  ],
+  [
+   "Operating current",
+   "2.6 mA (wiki)"
+  ],
+  [
+   "Preheat time",
+   "10 s (wiki)"
+  ],
+  [
+   "Response time",
+   "2 to 3 s (wiki)"
+  ],
+  [
+   "Communication",
+   "I2C, address 0x59 (wiki)"
+  ],
+  [
+   "Operating temperature",
+   "-10 C to 50 C (wiki)"
+  ],
+  [
+   "Storage temperature",
+   "5 C to 30 C (wiki)"
+  ],
+  [
+   "Operating humidity",
+   "0 to 90 % RH (wiki)"
+  ],
+  [
+   "VOC index",
+   "0 to 500 (wiki)"
+  ],
+  [
+   "Measuring range",
+   "0 to 1000 ppm ethanol equivalent (wiki)"
+  ],
+  [
+   "Dimension",
+   "18 x 11.5 mm (wiki)"
+  ]
+ ],
+ "pins": [
+  {
+   "id": "VCC",
+   "name": "VCC",
+   "kind": "power",
+   "text": "Power supply, 3.3 V to 5 V (wiki pin 1, '+'; specification table: Power Supply 3.3V~5V).",
+   "tags": [],
+   "accepts": [
+    3.3,
+    5.0
+   ]
+  },
+  {
+   "id": "GND",
+   "name": "GND",
+   "kind": "gnd",
+   "text": "Ground (wiki pin 2, '-').",
+   "tags": []
+  },
+  {
+   "id": "SCL",
+   "name": "SCL",
+   "kind": "io",
+   "text": "I2C clock line (wiki pin 3).",
+   "tags": []
+  },
+  {
+   "id": "SDA",
+   "name": "SDA",
+   "kind": "io",
+   "text": "I2C data line (wiki pin 4).",
+   "tags": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "sensor",
+   "name": "SGP40 VOC sensor",
+   "text": "The volatile organic compound sensor named in the wiki title. The wiki gives a 10 s preheat before readings settle."
+  },
+  {
+   "id": "vent_lid",
+   "name": "Sensor cover",
+   "text": "The cover over the sensing element with its vent. Drawn as a simple shape; the wiki gives no drawing of it."
+  }
+ ],
+ "gotchas": [
+  "The wiki gives a preheat time of 10 s and a response time of 2 to 3 s. Wait for the preheat before you trust the first readings.",
+  "The wiki gives a storage temperature of 5 C to 30 C, which is narrower than the operating range of -10 C to 50 C. Keep the module in that storage range.",
+  "The wiki gives the I2C address as 0x59. The scan in the sketch should show it.",
+  "The output is a VOC index from 0 to 500, not a concentration. The wiki gives the measuring range in ppm of ethanol equivalent."
+ ],
+ "model_notes": "Board size (18 x 11.5 mm), supply range, current, preheat and response times, I2C address, temperature, storage and humidity ranges, VOC index range, measuring range and the four pin names and numbers are from the wiki's specification table and pinout table. The sensor and cover are simple shapes placed by eye.",
+ "sources": [
+  {
+   "label": "DFRobot SEN0392 SGP40 Fermion wiki",
+   "url": "https://wiki.dfrobot.com/sen0392/",
+   "used_for": "specs (3.3 to 5 V, 2.6 mA, 10 s preheat, 2 to 3 s response, I2C 0x59, -10 to 50 C, storage 5 to 30 C, 0 to 90 %RH, VOC index 0 to 500, 0 to 1000 ppm ethanol equivalent, 18 x 11.5 mm), pinout table (1 VCC, 2 GND, 3 SCL, 4 SDA)"
+  }
+ ],
+ "code": {
+  "title": "Scan the I2C bus",
+  "fqbn": "arduino:avr:uno",
+  "libraries": [],
+  "file": "code/scan_i2c/scan_i2c.ino"
+ },
+ "wiring": [
+  {
+   "pin": "VCC",
+   "to": "arduino-uno-r3:5V"
+  },
+  {
+   "pin": "GND",
+   "to": "arduino-uno-r3:GND_1"
+  },
+  {
+   "pin": "SDA",
+   "to": "arduino-uno-r3:SDA"
+  },
+  {
+   "pin": "SCL",
+   "to": "arduino-uno-r3:SCL"
+  }
+ ]
+}

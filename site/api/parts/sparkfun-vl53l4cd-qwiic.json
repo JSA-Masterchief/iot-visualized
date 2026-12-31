@@ -1,0 +1,167 @@
+{
+ "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+ "credit": "IoT Visualized by JSA-Masterchief, https://jsa-masterchief.github.io/iot-visualized/ (CC BY-SA 4.0)",
+ "part": {
+  "id": "sparkfun-vl53l4cd-qwiic",
+  "name": "VL53L4CD distance sensor (SparkFun Qwiic)",
+  "category": "sensor",
+  "summary": "A time-of-flight distance sensor from ST: it times a pulse of invisible laser light to measure distances from 1 mm to 1.3 m, over I2C.",
+  "interfaces": [
+   "I2C"
+  ],
+  "logic_v": 3.3,
+  "specs": [
+   [
+    "Range",
+    "1 mm to 1300 mm, +/-1 mm resolution (product page)"
+   ],
+   [
+    "Light source",
+    "Class 1 940 nm VCSEL, 18 degree field of view (product page)"
+   ],
+   [
+    "Max read rate",
+    "100 Hz (product page)"
+   ],
+   [
+    "Supply",
+    "2.6 V to 3.5 V (product page)"
+   ],
+   [
+    "I2C address",
+    "0x29, hardware defined (product page)"
+   ],
+   [
+    "Board",
+    "25.4 x 25.4 mm (Eagle file)"
+   ]
+  ],
+  "pins": [
+   {
+    "id": "GND",
+    "name": "GND",
+    "kind": "gnd",
+    "text": "Ground, shared with your board.",
+    "tags": []
+   },
+   {
+    "id": "V3V3",
+    "name": "3V3",
+    "kind": "power",
+    "text": "3.3 V supply in. The product page gives 2.6 V to 3.5 V.",
+    "tags": [],
+    "accepts": [
+     2.6,
+     3.5
+    ]
+   },
+   {
+    "id": "SDA",
+    "name": "SDA",
+    "kind": "io",
+    "text": "I2C data, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SCL",
+    "name": "SCL",
+    "kind": "sig_in",
+    "text": "I2C clock, pulled up to 3.3 V on the board. Also on both Qwiic connectors.",
+    "tags": []
+   },
+   {
+    "id": "INT",
+    "name": "INT",
+    "kind": "sig_out",
+    "text": "Interrupt output (the chip's GPIO1). The datasheet calls it an open drain output.",
+    "tags": [],
+    "drives_v": 0
+   },
+   {
+    "id": "SHUT",
+    "name": "SHUT",
+    "kind": "sig_in",
+    "text": "Shutdown input (the chip's XSHUT), active low: pulling it low switches the sensor off (datasheet). Leave it alone or high for normal use.",
+    "tags": []
+   }
+  ],
+  "parts": [
+   {
+    "id": "chip",
+    "name": "VL53L4CD",
+    "text": "The VL53L4CD from STMicroelectronics: a laser time-of-flight ranging sensor with a built-in 940 nm emitter (product page)."
+   },
+   {
+    "id": "qwiic",
+    "name": "Qwiic connectors",
+    "text": "A 4-pin JST SH (1 mm) socket carrying 3.3 V, ground and I2C: plug a Qwiic cable in, no soldering. The two sockets are wired together so you can chain boards."
+   }
+  ],
+  "gotchas": [
+   "The address 0x29 is fixed in hardware. A second VL53L4CD on the same bus needs an I2C multiplexer (product page).",
+   "It is a 3.3 V part (2.6 V to 3.5 V on the product page). Do not give it 5 V.",
+   "Bright sunlight and shiny or very dark targets change the reading; the sensor measures light that bounces off the target.",
+   "INT is open drain, so it needs a pull-up if your input does not have one (datasheet)."
+  ],
+  "wiring": [
+   {
+    "pin": "V3V3",
+    "to": "arduino-uno-r3:3V3"
+   },
+   {
+    "pin": "GND",
+    "to": "arduino-uno-r3:GND_1"
+   },
+   {
+    "pin": "SDA",
+    "to": "arduino-uno-r3:SDA"
+   },
+   {
+    "pin": "SCL",
+    "to": "arduino-uno-r3:SCL"
+   }
+  ],
+  "sources": [
+   {
+    "label": "SparkFun product 18993: VL53L4CD distance sensor (SparkFun Qwiic)",
+    "url": "https://www.sparkfun.com/products/18993",
+    "used_for": "features, specifications, supply voltage, documentation links"
+   },
+   {
+    "label": "SparkFun hookup guide",
+    "url": "https://learn.sparkfun.com/tutorials/qwiic-distance-sensor-vl53l1x-vl53l4cd-hookup-guide",
+    "used_for": "pinout and what each pin does, I2C address, jumpers"
+   },
+   {
+    "label": "SparkFun Eagle files (SparkFun_Qwiic_Distance - VL53L4CD.brd)",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_Distance_Sensor-VL53L4CD/ce6e486fc6c8711b7bd5d1111597bd7c8a209409/Hardware/SparkFun_Qwiic_Distance%20-%20VL53L4CD.brd",
+    "used_for": "board outline, holes, header positions and silkscreen labels, component placement"
+   },
+   {
+    "label": "SparkFun GitHub: SparkFun_Qwiic_Distance_Sensor-VL53L4CD",
+    "url": "https://github.com/sparkfun/SparkFun_Qwiic_Distance_Sensor-VL53L4CD",
+    "used_for": "design files and example code"
+   },
+   {
+    "label": "ST VL53L4CD datasheet (SparkFun copy)",
+    "url": "https://cdn.sparkfun.com/assets/d/b/b/7/c/vl53l4cd.pdf",
+    "used_for": "pin description: XSHUT active low, GPIO1 open-drain interrupt"
+   },
+   {
+    "label": "SparkFun VL53L4CD Qwiic schematic (PDF)",
+    "url": "https://cdn.sparkfun.com/assets/9/4/2/b/a/SparkFun_Qwiic_Distance_Sensor_VL53L4CD_Schematic.pdf",
+    "used_for": "header pins"
+   }
+  ],
+  "model_notes": "Board outline, mounting holes, header pads (with their silkscreen labels) and component positions are exact, from SparkFun's Eagle file SparkFun_Qwiic_Distance - VL53L4CD.brd (the revision published on the product page; other revisions may differ slightly). Component bodies are simplified boxes sized to their pads; header pins are drawn fitted although the board ships without them.",
+  "code": {
+   "title": "Find it on the I2C bus",
+   "fqbn": "arduino:avr:uno",
+   "libraries": [],
+   "file": "code/find_it/find_it.ino"
+  },
+  "url": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-vl53l4cd-qwiic/",
+  "model": "https://jsa-masterchief.github.io/iot-visualized/components/sparkfun-vl53l4cd-qwiic/model.glb"
+ }
+}
