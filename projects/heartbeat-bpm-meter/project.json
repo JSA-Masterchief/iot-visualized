@@ -1,0 +1,32 @@
+{
+  "id": "heartbeat-bpm-meter",
+  "title": "Heartbeat meter with a DFRobot heart-rate front end",
+  "summary": "A DFRobot analog heart-rate front end feeds the Uno's A0 pin. The sketch finds each beat in the signal, averages the gap between beats, and shows a rough BPM on a 16x2 LCD while an LED flashes on every beat.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "hr", "id": "dfrobot-heart-rate-sen0213"},
+    {"ref": "lcd", "id": "keyestudio-1602-i2c"},
+    {"ref": "led", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "hr:VCC", "to": "5V"},
+    {"from": "hr:GND", "to": "GND_1"},
+    {"from": "hr:AOUT", "to": "A0"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_1"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"},
+    {"from": "led:A", "to": "D13", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_1"}
+  ],
+  "steps": [
+    "Wire the heart-rate board: VCC to 5V, GND to GND and AOUT to A0. Its output is an analog voltage between 0 and 3.3 V, which the Uno reads well on A0.",
+    "Wire the 16x2 LCD on the I2C bus: VCC to 5V, GND to GND, SDA to SDA and SCL to SCL. Wire the LED from D13 through 220 Ohm to GND.",
+    "Install the LiquidCrystal I2C library and upload the sketch. Plug the biomedical pad lead into the board's 3.5 mm jack, and set the pad on a fingertip the way the sensor's wiki shows.",
+    "Keep your finger still and wait about ten seconds. The sketch needs several beats before it trusts its average. The LCD then shows a BPM value and the LED flashes once for each beat.",
+    "Check the Serial Monitor at 9600 baud. It prints each detected beat with the gap in milliseconds. A steady finger gives gaps that are close to one another.",
+    "Next: the reading is a rough estimate. Count your pulse against a watch for 30 seconds and compare. Then change the THRESHOLD_FRACTION value in the sketch to see how it affects which peaks count as beats."
+  ],
+  "code": {"file": "code/heartbeat_bpm_meter/heartbeat_bpm_meter.ino", "fqbn": "arduino:avr:uno", "libraries": ["LiquidCrystal I2C"]}
+}

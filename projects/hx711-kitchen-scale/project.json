@@ -1,0 +1,46 @@
+{
+  "id": "hx711-kitchen-scale",
+  "title": "Kitchen scale with calibration and saved settings",
+  "summary": "A Joy-IT 1 kg load cell and HX711 amplifier make a kitchen scale. A keypad tares the scale, calibrates it with a weight you know, and saves the calibration in EEPROM so it survives a restart. The LCD shows the weight, and an LED and beep say when the reading is steady.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "cell", "id": "joyit-hx711-01"},
+    {"ref": "pad", "id": "adafruit-keypad-3x4-phone"},
+    {"ref": "lcd", "id": "keyestudio-1602-i2c"},
+    {"ref": "buzz", "id": "keyestudio-digital-buzzer"},
+    {"ref": "led", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "cell:VCC", "to": "5V"},
+    {"from": "cell:GND", "to": "GND_1"},
+    {"from": "cell:DT", "to": "D2"},
+    {"from": "cell:SCK", "to": "D3"},
+    {"from": "pad:R1", "to": "D4"},
+    {"from": "pad:R2", "to": "D5"},
+    {"from": "pad:R3", "to": "D6"},
+    {"from": "pad:R4", "to": "D7"},
+    {"from": "pad:C1", "to": "D8"},
+    {"from": "pad:C2", "to": "D9"},
+    {"from": "pad:C3", "to": "D10"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_1"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"},
+    {"from": "buzz:POS", "to": "5V"},
+    {"from": "buzz:NEG", "to": "GND_1"},
+    {"from": "buzz:SIG", "to": "D12"},
+    {"from": "led:A", "to": "D13", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_1"}
+  ],
+  "steps": [
+    "Mount the load cell: bolt one end to a solid base and leave the other end free to bend. The HX711 board is wired to the cell's four wires already, so you only connect its VCC, GND, DT and SCK.",
+    "Wire the HX711 board: VCC to 5V, GND to GND, DT to D2 and SCK to D3. The data pin is DT, and the clock is SCK. Swapped clock and data pins give no reading at all.",
+    "Wire the keypad: rows R1 to R4 go to D4, D5, D6 and D7; columns C1 to C3 go to D8, D9 and D10. Wire the LCD on I2C, the buzzer on D12 and the LED from D13 through 220 Ohm to GND.",
+    "Install the HX711 Arduino Library and the LiquidCrystal I2C library. Upload the sketch with nothing on the scale. Until you calibrate, the LCD shows CAL NEEDED with a raw number. After that it shows the weight in grams.",
+    "Press # to tare: the sketch takes the empty reading as zero. Then put a known weight on the scale, such as a 500 g bag of sugar or a weight you have checked, type its grams on the keypad, and press *.",
+    "The sketch works out the calibration, saves it in EEPROM and shows the weight. Power the Uno off and on: the scale should start with the same calibration and show the weight at once.",
+    "Next: when the LED lights and the buzzer beeps, the reading has been steady for about a second. Try pressing down on the scale and watch how long it takes to settle, then add a longer average if it is too jumpy."
+  ],
+  "code": {"file": "code/hx711_kitchen_scale/hx711_kitchen_scale.ino", "fqbn": "arduino:avr:uno", "libraries": ["HX711 Arduino Library", "Keypad", "LiquidCrystal I2C"]}
+}

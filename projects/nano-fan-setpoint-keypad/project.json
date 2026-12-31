@@ -1,0 +1,51 @@
+{
+  "id": "nano-fan-setpoint-keypad",
+  "title": "Fan thermostat with a keypad setpoint",
+  "summary": "A DS18B20 waterproof probe reads the temperature on an Arduino Nano. Type a setpoint on a keypad and a relay runs a fan whenever the room is above it, with a hysteresis band so it does not chatter. The LCD shows the temperature, the setpoint and the fan state, and a buzzer sounds if the room climbs well past the setpoint.",
+  "level": "advanced",
+  "board": "arduino-nano",
+  "parts": [
+    {"ref": "probe", "id": "joyit-ky-001"},
+    {"ref": "pad", "id": "adafruit-keypad-3x4-phone"},
+    {"ref": "relay", "id": "joyit-ky-019"},
+    {"ref": "fan", "id": "adafruit-fan-5v-3368"},
+    {"ref": "lcd", "id": "keyestudio-1602-i2c"},
+    {"ref": "buzz", "id": "keyestudio-digital-buzzer"}
+  ],
+  "wiring": [
+    {"from": "probe:VCC", "to": "5V"},
+    {"from": "probe:GND", "to": "GND_1"},
+    {"from": "probe:SIG", "to": "D4"},
+    {"from": "pad:R1", "to": "D5"},
+    {"from": "pad:R2", "to": "D6"},
+    {"from": "pad:R3", "to": "D7"},
+    {"from": "pad:R4", "to": "D8"},
+    {"from": "pad:C1", "to": "D9"},
+    {"from": "pad:C2", "to": "D10"},
+    {"from": "pad:C3", "to": "D11"},
+    {"from": "relay:VCC", "to": "5V"},
+    {"from": "relay:GND", "to": "GND_1"},
+    {"from": "relay:SIG", "to": "D12"},
+    {"from": "relay:COM", "to": "5V"},
+    {"from": "relay:NO", "to": "fan:VCC"},
+    {"from": "fan:GND", "to": "GND_1"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_1"},
+    {"from": "lcd:SDA", "to": "A4"},
+    {"from": "lcd:SCL", "to": "A5"},
+    {"from": "buzz:POS", "to": "5V"},
+    {"from": "buzz:NEG", "to": "GND_1"},
+    {"from": "buzz:SIG", "to": "A0"}
+  ],
+  "steps": [
+    "Wire the DS18B20 probe module: VCC to 5V, GND to GND and SIG to D4. The OneWire library reads the probe over that single data wire.",
+    "Wire the keypad: rows R1 to R4 go to D5, D6, D7 and D8, and columns C1 to C3 go to D9, D10 and D11.",
+    "Wire the fan through the relay: relay VCC to 5V, GND to GND, SIG to D12, COM to 5V and NO to the fan's + wire. The fan's - wire goes to GND. The fan only runs when the relay is on.",
+    "Wire the LCD on the Nano's I2C pins: VCC to 5V, GND to GND, SDA to A4 and SCL to A5. Wire the buzzer: + to 5V, - to GND and its signal to A0, which the sketch uses as a digital output.",
+    "Install the OneWire, DallasTemperature, Keypad and LiquidCrystal I2C libraries. Upload with the board set to Arduino Nano. The LCD shows the room temperature and SET 25.",
+    "Type a setpoint, for example 2 3, and press #. The LCD shows the new SET value. Keys are ignored unless they are digits, and the setpoint must be between 10 and 40 C.",
+    "When the room is warmer than the setpoint plus 1 C, the relay clicks on and the fan runs. It stops again when the room drops below the setpoint minus 1 C.",
+    "Next: warm the probe with your fingers to watch the fan start, then set the setpoint above the room temperature. Change ALARM_MARGIN in the sketch to move the point where the buzzer sounds."
+  ],
+  "code": {"file": "code/nano_fan_setpoint_keypad/nano_fan_setpoint_keypad.ino", "fqbn": "arduino:avr:nano", "libraries": ["OneWire", "DallasTemperature", "Keypad", "LiquidCrystal I2C"]}
+}

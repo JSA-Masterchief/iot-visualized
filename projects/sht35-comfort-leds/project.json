@@ -1,0 +1,37 @@
+{
+  "id": "sht35-comfort-leds",
+  "title": "Comfort meter with a DFRobot SHT35 and two LEDs",
+  "summary": "A DFRobot SHT35 reads temperature and humidity. A green LED says the room is comfortable, a red LED says it is too humid or too warm, and a 16x2 LCD shows both numbers and the comfort word.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "sht", "id": "dfrobot-sht35-fermion"},
+    {"ref": "lcd", "id": "keyestudio-1602-i2c"},
+    {"ref": "green", "id": "led-5mm"},
+    {"ref": "red", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "sht:VCC", "to": "5V"},
+    {"from": "sht:GND", "to": "GND_1"},
+    {"from": "sht:SDA", "to": "SDA"},
+    {"from": "sht:SCL", "to": "SCL"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_1"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"},
+    {"from": "green:A", "to": "D12", "via": "220 Ohm"},
+    {"from": "green:K", "to": "GND_1"},
+    {"from": "red:A", "to": "D13", "via": "220 Ohm"},
+    {"from": "red:K", "to": "GND_1"}
+  ],
+  "steps": [
+    "Wire the SHT35 on the I2C bus: VCC to 5V, GND to GND, SDA to SDA and SCL to SCL. The sensor takes 2.15 to 5.5 V. Its address is usually 0x44; if the sketch says it cannot find it, run an I2C scan.",
+    "Wire the 16x2 LCD on the same I2C wires: VCC to 5V, GND to GND, SDA to SDA and SCL to SCL.",
+    "Wire the green LED from D12 through 220 Ohm to its long leg, and its short leg to GND. Wire the red LED from D13 through 220 Ohm to GND in the same way.",
+    "Install the LiquidCrystal I2C library, then upload the sketch. The LCD shows the temperature, the humidity and a word for the comfort level.",
+    "Breathe on the sensor's vent for a few seconds, or hold it near a warm cup. The humidity climbs and the red LED lights once it passes 65 percent.",
+    "Let the sensor return to the room air. Green means both values are inside the comfort band set in the sketch: 19 to 26 C and 30 to 60 percent.",
+    "Next: change the comfort band to suit your room, and then add a third LED that lights when the temperature falls below 18 C."
+  ],
+  "code": {"file": "code/sht35_comfort_leds/sht35_comfort_leds.ino", "fqbn": "arduino:avr:uno", "libraries": ["LiquidCrystal I2C"]}
+}

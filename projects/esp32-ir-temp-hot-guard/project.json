@@ -1,0 +1,40 @@
+{
+  "id": "esp32-ir-temp-hot-guard",
+  "title": "Hot surface guard with an infrared thermometer",
+  "summary": "A Joy-IT MLX90614 reads the surface temperature without touching it. An ESP32 shows the object and room temperature on an OLED, a button switches between Celsius and Fahrenheit, and above a set level a LED and buzzer warn that the surface is hot.",
+  "level": "advanced",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "ir", "id": "joyit-ir-temp"},
+    {"ref": "oled", "id": "joyit-oled01"},
+    {"ref": "buzz", "id": "joyit-ky-012"},
+    {"ref": "led", "id": "led-5mm"},
+    {"ref": "btn", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "ir:VIN", "to": "J2_1"},
+    {"from": "ir:GND", "to": "J2_14"},
+    {"from": "ir:SCL", "to": "J3_3"},
+    {"from": "ir:SDA", "to": "J3_6"},
+    {"from": "oled:VCC", "to": "J2_1"},
+    {"from": "oled:GND", "to": "J3_1"},
+    {"from": "oled:SCL", "to": "J3_3"},
+    {"from": "oled:SDA", "to": "J3_6"},
+    {"from": "buzz:SIG", "to": "J2_9"},
+    {"from": "buzz:GND", "to": "J2_14"},
+    {"from": "led:A", "to": "J2_11", "via": "220 Ohm"},
+    {"from": "led:K", "to": "J3_7"},
+    {"from": "btn:1a", "to": "J2_10"},
+    {"from": "btn:2b", "to": "J3_7"}
+  ],
+  "steps": [
+    "Wire the infrared thermometer to the 3V3 pin: VIN to 3V3, GND to GND, SCL to GPIO22 and SDA to GPIO21. Those are the ESP32's default I2C pins. The sensor reads whatever is in its field of view, so aim it at the surface you want to watch.",
+    "Wire the OLED on the same two I2C wires: VCC to 3V3, GND to GND, SCL to GPIO22 and SDA to GPIO21. Both devices share the bus, and they have different addresses (0x5A and 0x3C).",
+    "Wire the buzzer: SIG to GPIO25 and GND to GND. Wire the LED from GPIO27 through 220 Ohm to GND. Wire the button between GPIO26 and GND.",
+    "Install the Adafruit MLX90614 Library, Adafruit SSD1306 and Adafruit GFX Library. Choose the board ESP32 Dev Module (esp32:esp32:esp32) and upload. The OLED shows OBJECT and AMBIENT temperatures.",
+    "Hold your hand 5 cm in front of the sensor, then point it at a warm mug. The object reading rises, and the room (ambient) reading barely moves.",
+    "Press the button to switch between Celsius and Fahrenheit. Above HOT_C (80 C in the sketch), the LED lights and the buzzer pulses. Below 75 C it clears again, so the alarm does not flicker.",
+    "Next: check the sensor's emissivity. Shiny metal reads low, and a piece of tape on the metal reads the true temperature. Think about which surfaces this guard can trust."
+  ],
+  "code": {"file": "code/esp32_ir_temp_hot_guard/esp32_ir_temp_hot_guard.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit MLX90614 Library", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

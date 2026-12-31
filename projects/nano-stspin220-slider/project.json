@@ -1,0 +1,51 @@
+{
+  "id": "nano-stspin220-slider",
+  "title": "Motorised slide with limit switches and a dial",
+  "summary": "A stepper on an STSPIN220 driver moves a carriage along a slide. On power-up it homes to one limit switch, measures the slide by running to the other, and then a potentiometer sets the carriage position, shown as a percentage on a 16x2 LCD.",
+  "level": "advanced",
+  "board": "arduino-nano",
+  "parts": [
+    {"ref": "drv", "id": "adafruit-stspin220"},
+    {"ref": "mot", "id": "pololu-stepper-nema14-1208"},
+    {"ref": "dial", "id": "potentiometer"},
+    {"ref": "lim1", "id": "push-button"},
+    {"ref": "lim2", "id": "push-button"},
+    {"ref": "lcd", "id": "keyestudio-1602-i2c"},
+    {"ref": "psu", "id": "battery-9v"}
+  ],
+  "wiring": [
+    {"from": "drv:VDD", "to": "5V"},
+    {"from": "drv:GND", "to": "GND_1"},
+    {"from": "drv:STEP", "to": "D2"},
+    {"from": "drv:DIR", "to": "D3"},
+    {"from": "drv:EN", "to": "D4"},
+    {"from": "psu:PLUS", "to": "drv:VMOT"},
+    {"from": "psu:MINUS", "to": "drv:GND_2"},
+    {"from": "mot:BLACK", "to": "drv:1A"},
+    {"from": "mot:GREEN", "to": "drv:2A"},
+    {"from": "mot:RED", "to": "drv:1B"},
+    {"from": "mot:BLUE", "to": "drv:2B"},
+    {"from": "dial:CW", "to": "5V"},
+    {"from": "dial:CCW", "to": "GND_2"},
+    {"from": "dial:WIPER", "to": "A0"},
+    {"from": "lim1:1a", "to": "D10"},
+    {"from": "lim1:2b", "to": "GND_2"},
+    {"from": "lim2:1a", "to": "D11"},
+    {"from": "lim2:2b", "to": "GND_2"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_1"},
+    {"from": "lcd:SDA", "to": "A4"},
+    {"from": "lcd:SCL", "to": "A5"}
+  ],
+  "steps": [
+    "Set the STSPIN220 current first: turn its blue potentiometer fully counter-clockwise, and connect the motor with the battery unplugged. The driver's logic runs from the Nano's 5V pin.",
+    "Wire the driver: VDD to 5V, GND to GND, STEP to D2, DIR to D3 and EN to D4. The battery's + snap goes to VMOT and its - snap goes to the driver's GND_2 pin. The 9 V battery is inside the STSPIN220's 1.8 to 10 V motor range.",
+    "Connect the stepper: black to 1A, green to 2A, red to 1B and blue to 2B. Black and green are one coil. Mount the motor so the carriage moves toward one switch and then the other.",
+    "Wire the two limit switches: each one between its pin and GND. The left switch goes to D10 and the right switch to D11. The sketch uses the internal pull-ups, so a pin reads HIGH until a switch is pressed.",
+    "Wire the potentiometer: one end to 5V, the other to GND, and the wiper to A0. Wire the 16x2 LCD on the I2C pins: VCC to 5V, GND to GND, SDA to A4 and SCL to A5 (the Nano's I2C pins).",
+    "Install the LiquidCrystal I2C library. Upload the sketch with the board set to Arduino Nano, then plug in the battery. The carriage runs to the left switch to find home, then to the right switch, and the LCD shows HOMING and then MEASURING.",
+    "Turn the dial. The carriage follows, and the LCD shows 0 to 100 percent. The carriage stops short of each switch, even if the dial is turned all the way.",
+    "Next: change MARGIN_STEPS in the sketch, which keeps the carriage that many steps away from each switch. Then think about what happens if the battery is removed in the middle of a move: why does the sketch home again on power-up?"
+  ],
+  "code": {"file": "code/nano_stspin220_slider/nano_stspin220_slider.ino", "fqbn": "arduino:avr:nano", "libraries": ["LiquidCrystal I2C"]}
+}

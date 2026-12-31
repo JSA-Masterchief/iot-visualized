@@ -1,0 +1,39 @@
+{
+  "id": "qt-py-samd21-noise-monitor",
+  "title": "Noise monitor on the QT Py SAMD21",
+  "summary": "A sound sensor on the QT Py SAMD21 measures how loud a room is each second. A bar and a peak-hold value show on a 128 x 32 OLED, and a buzzer sounds when the room stays loud for three seconds.",
+  "level": "advanced",
+  "board": "adafruit-qt-py-samd21",
+  "parts": [
+    {"ref": "mic", "id": "dfrobot-sound-sensor"},
+    {"ref": "screen", "id": "adafruit-oled-128x32-i2c"},
+    {"ref": "reset", "id": "push-button"},
+    {"ref": "beeper", "id": "passive-buzzer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "mic:VCC", "to": "3V3"},
+    {"from": "mic:GND", "to": "GND"},
+    {"from": "mic:A", "to": "A0"},
+    {"from": "screen:VIN", "to": "3V3"},
+    {"from": "screen:GND", "to": "GND"},
+    {"from": "screen:SCL", "to": "SCL"},
+    {"from": "screen:SDA", "to": "SDA"},
+    {"from": "reset:1a", "to": "A2"},
+    {"from": "reset:2b", "to": "GND"},
+    {"from": "beeper:PLUS", "to": "A3"},
+    {"from": "beeper:MINUS", "to": "GND"},
+    {"from": "lamp:A", "to": "A1", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the sound sensor: VCC to 3V3, GND to GND, and its analog output A to A0. Wire the OLED to 3V3, GND, SCL and SDA.",
+    "Wire the peak reset button between A2 and GND, the buzzer between A3 and GND, and the warning LED from A1 through 220 Ohm to GND.",
+    "Select the board Adafruit QT Py M0 (SAMD21) (adafruit:samd:adafruit_qtpy_m0). Install Adafruit SSD1306 and Adafruit GFX Library, then upload.",
+    "Clap, or talk close to the sensor. The bar on the OLED rises with the sound level. Quiet rooms keep the bar short.",
+    "The peak value stays on screen until you press the reset button on A2. Use it to see the loudest moment since the last reset.",
+    "Keep a loud sound going for three seconds: the LED lights and the buzzer sounds. It stops when the room is quiet for two seconds.",
+    "Next: change NOISE_LIMIT and watch the bar. The sensor's own output is about 2.5 V at rest, so the sketch measures the swing above and below that, not the raw voltage."
+  ],
+  "code": {"file": "code/qt_py_samd21_noise_monitor/qt_py_samd21_noise_monitor.ino", "fqbn": "adafruit:samd:adafruit_qtpy_m0", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

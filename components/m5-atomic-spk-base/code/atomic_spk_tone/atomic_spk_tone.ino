@@ -2,29 +2,19 @@
 // Atomic base on an Atom host (Atom-Lite, Atom-Matrix, AtomS3 or AtomS3-Lite). The pins used here are set in the
 // defines below: copy them from the Atomic-Bus PinMap and from the host pin table on this base's docs page.
 // The sketch is a starting point: read the base's own Arduino example for its command set.
-#include <driver/i2s.h>
+#include <ESP_I2S.h>   // I2S class of the ESP32 Arduino core 3.x
 
 // Set these to the Atom host's pins for LRCLK, BLCK and DATA (docs host table).
 #define I2S_LRCLK 21
 #define I2S_BLCK  22
 #define I2S_DATA  23
 
+I2SClass i2s;
+
 void setup() {
-  i2s_config_t cfg = {};
-  cfg.mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_TX);
-  cfg.sample_rate = 16000;     // inside the docs' 8 kHz to 96 kHz range
-  cfg.bits_per_sample = I2S_BITS_PER_SAMPLE_16BIT;
-  cfg.channel_format = I2S_CHANNEL_FMT_RIGHT_LEFT;
-  cfg.communication_format = I2S_COMM_FORMAT_STAND_I2S;
-  cfg.dma_buf_count = 4;
-  cfg.dma_buf_len = 256;
-  i2s_driver_install(I2S_NUM_0, &cfg, 0, NULL);
-  i2s_pin_config_t pins = {};
-  pins.bck_io_num = I2S_BLCK;
-  pins.ws_io_num = I2S_LRCLK;
-  pins.data_out_num = I2S_DATA;
-  pins.data_in_num = I2S_PIN_NO_CHANGE;
-  i2s_set_pin(I2S_NUM_0, &pins);
+  i2s.setPins(I2S_BLCK, I2S_LRCLK, I2S_DATA);
+  // 16 kHz is inside the docs' 8 kHz to 96 kHz range
+  i2s.begin(I2S_MODE_STD, 16000, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);
 }
 
 void loop() {
@@ -34,6 +24,5 @@ void loop() {
     buf[i] = ((phase / 40) & 1) ? 6000 : -6000;   // about 200 Hz square wave
     phase++;
   }
-  size_t written = 0;
-  i2s_write(I2S_NUM_0, buf, sizeof(buf), &written, portMAX_DELAY);
+  i2s.write((uint8_t *)buf, sizeof(buf));
 }

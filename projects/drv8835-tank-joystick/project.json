@@ -1,0 +1,171 @@
+{
+  "id": "drv8835-tank-joystick",
+  "title": "Tank robot with joystick and bump bumpers",
+  "summary": "Two gearmotors on a DRV8835 driver make a small tank robot. A joystick drives it by hand. Press the stick to switch to auto mode, where two bump switches make it back off, turn and carry on, and a buzzer beeps on each bump.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "drv",
+      "id": "pololu-drv8835"
+    },
+    {
+      "ref": "ml",
+      "id": "pololu-micro-metal-gearmotor-hp-6v-50"
+    },
+    {
+      "ref": "mr",
+      "id": "pololu-micro-metal-gearmotor-hp-6v-50"
+    },
+    {
+      "ref": "stick",
+      "id": "joyit-ky-023"
+    },
+    {
+      "ref": "bl",
+      "id": "joyit-bump01"
+    },
+    {
+      "ref": "br",
+      "id": "joyit-bump01"
+    },
+    {
+      "ref": "buzz",
+      "id": "keyestudio-digital-buzzer"
+    },
+    {
+      "ref": "psu",
+      "id": "battery-9v"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "drv:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "drv:GND_1",
+      "to": "GND_1"
+    },
+    {
+      "from": "drv:GND_2",
+      "to": "GND_2"
+    },
+    {
+      "from": "drv:MODE",
+      "to": "GND_3",
+      "tie": true
+    },
+    {
+      "from": "drv:AIN1_APHASE",
+      "to": "D5"
+    },
+    {
+      "from": "drv:AIN2_AENABLE",
+      "to": "D6"
+    },
+    {
+      "from": "drv:BIN1_BPHASE",
+      "to": "D9"
+    },
+    {
+      "from": "drv:BIN2_BENABLE",
+      "to": "D10"
+    },
+    {
+      "from": "psu:PLUS",
+      "to": "drv:VIN"
+    },
+    {
+      "from": "psu:MINUS",
+      "to": "GND_1"
+    },
+    {
+      "from": "ml:TERM_A",
+      "to": "drv:AOUT1"
+    },
+    {
+      "from": "ml:TERM_B",
+      "to": "drv:AOUT2"
+    },
+    {
+      "from": "mr:TERM_A",
+      "to": "drv:BOUT1"
+    },
+    {
+      "from": "mr:TERM_B",
+      "to": "drv:BOUT2"
+    },
+    {
+      "from": "stick:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "stick:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "stick:VRX",
+      "to": "A0"
+    },
+    {
+      "from": "stick:VRY",
+      "to": "A1"
+    },
+    {
+      "from": "stick:SW",
+      "to": "D2"
+    },
+    {
+      "from": "bl:GND",
+      "to": "GND_3"
+    },
+    {
+      "from": "bl:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "bl:OUT",
+      "to": "D4"
+    },
+    {
+      "from": "br:GND",
+      "to": "GND_3"
+    },
+    {
+      "from": "br:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "br:OUT",
+      "to": "D7"
+    },
+    {
+      "from": "buzz:POS",
+      "to": "5V"
+    },
+    {
+      "from": "buzz:NEG",
+      "to": "GND_1"
+    },
+    {
+      "from": "buzz:SIG",
+      "to": "D12"
+    }
+  ],
+  "steps": [
+    "Build the chassis first and check the motors spin freely. Mount the two gearmotors on either side of the chassis with their shafts facing outwards, and check each wheel turns when you spin it by hand.",
+    "Wire the driver in IN/IN mode. VCC goes to 5V, both GND pins to GND, and MODE to GND so the driver is in IN/IN mode. Left motor: AIN1 to D5 and AIN2 to D6. Right motor: BIN1 to D9 and BIN2 to D10. All four are PWM pins.",
+    "Connect the motors to the driver. Left motor terminals to AOUT1 and AOUT2, right motor terminals to BOUT1 and BOUT2. Leave VMM open: it is an output, not a second input.",
+    "Power the motors from the 9 V battery, not from the Uno. The battery's + snap goes to VIN and its - snap goes to GND. The sketch caps the PWM so the 6 V motors see about 6 V, which keeps them cool.",
+    "Wire the joystick: +5V to 5V, GND to GND, VRx to A0, VRy to A1 and SW to D2. Wire the two bump switches: VCC to 5V, GND to GND, and OUT to D4 (left) and D7 (right). Wire the buzzer to 5V, GND and D12.",
+    "Upload the sketch with the battery connected. The sketch reads the joystick at rest when it starts, so keep the stick centred for two seconds. Push the stick away from you: the robot should drive forward. If it drives backwards, swap the two signs in the manualDrive() function. Tilt the stick sideways and it turns.",
+    "Press the joystick button to switch to auto mode. The robot drives forward until a bump switch is pressed, then reverses, turns the other way and carries on. The buzzer beeps once per bump.",
+    "Next: change the TURN time in the sketch to see how far the robot turns. Then move one bump switch to the front corner, and check how the robot escapes from a corner."
+  ],
+  "code": {
+    "file": "code/drv8835_tank_joystick/drv8835_tank_joystick.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": []
+  }
+}

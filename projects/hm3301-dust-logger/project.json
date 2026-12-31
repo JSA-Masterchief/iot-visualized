@@ -1,0 +1,42 @@
+{
+  "id": "hm3301-dust-logger",
+  "title": "Fine dust logger with a laser sensor",
+  "summary": "A Joy-IT HM3301 laser sensor reads PM2.5 every few seconds. The LCD shows the live value, the button switches to the highest value seen since power-up, and the buzzer and LED warn when PM2.5 goes above a level you set.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "dust", "id": "joyit-hm3301"},
+    {"ref": "lcd", "id": "keyestudio-1602-i2c"},
+    {"ref": "buzz", "id": "keyestudio-digital-buzzer"},
+    {"ref": "led", "id": "led-5mm"},
+    {"ref": "btn", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "dust:V5", "to": "5V"},
+    {"from": "dust:GND", "to": "GND_1"},
+    {"from": "dust:SDA", "to": "SDA"},
+    {"from": "dust:SCL", "to": "SCL"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_1"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"},
+    {"from": "buzz:POS", "to": "5V"},
+    {"from": "buzz:NEG", "to": "GND_1"},
+    {"from": "buzz:SIG", "to": "D12"},
+    {"from": "led:A", "to": "D13", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_1"},
+    {"from": "btn:1a", "to": "D11"},
+    {"from": "btn:2b", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the HM3301 on the I2C bus: V5 to 5V, GND to GND, SDA to SDA and SCL to SCL. Its address is fixed at 0x40, so it does not clash with the LCD at 0x27.",
+    "Wire the 16x2 LCD: VCC to 5V, GND to GND, SDA to SDA and SCL to SCL. The LCD and the dust sensor share the same two I2C wires.",
+    "Wire the buzzer: + to 5V, - to GND and its signal to D12. Wire the LED from D13 through 220 Ohm to its long leg, and its short leg to GND.",
+    "Wire the button between D11 and GND_2. The sketch uses the Uno's internal pull-up, so D11 reads HIGH until you press it.",
+    "Install the Grove - Laser PM2.5 Sensor HM3301 library, then upload the sketch. The LCD says WARMING for 30 seconds, because the sensor needs that time before its values are reliable.",
+    "Watch the live PM2.5 value on the top line. Shake a dusty cloth or sweep a dusty book a short distance from the sensor's inlet to see the value climb, then fall again as the dust settles.",
+    "Press the button to switch the bottom line to the highest PM2.5 seen since power-up. Press again to go back to live. The buzzer and LED sound above the ALERT level.",
+    "Next: change ALERT_PM25 in the sketch to a level you choose, then log the values from the Serial Monitor for an afternoon to see how your room changes through the day."
+  ],
+  "code": {"file": "code/hm3301_dust_logger/hm3301_dust_logger.ino", "fqbn": "arduino:avr:uno", "libraries": ["Grove - Laser PM2.5 Sensor HM3301", "LiquidCrystal I2C"]}
+}

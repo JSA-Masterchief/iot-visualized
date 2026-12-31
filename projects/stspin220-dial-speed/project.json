@@ -1,0 +1,42 @@
+{
+  "id": "stspin220-dial-speed",
+  "title": "Stepper speed dial with a STSPIN220",
+  "summary": "A NEMA 14 stepper runs through an STSPIN220 breakout. A potentiometer sets the speed, and a button starts and stops the motor.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "drv", "id": "adafruit-stspin220"},
+    {"ref": "mot", "id": "pololu-stepper-nema14-1208"},
+    {"ref": "dial", "id": "potentiometer"},
+    {"ref": "btn", "id": "push-button"},
+    {"ref": "psu", "id": "barrel-jack"}
+  ],
+  "wiring": [
+    {"from": "drv:VDD", "to": "5V"},
+    {"from": "drv:GND", "to": "GND_1"},
+    {"from": "drv:STEP", "to": "D2"},
+    {"from": "drv:DIR", "to": "D3"},
+    {"from": "drv:EN", "to": "D4"},
+    {"from": "psu:TIP", "to": "drv:VMOT"},
+    {"from": "psu:SLEEVE", "to": "drv:GND_2"},
+    {"from": "mot:BLACK", "to": "drv:1A"},
+    {"from": "mot:GREEN", "to": "drv:2A"},
+    {"from": "mot:RED", "to": "drv:1B"},
+    {"from": "mot:BLUE", "to": "drv:2B"},
+    {"from": "dial:CW", "to": "5V"},
+    {"from": "dial:CCW", "to": "GND_2"},
+    {"from": "dial:WIPER", "to": "A0"},
+    {"from": "btn:1a", "to": "D5"},
+    {"from": "btn:2b", "to": "GND_3"}
+  ],
+  "steps": [
+    "Set the current first. Turn the STSPIN220's blue potentiometer fully left (lowest current) before any motor is connected. Power the board off while you wire the motor.",
+    "Wire the driver logic: VDD to 5V, GND to GND, STEP to D2, DIR to D3 and EN to D4. The breakout runs from the Uno's 5 V pin, which is fine for its logic.",
+    "Wire the motor power. The barrel jack gives 9 V: its centre pin goes to VMOT and its sleeve to GND_2. Keep the stepper's VMOT below the 10 V limit of the STSPIN220.",
+    "Connect the stepper. Black and green are one coil: black to 1A, green to 2A. Red and blue are the other coil: red to 1B, blue to 2B. If the motor shakes instead of turning, swap the two wires of one coil.",
+    "Wire the potentiometer: one end to 5V, the other to GND, and the middle pin (wiper) to A0. Wire the button between D5 and GND. The sketch turns on the Uno's internal pull-up, so D5 reads HIGH until you press it.",
+    "Upload the sketch and plug in the barrel jack. Press the button: the motor should start turning. Turn the pot and the step rate changes, slow at one end and fast at the other.",
+    "Next: the STSPIN220 is set to 1/16 microstepping, so 200 steps is one full turn times 16. Add a line that counts steps and prints the count to the Serial Monitor at 9600 baud, then check one full revolution."
+  ],
+  "code": {"file": "code/stspin220_dial_speed/stspin220_dial_speed.ino", "fqbn": "arduino:avr:uno", "libraries": []}
+}

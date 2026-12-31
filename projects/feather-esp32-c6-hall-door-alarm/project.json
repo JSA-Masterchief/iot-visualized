@@ -1,0 +1,31 @@
+{
+  "id": "feather-esp32-c6-hall-door-alarm",
+  "title": "Door alarm with a Hall sensor on Feather ESP32-C6",
+  "summary": "A magnet on the door and a linear Hall sensor on the frame. The sketch learns the reading with the door shut, and when the magnet moves away the buzzer sounds and the LED lights.",
+  "level": "intermediate",
+  "board": "adafruit-feather-esp32-c6",
+  "parts": [
+    {"ref": "field", "id": "dfrobot-linear-hall"},
+    {"ref": "siren", "id": "passive-buzzer"},
+    {"ref": "lamp", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "field:VCC", "to": "3V"},
+    {"from": "field:GND", "to": "GND"},
+    {"from": "field:SIG", "to": "A0"},
+    {"from": "siren:PLUS", "to": "D7"},
+    {"from": "siren:MINUS", "to": "GND"},
+    {"from": "lamp:A", "to": "D0", "via": "220 Ohm"},
+    {"from": "lamp:K", "to": "GND"}
+  ],
+  "steps": [
+    "Wire the linear Hall sensor: VCC to the 3V pin, GND to GND and SIG to A0. Fix it to the door frame, with its flat face toward where the magnet will sit.",
+    "Wire the buzzer (PLUS to D7, MINUS to GND) and the alarm LED (anode to D0 through 220 Ohm, cathode to GND).",
+    "Select the board Adafruit Feather ESP32-C6 (esp32:esp32:adafruit_feather_esp32c6) and upload. No library is needed.",
+    "Fix a magnet on the door, close to the sensor with the door shut. Open the Serial Monitor at 115200 baud and wait for LEARNED.",
+    "Open the door a few centimetres: the reading changes by more than the threshold, the buzzer sounds and the LED lights.",
+    "Close the door again: the alarm clears when the reading returns to the learned value.",
+    "Next: change THRESHOLD in the sketch. A bigger number ignores more small movements, a smaller number catches a gap of a few millimetres."
+  ],
+  "code": {"file": "code/feather_esp32_c6_hall_door_alarm/feather_esp32_c6_hall_door_alarm.ino", "fqbn": "esp32:esp32:adafruit_feather_esp32c6", "libraries": []}
+}

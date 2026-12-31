@@ -1,0 +1,41 @@
+{
+  "id": "esp32-sht35-minmax-menu",
+  "title": "Temperature and humidity memory with a menu",
+  "summary": "A DFRobot SHT35 sensor reads temperature and humidity on an ESP32. One button cycles the OLED between the live value, the lowest and the highest reading since power-up. A second button clears the memory, and a buzzer warns when the room gets too warm.",
+  "level": "advanced",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "sht", "id": "dfrobot-sht35-fermion"},
+    {"ref": "oled", "id": "joyit-oled01"},
+    {"ref": "view", "id": "push-button"},
+    {"ref": "clear", "id": "push-button"},
+    {"ref": "buzz", "id": "joyit-ky-012"}
+  ],
+  "wiring": [
+    {"from": "sht:VCC", "to": "J2_1"},
+    {"from": "sht:GND", "to": "J2_14"},
+    {"from": "sht:SDA", "to": "J3_6"},
+    {"from": "sht:SCL", "to": "J3_3"},
+    {"from": "oled:VCC", "to": "J2_1"},
+    {"from": "oled:GND", "to": "J3_1"},
+    {"from": "oled:SDA", "to": "J3_6"},
+    {"from": "oled:SCL", "to": "J3_3"},
+    {"from": "view:1a", "to": "J2_10"},
+    {"from": "view:2b", "to": "J3_7"},
+    {"from": "clear:1a", "to": "J2_11"},
+    {"from": "clear:2b", "to": "J3_7"},
+    {"from": "buzz:SIG", "to": "J2_9"},
+    {"from": "buzz:GND", "to": "J2_14"}
+  ],
+  "steps": [
+    "Wire the SHT35 to the ESP32's 3V3 pin: VCC to 3V3, GND to GND, SDA to GPIO21 and SCL to GPIO22. The sensor takes 2.15 to 5.5 V, so 3.3 V is fine. The OLED shares the same two I2C wires.",
+    "Wire the OLED: VCC to 3V3, GND to GND, SDA to GPIO21 and SCL to GPIO22. The sketch expects it at 0x3C and the SHT35 at 0x44. If one of them stays silent, run an I2C scan and change the address in the sketch.",
+    "Wire the view button between GPIO26 and GND, and the clear button between GPIO27 and GND. Both use the ESP32's internal pull-ups.",
+    "Wire the buzzer: SIG to GPIO25 and GND to GND. It sounds when the temperature is above HOT_C in the sketch.",
+    "Install the Adafruit SSD1306 and Adafruit GFX Library, choose the ESP32 Dev Module board, and upload. The OLED shows the live temperature and humidity within a few seconds.",
+    "Press the view button to show the lowest reading since power-up, then the highest, then the live value again. Press the clear button to reset the lowest and highest to the current reading.",
+    "Warm the sensor with your hand for a minute and watch the highest temperature rise and stay there while the live value falls back.",
+    "Next: the memory is lost at power-off. Add a timestamp from the ESP32's clock, or write the highest reading to the flash with Preferences, so it survives a restart."
+  ],
+  "code": {"file": "code/esp32_sht35_minmax_menu/esp32_sht35_minmax_menu.ino", "fqbn": "esp32:esp32:esp32", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

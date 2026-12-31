@@ -1,0 +1,40 @@
+{
+  "id": "esp32-joystick-spotlight",
+  "title": "Joystick spotlight with three LEDs",
+  "summary": "A Joy-IT KY-023 joystick on an ESP32 chooses which of three LEDs lights: push the stick up for red, left or right for green, and down for blue. Press the stick to light all three together, and the push button clears them.",
+  "level": "intermediate",
+  "board": "esp32-devkitc",
+  "parts": [
+    {"ref": "stick", "id": "joyit-ky-023"},
+    {"ref": "red", "id": "led-5mm"},
+    {"ref": "green", "id": "led-5mm"},
+    {"ref": "blue", "id": "led-5mm"},
+    {"ref": "btn", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "stick:VCC", "to": "J2_1"},
+    {"from": "stick:GND", "to": "J2_14"},
+    {"from": "stick:VRX", "to": "J2_3"},
+    {"from": "stick:VRY", "to": "J2_4"},
+    {"from": "stick:SW", "to": "J2_5"},
+    {"from": "red:A", "to": "J2_9", "via": "220 Ohm"},
+    {"from": "red:K", "to": "J2_14"},
+    {"from": "green:A", "to": "J2_10", "via": "220 Ohm"},
+    {"from": "green:K", "to": "J2_14"},
+    {"from": "blue:A", "to": "J2_11", "via": "220 Ohm"},
+    {"from": "blue:K", "to": "J2_14"},
+    {"from": "btn:1a", "to": "J3_2"},
+    {"from": "btn:2b", "to": "J3_1"}
+  ],
+  "steps": [
+    "Wire the joystick to the 3V3 pin: its VCC (labelled +5V on the board, and rated 3.3 to 5 V) to 3V3, GND to GND, VRx to GPIO36 (the VP pin) and VRy to GPIO39 (the VN pin). Both are ADC1 pins, which work well for analog reads with Wi-Fi off.",
+    "Wire the joystick's SW pin to GPIO34. That pin is input only, which is all a button needs. The KY-023's SW goes HIGH when the stick is pressed, so the sketch reads HIGH as pressed.",
+    "Wire the three LEDs, each through 220 Ohm: red from GPIO25, green from GPIO26 and blue from GPIO27. Their short legs go to GND.",
+    "Wire the clear button between GPIO23 and GND. The sketch turns on the internal pull-up.",
+    "Choose the board ESP32 Dev Module (esp32:esp32:esp32), upload, and open the Serial Monitor at 115200 baud. The Serial Monitor prints the centre readings at start-up.",
+    "Push the stick up: red lights. Push it left or right: green lights. Push it down: blue lights. The LEDs follow the stick while you hold it.",
+    "Press the stick. All three LEDs light together until you let go of the button, then the stick goes back to choosing. Press the clear button to turn all three off.",
+    "Next: the centre of a joystick is not exactly in the middle of the range. The sketch reads the centre at start-up, so keep the stick still when you power the board."
+  ],
+  "code": {"file": "code/esp32_joystick_spotlight/esp32_joystick_spotlight.ino", "fqbn": "esp32:esp32:esp32", "libraries": []}
+}

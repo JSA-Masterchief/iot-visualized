@@ -1,0 +1,36 @@
+{
+  "id": "ky051-oled-level-bar",
+  "title": "3.3 V OLED on a 5 V Uno through a level shifter",
+  "summary": "A 0.96 inch OLED that only accepts 3.3 V logic runs on an Uno through a KY-051 level shifter. A potentiometer sets a bar graph and a percentage on the screen, so you can see the shifted I2C lines work.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "shift", "id": "joyit-ky-051"},
+    {"ref": "oled", "id": "joyit-oled01"},
+    {"ref": "dial", "id": "potentiometer"}
+  ],
+  "wiring": [
+    {"from": "shift:VCCB", "to": "5V"},
+    {"from": "shift:VCCA", "to": "3V3"},
+    {"from": "shift:GND", "to": "GND_1"},
+    {"from": "shift:B1", "to": "SDA"},
+    {"from": "shift:B2", "to": "SCL"},
+    {"from": "shift:A1", "to": "oled:SDA"},
+    {"from": "shift:A2", "to": "oled:SCL"},
+    {"from": "oled:VCC", "to": "3V3"},
+    {"from": "oled:GND", "to": "GND_2"},
+    {"from": "dial:CW", "to": "5V"},
+    {"from": "dial:CCW", "to": "GND_2"},
+    {"from": "dial:WIPER", "to": "A0"}
+  ],
+  "steps": [
+    "Know which side is which before you wire anything. The KY-051 has a 5 V side (VCCB and the B pins) and a 3.3 V side (VCCA and the A pins). The OLED is a 3.3 V part, so it goes on the A side.",
+    "Power the shifter: VCCB to 5V, VCCA to 3V3, and GND to GND. The 3V3 pin of the Uno supplies the A side, so the A side follows 3.3 V.",
+    "Connect the Uno's I2C lines to the B side: B1 to SDA and B2 to SCL. Connect the OLED's lines to the A side: A1 to the OLED's SDA and A2 to its SCL.",
+    "Power the OLED from 3V3 and GND. Its logic is 3.3 V, so do not wire its SDA or SCL straight to the Uno's pins.",
+    "Wire the potentiometer: one end to 5V, the other to GND, and the middle pin to A0. Install the Adafruit SSD1306 and Adafruit GFX Library, then upload the sketch.",
+    "Turn the knob. The OLED shows a bar and a percentage that follow the knob. If the screen stays blank, check that A1 and A2 go to the OLED, not to the Uno, and that VCCA is on 3V3.",
+    "Next: move the potentiometer to a different analog pin and change the bar's direction. Then ask yourself what happens to the I2C lines if the OLED is unplugged while the Uno runs."
+  ],
+  "code": {"file": "code/ky051_oled_level_bar/ky051_oled_level_bar.ino", "fqbn": "arduino:avr:uno", "libraries": ["Adafruit SSD1306", "Adafruit GFX Library"]}
+}

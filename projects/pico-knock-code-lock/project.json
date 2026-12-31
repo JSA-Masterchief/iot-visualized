@@ -1,0 +1,33 @@
+{
+  "id": "pico-knock-code-lock",
+  "title": "Knock-code lock on a piezo vibration sensor",
+  "summary": "A Joy-IT piezo vibration sensor on a Raspberry Pi Pico listens for knocks. Knock out the secret pattern and the LED lights for five seconds; a wrong knock sounds the buzzer. A button arms and disarms the lock.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "vib", "id": "joyit-vib01"},
+    {"ref": "buzz", "id": "joyit-ky-012"},
+    {"ref": "led", "id": "led-5mm"},
+    {"ref": "btn", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "vib:G", "to": "GND_3"},
+    {"from": "vib:S", "to": "GP27"},
+    {"from": "buzz:SIG", "to": "GP15"},
+    {"from": "buzz:GND", "to": "GND_8"},
+    {"from": "led:A", "to": "GP14", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_8"},
+    {"from": "btn:1a", "to": "GP16"},
+    {"from": "btn:2b", "to": "GND_13"}
+  ],
+  "steps": [
+    "Wire the vibration sensor: G to GND_3 and S to GP27 (an ADC pin). It needs no supply; the piezo disc makes its own voltage when it moves. Leave the sensor's NC pin open.",
+    "Wire the buzzer module: SIG to GP15 and GND to GND. A HIGH on GP15 makes its fixed tone sound. Wire the LED from GP14 through 220 Ohm to GND.",
+    "Wire the arm button between GP16 and GND_13. The sketch turns on the internal pull-up, so GP16 reads HIGH until you press it.",
+    "Upload the sketch with the board set to Raspberry Pi Pico. Tap the bench near the sensor: the Serial Monitor at 115200 baud prints each knock it hears with its strength.",
+    "Press the button to arm the lock. The LED blinks. Knock the secret pattern in the sketch, which is three knocks: two quick, then one after a short pause. The LED lights for five seconds when the pattern is right.",
+    "Knock a wrong pattern. The buzzer sounds for half a second and the lock stays closed. A knock that is too light does not count, so you may need to tap harder.",
+    "Next: change the PATTERN values in the sketch to a new rhythm. Then test it with a friend's knock and see how many wrong guesses it takes to get in."
+  ],
+  "code": {"file": "code/pico_knock_code_lock/pico_knock_code_lock.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": []}
+}

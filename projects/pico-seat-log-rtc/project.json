@@ -1,0 +1,45 @@
+{
+  "id": "pico-seat-log-rtc",
+  "title": "Seat log with RTC timestamps on a Pico",
+  "summary": "A pressure strip under a chair tells a Raspberry Pi Pico when someone sits. A DS3231 clock stamps each sitting session, the OLED shows the start time and length of the last sitting, a button scrolls through the last eight sessions, and a buzzer warns after a long sit.",
+  "level": "advanced",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "pad", "id": "joyit-pressure10"},
+    {"ref": "rtc", "id": "dfrobot-ds3231-fermion"},
+    {"ref": "oled", "id": "dfrobot-oled-128x64-i2c"},
+    {"ref": "buzz", "id": "joyit-ky-012"},
+    {"ref": "led", "id": "led-5mm"},
+    {"ref": "btn", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "pad:V", "to": "3V3"},
+    {"from": "pad:G", "to": "GND_3"},
+    {"from": "pad:S", "to": "GP26"},
+    {"from": "rtc:VCC", "to": "3V3"},
+    {"from": "rtc:GND", "to": "GND_8"},
+    {"from": "rtc:SDA", "to": "GP4"},
+    {"from": "rtc:SCL", "to": "GP5"},
+    {"from": "oled:VCC", "to": "3V3"},
+    {"from": "oled:GND", "to": "GND_13"},
+    {"from": "oled:SDA", "to": "GP4"},
+    {"from": "oled:SCL", "to": "GP5"},
+    {"from": "buzz:SIG", "to": "GP15"},
+    {"from": "buzz:GND", "to": "GND_18"},
+    {"from": "led:A", "to": "GP14", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_18"},
+    {"from": "btn:1a", "to": "GP16"},
+    {"from": "btn:2b", "to": "GND_23"}
+  ],
+  "steps": [
+    "Wire the pressure strip to the Pico's 3.3 V supply: V to 3V3, G to GND and S to GP26 (an ADC pin). Keep the strip's sensing spot under the cushion. Its output never goes above the supply, so 3.3 V is safe for GP26.",
+    "Wire the DS3231 and the OLED on the shared I2C bus: both get 3V3 and GND, and both share GP4 (SDA) and GP5 (SCL). The DS3231 answers at 0x68. Most 0.96 to 1.3 inch OLEDs use 0x3C; the wiki for this one gives no address, so if the screen stays blank, scan the bus and change 0x3C in the sketch.",
+    "Wire the buzzer: SIG to GP15 and GND to GND. The KY-012 is a fixed-tone buzzer, so a HIGH on GP15 makes it sound. Wire the LED from GP14 through 220 Ohm to GND.",
+    "Wire the button between GP16 and GND_23. The sketch turns on the internal pull-up, so GP16 reads HIGH until the button is pressed.",
+    "Install the RTClib and Adafruit SSD1306 libraries. The first time the sketch runs (or after the clock battery has been removed), it sets the clock from your computer's time. Upload it, then unplug and replug the Pico to confirm the time is kept.",
+    "Sit on the cushion. The LED lights, the OLED shows SITTING and the timer counts. Stand up and the OLED shows the session's start time and length, and it is stored in the log.",
+    "Press the button to scroll through the last eight sessions. Sit for longer than LONG_SIT_S seconds and the buzzer sounds until you stand up.",
+    "Next: the log is kept in RAM, so it clears when the Pico loses power. Think about where you would store it so the log survives a restart, and what the DS3231 battery does for you."
+  ],
+  "code": {"file": "code/pico_seat_log_rtc/pico_seat_log_rtc.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["RTClib", "Adafruit SSD1306"]}
+}

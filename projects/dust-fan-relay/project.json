@@ -1,0 +1,42 @@
+{
+  "id": "dust-fan-relay",
+  "title": "Dust level fan with an optical dust sensor",
+  "summary": "A GP2Y1014AU optical dust sensor is pulsed and sampled each cycle. When the dust reading goes above a set level, a relay switches on a fan, and it stays on until the air clears. A 16x2 LCD shows the raw reading and the fan state.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "dust", "id": "joyit-gp2y1014au"},
+    {"ref": "relay", "id": "joyit-ky-019"},
+    {"ref": "fan", "id": "adafruit-fan-5v-3368"},
+    {"ref": "lcd", "id": "keyestudio-1602-i2c"},
+    {"ref": "led", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "dust:VCC", "to": "5V"},
+    {"from": "dust:GND", "to": "GND_1"},
+    {"from": "dust:OUT", "to": "A0"},
+    {"from": "dust:ILED", "to": "D2"},
+    {"from": "relay:VCC", "to": "5V"},
+    {"from": "relay:GND", "to": "GND_1"},
+    {"from": "relay:SIG", "to": "D8"},
+    {"from": "relay:COM", "to": "5V"},
+    {"from": "relay:NO", "to": "fan:VCC"},
+    {"from": "fan:GND", "to": "GND_1"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_1"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"},
+    {"from": "led:A", "to": "D13", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_1"}
+  ],
+  "steps": [
+    "Wire the dust sensor: VCC to 5V, GND to GND, OUT to A0 and ILED to D2. ILED is the sensor's LED control: the sketch pulses it high for a short moment each cycle, and only the moment of the pulse gives a valid reading.",
+    "Wire the relay and fan the same way as before: relay VCC to 5V, GND to GND, SIG to D8, COM to 5V, NO to the fan's + wire, and the fan's - wire to GND. The fan only runs when the relay is on.",
+    "Wire the 16x2 LCD on the I2C bus: VCC to 5V, GND to GND, SDA to SDA and SCL to SCL. Wire the LED from D13 through 220 Ohm to GND. The LED is on while the fan runs.",
+    "Install the LiquidCrystal I2C library, then upload the sketch. Open the Serial Monitor at 9600 baud. In clean air the raw value should sit low and steady.",
+    "Blow a little dust near the sensor, or hold a dusty book close to its opening. The raw value climbs and, above the ON level, the fan starts and the LED lights.",
+    "Watch the OFF level. The fan stops only when the raw value falls below the OFF level, so the fan does not flicker on and off near the limit.",
+    "Next: the raw value is not a count of particles. Note the value in clean air and in a dusty room, then set ON_LEVEL and OFF_LEVEL to values that make sense for the room."
+  ],
+  "code": {"file": "code/dust_fan_relay/dust_fan_relay.ino", "fqbn": "arduino:avr:uno", "libraries": ["LiquidCrystal I2C"]}
+}

@@ -1,0 +1,45 @@
+{
+  "id": "tmc2209-encoder-speed",
+  "title": "Silent stepper with an encoder knob",
+  "summary": "A TMC2209 driver turns a NEMA 14 stepper quietly. A rotary encoder sets the speed, its push switch reverses the direction, and a buzzer beeps on each reversal.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "drv", "id": "adafruit-tmc2209"},
+    {"ref": "mot", "id": "pololu-stepper-nema14-1208"},
+    {"ref": "knob", "id": "joyit-ky-040"},
+    {"ref": "buzz", "id": "keyestudio-digital-buzzer"},
+    {"ref": "psu", "id": "barrel-jack"}
+  ],
+  "wiring": [
+    {"from": "drv:VDD", "to": "5V"},
+    {"from": "drv:GND", "to": "GND_1"},
+    {"from": "drv:STEP", "to": "D2"},
+    {"from": "drv:DIR", "to": "D3"},
+    {"from": "drv:EN", "to": "GND_2", "tie": true},
+    {"from": "psu:TIP", "to": "drv:VMOT"},
+    {"from": "psu:SLEEVE", "to": "drv:GND_2"},
+    {"from": "mot:BLACK", "to": "drv:1A"},
+    {"from": "mot:GREEN", "to": "drv:1B"},
+    {"from": "mot:RED", "to": "drv:2A"},
+    {"from": "mot:BLUE", "to": "drv:2B"},
+    {"from": "knob:CLK", "to": "D5"},
+    {"from": "knob:DT", "to": "D6"},
+    {"from": "knob:SW", "to": "D7"},
+    {"from": "knob:VCC", "to": "5V"},
+    {"from": "knob:GND", "to": "GND_3"},
+    {"from": "buzz:POS", "to": "5V"},
+    {"from": "buzz:NEG", "to": "GND_3"},
+    {"from": "buzz:SIG", "to": "D8"}
+  ],
+  "steps": [
+    "Set the driver current first. Turn the TMC2209's blue potentiometer fully counter-clockwise. Wire everything with the Uno unplugged.",
+    "Wire the driver: VDD to 5V, GND to GND, STEP to D2, DIR to D3, and EN straight to GND (EN is active low, so GND keeps the outputs on). MS1 and MS2 stay open, which gives 1/8 microstepping.",
+    "Wire the motor supply. The barrel jack's centre pin goes to VMOT and its sleeve to GND_2 on the driver. The TMC2209 accepts 5 to 29 V on VMOT, so the 9 V jack is in range.",
+    "Connect the stepper: black to 1A, green to 1B, red to 2A, blue to 2B. Black and green are one coil and red and blue are the other. If the motor only buzzes, swap the two wires of one coil.",
+    "Wire the rotary encoder: CLK to D5, DT to D6, SW to D7, and its + and - pins to 5V and GND. Wire the buzzer: + to 5V, - to GND and its signal pin to D8.",
+    "Upload the sketch, then plug in the barrel jack. Turn the knob to change the speed: clockwise is faster. Press the knob to reverse, and the buzzer beeps once.",
+    "Next: the TMC2209 is quiet because of its StealthChop mode. Count the steps in the Serial Monitor at 9600 baud and check that 200 full steps times 8 microsteps makes one turn."
+  ],
+  "code": {"file": "code/tmc2209_encoder_speed/tmc2209_encoder_speed.ino", "fqbn": "arduino:avr:uno", "libraries": []}
+}

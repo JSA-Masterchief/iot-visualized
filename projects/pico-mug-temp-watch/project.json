@@ -1,0 +1,37 @@
+{
+  "id": "pico-mug-temp-watch",
+  "title": "Drinking-temperature alarm with an infrared thermometer",
+  "summary": "A Joy-IT infrared thermometer on a Raspberry Pi Pico reads the side of your mug without touching it. The OLED shows the drink's temperature and a bar, and the buzzer tells you when it has cooled to a drinkable 60 C. A button resets the alarm.",
+  "level": "intermediate",
+  "board": "raspberry-pi-pico",
+  "parts": [
+    {"ref": "ir", "id": "joyit-ir-temp"},
+    {"ref": "oled", "id": "joyit-oled01"},
+    {"ref": "buzz", "id": "joyit-ky-012"},
+    {"ref": "btn", "id": "push-button"}
+  ],
+  "wiring": [
+    {"from": "ir:VIN", "to": "3V3"},
+    {"from": "ir:GND", "to": "GND_3"},
+    {"from": "ir:SCL", "to": "GP5"},
+    {"from": "ir:SDA", "to": "GP4"},
+    {"from": "oled:VCC", "to": "3V3"},
+    {"from": "oled:GND", "to": "GND_8"},
+    {"from": "oled:SDA", "to": "GP4"},
+    {"from": "oled:SCL", "to": "GP5"},
+    {"from": "buzz:SIG", "to": "GP15"},
+    {"from": "buzz:GND", "to": "GND_13"},
+    {"from": "btn:1a", "to": "GP16"},
+    {"from": "btn:2b", "to": "GND_13"}
+  ],
+  "steps": [
+    "Wire the infrared thermometer to the 3V3 pin: VIN to 3V3, GND to GND, SCL to GP5 and SDA to GP4. Its I2C address is 0x5A. The sensor measures the average of everything in its view, so aim it at the mug's side, not the lid.",
+    "Wire the OLED on the same I2C pins: VCC to 3V3, GND to GND, SDA to GP4 and SCL to GP5.",
+    "Wire the buzzer module: SIG to GP15 and GND to GND. Wire the button between GP16 and GND. The sketch uses the internal pull-up.",
+    "Install the Adafruit MLX90614 Library and the Adafruit SSD1306 library. Upload the sketch with the board set to Raspberry Pi Pico. With an empty mug, the OLED shows the room temperature.",
+    "Pour in hot water. The OLED shows the temperature climbing, and the bar fills toward 90 C. The buzzer stays quiet while the drink is hotter than 60 C.",
+    "When the drink cools to 60 C, the buzzer beeps three times. Press the button to silence it and reset the alarm for the next cup.",
+    "Next: the drink's surface is cooler than the middle of the cup. Compare the reading with a probe in the liquid, and decide how much to add to the threshold."
+  ],
+  "code": {"file": "code/pico_mug_temp_watch/pico_mug_temp_watch.ino", "fqbn": "rp2040:rp2040:rpipico", "libraries": ["Adafruit MLX90614 Library", "Adafruit SSD1306", "Adafruit GFX Library"]}
+}

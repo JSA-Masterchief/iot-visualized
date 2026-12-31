@@ -1,0 +1,41 @@
+{
+  "id": "nano-rotary-rgb-mixer",
+  "title": "RGB mixer with a rotary encoder",
+  "summary": "A KY-040 rotary encoder mixes a colour on three PWM LEDs. Turn the knob to change the red, green or blue level, press the knob to pick the next colour, and the LCD shows the three levels.",
+  "level": "intermediate",
+  "board": "arduino-nano",
+  "parts": [
+    {"ref": "knob", "id": "joyit-ky-040"},
+    {"ref": "red", "id": "led-5mm"},
+    {"ref": "green", "id": "led-5mm"},
+    {"ref": "blue", "id": "led-5mm"},
+    {"ref": "lcd", "id": "keyestudio-1602-i2c"}
+  ],
+  "wiring": [
+    {"from": "knob:VCC", "to": "5V"},
+    {"from": "knob:GND", "to": "GND_1"},
+    {"from": "knob:CLK", "to": "D2"},
+    {"from": "knob:DT", "to": "D3"},
+    {"from": "knob:SW", "to": "D4"},
+    {"from": "red:A", "to": "D9", "via": "220 Ohm"},
+    {"from": "red:K", "to": "GND_1"},
+    {"from": "green:A", "to": "D10", "via": "220 Ohm"},
+    {"from": "green:K", "to": "GND_1"},
+    {"from": "blue:A", "to": "D11", "via": "220 Ohm"},
+    {"from": "blue:K", "to": "GND_1"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_2"},
+    {"from": "lcd:SDA", "to": "A4"},
+    {"from": "lcd:SCL", "to": "A5"}
+  ],
+  "steps": [
+    "Wire the KY-040 encoder: VCC to 5V, GND to GND, CLK to D2, DT to D3 and SW to D4. The module is 5 V only, so do not use the 3V3 pin.",
+    "Wire the three LEDs, each through 220 Ohm to its PWM pin: red on D9, green on D10 and blue on D11. Their short legs go to GND.",
+    "Wire the LCD on the Nano's I2C pins: VCC to 5V, GND to GND, SDA to A4 and SCL to A5.",
+    "Install the LiquidCrystal I2C library and upload the sketch. The LCD shows R 0 G 0 B 0 and the red channel is selected.",
+    "Turn the knob: the selected colour gets brighter or dimmer, and the LED changes at the same time. Each click changes the level by 8 out of 255.",
+    "Press the knob to select the next channel. The LCD marks the selected one with a > sign.",
+    "Next: a single LED is not linear to the eye, so try a gamma table in the sketch that maps the knob value to a squared brightness, and see whether the change looks smoother."
+  ],
+  "code": {"file": "code/nano_rotary_rgb_mixer/nano_rotary_rgb_mixer.ino", "fqbn": "arduino:avr:nano", "libraries": ["LiquidCrystal I2C"]}
+}

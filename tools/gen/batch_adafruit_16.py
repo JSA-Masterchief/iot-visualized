@@ -304,7 +304,7 @@ if __name__ == "__main__":
         [dict(pin="VIN", to=f"{UNO}:5V"), dict(pin="GND", to=f"{UNO}:GND_1"), dict(pin="SCK", to=f"{UNO}:D13"),
          dict(pin="MISO", to=f"{UNO}:D12"), dict(pin="MOSI", to=f"{UNO}:D11"), dict(pin="CS", to=f"{UNO}:D10"),
          dict(pin="RST", to=f"{UNO}:D9")],
-        dict(title="Get a DHCP address over Ethernet", fqbn="arduino:avr:uno", libraries=[]),
+        dict(title="Get a DHCP address over Ethernet", fqbn="arduino:avr:uno", libraries=["Ethernet"]),
         "wiz5500_dhcp", ETH_SKETCH,
         note=NOTE_NETS + " The W5500 is a simplified box; the RJ45 jack is a through-hole part and is drawn as pads.")
 

@@ -1,0 +1,37 @@
+{
+  "id": "nano-seat-break-reminder",
+  "title": "Sit-stand reminder with a pressure strip",
+  "summary": "A thin-film pressure strip under a chair cushion tells an Arduino Nano when you sit down. The LCD counts sit-downs and the time you have been seated, and the buzzer tells you to stand up when the limit is reached.",
+  "level": "intermediate",
+  "board": "arduino-nano",
+  "parts": [
+    {"ref": "pad", "id": "joyit-pressure10"},
+    {"ref": "lcd", "id": "keyestudio-1602-i2c"},
+    {"ref": "buzz", "id": "keyestudio-digital-buzzer"},
+    {"ref": "led", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "pad:V", "to": "5V"},
+    {"from": "pad:G", "to": "GND_1"},
+    {"from": "pad:S", "to": "A0"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_2"},
+    {"from": "lcd:SDA", "to": "A4"},
+    {"from": "lcd:SCL", "to": "A5"},
+    {"from": "buzz:POS", "to": "5V"},
+    {"from": "buzz:NEG", "to": "GND_2"},
+    {"from": "buzz:SIG", "to": "D9"},
+    {"from": "led:A", "to": "D13", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_2"}
+  ],
+  "steps": [
+    "Wire the pressure strip: V to 5V, G to GND and S to A0. Only the round spot at the end of the strip senses force, so lay that end under the seat.",
+    "Wire the LCD on the Nano's I2C pins. On a Nano the I2C lines are A4 (SDA) and A5 (SCL), not the labelled SDA and SCL pins. Connect VCC to 5V and GND to GND.",
+    "Wire the buzzer: + to 5V, - to GND and its signal to D9. Wire the LED from D13 through 220 Ohm to GND.",
+    "Install the LiquidCrystal I2C library. Upload the sketch with the board set to Arduino Nano. The LCD shows SEATS 0 and STANDING.",
+    "Sit on the cushion. The LCD counts one more seat, the LED lights and the time seated starts counting up. Stand up and the LED goes out.",
+    "Stay seated past the limit (60 seconds in the sketch, so you can test it quickly). The buzzer beeps and the LCD says STAND UP. Stand up to stop it.",
+    "Next: the strip's reading changes with the weight, so note the value when you sit and when you stand, and set SIT_LEVEL and STAND_LEVEL to values between them. Then set SIT_LIMIT_S to 1500 seconds for a 25 minute reminder."
+  ],
+  "code": {"file": "code/nano_seat_break_reminder/nano_seat_break_reminder.ino", "fqbn": "arduino:avr:nano", "libraries": ["LiquidCrystal I2C"]}
+}

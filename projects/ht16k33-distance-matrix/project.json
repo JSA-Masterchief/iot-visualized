@@ -1,0 +1,35 @@
+{
+  "id": "ht16k33-distance-matrix",
+  "title": "Distance bar on an 8x8 LED matrix",
+  "summary": "A Joy-IT US01 ultrasonic sensor measures the distance to your hand, and a Keyestudio 8x8 matrix shows it as a rising bar. The closer you are, the taller the bar, and a buzzer beeps faster as you get close.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "mat", "id": "keyestudio-ht16k33-8x8"},
+    {"ref": "us", "id": "joyit-us01"},
+    {"ref": "buzz", "id": "keyestudio-digital-buzzer"}
+  ],
+  "wiring": [
+    {"from": "mat:VCC", "to": "5V"},
+    {"from": "mat:GND", "to": "GND_1"},
+    {"from": "mat:SDA", "to": "SDA"},
+    {"from": "mat:SCL", "to": "SCL"},
+    {"from": "us:VCC", "to": "5V"},
+    {"from": "us:GND", "to": "GND_2"},
+    {"from": "us:TRIG", "to": "D9"},
+    {"from": "us:ECHO", "to": "D10"},
+    {"from": "buzz:POS", "to": "5V"},
+    {"from": "buzz:NEG", "to": "GND_2"},
+    {"from": "buzz:SIG", "to": "D12"}
+  ],
+  "steps": [
+    "Wire the 8x8 matrix on the I2C bus: VCC to 5V, GND to GND, SDA to SDA and SCL to SCL. The matrix's driver is an HT16K33 at address 0x70, and it needs 5 V.",
+    "Wire the ultrasonic sensor in GPIO mode: VCC to 5V, GND to GND, TRIG to D9 and ECHO to D10. In GPIO mode the pins work like an HC-SR04. Its range is about 2 to 450 cm.",
+    "Wire the buzzer: + to 5V, - to GND and its signal to D12.",
+    "Install the Adafruit LED Backpack Library and the Adafruit GFX Library. Upload the sketch. With nothing in front of the sensor, the matrix should show an empty bar.",
+    "Hold your hand about 30 cm from the sensor. The bar fills part of the matrix. Move your hand closer and the bar climbs; at about 10 cm and less, the buzzer beeps and it beeps faster as you get closer.",
+    "Check the Serial Monitor at 9600 baud. It prints the distance in centimetres. If you see 0 or a very big number, the sensor is pointing at nothing or a soft surface.",
+    "Next: change the NEAR_CM and FAR_CM values in the sketch to match the space you have. Then add a second sensor on another pin and compare the two."
+  ],
+  "code": {"file": "code/ht16k33_distance_matrix/ht16k33_distance_matrix.ino", "fqbn": "arduino:avr:uno", "libraries": ["Adafruit LED Backpack Library", "Adafruit GFX Library"]}
+}

@@ -1,0 +1,37 @@
+{
+  "id": "quad-alpha-countdown",
+  "title": "Egg timer on a four-digit display",
+  "summary": "A Grove 0.54 inch quad alphanumeric display shows a countdown as minutes and seconds. One button picks a time, the other starts and stops it, and a buzzer sounds when it reaches zero.",
+  "level": "intermediate",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "disp", "id": "seeed-grove-quad-alphanumeric-054"},
+    {"ref": "pick", "id": "push-button"},
+    {"ref": "go", "id": "push-button"},
+    {"ref": "buzz", "id": "keyestudio-digital-buzzer"}
+  ],
+  "wiring": [
+    {"from": "disp:VCC", "to": "5V"},
+    {"from": "disp:GND", "to": "GND_1"},
+    {"from": "disp:SDA", "to": "SDA"},
+    {"from": "disp:SCL", "to": "SCL"},
+    {"from": "pick:1a", "to": "D2"},
+    {"from": "pick:2b", "to": "GND_2"},
+    {"from": "go:1a", "to": "D3"},
+    {"from": "go:2b", "to": "GND_2"},
+    {"from": "buzz:POS", "to": "5V"},
+    {"from": "buzz:NEG", "to": "GND_1"},
+    {"from": "buzz:SIG", "to": "D12"}
+  ],
+  "steps": [
+    "Wire the display: VCC to 5V, GND to GND, SDA to SDA and SCL to SCL. Its HT16K33 driver is at address 0x71, so run the I2C scan first if the screen stays blank.",
+    "Wire the two buttons. The pick button goes between D2 and GND_2; the go button goes between D3 and GND_2. The sketch turns on the internal pull-ups, so each pin reads HIGH until pressed.",
+    "Wire the buzzer: + to 5V, - to GND and its signal to D12.",
+    "Install the Adafruit LED Backpack Library and the Adafruit GFX Library. Upload the sketch. The display shows 0000.",
+    "Press the pick button. Each press adds one minute, up to 15 minutes, then wraps to zero. The digits show minutes and seconds, so 0500 means 5 minutes and 0 seconds.",
+    "Press the go button to start the countdown. The display counts down once a second. Press go again to pause and go again to resume.",
+    "When the count reaches zero, the buzzer beeps for three seconds. Press the pick button to choose a new time.",
+    "Next: add a third button that adds 30 seconds, and change the countdown to show seconds only when the time is under a minute."
+  ],
+  "code": {"file": "code/quad_alpha_countdown/quad_alpha_countdown.ino", "fqbn": "arduino:avr:uno", "libraries": ["Adafruit LED Backpack Library", "Adafruit GFX Library"]}
+}

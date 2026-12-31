@@ -10,9 +10,9 @@
 
 void setup() {
   Serial.begin(115200);
-  twai_general_config g = TWAI_GENERAL_CONFIG_DEFAULT((gpio_num_t)CAN_TX_PIN, (gpio_num_t)CAN_RX_PIN, TWAI_MODE_NORMAL);
-  twai_timing_config t = TWAI_TIMING_CONFIG_500KBITS();
-  twai_filter_config f = TWAI_FILTER_CONFIG_ACCEPT_ALL();
+  twai_general_config_t g = TWAI_GENERAL_CONFIG_DEFAULT((gpio_num_t)CAN_TX_PIN, (gpio_num_t)CAN_RX_PIN, TWAI_MODE_NORMAL);
+  twai_timing_config_t t = TWAI_TIMING_CONFIG_500KBITS();
+  twai_filter_config_t f = TWAI_FILTER_CONFIG_ACCEPT_ALL();
   twai_driver_install(&g, &t, &f);
   twai_start();
 }

@@ -1,0 +1,42 @@
+{
+  "id": "grove-rfid-door-latch",
+  "title": "RFID door latch with a Grove 125 kHz reader",
+  "summary": "A Grove 125 kHz card reader sends each card's data over serial. An approved card turns a servo latch open for five seconds while the LCD says ACCESS OK; any other card is refused with a long beep. A learn mode prints each card's data so you can record your own card.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "rfid", "id": "seeed-grove-125khz-rfid-reader"},
+    {"ref": "latch", "id": "servo-sg90"},
+    {"ref": "lcd", "id": "keyestudio-1602-i2c"},
+    {"ref": "buzz", "id": "keyestudio-digital-buzzer"},
+    {"ref": "led", "id": "led-5mm"}
+  ],
+  "wiring": [
+    {"from": "rfid:VCC", "to": "5V"},
+    {"from": "rfid:GND", "to": "GND_1"},
+    {"from": "rfid:TX", "to": "D2"},
+    {"from": "latch:VCC", "to": "5V"},
+    {"from": "latch:GND", "to": "GND_1"},
+    {"from": "latch:SIG", "to": "D9"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_1"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"},
+    {"from": "buzz:POS", "to": "5V"},
+    {"from": "buzz:NEG", "to": "GND_1"},
+    {"from": "buzz:SIG", "to": "D12"},
+    {"from": "led:A", "to": "D13", "via": "220 Ohm"},
+    {"from": "led:K", "to": "GND_1"}
+  ],
+  "steps": [
+    "Wire the reader: VCC to 5V, GND to GND, and its TX (the reader's data output) to D2. Leave its RX open: the sketch only reads cards. Keep the reader's coil flat and within about 5 cm of the card.",
+    "Wire the latch servo: red to 5V, brown to GND and orange to D9. The servo draws a current spike when it moves. If the Uno resets when the latch turns, power the servo from a separate 5 V supply with its GND joined to the Uno's GND.",
+    "Wire the LCD (VCC, GND, SDA, SCL), the buzzer (+ to 5V, - to GND, signal to D12) and the LED (D13 through 220 Ohm to GND).",
+    "Install the LiquidCrystal I2C library and upload the sketch while GOOD_CARD still says PASTE. The sketch is in learn mode: the LCD says LEARN MODE and each card you hold up is printed as hex in the Serial Monitor at 9600 baud.",
+    "Hold your card to the reader and copy the hex line from the Serial Monitor. Paste it into GOOD_CARD in the sketch, upload again, and the LCD now says READY.",
+    "Hold the approved card near the reader. The servo turns to 90 degrees, the LCD says ACCESS OK and the LED lights for five seconds, then the latch turns back to the locked position.",
+    "Hold a different card, or a key fob, near the reader. The LCD says DENIED, the buzzer makes one long beep and the latch stays locked.",
+    "Next: the card data includes the whole frame, so two copies of the same card match. Add a second approved card by making the sketch compare a list of frames instead of one."
+  ],
+  "code": {"file": "code/grove_rfid_door_latch/grove_rfid_door_latch.ino", "fqbn": "arduino:avr:uno", "libraries": ["Servo", "LiquidCrystal I2C"]}
+}

@@ -1,0 +1,47 @@
+{
+  "id": "uno-pir-keypad-lamp",
+  "title": "Motion lamp with a keypad timeout",
+  "summary": "A PIR sensor switches a relay lamp on when someone walks in. A 3x4 keypad sets how long the lamp stays on after the last movement, can hold it on or off by hand, and the LCD shows the mode and the time left.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {"ref": "pir", "id": "joyit-hc-sr501"},
+    {"ref": "pad", "id": "adafruit-keypad-3x4-phone"},
+    {"ref": "relay", "id": "joyit-ky-019"},
+    {"ref": "lcd", "id": "keyestudio-1602-i2c"},
+    {"ref": "buzz", "id": "keyestudio-digital-buzzer"}
+  ],
+  "wiring": [
+    {"from": "pir:VCC", "to": "5V"},
+    {"from": "pir:GND", "to": "GND_1"},
+    {"from": "pir:DATA", "to": "D2"},
+    {"from": "pad:R1", "to": "D3"},
+    {"from": "pad:R2", "to": "D4"},
+    {"from": "pad:R3", "to": "D5"},
+    {"from": "pad:R4", "to": "D6"},
+    {"from": "pad:C1", "to": "D7"},
+    {"from": "pad:C2", "to": "D8"},
+    {"from": "pad:C3", "to": "D9"},
+    {"from": "relay:VCC", "to": "5V"},
+    {"from": "relay:GND", "to": "GND_1"},
+    {"from": "relay:SIG", "to": "D10"},
+    {"from": "relay:COM", "to": "5V"},
+    {"from": "lcd:VCC", "to": "5V"},
+    {"from": "lcd:GND", "to": "GND_1"},
+    {"from": "lcd:SDA", "to": "SDA"},
+    {"from": "lcd:SCL", "to": "SCL"},
+    {"from": "buzz:POS", "to": "5V"},
+    {"from": "buzz:NEG", "to": "GND_1"},
+    {"from": "buzz:SIG", "to": "D12"}
+  ],
+  "steps": [
+    "Wire the PIR module: VCC to 5V, GND to GND and DATA to D2. Set its two small potentiometers to the middle. Its output is a 3 V logic level, which the Uno reads as HIGH, so no shifter is needed. Wait about a minute after power-up before testing it.",
+    "Wire the 3x4 keypad: rows R1 to R4 go to D3, D4, D5 and D6; columns C1 to C3 go to D7, D8 and D9.",
+    "Wire the relay for the lamp: VCC to 5V, GND to GND, SIG to D10. The COM terminal goes to 5V and the lamp's + wire goes to NO. The relay is energised when SIG is HIGH, so the lamp only lights then. Use a low-voltage lamp or an LED strip here; do not connect mains.",
+    "Wire the LCD on I2C (VCC to 5V, GND to GND, SDA and SCL), then the buzzer: + to 5V, - to GND and its signal to D12. Install the Keypad and LiquidCrystal I2C libraries and upload the sketch.",
+    "Walk past the PIR. The relay clicks on, the LCD shows AUTO and the time left counts down. Stop moving: when the time runs out, the lamp goes off.",
+    "Type a number from 1 to 9 and press #. That sets the timeout to that many minutes. Press * to cycle the mode: AUTO, then ON (lamp forced on), then OFF (lamp forced off). Every key press beeps once.",
+    "Next: the sketch starts with a 3 minute timeout (DEFAULT_MINUTES). Set it to 1 with the keypad and check the countdown. Then consider what should happen if someone walks in while the lamp is forced off."
+  ],
+  "code": {"file": "code/uno_pir_keypad_lamp/uno_pir_keypad_lamp.ino", "fqbn": "arduino:avr:uno", "libraries": ["Keypad", "LiquidCrystal I2C"]}
+}

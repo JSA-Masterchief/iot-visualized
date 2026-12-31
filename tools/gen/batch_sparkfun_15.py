@@ -98,8 +98,7 @@ void loop() {
     for (int b = 0; b < 4; b++) digitalWrite(S[b], (ch >> b) & 1);   // S0 is the least significant bit
     delayMicroseconds(50);        // let the switch settle
     Serial.print(analogRead(A0));
-    Serial.print(ch < 15 ? ", " : "
-");
+    Serial.print(ch < 15 ? ", " : "\\n");
   }
   delay(500);
 }

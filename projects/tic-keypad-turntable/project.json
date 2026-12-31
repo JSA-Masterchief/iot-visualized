@@ -1,0 +1,147 @@
+{
+  "id": "tic-keypad-turntable",
+  "title": "Keypad turntable with a Tic stepper controller",
+  "summary": "Type a step count on a 3x4 keypad and a NEMA 14 stepper on a Tic T500 turns the turntable there. The 16x2 LCD shows the target and the live position, and a LED lights while the motor moves.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "tic",
+      "id": "pololu-tic-t500"
+    },
+    {
+      "ref": "mot",
+      "id": "pololu-stepper-nema14-1208"
+    },
+    {
+      "ref": "pad",
+      "id": "adafruit-keypad-3x4-phone"
+    },
+    {
+      "ref": "lcd",
+      "id": "keyestudio-1602-i2c"
+    },
+    {
+      "ref": "psu",
+      "id": "barrel-jack"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "tic:VIN",
+      "to": "psu:TIP"
+    },
+    {
+      "from": "psu:SLEEVE",
+      "to": "tic:GND_2"
+    },
+    {
+      "from": "tic:GND_1",
+      "to": "GND_1"
+    },
+    {
+      "from": "tic:TX",
+      "to": "D10"
+    },
+    {
+      "from": "tic:RX",
+      "to": "D11"
+    },
+    {
+      "from": "tic:RST",
+      "to": "5V",
+      "tie": true
+    },
+    {
+      "from": "mot:BLACK",
+      "to": "tic:A1"
+    },
+    {
+      "from": "mot:GREEN",
+      "to": "tic:A2"
+    },
+    {
+      "from": "mot:RED",
+      "to": "tic:B1"
+    },
+    {
+      "from": "mot:BLUE",
+      "to": "tic:B2"
+    },
+    {
+      "from": "pad:R1",
+      "to": "D9"
+    },
+    {
+      "from": "pad:R2",
+      "to": "D8"
+    },
+    {
+      "from": "pad:R3",
+      "to": "D7"
+    },
+    {
+      "from": "pad:R4",
+      "to": "D6"
+    },
+    {
+      "from": "pad:C1",
+      "to": "D5"
+    },
+    {
+      "from": "pad:C2",
+      "to": "D4"
+    },
+    {
+      "from": "pad:C3",
+      "to": "D3"
+    },
+    {
+      "from": "lcd:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "lcd:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "lcd:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "led:A",
+      "to": "D13",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_3"
+    }
+  ],
+  "steps": [
+    "Wire the Tic first, with the Uno unplugged. The Tic's VIN takes the barrel jack's centre pin and its GND_2 takes the sleeve. Its GND_1 goes to the Uno's GND. Tic TX goes to D10 and Tic RX to D11, which are the Uno's SoftwareSerial pins. The serial lines cross, so TX goes to the Uno's receive pin.",
+    "Connect the stepper to the Tic's coil terminals: black to A1, green to A2, red to B1 and blue to B2. Black and green are one coil. Install the Tic library and the Keypad library in the Arduino IDE, and the LiquidCrystal I2C library for the screen.",
+    "Wire the keypad: rows R1 to R4 go to D9, D8, D7 and D6; columns C1 to C3 go to D5, D4 and D3. Keep the Tic's RST tied to 5V so the controller is not held in reset.",
+    "Wire the LCD on the I2C bus: VCC to 5V, GND to GND, SDA to SDA, SCL to SCL. Wire the LED from D13 through 220 Ohm to its long leg, and its short leg to GND. Upload the sketch. The screen should show TARGET 0 and NOW 0.",
+    "Plug in the barrel jack, then run the sketch. Type 1 2 0 0 and press #. The stepper turns toward 1200 steps, the LED lights while it moves, and the NOW value climbs until it matches the target.",
+    "Press * with nothing typed to set the current position to zero. Then type 0 and press # to send the turntable back to that zero point after a move.",
+    "Next: check the sketch limit of 4000 steps against your motor. Try a target past the limit and see the screen show LIMIT instead of moving."
+  ],
+  "code": {
+    "file": "code/tic_keypad_turntable/tic_keypad_turntable.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "Tic",
+      "Keypad",
+      "LiquidCrystal I2C"
+    ]
+  }
+}

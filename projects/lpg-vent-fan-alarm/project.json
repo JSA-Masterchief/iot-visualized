@@ -1,0 +1,141 @@
+{
+  "id": "lpg-vent-fan-alarm",
+  "title": "LPG leak alarm with a vent fan",
+  "summary": "An MQ-6 gas sensor warms up for a minute, learns the clean-air level, then watches for LPG. At a warning level the LED blinks, and at an alarm level a relay switches on a vent fan and a buzzer sounds until the level falls.",
+  "level": "advanced",
+  "board": "arduino-uno-r3",
+  "parts": [
+    {
+      "ref": "gas",
+      "id": "joyit-mq6"
+    },
+    {
+      "ref": "relay",
+      "id": "joyit-ky-019"
+    },
+    {
+      "ref": "fan",
+      "id": "adafruit-fan-5v-3368"
+    },
+    {
+      "ref": "lcd",
+      "id": "keyestudio-1602-i2c"
+    },
+    {
+      "ref": "buzz",
+      "id": "keyestudio-digital-buzzer"
+    },
+    {
+      "ref": "led",
+      "id": "led-5mm"
+    },
+    {
+      "ref": "btn",
+      "id": "push-button"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "gas:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "gas:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "gas:AOUT",
+      "to": "A0"
+    },
+    {
+      "from": "gas:DOUT",
+      "to": "D2"
+    },
+    {
+      "from": "relay:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "relay:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "relay:SIG",
+      "to": "D8"
+    },
+    {
+      "from": "relay:COM",
+      "to": "5V"
+    },
+    {
+      "from": "relay:NO",
+      "to": "fan:VCC"
+    },
+    {
+      "from": "fan:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "lcd:GND",
+      "to": "GND_1"
+    },
+    {
+      "from": "lcd:SDA",
+      "to": "SDA"
+    },
+    {
+      "from": "lcd:SCL",
+      "to": "SCL"
+    },
+    {
+      "from": "buzz:POS",
+      "to": "5V"
+    },
+    {
+      "from": "buzz:NEG",
+      "to": "GND_1"
+    },
+    {
+      "from": "buzz:SIG",
+      "to": "D12"
+    },
+    {
+      "from": "led:A",
+      "to": "D13",
+      "via": "220 Ohm"
+    },
+    {
+      "from": "led:K",
+      "to": "GND_1"
+    },
+    {
+      "from": "btn:1a",
+      "to": "D11"
+    },
+    {
+      "from": "btn:2b",
+      "to": "GND_2"
+    }
+  ],
+  "steps": [
+    "Wire the MQ-6 module: VCC to 5V, GND to GND, and AOUT to A0. Leave DOUT open for now. The sensor heats itself, so it gets warm. Give it a minute to warm up before you trust a reading.",
+    "Wire the relay: VCC to 5V, GND to GND, SIG to D8. Connect the fan through the relay: COM to 5V, NO to the fan's + wire, and the fan's - wire to GND. The relay's COM joins NO when SIG is HIGH, so the fan only gets power when the relay is on.",
+    "Wire the 16x2 LCD on the I2C bus: VCC to 5V, GND to GND, SDA to SDA and SCL to SCL. Wire the buzzer: + to 5V, - to GND and its signal to D12. Wire the LED from D13 through 220 Ohm to its long leg, and its short leg to GND.",
+    "Wire the mute button between D11 and GND_2. The sketch uses the Uno's internal pull-up, so D11 reads HIGH until you press it.",
+    "Install the LiquidCrystal I2C library. Upload the sketch and watch the LCD: it says WARMING for the first 60 seconds, then CALIBRATING for a few seconds in clean air, then shows the gas level and CLEAR.",
+    "Test the alarm without real gas. Temporarily lower ALARM_LEVEL and WARN_LEVEL in the sketch (for example to 40 and 20), upload, and breathe gently on the sensor. The reading rises, the LED blinks, the fan starts and the buzzer sounds. Then put the real values back.",
+    "Press the mute button to silence the buzzer for one minute. The fan keeps running until the level falls below the clear level.",
+    "Next: MQ-6 readings are not parts per million. Log the reading for clean air and for a known source, then change WARN_LEVEL and ALARM_LEVEL to match what you saw."
+  ],
+  "code": {
+    "file": "code/lpg_vent_fan_alarm/lpg_vent_fan_alarm.ino",
+    "fqbn": "arduino:avr:uno",
+    "libraries": [
+      "LiquidCrystal I2C"
+    ]
+  }
+}
