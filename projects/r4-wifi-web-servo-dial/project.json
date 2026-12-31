@@ -1,0 +1,56 @@
+{
+  "id": "r4-wifi-web-servo-dial",
+  "title": "Servo angle from a web slider or a pot",
+  "summary": "A servo follows either a slider on a Wi-Fi web page or a pot on the board, whichever you used last.",
+  "level": "intermediate",
+  "board": "arduino-uno-r4-wifi",
+  "parts": [
+    {
+      "ref": "servo",
+      "id": "servo-sg90"
+    },
+    {
+      "ref": "pot",
+      "id": "potentiometer"
+    }
+  ],
+  "wiring": [
+    {
+      "from": "servo:VCC",
+      "to": "5V"
+    },
+    {
+      "from": "servo:GND",
+      "to": "GND_2"
+    },
+    {
+      "from": "servo:SIG",
+      "to": "D9"
+    },
+    {
+      "from": "pot:CCW",
+      "to": "GND_1"
+    },
+    {
+      "from": "pot:CW",
+      "to": "5V"
+    },
+    {
+      "from": "pot:WIPER",
+      "to": "A0"
+    }
+  ],
+  "steps": [
+    "Wire the servo: VCC to 5V, GND to GND_2, SIG to D9. For a real load use a separate 5 V supply with the grounds joined.",
+    "Wire the pot: ends to GND_1 and 5V, wiper to A0.",
+    "Open servo_web.ino, set WIFI_SSID and WIFI_PASS, then upload. Open the address the Serial Monitor prints.",
+    "Drag the slider on the page: the servo turns to that angle.",
+    "Turn the pot: the servo follows the pot, and the page shows the new angle the next time you reload it.",
+    "Next: add a Center link on the page that sets the servo back to 90."
+  ],
+  "code": {
+    "file": "code/r4_wifi_web_servo_dial/r4_wifi_web_servo_dial.ino",
+    "fqbn": "arduino:renesas_uno:unor4wifi",
+    "libraries": []
+  }
+}
